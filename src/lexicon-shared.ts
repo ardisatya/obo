@@ -1,0 +1,21 @@
+import type {LearnPractice,LearnQuestionKey,LearnUnit} from './learn-shared';
+import type {SaveCourseCardsResult} from './study-shared';
+export type LearnTrack='grammar'|'vocabulary'|'kanji';
+export type ItemTrack=Exclude<LearnTrack,'grammar'>;
+export type LexiconExample={ja:string;translation:string;word?:string;reading?:string};
+export type LexiconItem={id:string;track:ItemTrack;unitId:string;term:string;reading:string;meaning:string;sourceMeaningEn:string;usage:string;examples:LexiconExample[];on?:string;kun?:string;available:boolean;questionCount:number};
+export type LexiconAuthored=Omit<LexiconItem,'available'|'questionCount'> & {questions:(LearnQuestionKey & {optionFeedback:Record<string,string>})[]};
+export type LexiconResource={version:string;courseId:string;sourceSha256:string;readyUnits:string[];items:LexiconAuthored[];editorial?:{status:string;contentSha256:string;reviewedAt?:string}};
+export type ItemProgress={read:boolean;completed:boolean;latest:number|null;best:number|null};
+export type TrackPosition={view:'unit'|'item'|'batch'|'practice';unitId:string;itemId?:string;contextId?:string};
+export type TrackState={selected:LearnTrack;positions:Partial<Record<ItemTrack,TrackPosition>>};
+export type TrackCatalog={track:ItemTrack;completed:number;availableTotal:number;total:number;units:{id:string;title:string;total:number;completed:number;available:boolean}[]};
+export type LexiconUnit={unit:LearnUnit;items:LexiconItem[];progress:Record<string,ItemProgress>;batches:{id:string;title:string;itemIds:string[];practiceStarted:boolean}[]};
+export type LexiconPractice=LearnPractice & {track:ItemTrack;itemIds:string[]};
+export type LexiconApi={
+ state():Promise<TrackState>;select(track:LearnTrack):Promise<void>;position(track:ItemTrack,position:TrackPosition):Promise<void>;
+ catalog(track:ItemTrack):Promise<TrackCatalog>;unit(track:ItemTrack,id:string):Promise<LexiconUnit>;item(track:ItemTrack,id:string):Promise<LexiconItem>;
+ markRead(track:ItemTrack,ids:string[]):Promise<void>;start(track:ItemTrack,context:string,fresh?:boolean):Promise<LexiconPractice>;
+ answer(input:{sessionId:string;questionId:string;optionId:string;submissionId:string}):Promise<LexiconPractice>;
+ saveCards(input:{track:ItemTrack;itemIds:string[];deckId?:string}):Promise<SaveCourseCardsResult>;
+};

@@ -1,0 +1,107 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+#obo-makna-options{color-scheme:light dark;--mk-canvas:light-dark(#F3F5F7,#171C22);--mk-surface:light-dark(#FFFFFF,#232A32);--mk-subtle:light-dark(#F2F4F6,#2D353E);--mk-ink:light-dark(#202124,#F0F4F7);--mk-muted:light-dark(#5F6873,#B2BEC8);--mk-border:light-dark(#E3E8EC,#3C4650);--mk-mint:light-dark(#D9F8EB,#244C41);--mk-green:light-dark(#246B52,#BDEFD5);--mk-sky:light-dark(#DDEEFF,#243F54);--mk-action:light-dark(#202124,#EAF2F4);--mk-action-ink:light-dark(#FFFFFF,#20272E);color:var(--mk-ink);font:14px/1.85 'Plus Jakarta Sans','Segoe UI',sans-serif;min-width:0}
+#obo-makna-options *{box-sizing:border-box}
+#obo-makna-options [hidden]{display:none!important}
+#obo-makna-options h1,#obo-makna-options h2,#obo-makna-options h3,#obo-makna-options p,#obo-makna-options ol{margin:0}
+#obo-makna-options h1{font-size:32px;line-height:1.3;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+#obo-makna-options h2{font-size:24px;line-height:1.4;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+#obo-makna-options h3{font-size:16px;line-height:1.5;font-weight:700}
+#obo-makna-options .mk-stage{padding:20px;background:var(--mk-canvas);border-radius:32px;min-height:1200px}
+#obo-makna-options .mk-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:var(--mk-surface);border-radius:24px;padding:16px 24px;margin-bottom:20px}
+#obo-makna-options .mk-logo{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1}
+#obo-makna-options .mk-global{display:flex;gap:4px;align-items:center;flex-wrap:wrap;background:var(--mk-subtle);border-radius:999px;padding:4px;font-size:12px}
+#obo-makna-options .mk-global span{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px}
+#obo-makna-options .mk-global [aria-current]{background:var(--mk-mint);color:var(--mk-green);font-weight:600}
+#obo-makna-options .mk-toolbar-note{font-size:12px;color:var(--mk-muted)}
+#obo-makna-options .mk-sheet{background:var(--mk-surface);border-radius:32px;padding:28px 32px}
+#obo-makna-options .mk-path{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--mk-muted);margin-bottom:16px}
+#obo-makna-options .mk-heading{display:flex;justify-content:space-between;align-items:start;gap:16px}
+#obo-makna-options .mk-heading .mk-jp{margin-top:6px;font-size:24px}
+#obo-makna-options .mk-badge{background:var(--mk-mint);color:var(--mk-green);padding:4px 12px;border-radius:999px;font-size:12px;white-space:nowrap}
+#obo-makna-options .mk-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;margin:20px 0 28px;border-block:1px solid var(--mk-border);font-size:12px;color:var(--mk-muted)}
+#obo-makna-options .mk-toggle{display:flex;gap:8px;align-items:center;color:var(--mk-ink);min-height:32px}
+#obo-makna-options input{accent-color:var(--mk-green);width:16px;height:16px}
+#obo-makna-options .mk-layout{display:grid;grid-template-columns:158px minmax(0,1fr);gap:28px}
+#obo-makna-options .mk-index{padding-right:20px;border-right:1px solid var(--mk-border)}
+#obo-makna-options .mk-index h3{font-size:13px;margin-bottom:12px}
+#obo-makna-options .mk-index ol{list-style:none;padding:0;display:grid;gap:4px}
+#obo-makna-options .mk-index li{padding:9px 12px;color:var(--mk-muted);border-radius:14px;font-size:13px}
+#obo-makna-options .mk-index [aria-current]{background:var(--mk-mint);color:var(--mk-green);font-weight:600}
+#obo-makna-options .mk-article{min-width:0;max-width:74ch}
+#obo-makna-options .mk-article>h2{margin-bottom:20px}
+#obo-makna-options .mk-goal{background:var(--mk-mint);color:var(--mk-green);border-radius:22px;padding:18px 22px;margin-bottom:28px}
+#obo-makna-options .mk-goal h3{font-size:12px;margin-bottom:6px}
+#obo-makna-options .mk-goal p{font-size:14px;font-weight:500}
+#obo-makna-options .mk-block{margin-top:28px}
+#obo-makna-options .mk-block h3{margin-bottom:8px}
+#obo-makna-options .mk-quote{background:var(--mk-sky);border-radius:22px;padding:22px 24px;margin:18px 0 24px}
+#obo-makna-options .mk-jp{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:22px;line-height:2.2;overflow-wrap:anywhere}
+#obo-makna-options .mk-jp-inline{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:16px}
+#obo-makna-options .mk-quote .mk-translation{margin-top:8px}
+#obo-makna-options rt{font-size:12px;user-select:none}
+#obo-makna-options .mk-no-ruby rt{visibility:hidden}
+#obo-makna-options mark{color:inherit;background:var(--mk-mint);padding:0 3px;border-radius:4px}
+#obo-makna-options .mk-caption{color:var(--mk-muted);font-size:12px}
+#obo-makna-options .mk-note{margin-top:18px;font-size:13px;color:var(--mk-muted)}
+#obo-makna-options details{margin-top:24px;padding-top:16px;border-top:1px solid var(--mk-border);font-size:13px}
+#obo-makna-options summary{color:var(--mk-green);font-weight:600;min-height:30px}
+#obo-makna-options details p{margin-top:12px}
+#obo-makna-options .mk-next{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--mk-border)}
+#obo-makna-options .mk-next-label{background:var(--mk-action);color:var(--mk-action-ink);font-size:13px;font-weight:600;padding:10px 18px;border-radius:999px;display:flex;align-items:center;gap:8px}
+#obo-makna-options .mk-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start}
+#obo-makna-options .mk-split .mk-quote{margin:0;padding:22px}
+#obo-makna-options .mk-split .mk-quote h3{margin-bottom:10px}
+#obo-makna-options .mk-split .mk-jp{margin-top:24px}
+#obo-makna-options .mk-split .mk-interpretation h3{margin-bottom:10px}
+#obo-makna-options .mk-interpretation p+p{margin-top:16px}
+#obo-makna-options .mk-thread{display:grid;grid-template-columns:minmax(0,1fr) 162px;gap:24px}
+#obo-makna-options .mk-thread .mk-prose{min-width:0}
+#obo-makna-options .mk-thread .mk-goal{margin:0;padding:18px;font-size:13px;align-self:start}
+#obo-makna-options .mk-thread .mk-goal p{font-size:13px}
+#obo-makna-options .mk-prose>p+p{margin-top:16px}
+#obo-makna-options .mk-reading-quote{margin:24px 0;padding:20px 0;border-block:1px solid var(--mk-border)}
+#obo-makna-options .mk-reading-quote .mk-translation{margin-top:10px}
+#obo-makna-options .mk-prose h3{margin:24px 0 8px}
+#obo-makna-options ::selection{background:var(--mk-mint);color:var(--mk-ink)}
+#obo-makna-options :is(input,summary):focus-visible{outline:2px solid var(--mk-green);outline-offset:4px}
+#obo-makna-options svg{width:16px;height:16px;flex:none}
+@media(max-width:900px){#obo-makna-options .mk-sheet{padding:24px}#obo-makna-options .mk-layout{grid-template-columns:132px minmax(0,1fr);gap:24px}#obo-makna-options .mk-index{padding-right:14px}#obo-makna-options .mk-split{grid-template-columns:1fr}#obo-makna-options .mk-thread{grid-template-columns:1fr}#obo-makna-options .mk-thread .mk-goal{grid-row:1}#obo-makna-options .mk-stage{min-height:1320px}}
+@media(max-width:620px){#obo-makna-options .mk-stage{padding:12px;min-height:1660px}#obo-makna-options .mk-toolbar{padding:16px;gap:16px}#obo-makna-options .mk-toolbar-note{display:none}#obo-makna-options .mk-global{border-radius:24px}#obo-makna-options .mk-global span{padding:8px}#obo-makna-options .mk-sheet{padding:22px 18px}#obo-makna-options .mk-layout{grid-template-columns:1fr;gap:24px}#obo-makna-options .mk-index{border-right:0;border-bottom:1px solid var(--mk-border);padding:0 0 18px}#obo-makna-options .mk-index ol{display:flex;flex-wrap:wrap}#obo-makna-options .mk-index li{padding:6px 10px;font-size:12px}#obo-makna-options h1{font-size:28px}#obo-makna-options h2{font-size:22px}#obo-makna-options .mk-jp{font-size:20px}#obo-makna-options .mk-tools{margin-bottom:20px}#obo-makna-options .mk-heading{flex-wrap:wrap}#obo-makna-options .mk-goal,#obo-makna-options .mk-quote{padding:18px}#obo-makna-options .mk-next{align-items:start}}
+</style>
+<div id="obo-makna-options">
+ <div class="viz-carousel" aria-label="Rekomendasi halaman Makna Obo" data-previous-label="Sebelumnya" data-next-label="Berikutnya">
+  <section data-variant="Guided Flow" aria-label="Guided Flow">
+   <div class="mk-stage"><header class="mk-toolbar"><span class="mk-logo">obo</span><div class="mk-global" aria-label="Navigasi aplikasi"><span><i data-lucide="book-open" aria-hidden="true"></i>Perpustakaan</span><span aria-current="page"><i data-lucide="sprout" aria-hidden="true"></i>Learn</span><span><i data-lucide="layers" aria-hidden="true"></i>Hafalan</span></div><span class="mk-toolbar-note">Pratinjau desain</span></header>
+    <main class="mk-sheet"><div class="mk-path">Learn <span>/</span> N5 <span>/</span> Grammar</div><div class="mk-heading"><div><h1>Meminta seseorang melakukan sesuatu</h1><p class="mk-jp">〜てください</p></div><span class="mk-badge">JLPT N5</span></div><div class="mk-tools"><span>Makna · Bagian 1 dari 7</span><label class="mk-toggle cursor-interaction"><input type="checkbox" checked>Furigana</label></div>
+     <div class="mk-layout"><aside class="mk-index"><h3>Isi materi</h3><ol><li aria-current="step">Makna</li><li>Pola</li><li>Contoh</li><li>Penggunaan</li><li>Perbandingan</li><li>Latihan</li><li>Ringkasan</li></ol></aside>
+      <article class="mk-article"><h2>Mulai dari maksudnya.</h2><div class="mk-goal"><h3>Tujuan belajar</h3><p>Memahami bahwa 〜てください meminta seseorang melakukan suatu tindakan, termasuk saat memberi instruksi.</p></div><div class="mk-block"><h3>Bayangkan situasi ini</h3><p>Kamu akan berangkat bersama teman, tetapi kamu belum siap. Kamu ingin memintanya menunggu sebentar.</p></div><div class="mk-quote"><p class="mk-jp" lang="ja">ちょっと<mark><ruby>待<rt>ま</rt></ruby>ってください</mark>。</p><p class="mk-translation">Tolong tunggu sebentar.</p></div><div class="mk-block"><h3>Inti maknanya</h3><p>Melalui kalimat ini, kamu meminta temanmu <strong>menunggu sebentar</strong>. Ungkapan <span class="mk-jp-inline" lang="ja">〜てください</span> menyampaikan tindakan yang ingin kamu minta dari lawan bicara.</p><p class="mk-note">Padanan “tolong …” membantu memahami maksudnya. Dalam instruksi tertulis, terjemahannya juga bisa menjadi “silakan …” atau “…lah”.</p></div><details><summary class="cursor-interaction">Apakah selalu terdengar sopan?</summary><p>Ungkapan ini sopan, tetapi permintaannya tetap langsung. Hubungan pembicara dan situasinya memengaruhi kesan kalimat. Nuansanya dibahas lebih lanjut pada bagian Penggunaan.</p></details><div class="mk-next"><span class="mk-caption">Berikutnya: cara membentuk kalimat</span><span class="mk-next-label">Pola<i data-lucide="arrow-right" aria-hidden="true"></i></span></div></article>
+     </div></main></div>
+  </section>
+  <section data-variant="Context Workspace" aria-label="Context Workspace" hidden>
+   <div class="mk-stage"><header class="mk-toolbar"><span class="mk-logo">obo</span><div class="mk-global" aria-label="Navigasi aplikasi"><span><i data-lucide="book-open" aria-hidden="true"></i>Perpustakaan</span><span aria-current="page"><i data-lucide="sprout" aria-hidden="true"></i>Learn</span><span><i data-lucide="layers" aria-hidden="true"></i>Hafalan</span></div><span class="mk-toolbar-note">Pratinjau desain</span></header>
+    <main class="mk-sheet"><div class="mk-path">Learn <span>/</span> N5 <span>/</span> Grammar</div><div class="mk-heading"><div><h1>Meminta seseorang melakukan sesuatu</h1><p class="mk-jp">〜てください</p></div><span class="mk-badge">JLPT N5</span></div><div class="mk-tools"><span>Makna · Bagian 1 dari 7</span><label class="mk-toggle cursor-interaction"><input type="checkbox" checked>Furigana</label></div>
+     <div class="mk-layout"><aside class="mk-index"><h3>Isi materi</h3><ol><li aria-current="step">Makna</li><li>Pola</li><li>Contoh</li><li>Penggunaan</li><li>Perbandingan</li><li>Latihan</li><li>Ringkasan</li></ol></aside>
+      <article class="mk-article"><h2>Pahami ucapan lewat situasinya.</h2><div class="mk-goal"><h3>Tujuan belajar</h3><p>Memahami bahwa 〜てください meminta seseorang melakukan suatu tindakan, termasuk saat memberi instruksi.</p></div><div class="mk-split"><div class="mk-quote"><h3>Bayangkan situasi ini</h3><p>Kamu akan berangkat bersama teman, tetapi kamu belum siap. Kamu ingin memintanya menunggu sebentar.</p><p class="mk-jp" lang="ja">ちょっと<mark><ruby>待<rt>ま</rt></ruby>ってください</mark>。</p><p class="mk-translation">Tolong tunggu sebentar.</p></div><div class="mk-interpretation"><h3>Apa yang kamu minta?</h3><p>Kamu meminta <strong>temanmu menunggu sebentar</strong>. Dialah yang diharapkan melakukan tindakan itu.</p><p>Ungkapan <span class="mk-jp-inline" lang="ja">〜てください</span> menyampaikan tindakan yang ingin kamu minta dari lawan bicara. Fungsi yang sama juga muncul ketika memberi instruksi.</p></div></div><p class="mk-note">Padanan “tolong …” membantu memahami maksudnya. Dalam instruksi tertulis, terjemahannya juga bisa menjadi “silakan …” atau “…lah”.</p><details><summary class="cursor-interaction">Apakah selalu terdengar sopan?</summary><p>Ungkapan ini sopan, tetapi permintaannya tetap langsung. Hubungan pembicara dan situasinya memengaruhi kesan kalimat. Nuansanya dibahas lebih lanjut pada bagian Penggunaan.</p></details><div class="mk-next"><span class="mk-caption">Berikutnya: cara membentuk kalimat</span><span class="mk-next-label">Pola<i data-lucide="arrow-right" aria-hidden="true"></i></span></div></article>
+     </div></main></div>
+  </section>
+  <section data-variant="Reading Notes" aria-label="Reading Notes" hidden>
+   <div class="mk-stage"><header class="mk-toolbar"><span class="mk-logo">obo</span><div class="mk-global" aria-label="Navigasi aplikasi"><span><i data-lucide="book-open" aria-hidden="true"></i>Perpustakaan</span><span aria-current="page"><i data-lucide="sprout" aria-hidden="true"></i>Learn</span><span><i data-lucide="layers" aria-hidden="true"></i>Hafalan</span></div><span class="mk-toolbar-note">Pratinjau desain</span></header>
+    <main class="mk-sheet"><div class="mk-path">Learn <span>/</span> N5 <span>/</span> Grammar</div><div class="mk-heading"><div><h1>Meminta seseorang melakukan sesuatu</h1><p class="mk-jp">〜てください</p></div><span class="mk-badge">JLPT N5</span></div><div class="mk-tools"><span>Makna · Bagian 1 dari 7</span><label class="mk-toggle cursor-interaction"><input type="checkbox" checked>Furigana</label></div>
+     <div class="mk-layout"><aside class="mk-index"><h3>Isi materi</h3><ol><li aria-current="step">Makna</li><li>Pola</li><li>Contoh</li><li>Penggunaan</li><li>Perbandingan</li><li>Latihan</li><li>Ringkasan</li></ol></aside>
+      <article class="mk-article"><h2>Dari situasi, lalu pahami maksudnya.</h2><div class="mk-thread"><div class="mk-prose"><p>Bayangkan kamu akan berangkat bersama teman, tetapi kamu belum siap. Kamu ingin memintanya menunggu sebentar. Kamu bisa mengatakan:</p><div class="mk-reading-quote"><p class="mk-jp" lang="ja">ちょっと<mark><ruby>待<rt>ま</rt></ruby>ってください</mark>。</p><p class="mk-translation">Tolong tunggu sebentar.</p></div><p>Melalui kalimat ini, kamu meminta temanmu <strong>menunggu sebentar</strong>. Dialah yang diharapkan melakukan tindakan itu.</p><h3>Itulah fungsi 〜てください</h3><p>Ungkapan ini menyampaikan tindakan yang ingin kamu minta dari lawan bicara. Fungsi yang sama juga muncul ketika memberi instruksi.</p><p class="mk-note">Padanan “tolong …” membantu memahami maksudnya. Dalam instruksi tertulis, terjemahannya juga bisa menjadi “silakan …” atau “…lah”.</p></div><aside class="mk-goal"><h3>Tujuan belajar</h3><p>Memahami bahwa 〜てください meminta seseorang melakukan suatu tindakan, termasuk saat memberi instruksi.</p></aside></div><details><summary class="cursor-interaction">Apakah selalu terdengar sopan?</summary><p>Ungkapan ini sopan, tetapi permintaannya tetap langsung. Hubungan pembicara dan situasinya memengaruhi kesan kalimat. Nuansanya dibahas lebih lanjut pada bagian Penggunaan.</p></details><div class="mk-next"><span class="mk-caption">Berikutnya: cara membentuk kalimat</span><span class="mk-next-label">Pola<i data-lucide="arrow-right" aria-hidden="true"></i></span></div></article>
+     </div></main></div>
+  </section>
+ </div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('obo-makna-options');
+ const variants=[...root.querySelectorAll('[data-variant]')];
+ const apply=snapshot=>{const saved=snapshot?.privateContent?.maknaRuby;if(!saved)return;variants.forEach(v=>{const check=v.querySelector('input');if(typeof saved[v.dataset.variant]==='boolean')check.checked=saved[v.dataset.variant];v.classList.toggle('mk-no-ruby',!check.checked);});};
+ variants.forEach(v=>{const check=v.querySelector('input');check.addEventListener('change',()=>{v.classList.toggle('mk-no-ruby',!check.checked);globalThis.openai?.setWidgetState?.({modelContent:{grammar:'〜てください',mockup:v.dataset.variant},privateContent:{maknaRuby:Object.fromEntries(variants.map(item=>[item.dataset.variant,item.querySelector('input').checked]))}})?.catch(()=>{});});
+  if(globalThis.Tweak){const config={japaneseSize:22};const render=()=>v.querySelectorAll('.mk-article .mk-jp').forEach(el=>el.style.fontSize=config.japaneseSize+'px');const tweak=new Tweak({container:v.querySelector('.mk-article'),onChange:render});tweak.addSlider(config,'japaneseSize',{label:'Ukuran contoh Jepang',min:20,max:26,step:2,unit:'px'});}
+ });
+ apply(globalThis.openai?.widgetState);globalThis.addEventListener('openai:set_globals',e=>apply(e.detail?.globals?.widgetState));
+})();
+</script>

@@ -1,0 +1,180 @@
+import { test, expect, _electron as electron, type ElectronApplication, type Page } from '@playwright/test';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { epub } from '../fixture';
+let app: ElectronApplication, page: Page, dataPath: string;
+test.beforeAll(async () => {
+  dataPath = await mkdtemp(path.join(os.tmpdir(), 'obo-study-'));
+  app = await electron.launch({ executablePath: process.env.OBO_EXECUTABLE, args: process.env.OBO_EXECUTABLE ? [`--user-data-dir=${dataPath}`] : ['.'], env: { ...process.env, OBO_DATA_DIR: dataPath, OPENROUTER_API_KEY: 'test-only-no-network' } });
+  page = await app.firstWindow(); await page.waitForLoadState('domcontentloaded');
+});
+test.afterAll(async () => { await app?.close(); await rm(dataPath, { recursive: true, force: true }); });
+test('Hafalan navigation opens the local deck workspace', async () => {
+  await expect(page.getByRole('button', { name: 'Hafalan', exact: true })).toBeVisible({ timeout: 2500 });
+  await page.getByRole('button', { name: 'Hafalan', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Hafalan kosakata', exact: true })).toBeVisible();
+  expect(await page.evaluate(() => window.obo.study.decks())).toHaveLength(0);
+});
+
+test('reader saves exact vocabulary to a deck, merges contexts and persists source marks', async () => {
+  const filename=path.join(dataPath,'study.epub');
+  await writeFile(filename,epub('<h1>語彙の練習</h1><p>猫が静かに歩いた。</p><p>猫は窓の外を見た。</p><p>ゖを読んだ。</p>'));
+  await page.evaluate(file=>window.obo.importBook(file),filename);
+  await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();
+  await page.getByRole('button',{name:'Baca 森の帰り道'}).click();
+  const frame=page.frameLocator('iframe');
+  await expect(frame.locator('h1')).toHaveText('語彙の練習');
+  await frame.locator('p').first().click({position:{x:8,y:18}});
+  await page.getByRole('button',{name:'Simpan 猫 ke deck',exact:true}).first().click();
+  await expect(page.getByRole('dialog',{name:'Simpan kosakata'})).toBeVisible();
+  await page.getByRole('textbox',{name:'Nama dek baru',exact:true}).fill('Novel');
+  await page.getByRole('button',{name:'Buat dek',exact:true}).click();
+  await page.getByRole('textbox',{name:'Arti',exact:true}).fill('Kucing');
+  await page.locator('.study-dialog-body').evaluate(el=>el.scrollTop=0);
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-save.png'});
+  await page.getByRole('button',{name:'Simpan kartu',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Simpan kosakata'})).toHaveCount(0);
+  await expect.poll(()=>frame.locator('body').evaluate(()=>((CSS as any).highlights.get('obo-saved-vocabulary')?.size??0))).toBe(1);
+  await frame.locator('p').first().click({position:{x:8,y:18}});
+  await expect(page.getByText('Tersimpan: Novel',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Tutup kamus'}).click();
+  await frame.locator('p').nth(1).click({position:{x:8,y:18}});
+  await page.getByRole('button',{name:'Simpan 猫 ke deck',exact:true}).first().click();
+  await page.getByRole('button',{name:'Simpan kartu',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Simpan kosakata'})).toHaveCount(0);
+  const cards=await page.evaluate(async()=>{const decks=await window.obo.study.decks();return window.obo.study.cards(decks[0].id);});
+  expect(cards).toHaveLength(1);expect(cards[0].meaning).toBe('Kucing');expect(cards[0].sources).toHaveLength(2);
+  await expect.poll(()=>frame.locator('body').evaluate(()=>((CSS as any).highlights.get('obo-saved-vocabulary')?.size??0))).toBe(2);
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-reader.png'});
+});
+
+test('flashcard hides answer, grades with FSRS, and undo restores the new card', async()=>{
+  await page.getByRole('button',{name:'Hafalan',exact:true}).click();
+  await expect(page.locator('.study-deck').filter({hasText:'Novel'})).toBeVisible();
+  await expect(page.locator('.toast')).toHaveCount(0);
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-decks.png'});
+  await page.locator('.study-deck').filter({hasText:'Novel'}).click();
+  await page.getByRole('button',{name:'Mulai hafalan',exact:false}).click();
+  await expect(page.locator('.study-review-word')).toHaveText('猫');
+  await expect(page.locator('.study-meaning')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:/^Baik/})).toHaveCount(0);
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-front.png'});
+  await page.keyboard.press('Space');
+  await expect(page.locator('.study-meaning')).toHaveText('Kucing');
+  await expect(page.locator('.study-ratings button')).toHaveCount(4);
+  await page.locator('.study-page').evaluate(el=>el.scrollTop=el.scrollHeight);
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-back.png'});
+  const nativeWindow=await app.browserWindow(page);
+  await nativeWindow.evaluate(win=>win.setContentSize(800,700));
+  await page.locator('.study-rating-4').scrollIntoViewIfNeeded();
+  await expect(page.locator('.study-rating-4')).toBeInViewport();
+  await page.locator('.study-page').evaluate(el=>el.scrollTop=el.scrollHeight);
+  expect(await page.locator('.study-page').evaluate(el=>{
+    const panel=el.getBoundingClientRect(),rating=el.querySelector('.study-ratings')!.getBoundingClientRect();return panel.bottom-rating.bottom;
+  })).toBeGreaterThanOrEqual(23);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-compact.png'});
+  await nativeWindow.evaluate(win=>win.setContentSize(1444,941));
+  await page.keyboard.press('3');
+  await expect(page.getByRole('heading',{name:'Hafalan saat ini selesai'})).toBeVisible();
+  await page.getByRole('button',{name:'Urungkan terakhir'}).click();
+  await expect(page.locator('.study-review-word')).toHaveText('猫');
+  await expect(page.locator('.study-meaning')).toHaveCount(0);
+  const card=await page.evaluate(async()=>{const decks=await window.obo.study.decks();return (await window.obo.study.cards(decks[0].id))[0];});
+  expect(card.state).toBe('new');
+  await page.getByRole('button',{name:'Tampilkan jawaban',exact:false}).click();
+  await page.getByRole('button',{name:/Mudah/}).click();
+  await expect(page.getByRole('heading',{name:'Hafalan saat ini selesai'})).toBeVisible();
+  await page.getByRole('button',{name:'Kembali ke dek',exact:false}).click();
+  await page.getByRole('button',{name:'Pengaturan dek',exact:true}).click();
+  await expect(page.getByRole('spinbutton',{name:'Retensi yang diinginkan (%)'})).toHaveValue('90');
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-settings.png'});
+  await page.getByRole('button',{name:'Tutup',exact:true}).click();
+});
+
+test('unknown vocabulary can be edited manually and AI is explicit and optional',async()=>{
+  await app.evaluate(()=>{(globalThis as any).__studyAiCalls=0;globalThis.fetch=async()=>{(globalThis as any).__studyAiCalls++;return new Response(JSON.stringify({choices:[{finish_reason:'stop',message:{content:'Arti kosakata dalam bahasa Indonesia.'}}]}),{headers:{'Content-Type':'application/json'}});};});
+  await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();
+  await page.getByRole('button',{name:'Baca 森の帰り道'}).click();
+  await page.frameLocator('iframe').locator('p').nth(2).click({position:{x:8,y:18}});
+  await page.getByRole('button',{name:'Tambah kosakata manual',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Simpan kosakata'})).toBeVisible();
+  expect(await app.evaluate(()=>(globalThis as any).__studyAiCalls)).toBe(0);
+  await page.getByRole('button',{name:'Buat arti Indonesia',exact:true}).click();
+  await expect(page.getByRole('textbox',{name:'Arti',exact:true})).toHaveValue('Arti kosakata dalam bahasa Indonesia.');
+  expect(await app.evaluate(()=>(globalThis as any).__studyAiCalls)).toBe(1);
+  await page.getByRole('textbox',{name:'Arti',exact:true}).fill('Huruf ke kecil (manual)');
+  await page.getByRole('textbox',{name:'Bacaan',exact:true}).fill('け');
+  await page.getByRole('button',{name:'Simpan kartu',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Simpan kosakata'})).toHaveCount(0);
+  await expect.poll(()=>page.evaluate(async()=>{const d=await window.obo.study.decks();return(await window.obo.study.cards(d[0].id)).length;})).toBe(2);
+});
+
+test('native optimizer reports safe insufficient history and configuration stays unchanged',async()=>{
+  const result=await page.evaluate(async()=>{
+    const [deck]=await window.obo.study.decks();
+    const job=await window.obo.study.optimize(deck.id);
+    return{job,settings:deck.settings};
+  });
+  await expect.poll(()=>page.evaluate(id=>window.obo.study.optimization(id).then(j=>j.status),result.job.id),{timeout:20000}).toBe('failed');
+  const after=await page.evaluate(()=>window.obo.study.decks());
+  expect(after[0].settings).toEqual(result.settings);
+  const failed=await page.evaluate(id=>window.obo.study.optimization(id),result.job.id);
+  expect(failed.message).toMatch(/Riwayat belum cukup|belum menghasilkan parameter/);
+});
+
+test('card editor saves edits, suspension and moves without resetting its FSRS schedule',async()=>{
+  const before=await page.evaluate(async()=>{const [d]=await window.obo.study.decks();return{deck:d,card:(await window.obo.study.cards(d.id)).find(c=>c.term==='猫')!};});
+  await page.getByRole('button',{name:'Hafalan',exact:true}).click();
+  await page.locator('.study-deck').filter({hasText:'Novel'}).click();
+  await page.locator('.study-card-row').filter({hasText:'Kucing'}).click();
+  await page.getByRole('textbox',{name:'Arti',exact:true}).fill('Kucing, hewan peliharaan');
+  await page.getByRole('checkbox',{name:'Tangguhkan kartu dari hafalan'}).check();
+  await page.getByRole('button',{name:'Simpan perubahan',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Edit kartu'})).toHaveCount(0);
+  await expect(page.locator('.study-card-row').filter({hasText:'Kucing, hewan peliharaan'})).toContainText('Ditangguhkan');
+  const destination=await page.evaluate(()=>window.obo.study.createDeck('Pindahan'));
+  await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();
+  await page.getByRole('button',{name:'Hafalan',exact:true}).click();
+  await page.locator('.study-deck').filter({hasText:'Novel'}).click();
+  await page.locator('.study-card-row').filter({hasText:'Kucing, hewan peliharaan'}).click();
+  await page.getByRole('combobox',{name:'Dek',exact:true}).selectOption(destination.id);
+  await page.getByRole('checkbox',{name:'Tangguhkan kartu dari hafalan'}).uncheck();
+  await page.getByRole('button',{name:'Simpan perubahan',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Edit kartu'})).toHaveCount(0);
+  const moved=await page.evaluate(id=>window.obo.study.cards(id),destination.id);
+  expect(moved[0].schedule).toEqual(before.card.schedule);expect(moved[0].suspended).toBe(false);
+  await page.locator('.study-deck').filter({hasText:'Pindahan'}).click();
+  await page.locator('.study-card-row').filter({hasText:'Kucing, hewan peliharaan'}).click();
+  await page.getByRole('combobox',{name:'Dek',exact:true}).selectOption(before.deck.id);
+  await page.getByRole('textbox',{name:'Arti',exact:true}).fill('Kucing');
+  await page.getByRole('button',{name:'Simpan perubahan',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Edit kartu'})).toHaveCount(0);
+  await page.getByRole('button',{name:'Hapus dek',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Hapus dek?'})).toBeVisible();
+  await page.getByRole('button',{name:'Hapus dek dan kartu',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'Hapus dek?'})).toHaveCount(0);
+  await expect(page.locator('.study-deck').filter({hasText:'Novel'})).toBeVisible();
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-decks.png'});
+});
+
+test('cards and marks survive restart and book deletion preserves vocabulary snapshots',async()=>{
+  const before=await page.evaluate(async()=>{const [d]=await window.obo.study.decks();const cards=await window.obo.study.cards(d.id);const other=await window.obo.study.createDeck('Deck kedua');const cat=cards.find(c=>c.term==='猫')!;await window.obo.study.saveVocabulary({deckId:other.id,term:cat.term,reading:cat.reading,meaning:cat.meaning,source:{bookId:cat.sources[0].bookId!,range:cat.sources[0].range}});return{deckId:d.id,bookId:cat.sources[0].bookId};});
+  await app.close();
+  app=await electron.launch({executablePath:process.env.OBO_EXECUTABLE,args:process.env.OBO_EXECUTABLE?[`--user-data-dir=${dataPath}`]:['.'],env:{...process.env,OBO_DATA_DIR:dataPath}});
+  page=await app.firstWindow();await page.waitForLoadState('domcontentloaded');
+  const persisted=await page.evaluate(id=>window.obo.study.cards(id),before.deckId);
+  expect(persisted).toHaveLength(2);expect(persisted.find(c=>c.term==='猫')!.sources).toHaveLength(2);
+  await page.getByRole('button',{name:'Baca 森の帰り道'}).click();
+  await expect.poll(()=>page.frameLocator('iframe').locator('body').evaluate(()=>((CSS as any).highlights.get('obo-saved-vocabulary')?.size??0))).toBe(4);
+  await page.getByRole('button',{name:'Tema gelap'}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await expect.poll(()=>page.frameLocator('iframe').locator('html').evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(35, 42, 50)');
+  await page.screenshot({animations:'disabled',path:'.impeccable/review/study-reader-dark.png'});
+  await page.evaluate(id=>window.obo.removeBook(id!),before.bookId);
+  const remaining=await page.evaluate(id=>window.obo.study.cards(id),before.deckId);
+  expect(remaining).toHaveLength(2);expect(remaining.flatMap(c=>c.sources).every(s=>s.bookId===null)).toBe(true);
+  expect(remaining.find(c=>c.term==='猫')!.state).not.toBe('new');
+});
+

@@ -1,0 +1,11 @@
+{
+    "name":  "Session Focus",
+    "approved":  true,
+    "tool":  "image_gen.imagegen",
+    "source":  "C:\\Users\\Desupacito\\.codex\\generated_images\\01a1d37a-ea5c-7ae1-879e-34373dfc37d2\\exec-d71b49dd-9a7d-426b-83e2-f4b1859fa296.png",
+    "originalPromptFile":  "02-session-focus.prompt.txt",
+    "referenceImages":  [
+                            "docs/mockups/vocabulary-homepage/02-session-focus.png"
+                        ],
+    "prompt":  "Use case: ui-mockup. Precise text correction to the attached Obo Session Focus mockup. Change ONLY one Japanese word in the Sesi 5 row: replace 病院 with 学校, so that the line reads exactly エンジニア · 大学 · 学校 · 国 · 仕事. Keep every other pixel, all layout, colors, dimensions, progress, buttons, Indonesian copy, Japanese examples, typography, spacing and toolbar unchanged. The image remains a complete 1536x1024 Airy Focus desktop application screen. No new elements. The correct curriculum item is 学校 (school)."
+}

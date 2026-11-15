@@ -1,0 +1,16 @@
+/* Sentence Patterns reference: three ordered slots in a complete comparison. */
+.lesson-sentence-meaning .lesson-concept-definition{font-size:var(--text-lg);line-height:1.9;margin:0 0 var(--space-5);}
+.grammar-concept.grammar-concept-sentence-patterns{background:color-mix(in srgb,var(--mint) 15%,var(--surface));border:1px solid var(--border);padding:var(--space-4);}
+.grammar-concept-sentence-patterns .grammar-concept-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);}
+.grammar-concept-sentence-patterns .grammar-concept-item{background:var(--sky);padding:var(--space-4);border:0;border-radius:var(--radius-control);text-align:center;}
+.grammar-concept-sentence-patterns .grammar-concept-item:nth-child(2){background:var(--mint);}
+.grammar-concept-sentence-patterns .grammar-concept-item:nth-child(3){background:var(--sand);}
+.grammar-concept.grammar-concept-sentence-patterns[data-kind="frame"] .grammar-concept-form{padding:0;margin:0 0 var(--space-1);background:transparent;color:var(--ink);font-size:var(--text-title);line-height:1.5;}
+.grammar-concept-sentence-patterns .grammar-concept-form .learn-japanese{font-weight:700;}
+.grammar-concept-sentence-patterns .grammar-concept-item>p:last-child{font-size:var(--text-sm);line-height:1.8;margin:0;}
+.grammar-concept-sentence-patterns figcaption{border:0;padding:0;margin-top:var(--space-4);text-align:center;color:var(--muted);max-width:none;}
+.lesson-sentence-meaning .lesson-meaning-example{margin:var(--space-5) 0 0;padding:var(--space-4) var(--space-5);border-radius:var(--radius-control);}
+.lesson-sentence-meaning .lesson-meaning-example .lesson-ja{font-size:var(--text-title);line-height:1.8;}
+.lesson-sentence-meaning .lesson-meaning-example .lesson-translation{font-size:var(--text-sm);line-height:1.8;margin-top:var(--space-2);}
+@media(max-width:850px){.grammar-concept-sentence-patterns .grammar-concept-item{padding:var(--space-3);}}
+@media(max-width:650px){.grammar-concept-sentence-patterns .grammar-concept-items{grid-template-columns:1fr;}}

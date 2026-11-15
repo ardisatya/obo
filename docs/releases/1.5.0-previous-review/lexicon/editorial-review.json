@@ -1,0 +1,10 @@
+{
+  "status": "approved",
+  "reviewerType": "independent-agent",
+  "nativeHumanReviewed": false,
+  "version": "1.0.0",
+  "reviewedAt": "2026-11-13",
+  "contentSha256": "2c67e4aa037963810f2baa7c1fd6fc112ceb09a6d3344bba552568a89c5de8d8",
+  "sourceSha256": "969d2f7fa73f6744c4f08f89199682a4f764a76b4a55329157aec97cc8a089a1",
+  "reportSha256": "cfd92af456435339cf4adb90035ecf7ae27061300e69ed0415ad7279da824fbe"
+}

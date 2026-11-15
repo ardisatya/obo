@@ -1,0 +1,28 @@
+Use case: ui-mockup.
+Create ONE polished high-fidelity PNG desktop screenshot of the Obo application's KANJI PRACTICE page, 1536x1024 landscape. No browser frame, device, presentation labels or concept numbers. This is Learn > Kanji > Latihan sesi after a five-kanji reading session, NOT the Hafalan FSRS screen, catalog or lesson.
+
+Visual authority: the approved Obo Airy Focus system. Precisely use cool canvas #F3F5F7, white surface #FFFFFF, charcoal ink/action #202124, muted #5F6873, rules #E3E8EC, mint #D9F8EB with green #246B52, sky #DDEEFF. Broad rounded white main panel radius32, floating toolbar radius24, capsule controls minimum44px, small controls radius14. Plus Jakarta Sans for Indonesian/UI, Noto Serif JP for Japanese. Page title32px, section24px, body14-16px, target Japanese64px maximum. Fine rules, abundant purposeful whitespace, open reading area rather than a stack of nested cards. Subtle downward shadows only. Pale sky organic field upper left and mint lower right behind the main surface. Crisp restrained desktop application, not a generic dashboard.
+
+Common chrome identical for all three alternatives: floating white toolbar at x44 y30 width1448 height76. Bold lowercase obo left. Centered icon-and-label Perpustakaan / Learn / Hafalan navigation, Learn active; Perpustakaan has NO chevron. On right a green dot and 'Buku & kamus lokal', moon icon and gear. Below, centered Grammar / Kosakata / Kanji pill group at y130; Kanji mint-selected. Large white panel from x48 y198 width1440 to about y994, radius32. Keep every control legible and unclipped.
+
+Identical real authored content and illustrative POST-ANSWER snapshot for comparison:
+Page title 'Latihan kanji'.
+Context 'Unit 01 · Perkenalan dan identitas · Sesi 1'.
+Top-left local text action 'Kembali ke unit' with small left-arrow icon.
+Progress '2 / 10 dijawab', thin track with20% mint/green fill, not a score.
+Current question 'Soal 2 dari 10 · Penerapan'.
+Exact question prompt: 'Pilih bacaan kata Jepang berikut, bukan bacaan tunggal setiap karakter.'
+Target word 日本, exactly two kanji, without ruby, reading underneath, romaji or annotation brackets.
+Four answer options in the SAME order, each clearly labelled:
+A にちほん
+B にほん
+C ひもと
+D じつほん
+B is already submitted and correct: mint-selected answer, subtle green outline/check, all choices now locked in this post-answer mockup. Other answers neutral.
+Feedback in a quiet sky region: bold 'Tepat.' and exact explanation 'Tepat, kata Jepang ini dibaca にほん.'
+Bottom navigation: secondary left 'Sebelumnya' with left arrow; one charcoal right 'Soal berikutnya' with right arrow, enabled because the answer has been saved.
+Two answered is session attempt progress, not two completed kanji or a course score. First question is answered but its correctness must not be asserted.
+
+Behavior/content constraints: no check-answer button; selection submits immediately. No reveal-reading control, On/Kun cheat sheet, meaning hint, lesson examples, stroke player or drawing canvas in this practice page. No FSRS Ulang/Sulit/Baik/Mudah, no time intervals, AI, audio, timer, streaks, invented scores, import-to-Hafalan or restart controls in this mid-session snapshot. Preserve actual ten-question multiple-choice session; no new question modes. Only current submitted feedback is shown. Global language Indonesian with true Japanese glyphs. Do not include the English concept name inside the product screenshot.
+
+Composition for this alternative: a focused centered question canvas. Center title and actual unit/session context in the main header, return action aligned to the left, progress count right. Thin progress line spans panel beneath. Center the short question-position line around y360, the exact question prompt in a comfortable max720px width below it, and 日本 large at y460. Put the four answers in a clean spacious 2x2 grid, A and B top, C and D bottom, each about360px wide and60px high, centered in an800px content column. Put the wide sky feedback immediately below the grid with its check icon and two lines of text. A fine full-width rule separates the bottom previous/next actions near y920. No rail, sidebar, character reference card or extra mini navigation. Strong quiet hierarchy with the Japanese word as the focal point, a clear continuation of the approved vocabulary Question Spotlight adapted to kanji practice.

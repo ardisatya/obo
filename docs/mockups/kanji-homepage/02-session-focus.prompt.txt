@@ -1,0 +1,26 @@
+Use case: ui-mockup. Create a polished high-fidelity desktop screenshot of the Obo app's KANJI HOMEPAGE, not an individual lesson. One image, 1536x1024 landscape, no browser/device frame, no presentation title, no annotations or concept numbering inside product UI.
+
+Reference image 1 is the real implemented vocabulary Session Focus homepage: inherit its precise application identity, floating toolbar, whitespace and component language, NOT its vocabulary count, session count, selected track or progress. Reference image 2 is the implemented Kanji Reading Workspace lesson: inherit its Kanji typography, mint/sky visual language and calm teaching style, NOT its lesson navigation or stroke-player controls. The homepage must lead into that existing lesson. Both images are style references, neither is an edit target.
+
+Use the approved Airy Focus tokens: canvas #F3F5F7, surface white, ink/charcoal action #202124, muted #5F6873, border #E3E8EC, mint #D9F8EB with green #246B52, sky #DDEEFF. Plus Jakarta Sans for UI/Indonesian, Noto Serif JP for Japanese. Large quiet white surface radius32, toolbar radius24, action pills44px tall, small elements radius14. Soft pale-sky field upper left and mint lower right behind main surface. Shadows only subtle. Restrained type: page heading32px, section heading24px, body14–16px, selected character64px max, examples26px. Crisp readable text, true Japanese glyphs. No extra ornamental illustrations, generic dashboards, hero metrics or gamification.
+
+Common chrome, identical for every option: white floating toolbar x44 y30 width1448 height76; obo left; centered Perpustakaan / Learn / Hafalan icon-label pills, Learn active; green dot 'Buku & kamus lokal', moon icon, gear right. Perpustakaan is direct navigation with NO chevron/dropdown. Track pills centered below toolbar: Grammar / Kosakata / Kanji, Kanji mint active. Main white rounded panel about x60 y198 width1416, ends near y990. Everything is visible and unclipped in the frame with practical airy spacing.
+
+Same actual content and fresh-profile state for all options:
+Title 'Kanji Jepang'. Subtitle '20 unit N5 · 100 kanji dalam inventaris'.
+Progress line '0 dari 5 kanji tersedia selesai dipelajari', followed by a thin empty gray progress track (zero green fill). Zero is an illustrative fresh-profile state, not a score or a lock.
+Selected 'Unit 01 · Perkenalan dan identitas'.
+Only one reviewed learning session: 'Sesi 1', '5 kanji · 10 soal', status 'Belum dimulai'. Never invent multiple sessions in this unit.
+Five real characters in source order and their exact meanings/stroke counts:
+日 — hari; matahari — 4 goresan
+本 — buku; asal — 5 goresan
+人 — orang — 2 goresan
+名 — nama — 6 goresan
+学 — belajar; studi — 8 goresan
+日 is the mint-selected PREVIEW character; all are unstudied. Selection only previews; no completed badges/checkmarks.
+Selected preview content: 日, 'hari; matahari', '4 goresan', small reference row 'On ニチ・ジツ   Kun ひ・か'. Context word 日本, reading にほん, sentence 日本から来ました。, translation 'Saya berasal dari Jepang.'. Preserve exact pairing and text. Render no literal annotation brackets, no romaji. A small note 'Animasi goresan tersedia di materi.' signals the existing lesson feature; do not embed a second stroke player into this homepage.
+Exactly one charcoal primary action 'Mulai Sesi 1 →', opening the learning session. Secondary outlined 'Lihat daftar kanji' keeps the existing unit-item list reachable, including its explicit import flow. No practice button or mark-studied button on this homepage.
+All 20 units remain reachable. Units 02–20 are readable source-English REFERENCES, not locked/unavailable Indonesian courses. Quiet note 'Unit 02–20: referensi sumber (Inggris)'. Example real unit titles if visible: '02 Benda dan kepemilikan', '03 Angka, waktu, dan kalender', '04 Rutinitas sehari-hari', '05 Arah dan transportasi', '06 Keluarga dan orang'. Do not invent unit titles, streaks, scores, time estimates, learning claims, extra AI/audio or progress.
+Proposed layout for this particular alternative:
+Use an open two-column session workspace, about55% left and45% right, with one quiet vertical divider. Top header/progress and full-width native unit-selector row as in approved vocabulary homepage. Left section heading 'Belajar dalam satu sesi', one-line Sesi1 / 5kanji / 10soal / Belum dimulai, then FIVE clear full-width compact character rows. Each row has a Japanese character on left, exact meaning in middle, stroke count right, small preview arrow. 日 row mint-selected; others open white separated by fine rules. Secondary Lihat daftar kanji under list. Right preview heading 'Pratinjau kanji', centered 日, meaning, 4goresan, small On/Kun reference line. Beneath, 日本 with にほん and a restrained sky example block containing Japanese sentence and translation. Small animation-in-material note. Full-width charcoal Mulai Sesi1 at bottom of preview. Balance the open list and preview; do not duplicate five character pills above the large character. Closest to the approved Session Focus vocabulary homepage while adapted to one five-kanji session.
+

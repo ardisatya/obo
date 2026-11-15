@@ -1,0 +1,13 @@
+# Kanji Reading Workspace
+
+The user selected docs/mockups/kanji-lesson/02-reading-workspace.png and requested implementation with animated stroke order. This selection authorizes the layout and the session-end flow shown in the proposal. Implement inline in the existing workspace; no Git repository exists.
+
+Use the existing floating toolbar and Learn tabs. A shared lesson header contains return, actual unit title and explicit Hafalan import. Session entry shows five keyboard-accessible character pills and the real position. The desktop body has a mint character/reading panel at left and open word/sentence/translation rows at right. Compact windows stack naturally. Keep authored usage, reading reveal, real scores/completion, English reference states and offline fonts. No new shared primitive tokens.
+
+Stroke animation is a builder choice: locally bundled, pinned KanjiVG ordered vector paths for all 100 inventory characters. Preserve source SVGs, license and provenance. No network request during learning. Animate one stroke at a time only on explicit play, with pause/resume, replay and previous/next stroke controls, visible stroke position and attribution. Pause on track/Settings/page visibility changes. Reduced motion uses discrete stroke steps without drawing motion. Unknown data gets an honest unavailable state. Animation never marks study or imports cards.
+
+Session Previous/Next persists position only; the final character replaces Next with Latihan sesi. Starting/resuming existing Kanji practice records study through markRead, like vocabulary, while both saved questions per item remain required. Keep backend grading, immutable snapshots, historical individual attempts and FSRS unchanged. Individual entries omit fabricated session controls and can return to their unit to enter its session. Source-reference entries retain their actual reading and no study/import/practice actions.
+
+Alternatives considered: retain the existing single-column material (does not implement the selected comp); animate font outlines (cannot establish authentic stroke order); use remote animation assets (breaks offline use). The selected two-column comp plus bundled KanjiVG paths satisfies both the design and new animation request.
+
+Verification covers ordered inventory asset coverage, real playback/step/pause/reset behavior, focus, state isolation and reduced motion; completion, restart, reference-only access and explicit imports; desktop/light and compact/dark visual evidence. Run npm test, npm run build and npm run test:e2e, reporting existing editorial/content blockers without editing unrelated curriculum.

@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "date": "2026-11-10",
+  "concept": "Study Workspace",
+  "images": ["03-study-workspace-decks.png", "03-study-workspace-srs.png"],
+  "promptSet": "prompts.json",
+  "userApproval": "Aku lebih suka yang nomor 3. Terapkan page deck dan srs seperti yang ada di mockup studdy workspace",
+  "scope": "Deck and review composition, preserving existing Airy Focus fonts, actual data and FSRS behavior."
+}

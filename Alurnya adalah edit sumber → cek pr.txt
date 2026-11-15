@@ -1,0 +1,46 @@
+Alurnya adalah edit sumber → cek preview → review materi → build installer.
+
+1. Edit berkas materi yang sesuai.
+
+   | ID grammar | Berkas dalam content/learn/n5/ |
+   |---|---|
+   | G001–G046 | u01-u07.mjs dan u01-u07-guides.mjs |
+   | G047–G095 | u08-u14.mjs dan u08-u14-guides.mjs |
+   | G096–G132 | u15-u20.mjs dan u15-u20-guides.mjs |
+
+   Berkas -guides.mjs berisi penjelasan tujuh bagian, contoh, ringkasan, serta feedback setiap opsi. Berkas tanpa -guides berisi materi dasar dan soal.
+
+   Pertahankan ID grammar/soal. Tulis bacaan Jepang seperti 学生[がくせい] atau 買[か]い物[もの]. resources/learn/n5.json merupakan hasil kompilasi.
+2. Lihat hasilnya secara lokal.
+
+   Jalankan dari PowerShell:
+
+   cd E:\Project\Obo
+npm run learn:check
+npm start
+
+   Tutup lalu jalankan ulang npm start setelah mengedit. Preview ini bisa memakai materi draft tanpa memperbarui persetujuan editorial. Aplikasi yang sudah diinstal tetap memakai materi dalam installernya.
+3. Selesaikan review editorial sebelum rilis.
+
+   Perubahan konten membuat persetujuan lama tidak berlaku untuk rentang tersebut. Reviewer independen perlu memeriksa perubahan dan memperbarui laporan review-uXX-uYY.md, termasuk hash sumber akhirnya.
+
+   record-learn-review.mjs hanya mencatat review yang sudah dilakukan; skrip tersebut tidak memeriksa kebenaran bahasa secara otomatis.
+4. Setelah review selesai, buat rilis berikutnya.
+
+   npm version patch --no-git-tag-version
+node scripts/record-learn-review.mjs
+node scripts/create-learn-display-readings.mjs
+
+npm run build
+npm test
+npm run test:e2e
+npm run dist
+
+node scripts/verify-learn-package.mjs
+node scripts/verify-page-loop.mjs
+
+   Jalankan berurutan dan lanjutkan setelah setiap perintah berhasil. Dari versi sekarang, installer berikutnya menjadi release/Obo Setup 1.4.2.exe.
+
+Versi materi terpisah dari versi aplikasi. Jika versi materi dinaikkan, sesuaikan LEARN_CONTENT_VERSION di scripts/learn-content.mjs, laporan review, dan tes yang memeriksa versi tersebut.
+
+Panduan lengkap: authoring grammar (docs/learn-guided-authoring.md) dan alur kompilasi materi (docs/learn-content.md)

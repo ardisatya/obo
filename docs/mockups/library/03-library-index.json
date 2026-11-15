@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "date": "2026-11-10",
+  "image": "03-library-index.png",
+  "promptSet": "prompts.json",
+  "concept": "03-library-index",
+  "userApproval": "Aku lebih suka yang nomor 3. Terapkan page library seperti yang ada di mockup library index",
+  "scope": "Library composition within existing Airy Focus. Covers and metadata remain actual EPUB content."
+}

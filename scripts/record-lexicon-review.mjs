@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {LEXICON_VERSION} from './lexicon-content.mjs';
+import {readInventory} from './read-learn-inventory.mjs';
+import {authoredFiles} from '../content/learn/lexicon/index.mjs';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const digest=createHash('sha256');for(const file of authoredFiles)digest.update(await readFile(file));
+const sourceSha256=(await readInventory('resources/syllabus/JLPT_N5_Canonical_Content_Inventory_v1_0.xlsx')).source.sha256,contentSha256=digest.digest('hex'),reportFile='review-u01-u20.md',report=await readFile('content/learn/lexicon/'+reportFile,'utf8');
+if(!report.includes('**approved**')||!report.includes('Lexicon'+LEXICON_VERSION)||!report.includes('Range SHA-256: '+contentSha256)||!report.includes('Source SHA-256: '+sourceSha256))throw Error('Diperlukan review independen atas sumber Kosakata/Kanji yang tepat.');
+await writeFile('content/learn/lexicon/editorial-review.json',JSON.stringify({status:'approved',reviewerType:'independent-agent',nativeHumanReviewed:false,version:LEXICON_VERSION,reviewedAt:new Date().toISOString().slice(0,10),contentSha256,sourceSha256,reportFile,reportSha256:hash(report)},null,2)+'\n');
+console.log('Recorded actual independent Kosakata/Kanji editorial review.');

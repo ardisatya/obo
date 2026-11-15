@@ -1,0 +1,22 @@
+/* Verb Forms reference: stem + desire + politeness, with two formation tables. */
+.lesson-verb-meaning .lesson-concept-definition{font-size:var(--text-lg);line-height:1.9;margin:0 0 var(--space-5);}
+.grammar-concept.grammar-concept-verb{padding:var(--space-4);background:color-mix(in srgb,var(--mint) 15%,var(--surface));border:1px solid var(--border);}
+.verb-meaning-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);}
+.verb-meaning-part{position:relative;min-width:0;padding:var(--space-4);border-radius:var(--radius-control);background:var(--sky);text-align:center;}
+.verb-meaning-part:nth-child(2){background:var(--mint);}
+.verb-meaning-part:nth-child(3){background:var(--sand);}
+.verb-meaning-plus{position:absolute;right:100%;top:50%;width:var(--space-6);text-align:center;transform:translateY(-50%);font-size:var(--text-lg);color:var(--muted);}
+.grammar-concept-verb .verb-meaning-part .grammar-concept-form{font-size:var(--text-heading);line-height:1.5;padding:0;margin:0 0 var(--space-1);background:transparent;color:var(--ink);}
+.grammar-concept-verb .grammar-concept-form .learn-japanese{font-weight:700;}
+.verb-meaning-part h3{font-size:var(--text-xs);line-height:1.7;font-weight:700;}
+.verb-meaning-part .verb-part-note{font-size:var(--text-sm);line-height:1.9;color:var(--muted);margin-top:var(--space-2);max-width:none;}
+.grammar-concept-verb figcaption{border:0;padding:0;margin-top:var(--space-4);text-align:center;font-size:var(--text-sm);line-height:1.9;color:var(--muted);}
+.verb-group-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--text-base);margin:var(--space-5) 0;line-height:1.9;}
+.verb-group-table :is(th,td){text-align:left;vertical-align:top;padding:var(--space-3);border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
+.verb-group-table thead{font-size:var(--text-sm);color:var(--muted);text-transform:uppercase;}
+.verb-group-table thead th{font-weight:500;}
+.verb-group-table th:first-child{width:24%;}
+.verb-group-table th:nth-child(2){width:25%;}
+.verb-group-table th:nth-child(3){width:21%;}
+@media(max-width:850px){.verb-meaning-part{padding:var(--space-3);}.verb-group-table :is(th,td){padding:var(--space-3) var(--space-2);}}
+@media(max-width:600px){.verb-meaning-parts{grid-template-columns:1fr;gap:var(--space-6);}.verb-meaning-plus{right:50%;top:0;transform:translate(50%,-100%);height:var(--space-6);}}

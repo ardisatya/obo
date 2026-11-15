@@ -1,0 +1,1 @@
+﻿import g from './content/learn/n5/u01-u07-guides.mjs'; for(let i=1;i<=46;i++){let id='G'+String(i).padStart(3,'0'),t=g[id].teaching;console.log(id, JSON.stringify({meaning:t.meaning,examples:t.examples, mistakes:t.mistakes,contrast:t.contrast,production:t.production}));}

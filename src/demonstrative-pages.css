@@ -1,0 +1,43 @@
+/* Reference-only teaching panels: shared fonts, colors, shapes and spacing. */
+.guided-lesson[data-reference-pages] .guided-layout{grid-template-columns:calc(var(--space-10)*4 + var(--space-8)) minmax(0,1fr);}
+.guided-lesson[data-reference-pages] .guided-main{display:contents;}
+.guided-lesson[data-reference-pages] .guided-main>.lesson-section{grid-column:2;}
+.guided-lesson[data-reference-pages] .lesson-section-nav{grid-column:1/-1;margin-top:var(--space-3);}
+.demonstrative-panel .lesson-formula{border-radius:var(--radius-control);}
+.demonstrative-panel .lesson-formula .lesson-ja{font-size:var(--text-lg);font-weight:700;}
+.demonstrative-formation-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:var(--text-base);margin:var(--space-5) 0;line-height:1.9;}
+.demonstrative-formation-table :is(th,td){text-align:left;vertical-align:top;padding:var(--space-3);border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
+.demonstrative-formation-table thead{font-size:var(--text-sm);color:var(--muted);text-transform:uppercase;}
+.demonstrative-formation-table thead th{font-weight:500;}
+.demonstrative-formation-table th:first-child{width:23%;}
+.demonstrative-formation-table th:nth-child(2){width:32%;}
+.demonstrative-panel .demonstrative-note{padding:var(--space-4) var(--space-5);background:var(--sand);color:var(--ink);border-radius:var(--radius-control);font-size:var(--text-base);line-height:1.9;max-width:none;}
+.demonstrative-examples{display:grid;gap:var(--space-4);}
+.demonstrative-example{padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-control);min-width:0;}
+.demonstrative-example>.lesson-context-label{font-size:var(--text-xs);font-weight:700;margin-bottom:var(--space-3);}
+.demonstrative-quotation{padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-control);background:color-mix(in srgb,var(--mint) 15%,var(--surface));min-width:0;}
+.demonstrative-quotation .lesson-ja{font-size:var(--text-lg);line-height:2;max-width:none;}
+.demonstrative-quotation .lesson-translation{font-size:var(--text-sm);line-height:1.8;color:var(--muted);margin-top:var(--space-1);max-width:none;}
+.demonstrative-dialogue .demonstrative-quotation{width:88%;}
+.demonstrative-dialogue .demonstrative-quotation+.demonstrative-quotation{margin:var(--space-2) 0 0 auto;background:var(--mint);border-color:var(--mint);}
+.demonstrative-dialogue>.demonstrative-note{margin-top:var(--space-3);font-size:var(--text-sm);}
+.demonstrative-numbered{list-style:none;counter-reset:demonstrative-step;padding:0;margin:0 0 var(--space-6);}
+.demonstrative-numbered li{counter-increment:demonstrative-step;display:grid;grid-template-columns:var(--space-6) minmax(0,1fr);gap:var(--space-3);align-items:start;padding:var(--space-3) 0;border-bottom:1px dashed var(--border);}
+.demonstrative-numbered li::before{content:counter(demonstrative-step);display:grid;place-items:center;min-height:var(--space-6);background:var(--mint);color:var(--mint-ink);border-radius:var(--radius-pill);font-size:var(--text-sm);font-weight:700;}
+.demonstrative-numbered li>p{font-size:var(--text-base);line-height:1.9;max-width:none;}
+.demonstrative-boundary h3,.demonstrative-corrections h3,.demonstrative-production h3{font-size:var(--text-lg);font-weight:700;margin-bottom:var(--space-3);}
+.demonstrative-boundary .lesson-borderline{background:var(--sand);margin:0;}
+.demonstrative-comparison-table thead{background:transparent;color:var(--muted);font-size:var(--text-sm);}
+.demonstrative-comparison-table thead th{font-weight:500;}
+.demonstrative-comparison-table th:first-child{width:18%;}
+.demonstrative-corrections{margin-top:var(--space-6);}
+.demonstrative-panel .reference-comparison-note{font-size:var(--text-base);line-height:1.9;margin-top:var(--space-4);max-width:none;}
+.demonstrative-correction{padding:var(--space-4);background:var(--danger-soft);border-radius:var(--radius-control);margin-bottom:var(--space-4);font-size:var(--text-base);line-height:1.9;}
+.demonstrative-correction p{max-width:none;}
+.demonstrative-correction del,.demonstrative-correction p+p{color:var(--danger);}
+.demonstrative-correction del{font-weight:600;}
+.demonstrative-correction strong{color:var(--mint-ink);}
+.demonstrative-production>p{font-size:var(--text-base);line-height:1.9;}
+.demonstrative-production .demonstrative-writing{margin-top:var(--space-4);border:1px dashed var(--border);padding:var(--space-4);border-radius:var(--radius-control);}
+.demonstrative-panel .lesson-practice-start>p{font-size:var(--text-base);line-height:1.9;}
+@media(max-width:850px){.guided-lesson[data-reference-pages] .guided-layout{grid-template-columns:1fr;}.guided-lesson[data-reference-pages] .guided-main>.lesson-section{grid-column:1;}.demonstrative-formation-table :is(th,td){padding:var(--space-3) var(--space-2);}.demonstrative-formation-table th:first-child{width:24%;}.demonstrative-example{padding:var(--space-3);}.demonstrative-dialogue .demonstrative-quotation{width:94%;}}

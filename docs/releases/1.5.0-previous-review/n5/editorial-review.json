@@ -1,0 +1,23 @@
+{
+  "status": "approved",
+  "reviewerType": "independent-agent",
+  "reviewedAt": "2026-11-13",
+  "nativeHumanReviewed": false,
+  "contentVersion": "1.1.1",
+  "contentSha256": "84c31d9254a93af4bc1ebd679094ccae07907b85ff770e8d8528e3f2eafc3394",
+  "sourceSha256": "969d2f7fa73f6744c4f08f89199682a4f764a76b4a55329157aec97cc8a089a1",
+  "reports": [
+    {
+      "file": "review-u01-u07.md",
+      "sha256": "6398553002167bb2dbbbd530c494e2511e8a4b2c266cc8cbf4bd7bd8a9f4cb84"
+    },
+    {
+      "file": "review-u08-u14.md",
+      "sha256": "1a1e752913dff6d84e9cdfae9ad0732bdfa2e88788a32510bc7b178a582f7ad3"
+    },
+    {
+      "file": "review-u15-u20.md",
+      "sha256": "c2c24cd598cb397a552b5b90f9c9bb66ea399fd6bf94e35188cb4abfb84fed64"
+    }
+  ]
+}

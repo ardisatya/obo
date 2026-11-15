@@ -1,0 +1,66 @@
+/* Focus Switch extends Airy Focus; every color is a shared semantic token. */
+.workspace-toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); gap:var(--space-5); }
+.workspace-brand-group { display:flex; align-items:center; gap:var(--space-5); min-width:0; }
+.workspace-brand-group .brand-button { flex-shrink:0; }
+.workspace-brand-group .toolbar-book { overflow:hidden; }
+.workspace-brand-group .book-mark { flex-shrink:0; }
+.workspace-toolbar .workspace-actions { justify-self:end; }
+.workspace-navigation.focus-switch-tabs { gap:4px; padding:4px; background:var(--surface-subtle); border-radius:var(--radius-pill); }
+.library-destination { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:44px; padding:10px 22px; font-size:var(--text-sm); font-weight:600; border-radius:var(--radius-pill); white-space:nowrap; }
+.focus-switch-tabs .study-nav { justify-content:center; min-width:140px; color:var(--ink); padding-inline:22px; }
+.focus-switch-tabs .active { background:var(--surface); color:var(--ink); box-shadow:var(--shadow-surface); }
+.library-destination:hover:not(:disabled),.focus-switch-tabs .study-nav:hover:not(:disabled) { background:color-mix(in srgb,var(--mint) 55%,transparent); }
+.focus-landing { flex:1; min-height:0; overflow:auto; text-align:center; }
+.focus-landing-content { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100%; padding:32px 24px; }
+.focus-book-mark { display:grid; place-items:center; width:104px; height:104px; border-radius:50%; color:var(--mint-ink); background:var(--mint); margin-bottom:22px; }
+.focus-landing h1 { font-size:clamp(36px,3.5vw,54px); line-height:1.08; letter-spacing:-.035em; font-weight:800; text-wrap:balance; }
+.focus-landing-intro { color:var(--muted); font-size:16px; line-height:1.75; margin:20px 0 28px; max-width:74ch; }
+.focus-dropzone { display:flex; flex-direction:column; align-items:center; gap:14px; width:min(100%,720px); padding:28px; border-radius:var(--radius-panel); background:var(--surface); outline:1px dashed var(--scroll-thumb); outline-offset:-12px; box-shadow:var(--shadow-surface); }
+.focus-dropzone > svg { color:var(--mint-ink); }
+.focus-dropzone h2 { font-size:23px; line-height:1.4; letter-spacing:-.025em; }
+.focus-dropzone .primary-button { min-width:236px; justify-content:center; }
+.focus-dropzone > p { font-size:var(--text-sm); line-height:1.7; color:var(--muted); }
+.focus-sample-link { margin-top:16px; color:var(--mint-ink); text-decoration:underline; text-underline-offset:4px; font-weight:600; }
+.import-book-dialog { width:580px; }
+.import-book-body { min-height:0; overflow:auto; padding:4px 6px; }
+.import-book-body > input:focus-visible { outline-offset:2px; }
+.import-intro { color:var(--muted); line-height:1.7; margin-bottom:24px; }
+.import-book-source { display:flex; gap:16px; padding:18px; background:var(--sky); border-radius:var(--radius-control); margin-bottom:26px; color:var(--ink); }
+.import-book-source > svg { flex-shrink:0; margin-top:3px; }
+.import-book-source > div { display:flex; flex-direction:column; gap:5px; min-width:0; overflow-wrap:anywhere; }
+.import-book-source strong { font-family:var(--font-japanese); font-size:18px; font-weight:500; max-height:100px; overflow:auto; }
+.import-book-source span { font-size:var(--text-xs); }
+.import-book-body > label { display:block; font-size:var(--text-sm); font-weight:600; margin-bottom:10px; }
+.import-book-body > input { width:100%; padding:14px 16px; min-height:50px; border:1px solid var(--border); border-radius:var(--radius-control); background:var(--surface-subtle); color:var(--ink); caret-color:var(--focus); font:inherit; }
+.import-book-body > input[aria-invalid="true"] { border-color:var(--danger); }
+.import-name-meta { display:flex; gap:16px; justify-content:space-between; margin-top:9px; font-size:var(--text-xs); line-height:1.6; color:var(--muted); }
+.import-name-meta > span:last-child { flex-shrink:0; font-variant-numeric:tabular-nums; }
+.import-name-feedback { min-height:28px; padding-top:8px; color:var(--danger); font-size:var(--text-xs); line-height:1.6; }
+.import-book-dialog footer { flex-shrink:0; }
+@media(max-width:1280px) {
+  .workspace-brand-group .toolbar-book { display:none; }
+  .workspace-toolbar { gap:12px; }
+  .focus-switch-tabs .study-nav { min-width:115px; padding-inline:18px; }
+  .library-destination { padding-inline:18px; }
+}
+@media(max-width:1050px) {
+  .workspace-toolbar { grid-template-columns:auto minmax(0,1fr) auto; }
+  .workspace-navigation.focus-switch-tabs { justify-self:center; }
+  .workspace-actions .offline-note { display:none; }
+  .focus-switch-tabs .study-nav { min-width:105px; padding-inline:14px; }
+}
+@media(max-width:900px) {
+  /* Keep the existing 72px compact chrome and learning-panel anchor. */
+  .workspace-toolbar { padding-block:10px; }
+}
+@media(max-width:800px),(max-height:760px) {
+  .focus-landing-content { padding:18px 16px; }
+  .focus-book-mark { width:70px; height:70px; margin-bottom:16px; }
+  .focus-book-mark > svg { width:44px; height:44px; }
+  .focus-landing h1 { font-size:38px; }
+  .focus-landing-intro { font-size:14px; margin:16px 0 20px; max-width:58ch; }
+  .focus-dropzone { padding:23px; gap:10px; }
+  .focus-dropzone > svg { width:30px; height:30px; }
+  .focus-dropzone h2 { font-size:20px; }
+  .focus-sample-link { margin-top:10px; }
+}

@@ -1,0 +1,26 @@
+/* Particles focus and boundary models share the reference lesson foundations. */
+.lesson-particle-meaning .lesson-concept-definition{font-size:var(--text-lg);line-height:1.9;margin:0 0 var(--space-5);}
+.grammar-concept.grammar-concept-particles{padding:var(--space-5);background:color-mix(in srgb,var(--mint) 15%,var(--surface));border:1px solid var(--border);}
+.grammar-concept-particles .grammar-concept-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);}
+.grammar-concept-particles .grammar-concept-item{padding:var(--space-4);border:1px dashed var(--border);border-radius:var(--radius-control);background:var(--surface);text-align:center;}
+.grammar-concept-particles .grammar-concept-item:nth-child(2){background:var(--sand);border-color:transparent;border-style:solid;}
+.grammar-concept.grammar-concept-particles[data-kind="focus"] .grammar-concept-item .grammar-concept-form{padding:0;margin:0 0 var(--space-1);background:transparent;color:var(--ink);font-size:var(--text-heading);line-height:1.4;border-radius:0;}
+.grammar-concept-particles .grammar-concept-form .learn-japanese{font-weight:700;}
+.grammar-concept-particles .grammar-concept-item .particle-model-role{font-size:var(--text-xs);line-height:1.7;margin:0;}
+.grammar-concept-particles figcaption{border:0;padding:0;margin-top:var(--space-4);font-size:var(--text-sm);text-align:center;color:var(--muted);}
+.particle-meaning-cases,.particle-boundary-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);}
+.particle-meaning-case,.particle-boundary-case{min-width:0;padding:var(--space-4);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);}
+.particle-meaning-case h3{font-size:var(--text-title);line-height:1.5;}
+.particle-meaning-case h3 .learn-japanese,.particle-boundary-case h4 .learn-japanese{font-weight:700;}
+.particle-meaning-case>p,.particle-boundary-case p{font-size:var(--text-base);line-height:1.9;}
+.particle-context-quote{margin-top:var(--space-5);}
+.particle-context-quote .lesson-ja{font-size:var(--text-lg);line-height:1.9;}
+.particle-context-quote .lesson-translation{font-size:var(--text-sm);line-height:1.8;color:var(--muted);margin-top:var(--space-1);}
+.particle-meaning-note{font-size:var(--text-base);line-height:1.9;margin-top:var(--space-3);}
+.particle-usage .particle-boundary{padding:0;margin:0;background:transparent;border-radius:0;}
+.particle-boundary h3{font-size:var(--text-lg);margin-bottom:var(--space-3);}
+.particle-boundary-case h4{font-size:var(--text-lg);line-height:1.8;margin:0 0 var(--space-2);}
+.particle-boundary .particle-usage-note{font-size:var(--text-base);line-height:1.9;margin-top:var(--space-4);}
+.demonstrative-panel .reference-formation-explanation{font-size:var(--text-base);line-height:1.9;margin:var(--space-4) 0;max-width:none;}
+@media(max-width:850px){.grammar-concept.grammar-concept-particles{padding:var(--space-4);}.grammar-concept-particles .grammar-concept-item,.particle-meaning-case,.particle-boundary-case{padding:var(--space-3);}}
+@media(max-width:650px){.grammar-concept-particles .grammar-concept-items,.particle-meaning-cases,.particle-boundary-cases{grid-template-columns:1fr;}}

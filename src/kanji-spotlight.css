@@ -1,0 +1,11 @@
+/* Kanji Spotlight extends shared practice behavior with the approved Kanji composition. */
+.kanji-spotlight-page>.learn-shell{max-width:none;}
+.kanji-spotlight-page .learn-practice-header h1{font-size:var(--text-heading);}
+.kanji-spotlight-page .question-spotlight-practice>progress{max-width:none;}
+.kanji-spotlight-page .question-spotlight-practice>.learn-question{max-width:none;}
+.kanji-spotlight-page .learn-question>h2{max-width:80ch;font-size:calc(var(--text-lg)*1.25);line-height:1.6;}
+.kanji-spotlight-page .learn-stem{font-size:calc(var(--text-heading)*2);line-height:1.5;}
+.kanji-spotlight-page .learn-options{max-width:888px;margin:0 auto;}
+.kanji-spotlight-page .learn-feedback{max-width:1120px;margin-inline:auto;}
+@media(max-width:1100px){.kanji-spotlight-page .learn-practice-header h1{font-size:var(--text-title);}.kanji-spotlight-page .learn-question>h2{font-size:var(--text-lg);}}
+@media(max-width:850px){.kanji-spotlight-page .learn-stem{font-size:calc(var(--text-heading)*1.5);}}

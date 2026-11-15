@@ -1,0 +1,112 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+#obo-meaning-options .gm-surface{--gm-surface:light-dark(#FFFFFF,#232A32);--gm-subtle:light-dark(#F2F4F6,#2D353E);--gm-ink:light-dark(#202124,#F0F4F7);--gm-muted:light-dark(#5F6873,#B2BEC8);--gm-border:light-dark(#E3E8EC,#3C4650);--gm-mint:light-dark(#D9F8EB,#244C41);--gm-mint-ink:light-dark(#246B52,#BDEFD5);--gm-sky:light-dark(#DDEEFF,#243F54);font-family:'Plus Jakarta Sans','Segoe UI',sans-serif;font-size:14px;line-height:1.85;color:var(--gm-ink);color-scheme:light dark;background:var(--gm-surface);padding:28px;border-radius:32px;min-height:770px}
+#obo-meaning-options .gm-surface *{box-sizing:border-box}
+#obo-meaning-options .gm-surface h1,#obo-meaning-options .gm-surface h2,#obo-meaning-options .gm-surface h3,#obo-meaning-options .gm-surface p{margin:0;color:inherit}
+#obo-meaning-options .gm-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--gm-border);flex-wrap:wrap}
+#obo-meaning-options .gm-header h1{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:24px;font-weight:500;line-height:1.7;letter-spacing:normal}
+#obo-meaning-options .gm-header .gm-meta{color:var(--gm-muted);font-size:12px;margin-top:4px}
+#obo-meaning-options .gm-toggle{display:flex;align-items:center;gap:8px;min-height:44px;font-size:12px;cursor:pointer}
+#obo-meaning-options .gm-toggle input{accent-color:var(--gm-mint-ink);width:16px;height:16px}
+#obo-meaning-options .gm-grid{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;align-items:start}
+#obo-meaning-options .gm-menu{border-right:1px solid var(--gm-border);padding-right:16px}
+#obo-meaning-options .gm-menu h2{font-size:13px;font-weight:700;line-height:1.5;margin-bottom:12px}
+#obo-meaning-options .gm-menu nav{display:flex;flex-direction:column;gap:4px}
+#obo-meaning-options .gm-menu nav span{display:block;font-size:13px;color:var(--gm-muted);line-height:1.6;padding:11px 12px;border-radius:14px}
+#obo-meaning-options .gm-menu nav [aria-current="page"]{background:var(--gm-mint);color:var(--gm-mint-ink);font-weight:600}
+#obo-meaning-options .gm-content{min-width:0}
+#obo-meaning-options .gm-content h2{font-size:24px;line-height:1.4;letter-spacing:-.025em;font-weight:700;margin-bottom:16px}
+#obo-meaning-options .gm-content p{max-width:70ch;overflow-wrap:anywhere}
+#obo-meaning-options .gm-definition{font-size:16px;line-height:1.85}
+#obo-meaning-options .gm-content .gm-context{font-size:13px;line-height:1.85;color:var(--gm-muted);margin:20px 0 10px}
+#obo-meaning-options .gm-example{margin:12px 0 20px;padding:20px 24px;background:var(--gm-sky);border-radius:22px;color:var(--gm-ink)}
+#obo-meaning-options .gm-ja{font-family:'Noto Serif JP','Yu Mincho',serif;font-size:22px;line-height:2.2;font-weight:400;overflow-wrap:anywhere}
+#obo-meaning-options rt{font-size:12px;font-weight:400;user-select:none}
+#obo-meaning-options .gm-no-furigana rt{visibility:hidden}
+#obo-meaning-options .gm-example .gm-translation{margin-top:8px;font-size:14px;line-height:1.85}
+#obo-meaning-options mark{background:var(--gm-mint);color:inherit;padding:0 3px;border-radius:4px}
+#obo-meaning-options .gm-explanation{font-size:14px;line-height:1.95;margin-top:20px}
+#obo-meaning-options .gm-dialogue{background:var(--gm-sky);border-radius:22px;padding:8px 20px;margin:18px 0 22px}
+#obo-meaning-options .gm-utterance{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:18px 0;align-items:start}
+#obo-meaning-options .gm-utterance+.gm-utterance{border-top:1px solid var(--gm-border)}
+#obo-meaning-options .gm-person{font-size:13px;font-weight:600;line-height:2.2;padding-top:5px}
+#obo-meaning-options .gm-utterance .gm-translation{margin-top:7px}
+#obo-meaning-options .gm-purpose-list{margin:22px 0}
+#obo-meaning-options .gm-purpose{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start;padding:18px 0}
+#obo-meaning-options .gm-purpose+.gm-purpose{border-top:1px solid var(--gm-border)}
+#obo-meaning-options .gm-purpose h3{font-size:14px;line-height:1.6;font-weight:700;margin-bottom:6px}
+#obo-meaning-options .gm-purpose .gm-role{font-size:12px;color:var(--gm-muted);line-height:1.8}
+#obo-meaning-options .gm-purpose .gm-example{padding:16px 18px;margin:0}
+#obo-meaning-options .gm-purpose .gm-ja{font-size:20px;line-height:2.2}
+#obo-meaning-options .gm-caption{font-size:12px;color:var(--gm-muted);margin-top:24px;text-align:center;padding-inline:12px}
+#obo-meaning-options .gm-surface ::selection{background:var(--gm-mint);color:var(--gm-ink)}
+#obo-meaning-options .gm-toggle input:focus-visible{outline:2px solid var(--gm-mint-ink);outline-offset:3px}
+@media(max-width:680px){#obo-meaning-options .gm-surface{padding:24px;min-height:970px}#obo-meaning-options .gm-grid{grid-template-columns:1fr;gap:22px}#obo-meaning-options .gm-menu{border-right:0;border-bottom:1px solid var(--gm-border);padding:0 0 16px}#obo-meaning-options .gm-menu nav{flex-direction:row;flex-wrap:wrap;gap:4px}#obo-meaning-options .gm-menu nav span{padding:8px 10px}#obo-meaning-options .gm-purpose{grid-template-columns:1fr;gap:10px}#obo-meaning-options .gm-purpose-label{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}#obo-meaning-options .gm-purpose h3{margin:0}}
+@media(max-width:440px){#obo-meaning-options .gm-surface{padding:22px 18px;min-height:1100px;border-radius:24px}#obo-meaning-options .gm-header{gap:8px;margin-bottom:20px}#obo-meaning-options .gm-header h1{font-size:22px}#obo-meaning-options .gm-toggle{min-height:40px}#obo-meaning-options .gm-example{padding:18px}#obo-meaning-options .gm-ja{font-size:20px}#obo-meaning-options .gm-dialogue{padding:4px 16px}#obo-meaning-options .gm-utterance{grid-template-columns:1fr;gap:0}#obo-meaning-options .gm-person{padding:0}#obo-meaning-options .gm-definition{font-size:14px}}
+</style>
+<div id="obo-meaning-options">
+ <div class="viz-carousel viz-dotted-background" aria-label="Tiga penyajian section Makna" data-previous-label="Sebelumnya" data-next-label="Berikutnya">
+  <section data-variant="Meaning First" aria-label="Meaning First">
+   <div class="gm-surface" data-meaning="first">
+    <header class="gm-header"><div><h1 lang="ja">〜てください</h1><p class="gm-meta">N5 · Permintaan dan instruksi</p></div><label class="gm-toggle"><input type="checkbox" checked>Furigana</label></header>
+    <div class="gm-grid">
+     <aside class="gm-menu"><h2>Isi materi</h2><nav aria-label="Isi materi"><span aria-current="page">Makna</span><span>Pola</span><span>Contoh</span><span>Penggunaan</span><span>Perbandingan</span><span>Latihan</span><span>Ringkasan</span></nav></aside>
+     <article class="gm-content" aria-label="Makna Meaning First">
+      <h2>Makna</h2>
+      <p class="gm-definition">〜てください digunakan untuk <strong>meminta seseorang melakukan sesuatu</strong>, termasuk ketika memberi instruksi.</p>
+      <p class="gm-context">Kamu akan berangkat bersama teman, tetapi kamu belum siap.</p>
+      <div class="gm-example"><p class="gm-ja" lang="ja">ちょっと<mark><ruby>待<rt>ま</rt></ruby>ってください</mark>。</p><p class="gm-translation">Tolong tunggu sebentar.</p></div>
+      <p class="gm-explanation">Ucapan ini ditujukan kepada temanmu: <strong>ia diminta menunggu sebentar.</strong></p>
+     </article>
+    </div>
+   </div>
+   <p class="gm-caption">Meaning First · penjelasan singkat, satu contoh, lalu pemaknaan contoh</p>
+  </section>
+  <section data-variant="Context Dialogue" aria-label="Context Dialogue" hidden>
+   <div class="gm-surface" data-meaning="dialogue">
+    <header class="gm-header"><div><h1 lang="ja">〜てください</h1><p class="gm-meta">N5 · Permintaan dan instruksi</p></div><label class="gm-toggle"><input type="checkbox" checked>Furigana</label></header>
+    <div class="gm-grid">
+     <aside class="gm-menu"><h2>Isi materi</h2><nav aria-label="Isi materi"><span aria-current="page">Makna</span><span>Pola</span><span>Contoh</span><span>Penggunaan</span><span>Perbandingan</span><span>Latihan</span><span>Ringkasan</span></nav></aside>
+     <article class="gm-content" aria-label="Makna Context Dialogue">
+      <h2>Makna</h2>
+      <p>Rina dan Dika akan berangkat bersama, tetapi Dika belum siap.</p>
+      <div class="gm-dialogue">
+       <div class="gm-utterance"><span class="gm-person">Rina</span><div><p class="gm-ja" lang="ja"><ruby>行<rt>い</rt></ruby>きましょう。</p><p class="gm-translation">Ayo berangkat.</p></div></div>
+       <div class="gm-utterance"><span class="gm-person">Dika</span><div><p class="gm-ja" lang="ja">ちょっと<mark><ruby>待<rt>ま</rt></ruby>ってください</mark>。</p><p class="gm-translation">Tolong tunggu sebentar.</p></div></div>
+      </div>
+      <p class="gm-explanation"><strong>Dika meminta Rina menunggu sebentar.</strong> Melalui 〜てください, pembicara meminta lawan bicaranya melakukan sesuatu. Ungkapan ini dapat digunakan dalam permintaan maupun instruksi.</p>
+     </article>
+    </div>
+   </div>
+   <p class="gm-caption">Context Dialogue · situasi dan percakapan memperjelas siapa meminta siapa melakukan apa</p>
+  </section>
+  <section data-variant="Meaning Pair" aria-label="Meaning Pair" hidden>
+   <div class="gm-surface" data-meaning="pair">
+    <header class="gm-header"><div><h1 lang="ja">〜てください</h1><p class="gm-meta">N5 · Permintaan dan instruksi</p></div><label class="gm-toggle"><input type="checkbox" checked>Furigana</label></header>
+    <div class="gm-grid">
+     <aside class="gm-menu"><h2>Isi materi</h2><nav aria-label="Isi materi"><span aria-current="page">Makna</span><span>Pola</span><span>Contoh</span><span>Penggunaan</span><span>Perbandingan</span><span>Latihan</span><span>Ringkasan</span></nav></aside>
+     <article class="gm-content" aria-label="Makna Meaning Pair">
+      <h2>Makna</h2>
+      <p class="gm-definition">〜てください meminta orang lain melakukan sesuatu. Makna ini dapat muncul sebagai <strong>permintaan atau instruksi.</strong></p>
+      <div class="gm-purpose-list">
+       <section class="gm-purpose"><div class="gm-purpose-label"><h3>Permintaan</h3><p class="gm-role">Kepada teman yang hendak berangkat</p></div><div class="gm-example"><p class="gm-ja" lang="ja">ちょっと<mark><ruby>待<rt>ま</rt></ruby>ってください</mark>。</p><p class="gm-translation">Tolong tunggu sebentar.</p></div></section>
+       <section class="gm-purpose"><div class="gm-purpose-label"><h3>Instruksi</h3><p class="gm-role">Petunjuk pada formulir</p></div><div class="gm-example"><p class="gm-ja" lang="ja"><ruby>名前<rt>なまえ</rt></ruby>を<mark><ruby>書<rt>か</rt></ruby>いてください</mark>。</p><p class="gm-translation">Tulislah nama Anda.</p></div></section>
+      </div>
+      <p class="gm-explanation">Dalam kedua contoh, <strong>orang yang menerima pesan diminta melakukan suatu tindakan</strong>: menunggu atau menulis nama.</p>
+     </article>
+    </div>
+   </div>
+   <p class="gm-caption">Meaning Pair · dua penggunaan memperjelas satu makna dasar</p>
+  </section>
+ </div>
+</div>
+<script>
+(()=>{
+ const root=document.getElementById('obo-meaning-options');
+ const state={first:true,dialogue:true,pair:true};
+ function apply(saved){if(!saved||typeof saved!=='object')return;for(const surface of root.querySelectorAll('[data-meaning]')){const key=surface.dataset.meaning;if(typeof saved[key]==='boolean')state[key]=saved[key];surface.querySelector('input').checked=state[key];surface.classList.toggle('gm-no-furigana',!state[key]);}}
+ root.querySelectorAll('.gm-toggle input').forEach(input=>input.addEventListener('change',()=>{const surface=input.closest('[data-meaning]');state[surface.dataset.meaning]=input.checked;surface.classList.toggle('gm-no-furigana',!input.checked);globalThis.openai?.setWidgetState?.({modelContent:{grammarMeaning:{section:'Makna',furigana:state}},privateContent:{grammarMeaning:state}})?.catch(()=>{});}));
+ apply(globalThis.openai?.widgetState?.privateContent?.grammarMeaning);
+ globalThis.addEventListener('openai:set_globals',event=>apply(event.detail?.globals?.widgetState?.privateContent?.grammarMeaning));
+})();
+</script>

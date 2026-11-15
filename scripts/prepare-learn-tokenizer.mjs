@@ -1,0 +1,10 @@
+import {mkdir,readdir,copyFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import path from 'node:path';
+const target='public/learn-tokenizer';await mkdir(target,{recursive:true});
+for(const file of await readdir('node_modules/kuromoji/dict'))if(file.endsWith('.dat.gz'))await copyFile('node_modules/kuromoji/dict/'+file,target+'/'+file);
+await copyFile('node_modules/kuromoji/LICENSE-2.0.txt',target+'/KUROMOJI-LICENSE.txt');
+await copyFile('node_modules/kuromoji/NOTICE.md',target+'/KUROMOJI-IPADIC-NOTICE.md');
+const require=createRequire(import.meta.url),fromKuromoji=createRequire(require.resolve('kuromoji/package.json'));
+for(const [name,file]of [['async','LICENSE'],['doublearray','LICENSE.txt'],['zlibjs','LICENSE']])await copyFile(path.join(path.dirname(fromKuromoji.resolve(name+'/package.json')),file),target+'/'+name+'-LICENSE.txt');
+console.log('Prepared offline Japanese word dictionary and notices.');

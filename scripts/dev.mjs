@@ -1,0 +1,11 @@
+import { spawn } from 'node:child_process';
+import { createServer } from 'vite';
+import electron from 'electron';
+import {buildLearnPreview} from './build-learn-preview.mjs';
+await import('./prepare-learn-tokenizer.mjs');
+await buildLearnPreview();
+await import('./build-electron.mjs');
+const server = await createServer();
+await server.listen();
+const child = spawn(electron, ['.'], { stdio: 'inherit', env: { ...process.env, OBO_DEV_URL: 'http://127.0.0.1:5173', OBO_LEARN_PREVIEW: '1' } });
+child.on('exit', async code => { await server.close(); process.exit(code ?? 0); });

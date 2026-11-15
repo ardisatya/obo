@@ -1,0 +1,3 @@
+# Approved visual direction
+
+Reference: approved Obo mockup in conversation. Calm editorial reader, warm ivory #f8f6f0, ink #292d25, muted moss #496332, thin neutral separators, generous reading whitespace. Noto Serif JP for Japanese reading, system sans for controls, Georgia for editorial headings. Dark mode uses charcoal #20231f and ivory text. Default reading text 22px, line height 2, width 34em. Small controls 13px minimum, focus outlines visible, reduced motion respected. Sidebar 236px, explanation panel 360px, both collapsible. Under 1100px the explanation panel overlays the reader; under 800px navigation is a drawer. No decorative hero or invented statistics.

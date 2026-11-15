@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-13T09:59:54+00:00",
+  "title": "Design System: Obo - Airy Focus",
+  "extensions": {
+    "brandAssets": {
+      "pageLoop": {
+        "approvedSource": "docs/mockups/app-icons/01-page-loop.png",
+        "master": "assets/branding/page-loop-master.png",
+        "windowsIcon": "resources/obo.ico",
+        "favicon": "public/obo.png",
+        "windowsSizes": [
+          16,
+          20,
+          24,
+          32,
+          40,
+          48,
+          64,
+          96,
+          128,
+          256
+        ],
+        "exportCommand": "npm run icon:export",
+        "usage": "Windows executable, BrowserWindow/taskbar, shortcuts, NSIS installer/uninstaller and favicon; preserve obo text wordmark and semantic tokens."
+      }
+    },
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface"
+      },
+      "surface-subtle": {
+        "role": "neutral",
+        "displayName": "Surface Subtle"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted"
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border"
+      },
+      "mint": {
+        "role": "primary",
+        "displayName": "Mint"
+      },
+      "mint-ink": {
+        "role": "primary",
+        "displayName": "Mint Ink"
+      },
+      "sky": {
+        "role": "secondary",
+        "displayName": "Sky"
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus"
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action"
+      },
+      "action-ink": {
+        "role": "primary",
+        "displayName": "Action Ink"
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action Hover"
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger"
+      },
+      "danger-soft": {
+        "role": "secondary",
+        "displayName": "Danger Soft"
+      },
+      "scrim": {
+        "role": "neutral",
+        "displayName": "Scrim"
+      },
+      "scroll-thumb": {
+        "role": "neutral",
+        "displayName": "Scroll Thumb"
+      },
+      "reader-bg": {
+        "role": "neutral",
+        "displayName": "Reader Bg"
+      },
+      "reader-ink": {
+        "role": "neutral",
+        "displayName": "Reader Ink"
+      },
+      "reader-selection": {
+        "role": "neutral",
+        "displayName": "Reader Selection"
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Dark Canvas"
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Surface"
+      },
+      "dark-surface-subtle": {
+        "role": "neutral",
+        "displayName": "Dark Surface Subtle"
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Ink"
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted"
+      },
+      "dark-border": {
+        "role": "neutral",
+        "displayName": "Dark Border"
+      },
+      "dark-mint": {
+        "role": "primary",
+        "displayName": "Dark Mint"
+      },
+      "dark-mint-ink": {
+        "role": "primary",
+        "displayName": "Dark Mint Ink"
+      },
+      "dark-sky": {
+        "role": "secondary",
+        "displayName": "Dark Sky"
+      },
+      "dark-focus": {
+        "role": "primary",
+        "displayName": "Dark Focus"
+      },
+      "dark-action": {
+        "role": "primary",
+        "displayName": "Dark Action"
+      },
+      "dark-action-ink": {
+        "role": "primary",
+        "displayName": "Dark Action Ink"
+      },
+      "dark-action-hover": {
+        "role": "primary",
+        "displayName": "Dark Action Hover"
+      },
+      "dark-danger": {
+        "role": "secondary",
+        "displayName": "Dark Danger"
+      },
+      "dark-danger-soft": {
+        "role": "secondary",
+        "displayName": "Dark Danger Soft"
+      },
+      "dark-scrim": {
+        "role": "neutral",
+        "displayName": "Dark Scrim"
+      },
+      "dark-scroll-thumb": {
+        "role": "neutral",
+        "displayName": "Dark Scroll Thumb"
+      },
+      "dark-reader-bg": {
+        "role": "neutral",
+        "displayName": "Dark Reader Bg"
+      },
+      "dark-reader-ink": {
+        "role": "neutral",
+        "displayName": "Dark Reader Ink"
+      },
+      "dark-reader-selection": {
+        "role": "neutral",
+        "displayName": "Dark Reader Selection"
+      },
+      "sand": {
+        "role": "secondary",
+        "displayName": "Sand",
+        "light": "#FFF1D6",
+        "dark": "#4B3D27",
+        "usage": "Third demonstrative region from the user-supplied reference; use existing ink."
+      }
+    },
+    "typographyMeta": {
+      "reading-default": {
+        "displayName": "Reading default",
+        "purpose": "Adjustable Japanese book body; the recorded size and line height are defaults."
+      },
+      "body": {
+        "displayName": "Explanation body",
+        "purpose": "Base UI size with the explanation markdown line height."
+      }
+    },
+    "shadows": [
+      {
+        "name": "light-shadow-surface",
+        "value": "0 12px 36px #253D5010",
+        "purpose": "Major floating regions. Light theme."
+      },
+      {
+        "name": "light-shadow-popover",
+        "value": "0 12px 32px #253D5024",
+        "purpose": "Transient overlays and raised feedback. Light theme."
+      },
+      {
+        "name": "dark-shadow-surface",
+        "value": "0 12px 36px #00000024",
+        "purpose": "Major floating regions. Dark theme."
+      },
+      {
+        "name": "dark-shadow-popover",
+        "value": "0 16px 36px #00000055",
+        "purpose": "Transient overlays and raised feedback. Dark theme."
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "180ms",
+        "purpose": "Interactive control and library row-state transitions."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Interactive control and library row-state easing."
+      },
+      {
+        "name": "spinner",
+        "value": "spin 1s linear infinite",
+        "purpose": "Loading rotation; reduced motion changes duration to 2s."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-desktop-min",
+        "value": "1500px"
+      },
+      {
+        "name": "compact-desktop-max",
+        "value": "1280px"
+      },
+      {
+        "name": "learning-overlay-max",
+        "value": "1199px"
+      },
+      {
+        "name": "compact-toolbar-max",
+        "value": "900px"
+      },
+      {
+        "name": "reader-iframe-compact-max",
+        "value": "700px"
+      }
+    ],
+    "vocabularyStudy": {
+      "version": "1.2.2",
+      "source": "src/StudyWorkspace.tsx, StudyDialogs.tsx, StudySources.tsx, study-workspace.css and shared study.css",
+      "navigation": "Hafalan capsule uses shared mint active state",
+      "layout": "Local deck switcher left, vocabulary table right; full-width SRS hides the switcher and splits answer/context after reveal",
+      "typography": {
+        "japaneseWord": "clamp(44px, 6vw, 88px); 44px in compact/short windows",
+        "tableTerm": "22px",
+        "readingAndQuotation": "21px",
+        "answerReading": "24px",
+        "compactHeading": "28px",
+        "sidebarCompactHeading": "20px"
+      },
+      "geometry": {
+        "keycap": "6px local exception",
+        "rating": "Shared popover radius",
+        "dialog": "Shared panel radius, max 720px, body scroll with fixed header/footer"
+      },
+      "colors": "Semantic tokens only: danger-soft/subtle/mint/sky ratings with text and intervals",
+      "sourceMarks": "EPUB: CSS Highlight API with mint fill and focus underline; revealed review quotations: literal React text/mark with mint fill",
+      "accessibility": "Visible focus, dialog trap/Escape, Space reveal and 1-4 grading",
+      "responsive": "390px maximum deck rail, 280px below1280, 220px below1050; table readings move beneath words; review body scrolls with grading footer outside it; empty/no-results content shrinks and scrolls to retain the header, search and delete footer",
+      "context": "Literal saved surface form highlighted using React text/mark; no source content before reveal; honest empty/deleted-source states",
+      "longNames": "Two-line sidebar and desktop title truncation, single-line compact heading; full accessible text and tooltip retained"
+    },
+    "contextPeek": {
+      "version": "1.2.3",
+      "source": "src/VocabularyPopup.tsx, src/vocabulary-popup.css and src/vocabulary-preview.ts; shared popup rules in src/style.css",
+      "reference": "docs/mockups/tooltips/03-context-peek.png",
+      "scope": "Direct-click vocabulary lookup extends the existing Airy Focus system",
+      "layout": "Floating surface with non-scrolling header, optional result navigator and footer; only the meaning/context body scrolls",
+      "geometry": {
+        "width": "440px; max-width: calc(100vw - 32px)",
+        "maxHeight": "calc(100dvh - 104px)",
+        "position": "Measured bounds with 16px edge margin, 80px top clamp and preferred placement 8px below the click; ResizeObserver and window resize update position",
+        "surface": "Shared radius-popover and shadow-popover",
+        "context": "Shared radius-control; 12px 16px padding",
+        "body": "0 24px 4px padding; min-height: 0; overflow: auto",
+        "inlineSourceMark": "4px local exception; 1px 2px padding"
+      },
+      "typography": {
+        "ui": "Bundled font-ui (Plus Jakarta Sans)",
+        "japanese": "Bundled font-japanese (Noto Serif JP) for headword, reading and quotation",
+        "headword": "32px local display size, weight 500, line-height 1.5; 28px at max-height: 700px",
+        "reading": "text-base (14px)",
+        "gloss": "text-base (14px), line-height 1.75; inline semicolon-separated meanings",
+        "quotation": "text-lg (16px), line-height 1.9, preserved whitespace",
+        "metadata": "text-xs (12px)",
+        "actions": "text-sm (13px)"
+      },
+      "colors": {
+        "surface": "surface and ink; muted metadata",
+        "partOfSpeechAndSave": "mint and mint-ink",
+        "aiAction": "surface and ink with border inset outline; surface-subtle hover",
+        "quotation": "sky and ink; literal match uses reader-selection with inherited text color"
+      },
+      "interaction": "Result navigator preserves alternate entries; each entry retains the existing eight-gloss maximum; saved-deck status filters by selected headword; save and word explanation use the clicked source range",
+      "context": "Literal source sentence around the clicked occurrence, bounded by sentence edges and a 72 UTF-16-unit window per side, adjusted to preserve supplementary characters; rendered as React text and mark",
+      "states": "Loading, no-match/manual entry and failure/retry retain the surface and source context; saved-deck status and footer stay accessible outside the body scroll",
+      "accessibility": "Labelled dialog, close and result controls; live result count and loading/error status; keyboard-focusable scroll body with focus outline; outside-pointer dismissal",
+      "selection": "Explicit text selections retain the separate compact charcoal Jelaskan dengan AI capsule; dictionary AI remains explicit",
+      "localExceptions": "4px inline source-mark radius and 28px compact headword are component-specific; no global palette, font or token-scale changes"
+    },
+    "focusedVocabularySave": {
+      "version": "1.2.6",
+      "source": "src/SaveVocabularyDialog.tsx, src/save-vocabulary.css and savedSourcePreview in src/vocabulary-preview.ts; shared shell in src/StudyDialog.tsx and src/study.css; meaning contract in electron/study-service.ts and electron/ai.ts",
+      "reference": "docs/mockups/save-vocabulary/01-focused-save.png",
+      "scope": "Ordinary Airy Focus extension for vocabulary saving; global tokens remain unchanged",
+      "layout": "Vertical word/reading, optional source, editable meaning and explicit AI action, deck selector, optional inline creation; fixed header/footer with scrollable body",
+      "geometry": {
+        "surface": "width:720px; max-width:100%; shared radius-panel (32px), shadow-popover, surface/ink and scrim",
+        "padding": "28px; 24px at max-width:800px; header margin-bottom:16px",
+        "height": "Shared max-height:calc(100dvh - 48px), calc(100dvh - 36px) at max-width:800px; native minimum:760x620",
+        "body": "padding:0 5px 4px; min-height:0; overflow:auto; form overflow:hidden",
+        "wordAndReading": "Two equal columns with 20px gap; one column with 14px gap below600px; fields gap:8px; inputs min-height:40px and padding:9px 12px",
+        "quotation": "12px 16px padding; shared radius-control; preserved whitespace and overflow-wrap:anywhere",
+        "inlineSourceMark": "4px local exception; 1px 2px padding, matching Context Peek",
+        "meaning": "16px top margin; textarea min-height:76px",
+        "ai": "Wrapping row with 8px 16px gaps and 10px top margin; action min-height:36px and padding:8px 12px",
+        "deck": "Heading margin:18px 0 8px; selector min-height:44px, padding:10px 34px 10px 40px and shared control corners; inline creation wraps with 14px top margin",
+        "footer": "18px top margin; 16px top padding; semantic border-top; capsules min-height:40px and padding:10px 20px"
+      },
+      "typography": {
+        "ui": "Bundled font-ui (Plus Jakarta Sans)",
+        "japanese": "Bundled font-japanese (Noto Serif JP); inputs and quotation:text-lg (16px); quotation line-height:1.9",
+        "heading": "Shared text-title (24px)",
+        "fieldsAndFooter": "text-sm (13px); meaning:text-base (14px)",
+        "metadataAndAI": "text-xs (12px); source attribution line-height:1.75, duplicate note:1.8"
+      },
+      "colors": "Shared light/dark semantic tokens: surface/ink modal, surface-subtle fields, border dividers, muted metadata, sky/ink quotation, reader-selection literal mint mark, action/action-ink save, danger alerts and focus outlines",
+      "sourcePreview": "Nearest literal editable surface match to saved anchor; bounded sentence preview with existing 72 UTF-16-unit side window and supplementary-character handling; React text/mark rendering",
+      "sourceSaving": "Existing canonical local EPUB/source/surface validation remains authoritative; duplicate word/reading saves in a deck add source context while preserving edited meaning and study progress",
+      "decks": "Existing study API data; locally remembered last successfully saved deck, first available fallback; empty list opens inline creation; created deck becomes selected",
+      "persistence": "Explicit Simpan kartu; required term, meaning and deck, plus nonempty surface when sourced; create/save lock and pending guards; no autosave",
+      "meaningContract": "Explicit Buat arti Indonesia sends renderer term/reading and request identity only; main accepts legacy source/surface metadata but ignores it for translation, passes empty before/after; meaning provider payload contains word and optional reading only, requesting short Indonesian lexical equivalents; source stays local for display and validated save; separate reader AI retains contextual word/sentence explanations; existing provider, main-process credentials and 500-token meaning budget unchanged",
+      "states": "API deck loading/empty/failure, inline create/save busy/error, AI loading with Batalkan AI, editable generated meaning and source validation alerts; closing/unmount cancels active AI and stale responses are ignored",
+      "accessibility": "Shared labelled StudyDialog modal, initial input focus, Tab/Shift+Tab trap, Escape/outside-pointer dismissal and connected prior-focus restoration; pending create/save blocks dismissal; native labelled inputs/select, error alerts, shared visible focus and reduced-motion behavior",
+      "verification": "63 unit and 44 source E2E tests passed; one opt-in live AI test skipped. Fake-provider request-contract coverage verifies payload isolation, not live-model translation accuracy. Six captures cover light, AI loading, AI error, source error, compact dark and compact inline creation at 1568x1003/760x620; focused-save-detector.json reports only the accepted local 4px mark-radius advisory shared with Context Peek.",
+      "captures": [
+        ".impeccable/review/focused-save-light.png",
+        ".impeccable/review/focused-save-ai-loading.png",
+        ".impeccable/review/focused-save-ai-error.png",
+        ".impeccable/review/focused-save-source-error.png",
+        ".impeccable/review/focused-save-compact-dark.png",
+        ".impeccable/review/focused-save-new-deck-compact.png"
+      ],
+      "localExceptions": "720px width, 28px standard padding, 40px field/footer controls, 36px AI action and 4px inline mark radius are scoped dimensions; no global palette, font, typography, spacing, radius or shadow token changes"
+    },
+    "focusDeckDialogs": {
+      "version": "1.2.5",
+      "source": "src/CreateDeckDialog.tsx, src/DeckSettings.tsx and src/deck-dialogs.css; shared shell in src/StudyDialog.tsx and src/study.css; backward-compatible exports in src/StudyDialogs.tsx",
+      "reference": "docs/mockups/deck-forms/01-focus-dialogs.png",
+      "scope": "Ordinary Airy Focus extension for existing deck creation/settings controls; no new scheduling feature or global token changes",
+      "geometry": {
+        "create": "width:460px; max-width:100%; shared radius-panel (32px), shadow-popover, surface/ink and scrim",
+        "settings": "width:760px; max-width:100%; shared radius-panel (32px), shadow-popover, surface/ink and scrim",
+        "padding": "28px; 24px at max-width:800px; header margin-bottom:16px",
+        "height": "Shared max-height:calc(100dvh - 48px), calc(100dvh - 36px) at max-width:800px; body scroll, fixed header/footer; native minimum:760x620",
+        "createBody": "min-height:0; overflow:auto; padding:0 4px 4px; name field margin:22px 0",
+        "defaultSummary": "12px 14px padding; 12px icon gap; shared radius-control",
+        "settingsBody": "padding:0 5px 4px; field gap:8px; settings inputs min-height:40px, padding:9px 12px",
+        "groups": "16px top margin; second group border-top and 14px top padding; group heading margin-bottom:10px",
+        "dailyAndLearning": "Daily:three equal minmax(0,1fr) columns; learning/relearning:two columns; 16px gaps",
+        "dayAndFuzz": "Two equal columns with 20px gap and 14px top margin; hour label/input:1fr 90px with 12px gap",
+        "advanced": "18px top margin, border-block, 12px vertical padding; trigger:3px 4px padding, 10px gap, shared control radius; expanded body:14px top padding; weights:four columns with 12px gaps",
+        "optimizer": "14px top margin; heading/action flex row with 20px gap; start action:36px minimum height and 9px 14px padding; result well:12px 14px padding, 12px top margin, shared control radius; actions wrap with 12px gaps",
+        "notice": "14px top margin; 10px 14px padding; 10px icon gap; shared control radius",
+        "footer": "20px top margin; 16px top padding; border-top; capsules min-height:40px and padding:10px 20px; settings actions justify-content:space-between"
+      },
+      "typography": {
+        "ui": "Bundled font-ui (Plus Jakarta Sans); existing bundled font-japanese (Noto Serif JP) remains authoritative for Japanese content",
+        "headings": "text-title (24px), line-height:1.4; group headings:text-lg (16px)",
+        "fieldsAndActions": "text-sm (13px); advanced label:text-base (14px), weight:600",
+        "help": "text-xs (12px), line-height:1.75; creation help:text-sm (13px), line-height:1.8; summary line-height:1.7",
+        "weights": "tabular-nums; min-width:0; local input padding:8px"
+      },
+      "colors": "Shared semantic tokens in light/dark: surface/ink modal, surface-subtle fields/optimizer state, border dividers, muted help, mint/mint-ink summary, sky/ink notice, action/action-ink primary, danger errors and focus outlines; no separate palette",
+      "create": "One required name field (maxLength:120), API-derived defaults summary with loading/status and unavailable fallback, quiet later-settings note, Batal/Buat dek; existing busy and error states",
+      "groups": "Jadwal harian:desired retention, daily new cards, nullable/unlimited daily reviews; Ritme belajar:learning/relearning steps, local day-start hour and fuzz",
+      "advanced": "Initially collapsed Interval & 34 bobot FSRS disclosure with aria-expanded/controls; current maximum summary; all 34 finite weights; separate weights-only reset; invalid weights open disclosure and show alert",
+      "validation": "Retention:integer 1-99%; new cards:0-10000; reviews:0-100000 or empty for unlimited; dayStartHour:integer 0-23, default 4 displayed numerically rather than an HH:00 widget; maximumInterval:1-36500 days from backend, not the raster value; existing backend validation remains authoritative",
+      "defaults": "Creation summary, weights-only reset and full-settings reset load window.obo.study.defaults(); full reset stages settings in the form for explicit save; name remains independently editable",
+      "persistence": "Simpan pengaturan explicitly persists editable name/settings through existing updateDeck API; ordinary changes do not autosave; pending operations share a lock and busy guards; running optimization disables settings/save",
+      "optimization": "Existing local-history API flow:explicit start, status/progress, cancel, insufficient-history feedback, completed 34-weight preview, discard, explicit apply; helper requests settings save before start; apply persists returned weights and refreshes form; close/unmount cancels a running job",
+      "scheduling": "Changes affect subsequent reviews; existing cards are not rescheduled in bulk; no scheduling engine behavior added",
+      "responsive": {
+        "max800": "24px dialog padding; daily and day-row gaps:12px; shared backdrop:18px padding",
+        "max600": "Daily fields and day-start/fuzz row become one column; optimizer heading/action stack with 12px gap",
+        "minimumWindow": "760x620; each body scrolls while header and footer stay accessible"
+      },
+      "accessibility": "Existing shared StudyDialog labelled modal, initial input focus, Tab/Shift+Tab focus trap, Escape and outside-pointer dismissal, connected prior-focus restoration; busy guards prevent close during pending operations; native labelled controls, disclosure expanded state, status/progress labels and error alerts; shared visible focus and reduced-motion rules",
+      "motion": "Advanced chevron rotates 90deg using duration-fast and ease-out; shared reduced-motion rule applies; existing busy spinners retained",
+      "localExceptions": "460px/760px surface widths, 28px standard padding, 40px settings fields/footer controls and 36px optimizer start action are scoped dimensions; global palette, fonts, typography, spacing, radii and shadow tokens are unchanged"
+    },
+    "calmSettings": {
+      "version": "1.2.4",
+      "source": "src/SettingsPage.tsx and src/settings.css; navigation and preference queue in src/App.tsx and src/Workspace.tsx; shared controls in src/style.css",
+      "reference": "docs/mockups/settings/01-calm-overview.png",
+      "scope": "Full-page application settings extend the approved Airy Focus system; global tokens remain unchanged",
+      "layout": "Main-workspace page beneath the persistent floating toolbar; whole-card vertical scrolling with header, body and footer in normal flow; appearance, grammar writing mode, AI, offline dictionary and local storage/attribution groups",
+      "geometry": {
+        "page": "position:absolute; inset:0 within .main.settings-visible; margin:0 auto; width:min(100%,1360px); radius-panel (32px); overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; scroll-padding-block:var(--space-6) (24px); padding-bottom:var(--space-2) (8px); no added shadow or scrim",
+        "header": "Normal flow; 24px 44px 14px padding; back action has 12px bottom margin and 2px 0 padding; subtitle has 8px top margin",
+        "body": "Normal flow; 0 44px 8px padding; flex:none; min-height:auto; no nested overflow",
+        "footer": "Normal flow; 0 44px margin; 16px 0 24px padding; 1px border top; flex-wrap:wrap; 12px row and 16px column gaps; line-height:1.6; flex-shrink:0",
+        "group": "minmax(230px,30%) minmax(0,1fr) columns; 36px gap; 24px 0 padding; 1px bottom border except final group",
+        "groupLabel": "24px icon; 16px gap; description margin-top:7px and max-width:26ch",
+        "theme": "300px width capped at 100%; shared segmented track: 4px padding, 3px gap, radius-pill (999px); buttons:9px 12px padding and 8px icon gap",
+        "ranges": "12px row gap, 16px top margin; label/track/output:132px minmax(50px,1fr) 68px; 16px column gap; output:3px 8px padding and radius-pill",
+        "ai": "Flexible provider/model list with 80px label column and 12px gap; list row gap:8px; action column gap:14px; outer gap:24px",
+        "fileAndImportActions": "Shared primary/secondary radius-pill buttons; local min-height:40px; padding:10px 16px",
+        "keyStatus": "5px 10px padding; 7px gap; radius-pill; shared status dot:7px diameter",
+        "dictionary": "List/import flex gap:20px; list row gap:16px; checkbox:18px square with 3px top margin; label gap:12px; built-in badge:3px 8px padding and 8px left margin",
+        "storage": "Two minmax(0,1fr) columns, 24px gap; attribution:1px left border and 24px left padding",
+        "dataPath": "radius-control (14px); 10px 12px padding; 10px icon gap; line-height:1.7",
+        "longContent": "Model, environment path, dictionary labels, data path, import summary and errors use overflow-wrap:anywhere"
+      },
+      "typography": {
+        "ui": "Bundled font-ui (Plus Jakarta Sans)",
+        "heading": "text-heading (32px), weight:700, line-height:1.25, letter-spacing:-.025em",
+        "subtitle": "text-lg (16px)",
+        "groupHeading": "20px local exception, weight:700, line-height:1.4, letter-spacing:-.025em; text-lg (16px) at max-width:800px",
+        "body": "text-base (14px); descriptions line-height:1.65; dictionary names weight:600",
+        "controls": "text-sm (13px) for back/file/import actions, range outputs, AI fields and storage values",
+        "metadata": "text-xs (12px) for theme buttons, help, badges, environment path, counts, captions, disclosure, import summary and footer; help line-height:1.75",
+        "errors": "text-sm (13px); line-height:1.8",
+        "rangeOutputs": "tabular-nums",
+        "compactHeading": "28px local exception at max-width:800px"
+      },
+      "colors": {
+        "page": "surface and ink; muted descriptions/metadata; border separators",
+        "selectedThemeAndBadges": "mint and mint-ink; selected theme retains the same colors on hover",
+        "rangesAndCheckboxes": "focus accent; range outputs use surface-subtle",
+        "actions": "Shared action/action-ink primary with action-hover; surface/ink/border secondary with surface-subtle hover",
+        "status": "Configured key:mint/mint-ink with focus dot; unconfigured:surface-subtle/muted with danger dot; save success/import summary:mint-ink; errors:danger",
+        "dataPath": "surface-subtle"
+      },
+      "responsive": {
+        "max1100": "Header/body/footer horizontal insets:30px; group:210px minmax(0,1fr), gap:24px; ranges:110px minmax(40px,1fr) 58px, gap:12px; AI gap:12px and align-start; dictionary list/import stack",
+        "max800": "Header:18px 24px 12px; body/footer horizontal insets:24px; footer vertical padding:14px; heading:28px; group:one column, gap:18px, padding:22px 0; label gap:12px; descriptions uncapped; group content padding-left:36px; AI action gap:10px; storage keeps two columns",
+        "minimumWindow": "760px by 620px native minimum; whole-card scrolling keeps appearance reachable at the start and expanded attribution/footer reachable at the end; global toolbar remains visible"
+      },
+      "navigation": "Mint active settings gear; previous workspace remains mounted at unchanged dimensions but visibility:hidden, pointer-events:none, inert and aria-hidden; reader/study position and state remain available on return; hidden study keyboard grading is guarded",
+      "persistence": "Shared serialized App preference queue includes toolbar writes; pending count and save error survive SettingsPage unmount/remount; successful persisted settings update application and EPUB theme/reading preferences",
+      "states": "Normal-flow footer reads application version from package metadata and shows pending spinner, saved check or error guidance; save failure has inline alert and retry by changing a preference; dictionaries show loading, empty, error/retry and import-summary states; competing file/dictionary operations share a lock and disabled controls",
+      "localOperations": "Desktop IPC selects the .env file, loads/toggles dictionaries and imports Yomitan ZIP term banks; paths/status are displayed, secrets stay in Electron main; no automatic AI request",
+      "accessibility": "Labelled page region with tabIndex:0 for keyboard scrolling; focus-visible outline:2px solid var(--focus), outline-offset:-3px; Back receives initial focus, follows page flow and is reachable at the top; Back and Escape close settings and restore previous focus; global destinations remain available in the persistent accessible toolbar; native labelled ranges, aria-pressed theme buttons, named checkboxes, focusable details summary; alerts for errors and status regions for pending/save/import; shared control focus outlines and reduced-motion rules",
+      "localExceptions": "20px group headings, 28px compact page heading and 40px file/import button minimum height are component-specific; no global palette, font, typography, spacing or radius token changes"
+    },
+    "grammarLessonPages": {
+      "scope": "Local Learn lesson component; all seven approved section PNGs, structure-only. No shared foundation changes.",
+      "source": [
+        "src/LearnLesson.tsx",
+        "src/LearnPractice.tsx",
+        "src/guided-lesson.css",
+        "src/Learn.tsx"
+      ],
+      "references": [
+        "docs/mockups/grammar-section-pages/01-makna.png",
+        "docs/mockups/grammar-section-pages/02-pola.png",
+        "docs/mockups/grammar-section-pages/03-contoh-v3-no-sky.png",
+        "docs/mockups/grammar-section-pages/04-penggunaan.png",
+        "docs/mockups/grammar-section-pages/05-perbandingan.png",
+        "docs/mockups/grammar-section-pages/06-latihan.png",
+        "docs/mockups/grammar-section-pages/07-ringkasan.png"
+      ],
+      "frame": "Compact title/pattern capsule/N5 or bridge badge/persisted Kana on-off switch; no header practice or all-sections shortcuts; mint active Isi materi index; one section at a time with explicit previous/next; ordinary Learn scrolling and unchanged global toolbar. The full function heading remains UI sans-serif at weight 700.",
+      "sections": {
+        "makna": "Mint goal strip, situation, sky focal quotation, open interpretation/function columns.",
+        "pola": "Mint formula, sky authored worked steps, base/formed/authored-note table and existing formation note.",
+        "contoh": "Mint context labels; open Japanese/translation pairs with fine neutral separators and authored notes below; no sky backgrounds. Dialogue translations place each speaker turn on a separate line, including inline A:/B: source text; existing authored newlines remain.",
+        "penggunaan": "Existing usage introduction; first two authored example contexts/Japanese/translations/notes reused as rows; existing usage nuance. Dialogue translations place each speaker turn on a separate line, including inline A:/B: source text; existing authored newlines remain.",
+        "perbandingan": "Equal open columns for valid alternatives, shared takeaway, then compact incorrect/correct rows.",
+        "latihan": "One four-option lesson question at a time; adjacent submitted feedback; previous question, next question/summary and restart; saved main-process grading.",
+        "ringkasan": "Open authored summary rows, first example reminder, optional ungraded writing and actual score/status. User refinement removes sample-answer disclosure and studied-mark action; explicit lesson practice start/resume records study, all three answers still required. Browsing/writing/reviews do not mark objectives. No reserved action column."
+      },
+      "tokens": "Existing Airy Focus semantic colors/radii/spacing/focus, bundled font-ui and font-japanese. Kanji/Kana replaces ruby in Learn; both modes use ordinary Japanese text spacing. Headings/quotations/prose retain existing typography roles. No shared foundation changes. Kana adds offline dictionary/POS word spaces: particles and copulas stand separately; lexical words, verb inflections, prefixes and name honorifics remain intact. Authored readings stay authoritative. A lazy local worker supplies boundaries only; failure retains readable Kana with a state-preserving retry. Longest displayed line >=40 or >=88 characters scales quoted Japanese using .85em/4.5cqi or .75em/3.5cqi caps, shared16px floor/24px cap; body prose retains its size and text is never truncated. Kana letter-spacing stays normal; Noto Serif JP palt/normal kerning gives compact glyphs. Only word spaces gain .12em word-spacing. Name honorifics remain attached.",
+      "layout": "Index:232px with space-8 gap; example pairs:1.1fr/1fr; interpretation/comparison:equal columns; no fixed-height article or nested clipping.",
+      "responsive": {
+        "max1100": "Index:185px with space-6 gap; reading/comparison/interpretation columns and contextual usage rows stack.",
+        "max850": "Index wraps above content; local title:28px; prose:text-base; quotations:text-lg, Makna focal quotation:text-title; native minimum760x620 remains scrollable in light/dark."
+      },
+      "contentFallbacks": "Neutral Poin 1 / Poin 2 / Poin 3 and Pola pertama / Pola pembanding labels reflect untagged source arrays/sides. Table notes and usage examples remain authored; no grammar prose generated or reauthored.",
+      "stateAndCompletion": "Settings and lesson share persisted learnScript (kanji/kana); legacy preferences default to kanji. Pending lesson mode changes preview immediately and roll back on save failure. Settings preserves section and writing draft. Writing stays untouched/ungraded. Display mode never changes question IDs, grading snapshots, progress, completion or EPUB content.",
+      "accessibility": "Labelled local navigation with aria-current=step; focused section/question headings and submitted feedback; native controls, visible semantic focus, wrapping long content and shared reduced-motion handling."
+    },
+    "libraryIndex": {
+      "version": "1.2.1",
+      "source": "src/Library.tsx and src/library.css",
+      "reference": "docs/mockups/library/03-library-index.png",
+      "layout": "Selectable open book rows with a separate right inspector inset 34px; shared floating navigation",
+      "typography": "Bundled Plus Jakarta Sans and Noto Serif JP; local Japanese row title22px and compact heading28px",
+      "covers": "Actual source EPUB artwork; square76px row thumbnail with local10px corners; inspector246x338 contain area; mint typographic fallback",
+      "interaction": "Select row, resume exact saved chapter from inspector, double-click to open, search title/author, floating overflow menu, confirmed deletion",
+      "responsive": "Inspector max466px, 310px below1280, 260px below1050; row positions below titles; scrollable body keeps actions accessible at760x620",
+      "theme": "Existing Airy Focus semantic tokens in light and dark",
+      "confirmation": "Direct confirmation body has min-height:0 and overflow:auto; fixed header/footer remain visible for unrestricted metadata at760x620."
+    },
+    "learnCatalogActions": {
+      "name": "Focus Actions",
+      "approvedReference": "docs/mockups/learn-catalog-actions/01-focus-actions.png",
+      "mode": "Operate",
+      "scope": "Learn catalog inspector; retain Curriculum Index and existing callbacks/progress",
+      "lessonActions": "Equal desktop columns, 12px gap, charcoal start/resume and outlined list contents action; 44px minimum height; stack at max-width1280",
+      "review": "Compact mint strip per user follow-up: 14px control radius, 12px/16px vertical/horizontal padding, 12px gaps; 20px icon, 16px heading/12px metadata. Actual cumulative unitIds and question count; intrinsic-width 44px action at right. Existing start/continue/open behavior retained.",
+      "responsive": "Preview always uses natural height and visible overflow, no nested scrollbar. Whole inspector owns scrolling only as needed, with stable gutter and 16px scroll padding. At content width<=400px the strip stacks summary/action; lesson actions still stack at viewport<=1280px.",
+      "tokens": "Reuse semantic surface/ink/mint/mint-ink, UI/Japanese fonts, shared focus and capsule/popover roles; no foundation changes",
+      "state": "Selected unit is read-only. Four review contexts remain reachable. Completed historical review gets neutral Buka review because a saved retake may exist."
+    },
+    "vocabularySessionFocus": {
+      "source": "src/VocabularyHome.tsx, src/vocabulary-home.css and src/Lexicon.tsx",
+      "approvedReference": "docs/mockups/vocabulary-homepage/02-session-focus-v2.png",
+      "scope": "Vocabulary unit homepage; an extension of incumbent Airy Focus without shared token changes",
+      "layout": "Actual progress, native all20-unit selector and open session syllabus with selected-session/word preview; full-word-directory shortcut removed by user refinement; nonready units retain directly readable reference lists",
+      "materials": "Shared light/dark semantic surface/ink/border, mint selection, sky example quotation, charcoal capsule action and pill/control radii; bundled Plus Jakarta Sans and Noto Serif JP",
+      "type": "Local Japanese headword derives from text-heading at1.75x, compact1.5x, long spellings1x; other roles use the shared scale",
+      "responsive": "Desktop1.6:1 columns with space-8 gap; <=1350px1.3:1 with space-6; <=950px stack unit bar/syllabus/preview, horizontal preview divider and natural page scroll. Session list alone has bounded overflow:390px maximum,320px compact,310px for short desktop windows. Preview/CTA retain natural height",
+      "interaction": "First unfinished session selected by default; actual completion/started status; session/word preview is read-only. Explicit Mulai/Lanjutkan/Buka opens existing batch or saved practice snapshot. Completed session opens without automatic retake. Full directory retains individual items and selected-item import confirmation",
+      "accessibility": "Labelled native selector, aria-pressed preview controls,44px minimum targets, visible focus, ArrowUp/ArrowDown/Home/End session selection and focused directory/session headings",
+      "state": "Mounted selection/scroll retained across Settings/track changes; newer unit results/errors guarded. practiceStarted is a read-only batch summary in the existing payload; no new IPC, schema, content, AI, grading/completion or FSRS behavior",
+      "evidence": [
+        ".impeccable/review/session-focus-1536-light.png",
+        ".impeccable/review/session-focus-1366-light.png",
+        ".impeccable/review/session-focus-760-dark.png",
+        ".impeccable/review/session-focus-760-dark-reference.png"
+      ]
+    },
+    "vocabularyWordSpotlight": {
+      "source": "src/WordSpotlight.tsx, src/word-spotlight.css and src/Lexicon.tsx",
+      "approvedReference": "docs/mockups/vocabulary-lesson/01-word-spotlight.png",
+      "scope": "Vocabulary material pages; retain Session Focus homepage, Kanji and Grammar",
+      "layout": "Compact return/unit/import header; batch session position and horizontal word capsules; centered actual word/reading/meaning;900px teaching column with open usage prose and sky example/translation quotation; session footer with one primary progression action",
+      "tokens": "Existing Airy Focus semantic light/dark surface/ink/border/mint/sky, capsule/control corners, spacing/focus and bundled Plus Jakarta Sans/Noto Serif JP; no foundation changes",
+      "typography": "UI font for usage prose with Japanese font spans; Japanese identity derives from text-heading at2x,1.5x compact,1x for long spellings",
+      "responsive": "Session row stacks at<=1200px; header/footer wrap at<=850px;44px minimum actions, natural page scrolling and wrapping long words",
+      "interaction": "Read-only persisted word capsules and Previous/Next; Left/Right/Home/End with visible focus. Next becomes10-question session practice only at the last word; studied-mark/mark-all and individual-practice controls removed per user refinement. Confirmed Hafalan import remains separate",
+      "state": "Reading starts hidden, resets on a different word and survives Settings/track changes with scroll; restart restores saved word route. Actual completion and latest/best scores remain authoritative. Navigation never marks studied, answers questions or starts attempts. Starting/resuming vocabulary practice records study; completion still requires both answers per word, including historical attempts. Existing content, grading snapshots, schema/API and FSRS unchanged",
+      "boundaries": "Single-item entry has no batch controls; source-English references show actual reading with no study/practice/import actions",
+      "evidence": [
+        ".impeccable/review/word-spotlight-1536-light.png",
+        ".impeccable/review/word-spotlight-1366-light-top.png",
+        ".impeccable/review/word-spotlight-1366-light-bottom.png",
+        ".impeccable/review/word-spotlight-760-dark-top.png",
+        ".impeccable/review/word-spotlight-760-dark-bottom.png",
+        ".impeccable/review/word-spotlight-reference-760.png"
+      ]
+    },
+    "vocabularyQuestionSpotlight": {
+      "source": "src/LearnPractice.tsx, src/question-spotlight.css and src/Lexicon.tsx; inherited practice/Japanese rules in src/learn.css",
+      "approvedReference": "docs/mockups/vocabulary-practice/01-question-spotlight.png",
+      "scope": "Vocabulary composition; shared Spotlight practice behavior also used by the separately approved kanjiSpotlight. Grammar retains default Practice presentation",
+      "layout": "Return/title/actual session context/answered count header, thin actual answered progress, open centered question and Japanese stem, two-by-two answer grid, adjacent sky feedback and separated Previous/Next footer. Question/answers/feedback max 888px; progress max 808px; no nested practice card",
+      "materials": "Existing shared semantic surface/ink/border, mint correct option, danger incorrect selection, sky feedback, control corners, charcoal capsule action and visible focus; bundled Plus Jakarta Sans UI and Noto Serif JP Japanese spans available offline. Shared src/design-system.ts remains unchanged",
+      "typography": "Title and prompt use text-title; Japanese stem derives from text-heading at 1.5x desktop and 1x compact; Japanese options derive from text-lg at 1.75x. Long Japanese uses inherited container-aware scaling and natural wrapping",
+      "responsive": "At <=1100px header title/context moves below return/count. At <=850px compact insets/header type, single-column choices, 56px answer minimum instead of 72px, wrapping footer/results. Navigation retains 44px targets. Outer learn-page owns scroll; content has natural height and long text wraps",
+      "interaction": "Selecting a neutral option submits immediately, then immutable submitted answer locks choices and reveals feedback. Focus moves to feedback after save; question navigation returns focus to the question with outer page reset. Next requires saved answer; on the last question Kembali ke unit replaces Next with the same save gate. Previous reviews earlier questions. Completed-session Hafalan import is a secondary action in the right footer group beside primary navigation; no separate import row",
+      "state": "Actual snapshot title/questions/randomized option IDs and order/answered count/score remain authoritative. Existing first-unanswered restart resume, Settings/track restoration and historical individual two-question contexts retained. Completed result offers explicit retake; confirmed Hafalan import remains separate. No automatic completion or retake, new studied-mark or individual-practice action, content/schema/API/AI/FSRS change",
+      "evidence": [
+        ".impeccable/review/question-spotlight-1536-light.png",
+        ".impeccable/review/question-spotlight-1440-light.png",
+        ".impeccable/review/question-spotlight-760-dark-top.png",
+        ".impeccable/review/question-spotlight-760-dark-bottom.png",
+        ".impeccable/review/question-spotlight-complete.png",
+        ".impeccable/review/question-spotlight-complete-detail.png"
+      ]
+    },
+    "kanjiReadingWorkspace": {
+      "source": "src/KanjiReadingWorkspace.tsx, src/KanjiStrokePlayer.tsx, src/kanji-workspace.css and src/Lexicon.tsx",
+      "approvedReference": "docs/mockups/kanji-lesson/02-reading-workspace.png",
+      "scope": "Kanji material pages and explicit stroke playback; catalog uses the separately approved kanjiSessionFocus extension",
+      "layout": "Shared return/actual-unit-title/explicit-import header; actual session position and five character capsules; mint character/meaning/On/Kun reference panel beside open contextual word/sentence/translation rows, sky word labels and complete authored usage; session footer with one primary progression action",
+      "foundations": "Existing Airy Focus semantic light/dark surface/ink/border/mint/sky, capsule/control/popover corners, spacing and focus from src/design-system.ts; bundled offline Plus Jakarta Sans UI/usage and Noto Serif JP Japanese; no shared primitive token changes",
+      "typography": "Japanese character derives from text-heading at 3x; Japanese readings/examples retain shared Japanese font roles; On/Kun are reference readings and contextual example words determine their actual readings",
+      "responsive": "Desktop columns 1:1.9; at <=1200px session navigation stacks and example rows become single-column; at <=850px main columns stack, divider becomes horizontal and header/footer wrap. Natural outer-page scrolling and wrapping text at native minimum 760x620; 44px minimum actions",
+      "strokeAssets": "Pinned locally bundled KanjiVG ordered vector paths cover all 100 inventory characters; src/data/kanji-strokes.json, resources/kanjivg original SVGs/source.json/COPYING and scripts/build-kanji-strokes.mjs retain extraction provenance and CC BY-SA 3.0 attribution; no runtime network or SVG document injection",
+      "strokeInteraction": "Static full glyph until explicit play, replay or step action; play/pause/resume, replay and previous/next stroke controls with visible position; 700ms ordered single-stroke drawing, no loop; character change resets, Settings/inactive tracks/document hiding pause; reduced motion uses discrete steps without drawing playback; unavailable data reports honestly; playback never records study/practice/import",
+      "interaction": "Separate pilot example-reading reveal; visible On/Kun reference readings; character capsules support Left/Right/Home/End with focus. Capsules and Previous/Next persist position only. Final character replaces Next with ten-question Latihan sesi; no studied-mark/mark-all/individual-practice controls. Confirmed Hafalan import remains explicit",
+      "state": "Only explicit Kanji practice start/resume records study through existing markRead; both saved questions per item remain required. Failed study-save retry retains pending context/snapshot without another retake; historical immutable snapshots/grading remain. Reading/route restoration and actual completion/latest/best scores stay authoritative; no content/schema/API/AI/FSRS change",
+      "boundaries": "Single-item entry has no session navigation/practice and returns to its unit for session entry; source-English references show actual readings and optional local stroke inspection with no study/practice/import actions",
+      "evidence": [
+        ".impeccable/review/kanji-workspace-1536-light-top.png",
+        ".impeccable/review/kanji-workspace-1536-light-bottom.png",
+        ".impeccable/review/kanji-workspace-1366-light-top.png",
+        ".impeccable/review/kanji-workspace-1366-light-bottom.png",
+        ".impeccable/review/kanji-workspace-760-dark-top.png",
+        ".impeccable/review/kanji-workspace-760-dark-bottom.png"
+      ]
+    },
+    "directLibraryNavigation": {
+      "source": "src/Workspace.tsx and src/focus-switch.css",
+      "interaction": "Perpustakaan directly opens the Reading/library homepage; no chevron, submenu or toolbar EPUB action. Homepage import/drop/naming/cancel and saved positions remain; keyboard and44px targets follow existing capsule destinations."
+    },
+    "learnTracks": {
+      "implementation": "src/LearnTracks.tsx, src/Lexicon.tsx, src/learn-tracks.css",
+      "foundations": "Reuse src/design-system.ts; no new palette or typography tokens",
+      "navigation": "Grammar/Kosakata/Kanji tablist, mint selected state, 44px minimum, ArrowLeft/ArrowRight/Home/End; hidden inert mounted panels",
+      "grammarUnitHeader": "Unit title/Japanese title and actual completion progress lead directly into the list/preview. User screenshot correction removes N5/unit/item-count metadata and local Grammar/count, track-shortcut and open-access/prerequisite strip. Global Learn tabs remain; no reserved empty strip",
+      "workspace": "Independent vocabularySessionFocus and kanjiSessionFocus catalogs; Kanji material pages use kanjiReadingWorkspace. Actual available progress, reference-only labels and separate material reading reveal remain.",
+      "compact": "At <=850px compact columns/insets/type and wrapping session/material actions; native minimum 760x620",
+      "cards": "StudyDialog explicit selected-item import; shared FSRS review/undo; contextual kanji front and separate course provenance",
+      "practice": "Reopening saved grammar practice scrolls section heading into view while retaining section focus"
+    },
+    "kanjiSessionFocus": {
+      "source": "src/KanjiHome.tsx, src/kanji-home.css and src/Lexicon.tsx",
+      "approvedReference": "docs/mockups/kanji-homepage/02-session-focus.png",
+      "scope": "Kanji catalog only; extends Airy Focus without changing shared tokens, content, schema/API, AI or FSRS",
+      "layout": "Actual progress and native 20-unit selector above a 55/45 open character list and preview; columns stack at 950px in ordinary page scrolling",
+      "content": "Five real session characters, authored meanings and On/Kun references; stroke counts from bundled KanjiVG paths. Selected preview shows its first contextual word, reading, sentence and translation; animation stays in Reading Workspace",
+      "actions": "Read-only mint preview selection; one explicit Mulai/Lanjutkan/Buka session action, saved unfinished practice resume and completed-material reopening without a retake; Kanji-directory shortcut removed by user refinement. Material and completed-practice imports remain.",
+      "state": "Mounted selection survives Settings and track switches. All 20 units accessible; reference-only units have no study/practice/import controls. Pending unit selector stays mounted, stale responses ignored and current errors retry",
+      "accessibility": "Up/Down/Home/End preview selection with visible focus; native labelled selector and progress, shared offline font/theme roles and 44px controls",
+      "validation": "tests/e2e/kanji-session-focus.spec.ts plus existing Kanji workspace, track, vocabulary and unit regression scenarios",
+      "evidence": [
+        ".impeccable/review/kanji-session-focus-1536-light.png",
+        ".impeccable/review/kanji-session-focus-1366-dark.png",
+        ".impeccable/review/kanji-session-focus-760-light-preview.png",
+        ".impeccable/review/kanji-session-focus-760-dark-preview.png"
+      ]
+    },
+    "kanjiSpotlight": {
+      "source": "src/Lexicon.tsx and src/kanji-spotlight.css; shared src/LearnPractice.tsx and src/question-spotlight.css",
+      "approvedReference": "docs/mockups/kanji-practice/01-kanji-spotlight.png",
+      "scope": "Kanji practice only; scoped Airy Focus extension with unchanged foundations/content/grading/schema/API/AI/FSRS",
+      "layout": "Broad panel and full-width real answered progress, centered actual session context/question/large Japanese target, 888px two-column answers and 1120px sky feedback; inherited explicit navigation/footer",
+      "typography": "Heading role for page title; Japanese target 2x heading desktop, 1.5x compact; wider prompt uses 1.25x text-lg desktop, text-lg below 1100px. All fonts bundled offline",
+      "responsive": "Shared header reflow at 1100px, choices stack at 850px with existing 56px minimum and natural whole-page scrolling; long Japanese uses inherited container-aware scaling and wrapping",
+      "interaction": "Shared immediate answer save, saved-only feedback, locked choices, Previous review, first-unanswered resume; last question returns to unit after save. Completed result/import/retake remain explicit; no extra hints or practice modes",
+      "state": "Actual saved titles, counts, randomized options and immutable snapshots remain authoritative, including historical individual attempts; catalog, material reading and vocabulary composition unchanged",
+      "validation": "tests/e2e/kanji-spotlight.spec.ts plus existing kanji-workspace, kanji-session-focus and question-spotlight regressions",
+      "evidence": [
+        ".impeccable/review/kanji-spotlight-1536-light.png",
+        ".impeccable/review/kanji-spotlight-1366-dark-top.png",
+        ".impeccable/review/kanji-spotlight-760-dark-bottom.png",
+        ".impeccable/review/kanji-spotlight-completed-760.png"
+      ]
+    },
+    "lexiconUnitAvailability": {
+      "sources": "content/learn/lexicon/index.mjs; src/VocabularyHome.tsx and src/KanjiHome.tsx",
+      "rule": "Catalog layout and notices follow actual loaded unit availability. All20 reviewed units use the approved catalogs, material pages and Spotlight practice in release1.5.0 and the local preview; nonready units retain reference fallback",
+      "copy": "Show actual reference count, or Seluruh unit tersedia untuk dipelajari; do not hardcode Unit02-20 as unavailable",
+      "provenance": "Lexicon1.1.0 full manifest approved through independent U01?U10/U11?U20 reports and exact aggregate digest; release resources remain separate from draft preview",
+      "foundations": "Airy Focus tokens/fonts/components unchanged; no new stroke work",
+      "validation": "tests/lexicon-units.test.ts and tests/e2e/lexicon-all-units.spec.ts"
+    },
+    "catalogDirectoryRemoval": {
+      "sources": "src/VocabularyHome.tsx, src/KanjiHome.tsx and src/vocabulary-home.css",
+      "userRefinement": "Remove Lihat seluruh 40 kata and Lihat daftar kanji from ready catalogs, with their unused local directory views",
+      "layout": "No replacement control or reserved blank gap; retain actual session/character preview, native unit selector and explicit session entry",
+      "preserved": "Direct nonready source-reference lists, material and completed-practice Hafalan imports, saved state, APIs and shared Airy Focus foundations",
+      "verification": "Updated existing catalog, track, Learn and all-unit desktop scenarios use session navigation instead of removed shortcuts"
+    },
+    "courseImportFocusConfirm": {
+      "sources": "src/CourseImportDialog.tsx, src/course-import.css, src/StudyDialog.tsx and src/Lexicon.tsx",
+      "approvedReference": "docs/mockups/course-import/01-focus-confirm-session.png",
+      "scope": "Course import dialog only; preserve actual material/practice backgrounds, single-vs-session scope, APIs, progress, grading and FSRS",
+      "layout": "760px dialog, real unit/session context and mint count, read-only mint-header table, one native deck selector, lazy-default help, sky duplicate policy and separate Learn-progress note; Batal/charcoal confirm footer",
+      "data": "Safe metadata in selected ID order. Vocabulary term/reading/meaning; Kanji character/meaning/context word and reading. Actual one/five/other counts and saved titles, no source editing or checkboxes",
+      "states": "Whole selection plus decks load before confirmation; version/alive guards reject cancelled/stale reads. Loading and errors accessible/retryable. Save uses IDs/deck only, preserves selection on failure and blocks dismissal/duplicate submission while pending",
+      "accessibility": "Existing focus-managed StudyDialog, explicit unique selector label, focus after ready, trigger restoration on cancel, error focus, busy close disabled. Native minimum scrolls body while header/footer remain reachable, long cells wrap, both shared themes and offline fonts",
+      "validation": "tests/e2e/course-import-focus-confirm.spec.ts plus full existing desktop suite",
+      "evidence": [
+        ".impeccable/review/course-import-vocabulary-1536-light.png",
+        ".impeccable/review/course-import-kanji-1536-light.png",
+        ".impeccable/review/course-import-kanji-760-light.png",
+        ".impeccable/review/course-import-kanji-760-dark.png"
+      ]
+    },
+    "grammarShells": {
+      "scope": "Six reusable shells with one representative per grammar group; full132-lesson authoring excluded by user on2026-11-15.",
+      "renderer": "src/GrammarConcept.tsx",
+      "lesson": "src/LearnLesson.tsx",
+      "styles": "src/grammar-revamp.css",
+      "guide": "docs/grammar-shells.md",
+      "representatives": {
+        "Demonstratives": {
+          "id": "G007",
+          "kind": "position"
+        },
+        "Particles": {
+          "id": "G033",
+          "kind": "focus"
+        },
+        "Adjectives": {
+          "id": "G040",
+          "kind": "anatomy"
+        },
+        "Verb forms / syntax": {
+          "id": "G103",
+          "kind": "formation"
+        },
+        "Sentence patterns": {
+          "id": "G115",
+          "kind": "frame"
+        },
+        "Time & counters": {
+          "id": "G018",
+          "kind": "timeline"
+        }
+      },
+      "selection": "Model follows the authored concept, not a mandatory strand-to-kind assignment.",
+      "foundations": "Airy Focus shared typography/spacing/radius/offline fonts; shared sand light/dark surface added for the third reference card.",
+      "behavior": "Seven panels, saved Kanji/Kana, keyboard section focus, explicit practice, immutable historical snapshots, ungraded production rubric; no automatic completion or sample-answer action.",
+      "publication": "Local six-lesson preview only; reviewed base in normal builds, explicit exact-review-gated v2 publication.",
+      "demonstrativesMeaning": {
+        "source": "docs/mockups/inspiration-grammar/demonstratives-strand/makna.png",
+        "scope": "G007 local preview; temporary copy taken from mockup",
+        "data": "meaningPage.layout=demonstratives; separate annotated example",
+        "order": [
+          "Concept heading",
+          "One introductory paragraph",
+          "Three mint/sky/sand cards",
+          "Centered viewpoint caption",
+          "Sky example and translation/context"
+        ],
+        "omitted": [
+          "Tujuan belajar",
+          "Situasinya",
+          "Apa maksud ucapan ini",
+          "Fungsi"
+        ],
+        "responsive": "Three aligned cards at native760px minimum; stack below650px; outer-page scrolling",
+        "navigation": "Shared seven sections and full-width footer; persisted Kanji/Kana and read-only browsing"
+      },
+      "demonstrativesPages": {
+        "source": "docs/mockups/inspiration-grammar/demonstratives-strand/",
+        "scope": "All seven G007 local-preview panels; temporary mockup copy",
+        "renderer": "src/DemonstrativePanels.tsx + src/LearnLesson.tsx",
+        "styles": "src/demonstrative-pages.css",
+        "data": "Optional validated teaching.demonstrativePages; no lesson-ID rendering branch",
+        "panels": {
+          "Pola": "Mint formula, three usage/example/meaning rows, full-width sand note",
+          "Contoh": "Three framed situations, two dialogue bubbles, sand explanation",
+          "Penggunaan": "Three numbered mint decisions, sand boundary case",
+          "Perbandingan": "Stand-alone vs nominal-modifier table, three danger-soft corrections",
+          "Latihan": "Reference introduction plus actual saved four-question Practice",
+          "Ringkasan": "Three numbered points, wristwatch production, ungraded writing"
+        },
+        "confirmedException": "User explicitly kept sample-answer button removed; Kana control remains persisted.",
+        "completion": "Check/Selesai depends on actual saved completion and returns to unit without marking or grading.",
+        "foundations": "Existing shared mint/sky/sand/danger and offline font/spacing/shape roles; no further tokens."
+      },
+      "verbFormsPages": {
+        "source": "docs/mockups/inspiration-grammar/verb-forms-strand/",
+        "scope": "Seven G103 local-preview pages; temporary supplied copy",
+        "renderer": "src/VerbPanels.tsx plus shared reference panels",
+        "styles": "src/verb-pages.css and shared reference CSS",
+        "data": "meaningPage.layout=verb-forms; verbPages; optional comparison.note",
+        "meaning": "Three sky/mint/sand stem + desire + politeness parts, centered caption and sky example",
+        "formation": "Separate verb-group/stem/result and form/example/meaning tables",
+        "otherPanels": "Three situations, four decisions and third-person boundary, action/object comparison, real practice and ungraded summary writing",
+        "behavior": "Persisted Kana and keyboard focus; four saved answers required for Selesai; sample-answer control stays removed",
+        "foundations": "Existing Airy Focus tokens and offline font roles"
+      },
+      "sentencePatternsPages": {
+        "source": "docs/mockups/inspiration-grammar/sentence-patterns-strand/ (summary: sifat.png)",
+        "scope": "Seven G115 local-preview pages with temporary supplied copy",
+        "renderer": "Shared GrammarConcept and reference panels in LearnLesson",
+        "styles": "src/sentence-pages.css and shared reference CSS",
+        "data": "meaningPage.layout=sentence-patterns with frame visual; sentencePages: DemonstrativePages",
+        "meaning": "Three centered sky/mint/sand comparison slots, caption and sky example",
+        "otherPanels": "Formation table/question variation, three situations, four decisions, yori/houga comparison and corrections, actual practice, summary with ungraded writing",
+        "behavior": "Persisted Kana and focus; four saved answers required for Selesai; no sample-answer control",
+        "foundations": "Existing Airy Focus tokens and bundled offline fonts"
+      },
+      "particlesPages": {
+        "source": "docs/mockups/inspiration-grammar/particles-strand/",
+        "scope": "Seven G033 local-preview pages; temporary mockup copy",
+        "renderer": "src/ParticlePanels.tsx plus shared src/DemonstrativePanels.tsx",
+        "styles": "src/particle-pages.css and shared reference panel CSS",
+        "data": "meaningPage.layout=particles; particlePages; optional formation.explanation",
+        "meaning": "Surface/sand room-light/spotlight model, two contextual cards, closing narrative",
+        "usage": "Four numbered decisions, two bordered boundary cases and closing note",
+        "otherPanels": "Shared formula/table, three situations/dialogue, comparison/corrections, real Practice and ungraded summary writing",
+        "behavior": "Saved Kana/keyboard focus/immutable four-question snapshots; actual completion enables Selesai; no sample-answer button or automatic study",
+        "foundations": "Existing Airy Focus semantic colors, fonts, shapes and spacing only"
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Capsule action used for import and explanation. Explicit text selections always show one compact AI action; direct word clicks open vocabulary lookup.",
+      "html": "<button class=\"ds-primary\">Buka EPUB</button>",
+      "css": ".ds-primary {display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;min-height:44px;border-radius:var(--radius-pill);white-space:nowrap;font-family:var(--font-ui);font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);border:0;background:var(--action);color:var(--action-ink);}.ds-primary:hover:not(:disabled){background:var(--action-hover);}.ds-primary:disabled{cursor:default;opacity:.45;}.ds-primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }@media(prefers-reduced-motion:reduce){.ds-primary{transition:none!important;}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Surface action for cancellation and supporting operations.",
+      "html": "<button class=\"ds-secondary\">Batal</button>",
+      "css": ".ds-secondary {display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;min-height:44px;border-radius:var(--radius-pill);white-space:nowrap;font-family:var(--font-ui);font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);border:1px solid var(--border);background:var(--surface);color:var(--ink);}.ds-secondary:hover:not(:disabled){background:var(--surface-subtle);}.ds-secondary:disabled{cursor:default;opacity:.45;}.ds-secondary:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none!important;}}"
+    },
+    {
+      "name": "Navigation trigger",
+      "kind": "nav",
+      "refersTo": "navigation-trigger",
+      "description": "Reader contents capsule; expanded state is mint. Application library navigation is a separate direct destination without dropdown.",
+      "html": "<button class=\"ds-navigation\" aria-expanded=\"true\">Daftar isi <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-navigation {display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;min-height:44px;border-radius:var(--radius-pill);white-space:nowrap;font-family:var(--font-ui);font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);gap:10px;padding:12px 16px;border:0;background:var(--surface-subtle);color:var(--ink);}.ds-navigation[aria-expanded=\"true\"]{background:var(--mint);color:var(--mint-ink);}.ds-navigation:hover{background:var(--surface-subtle);}.ds-navigation:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }@media(prefers-reduced-motion:reduce){.ds-navigation{transition:none!important;}}"
+    },
+    {
+      "name": "Library search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Subtle capsule search container with a transparent text field.",
+      "html": "<label class=\"ds-search\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-search-input\" aria-label=\"Cari buku\" placeholder=\"Cari buku\" /></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:10px;background:var(--surface-subtle);color:var(--ink);border-radius:var(--radius-pill);padding:10px 16px;width:fit-content;font-family:var(--font-ui);}.ds-search-input{background:transparent;border:0;color:var(--ink);font-family:var(--font-ui);font-size:var(--text-sm);width:220px;min-width:0;padding:4px;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);}.ds-search-input::placeholder{color:var(--muted);}.ds-search-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }@media(prefers-reduced-motion:reduce){.ds-search-input,.ds-search{transition:none!important;}}"
+    },
+    {
+      "name": "Saved-position chip",
+      "kind": "chip",
+      "refersTo": "save-chip",
+      "description": "Passive mint status beside the chapter pager.",
+      "html": "<span class=\"ds-save\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m20 6-11 11-5-5\"/></svg>Posisi tersimpan</span>",
+      "css": ".ds-save{display:inline-flex;align-items:center;gap:7px;padding:10px 13px;border-radius:var(--radius-pill);background:var(--mint);color:var(--mint-ink);white-space:nowrap;font-family:var(--font-ui);font-size:var(--text-xs);font-weight:500;}"
+    },
+    {
+      "name": "Reading surface",
+      "kind": "card",
+      "refersTo": "reader-card",
+      "description": "Large rounded surface, shown with the implemented reader-tools region.",
+      "html": "<section class=\"ds-reader-card\"><div class=\"ds-reader-tools\"><span class=\"ds-chapter\" lang=\"ja\">ç¬¬ä¸€ç« </span></div></section>",
+      "css": ".ds-reader-card{display:flex;flex-direction:column;min-width:0;min-height:0;border-radius:var(--radius-panel);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-surface);position:relative;}.ds-reader-tools{display:flex;align-items:center;gap:var(--space-2);padding:22px 28px 12px;}.ds-chapter{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:44px;font-family:var(--font-japanese);font-size:var(--text-sm);font-weight:500;border-radius:var(--radius-pill);background:var(--surface-subtle);white-space:nowrap;}"
+    },
+    {
+      "name": "Learning tabs",
+      "kind": "nav",
+      "refersTo": "learning-tabs",
+      "description": "Mint active option on a subtle capsule track.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">Penjelasan</button><button class=\"ds-tab\">Riwayat</button></div>",
+      "css": ".ds-tabs{display:flex;align-items:center;gap:4px;background:var(--surface-subtle);border-radius:var(--radius-pill);padding:4px;}.ds-tab{flex:1;min-width:0;padding:10px 8px;font-family:var(--font-ui);font-size:var(--text-sm);font-weight:600;color:var(--ink);border:0;border-radius:var(--radius-pill);background:transparent;white-space:nowrap;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}.ds-tab-active{background:var(--mint);color:var(--mint-ink);}.ds-tab:hover{background:var(--surface-subtle);}.ds-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }@media(prefers-reduced-motion:reduce){.ds-tab,.ds-tabs{transition:none!important;}}"
+    },
+    {
+      "name": "Icon button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Circular subtle action with border-tone hover.",
+      "html": "<button class=\"ds-icon\" aria-label=\"Cari\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg></button>",
+      "css": ".ds-icon{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;padding:10px;color:var(--ink);background:var(--surface-subtle);border:0;border-radius:var(--radius-pill);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);}.ds-icon:hover:not(:disabled){background:var(--border);}.ds-icon:disabled{cursor:default;opacity:.45;}.ds-icon:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }@media(prefers-reduced-motion:reduce){.ds-icon{transition:none!important;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Airy Focus",
+    "overview": "Airy Focus pairs a cool canvas with broad, rounded reading surfaces, a floating top toolbar, and a separate learning panel. Mint and sky fields soften the surrounding workspace; the book remains the visual center.\n\nThe approved style reference is `docs/mockups/v2/02-airy-focus-v2.png`. It guides the application-wide typography, palette, and form language; it is not a runtime asset. The implementation is a code-led adaptation of that reference, not a claim of exact raster color extraction.",
+    "keyCharacteristics": [
+      "Bundled Plus Jakarta Sans for UI and Noto Serif JP for Japanese reading.",
+      "Cool neutral surfaces with mint state emphasis and sky background fields.",
+      "Capsule controls, broad panel corners, and diffuse downward shadows.",
+      "Direct application destinations and an independently dismissible learning panel."
+    ],
+    "rules": [
+      {
+        "name": "The Shared Theme Rule",
+        "body": "Use the shared semantic theme for both application chrome and book rendering; a theme change must reach both.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Scripts Rule",
+        "body": "Use Plus Jakarta Sans for UI hierarchy and Noto Serif JP for Japanese reading, quotations, and book text labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Floating Surface Rule",
+        "body": "Use ambient surface depth for major regions and stronger popover depth for transient content.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take token values from `src/design-system.ts` and consume their CSS variables in application styles.",
+      "Do use the same shared theme objects and Japanese font stack when styling the scriptless EPUB frame.",
+      "Do keep reading size, line height, and measure adjustable independently of UI typography.",
+      "Do retain visible keyboard focus, semantic controls, and reduced-motion handling.",
+      "Do preserve the collapsed contents menu and responsive learning-panel behavior."
+    ],
+    "donts": [
+      "Don't reintroduce ivory/moss tokens, Georgia UI headings, or a permanent navigation sidebar from the superseded system.",
+      "Don't treat the approved mockup as a runtime image or claim its palette was extracted exactly.",
+      "Don't copy application body rules into book content; share font faces and the explicit reader styles.",
+      "Don't hardcode a second theme palette in components or isolate dark mode from the reader."
+    ]
+  }
+}

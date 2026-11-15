@@ -1,0 +1,11 @@
+# Course import — Focus Confirm Session
+
+The user selected option1, specifically `docs/mockups/course-import/01-focus-confirm-session.png`, and requested implementation. Scope is the existing course-import dialog, preserving the actual material/practice backgrounds and established Airy Focus foundations/offline fonts.
+
+Show a centered white dialog with real unit/session context, actual selected count, and a read-only table. Vocabulary columns are Kosakata/Bacaan/Arti. Kanji columns are Kanji/Arti/Kata contoh · bacaan, using the first contextual word and its actual reading rather than a generic character reading. The same design supports one item, five-item sessions and other actual supplied counts; no checkboxes or editing fields are introduced. Fetch safe item metadata through existing lexicon.item and existing deck API, preserving selected-ID order.
+
+One native destination selector applies to every item. Keep lazy default-deck creation, the sky existing-card policy note, separate Learn-progress copy, Batal/X and one charcoal Tambahkan N materi action. Nothing saves while opening, loading, retrying metadata or cancelling. Disable confirmation until all selected metadata and decks load. Guard stale/unmounted reads. Save remains explicit, serialized and uses IDs/selected deck only; preserve a save failure's selection for retry and prevent dismissal while save is pending. Reimports retain edits/schedules through the existing backend.
+
+Use the existing focus-managed StudyDialog. Keep header/footer reachable at the native 760×620 minimum while the body scrolls; long text wraps without horizontal overflow. Both themes use shared tokens. Initial focus moves to the enabled destination selector after successful load, cancellation restores trigger focus, and loading/error/status feedback remains accessible.
+
+Alternatives considered in the mockups were Context Sheet and Inline Composer; the user chose Focus Confirm. Extend the current shared importer instead of creating new page/routes or import APIs. Completed-practice actions still import the saved session's items; material headers still import only the current item. No grading/progress, source content, FSRS, AI, credentials, stroke work or catalog-shortcut changes.

@@ -1,0 +1,35 @@
+{
+  "concept": "Focus Confirm — whole session variant",
+  "approved": true,
+  "generator": "built-in image_gen.imagegen",
+  "sourcePath": "C:\\Users\\Desupacito\\.codex\\generated_images\\01a1d737-955e-7c72-8917-4182eb754615\\exec-bc3424f5-458c-43ca-895e-7642a1033eb6.png",
+  "workspacePath": "E:\\Project\\Obo\\docs\\mockups\\course-import\\01-focus-confirm-session.png",
+  "referenceImage": "docs/mockups/course-import/01-focus-confirm.png",
+  "selectedItems": {
+    "vocabulary": [
+      "V011",
+      "V012",
+      "V013",
+      "V014",
+      "V015"
+    ],
+    "kanji": [
+      "K001",
+      "K002",
+      "K003",
+      "K004",
+      "K005"
+    ]
+  },
+  "state": "Five read-only session items, one destination, explicit unconfirmed import; current bulk entry remains the completed-practice footer",
+  "prompt": "Use case: ui-mockup. EDIT the supplied paired Obo Focus Confirm image into a BULK SESSION IMPORT variant. Keep its same 3:1 paired layout, existing PNG dimensions, two app screens, current app chrome/active tracks/backgrounds, Airy Focus palette, bundled-font visual roles, scrim and rounded centered dialogs. Change only the two foreground import dialogs, enlarging their height/width enough for the actual five-item session contents. Keep the vocabulary screen LEFT and Kanji screen RIGHT. This is a new sibling variant, not a replacement of the single-item design.\n\nBoth dialogs remain titled 'Tambah ke Hafalan', with close X. Replace the single-item mint identity box with an open READ-ONLY list of FIVE actual session items, separated by fine neutral rules. No checkboxes, per-row save actions, delete icons or editing fields: this state is the explicit whole-session import, all five items are in scope. A compact mint count capsule '5 materi' can sit beside the session context. The list must show ALL FIVE rows, the destination selector and the confirm/cancel footer completely unclipped. Use 14-16px UI text and clear Japanese, flexible row heights for long meanings. Flat open list, no pile of nested cards.\n\nLEFT subtitle: 'Unit 01 · Sesi 3 · 5 kosakata'. List headings 'Kosakata', 'Bacaan', 'Arti'. Source order and exact contents:\n1. インドネシア | インドネシア | Indonesia\n2. 名前 | なまえ | nama\n3. 姓 | せい | nama keluarga; marga\n4. 学生 | がくせい | pelajar; mahasiswa\n5. 留学生 | りゅうがくせい | pelajar internasional; pelajar yang belajar di luar negeri\nAllow the final meaning to wrap naturally over two lines; don't reduce it to tiny text or omit the last row.\nBelow list, label 'Dek tujuan' and one native select 'Gunakan dek Kosakata N5'. This choice applies to all five items.\n\nRIGHT subtitle: 'Unit 01 · Sesi 1 · 5 kanji'. List headings 'Kanji', 'Arti', 'Kata contoh · bacaan'. Source order and exact contents:\n1. 日 | hari; matahari | 日本 / にほん\n2. 本 | buku; asal | 本 / ほん\n3. 人 | orang | 人 / ひと\n4. 名 | nama | 名前 / なまえ\n5. 学 | belajar; studi | 学生 / がくせい\nThe third column is explicitly the CONTEXT WORD reading; do not present it as the single character's only reading. No On/Kun cheat sheets or stroke controls.\nBelow list, label 'Dek tujuan' and one native select 'Gunakan dek Kanji N5'. This choice applies to all five items.\n\nShared bottom content in each dialog: small help 'Dek bawaan dibuat saat diperlukan.'; quiet sky policy note 'Kartu yang sudah ada mempertahankan suntingan dan jadwalnya.'; separate line 'Progres Learn tetap terpisah.'; footer secondary 'Batal' and exactly ONE charcoal primary 'Tambahkan 5 materi', both44px minimum and enabled. There must be NO leftover 'Tambahkan 1 materi' buttons or single-item summary boxes.\n\nThis is unconfirmed import, not a saved-success screen. Do not invent duplicate counts, five-new-card claims, scores, progress bars, new-deck-name fields, AI, FSRS settings or extra steps. No automatic import, no reading/meaning edits, no change to source spellings, no Word Spotlight/Reading Workspace implementation names in the product UI. Keep all visual treatment consistent between the two dialogs. Preserve the existing muted background materials; they are illustrative context, and the mockup does not change the current single-item material-header action into an implicit batch action. The whole-session flow is launched explicitly from the completed session.",
+  "implementation": {
+    "sources": [
+      "src/CourseImportDialog.tsx",
+      "src/course-import.css",
+      "src/StudyDialog.tsx",
+      "src/Lexicon.tsx"
+    ],
+    "validation": "docs/superpowers/plans/2026-11-14-course-import-focus-confirm-validation.md"
+  }
+}

@@ -1,0 +1,15 @@
+# Approved Grammar revamp
+
+Scope correction on2026-11-15: the user only needs shells for each grammar type, not all132 reauthored lessons. Deliver the six reusable concept compositions and seven shared panels through the six existing representatives. Bulk authoring, current-course publication and a new installer are outside this task. Do not use subagents. Earlier full-course rollout wording below records the former scope and is superseded by this correction.
+
+User approved the conversational plan on2026-11-14 and requested implementation. Revamp explanations and exercises together; sentence production is self-evaluated; rollout is G007, six representative lessons, then per unit through132 objectives.
+
+Preserve Airy Focus tokens, offline Plus Jakarta Sans/Noto Serif JP, seven sections, Kanji/Kana, explicit practice and immutable historical snapshots. Do not reintroduce studied/sample-answer buttons, automatic AI or forced completion. Mockups in docs/mockups/inspiration-grammar and the19-page technical PDF are pedagogical references, not replacement UI/spec authority. Canonical inventory remains resources/syllabus/JLPT_N5_Canonical_Content_Inventory_v1_0.xlsx.
+
+New teaching adds explicit concept/Indonesian contrast and authored visual, decision steps/new borderline situation, comparison aspects and guided production rubric. Examples progress sentence/dialogue/reading. Four scored questions cover context/nuance/correction/exam; IDs Q4–Q7, old Q1–Q3 remain historical. Production is not graded or required for completion. Reviews retain20 unique eligible scored questions. Old attempts resume unchanged; explicit retake uses current bank. Existing database is sufficient.
+
+Use one renderer and data-selected visual kinds: position, focus, anatomy, formation, frame, timeline. Select by the actual concept, not rigid strand mapping. Build primitives when pilot data needs them. Responsive typography/colors/shape remain shared. Contextually unsuitable forms must be distinguished from ungrammatical forms. Word counts are editing guidance, never reasons to pad prose or fabricate errors.
+
+Freeze original range modules/merge loader/approval. Add manifested per-ID .mjs overlays through a separate composer; one active compiled lesson per ID. Reuse unchanged reviewed base fields as explicit frozen dependencies, while authoring the new explanations/examples/questions. Derive top-level explanation/formation/examples for catalog previews from the active teaching. Validate unchanged nonmigrated output equality. New source/report identities and frozen base identity are checked before release; renderer-only changes do not invalidate language approval. Published resources remain untouched until real independent review.
+
+Pilot gate: seven panels, context/borderline/distractor/self-evaluation walkthrough, light/dark desktop/compact, keyboard, Kanji/Kana, no network/AI, legacy partial lesson/review and completed history preserved. Representative IDs G007/G033/G040/G103/G115/G018; smoke outliers G034/G055. Continue approved plan autonomously after the measured gate, reporting results; no new installer is requested.

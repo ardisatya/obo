@@ -1,0 +1,30 @@
+Use case: ui-mockup.
+Create ONE high-fidelity PNG comparison image, 3072x1024 landscape. It contains TWO complete Obo desktop UI mockups side by side, each1536x1024: LEFT is vocabulary material importing one word, RIGHT is Kanji material importing one character. A quiet 1px seam separates the two screens. Both screens show the SAME proposed import-component design adapted to the item type. No browser/OS/device frames, no outer presentation title, no concept names/numbers, no annotations or watermarks.
+
+Product truth: this is the explicit 'Tambah ke Hafalan' action inside Learn, not reader vocabulary saving, the catalog, a practice question, or an FSRS review. This screenshot is BEFORE confirmation, deck data already loaded, nothing has been saved. Cancel and X close without creating a card/deck. The user chooses an existing deck or uses a lazily created default deck; existing cards retain edits and schedules. Import does not mark Learn complete. No course-content editing in this import form.
+
+Visual authority: Obo Airy Focus. Cool canvas #F3F5F7, white surface #FFFFFF, charcoal ink/actions #202124, muted #5F6873, border #E3E8EC, mint #D9F8EB and mint-ink #246B52, sky #DDEEFF. Rounded white main surface radius32, floating toolbar radius24, form/control corners14 or22px, pill actions minimum44px high. Plus Jakarta Sans for UI/Indonesian, Noto Serif JP for Japanese. Shared type hierarchy:32px page title,24px component title,14-16px body,12-13px metadata, Japanese summary target48-64px. Crisp typography, calm spacing, subtle downward shadows, restrained fine rules, pale-sky upper-left and mint lower-right canvas shapes. No heavy borders, ornamental graphics, dashboard metrics or gradients on text.
+
+Identical app chrome in each1536px half: floating white toolbar x44 y30 w1448 h76, lowercase bold obo left, centered Perpustakaan / Learn / Hafalan icon-label navigation with Learn active, green dot 'Buku & kamus lokal', moon and gear at right. Perpustakaan has NO dropdown chevron. Track pills below at y130: Grammar / Kosakata / Kanji; Kosakata active mint on LEFT, Kanji active mint on RIGHT. Broad white rounded material panel around x70 y198 w1396 h796.
+
+LEFT exact material context: Unit01, 'Perkenalan dan identitas', Sesi3, second of five words. Lesson Japanese target 名前, reading なまえ, meaning 'nama'. Real example お名前は何ですか。 with translation 'Siapa nama Anda?'. Existing material header has 'Kembali ke unit', actual unit title, 'Tambah ke Hafalan'; session capsules インドネシア / 名前 / 姓 / 学生 / 留学生 with 名前 mint-selected. Preserve Word Spotlight's centered word identity and open teaching layout as the background/context.
+
+RIGHT exact material context: Unit01, 'Perkenalan dan identitas', Sesi1, first of five Kanji. Target 日, meaning 'hari; matahari'. Contextual word 日本 with reading にほん. Real example 日本から来ました。 with translation 'Saya berasal dari Jepang.'. Existing material header has 'Kembali ke unit', actual unit title, 'Tambah ke Hafalan'; capsules 日 / 本 / 人 / 名 / 学 with 日 mint-selected. Preserve Reading Workspace's paired character/context columns as background/context; do not feature stroke-animation controls in this import proposal.
+
+Same functional import content on BOTH halves:
+Title 'Tambah ke Hafalan', close X.
+Read-only identity summary labelled 'Materi pilihan', showing the correct item details for that half.
+LEFT summary 名前 / なまえ / nama.
+RIGHT summary 日 / hari; matahari, plus a small contextual word line 日本 / にほん. Do not confuse the character with its contextual word.
+Label 'Dek tujuan' above a native select with a chevron.
+LEFT select value 'Gunakan dek Kosakata N5'.
+RIGHT select value 'Gunakan dek Kanji N5'.
+Small help 'Dek bawaan dibuat saat diperlukan.'
+Quiet sky note 'Kartu yang sudah ada mempertahankan suntingan dan jadwalnya.'
+Supporting line 'Progres Learn tetap terpisah.'
+Footer buttons: secondary 'Batal' and one charcoal primary 'Tambahkan 1 materi', enabled, each minimum44px. One explicit save action per half.
+No save-success message, spinner, fabricated duplicate count or completed-course badge.
+
+Constraints: preserve source spelling, actual readings and meanings. No editable term/reading/meaning inputs, new-deck-name field, AI button, FSRS interval/retention/weight controls, tags, favorites, checkboxes selecting other materials, invented progress, prices, streaks, score, autoplay, or duplicate save actions. Do NOT reintroduce the removed 'Lihat seluruh 40 kata' or 'Lihat daftar kanji' shortcuts. The summary is a confirmation of saved contents, not the concealed front of a live flashcard. Existing-deck selection and default-deck lazy creation remain the real behavior.
+
+Composition: a focused centered confirmation dialog, identical geometry on both halves. Dim the entire underlying material screen with the approved translucent blue-charcoal scrim, keeping the toolbar/context recognizable. Place one white rounded dialog about620px wide and560-600px tall, centered around y510, with28-32px internal padding and24px heading plus X. Under heading, show a compact mint read-only identity row: Japanese target left, reading/meaning to its right; the Kanji version adds contextual 日本 / にほん beneath its meaning. No nested white card inside the modal. Below, full-width labelled destination select, small lazy-deck help, restrained sky duplicate-policy note and separate Learn-progress line. Fine rule above bottom action row, Batal left and charcoal Tambahkan1materi right. All form content/actions fit without clipping. This is a direct refinement of Obo's existing CourseImportDialog, with a useful identity summary and clearer grouping.
