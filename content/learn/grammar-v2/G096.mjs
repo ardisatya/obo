@@ -1,121 +1,594 @@
 export default {
-  id: 'G096',
-  title: 'Sedang melakukan dengan Vています',
-  heading: '“Sedang...” — kegiatan yang berlangsung sekarang.',
-  definition: 'Bahasa Indonesia memakai kata “sedang” di depan kata kerja. Bahasa Jepang memakai bentuk ています: bentuk te kata kerja ditambah います. Pola ini menyatakan kegiatan yang sedang berlangsung tepat saat berbicara.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '読[よ]んで', label: 'BENTUK TE', note: '読[よ]みます → 読[よ]んで' },
-      { form: 'い', label: 'PENGHUBUNG', note: 'て ＋ います' },
-      { form: 'ます', label: 'SOPAN', note: 'います / いません / いました' }
-    ],
-    caption: '今[いま]、本[ほん]を読[よ]んでいます。 — “Sekarang saya sedang membaca buku.”',
-    example: { ja: '今[いま]、雨[あめ]が降[ふ]っています。', translation: 'Sekarang sedang turun hujan. Kegiatan berlangsung saat ini.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk te, lalu tempel います.', pattern: 'V-te ＋ います',
-      groups: [
-        { group: 'V1 (godan)', verb: '読[よ]みます', stem: '読[よ]んで', result: '読[よ]んでいます' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べて', result: '食[た]べています' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'して / 来[き]て', result: 'しています / 来[き]ています' }
-      ],
-      variants: [
-        { use: 'Negatif', ja: '今[いま]、テレビを見[み]ていません。', translation: 'Sekarang saya tidak sedang menonton TV.' },
-        { use: 'Lampau', ja: '昨日[きのう]、雨[あめ]が降[ふ]っていました。', translation: 'Kemarin, hujan sedang turun.' },
-        { use: 'Tanya', ja: '今[いま]、何[なに]をしていますか。', translation: 'Sekarang, kamu sedang melakukan apa?' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menempel います pada bentuk ます. 読[よ]みますいます salah — bentuk te dulu, baru います. Dan ている progresif hanya untuk kegiatan yang sedang berjalan, bukan untuk kebiasaan (G097) atau keadaan hasil (G098).'
-    },
-    examples: {
-      heading: 'Tiga situasi “sedang”.',
-      sentence: { label: '1 · Kalimat tunggal — saat ini', ja: '今[いま]、私[わたし]はご飯[はん]を食[た]べています。', translation: 'Sekarang saya sedang makan.' },
-      dialogue: {
-        label: '2 · Dialog — menelepon',
-        turns: [
-          { ja: 'A：今[いま]、何[なに]をしていますか。', translation: 'Sekarang, kamu sedang melakukan apa?' },
-          { ja: 'B：日本語[にほんご]を勉強[べんきょう]しています。', translation: 'Saya sedang belajar bahasa Jepang.' }
-        ],
-        note: 'Pertanyaan dengan 今[いま] menanyakan kegiatan saat ini; jawabannya memakai ています juga.'
+  "id": "G096",
+  "title": "Vています（進行[しんこう]） · Kegiatan yang sedang berlangsung",
+  "heading": "Ceritakan kegiatan yang sedang dilakukan",
+  "definition": "Kamu melihat Mika di meja. Pensilnya masih bergerak di atas kertas. Seorang teman bertanya apa yang sedang Mika lakukan, lalu kamu menjawab.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ミカさんは",
+        "label": "Orang yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — sore di rumah', ja: '午後[ごご]5時[じ]です。母[はは]は台所[だいどころ]でご飯[はん]を作[つく]っています。父[ちち]はテレビを見[み]ています。私[わたし]は宿題[しゅくだい]をしています。', translation: 'Jam 5 sore. Ibu sedang memasak di dapur. Ayah sedang menonton TV. Saya sedang mengerjakan PR. Tiga kegiatan, semuanya sedang berlangsung pada waktu yang sama.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah kegiatannya sedang berlangsung sekarang, saat berbicara?',
-        'Ubah kata kerjanya ke bentuk te.',
-        'Tambahkan います (atau いません / いました untuk negatif dan lampau).',
-        'Periksa penanda waktu: 今[いま] berarti progresif. Kalau kegiatannya rutin (毎日[まいにち]) atau sudah selesai menjadi keadaan, ini bukan G096 — lihat G097 dan G098.'
-      ],
-      borderlineTitle: 'Kasus batas: sedang vs kebiasaan',
-      borderline: '田中[たなか]さんは毎朝[まいあさ]走[はし]っています。 Kalimat ini memakai ています tetapi maknanya kebiasaan, bukan “sedang berlari sekarang”. Penanda waktunya yang menentukan: 今[いま] → progresif (G096); 毎日[まいにち]・毎朝[まいあさ] → kebiasaan (G097). Tanpa penanda waktu, konteks percakapan yang memutuskan.'
-    },
-    comparison: {
-      heading: '進行[しんこう] vs 習慣[しゅうかん] — sedang vs rutin.', leftLabel: '今[いま]、走[はし]っています。', rightLabel: '毎日[まいにち]、走[はし]っています。',
-      rows: [
-        { aspect: 'Waktu', left: 'Sekarang, saat berbicara', right: 'Rutin, berulang-ulang' },
-        { aspect: 'Penanda waktu', left: '今[いま]', right: '毎日[まいにち]・毎朝[まいあさ]・毎週[まいしゅう]' },
-        { aspect: 'Pertanyaan', left: '今[いま]、何[なに]をしていますか。', right: '毎朝[まいあさ]、何[なに]をしますか。' }
-      ],
-      note: 'Fungsi ketiga ている adalah hasil (G098): 結婚[けっこん]しています — “sudah menikah”, bukan “sedang menikah”. Tiga fungsi itu bentuknya sama, maknanya dibedakan dari kata kerja dan penanda waktunya.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '今[いま]、本[ほん]を読[よ]みますいます。', right: '今[いま]、本[ほん]を読[よ]んでいます。', reason: 'います menempel pada bentuk te, bukan pada bentuk ます.' },
-        { wrong: '今[いま]、本[ほん]を読[よ]みます。', right: '今[いま]、本[ほん]を読[よ]んでいます。', reason: 'ます saja tidak menandai “sedang”; untuk kegiatan yang sedang berlangsung perlu ています.' },
-        { wrong: '今[いま]、雨[あめ]が降[ふ]ります。', right: '今[いま]、雨[あめ]が降[ふ]っています。', reason: '降[ふ]ります bisa berarti kebiasaan atau masa depan; “sedang turun sekarang” memakai 降[ふ]っています.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vています progresif = sedang berlangsung sekarang: bentuk te ＋ います.',
-        'Penanda waktunya 今[いま] — kegiatan terjadi saat berbicara.',
-        'Bentuk sama, makna beda: rutin itu G097, keadaan hasil itu G098.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan apa yang sedang kamu lakukan sekarang (satu kegiatan).' }
+      {
+        "form": "今[いま]",
+        "label": "Waktu sekarang"
+      },
+      {
+        "form": "絵[え]を",
+        "label": "Objek kegiatan"
+      },
+      {
+        "form": "描[か]いています",
+        "label": "Kegiatan yang berlangsung"
+      }
+    ],
+    "caption": "Pelaku · Waktu · Objek · Kegiatan yang berlangsung",
+    "example": {
+      "ja": "ミカさんは今[いま]、絵[え]を描[か]いています。",
+      "translation": "Mika sedang menggambar."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai kata “sedang” yang berdiri sendiri: “Saya sedang membaca.” Bahasa Jepang mengubah kata kerjanya: 読[よ]みます menjadi 読[よ]んでいます. Kata “sedang” tidak diterjemahkan menjadi kata tersendiri.',
-  meaning: 'ています progresif dipakai untuk kegiatan yang sedang berlangsung tepat saat berbicara. 今[いま]、本[ほん]を読[よ]んでいます berarti “sekarang saya sedang membaca buku” — kegiatan itu dimulai sebelum kalimat diucapkan dan belum selesai.\n\nCara membentuknya: ubah kata kerja ke bentuk te, lalu tambah います. 読[よ]みます → 読[よ]んで → 読[よ]んでいます; 食[た]べます → 食[た]べて → 食[た]べています; します → して → しています. Bentuk te inilah yang harus dikuasai dulu — います tidak pernah menempel langsung pada bentuk ます.\n\nHati-hati: ている punya tiga fungsi yang bentuknya identik. G096 ini hanya yang progresif — “sedang”. Kalau kegiatannya berulang setiap hari, itu kebiasaan (G097); kalau kata kerjanya sudah selesai dan hasilnya bertahan sebagai keadaan, itu hasil (G098). Penanda waktu adalah kunci tercepat: 今[いま] menunjuk progresif, 毎日[まいにち] menunjuk kebiasaan.',
-  visual: { kind: 'formation', caption: 'Bentuk te dulu, baru います — ます tidak pernah bertemu います.', items: [
-    { label: 'BENTUK SOPAN AWAL', form: '読[よ]みます', description: 'Membaca sebagai kegiatan.' },
-    { label: 'BENTUK TE', form: '読[よ]んで', description: 'Ubah ます menjadi bentuk te.' },
-    { label: 'SEDANG BERLANGSUNG', form: '読[よ]んでいます', description: 'Sedang membaca sekarang.' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah kegiatan ini sedang berlangsung saat saya berbicara?',
-    'Ubah kata kerjanya ke bentuk te.',
-    'Tambahkan います.',
-    'Periksa penanda waktu: 今[いま] cocok dengan progresif; 毎日[まいにち] berarti kebiasaan (G097).'
-  ], borderline: { situation: 'Teman menelepon dan bertanya apa yang kamu lakukan. Kamu sedang memasak.', choice: '今[いま]、ご飯[はん]を作[つく]っています。', reason: 'Kegiatan sedang berlangsung saat telepon itu — pakai ています progresif, bukan ます biasa yang bisa berarti kebiasaan.' } },
-  comparison: { title: 'Sedang berlangsung vs biasa dilakukan', leftLabel: '今[いま]、本[ほん]を読[よ]んでいます。', rightLabel: '毎日[まいにち]、本[ほん]を読[よ]みます。', rows: [
-    { aspect: 'Isi utama', left: 'Sedang membaca sekarang.', right: 'Biasa membaca setiap hari.' },
-    { aspect: 'Waktu', left: 'Saat ini, belum selesai.', right: 'Rutin, berulang.' },
-    { aspect: 'Penanda waktu', left: '今[いま].', right: '毎日[まいにち].' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menelepon teman dan ia bertanya apa yang sedang kamu lakukan.', ja: '今[いま]、宿題[しゅくだい]をしています。', translation: 'Sekarang saya sedang mengerjakan PR.', note: '宿題[しゅくだい]をしています = sedang mengerjakan PR saat ini; bentuk te して + います.' },
-    { kind: 'dialogue', context: 'Di telepon, teman bertanya kegiatanmu saat ini.', ja: 'A：今[いま]、何[なに]をしていますか。\nB：ご飯[はん]を食[た]べています。', translation: 'A: Sekarang, kamu sedang melakukan apa?\nB: Saya sedang makan.', note: 'Pertanyaan 今[いま]、何[なに]をしていますか menanyakan kegiatan yang sedang berlangsung; jawabannya memakai ています juga.' },
-    { kind: 'reading', context: 'Kamu menulis apa yang terjadi di rumah sore ini.', ja: '母[はは]は台所[だいどころ]でご飯[はん]を作[つく]っています。父[ちち]はテレビを見[み]ています。私[わたし]は宿題[しゅくだい]をしています。', translation: 'Ibu sedang memasak di dapur. Ayah sedang menonton TV. Saya sedang mengerjakan PR.', note: 'Tiga kegiatan, semuanya sedang berlangsung pada waktu yang sama — semuanya memakai ています.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan います setelah bentuk て",
+      "pattern": "Kata kerja bentuk て + います",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "描[か]く",
+          "stem": "描[か]いて",
+          "result": "描[か]いています"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "読[よ]む",
+          "stem": "読[よ]んで",
+          "result": "読[よ]んでいます"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "弾[ひ]く",
+          "stem": "弾[ひ]いて",
+          "result": "弾[ひ]いています"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "見[み]る",
+          "stem": "見[み]て",
+          "result": "見[み]ています"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べて",
+          "result": "食[た]べています"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "して",
+          "result": "しています"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "練習[れんしゅう]する",
+          "stem": "練習[れんしゅう]して",
+          "result": "練習[れんしゅう]しています"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Akhiran て · Di ruang musik, kamu mendengar seorang teman mengulang bagian lagu dengan gitar. ギター berarti “gitar”.",
+          "ja": "ギターを練習[れんしゅう]しています。",
+          "translation": "Ia sedang berlatih gitar."
+        },
+        {
+          "use": "Akhiran で · Kamu melihat seorang teman tengah membaca halaman buku. 本[ほん] berarti “buku”.",
+          "ja": "本[ほん]を読[よ]んでいます。",
+          "translation": "Ia sedang membaca buku."
+        }
+      ],
+      "note": "Bentuk て dari 読[よ]む adalah 読[よ]んで. Biarkan で tetap utuh saat menambahkan います. Kalau ragu pada bentuk awalnya, tinjau kembali pelajaran bentuk て. Di sini, います mengikuti kata kerja dan menjadi bagian dari pola kegiatan yang sedang berlangsung."
+    },
+    "examples": {
+      "heading": "Kenali kegiatan yang sedang berlangsung",
+      "sentence": {
+        "label": "Majalah di ruang tunggu",
+        "ja": "ユイさんは雑誌[ざっし]を読[よ]んでいます。",
+        "translation": "Yui sedang membaca majalah."
+      },
+      "dialogue": {
+        "label": "Latihan di ruang musik",
+        "turns": [
+          {
+            "ja": "A: 今[いま]、何[なに]をしていますか。",
+            "translation": "A: Kamu sedang apa?"
+          },
+          {
+            "ja": "B: ピアノを練習[れんしゅう]しています。",
+            "translation": "B: Saya sedang berlatih piano."
+          }
+        ],
+        "note": "今[いま] pada pertanyaan A menetapkan waktu sekarang. Ren menjawab dengan ピアノを練習[れんしゅう]しています untuk menyebut latihan yang sedang ia lakukan. Piano memperjelas jenis latihannya."
+      },
+      "reading": {
+        "label": "Dua kegiatan di kamar",
+        "ja": "ハルさんは部屋[へや]でアニメを見[み]ています。\nソラさんは音楽[おんがく]を聞[き]いています。",
+        "translation": "Haru sedang menonton anime di kamar.\nSora sedang mendengarkan musik."
+      }
+    },
+    "usage": {
+      "heading": "Kenali petunjuk bahwa kegiatan berlangsung",
+      "steps": [
+        "Pilih kata kerja yang sesuai dengan kegiatan itu. Tambahkan objek dengan を jika perlu memperjelas apa yang dibaca, ditonton, atau dimainkan.",
+        "Cari petunjuk seperti tangan yang masih bergerak saat menggambar, suara gitar yang terdengar, atau pertanyaan tentang kegiatan sekarang.",
+        "Pakai 今[いま] jika ingin menyebut waktu sekarang dengan jelas. Bila waktunya sudah ditetapkan dalam percakapan, kamu bisa langsung menyebut kegiatannya.",
+        "Ubah kata kerja ke bentuk て, lalu tambahkan います. Jika bentuk て berakhir dengan で, pertahankan akhiran itu."
+      ],
+      "borderlineTitle": "Saat “sekarang” sudah jelas",
+      "borderline": "Temanmu baru saja menanyakan kegiatanmu saat ini. Kamu sedang membaca buku dan ingin menjawab singkat.\n\n本[ほん]を読[よ]んでいます。 — Saya sedang membaca buku.\n\nPertanyaan tadi sudah menetapkan waktu sekarang, jadi 今[いま] boleh dibiarkan tersirat. 今[いま]、本[ほん]を読[よ]んでいます。 juga wajar jika kamu ingin menyebut waktunya secara langsung. Saat membaca Vています tanpa petunjuk waktu yang jelas, lihat kata kerja dan situasinya sebelum memilih terjemahan “sedang”."
+    },
+    "comparison": {
+      "heading": "Bermain sekarang atau mengumumkan giliran berikutnya",
+      "leftLabel": "Vています",
+      "rightLabel": "Vます",
+      "rows": [
+        {
+          "aspect": "Konteks",
+          "left": "Kamu melaporkan permainan gitar yang terdengar saat ini.",
+          "right": "Kamu mengumumkan apa yang akan kamu mainkan pada giliran berikutnya."
+        },
+        {
+          "aspect": "Kalimat",
+          "left": "ギターを弾[ひ]いています。",
+          "right": "ギターを弾[ひ]きます。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Ia sedang bermain gitar.",
+          "right": "Saya akan bermain gitar."
+        },
+        {
+          "aspect": "Bentuk pada contoh",
+          "left": "弾[ひ]いて + います",
+          "right": "弾[ひ]きます"
+        }
+      ],
+      "note": "弾[ひ]いています cocok untuk melaporkan permainan yang tengah berlangsung. 弾[ひ]きます cocok ketika peserta mengumumkan rencana untuk giliran berikutnya.",
+      "mistakesHeading": "Periksa bentuk sebelum います",
+      "mistakes": [
+        {
+          "wrong": "読[よ]んています",
+          "right": "読[よ]んでいます",
+          "reason": "読[よ]んて keliru untuk kata kerja 読[よ]む. Pakai bentuk て yang utuh, 読[よ]んで, lalu sambungkan dengan います."
+        },
+        {
+          "wrong": "見[み]ますています",
+          "right": "見[み]ています",
+          "reason": "Sambungan 見[み]ますています keliru. Untuk pola ini, ubah 見[み]る menjadi 見[み]て, lalu tambahkan います. 見[み]ます sendiri tetap bisa menyatakan rencana menonton dalam konteks yang sesuai."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasi sebelum memilih. Perhatikan apakah kegiatan sudah berlangsung dan apakah bentuk kata kerjanya sesuai."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan pola ini untuk melaporkan **kegiatan yang sedang berlangsung** pada waktu yang dibicarakan.",
+        "Tambahkan います setelah bentuk て yang utuh. Pertahankan で jika bentuknya berakhir dengan で.",
+        "Jika waktunya sudah jelas dari situasi, 今[いま] boleh dibiarkan tersirat. Tafsir “sedang” didukung oleh kata kerja dan konteks.\n\nDi ruang makan, kamu melihat Riku menyantap nasi. ごはん berarti “nasi” dalam situasi ini.\nリクさんはごはんを食[た]べています。 — Riku sedang makan nasi."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Ceritakan apa yang kamu lihat sekarang dalam dua kalimat.\n\n1. Seorang teman sedang membaca komik.\n2. Teman lain sedang menonton anime.\n\nKamu boleh menyebut nama masing-masing teman."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "ミカさんは menyebut Mika sebagai orang yang dibicarakan. 今[いま] memberi acuan waktu sekarang, dan 絵[え]を menyebut objek kegiatan, yaitu gambar. 描[か]いています menunjukkan bahwa kegiatan menggambar sedang berlangsung.",
+        "conclusion": "Gerakan pensil di atas kertas menunjukkan bahwa Mika sudah mulai menggambar dan kegiatannya masih berlangsung.",
+        "note": {
+          "heading": "Waktu yang sedang dibicarakan",
+          "body": "今[いま] berarti “sekarang”, 絵[え] “gambar”, dan 描[か]く “menggambar”.\n\nUcapan ini memberi tahu **apa yang sedang Mika lakukan**. Untuk tahu kapan ia mulai atau kapan gambarnya selesai, kamu perlu informasi lain."
+        }
+      },
+      "formation": {
+        "intro": "Ubah kata kerja ke bentuk て, lalu tambahkan います langsung setelah bentuk itu. Pertahankan bentuk itu secara utuh. 読[よ]む, yang berarti “membaca”, menghasilkan 読[よ]んで dengan akhiran で.\n\n弾[ひ]く berarti “memainkan” alat musik seperti gitar atau piano. 見[み]る berarti “melihat” atau “menonton”, 食[た]べる “makan”, する “melakukan”, dan 練習[れんしゅう]する “berlatih”.",
+        "worked": [
+          {
+            "form": "描[か]く",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "描[か]いて",
+            "label": "Bentuk て utuh"
+          },
+          {
+            "form": "描[か]いています",
+            "label": "Bentuk progresif"
+          },
+          {
+            "form": "ミカさんは今[いま]、絵[え]を描[か]いています。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Mika sedang menggambar.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk て · Bentuk progresif",
+        "rows": [
+          {
+            "verb": "描[か]く",
+            "stem": "描[か]いて",
+            "result": "描[か]いています"
+          },
+          {
+            "verb": "読[よ]む",
+            "stem": "読[よ]んで",
+            "result": "読[よ]んでいます"
+          },
+          {
+            "verb": "弾[ひ]く",
+            "stem": "弾[ひ]いて",
+            "result": "弾[ひ]いています"
+          },
+          {
+            "verb": "見[み]る",
+            "stem": "見[み]て",
+            "result": "見[み]ています"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べて",
+            "result": "食[た]べています"
+          },
+          {
+            "verb": "する",
+            "stem": "して",
+            "result": "しています"
+          },
+          {
+            "verb": "練習[れんしゅう]する",
+            "stem": "練習[れんしゅう]して",
+            "result": "練習[れんしゅう]しています"
+          }
+        ],
+        "variantsHeading": "Bentuk て dan bentuk yang berakhir dengan で",
+        "noteHeading": "Pertahankan bentuk て yang utuh"
+      },
+      "examples": {
+        "intro": "Perhatikan apa yang bisa dilihat atau diketahui saat penutur berbicara. Petunjuk itu membantu kamu menafsirkan kegiatannya sebagai sesuatu yang sedang berlangsung.",
+        "sentenceNote": "雑誌[ざっし]を menyebut apa yang dibaca Yui. Karena kamu melihatnya membaca saat itu, 読[よ]んでいます dipahami sebagai “sedang membaca”.",
+        "readingNote": "部屋[へや]で menunjukkan tempat Haru menonton. 見[み]ています menyebut kegiatan Haru, sementara 聞[き]いています menyebut kegiatan Sora. Pengamatan saat itu memberi acuan waktu untuk kedua kalimat.",
+        "sentenceContext": "Kamu melihat Yui mengikuti tulisan di halaman majalah. 雑誌[ざっし] berarti “majalah”.",
+        "dialogueContext": "Seorang teman (A) mampir ke ruang musik dan melihat Ren (B) di depan piano. Ren sedang mengulang bagian pendek dari lagu. 何[なに] berarti “apa”, dan ピアノ berarti “piano”.",
+        "readingContext": "Saat melongok ke kamar, kamu melihat Haru memperhatikan tayangan anime di layar. Di kamar yang sama, Sora mendengarkan musik lewat headphone. 部屋[へや] berarti “kamar”, アニメ “anime”, 音楽[おんがく] “musik”, dan 聞[き]く “mendengarkan” dalam konteks ini."
+      },
+      "usage": {
+        "intro": "Pakai pola ini untuk melaporkan kegiatan yang sudah dimulai dan masih dilakukan pada saat yang kamu bicarakan. Kamu bisa mengetahuinya dari pengamatan langsung atau dari percakapan.",
+        "titles": [
+          "Kegiatan apa yang dibicarakan?",
+          "Apa petunjuk bahwa kegiatannya sedang berlangsung?",
+          "Perlukah menyebut waktu?",
+          "Apakah bentuk kata kerjanya sudah tepat?"
+        ],
+        "examplesHeading": "Pengamatan dan percakapan telepon",
+        "examples": [
+          {
+            "label": "Pengamatan langsung — Kamu melihat Kenta sedang mengunyah sambil memegang roti. パン berarti “roti”.",
+            "ja": "ケンタさんはパンを食[た]べています。",
+            "translation": "Kenta sedang makan roti."
+          },
+          {
+            "label": "Jawaban lewat telepon — Seorang teman menelepon dan ingin tahu apa yang kamu lakukan sekarang. Kamu sedang menonton TV. テレビ berarti “televisi”.",
+            "ja": "テレビを見[み]ています。",
+            "translation": "Saya sedang menonton TV."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Di ruang musik, satu orang sudah memetik senar gitar. Di sisi lain, seorang peserta sedang menunggu giliran dan memberi tahu alat musik yang akan ia mainkan. Kegiatan yang dibicarakan sama, dan waktunya dipahami dari situasi masing-masing.",
+        "closing": "Terjemahan “akan” pada contoh kedua mengikuti konteks giliran yang belum tiba."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G096-Q4",
+            "heading": "Saat makan bersama"
+          },
+          {
+            "questionId": "G096-Q5",
+            "heading": "Kabar dari ruang musik"
+          },
+          {
+            "questionId": "G096-Q6",
+            "heading": "Pesan tentang kegiatan Yui"
+          },
+          {
+            "questionId": "G096-Q7",
+            "heading": "Di sofa"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "今[いま]",
+            "translation": "sekarang"
+          },
+          {
+            "ja": "漫画[まんが]",
+            "translation": "komik"
+          },
+          {
+            "ja": "読[よ]む",
+            "translation": "membaca"
+          },
+          {
+            "ja": "アニメ",
+            "translation": "anime"
+          },
+          {
+            "ja": "見[み]る",
+            "translation": "menonton dalam konteks ini"
+          }
+        ],
+        "rubric": [
+          "Cocokkan setiap pelaku dengan kegiatannya, yaitu membaca komik atau menonton anime.",
+          "Periksa bentuk て masing-masing kata kerja. Pertahankan で pada verba yang bentuk て-nya berakhir dengan で.",
+          "Sambungkan bentuk て yang utuh langsung dengan います."
+        ],
+        "writingHint": "Pilih satu pelaku dan satu kegiatan untuk tiap kalimat. 今[いま] bisa dipakai untuk menegaskan bahwa kamu sedang melaporkan apa yang terlihat sekarang."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam “Mika sedang menggambar”, “sedang” muncul sebelum kata kerja. Pada pola Jepang ini, います mengikuti bentuk て kata kerja.",
+  "meaning": "Kamu melihat Mika di meja. Pensilnya masih bergerak di atas kertas. Seorang teman bertanya apa yang sedang Mika lakukan, lalu kamu menjawab.\n\nミカさんは今[いま]、絵[え]を描[か]いています。 — Mika sedang menggambar.\n\n今[いま] berarti “sekarang”, 絵[え] “gambar”, dan 描[か]く “menggambar”.\n\nミカさんは menyebut Mika sebagai orang yang dibicarakan. 今[いま] memberi acuan waktu sekarang, dan 絵[え]を menyebut objek kegiatan, yaitu gambar. 描[か]いています menunjukkan bahwa kegiatan menggambar sedang berlangsung.\n\nGerakan pensil di atas kertas menunjukkan bahwa Mika sudah mulai menggambar dan kegiatannya masih berlangsung.\n\nUcapan ini memberi tahu **apa yang sedang Mika lakukan**. Untuk tahu kapan ia mulai atau kapan gambarnya selesai, kamu perlu informasi lain.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan います setelah bentuk て",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "描[か]く",
+        "description": "Mulai dari kata kerja yang berarti “menggambar”."
+      },
+      {
+        "label": "Bentuk て utuh",
+        "form": "描[か]いて",
+        "description": "Ubah 描[か]く menjadi 描[か]いて."
+      },
+      {
+        "label": "Bentuk progresif",
+        "form": "描[か]いています",
+        "description": "Tambahkan います langsung setelah 描[か]いて."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "ミカさんは今[いま]、絵[え]を描[か]いています。",
+        "description": "Tambahkan pelaku, waktu, dan objek dari contoh Mika."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Kegiatan apa yang dibicarakan? Pilih kata kerja yang sesuai dengan kegiatan itu. Tambahkan objek dengan を jika perlu memperjelas apa yang dibaca, ditonton, atau dimainkan.",
+      "Apa petunjuk bahwa kegiatannya sedang berlangsung? Cari petunjuk seperti tangan yang masih bergerak saat menggambar, suara gitar yang terdengar, atau pertanyaan tentang kegiatan sekarang.",
+      "Perlukah menyebut waktu? Pakai 今[いま] jika ingin menyebut waktu sekarang dengan jelas. Bila waktunya sudah ditetapkan dalam percakapan, kamu bisa langsung menyebut kegiatannya.",
+      "Apakah bentuk kata kerjanya sudah tepat? Ubah kata kerja ke bentuk て, lalu tambahkan います. Jika bentuk て berakhir dengan で, pertahankan akhiran itu."
+    ],
+    "borderline": {
+      "situation": "Temanmu baru saja menanyakan kegiatanmu saat ini. Kamu sedang membaca buku dan ingin menjawab singkat.",
+      "choice": "本[ほん]を読[よ]んでいます。",
+      "reason": "Pertanyaan tadi sudah menetapkan waktu sekarang, jadi 今[いま] boleh dibiarkan tersirat. 今[いま]、本[ほん]を読[よ]んでいます。 juga wajar jika kamu ingin menyebut waktunya secara langsung. Saat membaca Vています tanpa petunjuk waktu yang jelas, lihat kata kerja dan situasinya sebelum memilih terjemahan “sedang”."
+    }
+  },
+  "comparison": {
+    "title": "Bermain sekarang atau mengumumkan giliran berikutnya",
+    "leftLabel": "Vています",
+    "rightLabel": "Vます",
+    "rows": [
+      {
+        "aspect": "Konteks",
+        "left": "Kamu melaporkan permainan gitar yang terdengar saat ini.",
+        "right": "Kamu mengumumkan apa yang akan kamu mainkan pada giliran berikutnya."
+      },
+      {
+        "aspect": "Kalimat",
+        "left": "ギターを弾[ひ]いています。",
+        "right": "ギターを弾[ひ]きます。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Ia sedang bermain gitar.",
+        "right": "Saya akan bermain gitar."
+      },
+      {
+        "aspect": "Bentuk pada contoh",
+        "left": "弾[ひ]いて + います",
+        "right": "弾[ひ]きます"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu melihat Yui mengikuti tulisan di halaman majalah. 雑誌[ざっし] berarti “majalah”.",
+      "ja": "ユイさんは雑誌[ざっし]を読[よ]んでいます。",
+      "translation": "Yui sedang membaca majalah.",
+      "note": "雑誌[ざっし]を menyebut apa yang dibaca Yui. Karena kamu melihatnya membaca saat itu, 読[よ]んでいます dipahami sebagai “sedang membaca”."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Seorang teman (A) mampir ke ruang musik dan melihat Ren (B) di depan piano. Ren sedang mengulang bagian pendek dari lagu. 何[なに] berarti “apa”, dan ピアノ berarti “piano”.",
+      "ja": "A: 今[いま]、何[なに]をしていますか。\nB: ピアノを練習[れんしゅう]しています。",
+      "translation": "A: Kamu sedang apa?\nB: Saya sedang berlatih piano.",
+      "note": "今[いま] pada pertanyaan A menetapkan waktu sekarang. Ren menjawab dengan ピアノを練習[れんしゅう]しています untuk menyebut latihan yang sedang ia lakukan. Piano memperjelas jenis latihannya."
+    },
+    {
+      "kind": "reading",
+      "context": "Saat melongok ke kamar, kamu melihat Haru memperhatikan tayangan anime di layar. Di kamar yang sama, Sora mendengarkan musik lewat headphone. 部屋[へや] berarti “kamar”, アニメ “anime”, 音楽[おんがく] “musik”, dan 聞[き]く “mendengarkan” dalam konteks ini.",
+      "ja": "ハルさんは部屋[へや]でアニメを見[み]ています。\nソラさんは音楽[おんがく]を聞[き]いています。",
+      "translation": "Haru sedang menonton anime di kamar.\nSora sedang mendengarkan musik.",
+      "note": "部屋[へや]で menunjukkan tempat Haru menonton. 見[み]ています menyebut kegiatan Haru, sementara 聞[き]いています menyebut kegiatan Sora. Pengamatan saat itu memberi acuan waktu untuk kedua kalimat."
+    }
   ],
-  production: { prompt: 'Teman menelepon dan bertanya apa yang sedang kamu lakukan. Jawab dengan satu kegiatan.', given: ['今[いま] — sekarang', '本[ほん]を読[よ]みます — membaca buku', '音楽[おんがく]を聞[き]きます — mendengarkan musik'], rubric: ['Kata kerja memakai bentuk te + います.', '今[いま] menunjukkan kegiatan sedang berlangsung.', 'Partikel を menandai objek kegiatan.'], sample: '今[いま]、本[ほん]を読[よ]んでいます。', translation: 'Sekarang saya sedang membaca buku.', note: 'Jangan memakai ます biasa — ます tidak menandai “sedang”.' },
-  questions: [
-    { prompt: 'Teman meneleponmu sekarang dan bertanya apa yang sedang kamu lakukan. Kamu sedang membaca buku. Pilih jawabanmu.', stem: '', options: ['今[いま]、本[ほん]を読[よ]みます。', '今[いま]、本[ほん]を読[よ]んでいます。', '毎日[まいにち]、本[ほん]を読[よ]んでいます。', '昨日[きのう]、本[ほん]を読[よ]みました。'], answer: 1, feedback: ['ます biasa tidak menandai “sedang”; ini bisa berarti kebiasaan.', 'Tepat. ています dengan 今[いま] menyatakan sedang membaca sekarang.', '毎日[まいにち] menandai kebiasaan, bukan kegiatan saat ini (G097).', 'ました menyatakan sudah selesai kemarin, bukan sedang berlangsung.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: '今[いま]、雨[あめ]が降[ふ]っています。', options: ['Hujan turun setiap hari.', 'Hujan sedang turun sekarang.', 'Hujan sudah berhenti.', 'Hujan akan turun besok.'], answer: 1, feedback: ['Tidak ada penanda kebiasaan seperti 毎日[まいにち] di kalimat ini.', 'Tepat. 降[ふ]っています dengan 今[いま] berarti sedang turun sekarang.', 'Kalimat ini menyatakan hujan sedang turun, bukan sudah berhenti.', 'Tidak ada penanda masa depan; ています progresif berbicara tentang sekarang.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '今[いま]、ご飯[はん]を食[た]べますいます。', options: ['今[いま]、ご飯[はん]を食[た]べています。', '今[いま]、ご飯[はん]を食[た]べます。', '今[いま]、ご飯[はん]を食[た]べていません。', '今[いま]、ご飯[はん]を食[た]べました。'], answer: 0, feedback: ['Tepat. Bentuk te 食[た]べて + います; jangan menumpuk ます dan います.', 'Kalimat ini gramatikal, tetapi ます biasa tidak menyatakan “sedang”.', 'ていません adalah negatif — maknanya “tidak sedang makan”, berlawanan dengan maksud.', 'ました menyatakan sudah selesai makan; bukan sedang makan.'] },
-    { prompt: 'Lengkapi kalimat: seseorang sedang menonton TV sekarang.', stem: '今[いま]、テレビを＿＿。', options: ['見[み]ます', '見[み]ています', '見[み]ました', '見[み]ません'], answer: 1, feedback: ['見[み]ます tidak menandai kegiatan yang sedang berlangsung.', 'Tepat. 見[み]ています menyatakan sedang menonton sekarang.', '見[み]ました menyatakan sudah menonton (lampau).', '見[み]ません adalah negatif — tidak menonton.'] }
+  "production": {
+    "prompt": "Ceritakan apa yang kamu lihat sekarang dalam dua kalimat.\n\n1. Seorang teman sedang membaca komik.\n2. Teman lain sedang menonton anime.\n\nKamu boleh menyebut nama masing-masing teman.",
+    "given": [
+      "今[いま] — sekarang",
+      "漫画[まんが] — komik",
+      "読[よ]む — membaca",
+      "アニメ — anime",
+      "見[み]る — menonton dalam konteks ini"
+    ],
+    "rubric": [
+      "Cocokkan setiap pelaku dengan kegiatannya, yaitu membaca komik atau menonton anime.",
+      "Periksa bentuk て masing-masing kata kerja. Pertahankan で pada verba yang bentuk て-nya berakhir dengan で.",
+      "Sambungkan bentuk て yang utuh langsung dengan います."
+    ],
+    "sample": "ユイさんは今[いま]、漫画[まんが]を読[よ]んでいます。\nレンさんはアニメを見[み]ています。",
+    "translation": "Yui sedang membaca komik.\nRen sedang menonton anime.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Saat makan bersama, kamu melihat Ken sedang menyuap nasi. Seorang teman bertanya apa yang sedang Ken lakukan. Pilih laporan yang sesuai. ごはん berarti “nasi” dalam situasi ini.",
+      "stem": "",
+      "options": [
+        "ケンさんはごはんを食[た]べます。",
+        "ケンさんはごはんを見[み]ています。",
+        "ケンさんはごはんを食[た]べています。",
+        "ケンさんはごはんを食[た]べますています。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "食[た]べます gramatikal dan bisa dipakai untuk menyampaikan rencana makan. Temanmu sedang meminta laporan tentang kegiatan yang sudah berlangsung.",
+        "見[み]ています menyatakan bahwa Ken sedang melihat nasinya. Dalam situasi ini, Ken sudah menyuapkan nasi.",
+        "食[た]べています sesuai dengan apa yang kamu lihat. Ken sedang menyuap nasi, jadi kegiatan makannya sudah berlangsung.",
+        "Sambungan setelah 食[た]べます keliru. Bentuk untuk pola ini adalah 食[た]べて, lalu います."
+      ]
+    },
+    {
+      "prompt": "Lewat panggilan video, temanmu menanyakan apa yang sedang dilakukan Aki sekarang. Kamu melihat Aki sedang memetik senar, lalu memberi jawaban berikut. Apa yang kamu sampaikan?",
+      "stem": "アキさんはギターを弾[ひ]いています。",
+      "options": [
+        "Aki sedang bermain gitar.",
+        "Aki akan bermain gitar setelah ini.",
+        "Aki sedang mendengarkan gitar.",
+        "Aki sudah selesai bermain gitar."
+      ],
+      "answer": 0,
+      "feedback": [
+        "弾[ひ]いています menyebut Aki sedang memainkan gitar. Pertanyaan temanmu dan petikan senar memberi acuan waktu sekarang.",
+        "Kalimat ini menjawab pertanyaan tentang kegiatan saat ini. Aki sudah mulai memetik gitar.",
+        "Kata kerja 弾[ひ]く berarti memainkan alat musik. Dalam kalimat ini, Aki adalah orang yang bermain gitar.",
+        "Petikan senar menunjukkan permainan masih berlangsung. Ucapan ini memberi kabar tentang permainan pada saat itu, tanpa menyebut waktu selesai."
+      ]
+    },
+    {
+      "prompt": "Kamu melihat Yui sedang membaca buku. Perbaiki bentuk kata kerjanya agar kalimat menyampaikan kegiatan itu.",
+      "stem": "ユイさんは本[ほん]を読[よ]んています。",
+      "options": [
+        "読[よ]みています",
+        "読[よ]みます",
+        "読[よ]んでますいます",
+        "読[よ]んでいます"
+      ],
+      "answer": 3,
+      "feedback": [
+        "読[よ]みて keliru sebagai bentuk て dari 読[よ]む. Bentuk yang dipakai sebelum います adalah 読[よ]んで.",
+        "読[よ]みます adalah bentuk yang sah, misalnya untuk rencana membaca. Untuk melaporkan bahwa Yui sedang membaca, gunakan bentuk て diikuti います.",
+        "読[よ]んで sudah tepat sebagai bentuk て. Tambahkan います langsung setelahnya agar tidak ada ます di tengah.",
+        "読[よ]んで adalah bentuk て yang benar. Saat disambung dengan います, で tetap dipertahankan."
+      ]
+    },
+    {
+      "prompt": "Kamu melihat Nao di sofa, memakai headphone dan mendengarkan musik. Lengkapi kalimat yang menyampaikan kegiatan Nao.",
+      "stem": "ナオさんは音楽[おんがく]を＿＿＿。",
+      "options": [
+        "聞[き]きます",
+        "聞[き]いています",
+        "聞[き]きています",
+        "聞[き]いてします"
+      ],
+      "answer": 1,
+      "feedback": [
+        "聞[き]きます bisa menyampaikan rencana mendengarkan dalam konteks lain. Nao sudah mendengarkan saat kamu melihatnya.",
+        "聞[き]く berubah menjadi 聞[き]いて, lalu diikuti います. Bentuk ini melaporkan kegiatan Nao yang masih berlangsung.",
+        "聞[き]きて keliru sebagai bentuk て dari 聞[き]く. Bentuk yang sesuai adalah 聞[き]いて.",
+        "聞[き]いて sudah benar sebagai bentuk て. Untuk melaporkan kegiatan yang sedang berlangsung di sini, lanjutkan dengan います."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '読[よ]みます', to: '読[よ]んで → 読[よ]んでいます。', note: 'Ubah ke bentuk te, lalu tambah います.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]いています。', note: '書[か]いて + います.' },
-    { base: '食[た]べます', formed: '食[た]べています。', note: '食[た]べて + います.' },
-    { base: 'します', formed: 'しています。', note: 'して + います.' },
-    { base: '来[き]ます', formed: '来[き]ています。', note: '来[き]て + います.' }
-  ], note: 'Bentuk te adalah kuncinya: V1 berubah bunyi (読[よ]む → 読[よ]んで), V2 hanya ganti ます dengan て, V3 tidak beraturan (して・来[き]て).' },
-  mistakes: [
-    { wrong: '今[いま]、本[ほん]を読[よ]みますいます。', right: '今[いま]、本[ほん]を読[よ]んでいます。', reason: 'います menempel pada bentuk te, bukan pada bentuk ます.' },
-    { wrong: '今[いま]、本[ほん]を読[よ]みます。', right: '今[いま]、本[ほん]を読[よ]んでいます。', reason: 'ます saja tidak cukup untuk “sedang”; perlu ています.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "描[か]く",
+        "to": "描[か]いて",
+        "note": "Ubah 描[か]く menjadi 描[か]いて."
+      },
+      {
+        "from": "描[か]いて",
+        "to": "描[か]いています",
+        "note": "Tambahkan います langsung setelah 描[か]いて."
+      },
+      {
+        "from": "描[か]いています",
+        "to": "ミカさんは今[いま]、絵[え]を描[か]いています。",
+        "note": "Tambahkan pelaku, waktu, dan objek dari contoh Mika."
+      }
+    ],
+    "rows": [
+      {
+        "base": "描[か]いて",
+        "formed": "描[か]いています",
+        "note": "Pertahankan 描[か]いて secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "読[よ]んで",
+        "formed": "読[よ]んでいます",
+        "note": "Pertahankan 読[よ]んで secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "弾[ひ]いて",
+        "formed": "弾[ひ]いています",
+        "note": "Pertahankan 弾[ひ]いて secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "見[み]て",
+        "formed": "見[み]ています",
+        "note": "Pertahankan 見[み]て secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "食[た]べて",
+        "formed": "食[た]べています",
+        "note": "Pertahankan 食[た]べて secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "して",
+        "formed": "しています",
+        "note": "Pertahankan して secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "練習[れんしゅう]して",
+        "formed": "練習[れんしゅう]しています",
+        "note": "Pertahankan 練習[れんしゅう]して secara utuh, lalu tambahkan います."
+      }
+    ],
+    "note": "Bentuk て dari 読[よ]む adalah 読[よ]んで. Biarkan で tetap utuh saat menambahkan います. Kalau ragu pada bentuk awalnya, tinjau kembali pelajaran bentuk て. Di sini, います mengikuti kata kerja dan menjadi bagian dari pola kegiatan yang sedang berlangsung."
+  },
+  "mistakes": [
+    {
+      "wrong": "読[よ]んています",
+      "right": "読[よ]んでいます",
+      "reason": "読[よ]んて keliru untuk kata kerja 読[よ]む. Pakai bentuk て yang utuh, 読[よ]んで, lalu sambungkan dengan います."
+    },
+    {
+      "wrong": "見[み]ますています",
+      "right": "見[み]ています",
+      "reason": "Sambungan 見[み]ますています keliru. Untuk pola ini, ubah 見[み]る menjadi 見[み]て, lalu tambahkan います. 見[み]ます sendiri tetap bisa menyatakan rencana menonton dalam konteks yang sesuai."
+    }
   ]
 };

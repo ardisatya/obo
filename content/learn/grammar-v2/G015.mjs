@@ -1,80 +1,460 @@
 export default {
-  id: 'G015',
-  title: 'Menandai awal dengan ～から',
-  heading: 'から membuka gerbang: “mulai dari sini.”',
-  definition: 'Bahasa Indonesia memakai “dari” untuk awal waktu maupun awal tempat. Bahasa Jepang juga memakai から untuk keduanya — tetapi bab ini hanya membahas から sebagai awal waktu. から menandai titik tempat sesuatu dimulai, dan selalu berpasangan dengan gagasan “sampai” (まで, G016) atau berdiri sendiri sebagai awal.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'から (awal)', description: 'Titik mulai.', ja: '授業[じゅぎょう]は9時[じ]からです。', translation: 'Pelajaran (mulai) dari pukul 9.' },
-    { label: 'に (titik)', description: 'Satu titik, bukan awal rentang.', ja: '授業[じゅぎょう]は9時[じ]に始[はじ]まります。', translation: 'Pelajaran dimulai pada pukul 9. (G014)' }
-  ], note: 'から dan に bisa sama-sama memakai jam 9 — bedanya, から membuka rentang, に menandai satu titik.' },
-  particlePages: {
-    formation: { heading: 'Titik awal, lalu から.', pattern: 'Waktu ＋ から', rows: [
-      { use: 'Mulai jam', ja: '授業[じゅぎょう]は9時[じ]からです。', translation: 'Pelajaran dari pukul 9.' },
-      { use: 'Mulai hari', ja: '月曜日[げつようび]から試験[しけん]です。', translation: 'Ujian dari hari Senin.' },
-      { use: 'Dengan まで', ja: '9時[じ]から12時[じ]までです。', translation: 'Dari pukul 9 sampai pukul 12. (G017)' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan memakai から untuk satu titik kejadian tanpa rentang yang dimaksud. 3時[じ]から会[あ]います bisa berarti “bertemu mulai jam 3 (dan berlanjut)” — kalau maksudmu hanya “bertemu jam 3”, pakai に (G014).', note: 'Catatan unit: pola ini memakai kata kerja ます sebagai pembawa di beberapa contoh; kata kerjanya sendiri dipelajari di U04. Di bab ini, fokuslah pada から.' },
-    examples: { heading: 'Tiga situasi awal waktu.',
-      sentence: { label: '1 · Kalimat tunggal — jam buka', ja: '図書館[としょかん]は9時[じ]からです。', translation: 'Perpustakaan (buka) dari pukul 9.' },
-      dialogue: { label: '2 · Dialog — bertanya jam mulai', turns: [
-        { ja: 'A：授業[じゅぎょう]は何時[なんじ]からですか。', translation: 'Pelajaran mulai jam berapa?' },
-        { ja: 'B：9時[じ]からです。', translation: 'Dari jam 9.' }
-      ], note: 'Bertanya awal memakai 何時[なんじ]から — kata tanyanya ikut membawa から, dan jawabannya mengulang pola yang sama.' },
-      reading: { label: '3 · Bacaan singkat — jadwal hari ini', ja: '今日[きょう]の授業[じゅぎょう]は9時[じ]からです。昼休[ひるやす]みは12時[じ]からです。', translation: 'Pelajaran hari ini dari pukul 9. Istirahat siang dari pukul 12. Dua titik awal yang berbeda, masing-masing memakai から.' }
-    },
-    usage: { heading: 'Cara memilih dalam 4 langkah.', steps: [
-      'Tanyakan: apakah ini titik awal dari sesuatu yang berlanjut?',
-      'Kalau ya, taruh waktu itu sebelum から.',
-      'Kalau hanya satu titik kejadian tanpa kelanjutan, pakai に (G014).',
-      'Kalau awalnya tempat, bukan waktu — itu から起点[きてん] (G030), bukan bab ini.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '授業[じゅぎょう]は9時[じ]からです。', description: 'Awal rentang pelajaran — pakai から.' },
-      { ja: '授業[じゅぎょう]は9時[じ]に始[はじ]まります。', description: 'Satu titik mulai — pakai に (G014).' }
-    ], note: 'Dua kalimat itu bisa menggambarkan jam yang sama. Bedanya: から membuka rentang, に menandai titik.' },
-    comparison: { heading: 'から vs に — awal rentang vs satu titik.', leftLabel: 'から', rightLabel: 'に', rows: [
-      { aspect: 'Peran', left: 'Titik awal rentang', right: 'Satu titik kejadian' },
-      { aspect: 'Pasangan', left: 'Sering dengan まで', right: 'Berdiri sendiri' },
-      { aspect: 'Contoh', left: '9時[じ]からです。', right: '9時[じ]に始[はじ]まります。' },
-      { aspect: 'Pertanyaan', left: '何時[なんじ]から？', right: '何時[なんじ]に？' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '授業[じゅぎょう]は9時[じ]から始[はじ]まります — untuk maksud “tepat jam 9 mulai”', right: '授業[じゅぎょう]は9時[じ]に始[はじ]まります。', reason: 'Kalau maksudnya satu titik mulai tanpa menekankan rentang, pakai に. から menekankan “mulai dari sini dan berlanjut”.' },
-      { wrong: '月曜日[げつようび]に試験[しけん]です — untuk maksud “ujian mulai Senin dan berlanjut”', right: '月曜日[げつようび]から試験[しけん]です。', reason: 'Awal rentang memakai から. に hanya menandai satu titik.' },
-      { wrong: '9時[じ]から12時[じ]です — tanpa まで', right: '9時[じ]から12時[じ]までです。', reason: 'Kalau ujungnya disebut, pakai まで (G016/G017). から saja meninggalkan rentang yang tidak ditutup.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'から menandai titik awal — sesuatu dimulai dari sini dan berlanjut.',
-      'Satu titik kejadian tanpa rentang memakai に (G014).',
-      'Ujung rentang memakai まで (G016); keduanya berpasangan di G017.'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan pelajaranmu dimulai dari pukul 9.' } }
+  "id": "G015",
+  "title": "Menandai waktu mulai dengan ～から",
+  "heading": "から menandai kapan kegiatan atau layanan dimulai.",
+  "definition": "Di lokasi orientasi, seorang peserta ingin tahu paling awal kapan ia bisa mendaftar. Panitia menunjuk jadwal di meja pendaftaran. Di sini, 受付[うけつけ] berarti “pendaftaran”.",
+  "meaningPage": {
+    "layout": "particles",
+    "examples": [
+      {
+        "label": "Membaca jam buka pendaftaran",
+        "description": "Panitia menyebut jam pertama peserta bisa mendaftar.",
+        "ja": "受付[うけつけ]は午前[ごぜん]九時[くじ]からです。",
+        "translation": "Pendaftaran dibuka mulai pukul sembilan pagi."
+      }
+    ],
+    "note": "午前[ごぜん]九時[くじ]から menunjukkan sejak kapan pendaftaran tersedia."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “dari” untuk awal waktu dan awal tempat tanpa membedakan bab. Bahasa Jepang memakai から yang sama untuk keduanya — tetapi inventaris ini memisahnya menjadi dua bab: から waktu (bab ini) dan から tempat (G030). Di bab ini, yang ditempeli から selalu waktu.',
-  meaning: 'Bayangkan garis waktu dengan sebuah gerbang. から adalah gerbang itu: segala sesuatu sesudahnya berada “di dalam” rentang yang dimulai di situ. 9時[じ]からです berarti gerbangnya dibuka pukul sembilan — pelajaran berlangsung sesudahnya.\n\nKarena itu から selalu membawa gagasan kelanjutan. Kalau kejadiannya hanya satu titik — bertemu jam 3, sekali saja — gerbang tidak dibutuhkan; pakai に (G014). Kalau rentangnya punya ujung, tutup dengan まで (G016): 9時[じ]から12時[じ]までです.\n\nJangan campur から waktu dengan から tempat (G030). Bentuknya sama, tetapi yang ditempelinya berbeda: waktu atau tempat. Di bab ini, latihannya hanya memakai waktu — jam, hari, dan tanggal.',
-  visual: { kind: 'focus', caption: 'から adalah gerbang awal: apa yang sesudahnya berada di dalam rentang yang dimulai di situ.', items: [
-    { label: 'GERBANG AWAL', form: '9時[じ]から', description: 'rentang dibuka di sini, berlanjut sesudahnya' },
-    { label: 'SATU TITIK', form: '9時[じ]に', description: 'kejadian sekali pada titik itu (G014)' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah ini awal dari sesuatu yang berlanjut?',
-    'Kalau ya, taruh waktu awal itu sebelum から.',
-    'Kalau hanya satu titik kejadian, pakai に (G014).',
-    'Kalau ujung rentangnya disebut, tutup dengan まで (G016).'
-  ], borderline: { situation: 'Kamu ingin bilang pertemuan dimulai jam 3 dan kamu hanya menyebut jam mulainya, tanpa membahas berapa lama.', choice: '3時[じ]からです。', reason: 'Menyebut awal saja sudah cukup — から membuka rentang walau ujungnya tidak disebut. Kalau yang ditekankan hanya titik bertemunya, barulah に yang dipakai.' } },
-  comparison: { title: 'Awal rentang atau satu titik', leftLabel: '9時[じ]からです。', rightLabel: '9時[じ]に始[はじ]まります。', rows: [
-    { aspect: 'Makna', left: 'Mulai dari pukul 9 (dan berlanjut).', right: 'Dimulai tepat pukul 9.' },
-    { aspect: 'Gagasan', left: 'Ada rentang sesudahnya.', right: 'Satu titik kejadian.' },
-    { aspect: 'Pasangan', left: 'Sering ditutup まで.', right: 'Berdiri sendiri.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu melihat jam buka perpustakaan di papan pengumuman.', ja: '図書館[としょかん]は9時[じ]からです。', translation: 'Perpustakaan (buka) dari pukul 9.', note: 'から menandai awal jam buka.' },
-    { kind: 'dialogue', context: 'Teman menanyakan jam mulai ujian.', ja: 'A：試験[しけん]は何時[なんじ]からですか。\nB：10時[じ]からです。', translation: 'A: Ujian mulai jam berapa?\nB: Dari jam 10.', note: '何時[なんじ]から menanyakan titik awal; jawabannya mengulang から.' },
-    { kind: 'reading', context: 'Kamu menulis jadwal hari ini di buku catatan.', ja: '今日[きょう]の授業[じゅぎょう]は9時[じ]からです。昼休[ひるやす]みは12時[じ]からです。', translation: 'Pelajaran hari ini dari pukul 9. Istirahat siang dari pukul 12.', note: 'Dua titik awal yang berbeda, masing-masing memakai から.' }
+  "particlePages": {
+    "formation": {
+      "heading": "Letakkan から setelah seluruh frasa waktu.",
+      "pattern": "[kegiatan] は ＋ [waktu awal] ＋ から ＋ です",
+      "rows": [
+        {
+          "use": "Kelas pukul 8.30",
+          "ja": "授業[じゅぎょう]は午前[ごぜん]八時半[はちじはん]からです。",
+          "translation": "Kelas dimulai pukul setengah sembilan pagi."
+        },
+        {
+          "use": "Sesi pengarahan pukul 13.00",
+          "ja": "説明会[せつめいかい]は午後[ごご]一時[いちじ]からです。",
+          "translation": "Sesi pengarahan dimulai pukul satu siang."
+        }
+      ],
+      "explanation": "Sebut kegiatan sebagai topik dengan は, lalu sebut waktu mulainya. Tambahkan から setelah frasa waktu lengkap dan akhiri dengan です untuk bentuk sopan.",
+      "note": "Pada 午前[ごぜん]八時半[はちじはん]から, 午前[ごぜん] dan 八時半[はちじはん] membentuk satu frasa waktu. Jika jadwal berubah, ganti frasa waktunya dan taruh から setelah frasa yang baru."
+    },
+    "examples": {
+      "heading": "Gunakan から saat membuka atau menjelaskan jadwal.",
+      "sentence": {
+        "label": "Mengumumkan jam mulai lokakarya",
+        "ja": "ワークショップは午後[ごご]二時半[にじはん]からです。",
+        "translation": "Lokakarya dimulai pukul setengah tiga siang."
+      },
+      "dialogue": {
+        "label": "Menjawab pertanyaan di meja pendaftaran",
+        "turns": [
+          {
+            "ja": "A: 受付[うけつけ]は何時[なんじ]からですか。",
+            "translation": "A: Pendaftaran dibuka mulai pukul berapa?"
+          },
+          {
+            "ja": "B: 午前[ごぜん]九時[くじ]からです。",
+            "translation": "B: Mulai pukul sembilan pagi."
+          }
+        ],
+        "note": "Pertanyaan A sudah menetapkan pendaftaran sebagai topik. B cukup menyebutkan jam bukanya dengan 午前[ごぜん]九時[くじ]からです。"
+      },
+      "reading": {
+        "label": "Mencocokkan kegiatan pada jadwal kunjungan",
+        "ja": "説明会[せつめいかい]は午前[ごぜん]十時[じゅうじ]からです。見学[けんがく]は午後[ごご]一時[いちじ]からです。",
+        "translation": "Sesi pengarahan dimulai pukul sepuluh pagi. Tur dimulai pukul satu siang."
+      }
+    },
+    "usage": {
+      "heading": "Cari waktu pertama kegiatan berlangsung.",
+      "steps": [
+        "Tentukan kegiatan atau layanan yang sedang dibicarakan. Untuk meja pendaftaran, cari kapan peserta pertama kali bisa dilayani.",
+        "Pilih frasa waktu yang menjawab kebutuhan pendengar. Jika hari sudah jelas, jam bisa cukup. Jika yang dibutuhkan adalah hari pertama layanan tersedia, sebut hari itu sebelum から."
+      ],
+      "borderlineTitle": "Hari relatif sebagai batas awal",
+      "cases": [
+        {
+          "ja": "受付[うけつけ]は明日[あした]からです。",
+          "description": "Besok adalah hari pertama pendaftaran tersedia."
+        },
+        {
+          "ja": "受付[うけつけ]は明日[あした]始[はじ]まります。",
+          "description": "Menyebut hari terjadinya pembukaan pendaftaran."
+        }
+      ],
+      "note": "Pada 明日[あした]から, kata “besok” menjadi hari pertama layanan tersedia. Kalimat 受付[うけつけ]は明日[あした]始[はじ]まります。 juga wajar jika panitia hendak menyebut hari pembukaannya. Jam tutup dan lama pendaftaran perlu dilihat dari informasi jadwal lainnya."
+    },
+    "comparison": {
+      "heading": "Jam yang sama dalam dua pola jadwal.",
+      "leftLabel": "から",
+      "rightLabel": "に",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "授業[じゅぎょう]は九時[くじ]からです。",
+          "right": "授業[じゅぎょう]は九時[くじ]に始[はじ]まります。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Kelas dimulai pukul sembilan.",
+          "right": "Kelas dimulai pukul sembilan."
+        },
+        {
+          "aspect": "Peran frasa waktu",
+          "left": "九時[くじ]から menyatakan pukul sembilan sebagai awal kelas.",
+          "right": "九時[くじ]に menempatkan peristiwa mulai pada pukul sembilan."
+        },
+        {
+          "aspect": "Bagian setelah partikel",
+          "left": "です menutup kalimat jadwal dengan sopan.",
+          "right": "始[はじ]まります menyatakan bahwa kelas dimulai."
+        }
+      ],
+      "mistakesHeading": "Periksa posisi から.",
+      "mistakes": [
+        {
+          "label": "Perbaikan bentuk",
+          "kind": "form",
+          "context": "Peserta ingin tahu kapan tur dimulai. Jadwal menyebut pukul dua siang.",
+          "wrong": "見学[けんがく]はから午後[ごご]二時[にじ]です。",
+          "right": "見学[けんがく]は午後[ごご]二時[にじ]からです。",
+          "reason": "Letakkan から setelah frasa lengkap 午後[ごご]二時[にじ]. Frasa itu menjadi waktu mulai tur."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu.",
+      "intro": "Cocokkan kegiatan atau layanan dengan waktu mulainya. Perhatikan posisi から."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat.",
+      "points": [
+        "Letakkan から setelah frasa waktu lengkap untuk menyebut awal kegiatan atau layanan.",
+        "Pada pola jadwal [kegiatan] は [waktu awal] からです, waktu akhir dan durasi perlu diketahui dari informasi jadwal lainnya.",
+        "Sertakan 午前[ごぜん] atau 午後[ごご] sebelum angka jam bila jadwal mencakup pagi dan sore agar pendengar tahu pasti kapan kegiatan dimulai."
+      ],
+      "production": {
+        "heading": "Tulis pengumuman jadwal.",
+        "prompt": "Panitia meminta kamu mengumumkan bahwa sesi tanya jawab dimulai pukul 15.30. Tulis satu kalimat sopan dengan pola jadwal からです. Sebut kegiatannya dan letakkan から setelah frasa waktu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "受付[うけつけ]は午前[ごぜん]九時[くじ]からです。",
+          "translation": "Pendaftaran dibuka mulai pukul sembilan pagi."
+        },
+        "explanation": "受付[うけつけ]は menetapkan pendaftaran sebagai topik. 午前[ごぜん]九時[くじ] menyebut pukul sembilan pagi, dan から menandainya sebagai waktu mulai. です menutup kalimat dengan sopan.",
+        "conclusion": "Peserta bisa mulai mendaftar pada pukul sembilan pagi.",
+        "note": {
+          "heading": "Jam buka dan jam tutup adalah informasi terpisah.",
+          "body": "Pukul sembilan adalah jam pertama layanan tersedia. Untuk mengetahui kapan meja tutup, peserta perlu melihat bagian lain dari jadwal."
+        },
+        "contrast": {
+          "heading": "Jam yang sama pada kalimat dengan に",
+          "body": "受付[うけつけ]は午前[ごぜん]九時[くじ]に始[はじ]まります。 juga cocok dengan jadwal ini. に menandai jam terjadinya pembukaan, dan 始[はじ]まります berarti “dimulai”."
+        }
+      },
+      "formation": {
+        "intro": "Di jadwal orientasi, meja pendaftaran mulai melayani pukul sembilan pagi. Perhatikan posisi から dalam pengumuman panitia.",
+        "parts": [
+          {
+            "form": "Kegiatan ＋ は",
+            "label": "Topik jadwal"
+          },
+          {
+            "form": "Waktu awal",
+            "label": "Jam atau hari kegiatan dimulai"
+          },
+          {
+            "form": "から",
+            "label": "Penanda waktu mulai"
+          },
+          {
+            "form": "です",
+            "label": "Penutup sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "受付[うけつけ]は",
+            "午前[ごぜん]九時[くじ]",
+            "から",
+            "です。"
+          ],
+          "translation": "Pendaftaran dibuka mulai pukul sembilan pagi."
+        },
+        "rowsHeading": "Dua waktu mulai dalam jadwal.",
+        "headers": {
+          "type": "Kegiatan dan waktu",
+          "example": "Kalimat",
+          "translation": "Arti"
+        },
+        "questionHeading": "Dari jadwal ke jawaban.",
+        "questionContext": "Seorang peserta menunjuk jadwal dan bertanya, “Kelas dimulai pukul berapa?” Jadwal kelas menunjukkan pukul 8.30.",
+        "turns": [
+          {
+            "label": "Jawaban",
+            "ja": "午前[ごぜん]八時半[はちじはん]からです。",
+            "translation": "Mulai pukul setengah sembilan pagi."
+          }
+        ],
+        "answerNote": "Peserta sudah menyebut kelas dalam pertanyaannya. Jawaban dapat langsung menyebut waktu mulai dengan からです。",
+        "noteHeading": "Pertahankan から setelah waktu mulai."
+      },
+      "examples": {
+        "intro": "Dalam pengumuman, percakapan, dan bacaan, cari kegiatan yang waktunya sedang dijelaskan.",
+        "sentenceContext": "Panitia acara kampus menyebut jam mulai lokakarya (ワークショップ) melalui pengeras suara.",
+        "dialogueContext": "Seorang peserta datang sebelum meja pendaftaran melayani dan menanyakan jam bukanya kepada panitia.",
+        "readingContext": "Jadwal kunjungan kampus mencantumkan sesi pengarahan (説明会[せつめいかい]) dan tur (見学[けんがく]).",
+        "sentenceNote": "午後[ごご]二時半[にじはん]から menyebut pukul 14.30 sebagai waktu mulai. Peserta perlu siap sebelum jam itu agar bisa mengikuti lokakarya sejak awal.",
+        "readingNote": "午前[ごぜん]十時[じゅうじ]から menerangkan awal sesi pengarahan. 午後[ごご]一時[いちじ]から menerangkan awal tur. Baca setiap frasa waktu bersama topik kalimatnya."
+      },
+      "usage": {
+        "intro": "Mulai dari informasi yang dibutuhkan peserta. Pendaftaran yang belum dibuka bisa diumumkan dengan jam buka atau hari pertamanya.",
+        "titles": [
+          "Kegiatan mana yang sedang dibahas?",
+          "Jam atau hari apa yang perlu disebut?"
+        ],
+        "examplesHeading": "Mengumumkan pembukaan pendaftaran besok.",
+        "context": "Hari ini panitia menjawab peserta yang ingin tahu sejak kapan mereka bisa mendaftar.",
+        "examples": [
+          {
+            "label": "Hari pertama pendaftaran",
+            "ja": "受付[うけつけ]は明日[あした]からです。",
+            "translation": "Pendaftaran dibuka mulai besok."
+          },
+          {
+            "label": "Hari pembukaan pendaftaran",
+            "ja": "受付[うけつけ]は明日[あした]始[はじ]まります。",
+            "translation": "Pendaftaran dibuka besok."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Satu jadwal menunjukkan kelas (授業[じゅぎょう]) mulai pukul sembilan. Kedua ucapan sesuai dengan jadwal itu. Lihat bagaimana tiap pola menyampaikan jam mulai."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G015-Q4",
+            "heading": "Menjawab calon peserta"
+          },
+          {
+            "questionId": "G015-Q5",
+            "heading": "Membaca pengumuman singkat"
+          },
+          {
+            "questionId": "G015-Q6",
+            "heading": "Memperbaiki pengumuman kelas"
+          },
+          {
+            "questionId": "G015-Q7",
+            "heading": "Memilih waktu mulai dari jadwal"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "受付[うけつけ]は午前[ごぜん]九時[くじ]からです。",
+          "translation": "Pendaftaran dibuka mulai pukul sembilan pagi."
+        },
+        "given": [
+          {
+            "ja": "質問[しつもん]タイム",
+            "translation": "sesi tanya jawab"
+          },
+          {
+            "ja": "午後[ごご]",
+            "translation": "penanda jam setelah tengah hari"
+          },
+          {
+            "ja": "三時半[さんじはん]",
+            "translation": "pukul setengah empat"
+          }
+        ],
+        "rubric": [
+          "Kalimat menyebut sesi tanya jawab sebagai kegiatan yang dimulai.",
+          "Waktu mulai yang disebut adalah pukul 15.30. から berada setelah seluruh frasa waktu.",
+          "Kalimat diakhiri dengan です pada pola jadwal yang dilatih."
+        ],
+        "writingHint": "Tulis satu kalimat pengumuman."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “mulai” dapat muncul sebelum waktu, seperti pada “mulai pukul sembilan pagi”. Dalam bahasa Jepang, frasa jam muncul lebih dulu, seperti 午前[ごぜん]九時[くじ]から.",
+  "meaning": "Di lokasi orientasi, peserta bertanya kapan meja pendaftaran mulai melayani. Panitia menjawab 受付[うけつけ]は午前[ごぜん]九時[くじ]からです。\n\n受付[うけつけ]は menetapkan pendaftaran sebagai topik. 午前[ごぜん]九時[くじ] menyebut pukul sembilan pagi dan から menjadikannya waktu mulai. です menutup ucapan dengan sopan. Jam tutup perlu diketahui dari keterangan jadwal lain.",
+  "visual": {
+    "kind": "focus",
+    "caption": "Dari layanan yang dibicarakan ke waktu saat layanan mulai tersedia.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "受付[うけつけ]は",
+        "description": "Layanan yang dibicarakan adalah pendaftaran."
+      },
+      {
+        "label": "Waktu awal",
+        "form": "午前[ごぜん]九時[くじ]",
+        "description": "Frasa lengkap yang berarti pukul sembilan pagi."
+      },
+      {
+        "label": "Penanda waktu mulai",
+        "form": "から",
+        "description": "Menjadikan jam itu batas awal layanan pendaftaran."
+      },
+      {
+        "label": "Penutup sopan",
+        "form": "です。",
+        "description": "Menutup kalimat jadwal dengan sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan kegiatan atau layanan yang sedang dibicarakan. Untuk meja pendaftaran, cari kapan peserta pertama kali bisa dilayani.",
+      "Pilih frasa waktu yang menjawab kebutuhan pendengar. Jika hari sudah jelas, jam bisa cukup. Jika yang dibutuhkan adalah hari pertama layanan tersedia, sebut hari itu sebelum から."
+    ],
+    "borderline": {
+      "situation": "Hari ini panitia menjawab peserta yang ingin tahu sejak kapan mereka bisa mendaftar.",
+      "choice": "受付[うけつけ]は明日[あした]からです。",
+      "reason": "Pada 明日[あした]から, kata “besok” menjadi hari pertama layanan tersedia. Kalimat 受付[うけつけ]は明日[あした]始[はじ]まります。 juga wajar jika panitia hendak menyebut hari pembukaannya. Jam tutup dan lama pendaftaran perlu dilihat dari informasi jadwal lainnya."
+    }
+  },
+  "comparison": {
+    "title": "Jam yang sama dalam dua pola jadwal.",
+    "leftLabel": "から",
+    "rightLabel": "に",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "授業[じゅぎょう]は九時[くじ]からです。",
+        "right": "授業[じゅぎょう]は九時[くじ]に始[はじ]まります。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Kelas dimulai pukul sembilan.",
+        "right": "Kelas dimulai pukul sembilan."
+      },
+      {
+        "aspect": "Peran frasa waktu",
+        "left": "九時[くじ]から menyatakan pukul sembilan sebagai awal kelas.",
+        "right": "九時[くじ]に menempatkan peristiwa mulai pada pukul sembilan."
+      },
+      {
+        "aspect": "Bagian setelah partikel",
+        "left": "です menutup kalimat jadwal dengan sopan.",
+        "right": "始[はじ]まります menyatakan bahwa kelas dimulai."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Panitia acara kampus menyebut jam mulai lokakarya (ワークショップ) melalui pengeras suara.",
+      "ja": "ワークショップは午後[ごご]二時半[にじはん]からです。",
+      "translation": "Lokakarya dimulai pukul setengah tiga siang.",
+      "note": "午後[ごご]二時半[にじはん]から menyebut pukul 14.30 sebagai waktu mulai. Peserta perlu siap sebelum jam itu agar bisa mengikuti lokakarya sejak awal."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Seorang peserta datang sebelum meja pendaftaran melayani dan menanyakan jam bukanya kepada panitia.",
+      "ja": "A: 受付[うけつけ]は何時[なんじ]からですか。\nB: 午前[ごぜん]九時[くじ]からです。",
+      "translation": "A: Pendaftaran dibuka mulai pukul berapa?\nB: Mulai pukul sembilan pagi.",
+      "note": "Pertanyaan A sudah menetapkan pendaftaran sebagai topik. B cukup menyebutkan jam bukanya dengan 午前[ごぜん]九時[くじ]からです。"
+    },
+    {
+      "kind": "reading",
+      "context": "Jadwal kunjungan kampus mencantumkan sesi pengarahan (説明会[せつめいかい]) dan tur (見学[けんがく]).",
+      "ja": "説明会[せつめいかい]は午前[ごぜん]十時[じゅうじ]からです。見学[けんがく]は午後[ごご]一時[いちじ]からです。",
+      "translation": "Sesi pengarahan dimulai pukul sepuluh pagi. Tur dimulai pukul satu siang.",
+      "note": "午前[ごぜん]十時[じゅうじ]から menerangkan awal sesi pengarahan. 午後[ごご]一時[いちじ]から menerangkan awal tur. Baca setiap frasa waktu bersama topik kalimatnya."
+    }
   ],
-  production: { prompt: 'Katakan pelajaranmu dimulai dari pukul 9.', given: ['授業[じゅぎょう] — pelajaran', '9時[じ] — pukul 9', 'からです — mulai dari...'], rubric: ['Waktu awal memakai から.', 'Kalimat memakai です sebagai penutup.', 'Tidak ada に pada titik awal ini.'], sample: '授業[じゅぎょう]は9時[じ]からです。', translation: 'Pelajaran (mulai) dari pukul 9.', note: 'Kalimat ini tidak menyebut ujungnya — から saja sudah cukup untuk menyatakan awal.' },
-  questions: [
-    { prompt: 'Pelajaran dimulai dari pukul 9 dan berlanjut. Lengkapi kalimat jadwalmu.', stem: '授業[じゅぎょう]は9時[じ]＿＿です。', options: ['に', 'から', 'まで', 'で'], answer: 1, feedback: ['に menandai satu titik, bukan awal rentang.', 'Tepat. から membuka rentang pelajaran dari pukul 9.', 'まで menandai ujung rentang, bukan awalnya.', 'で menandai tempat kegiatan, bukan awal waktu.'] },
-    { prompt: 'Apa perbedaan utama kedua kalimat berikut?', stem: '授業[じゅぎょう]は9時[じ]からです。／ 授業[じゅぎょう]は9時[じ]に始[はじ]まります。', options: ['Kalimat pertama salah tata bahasa.', 'Kalimat pertama membuka rentang, kalimat kedua menandai satu titik mulai.', 'Kalimat kedua berarti pelajaran berakhir jam 9.', 'Kedua kalimat berarti hal yang persis sama.'], answer: 1, feedback: ['Kalimat pertama gramatikal.', 'Tepat. から membuka rentang; に menandai titik mulai.', '始[はじ]まります berarti “dimulai”, bukan “berakhir”.', 'Keduanya memakai jam yang sama, tetapi gagasan rentang vs titiknya berbeda.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah untuk maksud “ujian mulai Senin dan berlanjut”. Pilih perbaikannya.', stem: '月曜日[げつようび]に試験[しけん]です。', options: ['月曜日[げつようび]から試験[しけん]です。', '月曜日[げつようび]まで試験[しけん]です。', '月曜日[げつようび]で試験[しけん]です。', '月曜日[げつようび]を試験[しけん]です。'], answer: 0, feedback: ['Tepat. Awal rentang memakai から.', 'まで menandai ujung, bukan awal.', 'で menandai tempat kegiatan, bukan awal waktu.', 'を menandai objek; tidak ada kata kerja di kalimat ini.'] },
-    { prompt: 'Lihat papan pengumuman: perpustakaan buka dari pukul 9. Pilih kalimat yang sesuai.', stem: '', options: ['図書館[としょかん]は9時[じ]にです。', '図書館[としょかん]は9時[じ]からです。', '図書館[としょかん]は9時[じ]までです。', '図書館[としょかん]は9時[じ]でです。'], answer: 1, feedback: ['Kalimat ini tidak lengkap: に butuh kata kerja atau keterangan lain.', 'Tepat. から menandai awal jam buka.', 'まで menandai ujung — perpustakaan tutup jam 9, bukan buka.', 'で tidak menandai awal waktu.'] }
+  "production": {
+    "prompt": "Panitia meminta kamu mengumumkan bahwa sesi tanya jawab dimulai pukul 15.30. Tulis satu kalimat sopan dengan pola jadwal からです. Sebut kegiatannya dan letakkan から setelah frasa waktu.",
+    "given": [
+      "質問[しつもん]タイム — sesi tanya jawab",
+      "午後[ごご] — penanda jam setelah tengah hari",
+      "三時半[さんじはん] — pukul setengah empat"
+    ],
+    "rubric": [
+      "Kalimat menyebut sesi tanya jawab sebagai kegiatan yang dimulai.",
+      "Waktu mulai yang disebut adalah pukul 15.30. から berada setelah seluruh frasa waktu.",
+      "Kalimat diakhiri dengan です pada pola jadwal yang dilatih."
+    ],
+    "sample": "質問[しつもん]タイムは午後[ごご]三時半[さんじはん]からです。",
+    "translation": "Sesi tanya jawab dimulai pukul setengah empat sore.",
+    "note": "午後[ごご]三時半[さんじはん] menyebut pukul 15.30. から langsung mengikuti frasa jam dan menunjukkan bahwa itulah waktu mulai sesi tanya jawab."
+  },
+  "questions": [
+    {
+      "prompt": "Di festival kampus, meja pendaftaran (受付[うけつけ]) mulai melayani pukul 8.30. Pukul 9.00 adalah jam mulai pengarahan. Seorang peserta ingin tahu mulai pukul berapa ia bisa mendaftar. Pilih jawaban yang sesuai.",
+      "stem": "",
+      "options": [
+        "受付[うけつけ]は午前[ごぜん]九時[くじ]からです。",
+        "受付[うけつけ]は午前[ごぜん]八時半[はちじはん]からです。",
+        "受付[うけつけ]は午後[ごご]八時半[はちじはん]からです。",
+        "受付[うけつけ]は午前[ごぜん]八時[はちじ]からです。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "午前[ごぜん]九時[くじ] adalah pukul 9.00. Pada jadwal ini, pukul sembilan adalah waktu mulai pengarahan.",
+        "Tepat. 午前[ごぜん]八時半[はちじはん]から menyebut pukul 8.30 sebagai waktu pendaftaran mulai tersedia.",
+        "八時半[はちじはん] menyatakan pukul setengah sembilan. Dengan 午後[ごご], waktunya menjadi pukul 20.30.",
+        "午前[ごぜん]八時[はちじ] adalah pukul 8.00. Jadwal menyebut setengah jam sesudahnya."
+      ]
+    },
+    {
+      "prompt": "Panitia menempel pengumuman berikut di meja pendaftaran. Informasi apa yang bisa kamu simpulkan dari kalimat itu saja?",
+      "stem": "受付[うけつけ]は月曜日[げつようび]からです。",
+      "options": [
+        "Senin adalah hari terakhir pendaftaran.",
+        "Pendaftaran terselenggara selama satu hari.",
+        "Pendaftaran mulai dibuka pada Senin.",
+        "Pendaftaran dibuka setiap Senin."
+      ],
+      "answer": 2,
+      "feedback": [
+        "月曜日[げつようび]から menyebut Senin sebagai hari mulai. Hari terakhir perlu dilihat dari keterangan lain.",
+        "Kalimat memberi tahu hari mulainya. Lama pendaftaran perlu diketahui dari jadwal lain.",
+        "Tepat. 月曜日[げつようび]から menjadikan Senin sebagai batas awal pendaftaran.",
+        "Pengumuman menyatakan kapan pendaftaran mulai dibuka. Untuk menyimpulkan bahwa layanan berulang setiap Senin, perlu ada keterangan jadwal berulang."
+      ]
+    },
+    {
+      "prompt": "Panitia ingin mengumumkan bahwa kelas (授業[じゅぎょう]) mulai pukul sepuluh pagi dengan pola からです. Pilih revisi yang memperbaiki letak から dan mempertahankan jamnya.",
+      "stem": "授業[じゅぎょう]はから午前[ごぜん]十時[じゅうじ]です。",
+      "options": [
+        "授業[じゅぎょう]は午前[ごぜん]十時[じゅうじ]からです。",
+        "授業[じゅぎょう]は午前[ごぜん]九時[くじ]からです。",
+        "授業[じゅぎょう]は午前[ごぜん]から十時[じゅうじ]です。",
+        "授業[じゅぎょう]は午後[ごご]十時[じゅうじ]からです。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. から berada setelah seluruh frasa 午前[ごぜん]十時[じゅうじ], sehingga jam mulai tetap pukul 10.00.",
+        "Posisi から sudah tepat. 九時[くじ] mengubah jam mulai menjadi pukul sembilan.",
+        "午前[ごぜん]十時[じゅうじ] perlu dibaca sebagai satu frasa pukul sepuluh pagi. Taruh から setelah 十時[じゅうじ].",
+        "Posisi から sudah tepat. 午後[ごご] memberi arti pukul sepuluh malam pada frasa ini."
+      ]
+    },
+    {
+      "prompt": "Pada hari kunjungan kampus, sesi pengarahan (説明会[せつめいかい]) mulai pukul 10.30 dan tur (見学[けんがく]) mulai pukul 13.30. Pilih pengumuman yang menyampaikan waktu mulai tur.",
+      "stem": "",
+      "options": [
+        "見学[けんがく]は午前[ごぜん]十時半[じゅうじはん]からです。",
+        "説明会[せつめいかい]は午前[ごぜん]十時半[じゅうじはん]からです。",
+        "見学[けんがく]は午後[ごご]一時[いちじ]からです。",
+        "見学[けんがく]は午後[ごご]一時半[いちじはん]からです。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Kalimat ini menyebut tur, tetapi 午前[ごぜん]十時半[じゅうじはん] adalah jam mulai sesi pengarahan.",
+        "Kegiatan dan waktunya sesuai untuk sesi pengarahan. Pengumuman yang diminta membahas tur.",
+        "午後[ごご]一時[いちじ] adalah pukul 13.00. Tur mulai setengah jam sesudahnya.",
+        "Tepat. 見学[けんがく] adalah tur dan 午後[ごご]一時半[いちじはん]から menyebut pukul 13.30 sebagai waktu mulainya."
+      ]
+    }
   ],
-  summary: ['から menandai titik awal — sesuatu dimulai dari sini dan berlanjut.', 'Satu titik kejadian tanpa rentang memakai に (G014).', 'Ujung rentang memakai まで (G016); keduanya berpasangan di G017.']
+  "summary": [
+    "Letakkan から setelah frasa waktu lengkap untuk menyebut awal kegiatan atau layanan.",
+    "Pada pola jadwal [kegiatan] は [waktu awal] からです, waktu akhir dan durasi perlu diketahui dari informasi jadwal lainnya."
+  ]
 };

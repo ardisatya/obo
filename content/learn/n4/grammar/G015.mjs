@@ -1,0 +1,531 @@
+export default {
+  "id": "G015",
+  "unitId": "U03",
+  "pattern": "〜ことができる",
+  "objectiveEn": "The ability or opportunity to do something",
+  "strand": "Ability, Plans & Intentions",
+  "track": "N4 course core",
+  "prerequisite": "Verb groups, dictionary and ます forms, て-form, particles and 〜ことができる",
+  "title": [
+    "Menyatakan kemampuan dan kesempatan",
+    "Expressing ability and opportunity"
+  ],
+  "formation": "動詞[どうし]の辞書形[じしょけい]＋ことができる",
+  "explanation": [
+    "〜ことができる menyatakan keterampilan yang dimiliki seseorang maupun kesempatan melakukan tindakan karena kondisi atau fasilitas tersedia.",
+    "〜ことができる expresses either a skill someone possesses or an opportunity to act made possible by conditions or available facilities."
+  ],
+  "pitfalls": [
+    [
+      "Jangan memakai bentuk ます atau bentuk potensial sebelum ことができる; selalu gunakan bentuk kamus kata kerja.",
+      "Do not use the ます-form or potential form before ことができる; always use the verb’s dictionary form."
+    ],
+    [
+      "Bedakan ketidaktersediaan alat (使[つか]うことができません) dari larangan aturan (使[つか]ってはいけません).",
+      "Distinguish an unavailable device (使[つか]うことができません) from a rule-based prohibition (使[つか]ってはいけません)."
+    ]
+  ],
+  "teaching": {
+    "goal": [
+      "Bedakan keterampilan pribadi dari kesempatan yang muncul akibat ketersediaan fasilitas.",
+      "Distinguish personal skill from an opportunity created by available equipment or conditions."
+    ],
+    "situation": [
+      "Kelompok belajar sedang menyiapkan presentasi memakai tablet sekolah. Seorang anggota yang sudah lama berlatih menawarkan diri menjelaskan materi dalam bahasa Jepang, sementara anggota lain mengecek apakah tablet sedang kosong.",
+      "A study group is preparing a presentation using a school tablet. One member who has practiced extensively offers to explain the material in Japanese, while another checks whether the tablet is free to use."
+    ],
+    "meaning": [
+      "Pada kalimat 私[わたし]は日本語[にほんご]で説明[せつめい]することができます, bentuk kamus 説明[せつめい]する dibendakan oleh こと lalu dipasangkan dengan ができます untuk menyatakan bahwa tindakan menjelaskan itu mungkin dilakukan. Kemungkinan tersebut dapat bersumber dari keterampilan pribadi penutur ataupun dari tersedianya alat dan kondisi yang mendukung.",
+      "In 私[わたし]は日本語[にほんご]で説明[せつめい]することができます, the dictionary form 説明[せつめい]する is nominalized by こと and paired with ができます to state that explaining is possible. That possibility can come from the speaker’s personal skill or from external conditions and available tools."
+    ],
+    "formation": {
+      "steps": [
+        [
+          "説明[せつめい]する",
+          "説明[せつめい]すること",
+          [
+            "Ambil bentuk kamus kata kerja lalu tambahkan こと agar menjadi frasa benda.",
+            "Take the verb’s dictionary form and add こと to turn the action into a noun phrase."
+          ]
+        ],
+        [
+          "説明[せつめい]すること",
+          "説明[せつめい]することができます",
+          [
+            "Tambahkan ができます untuk menyatakan kemampuan atau kesempatan secara sopan.",
+            "Add ができます to express ability or opportunity politely."
+          ]
+        ],
+        [
+          "使[つか]う",
+          "使[つか]うことができません",
+          [
+            "Untuk menyangkal, ubah できる di akhir menjadi できません; kata kerja sebelum こと tetap bentuk kamus.",
+            "To negate, change できる at the end to できません while keeping the verb before こと in dictionary form."
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          "説明[せつめい]する",
+          "説明[せつめい]することができます",
+          [
+            "Kelompok III: bentuk kamus langsung diikuti ことができます.",
+            "Group III: the dictionary form attaches directly to ことができます."
+          ]
+        ],
+        [
+          "使[つか]う",
+          "使[つか]うことができません",
+          [
+            "Kelompok I: penyangkalan diletakkan pada できません saat alat tidak tersedia.",
+            "Group I: negation sits on できません when the device is unavailable."
+          ]
+        ],
+        [
+          "調[しら]べる",
+          "調[しら]べることができました",
+          [
+            "Kelompok II: kala lampau diletakkan pada できました untuk keberhasilan sebelumnya.",
+            "Group II: past tense sits on できました to report a past possibility or success."
+          ]
+        ]
+      ],
+      "note": [
+        "Semua kelompok kata kerja wajib memakai bentuk kamus sebelum ことが, tanpa mengubahnya ke bentuk potensial maupun ます. Kesopanan, negasi, dan kala lampau semuanya diatur pada できる, yakni できます, できない, できません, atau できませんでした.",
+        "Every verb group must appear in its dictionary form before ことが, never in the potential or ます-form. Politeness, negation, and past tense are all controlled on できる, giving できます, できない, できません, or できませんでした."
+      ]
+    },
+    "examples": [
+      [
+        "私[わたし]は日本語[にほんご]で説明[せつめい]することができます。",
+        [
+          "Anggota kelompok menawarkan diri mempresentasikan bagian penjelasan berbahasa Jepang.",
+          "A study-group member volunteers to deliver the explanation portion in Japanese."
+        ],
+        [
+          "Saya bisa menjelaskan dalam bahasa Jepang.",
+          "I can explain things in Japanese."
+        ],
+        [
+          "説明[せつめい]することができます menyoroti keterampilan pribadi yang dimiliki penutur, bukan sekadar kesempatan sementara.",
+          "説明[せつめい]することができます highlights a personal skill the speaker possesses, rather than a temporary circumstance."
+        ]
+      ],
+      [
+        "A：学校[がっこう]のタブレットで資料[しりょう]を作[つく]ることができますか。\nB：はい。今日[きょう]はタブレットが空[あ]いているので、作[つく]ることができます。",
+        [
+          "Dua siswa memeriksa apakah tablet sekolah sedang tersedia untuk membuat bahan presentasi.",
+          "Two students check whether the school tablet is free so they can build their presentation materials."
+        ],
+        [
+          "A: Apakah kita bisa membuat materi dengan tablet sekolah?\nB: Ya. Karena tablet tersedia hari ini, kita bisa membuatnya.",
+          "A: Can we create materials using the school tablet?\nB: Yes. The tablet is available today, so we can create them."
+        ],
+        [
+          "Alasan タブレットが空[あ]いているので menegaskan bahwa 作[つく]ることができます di sini menyatakan kesempatan karena fasilitas tersedia.",
+          "The reason タブレットが空[あ]いているので confirms that 作[つく]ることができます expresses an opportunity provided by available equipment."
+        ]
+      ],
+      [
+        "先週[せんしゅう]は難[むずか]しい説明[せつめい]を理解[りかい]することができませんでした。今[いま]も全部[ぜんぶ]は理解[りかい]できません。でも、タブレットの辞書[じしょ]アプリで言葉[ことば]を調[しら]べることができます。",
+        [
+          "Refleksi pelajar tentang perubahan pemahamannya dari minggu lalu hingga hari ini.",
+          "A student’s reflection comparing their comprehension last week with what they can do today."
+        ],
+        [
+          "Minggu lalu saya tidak bisa memahami penjelasan sulit. Sekarang pun saya belum memahami semuanya, tetapi saya bisa mencari arti kata menggunakan kamus pada tablet.",
+          "Last week I could not understand a difficult explanation. I still cannot understand everything, but I can look up words using the tablet dictionary."
+        ],
+        [
+          "できませんでした melaporkan ketidakmampuan minggu lalu, lalu 調[しら]べることができます menunjukkan kemungkinan baru berkat aplikasi kamus.",
+          "できませんでした reports last week’s inability, and 調[しら]べることができます introduces a practical possibility enabled by the dictionary app."
+        ]
+      ]
+    ],
+    "usage": {
+      "when": [
+        "Gunakan pola ini saat membicarakan keterampilan pribadi (日本語[にほんご]で〜) atau saat ada sinyal kondisi/fasilitas seperti 空[あ]いているので, 辞書[じしょ]アプリで, atau インターネットが使[つか]えるので yang membuka kesempatan bertindak.",
+        "Use this pattern when stating personal skills (日本語[にほんご]で〜) or when condition and facility cues such as 空[あ]いているので, 辞書[じしょ]アプリで, or インターネットが使[つか]えるので create an opportunity to act."
+      ],
+      "nuance": [
+        "〜ことができる bernada sedikit lebih eksplisit dan rapi daripada bentuk potensial biasa, dan tidak otomatis berarti diizinkan, pasti berhasil, atau terasa mudah. Jangan memakainya saat ingin menanyakan izin resmi (pakai 〜てもいいですか), larangan (〜てはいけません), atau menilai kemudahan (〜やすい).",
+        "〜ことができる sounds slightly more explicit and formal than the bare potential form, and it does not automatically imply permission, guaranteed success, or ease. Avoid using it when asking for permission (use 〜てもいいですか), stating prohibition (〜てはいけません), or evaluating ease (〜やすい)."
+      ]
+    },
+    "mistakes": [
+      [
+        "説明[せつめい]しますことができます",
+        "説明[せつめい]することができます",
+        [
+          "Kata kerja sebelum こと harus dalam bentuk kamus 説明[せつめい]する, bukan bentuk sopan ます dan bukan pula bentuk potensial seperti 作[つく]れる. Jika ingin lebih ringkas tanpa ことができます, gunakan langsung bentuk potensial seperti 説明[せつめい]できます.",
+          "The verb before こと must be in the dictionary form 説明[せつめい]する, never the polite ます-form or a potential form like 作[つく]れる. If you want a shorter alternative without ことができます, use the potential verb directly, such as 説明[せつめい]できます."
+        ]
+      ]
+    ],
+    "contrast": {
+      "title": [
+        "〜ことができる vs Bentuk potensial",
+        "〜ことができる vs Potential form"
+      ],
+      "left": [
+        "私[わたし]は日本語[にほんご]の資料[しりょう]を読[よ]むことができます。",
+        [
+          "Saya bisa membaca materi berbahasa Jepang.",
+          "I can read Japanese-language materials."
+        ],
+        [
+          "Konstruksi lengkap yang eksplisit dan sedikit lebih resmi.",
+          "Explicit full construction that sounds slightly more formal."
+        ]
+      ],
+      "right": [
+        "私[わたし]は日本語[にほんご]の資料[しりょう]を読[よ]めます。",
+        [
+          "Saya bisa membaca materi berbahasa Jepang.",
+          "I can read Japanese-language materials."
+        ],
+        [
+          "Bentuk potensial yang lebih ringkas untuk percakapan sehari-hari.",
+          "More concise potential form natural in everyday speech."
+        ]
+      ],
+      "takeaway": [
+        "Makna dasar keduanya sama untuk menyatakan kemampuan atau kesempatan. Pilih 〜ことができます saat membutuhkan gaya lebih jelas atau resmi, dan bentuk potensial (読[よ]めます) ketika ingin berbicara lebih ringkas dalam dialog sehari-hari.",
+        "Both share the core meaning of ability or opportunity. Choose 〜ことができます when you want a clearer, slightly more formal tone, and use the potential form (読[よ]めます) for more concise everyday conversation."
+      ]
+    },
+    "summary": [
+      [
+        "Pakai 〜ことができる untuk menyebut keterampilan pribadi maupun kesempatan yang terbuka karena kondisi atau alat tersedia.",
+        "Use 〜ことができる to express either a personal skill or an opportunity enabled by available conditions or equipment."
+      ],
+      [
+        "Letakkan bentuk kamus sebelum ことが dan atur kesopanan, penyangkalan, serta kala lampau pada できる.",
+        "Place the verb’s dictionary form before ことが and mark politeness, negation, and past tense on できる."
+      ],
+      [
+        "〜ことができる setara makna dengan bentuk potensial tetapi lebih eksplisit, dan berbeda dari izin (〜てもいい) atau kemudahan (〜やすい).",
+        "〜ことができる matches the potential form in core meaning but sounds more explicit, and differs from permission (〜てもいい) or ease (〜やすい)."
+      ]
+    ],
+    "production": {
+      "prompt": [
+        "Jelaskan kesempatan mencari informasi dengan tablet saat internet tersedia.",
+        "Describe the opportunity to look up information on a tablet when internet access is available."
+      ],
+      "sample": "インターネットが使[つか]えるので、情報[じょうほう]を調[しら]べることができます。",
+      "translation": [
+        "Karena internet tersedia, informasi dapat dicari.",
+        "Because internet access is available, we can look up information."
+      ],
+      "note": [
+        "Pastikan kondisi pendukung disebutkan dengan jelas dan kata kerja sebelum ことができます berada dalam bentuk kamus.",
+        "Make sure the enabling condition is stated clearly and the verb before ことができます is in its dictionary form."
+      ]
+    }
+  },
+  "questions": [
+    {
+      "number": 1,
+      "skill": "form",
+      "prompt": [
+        "Pilih bentuk kamus sebelum ことができます.",
+        "Choose the dictionary form before ことができます."
+      ],
+      "stem": "資料[しりょう]を＿＿ことができます。",
+      "choices": [
+        [
+          "作[つく]ります",
+          [
+            "Bentuk sopan ます tidak boleh langsung mendahului こと.",
+            "The polite ます-form cannot directly precede こと here."
+          ]
+        ],
+        [
+          "作[つく]って",
+          [
+            "Bentuk て tidak dapat disambungkan langsung ke ことができます.",
+            "The て-form does not connect directly to ことができます."
+          ]
+        ],
+        [
+          "作[つく]れる",
+          [
+            "Bentuk potensial tidak perlu digabung lagi dengan ことができます.",
+            "The potential form should not be doubled with ことができます."
+          ]
+        ],
+        [
+          "作[つく]る",
+          [
+            "Tepat. Bentuk kamus 作[つく]る langsung diikuti ことができます.",
+            "Correct. The dictionary form 作[つく]る takes ことができます."
+          ]
+        ]
+      ],
+      "correctOptionId": "d"
+    },
+    {
+      "number": 2,
+      "skill": "meaning",
+      "prompt": [
+        "Pilih kalimat yang menyatakan kemampuan menjelaskan dalam bahasa Jepang.",
+        "Choose a sentence expressing the ability to explain in Japanese."
+      ],
+      "stem": "",
+      "choices": [
+        [
+          "日本語[にほんご]で説明[せつめい]するつもりです。",
+          [
+            "つもりです menyatakan niat atau rencana, bukan kemampuan.",
+            "つもりです expresses a plan or intention, not ability."
+          ]
+        ],
+        [
+          "日本語[にほんご]で説明[せつめい]する力[ちから]があります。",
+          [
+            "Tepat. 力[ちから]があります menandakan kemampuan menjelaskan.",
+            "Correct. 力[ちから]があります expresses the ability to explain."
+          ]
+        ],
+        [
+          "日本語[にほんご]で説明[せつめい]してはいけません。",
+          [
+            "てはいけません menyatakan larangan, bukan kemampuan.",
+            "てはいけません expresses prohibition rather than ability."
+          ]
+        ],
+        [
+          "日本語[にほんご]の説明[せつめい]を聞[き]きます。",
+          [
+            "Kalimat ini hanya menyebut tindakan mendengarkan penjelasan.",
+            "This only describes the action of listening to an explanation."
+          ]
+        ]
+      ],
+      "correctOptionId": "b"
+    },
+    {
+      "number": 3,
+      "skill": "application",
+      "prompt": [
+        "Tablet dipakai kelompok lain. Pilih bentuk yang menunjukkan tidak bisa menggunakannya sekarang.",
+        "Another group is using the tablet. Choose the form showing that it cannot be used now."
+      ],
+      "stem": "そのタブレットを＿＿。",
+      "choices": [
+        [
+          "使[つか]うことができません",
+          [
+            "Tepat. Kesempatan memakai tablet sedang tidak tersedia saat ini.",
+            "Correct. The opportunity to use the tablet is currently unavailable."
+          ]
+        ],
+        [
+          "使[つか]うことができます",
+          [
+            "Bentuk positif ini justru menyatakan tablet bisa digunakan.",
+            "This affirmative form says using the tablet is possible now."
+          ]
+        ],
+        [
+          "使[つか]わないつもりです",
+          [
+            "Pola ini menyatakan niat pribadi untuk tidak memakai tablet.",
+            "This expresses a personal intention not to use the tablet."
+          ]
+        ],
+        [
+          "使[つか]ってはいけません",
+          [
+            "てはいけません adalah larangan aturan, bukan sekadar alat yang sibuk.",
+            "てはいけません states a prohibition, not merely an occupied device."
+          ]
+        ]
+      ],
+      "correctOptionId": "a"
+    },
+    {
+      "number": 4,
+      "skill": "nuance",
+      "prompt": [
+        "Pilih bentuk potensial sopan yang setara dengan 読[よ]むことができます.",
+        "Choose the polite potential equivalent of 読[よ]むことができます."
+      ],
+      "stem": "",
+      "choices": [
+        [
+          "日本語[にほんご]の資料[しりょう]を読[よ]みます。",
+          [
+            "読[よ]みます hanya menyatakan tindakan membaca, bukan kemampuan.",
+            "読[よ]みます states the action of reading, not the ability to read."
+          ]
+        ],
+        [
+          "日本語[にほんご]の資料[しりょう]を読[よ]むことができます。",
+          [
+            "Kalimat ini masih memakai pola ことができます, bukan bentuk potensial.",
+            "This still uses ことができます rather than the concise potential form."
+          ]
+        ],
+        [
+          "日本語[にほんご]の資料[しりょう]を読[よ]めます。",
+          [
+            "Tepat. 読[よ]めます adalah bentuk potensial sopan dari 読[よ]む.",
+            "Correct. 読[よ]めます is the polite potential form of 読[よ]む."
+          ]
+        ],
+        [
+          "日本語[にほんご]の資料[しりょう]を読[よ]めません。",
+          [
+            "読[よ]めません adalah bentuk potensial negatif yang berarti tidak bisa.",
+            "読[よ]めません is the negative potential form meaning cannot read."
+          ]
+        ]
+      ],
+      "correctOptionId": "c"
+    }
+  ],
+  "abilityPlans": {
+    "meaningHeading": [
+      "Menyatakan kemampuan dan kesempatan",
+      "Expressing ability and opportunity"
+    ],
+    "path": [
+      [
+        [
+          "Pembagian presentasi",
+          "Dividing the presentation"
+        ],
+        [
+          "Kelompok belajar perlu pembicara yang sanggup menjelaskan materi dalam bahasa Jepang.",
+          "The study group needs someone who can explain the slides in Japanese."
+        ]
+      ],
+      [
+        [
+          "Keterampilan dimiliki",
+          "Skill available"
+        ],
+        [
+          "Seorang anggota sudah berlatih lama sehingga sanggup melakukannya.",
+          "One member has practiced long enough to handle that part confidently."
+        ]
+      ],
+      [
+        [
+          "Nyatakan kemampuan",
+          "State the ability"
+        ],
+        [
+          "Gunakan 日本語[にほんご]で説明[せつめい]することができます untuk menyampaikan kemampuan itu secara jelas.",
+          "Use 日本語[にほんご]で説明[せつめい]することができます to state that ability clearly."
+        ]
+      ]
+    ],
+    "meaningNote": [
+      "Membedakan keterampilan pribadi dari kesempatan yang disediakan keadaan",
+      "Distinguishing personal skill from circumstance-based opportunity"
+    ],
+    "formation": {
+      "lead": [
+        "Mulai dari bentuk kamus kata kerja lalu ubah できる sesuai ragam dan kala.",
+        "Start from the verb’s dictionary form and inflect できる for politeness and tense."
+      ],
+      "question": [
+        "Apakah tindakan mungkin, tidak tersedia, atau sudah berhasil?",
+        "Is the action possible, unavailable, or accomplished in the past?"
+      ],
+      "labels": [
+        [
+          "Kelompok III · Mampu (sopan)",
+          "Group III · Able (polite)"
+        ],
+        [
+          "Kelompok I · Tidak tersedia",
+          "Group I · Unavailable"
+        ],
+        [
+          "Kelompok II · Berhasil (lampau)",
+          "Group II · Managed (past)"
+        ]
+      ],
+      "note": [
+        "Semua kelompok kata kerja wajib memakai bentuk kamus sebelum ことが, tanpa mengubahnya ke bentuk potensial maupun ます. Kesopanan, negasi, dan kala lampau semuanya diatur pada できる, yakni できます, できない, できません, atau できませんでした.",
+        "Every verb group must appear in its dictionary form before ことが, never in the potential or ます-form. Politeness, negation, and past tense are all controlled on できる, giving できます, できない, できません, or できませんでした."
+      ]
+    },
+    "cases": [
+      [
+        "日本語[にほんご]で説明[せつめい]することができます。",
+        [
+          "Kemampuan menjelaskan",
+          "Ability to explain"
+        ],
+        [
+          "Saya bisa menjelaskan materi dalam bahasa Jepang.",
+          "I can explain the material in Japanese."
+        ]
+      ],
+      [
+        "このタブレットで資料[しりょう]を作[つく]ることができます。",
+        [
+          "Kesempatan karena fasilitas",
+          "Opportunity through equipment"
+        ],
+        [
+          "Kita bisa membuat materi menggunakan tablet ini.",
+          "We can create materials using this tablet."
+        ]
+      ],
+      [
+        "今日[きょう]は教室[きょうしつ]を使[つか]うことができません。",
+        [
+          "Ruang tidak tersedia",
+          "Room unavailable"
+        ],
+        [
+          "Hari ini kita tidak bisa menggunakan ruang kelas.",
+          "We cannot use the classroom today."
+        ]
+      ]
+    ],
+    "usageClue": [
+      "Perhatikan apakah kalimat menyebut keterampilan (日本語[にほんご]で〜) atau kondisi pendukung (空[あ]いているので).",
+      "Check whether the sentence highlights a skill (日本語[にほんご]で〜) or an enabling condition (空[あ]いているので)."
+    ],
+    "comparison": {
+      "heading": [
+        "〜ことができる vs Bentuk potensial",
+        "〜ことができる vs Potential form"
+      ],
+      "lead": [
+        "Bandingkan bentuk eksplisit 〜ことができます dengan bentuk potensial yang lebih ringkas.",
+        "Compare the explicit 〜ことができます construction with the more concise potential form."
+      ],
+      "labels": [
+        [
+          "〜ことができます",
+          "〜ことができます"
+        ],
+        [
+          "Bentuk potensial",
+          "Potential form"
+        ]
+      ]
+    },
+    "summaryHeading": [
+      "Menyatakan kemampuan dan kesempatan",
+      "Expressing ability and opportunity"
+    ],
+    "writingHeading": [
+      "Latihan membuat kalimat",
+      "Practice writing a sentence"
+    ],
+    "summaryCheck": [
+      "Apakah kata kerja sebelum ことが sudah memakai bentuk kamus dan できる sesuai konteks?",
+      "Is the verb before ことが in dictionary form and できる inflected for the context?"
+    ]
+  }
+};

@@ -1,122 +1,592 @@
 export default {
-  id: 'G019',
-  title: 'Menyatakan kegiatan dengan Vます',
-  heading: '“Saya (melakukan)...” — kata kerja sopan bentuk nonpast.',
-  definition: 'Bahasa Indonesia memakai satu bentuk kata kerja untuk kebiasaan dan rencana: “Saya membaca setiap hari” dan “Saya membaca besok.” Bahasa Jepang memakai satu bentuk yang sama untuk keduanya: Vます. Bentuk inilah fondasi semua perubahan kata kerja sopan di N5.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '読[よ]み', label: 'MASU STEM', note: '読[よ]みます → 読[よ]み（buang ます）' },
-      { form: 'ます', label: 'SOPAN NONPAST', note: 'Penutup sopan untuk kebiasaan dan masa depan.' },
-      { form: 'か', label: 'TANYA', note: 'ますか menanyakan kebiasaan atau rencana.' }
-    ],
-    caption: '毎日[まいにち]、本[ほん]を読[よ]みます。— “Setiap hari, saya membaca buku.” Masu stem ＋ ます adalah mesin dasar kata kerja sopan.',
-    example: { ja: '明日[あした]、友達[ともだち]に会[あ]います。', translation: 'Besok, saya bertemu teman. Rencana masa depan dengan ます.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Ambil masu stem, tempel ます.', pattern: 'masu stem ＋ ます',
-      groups: [
-        { group: 'V1 (godan)', verb: '書[か]きます', stem: '書[か]き', result: '書[か]きます' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べ', result: '食[た]べます' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'し / 来[き]（き）', result: 'します / 来[き]ます' }
-      ],
-      variants: [
-        { use: 'Kebiasaan', ja: '毎日[まいにち]、日本語[にほんご]を勉強[べんきょう]します。', translation: 'Setiap hari, saya belajar bahasa Jepang.' },
-        { use: 'Rencana', ja: '明日[あした]、学校[がっこう]で日本語[にほんご]を勉強[べんきょう]します。', translation: 'Besok, saya belajar bahasa Jepang di sekolah.' },
-        { use: 'Tanya', ja: '毎日[まいにち]、テレビを見[み]ますか。', translation: 'Apakah setiap hari kamu menonton TV?' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menempelkan ます pada bentuk kamus, jangan menggandakan ます (ますます), dan jangan menambahkan です setelah ます — ます sudah lengkap sebagai penutup sopan.'
-    },
-    examples: {
-      heading: 'Tiga situasi kegiatan.',
-      sentence: { label: '1 · Kalimat tunggal — kebiasaan pagi', ja: '毎朝[まいあさ]、ご飯[はん]を食[た]べます。', translation: 'Setiap pagi, saya makan nasi.' },
-      dialogue: {
-        label: '2 · Dialog — bertanya kebiasaan',
-        turns: [
-          { ja: 'A：毎日[まいにち]、何[なに]をしますか。', translation: 'Setiap hari, kamu melakukan apa?' },
-          { ja: 'B：日本語[にほんご]を勉強[べんきょう]します。', translation: 'Saya belajar bahasa Jepang.' }
-        ],
-        note: 'Pertanyaan kebiasaan memakai ますか, dan jawabannya memakai ます yang sama.'
+  "id": "G019",
+  "title": "Bentuk sopan ～ます",
+  "heading": "Menceritakan kegiatan sehari-hari dengan sopan",
+  "definition": "Kamu baru berkenalan dengan teman sekelas. Saat mengobrol sebelum kelas, dia bertanya apakah kamu biasa bangun pagi. Kamu menjawab dengan menyebut jam bangunmu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "毎朝[まいあさ]",
+        "label": "Kebiasaan setiap pagi"
       },
-      reading: { label: '3 · Bacaan singkat — pagi saya', ja: '私[わたし]は毎朝[まいあさ]6時[じ]に起[お]きます。朝[あさ]ご飯[はん]を食[た]べます。学校[がっこう]で日本語[にほんご]を勉強[べんきょう]します。', translation: 'Saya bangun jam 6 setiap pagi. Makan sarapan. Belajar bahasa Jepang di sekolah.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kegiatannya — kata kerja apa yang dilakukan?',
-        'Pastikan bentuk ます-nya benar menurut kelompoknya (V1 / V2 / V3).',
-        'Tambahkan keterangan waktu bila perlu: 毎日[まいにち] untuk kebiasaan, 明日[あした] untuk rencana.',
-        'Periksa penutup: satu ます saja, tanpa です sesudahnya.'
-      ],
-      borderlineTitle: 'Kasus batas: kebiasaan atau rencana?',
-      borderline: 'ます yang sama dipakai untuk kebiasaan dan rencana — yang membedakan adalah keterangan waktunya. 毎日[まいにち]、勉強[べんきょう]します berarti kebiasaan; 明日[あした]、勉強[べんきょう]します berarti rencana besok. Tanpa keterangan waktu, lawan bicara menebak dari konteks percakapan.'
-    },
-    comparison: {
-      heading: 'Vます vs Vません — melakukan vs tidak melakukan.', leftLabel: '～ます', rightLabel: '～ません (G020)',
-      rows: [
-        { aspect: 'Makna', left: 'Melakukan kegiatan', right: 'Tidak melakukan kegiatan' },
-        { aspect: 'Masu stem', left: 'Sama: 読[よ]み', right: 'Sama: 読[よ]み' },
-        { aspect: 'Contoh', left: '本[ほん]を読[よ]みます。', right: '本[ほん]を読[よ]みません。' }
-      ],
-      note: 'Keduanya berbagi masu stem yang sama — hanya penutupnya yang berbeda. Bentuk lampaunya dipelajari di U10: ました (G061) dan ませんでした (G062).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '本[ほん]を読[よ]みますです。', right: '本[ほん]を読[よ]みます。', reason: 'ます sudah lengkap sebagai penutup sopan. Jangan menambahkan です sesudahnya.' },
-        { wrong: 'ご飯[はん]を食[た]みます。', right: 'ご飯[はん]を食[た]べます。', reason: 'Masu stem 食[た]べ harus utuh — jangan menghilangkan べ.' },
-        { wrong: '本[ほん]を読[よ]みますます。', right: '本[ほん]を読[よ]みます。', reason: 'Satu kalimat hanya punya satu penutup ます. Jangan menggandakannya.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vます = masu stem ＋ ます; kenali kelompok V1 / V2 / V3 dari bentuk ます-nya.',
-        'ます dipakai untuk kebiasaan (毎日[まいにち]) dan rencana (明日[あした]).',
-        'Negatifnya ません (G020); lampaunya ました (G061) di U10.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan dua kegiatanmu setiap pagi.' }
+      {
+        "form": "六時[ろくじ]に",
+        "label": "Waktu bangun pukul enam"
+      },
+      {
+        "form": "起[お]きます",
+        "label": "Kegiatan bangun, disampaikan dengan sopan"
+      }
+    ],
+    "caption": "Keterangan kebiasaan, jam kegiatan, dan kata kerja sopan.",
+    "example": {
+      "ja": "毎朝[まいあさ]、六時[ろくじ]に起[お]きます。",
+      "translation": "Saya bangun pukul enam setiap pagi."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia tidak mengubah kata kerja untuk kesopanan: “saya membaca” sama untuk teman dan untuk guru. Bahasa Jepang mengubah penutupnya: bentuk ます adalah versi sopan yang dipakai dalam percakapan umum, dan masu stem-nya menjadi dasar hampir semua bentuk sopan lain di N5.',
-  meaning: 'Vます menyatakan kegiatan yang dilakukan sebagai kebiasaan atau rencana. 毎日[まいにち]、本[ほん]を読[よ]みます berarti membaca itu kebiasaan harian; 明日[あした]、友達[ともだち]に会[あ]います berarti bertemu itu rencana besok. Bentuknya sama — keterangan waktulah yang memberi tahu apakah ini kebiasaan atau masa depan.\n\nUntuk membentuknya, kenali dulu kelompok kata kerjanya. Kata kerja V1 (godan) seperti 書[か]きます dan 読[よ]みます, V2 (ichidan) seperti 食[た]べます dan 見[み]ます, serta V3 (tidak beraturan) yaitu します dan 来[き]ます — ketiganya memakai pola yang sama di tingkat sopan: ambil masu stem, yaitu bentuk ます tanpa ます, lalu pakai sebagai dasar. Perbedaan kelompok baru terasa pada bentuk lain; di sini semuanya berakhiran ます.\n\nMasu stem ini bukan sekadar hafalan untuk satu pola. Ia adalah fondasi: negatif ません (G020), ajakan ましょう (G048), undangan ませんか (G049), dan lampau ました (G061) semuanya berangkat dari masu stem yang sama. Menguasai Vます berarti menguasai kunci seluruh kata kerja sopan N5.',
-  visual: { kind: 'formation', caption: 'Buang ます, simpan masu stem-nya — dari sanalah semua bentuk sopan dibangun.', items: [
-    { label: 'Bentuk sopan awal', form: '読[よ]みます', description: 'Membaca sebagai kegiatan.' },
-    { label: 'Masu stem', form: '読[よ]み', description: 'Buang ます, sisanya dipakai ulang.' },
-    { label: 'Kegiatan sopan', form: '読[よ]みます', description: 'Masu stem ＋ ます — kebiasaan atau rencana.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kegiatan dan kata kerjanya.',
-    'Pastikan bentuk ます-nya benar menurut kelompok V1 / V2 / V3.',
-    'Tambahkan keterangan waktu bila perlu: 毎日[まいにち] untuk kebiasaan, 明日[あした] untuk rencana.',
-    'Periksa penutup: satu ます saja, tanpa です sesudahnya.'
-  ], borderline: { situation: 'Teman bertanya apa yang kamu lakukan besok, dan kamu sudah berencana belajar di sekolah.', choice: '明日[あした]、学校[がっこう]で日本語[にほんご]を勉強[べんきょう]します。', reason: 'ます dengan keterangan waktu 明日[あした] menyatakan rencana masa depan, bukan kebiasaan. Tanpa 明日[あした], kalimat yang sama akan terbaca sebagai kebiasaan.' } },
-  comparison: { title: 'Melakukan atau tidak melakukan', leftLabel: '本[ほん]を読[よ]みます。', rightLabel: '本[ほん]を読[よ]みません。', rows: [
-    { aspect: 'Makna', left: 'Membaca buku.', right: 'Tidak membaca buku.' },
-    { aspect: 'Masu stem', left: '読[よ]み — sama.', right: '読[よ]み — sama.' },
-    { aspect: 'Penutup', left: 'ます.', right: 'ません.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan kebiasaan pagimu kepada teman.', ja: '毎朝[まいあさ]、ご飯[はん]を食[た]べます。', translation: 'Setiap pagi, saya makan nasi.', note: '毎朝[まいあさ] menandai kebiasaan; ます menutup kalimat dengan sopan.' },
-    { kind: 'dialogue', context: 'Teman menanyakan kegiatan harianmu.', ja: 'A：毎日[まいにち]、何[なに]をしますか。\nB：日本語[にほんご]を勉強[べんきょう]します。', translation: 'A: Setiap hari, kamu melakukan apa?\nB: Saya belajar bahasa Jepang.', note: 'Pertanyaan dan jawaban sama-sama memakai ます.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang pagimu.', ja: '私[わたし]は毎朝[まいあさ]6時[じ]に起[お]きます。朝[あさ]ご飯[はん]を食[た]べます。学校[がっこう]で日本語[にほんご]を勉強[べんきょう]します。', translation: 'Saya bangun jam 6 setiap pagi. Makan sarapan. Belajar bahasa Jepang di sekolah.', note: 'Tiga kata kerja, tiga masu stem: 起[お]き、食[た]べ、勉強[べんきょう]し.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Dari bentuk kamus ke bentuk sopan",
+      "pattern": "pangkal bentuk ます + ます",
+      "groups": [
+        {
+          "group": "V1 (godan)",
+          "verb": "読[よ]む",
+          "stem": "読[よ]み",
+          "result": "読[よ]みます"
+        },
+        {
+          "group": "V2 (ichidan)",
+          "verb": "起[お]きる",
+          "stem": "起[お]き",
+          "result": "起[お]きます"
+        },
+        {
+          "group": "V3 (tak beraturan)",
+          "verb": "する / 来[く]る",
+          "stem": "し / 来[き]",
+          "result": "します / 来[き]ます"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Afirmatif nonlampau",
+          "ja": "食[た]べます。",
+          "translation": "Saya makan."
+        }
+      ],
+      "note": "起[お]きる dan 帰[かえ]る sama-sama berakhir dengan る. Periksa kelompoknya dulu. 起[お]きる melepas る, sedangkan 帰[かえ]る mengubah る menjadi り."
+    },
+    "examples": {
+      "heading": "Rutinitas, rencana datang, dan jadwal kelas",
+      "sentence": {
+        "label": "Menceritakan rutinitas belajar kepada teman baru",
+        "ja": "毎晩[まいばん]、勉強[べんきょう]します。",
+        "translation": "Saya belajar setiap malam."
+      },
+      "dialogue": {
+        "label": "Panitia memastikan kehadiran peserta minggu depan",
+        "turns": [
+          {
+            "ja": "A：来週[らいしゅう]は来[き]ますか？",
+            "translation": "Minggu depan, apakah Anda akan datang?"
+          },
+          {
+            "ja": "B：はい、来[き]ます。",
+            "translation": "Ya, saya akan datang."
+          }
+        ],
+        "note": "来週[らいしゅう]は menetapkan minggu depan sebagai waktu yang dibicarakan, dan か menjadikan ucapan A pertanyaan. B cukup menjawab 来[き]ます karena waktu kedatangannya sudah jelas dari pertanyaan A."
+      },
+      "reading": {
+        "label": "Pesan pengajar tentang jadwal kelas besok",
+        "ja": "明日[あした]は九時[くじ]に始[はじ]まります。\n十一時[じゅういちじ]に終[お]わります。",
+        "translation": "Besok kelas dimulai pukul sembilan. Kelas selesai pukul sebelas."
+      }
+    },
+    "usage": {
+      "heading": "Memilih bentuk sopan dan memberi petunjuk waktu",
+      "steps": [
+        "Pilih kata kerja yang menyebut kegiatannya, misalnya 起[お]きる untuk “bangun”.",
+        "Bentuk ～ます cocok saat menyampaikan kegiatan dengan sopan, misalnya kepada orang yang baru dikenal.",
+        "Pilih kata yang mengarahkan pendengar, misalnya 毎朝[まいあさ] untuk rutinitas atau 明日[あした] untuk besok.",
+        "Tambahkan jam seperti 六時[ろくじ]に jika waktu itu penting. Kalau hari atau situasinya sudah jelas, jamnya saja bisa cukup."
+      ],
+      "borderlineTitle": "Jam yang sama dalam dua konteks",
+      "borderline": "Seorang teman bertanya, “Biasanya kamu bangun jam berapa?” Teman seperjalanan bertanya, “Untuk besok, kamu bangun jam berapa?”\n\n六時[ろくじ]に起[お]きます。\n\nJawaban ini wajar dalam kedua percakapan. 六時[ろくじ]に memberi tahu jamnya. Pertanyaan pertama memberi tafsir kebiasaan (“Saya biasanya bangun pukul enam”), dan pertanyaan kedua memberi tafsir rencana besok (“Besok saya akan bangun pukul enam”). Kamu juga boleh menyebut lagi 毎朝[まいあさ] atau 明日[あした] untuk memperjelas maksudnya."
+    },
+    "comparison": {
+      "heading": "Nです dan Vます dalam kalimat sopan",
+      "leftLabel": "Nです",
+      "rightLabel": "Vます",
+      "rows": [
+        {
+          "aspect": "Maksud",
+          "left": "Menyebut identitas atau kategori.",
+          "right": "Menyatakan kegiatan."
+        },
+        {
+          "aspect": "Pembentukan",
+          "left": "Kata benda + です",
+          "right": "Pangkal kata kerja + ます"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "わたしは学生[がくせい]です。",
+          "right": "わたしは毎日[まいにち]、勉強[べんきょう]します。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Saya seorang pelajar.",
+          "right": "Saya belajar setiap hari."
+        },
+        {
+          "aspect": "Kapan dipakai",
+          "left": "Saat menyebut siapa kamu dalam perkenalan.",
+          "right": "Saat menceritakan apa yang kamu lakukan."
+        }
+      ],
+      "note": "Kedua pola menyampaikan informasi dengan sopan. 学生[がくせい]です menyebut identitas sebagai pelajar. 勉強[べんきょう]します menyatakan kegiatan belajar.",
+      "mistakesHeading": "Dua bentuk kata kerja yang perlu diperbaiki",
+      "mistakes": [
+        {
+          "wrong": "食[た]べるます",
+          "right": "食[た]べます",
+          "reason": "食[た]べるます tidak gramatikal. Lepas る dari bentuk kamus 食[た]べる untuk mendapatkan pangkal 食[た]べ, lalu tambahkan ます."
+        },
+        {
+          "wrong": "帰[かえ]ます untuk “pulang”",
+          "right": "帰[かえ]ります",
+          "reason": "帰[かえ]る termasuk Grup 1. Ubah る menjadi り untuk mendapatkan pangkal 帰[かえ]り, lalu tambahkan ます."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya, lalu pilih jawaban yang paling sesuai. Kamu akan memilih ungkapan yang tepat, menafsirkan waktu kegiatan, memperbaiki bentuk kata kerja, dan menyampaikan rencana dalam situasi baru."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat",
+      "points": [
+        "Gunakan ～ます untuk menyampaikan kegiatan dengan sopan, misalnya saat membicarakan rutinitas atau rencana.",
+        "Tentukan kelompok kata kerja, ambil pangkal bentuk ます, lalu tambahkan ます.",
+        "Jam menunjukkan kapan kegiatan terjadi. Kebiasaan atau rencana terbaca dari kata waktu lain atau konteks percakapan."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis",
+        "prompt": "毎晩[まいばん]、十時[じゅうじ]ごろ寝[ね]ます。 — Saya tidur sekitar pukul sepuluh setiap malam.\n\nKamu baru berkenalan dengan teman sekelas. Tulis dua kalimat sopan. Ceritakan satu kebiasaanmu, lalu sebutkan satu kegiatan yang akan kamu lakukan besok."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "毎朝[まいあさ] menunjukkan bahwa kegiatan ini berulang. 六時[ろくじ]に menyebut jam bangun, dan に menandai titik waktu itu. 起[お]きます menyampaikan kegiatan bangun dengan sopan. Bentuk dasarnya ialah 起[お]きる.",
+        "conclusion": "Dalam pelajaran ini, **nonlampau** mencakup kebiasaan yang berlaku sekarang dan kegiatan yang akan dilakukan. Kata waktu atau percakapan membantu kamu menentukan maksudnya.",
+        "note": {
+          "heading": "Dari mana kita tahu ini kebiasaan?",
+          "body": "毎朝[まいあさ] berarti “setiap pagi”. Kata itu memberi tahu bahwa penutur sedang membicarakan rutinitas bangunnya."
+        }
+      },
+      "formation": {
+        "intro": "Pada Vます, V berarti kata kerja. Bentuk kamus ialah bentuk dasar yang kamu cari di kamus. Pangkal bentuk ます ialah bagian yang siap diikuti ます. Kata kerja dalam kelompok yang sama mengikuti aturan perubahan yang sama.\n\nGrup 1 (godan) mengganti kana terakhir dari baris bunyi う ke baris bunyi い pada kolom yang sama.\n\nGrup 2 (ichidan) melepas る dan mempertahankan bagian sebelumnya.\n\nGrup 3 (tak beraturan) memakai pangkal khusus. Pada 勉強[べんきょう]する, hanya bagian する yang berubah. Kanji pada 来[く]る dibaca く dalam bentuk kamus dan き dalam 来[き]ます.\n\nArti kata kerja dalam tabel — 読[よ]む (membaca), 書[か]く (menulis), 洗[あら]う (mencuci), 話[はな]す (berbicara), 帰[かえ]る (pulang), 起[お]きる (bangun), 食[た]べる (makan), する (melakukan), 来[く]る (datang), 勉強[べんきょう]する (belajar).",
+        "worked": [
+          {
+            "form": "読[よ]む",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "読[よ]み",
+            "label": "Ubah む menjadi み"
+          },
+          {
+            "form": "読[よ]みます",
+            "label": "Tambahkan ます"
+          }
+        ],
+        "translation": "Membaca, disampaikan dengan sopan.",
+        "rowsHeading": "Bentuk kamus, pangkal, dan bentuk sopan",
+        "rows": [
+          {
+            "verb": "読[よ]む",
+            "stem": "読[よ]み",
+            "result": "読[よ]みます"
+          },
+          {
+            "verb": "書[か]く",
+            "stem": "書[か]き",
+            "result": "書[か]きます"
+          },
+          {
+            "verb": "洗[あら]う",
+            "stem": "洗[あら]い",
+            "result": "洗[あら]います"
+          },
+          {
+            "verb": "話[はな]す",
+            "stem": "話[はな]し",
+            "result": "話[はな]します"
+          },
+          {
+            "verb": "帰[かえ]る",
+            "stem": "帰[かえ]り",
+            "result": "帰[かえ]ります"
+          },
+          {
+            "verb": "起[お]きる",
+            "stem": "起[お]き",
+            "result": "起[お]きます"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べ",
+            "result": "食[た]べます"
+          },
+          {
+            "verb": "する",
+            "stem": "し",
+            "result": "します"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]",
+            "result": "来[き]ます"
+          },
+          {
+            "verb": "勉強[べんきょう]する",
+            "stem": "勉強[べんきょう]し",
+            "result": "勉強[べんきょう]します"
+          }
+        ],
+        "variantsHeading": "Bentuk yang dipakai untuk menyatakan kegiatan",
+        "noteHeading": "Periksa kelompok kata kerja berakhiran る"
+      },
+      "examples": {
+        "intro": "Perhatikan petunjuk yang membedakan kebiasaan, rencana, dan jadwal. Dalam pesan pengajar, 始[はじ]まる berarti “dimulai” dan 終[お]わる berarti “selesai”.",
+        "sentenceNote": "毎晩[まいばん] memberi tahu bahwa kamu belajar berulang setiap malam. 勉強[べんきょう]します menyampaikan kegiatan itu dengan sopan.",
+        "readingNote": "明日[あした]は menetapkan hari untuk jadwal kelas. Kalimat kedua masih membicarakan kelas yang sama, jadi waktu selesai itu juga berlaku untuk besok.",
+        "sentenceContext": "Kamu dan teman baru di kelas bahasa Jepang saling menceritakan kebiasaan belajar sehari-hari.",
+        "dialogueContext": "Menjelang sesi minggu depan, panitia kelas mengecek kehadiran peserta satu per satu.",
+        "readingContext": "Pengajar mengirim pesan singkat ke grup kelas agar peserta mengetahui jam mulai dan selesai besok."
+      },
+      "usage": {
+        "intro": "Pilih bentuk kata kerja yang sesuai dengan lawan bicaramu. Beri petunjuk waktu jika konteksnya belum jelas.",
+        "titles": [
+          "Apa yang ingin kamu sampaikan?",
+          "Kepada siapa kamu berbicara?",
+          "Apakah ini rutinitas, rencana, atau jadwal?",
+          "Apakah pendengar juga perlu tahu jamnya?"
+        ],
+        "examplesHeading": "Satu kata kerja untuk rutinitas dan rencana",
+        "examples": [
+          {
+            "label": "Rutinitas pagi · 毎朝[まいあさ] menandai kebiasaan",
+            "ja": "毎朝[まいあさ]、六時[ろくじ]に起[お]きます。",
+            "translation": "Saya bangun pukul enam setiap pagi."
+          },
+          {
+            "label": "Rencana perjalanan · 明日[あした] menetapkan harinya",
+            "ja": "明日[あした]は六時[ろくじ]に起[お]きます。",
+            "translation": "Besok saya akan bangun pukul enam."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "N berarti kata benda dan V berarti kata kerja. Keduanya dapat menjadi dasar kalimat sopan.",
+        "closing": "Untuk menyebut identitas atau kategori, pilih kata benda + です. Untuk menyatakan kegiatan, pilih kata kerja dalam bentuk ～ます."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G019-Q4",
+            "heading": "Obrolan di klub baca"
+          },
+          {
+            "questionId": "G019-Q5",
+            "heading": "Pesan dari panitia"
+          },
+          {
+            "questionId": "G019-Q6",
+            "heading": "Periksa kata kerjanya"
+          },
+          {
+            "questionId": "G019-Q7",
+            "heading": "Pesan untuk rekan kerja"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "毎朝[まいあさ]",
+            "translation": "setiap pagi"
+          },
+          {
+            "ja": "毎晩[まいばん]",
+            "translation": "setiap malam"
+          },
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "起[お]きる",
+            "translation": "bangun"
+          },
+          {
+            "ja": "寝[ね]る",
+            "translation": "tidur"
+          },
+          {
+            "ja": "勉強[べんきょう]する",
+            "translation": "belajar"
+          },
+          {
+            "ja": "帰[かえ]る",
+            "translation": "pulang"
+          }
+        ],
+        "rubric": [
+          "Kedua kalimat berakhir dengan ～ます yang dibentuk sesuai kelompok kata kerjanya.",
+          "Penanda waktu pada kalimat pertama menunjukkan kebiasaan. Penanda waktu pada kalimat kedua menunjukkan rencana besok.",
+          "Jika menyebut jam yang tepat, letakkan に setelah keterangan jamnya."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, kata seperti “setiap pagi” atau “besok” membantu menjelaskan waktu kegiatan. Dalam contoh Jepang di pelajaran ini, kata waktu juga membantu menentukan maksud. Akhiran ～ます membuat kata kerjanya sopan.",
+  "meaning": "Kamu baru berkenalan dengan teman sekelas. Saat mengobrol sebelum kelas, dia bertanya apakah kamu biasa bangun pagi. Kamu menjawab dengan menyebut jam bangunmu.\n\n毎朝[まいあさ]、六時[ろくじ]に起[お]きます。\nSaya bangun pukul enam setiap pagi.\n\nBentuk ～ます di sini menyatakan kegiatan secara sopan dalam bentuk afirmatif nonlampau. Dalam pelajaran ini, nonlampau mencakup kebiasaan yang berlaku sekarang dan kegiatan yang akan dilakukan. 毎朝[まいあさ] menunjukkan bahwa yang kamu ceritakan adalah kebiasaan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Siapkan pangkal sesuai kelompok kata kerja, lalu tambahkan ます.",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "読[よ]む",
+        "description": "Bentuk dasar untuk mencari kata “membaca” di kamus."
+      },
+      {
+        "label": "Pangkal bentuk ます",
+        "form": "読[よ]み",
+        "description": "Untuk kata kerja Grup 1 ini, む berubah menjadi み."
+      },
+      {
+        "label": "Bentuk sopan",
+        "form": "読[よ]みます",
+        "description": "Tambahkan ます pada pangkalnya."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa yang ingin kamu sampaikan? Pilih kata kerja yang menyebut kegiatannya, misalnya 起[お]きる untuk “bangun”.",
+      "Kepada siapa kamu berbicara? Bentuk ～ます cocok saat menyampaikan kegiatan dengan sopan, misalnya kepada orang yang baru dikenal.",
+      "Apakah ini rutinitas, rencana, atau jadwal? Pilih kata yang mengarahkan pendengar, misalnya 毎朝[まいあさ] untuk rutinitas atau 明日[あした] untuk besok.",
+      "Apakah pendengar juga perlu tahu jamnya? Tambahkan jam seperti 六時[ろくじ]に jika waktu itu penting. Kalau hari atau situasinya sudah jelas, jamnya saja bisa cukup."
+    ],
+    "borderline": {
+      "situation": "Seorang teman bertanya, “Biasanya kamu bangun jam berapa?” Teman seperjalanan bertanya, “Untuk besok, kamu bangun jam berapa?”",
+      "choice": "六時[ろくじ]に起[お]きます。",
+      "reason": "Jawaban ini wajar dalam kedua percakapan. 六時[ろくじ]に memberi tahu jamnya. Pertanyaan pertama memberi tafsir kebiasaan (“Saya biasanya bangun pukul enam”), dan pertanyaan kedua memberi tafsir rencana besok (“Besok saya akan bangun pukul enam”). Kamu juga boleh menyebut lagi 毎朝[まいあさ] atau 明日[あした] untuk memperjelas maksudnya."
+    }
+  },
+  "comparison": {
+    "title": "Menyebut identitas dan menyatakan kegiatan",
+    "leftLabel": "Nです",
+    "rightLabel": "Vます",
+    "rows": [
+      {
+        "aspect": "Maksud",
+        "left": "Menyebut identitas atau kategori.",
+        "right": "Menyatakan kegiatan."
+      },
+      {
+        "aspect": "Pembentukan",
+        "left": "Kata benda + です",
+        "right": "Pangkal kata kerja + ます"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "わたしは学生[がくせい]です。",
+        "right": "わたしは毎日[まいにち]、勉強[べんきょう]します。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Saya seorang pelajar.",
+        "right": "Saya belajar setiap hari."
+      },
+      {
+        "aspect": "Kapan dipakai",
+        "left": "Saat menyebut siapa kamu dalam perkenalan.",
+        "right": "Saat menceritakan apa yang kamu lakukan."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu menceritakan kebiasaan belajarmu kepada teman sekelas yang baru dikenal.",
+      "ja": "毎晩[まいばん]、勉強[べんきょう]します。",
+      "translation": "Saya belajar setiap malam.",
+      "note": "毎晩[まいばん] memberi tahu bahwa kamu belajar berulang setiap malam. 勉強[べんきょう]します menyampaikan kegiatan itu dengan sopan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Saat kegiatan klub hampir selesai, panitia menanyakan apakah peserta akan datang lagi minggu depan.",
+      "ja": "A：来週[らいしゅう]は来[き]ますか？\nB：はい、来[き]ます。",
+      "translation": "A: Minggu depan, apakah Anda akan datang?\nB: Ya, saya akan datang.",
+      "note": "来週[らいしゅう]は menetapkan minggu depan sebagai waktu yang dibicarakan, dan か menjadikan ucapan A pertanyaan. B cukup menjawab 来[き]ます karena waktu kedatangannya sudah jelas dari pertanyaan A."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang pengajar mengirim pesan singkat tentang jadwal kelas besok. 始[はじ]まる berarti “dimulai” dan 終[お]わる berarti “selesai”.",
+      "ja": "明日[あした]は九時[くじ]に始[はじ]まります。\n十一時[じゅういちじ]に終[お]わります。",
+      "translation": "Besok kelas dimulai pukul sembilan. Kelas selesai pukul sebelas.",
+      "note": "明日[あした]は menetapkan hari untuk jadwal kelas. Kalimat kedua masih membicarakan kelas yang sama, jadi waktu selesai itu juga berlaku untuk besok."
+    }
   ],
-  production: { prompt: 'Katakan dua kegiatanmu setiap pagi.', given: ['毎朝[まいあさ] — setiap pagi', 'ご飯[はん]を食[た]べます — makan nasi', '新聞[しんぶん]を読[よ]みます — membaca koran'], rubric: ['Kedua kalimat memakai bentuk ます yang benar.', 'Masu stem utuh: 食[た]べ dan 読[よ]み.', '毎朝[まいあさ] berada di awal sebagai keterangan waktu.'], sample: '毎朝[まいあさ]、ご飯[はん]を食[た]べます。新聞[しんぶん]を読[よ]みます。', translation: 'Setiap pagi, saya makan nasi. Saya membaca koran.', note: 'Dua kegiatan, dua kalimat ます — jangan menggabungkannya dengan penutup ganda.' },
-  questions: [
-    { prompt: 'Kamu membaca buku setiap hari. Lengkapi kalimatmu.', stem: '毎日[まいにち]、本[ほん]を＿＿。', options: ['読[よ]みます', '読[よ]みません', '読[よ]みますです', '読[よ]み'], answer: 0, feedback: ['Tepat. 読[よ]みます menyatakan kebiasaan membaca setiap hari.', '読[よ]みません menyatakan tidak membaca — berlawanan dengan konteks.', 'ます sudah lengkap sebagai penutup; です tidak boleh ditambahkan.', 'Masu stem saja belum menjadi kalimat — perlu penutup ます.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '明日[あした]、学校[がっこう]で日本語[にほんご]を勉強[べんきょう]します。', options: ['Rencana besok belajar bahasa Jepang di sekolah.', 'Kegiatan belajar yang sudah selesai.', 'Permintaan agar orang lain belajar.', 'Pernyataan bahwa pembicara tidak belajar.'], answer: 0, feedback: ['Tepat. 明日[あした] ＋ ます menyatakan rencana masa depan.', 'Tidak ada penanda selesai pada kalimat ini; ます menyatakan nonpast, bukan lampau.', 'Kalimat ini menyatakan kegiatan pembicara sendiri, bukan permintaan kepada orang lain.', 'Penyangkalan memakai ません, bukan ます.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]は毎朝[まいあさ]ご飯[はん]を食[た]みます。', options: ['私[わたし]は毎朝[まいあさ]ご飯[はん]を食[た]べます。', '私[わたし]は毎朝[まいあさ]ご飯[はん]を食[た]べますです。', '私[わたし]は毎朝[まいあさ]ご飯[はん]を食[た]べません。', '私[わたし]は毎朝[まいあさ]ご飯[はん]を食[た]べますます。'], answer: 0, feedback: ['Tepat. Masu stem 食[た]べ harus utuh sebelum ます.', 'Menambahkan です setelah ます adalah penumpukan penutup yang salah.', 'Kalimat ini gramatikal, tetapi maknanya berbalik menjadi “tidak makan”.', 'ます tidak boleh digandakan dalam satu kalimat.'] },
-    { prompt: 'Lihat gambar: Sari berenang setiap minggu di kolam renang. Pilih kalimat yang sesuai.', stem: '', options: ['サリさんは毎週[まいしゅう]、プールで泳[およ]ぎます。', 'サリさんは毎週[まいしゅう]、プールで泳[およ]ぎません。', 'サリさんは毎週[まいしゅう]、プールで泳[およ]ぎますです。', 'サリさんは毎週[まいしゅう]、プールで泳[およ]ぎますます。'], answer: 0, feedback: ['Tepat. 毎週[まいしゅう] ＋ ます menyatakan kebiasaan berenang Sari.', 'Kalimat ini menyatakan Sari tidak berenang — berlawanan dengan gambar.', 'ます sudah lengkap; です tidak boleh ditambahkan setelahnya.', 'ます tidak boleh digandakan dalam satu kalimat.'] }
+  "production": {
+    "prompt": "Kamu baru berkenalan dengan teman sekelas. Tulis dua kalimat sopan. Ceritakan satu kebiasaanmu, lalu sebutkan satu kegiatan yang akan kamu lakukan besok.",
+    "given": [
+      "毎朝[まいあさ] — setiap pagi",
+      "毎晩[まいばん] — setiap malam",
+      "明日[あした] — besok",
+      "起[お]きる — bangun",
+      "寝[ね]る — tidur",
+      "勉強[べんきょう]する — belajar",
+      "帰[かえ]る — pulang"
+    ],
+    "rubric": [
+      "Kedua kalimat berakhir dengan ～ます yang dibentuk sesuai kelompok kata kerjanya.",
+      "Penanda waktu pada kalimat pertama menunjukkan kebiasaan. Penanda waktu pada kalimat kedua menunjukkan rencana besok.",
+      "Jika menyebut jam yang tepat, letakkan に setelah keterangan jamnya."
+    ],
+    "sample": "毎晩[まいばん]、十時[じゅうじ]に勉強[べんきょう]します。\n明日[あした]は五時[ごじ]に帰[かえ]ります。",
+    "translation": "Saya belajar pukul sepuluh setiap malam.\nBesok saya akan pulang pukul lima.",
+    "note": "Latihan mandiri · tidak dinilai otomatis"
+  },
+  "questions": [
+    {
+      "prompt": "Di klub baca, kamu baru berkenalan dengan anggota lain. Kamu ingin mengatakan dengan sopan bahwa kamu membaca setiap hari. Apa yang kamu ucapkan?",
+      "stem": "",
+      "options": [
+        "毎日[まいにち]、書[か]きます。",
+        "毎日[まいにち]、読[よ]みます。",
+        "明日[あした]は読[よ]みます。",
+        "毎日[まいにち]、読[よ]むです。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "毎日[まいにち] menyatakan kebiasaan dan kata kerjanya sudah sopan. 書[か]きます berarti menulis, sehingga kegiatannya berbeda dari yang diminta.",
+        "毎日[まいにち] menunjukkan kebiasaan setiap hari, dan 読[よ]みます menyampaikan kegiatan membaca dengan sopan.",
+        "読[よ]みます sudah sopan. 明日[あした]は menetapkan besok sebagai waktu membaca, sehingga ucapan ini membahas rencana untuk besok.",
+        "読[よ]むです adalah bentuk yang tidak gramatikal. Untuk menyampaikan kegiatan membaca dengan sopan, ubah む menjadi み lalu tambahkan ます."
+      ]
+    },
+    {
+      "prompt": "Panitia mengirim pesan tentang jadwal sebuah acara. Apa yang disampaikan pesan ini?",
+      "stem": "明日[あした]は午後[ごご]七時[しちじ]に始[はじ]まります。",
+      "options": [
+        "Acara itu biasanya dimulai pukul tujuh malam.",
+        "Acara itu dimulai besok sekitar pukul tujuh malam.",
+        "Acara itu dijadwalkan mulai pukul tujuh malam besok.",
+        "Acara itu dimulai pukul tujuh malam pada hari yang belum disebutkan."
+      ],
+      "answer": 2,
+      "feedback": [
+        "明日[あした]は menetapkan hari yang dibicarakan, yaitu besok. Dalam pesan jadwal ini, kalimat merujuk pada satu acara.",
+        "Hari dan jamnya sudah terbaca dengan tepat. 午後[ごご]七時[しちじ]に menyebut pukul tujuh malam sebagai waktu mulai. Keterangan seperti ごろ dipakai kalau jamnya diperkirakan.",
+        "明日[あした]は menunjukkan hari, 午後[ごご]七時[しちじ]に menunjukkan jam, dan 始[はじ]まります menyampaikan bahwa acara dimulai pada waktu itu.",
+        "Jamnya terbaca dengan tepat. 明日[あした]は juga menetapkan harinya secara jelas, yaitu besok."
+      ]
+    },
+    {
+      "prompt": "Seseorang ingin mengatakan bahwa ia berbicara setiap hari. Perbaiki bagian kata kerjanya. Bentuk dasarnya adalah 話[はな]す (berbicara, Grup 1).",
+      "stem": "毎日[まいにち]、話[はな]すます。",
+      "options": [
+        "話[はな]います。",
+        "話[はな]きます。",
+        "話[はな]ます。",
+        "話[はな]します。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Akhiran う berubah menjadi い pada Grup 1. 話[はな]す berakhir dengan す, sehingga pangkalnya 話[はな]し.",
+        "Akhiran く berubah menjadi き pada Grup 1. 話[はな]す berakhir dengan す, yang berubah menjadi し.",
+        "Menghapus す menghasilkan pangkal yang keliru. Untuk 話[はな]す, ganti す dengan し sebelum menambahkan ます.",
+        "す berubah menjadi し pada kata kerja Grup 1 ini. Tambahkan ます pada 話[はな]し untuk mendapatkan 話[はな]します。"
+      ]
+    },
+    {
+      "prompt": "Kamu memberi tahu rekan kerja baru bahwa besok kamu akan pulang ke rumah sekitar pukul empat sore. Kalimat mana yang cocok untuk pesan itu?",
+      "stem": "",
+      "options": [
+        "明日[あした]は午後[ごご]四時[よじ]ごろ帰[かえ]ります。",
+        "毎日[まいにち]、午後[ごご]四時[よじ]ごろ帰[かえ]ります。",
+        "明日[あした]は午後[ごご]四時[よじ]に帰[かえ]ります。",
+        "明日[あした]は午後[ごご]四時[よじ]ごろ帰[かえ]ます。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "明日[あした]は menyebut besok, ごろ menunjukkan waktu perkiraan, dan 帰[かえ]ります menyampaikan rencana pulang dengan sopan.",
+        "Kalimat ini gramatikal. 毎日[まいにち] menyatakan kebiasaan pulang setiap hari, sedangkan pesan yang diminta membahas besok.",
+        "Kalimat ini gramatikal dan menyatakan rencana besok. 四時[よじ]に memberi pukul empat sebagai waktu yang ditetapkan. Untuk perkiraan, gunakan 四時[よじ]ごろ.",
+        "Penanda harinya dan jam perkiraannya sesuai. 帰[かえ]る termasuk Grup 1, jadi ubah る menjadi り sebelum menambahkan ます."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '読[よ]みます', to: '読[よ]み → 読[よ]みます。', note: 'Buang ます untuk mendapat masu stem, lalu pakai stem itu sebagai dasar bentuk sopan.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]きます。', note: 'V1 — masu stem 書[か]き.' },
-    { base: '食[た]べます', formed: '食[た]べます。', note: 'V2 — masu stem 食[た]べ.' },
-    { base: 'します', formed: 'します。', note: 'V3 — masu stem し.' },
-    { base: '来[き]ます', formed: '来[き]ます。', note: 'V3 — masu stem 来[き]（き）.' }
-  ], note: 'Mulai dari bentuk ます yang benar menurut kelompoknya; jangan menggandakan ます dan jangan menambahkan です.' },
-  mistakes: [
-    { wrong: '本[ほん]を読[よ]みますです。', right: '本[ほん]を読[よ]みます。', reason: 'ます sudah lengkap sebagai penutup sopan; jangan menambahkan です.' },
-    { wrong: 'ご飯[はん]を食[た]みます。', right: 'ご飯[はん]を食[た]べます。', reason: 'Masu stem 食[た]べ harus utuh — jangan menghilangkan べ.' },
-    { wrong: '本[ほん]を読[よ]みますます。', right: '本[ほん]を読[よ]みます。', reason: 'Satu kalimat hanya punya satu penutup ます.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "読[よ]む",
+        "to": "読[よ]み → 読[よ]みます",
+        "note": "読[よ]む termasuk Grup 1. Ubah む menjadi み, lalu tambahkan ます."
+      }
+    ],
+    "rows": [
+      {
+        "base": "読[よ]む",
+        "formed": "読[よ]みます",
+        "note": "Membaca. Grup 1 · む menjadi み."
+      },
+      {
+        "base": "書[か]く",
+        "formed": "書[か]きます",
+        "note": "Menulis. Grup 1 · く menjadi き."
+      },
+      {
+        "base": "洗[あら]う",
+        "formed": "洗[あら]います",
+        "note": "Mencuci. Grup 1 · う menjadi い."
+      },
+      {
+        "base": "話[はな]す",
+        "formed": "話[はな]します",
+        "note": "Berbicara. Grup 1 · す menjadi し."
+      },
+      {
+        "base": "帰[かえ]る",
+        "formed": "帰[かえ]ります",
+        "note": "Pulang. Grup 1 · る menjadi り."
+      },
+      {
+        "base": "起[お]きる",
+        "formed": "起[お]きます",
+        "note": "Bangun. Grup 2 · Lepas る."
+      },
+      {
+        "base": "食[た]べる",
+        "formed": "食[た]べます",
+        "note": "Makan. Grup 2 · Lepas る."
+      },
+      {
+        "base": "する",
+        "formed": "します",
+        "note": "Melakukan. Grup 3 · する menjadi し sebelum ます."
+      },
+      {
+        "base": "来[く]る",
+        "formed": "来[き]ます",
+        "note": "Datang. Grup 3 · 来[く]る menjadi 来[き] sebelum ます."
+      },
+      {
+        "base": "勉強[べんきょう]する",
+        "formed": "勉強[べんきょう]します",
+        "note": "Belajar. Grup 3 · Pertahankan 勉強[べんきょう] dan ubah する menjadi し sebelum ます."
+      }
+    ],
+    "note": "起[お]きる dan 帰[かえ]る sama-sama berakhir dengan る. Periksa kelompoknya dulu. 起[お]きる melepas る, sedangkan 帰[かえ]る mengubah る menjadi り."
+  },
+  "mistakes": [
+    {
+      "wrong": "食[た]べるます",
+      "right": "食[た]べます",
+      "reason": "食[た]べるます tidak gramatikal. Lepas る dari bentuk kamus 食[た]べる untuk mendapatkan pangkal 食[た]べ, lalu tambahkan ます."
+    },
+    {
+      "wrong": "帰[かえ]ます untuk “pulang”",
+      "right": "帰[かえ]ります",
+      "reason": "帰[かえ]る termasuk Grup 1. Ubah る menjadi り untuk mendapatkan pangkal 帰[かえ]り, lalu tambahkan ます."
+    }
   ]
 };

@@ -1,122 +1,517 @@
 export default {
-  id: 'G064',
-  title: 'Menyatakan bukan sesuatu di masa lalu dengan Nじゃありませんでした',
-  heading: '“Dulu bukan...” — menyangkal predikat kata benda bentuk lampau.',
-  definition: 'Bahasa Indonesia menyangkal di masa lalu dengan “dulu bukan”: “Dulu saya bukan guru.” Bahasa Jepang menaruh penyangkalan lampau di akhir kalimat: kata benda tetap di depan, lalu じゃありませんでした menutup kalimat dengan sopan. Ini pasangan lampau dari ではありません (G002).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '先生[せんせい]', label: 'KATA BENDA', note: 'Hal yang disangkal di masa lalu: guru, pelajar, orang Jepang.' },
-      { form: 'じゃありません', label: 'PENYANGKALAN SINGKAT', note: 'じゃ adalah bentuk singkat dari では, biasa dalam percakapan.' },
-      { form: 'でした', label: 'LAMPAU', note: 'でした menggeser penyangkalan ke masa lalu.' }
-    ],
-    caption: '私[わたし]は先生[せんせい]じゃありませんでした。— “Dulu saya bukan guru.” Kata bendanya tetap, penutupnya yang lampau.',
-    example: { ja: '山田[やまだ]さんは学生[がくせい]じゃありませんでした。', translation: 'Dulu Yamada bukan pelajar. Penyangkalan lampau tentang orang lain.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Kata benda dulu, じゃありませんでした menutupnya.', pattern: 'N ＋ じゃありませんでした',
-      groups: [
-        { group: 'Profesi', verb: '先生[せんせい]ではありません', stem: '先生[せんせい]', result: '先生[せんせい]じゃありませんでした' },
-        { group: 'Status', verb: '学生[がくせい]ではありません', stem: '学生[がくせい]', result: '学生[がくせい]じゃありませんでした' },
-        { group: 'Kewarganegaraan', verb: '日本人[にほんじん]ではありません', stem: '日本人[にほんじん]', result: '日本人[にほんじん]じゃありませんでした' }
-      ],
-      variants: [
-        { use: 'Pernyataan', ja: '私[わたし]は医者[いしゃ]じゃありませんでした。', translation: 'Dulu saya bukan dokter.' },
-        { use: 'Bentuk lengkap', ja: '私[わたし]は医者[いしゃ]ではありませんでした。', translation: 'Dulu saya bukan dokter. (Bentuk lengkap, lebih formal.)' },
-        { use: 'Pertanyaan', ja: '田中[たなか]さんは先生[せんせい]じゃありませんでしたか。', translation: 'Apakah dulu Tanaka bukan guru?' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai じゃありませんでした untuk menyangkal kata kerja — ia hanya menempel pada kata benda. Jangan juga menambahkan です lagi sesudahnya, dan jangan memakai bentuk nonpast ではありません untuk kejadian yang sudah lewat.'
-    },
-    examples: {
-      heading: 'Tiga situasi penyangkalan lampau.',
-      sentence: { label: '1 · Kalimat tunggal — dulu', ja: '私[わたし]は日本人[にほんじん]じゃありませんでした。', translation: 'Dulu saya bukan orang Jepang. (Maksudnya: keadaan yang disangkal itu di masa lalu.)' },
-      dialogue: {
-        label: '2 · Dialog — meluruskan dugaan tentang masa lalu',
-        turns: [
-          { ja: 'A：山田[やまだ]さんは先生[せんせい]でしたか。', translation: 'Apakah dulu Yamada guru?' },
-          { ja: 'B：いいえ、先生[せんせい]じゃありませんでした。学生[がくせい]でした。', translation: 'Tidak, dulu (dia) bukan guru. (Dia) pelajar.' }
-        ],
-        note: 'Pola jawabannya tetap: sangkal dulu dengan じゃありませんでした, lalu beri yang benar dengan でした.'
+  "id": "G064",
+  "title": "Menyangkal status masa lalu dengan Nじゃありませんでした",
+  "heading": "Meluruskan dugaan tentang kemarin",
+  "definition": "Seorang teman mengira kemarin kamu libur. Saat membicarakan jadwal, kamu meluruskan dugaannya.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "昨日[きのう]は",
+        "label": "Kerangka waktu"
       },
-      reading: { label: '3 · Bacaan singkat — keluarga dulu', ja: '父[ちち]は医者[いしゃ]じゃありませんでした。母[はは]は先生[せんせい]じゃありませんでした。私[わたし]は学生[がくせい]でした。', translation: 'Dulu ayah bukan dokter. Dulu ibu bukan guru. Saya pelajar.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kata bendanya — apa yang hendak disangkal di masa lalu?',
-        'Taruh kata benda itu sebelum penutup, setelah topik dengan は.',
-        'Tutup dengan じゃありませんでした (atau ではありませんでした yang lebih formal).',
-        'Kalau mau memberi yang benar, sambung dengan kalimat でした.'
-      ],
-      borderlineTitle: 'Kasus batas: じゃ vs では',
-      borderline: 'じゃありませんでした dan ではありませんでした artinya sama — bedanya hanya gaya. じゃ adalah bentuk singkat dari では yang biasa dipakai dalam percakapan sehari-hari, sedangkan では adalah bentuk lengkap yang lebih formal dan lebih sering ditulis. Dalam ujian dan tulisan resmi, bentuk lengkap ではありませんでした lebih aman; dalam percakapan, じゃ lebih wajar.'
-    },
-    comparison: {
-      heading: 'じゃありませんでした vs ではありません — lampau vs nonpast.', leftLabel: '～じゃありませんでした', rightLabel: '～ではありません (G002)',
-      rows: [
-        { aspect: 'Waktu', left: 'Lampau — dulu bukan', right: 'Nonpast — sekarang bukan' },
-        { aspect: 'Contoh', left: '私[わたし]は先生[せんせい]じゃありませんでした。', right: '私[わたし]は先生[せんせい]ではありません。' },
-        { aspect: 'Pasangan positif', left: '先生[せんせい]でした。', right: '先生[せんせい]です。' }
-      ],
-      note: 'Keduanya menyangkal predikat kata benda yang sama — hanya waktunya yang berbeda. Pasangan positif lampaunya adalah Nでした, pasangan positif nonpast-nya Nです.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '私[わたし]は先生[せんせい]ではありません。', right: '私[わたし]は先生[せんせい]じゃありませんでした。', reason: 'Untuk kejadian masa lalu, penutupnya harus lampau: じゃありませんでした, bukan ではありません.' },
-        { wrong: '私[わたし]は先生[せんせい]じゃありませんでしたです。', right: '私[わたし]は先生[せんせい]じゃありませんでした。', reason: 'じゃありませんでした sudah lengkap sebagai penutup. Jangan menambahkan です lagi.' },
-        { wrong: '私[わたし]は先生[せんせい]でしたじゃありません。', right: '私[わたし]は先生[せんせい]じゃありませんでした。', reason: 'Urutan penutupnya tetap: じゃありません dulu, baru でした. Jangan dibalik.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'じゃありませんでした menyangkal predikat kata benda di masa lalu: N ＋ じゃありませんでした.',
-        'Bentuk lengkapnya ではありませんでした — sama artinya, lebih formal.',
-        'Pasangan nonpast-nya ではありません (G002); pasangan positif lampaunya でした.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa dulu kamu bukan guru, melainkan pelajar.' }
+      {
+        "form": "休[やす]み",
+        "label": "Nomina yang disangkal"
+      },
+      {
+        "form": "じゃありませんでした",
+        "label": "Akhiran sopan negatif lampau"
+      }
+    ],
+    "caption": "Waktu · Nomina · Akhiran sopan negatif lampau",
+    "example": {
+      "ja": "昨日[きのう]は休[やす]みじゃありませんでした。",
+      "translation": "Kemarin saya tidak libur."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menyangkal di masa lalu dengan menambahkan “dulu”: “Dulu saya bukan guru.” Bahasa Jepang mengubah penutupnya: ではありません menjadi じゃありませんでした. Kata bendanya tetap sama; yang berubah hanya penutup di akhir kalimat.',
-  meaning: 'じゃありませんでした adalah penutup kalimat yang menyangkal identitas atau jenis sesuatu di masa lalu. Polanya selalu kata benda dulu, lalu じゃありませんでした: 私[わたし]は学生[がくせい]じゃありませんでした — “Dulu saya bukan pelajar.” Kata bendanya tidak berubah; yang berubah hanya penutupnya dari ではありません (G002) menjadi bentuk lampau.\n\nBentuk ini terdiri dari tiga bagian: じゃ (bentuk singkat dari では), ありません (penyangkalan sopan), dan でした (penanda lampau). Bentuk lengkapnya adalah ではありませんでした — sama artinya, hanya lebih formal dan lebih sering dipakai dalam tulisan. Dalam percakapan sehari-hari, bentuk singkat dengan じゃ jauh lebih umum.\n\nGunakan pola ini ketika dugaan tentang masa lalu salah dan perlu diluruskan. Seseorang mengira dulu kamu guru, padahal dulu kamu pelajar — jawaban yang tepat adalah menyangkal dulu dengan じゃありませんでした, baru memberi yang benar dengan でした. Satu kalimat penyangkalan saja sudah lengkap; kalimat kedua hanya tambahan kalau kamu mau menjelaskan.',
-  visual: { kind: 'formation', caption: 'Kata bendanya tetap — penutupnya bergeser dari nonpast ke lampau.', items: [
-    { label: 'Kata benda', form: '先生[せんせい]', description: 'Hal yang disangkal di masa lalu.' },
-    { label: 'Penyangkalan', form: 'じゃありません', description: '“Bukan” — bentuk singkat dari ではありません.' },
-    { label: 'Lampau', form: 'でした', description: 'Menggeser penyangkalan ke masa lalu.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kata benda yang hendak disangkal di masa lalu.',
-    'Taruh kata benda itu setelah topik dengan は.',
-    'Tutup kalimat dengan じゃありませんでした.',
-    'Periksa: tidak ada です lain yang menumpuk di belakangnya.'
-  ], borderline: { situation: 'Kamu menulis surat resmi kepada sebuah perusahaan dan perlu menyatakan bahwa dulu kamu bukan karyawan perusahaan itu.', choice: '私[わたし]は会社員[かいしゃいん]ではありませんでした。', reason: 'Dalam tulisan resmi, bentuk lengkap ではありませんでした lebih tepat daripada bentuk singkat じゃありませんでした. Artinya sama — bedanya hanya gaya: lengkap dan formal vs singkat dan percakapan.' } },
-  comparison: { title: 'Dulu bukan atau sekarang bukan', leftLabel: '私[わたし]は先生[せんせい]じゃありませんでした。', rightLabel: '私[わたし]は先生[せんせい]ではありません。', rows: [
-    { aspect: 'Waktu', left: 'Dulu — masa lalu.', right: 'Sekarang — nonpast.' },
-    { aspect: 'Penutup', left: 'じゃありませんでした.', right: 'ではありません.' },
-    { aspect: 'Dipakai saat', left: 'Meluruskan dugaan tentang masa lalu.', right: 'Meluruskan dugaan tentang sekarang.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menjelaskan bahwa dulu kamu bukan orang Jepang yang tinggal di Tokyo.', ja: '私[わたし]は日本人[にほんじん]じゃありませんでした。', translation: 'Dulu saya bukan orang Jepang.', note: 'じゃありませんでした menyangkal identitas di masa lalu; kata bendanya tetap 日本人[にほんじん].' },
-    { kind: 'dialogue', context: 'Teman menanyakan apakah dulu Yamada seorang guru.', ja: 'A：山田[やまだ]さんは先生[せんせい]でしたか。\nB：いいえ、先生[せんせい]じゃありませんでした。学生[がくせい]でした。', translation: 'A: Apakah dulu Yamada guru?\nB: Tidak, dulu (dia) bukan guru. (Dia) pelajar.', note: 'Jawaban lengkap: sangkal dengan じゃありませんでした, lalu beri yang benar dengan でした.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang keluargamu dulu.', ja: '父[ちち]は医者[いしゃ]じゃありませんでした。母[はは]は先生[せんせい]じゃありませんでした。私[わたし]は学生[がくせい]でした。', translation: 'Dulu ayah bukan dokter. Dulu ibu bukan guru. Saya pelajar.', note: 'Dua penyangkalan lampau dan satu pernyataan lampau — semuanya predikat kata benda.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan でした pada bentuk negatif",
+      "pattern": "N + じゃありませんでした",
+      "groups": [
+        {
+          "group": "Jadwal",
+          "verb": "休[やす]み",
+          "stem": "休[やす]みじゃありません",
+          "result": "休[やす]みじゃありませんでした"
+        },
+        {
+          "group": "Status pendidikan",
+          "verb": "学生[がくせい]",
+          "stem": "学生[がくせい]じゃありません",
+          "result": "学生[がくせい]じゃありませんでした"
+        },
+        {
+          "group": "Status pekerjaan",
+          "verb": "会社員[かいしゃいん]",
+          "stem": "会社員[かいしゃいん]じゃありません",
+          "result": "会社員[かいしゃいん]じゃありませんでした"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Meluruskan jadwal kemarin",
+          "ja": "いいえ、仕事[しごと]じゃありませんでした。",
+          "translation": "Tidak, saya tidak ada jadwal kerja."
+        },
+        {
+          "use": "Meluruskan status tahun lalu",
+          "ja": "去年[きょねん]、ケンさんは会社員[かいしゃいん]じゃありませんでした。",
+          "translation": "Tahun lalu Ken bukan pegawai perusahaan."
+        }
+      ],
+      "note": "Kamu juga bisa mempertahankan では. Tambahkan でした langsung pada 休[やす]みではありません untuk membentuk 休[やす]みではありませんでした. Kedua bentuk lampau menyampaikan makna yang sama. Pada pola yang sedang kamu latih, letakkan でした setelah じゃありません."
+    },
+    "examples": {
+      "heading": "Status, menu, dan jadwal akhir pekan",
+      "sentence": {
+        "label": "Status tahun lalu",
+        "ja": "去年[きょねん]、ミナさんは先生[せんせい]じゃありませんでした。",
+        "translation": "Tahun lalu Mina bukan guru."
+      },
+      "dialogue": {
+        "label": "Menu makan siang kemarin",
+        "turns": [
+          {
+            "ja": "A: 昨日[きのう]の昼[ひる]ご飯[はん]はラーメンでしたか。",
+            "translation": "Makan siangmu kemarin ramen?"
+          },
+          {
+            "ja": "B: いいえ、ラーメンじゃありませんでした。カレーでした。",
+            "translation": "Bukan ramen. Menunya kari."
+          }
+        ],
+        "note": "か mengubah ラーメンでした menjadi pertanyaan tentang menu kemarin. B menyangkal bahwa menunya ramen, lalu menyebut menu yang benar dengan カレーでした. A sudah menyebut bahwa yang dibicarakan adalah makan siang kemarin."
+      },
+      "reading": {
+        "label": "Catatan jadwal akhir pekan",
+        "ja": "土曜日[どようび]は休[やす]みじゃありませんでした。\n仕事[しごと]でした。\n日曜日[にちようび]は休[やす]みでした。",
+        "translation": "Sabtu lalu saya tidak libur. Saya ada jadwal kerja. Hari Minggu saya libur."
+      }
+    },
+    "usage": {
+      "heading": "Memilih bentuk untuk meluruskan informasi",
+      "steps": [
+        "Cari keterangan yang bisa dinyatakan dengan kata benda, misalnya status libur, pekerjaan seseorang, atau jenis menu.",
+        "Kenali waktu yang dimaksud dari kata seperti 昨日[きのう] atau 去年[きょねん]. Jika waktunya sudah jelas dari pertanyaan, kamu boleh langsung menjawab.",
+        "Ambil kata benda yang ingin kamu koreksi. Jika seseorang mengira kamu mahasiswa, kata yang disangkal adalah 学生[がくせい]. Keterangan yang benar bisa disebut dalam kalimat berikutnya.",
+        "Untuk menyangkal kategori pada waktu lampau, letakkan じゃありませんでした setelah kata benda itu."
+      ],
+      "borderlineTitle": "Saat yang diketahui hanya status tahun lalu",
+      "borderline": "Temanmu bertanya apakah kamu berstatus mahasiswa tahun lalu. Kamu hanya ingin meluruskan statusmu pada tahun itu.\n\n去年[きょねん]は学生[がくせい]じゃありませんでした。 — Tahun lalu saya bukan mahasiswa.\n\n去年[きょねん]は menunjukkan bahwa penyangkalan berlaku untuk tahun lalu. Statusmu yang sebenarnya pada tahun lalu dan statusmu saat ini perlu dijelaskan tersendiri. Jika pertanyaan sudah menyebut tahun lalu, 学生[がくせい]じゃありませんでした。 juga cukup sebagai jawaban."
+    },
+    "comparison": {
+      "heading": "Mengiyakan atau menyangkal status yang sama",
+      "leftLabel": "Nでした",
+      "rightLabel": "Nじゃありませんでした",
+      "rows": [
+        {
+          "aspect": "Waktu yang dibicarakan",
+          "left": "Kemarin",
+          "right": "Kemarin"
+        },
+        {
+          "aspect": "Status hari itu",
+          "left": "Menyatakan bahwa kemarin hari libur",
+          "right": "Menyangkal bahwa kemarin hari libur"
+        },
+        {
+          "aspect": "Bagian setelah nomina",
+          "left": "でした",
+          "right": "じゃありませんでした"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "昨日[きのう]は休[やす]みでした。",
+          "right": "昨日[きのう]は休[やす]みじゃありませんでした。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Kemarin saya libur.",
+          "right": "Kemarin saya tidak libur."
+        }
+      ],
+      "note": "Kedua bentuk sama-sama sopan dan merujuk ke waktu lampau. Pada contoh ini, でした mengiyakan status libur, sementara じゃありませんでした menyangkalnya.",
+      "mistakesHeading": "Periksa susunan dan waktu",
+      "mistakes": [
+        {
+          "wrong": "休[やす]みでしたじゃありません",
+          "right": "休[やす]みじゃありませんでした",
+          "reason": "Susunan でしたじゃありません tidak gramatikal untuk predikat ini. Mulai dari 休[やす]みじゃありません, lalu letakkan でした di akhir."
+        },
+        {
+          "wrong": "昨日[きのう]は休[やす]みじゃありません。",
+          "right": "昨日[きのう]は休[やす]みじゃありませんでした。",
+          "reason": "休[やす]みじゃありません gramatikal dalam konteks nonlampau, misalnya saat menjelaskan jadwal hari ini. Untuk laporan biasa tentang kemarin, pakai じゃありませんでした."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca konteksnya lalu pilih satu jawaban yang paling sesuai. Perhatikan waktu, kata benda yang dibicarakan, dan maksud penutur."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan Nじゃありませんでした untuk menyangkal dengan sopan kategori atau status pada waktu lampau.",
+        "Pertahankan nomina dan bagian じゃありません, lalu tambahkan でした.",
+        "Penyangkalan berlaku untuk periode yang disebut atau dipahami dari percakapan. Status pada masa kini perlu keterangan tersendiri.\n\nTemanmu mengira kamu libur pada Sabtu yang baru lewat. Kamu bisa meluruskannya dengan kalimat ini.\n土曜日[どようび]は休[やす]みじゃありませんでした。 — Sabtu lalu saya tidak libur."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis satu kalimat sopan untuk tiap percakapan. Pada percakapan pertama, temanmu mengira kamu libur kemarin. Jelaskan bahwa kemarin kamu tidak libur. Pada percakapan kedua, seorang kenalan mengira kamu pegawai perusahaan tahun lalu. Jelaskan bahwa tahun lalu kamu bukan pegawai perusahaan."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "昨日[きのう]は membatasi pembicaraan pada kemarin. 休[やす]み menyebut status “libur”, dan じゃありませんでした menyangkal status itu dengan sopan. Temanmu paham bahwa kamu menjelaskan jadwalmu sendiri.",
+        "conclusion": "Dalam rumus pelajaran ini, N berarti **nomina atau kata benda**. Predikat adalah bagian yang memberi informasi tentang apa yang dibicarakan. Di sini, 休[やす]みじゃありませんでした memberi tahu apakah kemarin hari libur bagimu.",
+        "note": {
+          "heading": "Pilih terjemahan sesuai kata bendanya",
+          "body": "Dalam bahasa Indonesia, “tidak libur” terdengar alami saat membicarakan jadwal. Saat membicarakan status seseorang, terjemahan bisa memakai “bukan”, seperti “Tahun lalu saya bukan mahasiswa”."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk yang sudah kamu kenal, 休[やす]みではありません. じゃ adalah bentuk ringkas dari では yang lazim dalam percakapan. Pada bentuk 休[やす]みじゃありません, tambahkan でした untuk menyatakan waktu lampau. Kata benda 休[やす]み tetap sama.\n\nBaca tabel dari kiri ke kanan sebagai nomina, bentuk negatif nonlampau, lalu bentuk negatif lampau. 休[やす]み berarti “libur”, 学生[がくせい] berarti “pelajar” atau “mahasiswa”, dan 会社員[かいしゃいん] berarti “pegawai perusahaan”.",
+        "worked": [
+          {
+            "form": "休[やす]みではありません",
+            "label": "Bentuk negatif nonlampau yang sudah dikenal"
+          },
+          {
+            "form": "休[やす]みじゃありません",
+            "label": "Bentuk negatif nonlampau dalam percakapan"
+          },
+          {
+            "form": "休[やす]みじゃありませんでした",
+            "label": "Bentuk negatif lampau yang sopan"
+          }
+        ],
+        "translation": "Tidak libur, dalam laporan tentang waktu lampau.",
+        "rowsHeading": "Nomina · Negatif nonlampau · Negatif lampau",
+        "rows": [
+          {
+            "verb": "休[やす]み",
+            "stem": "休[やす]みじゃありません",
+            "result": "休[やす]みじゃありませんでした"
+          },
+          {
+            "verb": "学生[がくせい]",
+            "stem": "学生[がくせい]じゃありません",
+            "result": "学生[がくせい]じゃありませんでした"
+          },
+          {
+            "verb": "会社員[かいしゃいん]",
+            "stem": "会社員[かいしゃいん]じゃありません",
+            "result": "会社員[かいしゃいん]じゃありませんでした"
+          }
+        ],
+        "variantsHeading": "Membahas jadwal dan status masa lalu",
+        "noteHeading": "Periksa letak でした"
+      },
+      "examples": {
+        "intro": "Dalam setiap contoh, cari kata benda yang disangkal dan waktu yang menjadi acuan.",
+        "sentenceNote": "先生[せんせい] berarti “guru”. 去年[きょねん] membatasi penyangkalan pada tahun lalu, dan ミナさんは menunjukkan siapa yang dibicarakan.",
+        "readingNote": "Kalimat pertama menyangkal bahwa Sabtu adalah hari libur. Kalimat kedua memberi keterangan tentang Sabtu yang sama dengan 仕事[しごと]でした. 日曜日[にちようび]は memindahkan pembicaraan ke hari Minggu.",
+        "sentenceContext": "Kamu dan seorang teman sedang membicarakan Mina. Temanmu mengira Mina sudah menjadi guru tahun lalu. Kamu meluruskan dugaannya.",
+        "dialogueContext": "A bertanya tentang menu makan siang B kemarin. 昼[ひる]ご飯[はん] berarti “makan siang”.",
+        "readingContext": "Kamu mencatat jadwal akhir pekan yang baru lewat untuk diceritakan kepada teman. 仕事[しごと] berarti “pekerjaan”. Dalam catatan ini, 仕事[しごと]でした berarti “saya ada jadwal kerja”."
+      },
+      "usage": {
+        "intro": "Mulai dari keterangan yang ingin kamu luruskan. Jika dugaan temanmu menyangkut status pada masa lalu, tentukan waktu yang menjadi acuan.",
+        "titles": [
+          "Informasi apa yang sedang diperiksa?",
+          "Kapan informasi itu berlaku?",
+          "Kategori mana yang kamu sangkal?",
+          "Bentuk sopan mana yang sesuai?"
+        ],
+        "examplesHeading": "Dua cara menyampaikan penyangkalan",
+        "examples": [
+          {
+            "label": "Meluruskan jadwal kemarin — Temanmu bertanya apakah kemarin kamu ada jadwal kerja. Kamu ingin langsung menyangkal dugaan tentang jadwal itu.",
+            "ja": "いいえ、仕事[しごと]じゃありませんでした。",
+            "translation": "Tidak, saya tidak ada jadwal kerja."
+          },
+          {
+            "label": "Meluruskan status tahun lalu — Seorang teman mengira Ken bekerja sebagai pegawai perusahaan tahun lalu. Kamu menyebut orang dan tahun yang dimaksud.",
+            "ja": "去年[きょねん]、ケンさんは会社員[かいしゃいん]じゃありませんでした。",
+            "translation": "Tahun lalu Ken bukan pegawai perusahaan."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Seorang teman bertanya apakah kemarin kamu libur. Kedua jawaban membicarakan hari dan status yang sama. Pilih bentuk sesuai jawaban yang ingin kamu sampaikan.",
+        "closing": "Untuk menyebut status yang benar sesudah meluruskan dugaan, kamu bisa memakai Nでした seperti pada percakapan tentang menu."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G064-Q4",
+            "heading": "Jadwal akhir pekan"
+          },
+          {
+            "questionId": "G064-Q5",
+            "heading": "Cerita tahun lalu"
+          },
+          {
+            "questionId": "G064-Q6",
+            "heading": "Memeriksa catatan makan siang"
+          },
+          {
+            "questionId": "G064-Q7",
+            "heading": "Status seseorang"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "昨日[きのう]",
+            "translation": "kemarin"
+          },
+          {
+            "ja": "休[やす]み",
+            "translation": "libur atau hari libur"
+          },
+          {
+            "ja": "去年[きょねん]",
+            "translation": "tahun lalu"
+          },
+          {
+            "ja": "会社員[かいしゃいん]",
+            "translation": "pegawai perusahaan"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama memasangkan “kemarin” dengan status libur. Kalimat kedua memasangkan “tahun lalu” dengan status pegawai perusahaan.",
+          "Kedua predikat memakai akhiran negatif lampau じゃありませんでした.",
+          "Isi kedua kalimat terbatas pada periode lampau yang ditanyakan."
+        ],
+        "writingHint": "Tulis satu kalimat untuk tiap percakapan."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, waktu bisa dinyatakan dengan “kemarin” atau “tahun lalu”, dan kata untuk menyangkal mengikuti jenis keterangannya. Dalam contoh ini, “tidak libur” dan “bukan pegawai perusahaan” sama-sama memakai じゃありませんでした pada predikat bahasa Jepang.",
+  "meaning": "Seorang teman mengira kemarin kamu libur. Saat membicarakan jadwal, kamu meluruskan dugaannya.\n\n昨日[きのう]は休[やす]みじゃありませんでした。 — Kemarin saya tidak libur.\n\n昨日[きのう]は membatasi pembicaraan pada kemarin. 休[やす]み menyebut status “libur”, dan じゃありませんでした menyangkal status itu dengan sopan. Temanmu paham bahwa kamu menjelaskan jadwalmu sendiri.\n\nDalam rumus pelajaran ini, N berarti **nomina atau kata benda**. Predikat adalah bagian yang memberi informasi tentang apa yang dibicarakan. Di sini, 休[やす]みじゃありませんでした memberi tahu apakah kemarin hari libur bagimu.\n\nDalam bahasa Indonesia, “tidak libur” terdengar alami saat membicarakan jadwal. Saat membicarakan status seseorang, terjemahan bisa memakai “bukan”, seperti “Tahun lalu saya bukan mahasiswa”.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan でした pada bentuk negatif",
+    "items": [
+      {
+        "label": "Bentuk negatif nonlampau yang sudah dikenal",
+        "form": "休[やす]みではありません",
+        "description": "Mulai dari nomina 休[やす]み dengan bentuk negatif ではありません."
+      },
+      {
+        "label": "Bentuk negatif nonlampau dalam percakapan",
+        "form": "休[やす]みじゃありません",
+        "description": "Gunakan じゃ sebagai bentuk ringkas dari では dalam percakapan."
+      },
+      {
+        "label": "Bentuk negatif lampau yang sopan",
+        "form": "休[やす]みじゃありませんでした",
+        "description": "Pertahankan 休[やす]みじゃありません, lalu tambahkan でした."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Informasi apa yang sedang diperiksa? Cari keterangan yang bisa dinyatakan dengan kata benda, misalnya status libur, pekerjaan seseorang, atau jenis menu.",
+      "Kapan informasi itu berlaku? Kenali waktu yang dimaksud dari kata seperti 昨日[きのう] atau 去年[きょねん]. Jika waktunya sudah jelas dari pertanyaan, kamu boleh langsung menjawab.",
+      "Kategori mana yang kamu sangkal? Ambil kata benda yang ingin kamu koreksi. Jika seseorang mengira kamu mahasiswa, kata yang disangkal adalah 学生[がくせい]. Keterangan yang benar bisa disebut dalam kalimat berikutnya.",
+      "Bentuk sopan mana yang sesuai? Untuk menyangkal kategori pada waktu lampau, letakkan じゃありませんでした setelah kata benda itu."
+    ],
+    "borderline": {
+      "situation": "Temanmu bertanya apakah kamu berstatus mahasiswa tahun lalu. Kamu hanya ingin meluruskan statusmu pada tahun itu.",
+      "choice": "去年[きょねん]は学生[がくせい]じゃありませんでした。",
+      "reason": "去年[きょねん]は menunjukkan bahwa penyangkalan berlaku untuk tahun lalu. Statusmu yang sebenarnya pada tahun lalu dan statusmu saat ini perlu dijelaskan tersendiri. Jika pertanyaan sudah menyebut tahun lalu, 学生[がくせい]じゃありませんでした。 juga cukup sebagai jawaban."
+    }
+  },
+  "comparison": {
+    "title": "Mengiyakan atau menyangkal status yang sama",
+    "leftLabel": "Nでした",
+    "rightLabel": "Nじゃありませんでした",
+    "rows": [
+      {
+        "aspect": "Waktu yang dibicarakan",
+        "left": "Kemarin",
+        "right": "Kemarin"
+      },
+      {
+        "aspect": "Status hari itu",
+        "left": "Menyatakan bahwa kemarin hari libur",
+        "right": "Menyangkal bahwa kemarin hari libur"
+      },
+      {
+        "aspect": "Bagian setelah nomina",
+        "left": "でした",
+        "right": "じゃありませんでした"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "昨日[きのう]は休[やす]みでした。",
+        "right": "昨日[きのう]は休[やす]みじゃありませんでした。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Kemarin saya libur.",
+        "right": "Kemarin saya tidak libur."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu dan seorang teman sedang membicarakan Mina. Temanmu mengira Mina sudah menjadi guru tahun lalu. Kamu meluruskan dugaannya.",
+      "ja": "去年[きょねん]、ミナさんは先生[せんせい]じゃありませんでした。",
+      "translation": "Tahun lalu Mina bukan guru.",
+      "note": "先生[せんせい] berarti “guru”. 去年[きょねん] membatasi penyangkalan pada tahun lalu, dan ミナさんは menunjukkan siapa yang dibicarakan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A bertanya tentang menu makan siang B kemarin. 昼[ひる]ご飯[はん] berarti “makan siang”.",
+      "ja": "A: 昨日[きのう]の昼[ひる]ご飯[はん]はラーメンでしたか。\nB: いいえ、ラーメンじゃありませんでした。カレーでした。",
+      "translation": "A: Makan siangmu kemarin ramen?\nB: Bukan ramen. Menunya kari.",
+      "note": "か mengubah ラーメンでした menjadi pertanyaan tentang menu kemarin. B menyangkal bahwa menunya ramen, lalu menyebut menu yang benar dengan カレーでした. A sudah menyebut bahwa yang dibicarakan adalah makan siang kemarin."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu mencatat jadwal akhir pekan yang baru lewat untuk diceritakan kepada teman. 仕事[しごと] berarti “pekerjaan”. Dalam catatan ini, 仕事[しごと]でした berarti “saya ada jadwal kerja”.",
+      "ja": "土曜日[どようび]は休[やす]みじゃありませんでした。\n仕事[しごと]でした。\n日曜日[にちようび]は休[やす]みでした。",
+      "translation": "Sabtu lalu saya tidak libur. Saya ada jadwal kerja. Hari Minggu saya libur.",
+      "note": "Kalimat pertama menyangkal bahwa Sabtu adalah hari libur. Kalimat kedua memberi keterangan tentang Sabtu yang sama dengan 仕事[しごと]でした. 日曜日[にちようび]は memindahkan pembicaraan ke hari Minggu."
+    }
   ],
-  production: { prompt: 'Katakan bahwa dulu kamu bukan guru, melainkan pelajar.', given: ['私[わたし]は — saya', '先生[せんせい] — guru', '学生[がくせい] — pelajar'], rubric: ['Penyangkalan lampau memakai じゃありませんでした setelah kata benda.', 'Identitas yang benar memakai でした.', 'Tidak ada penutup ganda dalam satu kalimat.'], sample: '私[わたし]は先生[せんせい]じゃありませんでした。学生[がくせい]でした。', translation: 'Dulu saya bukan guru. Saya pelajar.', note: 'Dua kalimat pendek lebih jelas daripada satu kalimat panjang yang menumpuk penutup.' },
-  questions: [
-    { prompt: 'Teman mengira dulu kamu guru. Dulu kamu pelajar. Pilih jawaban yang meluruskan dugaan itu.', stem: '', options: ['私[わたし]は先生[せんせい]でした。', '私[わたし]は先生[せんせい]じゃありませんでした。学生[がくせい]でした。', '私[わたし]は先生[せんせい]ではありません。', '私[わたし]は先生[せんせい]じゃありませんでしたか。'], answer: 1, feedback: ['Kalimat ini menyatakan dulu kamu guru — justru menguatkan dugaan yang salah.', 'Tepat. じゃありませんでした menyangkal “guru” di masa lalu, lalu 学生[がくせい]でした memberi identitas yang benar.', 'Kalimat ini menyangkal keadaan sekarang, bukan masa lalu — waktunya tidak cocok dengan konteks “dulu”.', 'Ini bentuk pertanyaan, bukan pernyataan penyangkalan. Jawaban untuk dugaan butuh pernyataan, bukan pertanyaan.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '佐藤[さとう]さんは会社員[かいしゃいん]じゃありませんでした。', options: ['Dulu Sato bukan karyawan perusahaan.', 'Dulu Sato adalah karyawan perusahaan.', 'Sekarang Sato bukan karyawan perusahaan.', 'Sato bertanya apakah dulu dia karyawan perusahaan.'], answer: 0, feedback: ['Tepat. じゃありませんでした menyangkal bahwa dulu Sato karyawan perusahaan.', 'Kalimat ini memakai じゃありませんでした, bukan でした — maknanya berlawanan.', 'Penutup じゃありませんでした menandai masa lalu, bukan keadaan sekarang.', 'Tidak ada か di akhir kalimat, jadi ini pernyataan, bukan pertanyaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]は医者[いしゃ]じゃありません。', options: ['私[わたし]は医者[いしゃ]じゃありませんでした。', '私[わたし]は医者[いしゃ]ではありません。', '私[わたし]は医者[いしゃ]でした。', '私[わたし]は医者[いしゃ]じゃありませんでしたです。'], answer: 0, feedback: ['Tepat. Untuk menyangkal masa lalu, penutupnya harus じゃありませんでした.', 'Kalimat ini gramatikal, tetapi menyangkal keadaan sekarang — bukan masa lalu.', 'Kalimat ini gramatikal, tetapi maknanya berbalik menjadi “dulu saya dokter”.', 'Menambahkan です setelah じゃありませんでした adalah penumpukan penutup yang salah.'] },
-    { prompt: 'Lihat gambar: Budi menceritakan masa lalunya. Dulu ia pelajar, bukan guru. Pilih kalimat yang sesuai.', stem: '', options: ['私[わたし]は先生[せんせい]でした。', '私[わたし]は学生[がくせい]じゃありませんでした。', '私[わたし]は先生[せんせい]じゃありませんでした。学生[がくせい]でした。', '私[わたし]は学生[がくせい]でしたか。'], answer: 2, feedback: ['Kalimat ini menyatakan dulu Budi guru — berlawanan dengan gambar.', 'Kalimat ini menyangkal bahwa dulu Budi pelajar — berlawanan dengan gambar.', 'Tepat. Budi menyangkal “guru” di masa lalu dan menyatakan dirinya dulu pelajar.', 'Ini pertanyaan, bukan cerita tentang masa lalu. Budi sedang menyatakan identitasnya dulu, bukan bertanya.'] }
+  "production": {
+    "prompt": "Tulis satu kalimat sopan untuk tiap percakapan. Pada percakapan pertama, temanmu mengira kamu libur kemarin. Jelaskan bahwa kemarin kamu tidak libur. Pada percakapan kedua, seorang kenalan mengira kamu pegawai perusahaan tahun lalu. Jelaskan bahwa tahun lalu kamu bukan pegawai perusahaan.",
+    "given": [
+      "昨日[きのう] — kemarin",
+      "休[やす]み — libur atau hari libur",
+      "去年[きょねん] — tahun lalu",
+      "会社員[かいしゃいん] — pegawai perusahaan"
+    ],
+    "rubric": [
+      "Kalimat pertama memasangkan “kemarin” dengan status libur. Kalimat kedua memasangkan “tahun lalu” dengan status pegawai perusahaan.",
+      "Kedua predikat memakai akhiran negatif lampau じゃありませんでした.",
+      "Isi kedua kalimat terbatas pada periode lampau yang ditanyakan."
+    ],
+    "sample": "昨日[きのう]、休[やす]みじゃありませんでした。\n去年[きょねん]は会社員[かいしゃいん]じゃありませんでした。",
+    "translation": "Kemarin saya tidak libur.\nTahun lalu saya bukan pegawai perusahaan.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Temanmu mengira kamu libur pada Minggu yang baru lewat. Kamu ingin menyebut bahwa pada hari Minggu itu kamu tidak libur. Pilih tanggapan yang sesuai.",
+      "stem": "",
+      "options": [
+        "土曜日[どようび]は休[やす]みじゃありませんでした。",
+        "日曜日[にちようび]は休[やす]みじゃありません。",
+        "日曜日[にちようび]は休[やす]みじゃありませんでした。",
+        "日曜日[にちようび]は休[やす]みでした。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Akhirannya menyatakan penyangkalan lampau, tetapi 土曜日[どようび] berarti “Sabtu”. Tanggapan yang diminta membahas hari Minggu.",
+        "休[やす]みじゃありません gramatikal untuk konteks nonlampau, misalnya saat membahas jadwal hari Minggu yang akan datang. Di sini, hari Minggu itu sudah lewat.",
+        "日曜日[にちようび] menyebut hari Minggu. 休[やす]みじゃありませんでした menyangkal bahwa hari itu adalah hari libur.",
+        "休[やす]みでした adalah bentuk sopan afirmatif lampau. Kalimat ini justru membenarkan dugaan bahwa hari Minggu itu hari libur."
+      ]
+    },
+    {
+      "prompt": "Saat mengenang tahun lalu, seorang teman mengatakan kalimat berikut tentang dirinya. Informasi mana yang bisa kamu simpulkan dari ucapannya?",
+      "stem": "去年[きょねん]は会社員[かいしゃいん]じゃありませんでした。",
+      "options": [
+        "Tahun lalu ia bukan pegawai perusahaan.",
+        "Sekarang ia bukan pegawai perusahaan.",
+        "Tahun lalu ia mahasiswa.",
+        "Tahun lalu ia pegawai perusahaan."
+      ],
+      "answer": 0,
+      "feedback": [
+        "去年[きょねん] berarti “tahun lalu”. 会社員[かいしゃいん]じゃありませんでした menyangkal status pegawai perusahaan pada tahun itu.",
+        "Ucapan ini membatasi penyangkalan pada tahun lalu. Statusnya sekarang perlu keterangan tambahan.",
+        "Ucapan ini hanya menyangkal status pegawai perusahaan pada tahun lalu. Pekerjaan atau status penggantinya masih perlu disebut.",
+        "じゃありませんでした menyangkal status yang disebut. Untuk menyatakan bahwa ia pegawai perusahaan pada tahun lalu, bentuk afirmatifnya adalah 会社員[かいしゃいん]でした."
+      ]
+    },
+    {
+      "prompt": "Kamu sedang memperbaiki catatan tentang makan siang kemarin. Kamu ingin menyatakan bahwa menunya bukan kari. Pilih perbaikan yang menyampaikan maksud itu.",
+      "stem": "昨日[きのう]の昼[ひる]ご飯[はん]はカレーじゃでしたありません。",
+      "options": [
+        "昨日[きのう]の昼[ひる]ご飯[はん]はカレーじゃありません。",
+        "昨日[きのう]の昼[ひる]ご飯[はん]はカレーでしたじゃありません。",
+        "昨日[きのう]の昼[ひる]ご飯[はん]はラーメンじゃありませんでした。",
+        "昨日[きのう]の昼[ひる]ご飯[はん]はカレーじゃありませんでした。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "カレーじゃありません cocok untuk penyangkalan nonlampau, misalnya ketika membahas menu hari ini. Catatan ini membutuhkan bentuk lampau.",
+        "Susunan でしたじゃありません tidak gramatikal untuk predikat ini. Letakkan でした setelah カレーじゃありません.",
+        "Akhiran negatif lampaunya tepat, tetapi kalimat ini menyangkal bahwa menunya ramen. Catatanmu bermaksud menyangkal kari.",
+        "カレー tetap menjadi kategori yang disangkal. Susun じゃありません setelah カレー, lalu tambahkan でした di akhir."
+      ]
+    },
+    {
+      "prompt": "Mina dan temannya membicarakan masa lalu. Tahun lalu, Ken bukan guru. Lengkapi laporan sopan tentang status Ken.",
+      "stem": "去年[きょねん]、ケンさんは＿＿。",
+      "options": [
+        "先生[せんせい]でした",
+        "先生[せんせい]じゃありませんでした",
+        "会社員[かいしゃいん]じゃありませんでした",
+        "先生[せんせい]じゃありません"
+      ],
+      "answer": 1,
+      "feedback": [
+        "先生[せんせい]でした secara sopan menyatakan bahwa Ken guru pada waktu lampau. Kalimat yang diminta menyangkal status itu.",
+        "先生[せんせい] berarti “guru”. じゃありませんでした menyangkal status itu pada waktu lampau yang dirujuk oleh 去年[きょねん].",
+        "Bentuknya gramatikal sebagai penyangkalan lampau. 会社員[かいしゃいん] berarti “pegawai perusahaan”, sedangkan status yang diminta adalah guru.",
+        "先生[せんせい]じゃありません gramatikal untuk penyangkalan nonlampau. Untuk melaporkan status pada tahun lalu, tambahkan でした."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '学生[がくせい]ではありません。', to: '学生[がくせい] → 学生[がくせい]じゃありませんでした。', note: 'Ganti penutup nonpast ではありません dengan bentuk lampau じゃありませんでした; kata bendanya tidak berubah.' }], rows: [
-    { base: '先生[せんせい]ではありません。', formed: '先生[せんせい]じゃありませんでした。', note: 'Dulu bukan guru.' },
-    { base: '学生[がくせい]ではありません。', formed: '学生[がくせい]じゃありませんでした。', note: 'Dulu bukan pelajar.' },
-    { base: '日本人[にほんじん]ではありません。', formed: '日本人[にほんじん]じゃありませんでした。', note: 'Dulu bukan orang Jepang.' },
-    { base: '医者[いしゃ]ではありません。', formed: '医者[いしゃ]じゃありませんでした。', note: 'Dulu bukan dokter.' }
-  ], note: 'Bentuk lengkapnya ではありませんでした — sama artinya, lebih formal. Satu kalimat hanya punya satu penutup.' },
-  mistakes: [
-    { wrong: '私[わたし]は先生[せんせい]ではありません。', right: '私[わたし]は先生[せんせい]じゃありませんでした。', reason: 'Untuk kejadian masa lalu, penutupnya harus lampau: じゃありませんでした.' },
-    { wrong: '私[わたし]は先生[せんせい]じゃありませんでしたです。', right: '私[わたし]は先生[せんせい]じゃありませんでした。', reason: 'じゃありませんでした sudah lengkap sebagai penutup; jangan menambahkan です.' },
-    { wrong: '私[わたし]は先生[せんせい]でしたじゃありません。', right: '私[わたし]は先生[せんせい]じゃありませんでした。', reason: 'Urutan penutupnya tetap: じゃありません dulu, baru でした. Jangan dibalik.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "休[やす]みではありません",
+        "to": "休[やす]みじゃありません",
+        "note": "Gunakan じゃ sebagai bentuk ringkas dari では dalam percakapan."
+      },
+      {
+        "from": "休[やす]みじゃありません",
+        "to": "休[やす]みじゃありませんでした",
+        "note": "Pertahankan 休[やす]みじゃありません, lalu tambahkan でした."
+      }
+    ],
+    "rows": [
+      {
+        "base": "休[やす]みじゃありません",
+        "formed": "休[やす]みじゃありませんでした",
+        "note": "Pertahankan 休[やす]みじゃありません, lalu tambahkan でした."
+      },
+      {
+        "base": "学生[がくせい]じゃありません",
+        "formed": "学生[がくせい]じゃありませんでした",
+        "note": "Pertahankan 学生[がくせい]じゃありません, lalu tambahkan でした."
+      },
+      {
+        "base": "会社員[かいしゃいん]じゃありません",
+        "formed": "会社員[かいしゃいん]じゃありませんでした",
+        "note": "Pertahankan 会社員[かいしゃいん]じゃありません, lalu tambahkan でした."
+      }
+    ],
+    "note": "Kamu juga bisa mempertahankan では. Tambahkan でした langsung pada 休[やす]みではありません untuk membentuk 休[やす]みではありませんでした. Kedua bentuk lampau menyampaikan makna yang sama. Pada pola yang sedang kamu latih, letakkan でした setelah じゃありません."
+  },
+  "mistakes": [
+    {
+      "wrong": "休[やす]みでしたじゃありません",
+      "right": "休[やす]みじゃありませんでした",
+      "reason": "Susunan でしたじゃありません tidak gramatikal untuk predikat ini. Mulai dari 休[やす]みじゃありません, lalu letakkan でした di akhir."
+    },
+    {
+      "wrong": "昨日[きのう]は休[やす]みじゃありません。",
+      "right": "昨日[きのう]は休[やす]みじゃありませんでした。",
+      "reason": "休[やす]みじゃありません gramatikal dalam konteks nonlampau, misalnya saat menjelaskan jadwal hari ini. Untuk laporan biasa tentang kemarin, pakai じゃありませんでした."
+    }
   ]
 };

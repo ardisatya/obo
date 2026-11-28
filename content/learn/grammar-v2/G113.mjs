@@ -1,10 +1,465 @@
 export default {
- id:'G113',heading:'Mahir dalam bidang yang ditandai が',definition:'Nが上手[じょうず]です menilai keterampilan seseorang pada bidang tertentu.',indonesianContrast:'“Pandai memasak” tidak sama dengan “suka memasak”. が menandai bidang kemampuan, sedangkan 上手[じょうず] memberi penilaian keterampilannya.',
- meaning:'姉[あね]は料理[りょうり]が上手[じょうず]です membahas kakak dan menilai kemampuan memasaknya baik. は menandai orang yang dibahas; が menandai bidang yang dinilai.\n\n上手[じょうず] adalah sifat な, tetapi predikat sopannya langsung memakai です. Ungkapan ini lazim sebagai pujian untuk orang lain. Menyatakan diri sendiri 上手[じょうず] dapat terdengar membanggakan diri, tergantung situasi.',
- visual:{kind:'focus',caption:'Orang dan bidang kemampuan memiliki peran berbeda.',items:[{label:'Orang yang dinilai',form:'姉[あね]は',description:'Kakak menjadi topik.'},{label:'Bidang',form:'料理[りょうり]が',description:'Memasak ialah kemampuan yang dinilai.'},{label:'Penilaian',form:'上手[じょうず]です。',description:'Keterampilannya baik.'}]},
- decisions:{steps:['Tentukan orang yang kemampuannya dinilai.','Sebutkan bidangnya dengan が.','Gunakan 上手[じょうず]です bila bukti atau konteksnya menunjukkan kemahiran.'],borderline:{situation:'Teman sangat suka musik, tetapi kamu belum pernah mendengarnya bernyanyi.',choice:'歌[うた]が好[す]きです。',reason:'Kesukaan saja tidak membuktikan kemampuan. 歌[うた]が上手[じょうず]です gramatikal, tetapi menambahkan penilaian yang belum diketahui.'}},
- comparison:{title:'Kemampuan dan kesukaan',leftLabel:'料理[りょうり]が上手[じょうず]です。',rightLabel:'料理[りょうり]が好[す]きです。',rows:[{aspect:'Yang dinilai',left:'Mutu keterampilan memasak.',right:'Kesukaan pada memasak.'},{aspect:'Batas kesimpulan',left:'Belum memastikan senang memasak.',right:'Belum memastikan mahir memasak.'}]},
- examples:[{kind:'sentence',context:'Kamu memuji gambar kakak yang dibuat rapi untuk pameran sekolah.',ja:'姉[あね]は絵[え]が上手[じょうず]です。',translation:'Kakak perempuan saya pandai menggambar.',note:'絵[え]が menyebut bidang keterampilan.'},{kind:'dialogue',context:'Setelah mendengar Tanaka bernyanyi dengan baik, dua teman memberikan pujian.',ja:'A：田中[たなか]さんは歌[うた]が上手[じょうず]ですね。\nB：そうですね。',translation:'A: Tanaka pandai bernyanyi, ya.\nB: Benar.',note:'ね mengundang persetujuan terhadap penilaian kemampuan.'},{kind:'reading',context:'Kamu memperkenalkan keterampilan ayah dalam kegiatan keluarga.',ja:'父[ちち]は料理[りょうり]が上手[じょうず]です。日曜日[にちようび]によく料理[りょうり]します。',translation:'Ayah pandai memasak. Ia sering memasak pada hari Minggu.',note:'Kemampuan dan frekuensi diberi informasi terpisah.'}],
- production:{prompt:'Puji kemampuan bahasa Jepang temanmu bernama Ani.',given:['アニさん','日本語[にほんご]'],rubric:['Ani menjadi topik dengan は.','Bidang bahasa Jepang memakai が上手[じょうず]です.'],sample:'アニさんは日本語[にほんご]が上手[じょうず]です。',translation:'Ani pandai berbahasa Jepang.',note:'Pastikan kalimat menilai kemampuan, bukan sekadar kesukaan.'},
- questions:[{prompt:'Setelah melihat teman memasak dengan terampil, kamu memuji kemampuannya. Pilih kalimatnya.',stem:'',options:['料理[りょうり]が上手[じょうず]ですね。','料理[りょうり]がほしいです。','料理[りょうり]にします。','料理[りょうり]をしました。'],answer:0,feedback:['Tepat. 上手[じょうず] menilai keterampilan memasak.','Ini keinginan memperoleh sesuatu, bukan pujian kemampuan.','Ini menyatakan pilihan, bukan keterampilan.','Ini hanya melaporkan kegiatan memasak sudah dilakukan.']},{prompt:'Apa yang dipastikan oleh kalimat ini?',stem:'兄[あに]は歌[うた]が上手[じょうず]です。',options:['Kakak pasti bernyanyi setiap hari.','Kemampuan bernyanyi kakak dinilai baik.','Kakak pasti ingin menjadi penyanyi.','Kakak membenci semua lagu.'],answer:1,feedback:['Kemahiran tidak menetapkan frekuensi latihan.','Tepat. Bidang 歌[うた] dinilai dengan 上手[じょうず].','Keinginan karier tidak disebutkan.','Tidak ada penyangkalan kesukaan dalam kalimat.']},{prompt:'Perbaiki partikel bidang kemampuan.',stem:'絵[え]を上手[じょうず]です。',options:['絵[え]に上手[じょうず]です。','絵[え]で上手[じょうず]です。','絵[え]が上手[じょうず]です。','絵[え]が好[す]きです。'],answer:2,feedback:['に bukan penanda bidang pada pola dasar ini.','で tidak menggantikan が untuk bidang kemampuan ini.','Tepat. Bidang yang dinilai memakai が.','Ini gramatikal tetapi mengubah penilaian kemampuan menjadi kesukaan.']},{prompt:'Lengkapi pujian kemampuan berbahasa Jepang.',stem:'田中[たなか]さんは日本語[にほんご]が＿＿。',options:['上手[じょうず]なです','上手[じょうず]ます','上手[じょうず]にです','上手[じょうず]です'],answer:3,feedback:['な tidak dipakai sebelum です pada predikat dasar.','ます tidak melekat langsung pada sifat 上手[じょうず].','に tidak diperlukan sebelum です pada predikat ini.','Tepat. Sifat 上手[じょうず] langsung diikuti です.']}]
+  "id": "G113",
+  "heading": "Menyebut kemampuan dengan が上手[じょうず]です",
+  "definition": "Gunakan N bidang + が + 上手[じょうず]です untuk mengatakan secara sopan bahwa seseorang mahir dalam bidang atau kegiatan yang disebut.",
+  "indonesianContrast": "Dalam “Nao pandai menggambar”, bahasa Indonesia dapat memakai kata kerja “menggambar”. Pada pola Jepang ini, sebut bidangnya dengan nomina seperti 絵[え], letakkan が setelahnya, lalu gunakan 上手[じょうず]です.",
+  "meaning": "リナさんは menetapkan Rina sebagai orang yang dibicarakan. 日本語[にほんご]が menyebut bidang kemampuan yang dinilai. 上手[じょうず]です menyampaikan penilaian Ani secara sopan.\n\nAni mendasarkan kesannya pada percakapan yang ia dengar. Adegan ini memberi gambaran tentang kemampuan berbicara Rina. Kemampuan membaca dan menulis serta tingkat ujiannya perlu diketahui dari informasi lain.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Baca ucapan Ani dari orang yang dinilai sampai penilaiannya.",
+    "items": [
+      {
+        "label": "Orang yang dibicarakan",
+        "form": "リナさんは",
+        "description": "は mengikuti nama Rina untuk menetapkan topiknya."
+      },
+      {
+        "label": "Bidang kemampuan",
+        "form": "日本語[にほんご]が",
+        "description": "が menghubungkan bahasa Jepang dengan penilaian kemampuan."
+      },
+      {
+        "label": "Penilaian sopan",
+        "form": "上手[じょうず]です。",
+        "description": "上手[じょうず]です menyatakan bahwa Rina mahir dalam bidang tersebut."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan siapa yang dinilai. Dalam adegan di sekolah, Ani membicarakan Rina karena dialah yang bercakap dalam bahasa Jepang.",
+      "Pilih satu bidang yang didukung oleh pengamatan atau informasi yang kamu punya. Sebut bidang itu dengan が, lalu gunakan 上手[じょうず]です untuk menilai kemampuannya.",
+      "Sebut nama orang itu dengan は saat kamu memperkenalkan atau mengganti topik. Jika orangnya sudah disebut dalam pertanyaan, kamu bisa langsung menyebut bidangnya seperti jawaban Ani tentang Rina."
+    ],
+    "borderline": {
+      "situation": "Saat perkenalan di klub, Nao diminta menyebut bidang yang ia kuasai. Ia ingin menyebut bahwa menggambar adalah salah satu keunggulannya.",
+      "choice": "Nao bisa mengatakan 絵[え]が得意[とくい]です。 Artinya “Menggambar adalah keahlian saya.”",
+      "reason": "Secara tata bahasa, 上手[じょうず] bisa dipakai untuk menilai diri sendiri. Dalam perkenalan seperti ini, bentuk itu bisa terdengar seperti memuji diri. 得意[とくい]です adalah pilihan yang lazim untuk menyebut bidang yang menjadi keunggulan diri."
+    }
+  },
+  "comparison": {
+    "title": "Mahir dan suka",
+    "leftLabel": "Menilai kemampuan",
+    "rightLabel": "Menjelaskan kesukaan",
+    "rows": [
+      {
+        "aspect": "Ucapan Ani",
+        "left": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+        "right": "リナさんは日本語[にほんご]が好[す]きです。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Rina mahir berbahasa Jepang.",
+        "right": "Rina suka bahasa Jepang."
+      },
+      {
+        "aspect": "Dasar ucapan",
+        "left": "Ani mendengar Rina bercakap dengan jelas dan lancar saat latihan.",
+        "right": "Rina mengatakan langsung kepada Ani bahwa ia suka bahasa Jepang."
+      },
+      {
+        "aspect": "Yang disampaikan",
+        "left": "Penilaian Ani atas kemampuan Rina.",
+        "right": "Kesukaan yang Rina ungkapkan."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Di kelas memasak, Mei melihat Hana menyiapkan omelet dengan cekatan dan membaliknya hingga matang merata. Mei menceritakan kemahiran Hana kepada temannya.",
+      "ja": "ハナさんは料理[りょうり]が上手[じょうず]です。",
+      "translation": "Hana pandai memasak.",
+      "note": "ハナさんは menunjukkan bahwa Mei sedang membicarakan Hana. 料理[りょうり]が menyebut bidang memasak. Penilaian Mei berasal dari cara Hana menyiapkan hidangan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Ken (A) bertanya kepada Nao (B) tentang kemampuan Sora untuk pentas sekolah. Nao pernah mendengar Sora memainkan lagu dengan lancar saat latihan.",
+      "ja": "A: ソラさんは何[なに]が上手[じょうず]ですか。\nB: ピアノが上手[じょうず]です。",
+      "translation": "A: Sora pandai dalam bidang apa?\nB: Sora pandai bermain piano.",
+      "note": "Ken sudah menyebut Sora dalam pertanyaannya. Nao langsung menjawab ピアノが上手[じょうず]です。 karena orang yang dinilai sudah jelas. ピアノ menyebut kegiatan bermain piano dalam konteks ini."
+    },
+    {
+      "kind": "reading",
+      "context": "Untuk profil klub sekolah, Yui mengatakan kepada penulis bahwa ia suka olahraga. Penulis juga melihat Yui beberapa kali mengarahkan bola dengan baik saat latihan tenis.",
+      "ja": "ユイさんはスポーツが好[す]きです。テニスが上手[じょうず]です。",
+      "translation": "Yui suka olahraga. Ia pandai bermain tenis.",
+      "note": "Kalimat pertama mencatat kesukaan Yui. Kalimat kedua menyebut kemahirannya dalam tenis, berdasarkan yang dilihat penulis. Kedua kalimat membicarakan Yui."
+    }
+  ],
+  "production": {
+    "prompt": "Kamu menulis profil teman untuk pameran sekolah. Nao bisa menggambar bentuk dan detail benda dengan tepat. Tulis satu kalimat sopan tentang kemampuan Nao. Sebut namanya agar pembaca tahu siapa yang sedang dinilai.",
+    "given": [
+      "ナオさん — Nao",
+      "絵[え] — gambar atau kegiatan menggambar dalam konteks ini"
+    ],
+    "rubric": [
+      "Nao disebut sebagai orang yang dinilai dengan は.",
+      "Menggambar menjadi bidang yang disebut, dan が muncul setelah nomina bidang.",
+      "Predikatnya berbentuk 上手[じょうず]です。",
+      "Kana diterima untuk kanji yang belum dipelajari."
+    ],
+    "sample": "ナオさんは絵[え]が上手[じょうず]です。",
+    "translation": "Nao pandai menggambar.",
+    "note": "ナオさんは memberi tahu pembaca siapa yang dinilai. 絵[え]が menyebut kemampuan menggambar dan 上手[じょうず]です menyampaikan penilaian secara sopan."
+  },
+  "questions": [
+    {
+      "prompt": "Saat latihan paduan suara, Mio mendengar Emi menyanyikan lagu dengan nada yang tepat dari awal sampai akhir. Pilih kalimat sopan yang menyatakan bahwa Emi pandai bernyanyi dengan pola 上手[じょうず]です。",
+      "stem": "",
+      "options": [
+        "エミさんは歌[うた]が好[す]きです。",
+        "エミさんは歌[うた]が上手[じょうず]です。",
+        "ミオさんは歌[うた]が上手[じょうず]です。",
+        "エミさんはピアノが上手[じょうず]です。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "好[す]きです menyebut kesukaan Emi. Tugas meminta penilaian atas kemampuannya bernyanyi.",
+        "Tepat. エミさんは menyebut orangnya dan 歌[うた]が menyebut bidang kemampuan yang diamati Mio.",
+        "歌[うた] adalah bidang yang tepat. Nama topiknya adalah Mio, sedangkan yang bernyanyi dengan baik adalah Emi.",
+        "Pola penilaian sudah tepat. ピアノ menyebut bidang bermain piano, sedangkan Mio mendengar Emi bernyanyi."
+      ]
+    },
+    {
+      "prompt": "Mika mengatakan kepada Ken bahwa Sora suka tenis. Ken belum pernah melihat Sora bermain dan tidak mendapat informasi tentang kemahirannya. Pilih kesimpulan yang didukung fakta itu.",
+      "stem": "ソラさんはテニスが好[す]きです。",
+      "options": [
+        "Sora mahir bermain tenis.",
+        "Sora masih pemula dalam tenis.",
+        "Sora suka tenis. Tingkat kemahirannya belum diketahui.",
+        "Ken suka tenis."
+      ],
+      "answer": 2,
+      "feedback": [
+        "好[す]きです menyatakan kesukaan. Kemahiran Sora perlu diketahui dari informasi tambahan.",
+        "Ucapan ini juga belum menunjukkan bahwa Sora pemula. Yang diketahui adalah kesukaannya.",
+        "Tepat. テニスが好[す]きです menyebut kesukaan Sora pada tenis. Tingkat kemahirannya belum diketahui.",
+        "Ken mendengar informasi itu. ソラさんは menunjukkan bahwa kesukaan yang dibicarakan adalah kesukaan Sora."
+      ]
+    },
+    {
+      "prompt": "Nao mendengar Ken berbicara dalam bahasa Inggris dengan lancar. Ia ingin menilai kemampuan bahasa Inggris Ken dengan pola N bidang + が + 上手[じょうず]です. Perbaiki kalimat berikut sambil mempertahankan orang dan bidangnya.",
+      "stem": "ケンさんは英語[えいご]を上手[じょうず]です。",
+      "options": [
+        "ケンさんは英語[えいご]を話[はな]します。",
+        "ケンさんは英語[えいご]が上手[じょうず]なです。",
+        "ケンさんは日本語[にほんご]が上手[じょうず]です。",
+        "ケンさんは英語[えいご]が上手[じょうず]です。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "を cocok dengan verba 話[はな]します di kalimat ini. Kalimatnya menyatakan bahwa Ken berbicara bahasa Inggris. Tugas meminta penilaian kemahiran.",
+        "Bidang dan が sudah tepat. Untuk predikat sopan, sambungkan 上手[じょうず] langsung dengan です.",
+        "Susunannya tepat. 日本語[にほんご] menyebut bahasa Jepang, sedangkan bidang yang diamati adalah bahasa Inggris.",
+        "Tepat. Ken tetap menjadi topik. 英語[えいご]が menyebut bidangnya dan 上手[じょうず]です menyatakan penilaian sopan."
+      ]
+    },
+    {
+      "prompt": "Panitia kegiatan sekolah membaca profil Aki. Mereka ingin tahu bidang yang dikuasai Aki dari dua informasi berikut. Pilih informasi yang dinyatakan sebagai kemampuan.",
+      "stem": "アキさんは英語[えいご]が好[す]きです。サッカーが上手[じょうず]です。",
+      "options": [
+        "Aki pandai bermain sepak bola.",
+        "Aki pandai berbahasa Inggris.",
+        "Aki suka bermain sepak bola.",
+        "Aki pandai berbahasa Jepang."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. Kalimat kedua menilai kemampuan Aki dengan サッカーが上手[じょうず]です。",
+        "英語[えいご] muncul bersama 好[す]きです. Kalimat pertama menyebut kesukaan Aki.",
+        "Kalimat kedua menyebut kemahiran Aki dalam sepak bola. Profil belum memberi informasi apakah Aki menyukainya.",
+        "Profil menyebut bahasa Inggris dan sepak bola. Penilaian kemampuan diberikan pada sepak bola."
+      ]
+    }
+  ],
+  "goal": "Menilai kemampuan orang lain secara sopan dengan nomina bidang + が + 上手[じょうず]です.",
+  "situation": "Saat latihan percakapan di sekolah, Ani mendengar Rina menjawab pertanyaan temannya dalam bahasa Jepang. Jawaban Rina jelas dan percakapannya mengalir. Sesudah latihan, Ani memberi tahu Mei kesannya tentang kemampuan Rina.",
+  "formationPattern": "orang + は + N bidang + が + 上手[じょうず]です",
+  "formation": {
+    "steps": [
+      {
+        "from": "日本語[にほんご]",
+        "to": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+        "note": "Tambah が setelah bidang dan 上手[じょうず]です sebagai predikat. Sebut Rina dengan リナさんは untuk memperjelas topik."
+      }
+    ],
+    "rows": [
+      {
+        "base": "料理[りょうり]",
+        "formed": "ミキさんは料理[りょうり]が上手[じょうず]です。",
+        "note": "料理[りょうり] menyebut bidang memasak."
+      },
+      {
+        "base": "サッカー",
+        "formed": "ケンさんはサッカーが上手[じょうず]です。",
+        "note": "サッカー menyebut bidang bermain sepak bola."
+      }
+    ],
+    "note": "何[なに] mengisi tempat nomina bidang dalam pertanyaan. Ani menjawab dengan 日本語[にほんご]が. Nama Rina sudah disebut oleh Mei, sehingga Ani bisa langsung menyebut bidangnya."
+  },
+  "mistakes": [
+    {
+      "wrong": "リナさんは日本語[にほんご]を上手[じょうず]です。",
+      "right": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+      "reason": "Pertahankan Rina, bidang bahasa Jepang, dan penilaian 上手[じょうず]です. Dalam pola pelajaran ini, letakkan が setelah bidang yang dinilai.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Gunakan N bidang + が + 上手[じょうず]です untuk menyatakan kemahiran seseorang pada bidang itu.",
+    "Sebut orangnya dengan は jika perlu memperjelas topik. Jika orangnya sudah diketahui, langsung sebut bidangnya.",
+    "Dasarkan penilaian kemampuan pada hal yang diamati atau informasi yang diketahui. 好[す]きです menyatakan kesukaan."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+      "translation": "Rina mahir berbahasa Jepang."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Susun penilaian kemampuan",
+      "pattern": "orang + は + N bidang + が + 上手[じょうず]です",
+      "rows": [
+        {
+          "use": "Bahasa. Rina bercakap dengan lancar.",
+          "ja": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+          "translation": "Rina mahir berbahasa Jepang."
+        },
+        {
+          "use": "Memasak. Miki terampil menyiapkan hidangan.",
+          "ja": "ミキさんは料理[りょうり]が上手[じょうず]です。",
+          "translation": "Miki pandai memasak."
+        },
+        {
+          "use": "Olahraga. Ken terampil mengoper bola.",
+          "ja": "ケンさんはサッカーが上手[じょうず]です。",
+          "translation": "Ken pandai bermain sepak bola."
+        }
+      ],
+      "note": "何[なに] mengisi tempat nomina bidang dalam pertanyaan. Ani menjawab dengan 日本語[にほんご]が. Nama Rina sudah disebut oleh Mei, sehingga Ani bisa langsung menyebut bidangnya."
+    },
+    "examples": {
+      "heading": "Kemampuan dalam tiga situasi",
+      "sentence": {
+        "label": "Kemahiran Hana di kelas memasak",
+        "ja": "ハナさんは料理[りょうり]が上手[じょうず]です。",
+        "translation": "Hana pandai memasak."
+      },
+      "dialogue": {
+        "label": "Mengenal kemampuan Sora",
+        "turns": [
+          {
+            "ja": "A: ソラさんは何[なに]が上手[じょうず]ですか。",
+            "translation": "A: Sora pandai dalam bidang apa?"
+          },
+          {
+            "ja": "B: ピアノが上手[じょうず]です。",
+            "translation": "B: Sora pandai bermain piano."
+          }
+        ],
+        "note": "Ken sudah menyebut Sora dalam pertanyaannya. Nao langsung menjawab ピアノが上手[じょうず]です。 karena orang yang dinilai sudah jelas. ピアノ menyebut kegiatan bermain piano dalam konteks ini."
+      },
+      "reading": {
+        "label": "Profil Yui di klub sekolah",
+        "ja": "ユイさんはスポーツが好[す]きです。テニスが上手[じょうず]です。",
+        "translation": "Yui suka olahraga. Ia pandai bermain tenis."
+      }
+    },
+    "usage": {
+      "heading": "Pilih orang dan bidang yang dinilai",
+      "steps": [
+        "Tentukan siapa yang dinilai. Dalam adegan di sekolah, Ani membicarakan Rina karena dialah yang bercakap dalam bahasa Jepang.",
+        "Pilih satu bidang yang didukung oleh pengamatan atau informasi yang kamu punya. Sebut bidang itu dengan が, lalu gunakan 上手[じょうず]です untuk menilai kemampuannya.",
+        "Sebut nama orang itu dengan は saat kamu memperkenalkan atau mengganti topik. Jika orangnya sudah disebut dalam pertanyaan, kamu bisa langsung menyebut bidangnya seperti jawaban Ani tentang Rina."
+      ],
+      "borderlineTitle": "Saat membicarakan kemampuan sendiri",
+      "borderline": "Saat perkenalan di klub, Nao diminta menyebut bidang yang ia kuasai. Ia ingin menyebut bahwa menggambar adalah salah satu keunggulannya. Nao bisa mengatakan 絵[え]が得意[とくい]です。 Artinya “Menggambar adalah keahlian saya.” Secara tata bahasa, 上手[じょうず] bisa dipakai untuk menilai diri sendiri. Dalam perkenalan seperti ini, bentuk itu bisa terdengar seperti memuji diri. 得意[とくい]です adalah pilihan yang lazim untuk menyebut bidang yang menjadi keunggulan diri."
+    },
+    "comparison": {
+      "heading": "Mahir dan suka",
+      "leftLabel": "Menilai kemampuan",
+      "rightLabel": "Menjelaskan kesukaan",
+      "rows": [
+        {
+          "aspect": "Ucapan Ani",
+          "left": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+          "right": "リナさんは日本語[にほんご]が好[す]きです。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Rina mahir berbahasa Jepang.",
+          "right": "Rina suka bahasa Jepang."
+        },
+        {
+          "aspect": "Dasar ucapan",
+          "left": "Ani mendengar Rina bercakap dengan jelas dan lancar saat latihan.",
+          "right": "Rina mengatakan langsung kepada Ani bahwa ia suka bahasa Jepang."
+        },
+        {
+          "aspect": "Yang disampaikan",
+          "left": "Penilaian Ani atas kemampuan Rina.",
+          "right": "Kesukaan yang Rina ungkapkan."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan dengan informasi yang disampaikan",
+      "mistakes": [
+        {
+          "wrong": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+          "right": "リナさんは日本語[にほんご]が好[す]きです。",
+          "reason": "Kalimat pertama wajar untuk menyampaikan penilaian Ani setelah latihan. Jika Ani ingin menyampaikan kesukaan yang diungkapkan Rina sendiri, gunakan 好[す]きです.",
+          "label": "Ubah fokus ketika membicarakan kesukaan",
+          "context": "Sesudah latihan, Rina juga mengatakan langsung kepada Ani bahwa ia suka bahasa Jepang.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "リナさんは日本語[にほんご]を上手[じょうず]です。",
+          "right": "リナさんは日本語[にほんご]が上手[じょうず]です。",
+          "reason": "Pertahankan Rina, bidang bahasa Jepang, dan penilaian 上手[じょうず]です. Dalam pola pelajaran ini, letakkan が setelah bidang yang dinilai.",
+          "label": "Tandai bidang dengan が",
+          "kind": "form"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Cari orang yang dibicarakan, bidangnya, dan informasi yang mendukung penilaian kemampuan."
+    },
+    "summary": {
+      "heading": "Sebut kemampuan yang didukung bukti",
+      "points": [
+        "Gunakan N bidang + が + 上手[じょうず]です untuk menyatakan kemahiran seseorang pada bidang itu.",
+        "Sebut orangnya dengan は jika perlu memperjelas topik. Jika orangnya sudah diketahui, langsung sebut bidangnya.",
+        "Dasarkan penilaian kemampuan pada hal yang diamati atau informasi yang diketahui. 好[す]きです menyatakan kesukaan."
+      ],
+      "production": {
+        "heading": "Tulis profil kemampuan Nao",
+        "prompt": "Kamu menulis profil teman untuk pameran sekolah. Nao bisa menggambar bentuk dan detail benda dengan tepat. Tulis satu kalimat sopan tentang kemampuan Nao. Sebut namanya agar pembaca tahu siapa yang sedang dinilai."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**リナさんは** menunjukkan siapa yang dibicarakan. **日本語[にほんご]が** menyebut bidang yang dinilai. **上手[じょうず]です** menyampaikan penilaian bahwa Rina mahir dalam bidang itu.",
+        "conclusion": "Ani memberi penilaian berdasarkan percakapan yang ia dengar.",
+        "note": {
+          "heading": "Apa yang Ani amati?",
+          "body": "Ani mendengar Rina bercakap dalam bahasa Jepang. Untuk mengetahui kemampuan membaca, menulis, atau tingkat ujiannya, Ani perlu informasi lain."
+        }
+      },
+      "formation": {
+        "intro": "N bidang adalah nomina seperti 日本語[にほんご] atau 料理[りょうり]. Dalam dialog di bawah, Mei menanyakan bidang yang dikuasai Rina kepada Ani.",
+        "parts": [
+          {
+            "form": "orang + は",
+            "label": "Orang yang dinilai"
+          },
+          {
+            "form": "N bidang + が",
+            "label": "Bidang kemampuan"
+          },
+          {
+            "form": "上手[じょうず]です",
+            "label": "Penilaian sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "リナさんは",
+            "日本語[にほんご]が",
+            "上手[じょうず]です。"
+          ],
+          "translation": "Rina mahir berbahasa Jepang."
+        },
+        "rowsHeading": "Bidang yang berbeda dalam pola yang sama",
+        "typeNote": "Pada kalimat Ani, が muncul setelah 日本語[にほんご] dan menandai bidang yang dinilai. 上手[じょうず] termasuk kata sifat な. Dalam predikat afirmatif sopan ini, tambahkan です langsung setelah 上手[じょうず].",
+        "questionHeading": "Mei menanyakan kemampuan Rina",
+        "turns": [
+          {
+            "label": "Mei",
+            "ja": "A: リナさんは何[なに]が上手[じょうず]ですか。",
+            "translation": "A: Rina mahir dalam bidang apa?"
+          },
+          {
+            "label": "Ani",
+            "ja": "B: 日本語[にほんご]が上手[じょうず]です。",
+            "translation": "B: Rina mahir berbahasa Jepang."
+          }
+        ],
+        "noteHeading": "Bidang yang ditanya dan orang yang sudah jelas"
+      },
+      "examples": {
+        "intro": "Cocokkan orang yang dibicarakan dengan bidang kemampuannya.",
+        "sentenceContext": "Di kelas memasak, Mei melihat Hana menyiapkan omelet dengan cekatan dan membaliknya hingga matang merata. Mei menceritakan kemahiran Hana kepada temannya.",
+        "dialogueContext": "Ken (A) bertanya kepada Nao (B) tentang kemampuan Sora untuk pentas sekolah. Nao pernah mendengar Sora memainkan lagu dengan lancar saat latihan.",
+        "readingContext": "Untuk profil klub sekolah, Yui mengatakan kepada penulis bahwa ia suka olahraga. Penulis juga melihat Yui beberapa kali mengarahkan bola dengan baik saat latihan tenis.",
+        "sentenceNote": "ハナさんは menunjukkan bahwa Mei sedang membicarakan Hana. 料理[りょうり]が menyebut bidang memasak. Penilaian Mei berasal dari cara Hana menyiapkan hidangan.",
+        "readingNote": "Kalimat pertama mencatat kesukaan Yui. Kalimat kedua menyebut kemahirannya dalam tenis, berdasarkan yang dilihat penulis. Kedua kalimat membicarakan Yui."
+      },
+      "usage": {
+        "intro": "Gunakan informasi yang kamu punya untuk menyebut bidang kemampuan dengan jelas.",
+        "titles": [
+          "Kenali orang yang dinilai",
+          "Sebut bidang yang didukung oleh bukti",
+          "Tentukan apakah nama perlu disebut"
+        ],
+        "examplesHeading": "Orang dan bidang yang dinilai",
+        "examples": [
+          {
+            "label": "Memuji kemampuan musik orang lain",
+            "ja": "ケンさんはピアノが上手[じょうず]です。",
+            "translation": "Ken mahir bermain piano."
+          },
+          {
+            "label": "Memuji kemampuan menggambar",
+            "ja": "妹[いもうと]は絵[え]が上手[じょうず]です。",
+            "translation": "Adik perempuan saya pandai menggambar."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Orang dan bidangnya sama. Kemahiran dan kesukaan dapat muncul bersamaan. Seseorang juga bisa suka suatu kegiatan saat masih belajar, atau mahir meski kegiatan itu kurang ia sukai."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G113-Q4",
+            "heading": "Nilai kemampuan yang terlihat"
+          },
+          {
+            "questionId": "G113-Q5",
+            "heading": "Bedakan kesukaan dan kemahiran"
+          },
+          {
+            "questionId": "G113-Q6",
+            "heading": "Perbaiki partikel setelah bidang"
+          },
+          {
+            "questionId": "G113-Q7",
+            "heading": "Baca profil klub sekolah"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "ナオさん",
+            "translation": "Nao"
+          },
+          {
+            "ja": "絵[え]",
+            "translation": "gambar atau kegiatan menggambar dalam konteks ini"
+          }
+        ],
+        "rubric": [
+          "Nao disebut sebagai orang yang dinilai dengan は.",
+          "Menggambar menjadi bidang yang disebut, dan が muncul setelah nomina bidang.",
+          "Predikatnya berbentuk 上手[じょうず]です。",
+          "Kana diterima untuk kanji yang belum dipelajari."
+        ],
+        "writingHint": "Mulai dengan nama temanmu, lalu sebut bidang yang bisa ia lakukan dengan baik."
+      }
+    }
+  }
 };

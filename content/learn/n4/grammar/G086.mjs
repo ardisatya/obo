@@ -1,0 +1,446 @@
+export default {
+  "id": "G086",
+  "unitId": "U13",
+  "pattern": "〜ことがある",
+  "objectiveEn": "Sometimes happens / occasionally do",
+  "strand": "Time, Aspect & Change",
+  "track": "core",
+  "prerequisite": "Plain, polite, negative and past forms, て-form, adjective types and particles",
+  "title": [
+    "Hal yang kadang terjadi",
+    "Things that happen sometimes"
+  ],
+  "formation": "Vる／Vない ＋ ことがある",
+  "explanation": [
+    "Pakai pola ini untuk mengatakan bahwa suatu tindakan atau kejadian terjadi pada sebagian kesempatan. Dengan bentuk ない sebelum こと, ada kalanya tindakan itu tidak dilakukan.",
+    "Use this pattern to say that an action or event occurs on some occasions. With the ない-form before こと, it means there are times when the action is skipped or does not happen."
+  ],
+  "pitfalls": [
+    [
+      "Untuk ragam sopan, pertahankan bentuk biasa sebelum こと dan gunakan あります di akhir.",
+      "In polite speech, keep the plain form before こと and use あります at the end."
+    ],
+    [
+      "Untuk mengatakan “kadang tidak ikut”, letakkan bentuk negatif 参加[さんか]しない sebelum こと dan gunakan あります di akhir.",
+      "To say “sometimes I don’t take part,” put the negative 参加[さんか]しない before こと and use あります at the end."
+    ]
+  ],
+  "teaching": {
+    "goal": [
+      "Sampaikan apa yang kadang terjadi atau kadang tidak dilakukan dalam situasi yang berulang.",
+      "Describe what sometimes happens or what someone sometimes skips in a recurring situation."
+    ],
+    "situation": [
+      "Sekelompok teman memilih foto untuk pameran hari jadi. Pada hari yang berbeda, salah satu dari mereka melihat kembali foto-foto lama. Kali ini, sebuah foto mengingatkannya pada masa itu.",
+      "A group of friends are choosing photos for an anniversary display. One of them looks through old photos on different days. This time, a photo brings back memories of those days."
+    ],
+    "meaning": [
+      "Pada kesempatan kedua, foto itu memunculkan kenangan. Tiga kesempatan ini menggambarkan ceritanya. ことがあります membiarkan jumlah dan frekuensi pastinya terbuka.",
+      "On the second occasion, a photo brings back memories. The three occasions illustrate the story. ことがあります leaves the exact number and frequency open."
+    ],
+    "formation": {
+      "steps": [
+        [
+          "撮[と]る",
+          "撮[と]ることがある",
+          [
+            "Sambungkan bentuk kamus ke ことがある.",
+            "Add ことがある to the dictionary form."
+          ]
+        ],
+        [
+          "撮[と]ることがある",
+          "撮[と]ることがあります",
+          [
+            "Ubah ある menjadi あります untuk ragam sopan.",
+            "Change ある to あります for polite speech."
+          ]
+        ]
+      ],
+      "rows": [
+        [
+          "撮[と]る",
+          "撮[と]ることがあります",
+          [
+            "Kelompok 1. Bentuk kamus 撮[と]る berarti “memotret”. Di sini maknanya “kadang memotret”.",
+            "Group 1. The dictionary form 撮[と]る means “take photos.” Here the full phrase means “sometimes take photos.”"
+          ]
+        ],
+        [
+          "見[み]る → 見[み]ない",
+          "見[み]ないことがあります",
+          [
+            "Kelompok 2. Ubah る menjadi ない untuk menyatakan “kadang tidak melihat”.",
+            "Group 2. Replace る with ない. The full phrase means “sometimes don’t look.”"
+          ]
+        ],
+        [
+          "参加[さんか]する → 参加[さんか]しない",
+          "参加[さんか]しないことがあります",
+          [
+            "Kelompok 3. Ubah する menjadi しない untuk menyatakan “kadang tidak ikut”.",
+            "Group 3. Change する to しない. The full phrase means “sometimes don’t take part.”"
+          ]
+        ]
+      ],
+      "note": [
+        "Pilih bentuk kamus untuk kegiatan yang kadang dilakukan dan bentuk ない untuk kegiatan yang kadang tidak dilakukan. Keduanya tetap dalam bentuk biasa sebelum こと. Ragam sopan ditandai oleh あります.",
+        "Use the dictionary form for something you sometimes do and the ない-form for something you sometimes skip. Both verbs stay in plain form before こと. Use あります for polite speech."
+      ]
+    },
+    "examples": [
+      [
+        "集[あつ]まりにアルバムを持[も]っていくことがあります。",
+        [
+          "Seorang relawan menceritakan apa yang biasa ia siapkan untuk pertemuan panitia.",
+          "A volunteer talks about getting ready for committee meetings."
+        ],
+        [
+          "Saya kadang membawa album ke pertemuan.",
+          "I sometimes bring an album to the meetings."
+        ],
+        [
+          "Pertemuannya berulang. Pada sebagian pertemuan, relawan itu membawa album.",
+          "The meetings recur. On some of those occasions, the volunteer brings an album."
+        ]
+      ],
+      [
+        "A：準備[じゅんび]の集[あつ]まりには毎回[まいかい]来[く]るの？\nB：仕事[しごと]がある日[ひ]は参加[さんか]しないことがあるよ。",
+        [
+          "Dua teman mencocokkan jadwal kerja dengan jadwal persiapan pameran.",
+          "Two friends compare their work schedules with the exhibition prep schedule."
+        ],
+        [
+          "A: Kamu datang ke setiap rapat persiapan?\nB: Kalau ada jadwal kerja, aku kadang tidak ikut.",
+          "A: Do you come to every prep meeting?\nB: On days when I have work, I sometimes skip the meeting."
+        ],
+        [
+          "参加[さんか]しないことがある menunjukkan bahwa B kadang absen dari rapat yang jatuh pada hari ketika ia bekerja.",
+          "参加[さんか]しないことがある says that B sometimes misses meetings that fall on days when they have work."
+        ]
+      ],
+      [
+        "毎週[まいしゅう]、みんなで古[ふる]い写真[しゃしん]を整理[せいり]しています。整理[せいり]していると、日付[ひづけ]のない写真[しゃしん]が出[で]てくることがあります。そのときは、写真[しゃしん]に写[うつ]っている人[ひと]に聞[き]きます。",
+        [
+          "Catatan tim tentang cara mereka melengkapi keterangan foto.",
+          "The team’s notes on how they fill in missing photo details."
+        ],
+        [
+          "Setiap minggu, kami merapikan foto-foto lama bersama. Saat menyortirnya, kami kadang menemukan foto tanpa tanggal. Kalau itu terjadi, kami bertanya kepada orang yang ada di foto.",
+          "Every week, we sort old photos together. While we’re sorting them, we sometimes come across an undated photo. When that happens, we ask the people in the photo."
+        ],
+        [
+          "Menyortir foto adalah tugas rutin. Menemukan foto tanpa tanggal adalah kejadian yang muncul sesekali saat tugas itu dilakukan.",
+          "Sorting is a regular task. Coming across an undated photo is something that happens occasionally while the team works."
+        ]
+      ]
+    ],
+    "usage": {
+      "when": [
+        "Cari situasi yang berulang, misalnya acara yang diadakan beberapa kali atau tugas yang dikerjakan setiap minggu. たまに bisa memperjelas bahwa sesuatu hanya terjadi sesekali.\n\nたまに、作業[さぎょう]の後[あと]でみんなでお茶[ちゃ]を飲[の]むことがあります。\nSesekali, kami minum teh bersama setelah selesai bekerja.",
+        "Look for a recurring situation, such as an event held several times or a task done every week. たまに can make it clear that something happens only occasionally.\n\nたまに、作業[さぎょう]の後[あと]でみんなでお茶[ちゃ]を飲[の]むことがあります。\nEvery now and then, we have tea together after we finish working."
+      ],
+      "nuance": [
+        "忙[いそが]しいと、写真[しゃしん]を撮[と]らないことがあります。\nKalau sedang sibuk, saya kadang tidak memotret.\n\n忙[いそが]しいと menunjukkan situasi yang bisa berulang. 撮[と]らない menunjukkan bahwa pada sebagian kesempatan itu, penutur tidak memotret.",
+        "忙[いそが]しいと、写真[しゃしん]を撮[と]らないことがあります。\nWhen I’m busy, there are times when I don’t take any photos.\n\n忙[いそが]しいと introduces a situation that can recur. 撮[と]らない shows that on some of those occasions, the speaker doesn’t take photos."
+      ]
+    },
+    "mistakes": [
+      [
+        "学校[がっこう]の行事[ぎょうじ]で写真[しゃしん]を撮[と]ったことがあります。",
+        "学校[がっこう]の行事[ぎょうじ]で写真[しゃしん]を撮[と]ることがあります。",
+        [
+          "Untuk menyampaikan apa yang kadang kamu lakukan saat acara sekolah, pakai bentuk kamus 撮[と]る. Bentuk 撮[と]った sebelum こと menyampaikan bahwa kamu pernah memotret.",
+          "To say what you sometimes do at school events, use the dictionary form 撮[と]る. 撮[と]った before こと says that you have taken photos before."
+        ]
+      ]
+    ],
+    "contrast": {
+      "title": [
+        "Kadang memotret atau pernah memotret?",
+        "Do you sometimes take photos, or have you done it before?"
+      ],
+      "left": [
+        "学校[がっこう]の行事[ぎょうじ]で写真[しゃしん]を撮[と]ることがあります。",
+        [
+          "Saya kadang-kadang memotret di acara sekolah.",
+          "I sometimes take photos at school events."
+        ],
+        [
+          "G086 memakai 撮[と]る untuk menunjukkan apa yang terjadi pada sebagian acara sekolah.",
+          "G086 uses 撮[と]る to describe what happens at some school events."
+        ]
+      ],
+      "right": [
+        "学校[がっこう]の行事[ぎょうじ]で写真[しゃしん]を撮[と]ったことがあります。",
+        [
+          "Saya pernah memotret di acara sekolah.",
+          "I’ve taken photos at school events before."
+        ],
+        [
+          "G085 memakai 撮[と]った untuk menyatakan bahwa penutur punya pengalaman memotret di acara sekolah.",
+          "G085 uses 撮[と]った to say the speaker has experience taking photos at school events."
+        ]
+      ],
+      "takeaway": [
+        "Perhatikan bentuk sebelum こと. Bentuk kamus menjawab “Apa yang kadang kamu lakukan?” Bentuk た menjawab “Apa kamu pernah melakukannya?”",
+        "Look at the form before こと. The dictionary form answers “What do you sometimes do?” The た-form answers “Have you ever done it?”"
+      ]
+    },
+    "summary": [
+      [
+        "Pakai 〜ことがある untuk hal yang terjadi pada sebagian kesempatan.",
+        "Use 〜ことがある for something that happens on some occasions."
+      ],
+      [
+        "Pakai bentuk kamus atau bentuk ない sebelum こと. Untuk ragam sopan, akhiri dengan あります.",
+        "Use the dictionary form or the ない-form before こと. For polite speech, end with あります."
+      ],
+      [
+        "G086 menyampaikan apa yang kadang terjadi. G085 dengan bentuk た menyampaikan apa yang pernah terjadi sebagai pengalaman.",
+        "G086 describes what sometimes happens. G085 with the た-form describes what someone has experienced before."
+      ]
+    ],
+    "production": {
+      "prompt": [
+        "Tulis satu kalimat tentang hal yang kadang terjadi dalam situasi yang berulang.",
+        "Write one sentence about something that sometimes happens in a recurring situation."
+      ],
+      "sample": "雨[あめ]の日[ひ]は、バスで学校[がっこう]に行[い]くことがあります。",
+      "translation": [
+        "Kalau hujan, saya kadang naik bus ke sekolah.",
+        "On rainy days, I sometimes take the bus to school."
+      ],
+      "note": [
+        "Tandai situasi yang bisa berulang. Lingkari verba sebelum こと dan pastikan kamu memakai bentuk kamus atau ない sesuai maksudmu.",
+        "Mark the recurring situation. Circle the verb before こと and check that you used the dictionary form or the ない-form to match what you mean."
+      ]
+    }
+  },
+  "questions": [
+    {
+      "number": 1,
+      "skill": "form",
+      "correctOptionId": "d",
+      "prompt": [
+        "Saat menyiapkan pameran, kamu kadang mengangkut kardus. Pilih bentuk 運[はこ]ぶ yang menyatakan kegiatan sesekali sebelum ことがあります.",
+        "When setting up the exhibition, you sometimes carry boxes. Choose the form of 運[はこ]ぶ that expresses an occasional action before ことがあります."
+      ],
+      "stem": "展示会[てんじかい]の準備[じゅんび]で、段[だん]ボール箱[ばこ]を＿＿ことがあります。",
+      "choices": [
+        [
+          "運[はこ]びます",
+          [
+            "運[はこ]びます adalah bentuk sopan. Pada soal ini, あります sudah menandai ragam sopan di akhir.",
+            "運[はこ]びます is polite. In this sentence, あります already marks politeness at the end."
+          ]
+        ],
+        [
+          "運[はこ]んだ",
+          [
+            "運[はこ]んだことがあります menyampaikan bahwa kamu pernah mengangkut kardus. Soal meminta kegiatan yang kadang kamu lakukan.",
+            "運[はこ]んだことがあります says you have carried boxes before. The prompt asks about what you sometimes do."
+          ]
+        ],
+        [
+          "運[はこ]んで",
+          [
+            "運[はこ]んで adalah bentuk て. Untuk menyatakan bahwa kamu kadang mengangkut kardus, pakai bentuk kamus sebelum こと.",
+            "運[はこ]んで is the て-form. Use the dictionary form before こと to say you sometimes carry boxes."
+          ]
+        ],
+        [
+          "運[はこ]ぶ",
+          [
+            "運[はこ]ぶ adalah bentuk kamus. 運[はこ]ぶことがあります sesuai dengan keterangan bahwa kamu kadang mengangkut kardus.",
+            "運[はこ]ぶ is the dictionary form. 運[はこ]ぶことがあります fits the prompt because you sometimes carry boxes."
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 2,
+      "skill": "meaning",
+      "correctOptionId": "b",
+      "prompt": [
+        "Seseorang menjelaskan kebiasaannya saat persiapan pameran. Apa yang ia katakan tentang membaca surel pada hari-hari sibuk?",
+        "Someone describes their habits during exhibition prep. What do they say about reading email on busy days?"
+      ],
+      "stem": "準備[じゅんび]で忙[いそが]しい日[ひ]は、メールを読[よ]まないことがあります。",
+      "choices": [
+        [
+          "忙[いそが]しい日[ひ]は、メールを全然[ぜんぜん]読[よ]みません。",
+          [
+            "全然[ぜんぜん]読[よ]みません berarti sama sekali tidak membaca surel pada hari sibuk. ことがあります membatasi keadaan itu pada sebagian kesempatan.",
+            "全然[ぜんぜん]読[よ]みません means the speaker doesn’t read email at all on busy days. ことがあります limits that to some occasions."
+          ]
+        ],
+        [
+          "忙[いそが]しい日[ひ]は、メールを読[よ]まないときもあります。",
+          [
+            "読[よ]まないときもあります berarti ada kalanya penutur tidak membaca surel pada hari sibuk. Maknanya sama dengan 読[よ]まないことがあります pada soal.",
+            "読[よ]まないときもあります says there are busy days when the speaker doesn’t read email. It matches 読[よ]まないことがあります in the prompt."
+          ]
+        ],
+        [
+          "忙[いそが]しい日[ひ]も、必[かなら]ずメールを読[よ]みます。",
+          [
+            "必[かなら]ず berarti penutur selalu membaca surel. Kalimat soal menyebut adanya hari sibuk ketika ia tidak membacanya.",
+            "必[かなら]ず says the speaker always reads their email. The original sentence describes busy days when they skip it."
+          ]
+        ],
+        [
+          "忙[いそが]しい日[ひ]に、メールを読[よ]んだことがあります。",
+          [
+            "読[よ]んだことがあります melaporkan pengalaman membaca surel. 読[よ]まない pada soal menunjukkan bahwa penutur kadang melewatkannya.",
+            "読[よ]んだことがあります reports the experience of reading email. 読[よ]まない in the prompt shows the speaker sometimes skips it."
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 3,
+      "skill": "application",
+      "correctOptionId": "a",
+      "prompt": [
+        "Kamu beberapa kali bertugas di pameran. Temanmu bertanya apa yang kadang kamu lakukan saat bertugas. Pilih jawaban yang menyatakan bahwa kamu sesekali mencari foto bersama pengunjung.",
+        "You’ve worked several shifts at the exhibition. A friend asks what you sometimes do on shift. Choose the answer that says you sometimes look for photos with visitors."
+      ],
+      "stem": "",
+      "choices": [
+        [
+          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]すことがあります。",
+          [
+            "探[さが]すことがあります menyatakan bahwa kamu mencari foto bersama pengunjung pada sebagian giliran jaga.",
+            "探[さが]すことがあります says that you look for photos with visitors on some of your shifts."
+          ]
+        ],
+        [
+          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]したことがあります。",
+          [
+            "探[さが]したことがあります menjawab pertanyaan apakah kamu pernah mencari foto bersama pengunjung. Temanmu bertanya apa yang kadang kamu lakukan saat bertugas.",
+            "探[さが]したことがあります answers whether you’ve ever looked for photos with visitors. Your friend asks what you sometimes do on shift."
+          ]
+        ],
+        [
+          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]さないことがあります。",
+          [
+            "探[さが]さない menunjukkan bahwa kamu kadang tidak mencari foto bersama pengunjung. Soal meminta kegiatan yang kadang kamu lakukan.",
+            "探[さが]さない says there are times when you don’t look for photos with visitors. The prompt asks for something you sometimes do."
+          ]
+        ],
+        [
+          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]す予定[よてい]です。",
+          [
+            "探[さが]す予定[よてい]です menyampaikan rencana. Soal membahas kegiatan pada sebagian giliran jaga.",
+            "探[さが]す予定[よてい]です expresses a plan. The prompt is about what happens on some shifts."
+          ]
+        ]
+      ]
+    },
+    {
+      "number": 4,
+      "skill": "correction",
+      "correctOptionId": "c",
+      "prompt": [
+        "Perbaiki bagian dalam kurung agar kalimatnya tetap sopan dan berarti “Saya kadang mengambil foto untuk buletin.”",
+        "Correct the part in parentheses. Keep it polite and keep the meaning “I sometimes take photos for the newsletter.”"
+      ],
+      "stem": "会報[かいほう]のために写真[しゃしん]を（撮[と]りますことがあります）。",
+      "choices": [
+        [
+          "撮[と]ることがある",
+          [
+            "撮[と]ることがある menyampaikan makna sesekali dalam ragam biasa. Soal meminta ragam sopan, jadi gunakan あります di akhir.",
+            "撮[と]ることがある expresses occasional action in plain speech. The prompt asks for polite speech, so use あります at the end."
+          ]
+        ],
+        [
+          "撮[と]ったことがあります",
+          [
+            "撮[と]ったことがあります menyatakan pengalaman mengambil foto. Kata “kadang” pada soal memerlukan bentuk kamus 撮[と]る sebelum こと.",
+            "撮[と]ったことがあります reports the experience of taking photos. The word “sometimes” calls for the dictionary form 撮[と]る before こと."
+          ]
+        ],
+        [
+          "撮[と]ることがあります",
+          [
+            "撮[と]る tetap dalam bentuk kamus sebelum こと. あります membuat kalimat tentang kegiatan sesekali itu tetap sopan.",
+            "撮[と]る stays in dictionary form before こと. あります makes the sentence about an occasional action polite."
+          ]
+        ],
+        [
+          "撮[と]りますことがある",
+          [
+            "撮[と]ります menaruh bentuk sopan sebelum こと. Untuk ragam sopan pada pola ini, pakai 撮[と]る di depan dan あります di akhir.",
+            "撮[と]ります puts the polite form before こと. For polite speech with this pattern, use 撮[と]る before こと and あります at the end."
+          ]
+        ]
+      ]
+    }
+  ],
+  "timeAspect": {
+    "heading": [
+      "Tiga kali melihat foto lama",
+      "Three occasions when someone looks at old photos"
+    ],
+    "focus": 1,
+    "meaningExample": [
+      "昔[むかし]の写真[しゃしん]を見[み]ると、当時[とうじ]のことを思[おも]い出[だ]すことがあります。",
+      [
+        "Kalau melihat foto lama, saya kadang-kadang teringat masa itu.",
+        "When I look at old photos, I sometimes think back to those days."
+      ]
+    ],
+    "phases": [
+      [
+        "写真[しゃしん]を見[み]たが、特[とく]に何[なに]も思[おも]い出[だ]さなかった。",
+        [
+          "Kesempatan pertama",
+          "First occasion"
+        ],
+        [
+          "Ia melihat foto lama tanpa teringat kejadian tertentu.",
+          "They look at old photos without recalling a particular event."
+        ]
+      ],
+      [
+        "写真[しゃしん]を見[み]て、当時[とうじ]のことを思[おも]い出[だ]した。",
+        [
+          "Kesempatan kedua",
+          "Second occasion"
+        ],
+        [
+          "Kali ini, foto itu membuatnya teringat masa tersebut.",
+          "This time, a photo brings back memories of those days."
+        ]
+      ],
+      [
+        "別[べつ]の日[ひ]にも写真[しゃしん]を見[み]たが、何[なに]も思[おも]い出[だ]さなかった。",
+        [
+          "Kesempatan ketiga",
+          "Third occasion"
+        ],
+        [
+          "Pada hari lain, ia melihat foto lagi tanpa teringat kejadian tertentu.",
+          "On another day, they look at the photos again without recalling a particular event."
+        ]
+      ]
+    ],
+    "comparisonFocus": 0,
+    "comparison": [
+      [
+        [
+          "G086 · Kadang memotret",
+          "G086 · Sometimes takes photos"
+        ]
+      ],
+      [
+        [
+          "G085 · Pernah memotret",
+          "G085 · Has taken photos before"
+        ]
+      ]
+    ]
+  }
+};

@@ -1,80 +1,476 @@
 export default {
-  id: 'G024',
-  title: 'Menandai frekuensi dengan ～に',
-  heading: 'に membagi waktu: “seminggu tiga kali.”',
-  definition: 'Bahasa Indonesia memakai “seminggu tiga kali” tanpa partikel penghubung. Bahasa Jepang memakai に untuk membagi: periode (seminggu) ＋ に ＋ jumlah kejadian (tiga kali). に di sini bukan titik waktu (G014) — ia menandai “per” suatu periode.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'に (frekuensi)', description: 'Jumlah kejadian per periode.', ja: '週[しゅう]に3回[かい]泳[およ]ぎます。', translation: 'Berenang tiga kali seminggu.' },
-    { label: 'に (titik waktu)', description: 'Satu titik kejadian.', ja: '月曜日[げつようび]に泳[およ]ぎます。', translation: 'Berenang pada hari Senin. (G014)' }
-  ], note: 'Bentuknya sama-sama に, tetapi yang dihitung berbeda: frekuensi menghitung “berapa kali per periode”, titik waktu menandai “kapan”.' },
-  particlePages: {
-    formation: { heading: 'Periode, lalu に, lalu jumlahnya.', pattern: '期間[きかん] ＋ に ＋ 回数[かいすう] ＋ Vます', rows: [
-      { use: 'Seminggu', ja: '週[しゅう]に3回[かい]泳[およ]ぎます。', translation: 'Berenang tiga kali seminggu.' },
-      { use: 'Sebulan', ja: '月[つき]に2回[かい]映画[えいが]を見[み]ます。', translation: 'Menonton film dua kali sebulan.' },
-      { use: 'Setahun', ja: '年[とし]に1回[かい]日本[にほん]へ行[い]きます。', translation: 'Pergi ke Jepang sekali setahun.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan menaruh に setelah jumlahnya. 週[しゅう]3回[かい]に泳[およ]ぎます salah — に menempel pada periodenya (週[しゅう]), bukan pada jumlahnya. Dan jangan memakai で: 週[しゅう]で3回[かい] salah.', note: '回[かい] dibaca “kai” dan berarti “kali”. Pola ini hanya untuk kejadian yang berulang — bukan untuk satu kejadian.' },
-    examples: { heading: 'Tiga situasi frekuensi.',
-      sentence: { label: '1 · Kalimat tunggal — olahraga', ja: '週[しゅう]に3回[かい]泳[およ]ぎます。', translation: 'Saya berenang tiga kali seminggu.' },
-      dialogue: { label: '2 · Dialog — bertanya frekuensi', turns: [
-        { ja: 'A：週[しゅう]に何回[なんかい]泳[およ]ぎますか。', translation: 'Seminggu kamu berenang berapa kali?' },
-        { ja: 'B：3回[かい]泳[およ]ぎます。', translation: 'Saya berenang tiga kali.' }
-      ], note: 'Bertanya jumlah memakai 何回[なんかい] — “berapa kali”. Jawabannya cukup menyebut jumlahnya.' },
-      reading: { label: '3 · Bacaan singkat — tiga kebiasaan', ja: '週[しゅう]に3回[かい]泳[およ]ぎます。月[つき]に2回[かい]映画[えいが]を見[み]ます。年[とし]に1回[かい]日本[にほん]へ行[い]きます。', translation: 'Saya berenang tiga kali seminggu. Menonton film dua kali sebulan. Pergi ke Jepang sekali setahun. Tiga periode yang berbeda, polanya sama.' }
-    },
-    usage: { heading: 'Cara menyusunnya dalam 4 langkah.', steps: [
-      'Tentukan periodenya: 週[しゅう] (seminggu), 月[つき] (sebulan), 年[とし] (setahun).',
-      'Taruh に setelah periode itu.',
-      'Sebutkan jumlahnya dengan 回[かい]: 1回[かい], 2回[かい], 3回[かい].',
-      'Tutup dengan kata kerjanya. Tanpa jumlah, polanya tidak lengkap.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '週[しゅう]に3回[かい]泳[およ]ぎます。', description: 'Frekuensi: tiga kali per minggu — pakai に setelah periode.' },
-      { ja: '月曜日[げつようび]に泳[およ]ぎます。', description: 'Titik waktu: hari Senin — pakai に setelah hari (G014). Bentuknya sama, fungsinya beda.' }
-    ], note: 'Keduanya memakai に, tetapi yang dihitung berbeda: frekuensi menghitung pengulangan, titik waktu menandai kapan.' },
-    comparison: { heading: 'に frekuensi vs に titik waktu (G014).', leftLabel: 'に (frekuensi)', rightLabel: 'に (titik waktu)', rows: [
-      { aspect: 'Menempel ke', left: 'Periode (週[しゅう]・月[つき]・年[とし])', right: 'Titik (jam / hari / tanggal)' },
-      { aspect: 'Yang dihitung', left: 'Berapa kali per periode', right: 'Kapan kejadiannya' },
-      { aspect: 'Wajib ada', left: 'Jumlah dengan 回[かい]', right: 'Tidak perlu jumlah' },
-      { aspect: 'Contoh', left: '週[しゅう]に3回[かい]泳[およ]ぎます。', right: '月曜日[げつようび]に泳[およ]ぎます。' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '週[しゅう]3回[かい]に泳[およ]ぎます。', right: '週[しゅう]に3回[かい]泳[およ]ぎます。', reason: 'に menempel pada periodenya (週[しゅう]), bukan pada jumlahnya (3回[かい]).' },
-      { wrong: '週[しゅう]で3回[かい]泳[およ]ぎます。', right: '週[しゅう]に3回[かい]泳[およ]ぎます。', reason: 'Frekuensi memakai に, bukan で. で menandai tempat atau alat.' },
-      { wrong: '週[しゅう]に泳[およ]ぎます — untuk maksud “tiga kali seminggu”', right: '週[しゅう]に3回[かい]泳[およ]ぎます。', reason: 'Tanpa jumlah, kalimatnya hanya berarti “berenang dalam seminggu” — frekuensinya hilang.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'に frekuensi: periode ＋ に ＋ jumlah (回[かい]) ＋ kata kerja.',
-      'に menempel pada periode, bukan pada jumlah.',
-      'Jangan campur dengan に titik waktu (G014) — bentuk sama, fungsi beda.'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan kamu berenang tiga kali seminggu.' } }
+  "id": "G024",
+  "title": "Menyebut frekuensi per periode dengan ～に",
+  "heading": "に menghubungkan jumlah kejadian dengan periode acuannya.",
+  "definition": "Dua teman membicarakan kebiasaan belajar. Salah satunya ingin tahu berapa kali temannya belajar bahasa Jepang dalam seminggu. 一週間[いっしゅうかん] berarti “satu minggu” dan 三回[さんかい] berarti “tiga kali”.",
+  "meaningPage": {
+    "layout": "particles",
+    "examples": [
+      {
+        "label": "Menceritakan kebiasaan belajar",
+        "description": "Kamu menyebut berapa kali kamu belajar bahasa Jepang dalam satu minggu.",
+        "ja": "一週間[いっしゅうかん]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。",
+        "translation": "Saya belajar bahasa Jepang tiga kali seminggu."
+      }
+    ],
+    "note": "Baca periode dan jumlah kejadian bersama-sama untuk mengetahui frekuensinya."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “seminggu tiga kali” tanpa partikel: periode dan jumlahnya hanya berdampingan. Bahasa Jepang menyisipkan に di antara keduanya — dan に itu menempel pada periode, bukan pada jumlah. “Tiga kali” tanpa periode tidak membentuk frekuensi.',
-  meaning: 'Bayangkan satu minggu sebagai wadah. に membagi wadah itu: 週[しゅう]に3回[かい] berarti “di dalam satu minggu, tiga kali”. Jumlahnya (3回[かい]) mengisi wadah itu, dan kata kerjanya menyatakan apa yang diulang.\n\nKarena itu polanya selalu lengkap: periode ＋ に ＋ jumlah ＋ kata kerja. Menghilangkan jumlahnya — 週[しゅう]に泳[およ]ぎます — membuat kalimatnya kehilangan frekuensi: hanya “berenang dalam seminggu”, entah berapa kali.\n\nJangan campur に frekuensi dengan に titik waktu (G014). 月曜日[げつようび]に泳[およ]ぎます menandai kapan (hari Senin). 週[しゅう]に3回[かい]泳[およ]ぎます menghitung berapa kali per minggu. Kata yang ditempeli に yang membedakan: hari tertentu vs periode.',
-  visual: { kind: 'focus', caption: 'に membagi wadah waktu: satu minggu diisi tiga kali berenang.', items: [
-    { label: 'WADAH', form: '週[しゅう]に', description: 'periode yang dibagi — seminggu, sebulan, setahun' },
-    { label: 'ISINYA', form: '3回[かい]', description: 'jumlah kejadian di dalam periode itu' }
-  ] },
-  decisions: { steps: [
-    'Tentukan periodenya: 週[しゅう], 月[つき], atau 年[とし].',
-    'Taruh に setelah periode itu.',
-    'Sebutkan jumlahnya dengan 回[かい].',
-    'Periksa: kalau yang disebut hari tertentu (月曜日[げつようび]), itu titik waktu (G014), bukan frekuensi.'
-  ], borderline: { situation: 'Kamu berenang setiap hari Senin — satu kali dalam seminggu, selalu hari Senin.', choice: '月曜日[げつようび]に泳[およ]ぎます。', reason: 'Yang ditekankan harinya (titik waktu), bukan jumlah per periode. Kalau yang ditekankan jumlahnya — “seminggu sekali” — barulah 週[しゅう]に1回[かい]泳[およ]ぎます.' } },
-  comparison: { title: 'Frekuensi atau titik waktu', leftLabel: '週[しゅう]に3回[かい]泳[およ]ぎます。', rightLabel: '月曜日[げつようび]に泳[およ]ぎます。', rows: [
-    { aspect: 'Yang dihitung', left: 'Berapa kali per minggu.', right: 'Hari apa kejadiannya.' },
-    { aspect: 'に menempel ke', left: 'Periode (週[しゅう]).', right: 'Hari (月曜日[げつようび]).' },
-    { aspect: 'Wajib ada', left: 'Jumlah dengan 回[かい].', right: 'Tidak perlu jumlah.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan rutinitas olahragamu.', ja: '週[しゅう]に3回[かい]泳[およ]ぎます。', translation: 'Saya berenang tiga kali seminggu.', note: '週[しゅう]に periode; 3回[かい] jumlahnya.' },
-    { kind: 'dialogue', context: 'Teman menanyakan frekuensi kamu menonton film.', ja: 'A：月[つき]に何回[なんかい]映画[えいが]を見[み]ますか。\nB：2回[かい]見[み]ます。', translation: 'A: Sebulan kamu menonton film berapa kali?\nB: Saya menonton dua kali.', note: '何回[なんかい] menanyakan jumlah; jawabannya cukup menyebut jumlahnya.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kebiasaan dengan frekuensi berbeda.', ja: '週[しゅう]に3回[かい]泳[およ]ぎます。月[つき]に2回[かい]映画[えいが]を見[み]ます。年[とし]に1回[かい]日本[にほん]へ行[い]きます。', translation: 'Saya berenang tiga kali seminggu. Menonton film dua kali sebulan. Pergi ke Jepang sekali setahun.', note: 'Tiga periode — minggu, bulan, tahun — polanya sama.' }
+  "particlePages": {
+    "formation": {
+      "heading": "Letakkan に setelah periode, lalu sebut jumlah kejadiannya.",
+      "pattern": "[periode] ＋ に ＋ [jumlah kejadian] ＋ [objek] ＋ を ＋ [verba]",
+      "rows": [
+        {
+          "use": "Menonton berita sekali sehari",
+          "ja": "一日[いちにち]に一回[いっかい]ニュースを見[み]ます。",
+          "translation": "Saya menonton berita sekali sehari."
+        },
+        {
+          "use": "Belajar dua kali seminggu",
+          "ja": "一週間[いっしゅうかん]に二回[にかい]勉強[べんきょう]します。",
+          "translation": "Saya belajar dua kali seminggu."
+        }
+      ],
+      "explanation": "Pola intinya adalah periode ＋ に ＋ jumlah kejadian dengan 回[かい] ＋ verba kegiatan. Jika objek disebut, frasa berpartikel を dapat muncul sebelum verba.",
+      "note": "Ganti periode atau jumlah sesuai kebiasaan yang ingin disampaikan. に tetap mengikuti seluruh frasa periode, dan 回[かい] dipakai untuk menghitung berapa kali kegiatan dilakukan."
+    },
+    "examples": {
+      "heading": "Pasangkan periode dan jumlah dengan kegiatan yang tepat.",
+      "sentence": {
+        "label": "Menyebut frekuensi menonton berita",
+        "ja": "一日[いちにち]に二回[にかい]ニュースを見[み]ます。",
+        "translation": "Saya menonton berita dua kali sehari."
+      },
+      "dialogue": {
+        "label": "Menanyakan frekuensi membaca",
+        "turns": [
+          {
+            "ja": "A: 一週間[いっしゅうかん]に何回[なんかい]本[ほん]を読[よ]みますか。",
+            "translation": "A: Dalam seminggu, berapa kali kamu membaca buku?"
+          },
+          {
+            "ja": "B: 二回[にかい]です。",
+            "translation": "B: Dua kali."
+          }
+        ],
+        "note": "A sudah menyebut kegiatan dan periode satu minggu. B cukup menjawab dengan 二回[にかい]です karena kedua informasi itu sudah dipahami."
+      },
+      "reading": {
+        "label": "Membaca dua kebiasaan dalam satu catatan",
+        "ja": "一日[いちにち]に一回[いっかい]音楽[おんがく]を聞[き]きます。一週間[いっしゅうかん]に三回[さんかい]本[ほん]を読[よ]みます。",
+        "translation": "Saya mendengarkan musik sekali sehari. Saya membaca buku tiga kali seminggu."
+      }
+    },
+    "usage": {
+      "heading": "Sebut jumlahnya jika pendengar bertanya “berapa kali?”.",
+      "steps": [
+        "Tentukan kegiatan yang sedang dibicarakan dan periodenya, misalnya satu hari atau satu minggu. Letakkan に setelah seluruh frasa periode.",
+        "Sebut berapa kali kegiatan dilakukan dalam periode itu. Jika orang hanya ingin tahu apakah kegiatan dilakukan setiap hari, 毎日[まいにち] sudah bisa menjawab pertanyaannya."
+      ],
+      "borderlineTitle": "Setiap hari atau sekali sehari?",
+      "cases": [
+        {
+          "ja": "毎日[まいにち]ニュースを見[み]ます。",
+          "description": "Menunjukkan bahwa kebiasaan itu dilakukan setiap hari."
+        },
+        {
+          "ja": "一日[いちにち]に一回[いっかい]ニュースを見[み]ます。",
+          "description": "Menyebut jumlahnya, yaitu satu kali dalam sehari."
+        }
+      ],
+      "note": "Kedua kalimat dapat menggambarkan kebiasaan orang yang sama. 毎日[まいにち] cukup jika temanmu bertanya apakah kamu menonton berita setiap hari. Jika ia menanyakan jumlahnya dalam satu hari, 一日[いちにち]に一回[いっかい] menjawab langsung."
+    },
+    "comparison": {
+      "heading": "Jam belajar dan jumlah sesi menjawab pertanyaan yang berbeda.",
+      "leftLabel": "に untuk waktu kejadian",
+      "rightLabel": "に untuk frekuensi per periode",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "七時[しちじ]に日本語[にほんご]を勉強[べんきょう]します。",
+          "right": "一週間[いっしゅうかん]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Saya belajar bahasa Jepang pukul tujuh.",
+          "right": "Saya belajar bahasa Jepang tiga kali seminggu."
+        },
+        {
+          "aspect": "Pertanyaan yang dijawab",
+          "left": "Pukul berapa?",
+          "right": "Berapa kali dalam satu minggu?"
+        },
+        {
+          "aspect": "Peran frasa berpartikel に",
+          "left": "七時[しちじ]に menyebut jam kegiatan.",
+          "right": "一週間[いっしゅうかん]に menetapkan periode untuk jumlah 三回[さんかい]."
+        }
+      ],
+      "mistakesHeading": "Periksa posisi に.",
+      "mistakes": [
+        {
+          "label": "Perbaikan bentuk",
+          "kind": "form",
+          "context": "Kamu ingin mengatakan bahwa kamu membaca buku dua kali seminggu.",
+          "wrong": "に一週間[いっしゅうかん]二回[にかい]本[ほん]を読[よ]みます。",
+          "right": "一週間[いっしゅうかん]に二回[にかい]本[ほん]を読[よ]みます。",
+          "reason": "に mengikuti 一週間[いっしゅうかん], periode yang menjadi acuan. 二回[にかい] memberi tahu berapa kali kamu membaca buku dalam minggu itu."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu.",
+      "intro": "Untuk setiap kegiatan, cari periodenya dan berapa kali kegiatan itu dilakukan."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat.",
+      "points": [
+        "Letakkan に setelah seluruh frasa periode. Jumlah dengan 回[かい] menunjukkan berapa kali kegiatan dilakukan dalam periode itu.",
+        "Saat ada beberapa kegiatan, baca periode dan jumlah bersama kegiatan yang diterangkannya.",
+        "Letakkan に setelah seluruh frasa periode seperti 一週間[いっしゅうかん]. Sebutkan jumlah kejadian dengan 回[かい], seperti 一週間[いっしゅうかん]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。"
+      ],
+      "production": {
+        "heading": "Ceritakan kebiasaanmu berolahraga.",
+        "prompt": "Seorang teman ingin tahu frekuensi olahragamu. Kamu berolahraga dua kali seminggu. Tulis satu kalimat sopan yang menyebut periode, に, jumlah dengan 回[かい], dan kegiatanmu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "一週間[いっしゅうかん]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。",
+          "translation": "Saya belajar bahasa Jepang tiga kali seminggu."
+        },
+        "explanation": "一週間[いっしゅうかん] adalah periode satu minggu. に menandai periode acuan, lalu 三回[さんかい] menyebut tiga kali. Kegiatan yang diulang adalah 日本語[にほんご]を勉強[べんきょう]します, “belajar bahasa Jepang”.",
+        "conclusion": "Temanmu kini tahu berapa kali kamu belajar dalam satu minggu.",
+        "note": {
+          "heading": "Frekuensi memberi jumlah kejadian.",
+          "body": "Untuk membuat jadwal belajarmu, temanmu masih perlu bertanya pada hari apa, pukul berapa, dan berapa lama setiap sesi berlangsung."
+        },
+        "contrast": {
+          "heading": "Saat yang ditanyakan adalah jam belajar",
+          "body": "Jika yang ditanya “Pukul berapa kamu belajar?”, 七時[しちじ]に memberi jawaban “pukul tujuh”. Untuk menjawab “Berapa kali seminggu?”, gunakan periode bersama jumlah kejadiannya."
+        }
+      },
+      "formation": {
+        "intro": "Susun periode dan jumlah terlebih dahulu, lalu tambahkan kegiatan yang dihitung.",
+        "parts": [
+          {
+            "form": "Periode",
+            "label": "Jangka waktu yang menjadi acuan"
+          },
+          {
+            "form": "に",
+            "label": "Penanda periode acuan"
+          },
+          {
+            "form": "Jumlah kejadian",
+            "label": "Berapa kali kegiatan dilakukan"
+          },
+          {
+            "form": "Objek",
+            "label": "Hal yang dipelajari dalam contoh ini"
+          },
+          {
+            "form": "を",
+            "label": "Penanda objek"
+          },
+          {
+            "form": "Verba",
+            "label": "Kegiatan dalam bentuk sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "一週間[いっしゅうかん]",
+            "に",
+            "三回[さんかい]",
+            "日本語[にほんご]",
+            "を",
+            "勉強[べんきょう]します。"
+          ],
+          "translation": "Saya belajar bahasa Jepang tiga kali seminggu."
+        },
+        "rowsHeading": "Frekuensi dalam satu hari atau satu minggu.",
+        "headers": {
+          "type": "Kegiatan dan frekuensi",
+          "example": "Kalimat",
+          "translation": "Arti"
+        },
+        "typeNote": "一日[いちにち] berarti “satu hari” dan 一週間[いっしゅうかん] berarti “satu minggu”. 回[かい] menghitung kejadian. 一回[いっかい] berarti “sekali”, 二回[にかい] berarti “dua kali”, 三回[さんかい] berarti “tiga kali”, dan 何回[なんかい] berarti “berapa kali”.",
+        "questionHeading": "Menjawab jumlah ketika periodenya sudah disebut.",
+        "questionContext": "Temanmu menanyakan berapa kali kamu belajar bahasa Jepang dalam seminggu.",
+        "turns": [
+          {
+            "label": "Pertanyaan",
+            "ja": "一週間[いっしゅうかん]に何回[なんかい]日本語[にほんご]を勉強[べんきょう]しますか。",
+            "translation": "Dalam seminggu, berapa kali kamu belajar bahasa Jepang?"
+          },
+          {
+            "label": "Jawaban",
+            "ja": "三回[さんかい]です。",
+            "translation": "Tiga kali."
+          }
+        ],
+        "answerNote": "Pertanyaannya sudah menetapkan periode satu minggu dan kegiatan belajar bahasa Jepang. Jawaban singkat cukup menyebut jumlahnya.",
+        "noteHeading": "Ganti periode atau jumlah sesuai kebiasaan."
+      },
+      "examples": {
+        "intro": "Perhatikan kapan frekuensi disebut lengkap dan kapan cukup menyebut jumlah.",
+        "sentenceContext": "Kamu bercerita tentang kebiasaan menonton berita. ニュース berarti “berita” dan 見[み]ます berarti “menonton” di sini.",
+        "dialogueContext": "Dua teman berbicara tentang kebiasaan membaca. 一週間[いっしゅうかん] berarti “satu minggu” dan 本[ほん]を読[よ]みます berarti “membaca buku”.",
+        "readingContext": "Seorang pelajar menulis dua kebiasaan dalam jurnalnya. Dalam catatan ini, 一日[いちにち] berarti “satu hari” dan 一週間[いっしゅうかん] berarti “satu minggu”.",
+        "sentenceNote": "一日[いちにち]に menetapkan satu hari sebagai acuan. 二回[にかい] berarti ada dua kali kegiatan menonton berita dalam sehari.",
+        "readingNote": "Pasangkan 一日[いちにち]に一回[いっかい] dengan 音楽[おんがく]を聞[き]きます, “mendengarkan musik”. Pasangkan 一週間[いっしゅうかん]に三回[さんかい] dengan 本[ほん]を読[よ]みます, “membaca buku”."
+      },
+      "usage": {
+        "intro": "Sebelum menjawab, periksa apakah temanmu menanyakan kebiasaan yang dilakukan setiap hari atau jumlahnya dalam satu hari.",
+        "titles": [
+          "Kegiatan dan periode apa yang dibicarakan?",
+          "Berapa kali kegiatan itu dilakukan?"
+        ],
+        "examplesHeading": "Dua jawaban tentang kebiasaan menonton berita.",
+        "context": "Kamu menonton berita sekali sehari. Seorang teman bertanya tentang kebiasaanmu, lalu ingin tahu jumlahnya.",
+        "examples": [
+          {
+            "label": "Kebiasaan setiap hari",
+            "ja": "毎日[まいにち]ニュースを見[み]ます。",
+            "translation": "Saya menonton berita setiap hari."
+          },
+          {
+            "label": "Jumlah dalam satu hari",
+            "ja": "一日[いちにち]に一回[いっかい]ニュースを見[み]ます。",
+            "translation": "Saya menonton berita sekali sehari."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kedua kalimat membicarakan kegiatan belajar bahasa Jepang. Baca frasa berpartikel に bersama informasi yang mengikutinya."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G024-Q4",
+            "heading": "Menceritakan jadwal belajar"
+          },
+          {
+            "questionId": "G024-Q5",
+            "heading": "Membaca catatan rutinitas"
+          },
+          {
+            "questionId": "G024-Q6",
+            "heading": "Memperbaiki posisi partikel"
+          },
+          {
+            "questionId": "G024-Q7",
+            "heading": "Mencocokkan dua kebiasaan"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "一週間[いっしゅうかん]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。",
+          "translation": "Saya belajar bahasa Jepang tiga kali seminggu."
+        },
+        "given": [
+          {
+            "ja": "一週間[いっしゅうかん]",
+            "translation": "satu minggu"
+          },
+          {
+            "ja": "二回[にかい]",
+            "translation": "dua kali"
+          },
+          {
+            "ja": "運動[うんどう]します",
+            "translation": "berolahraga"
+          }
+        ],
+        "rubric": [
+          "Frasa periode menyebut satu minggu dan langsung diikuti に.",
+          "Jumlah kejadian ditulis sebagai 二回[にかい], dua kali dalam periode tersebut.",
+          "Kalimat menyatakan kegiatan berolahraga dalam bentuk sopan."
+        ],
+        "writingHint": "Tulis satu kalimat tentang frekuensi olahragamu."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “tiga kali seminggu” menyebut jumlah lebih dulu. Pada contoh Jepang ini, 一週間[いっしゅうかん]に menyebut periode lebih dulu, lalu 三回[さんかい] menyebut jumlahnya.",
+  "meaning": "Dua teman membicarakan kebiasaan belajar. Salah satunya menyebut bahwa ia belajar bahasa Jepang tiga kali seminggu.\n\n一週間[いっしゅうかん] adalah periode satu minggu. に menandai periode itu, dan 三回[さんかい] memberi tahu jumlah kejadian. 日本語[にほんご]を勉強[べんきょう]します menyebut kegiatan yang diulang. Hari, jam, dan lama tiap sesi perlu diketahui dari keterangan lain.",
+  "visual": {
+    "kind": "focus",
+    "caption": "Periode dan jumlah menjelaskan seberapa sering kegiatan dilakukan.",
+    "items": [
+      {
+        "label": "Periode",
+        "form": "一週間[いっしゅうかん]",
+        "description": "Satu minggu sebagai acuan penghitungan."
+      },
+      {
+        "label": "Penanda periode",
+        "form": "に",
+        "description": "Menghubungkan satu minggu dengan jumlah yang disebut sesudahnya."
+      },
+      {
+        "label": "Jumlah kejadian",
+        "form": "三回[さんかい]",
+        "description": "Kegiatan dilakukan tiga kali dalam periode itu."
+      },
+      {
+        "label": "Kegiatan",
+        "form": "日本語[にほんご]を勉強[べんきょう]します。",
+        "description": "Belajar bahasa Jepang dalam bentuk sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan kegiatan yang sedang dibicarakan dan periodenya, misalnya satu hari atau satu minggu. Letakkan に setelah seluruh frasa periode.",
+      "Sebut berapa kali kegiatan dilakukan dalam periode itu. Jika orang hanya ingin tahu apakah kegiatan dilakukan setiap hari, 毎日[まいにち] sudah bisa menjawab pertanyaannya."
+    ],
+    "borderline": {
+      "situation": "Kamu menonton berita sekali sehari. Seorang teman bertanya tentang kebiasaanmu, lalu ingin tahu jumlahnya.",
+      "choice": "一日[いちにち]に一回[いっかい]ニュースを見[み]ます。",
+      "reason": "Kedua kalimat dapat menggambarkan kebiasaan orang yang sama. 毎日[まいにち] cukup jika temanmu bertanya apakah kamu menonton berita setiap hari. Jika ia menanyakan jumlahnya dalam satu hari, 一日[いちにち]に一回[いっかい] menjawab langsung."
+    }
+  },
+  "comparison": {
+    "title": "Jam belajar dan jumlah sesi menjawab pertanyaan yang berbeda.",
+    "leftLabel": "に untuk waktu kejadian",
+    "rightLabel": "に untuk frekuensi per periode",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "七時[しちじ]に日本語[にほんご]を勉強[べんきょう]します。",
+        "right": "一週間[いっしゅうかん]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Saya belajar bahasa Jepang pukul tujuh.",
+        "right": "Saya belajar bahasa Jepang tiga kali seminggu."
+      },
+      {
+        "aspect": "Pertanyaan yang dijawab",
+        "left": "Pukul berapa?",
+        "right": "Berapa kali dalam satu minggu?"
+      },
+      {
+        "aspect": "Peran frasa berpartikel に",
+        "left": "七時[しちじ]に menyebut jam kegiatan.",
+        "right": "一週間[いっしゅうかん]に menetapkan periode untuk jumlah 三回[さんかい]."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu bercerita tentang kebiasaan menonton berita. ニュース berarti “berita” dan 見[み]ます berarti “menonton” di sini.",
+      "ja": "一日[いちにち]に二回[にかい]ニュースを見[み]ます。",
+      "translation": "Saya menonton berita dua kali sehari.",
+      "note": "一日[いちにち]に menetapkan satu hari sebagai acuan. 二回[にかい] berarti ada dua kali kegiatan menonton berita dalam sehari."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua teman berbicara tentang kebiasaan membaca. 一週間[いっしゅうかん] berarti “satu minggu” dan 本[ほん]を読[よ]みます berarti “membaca buku”.",
+      "ja": "A: 一週間[いっしゅうかん]に何回[なんかい]本[ほん]を読[よ]みますか。\nB: 二回[にかい]です。",
+      "translation": "A: Dalam seminggu, berapa kali kamu membaca buku?\nB: Dua kali.",
+      "note": "A sudah menyebut kegiatan dan periode satu minggu. B cukup menjawab dengan 二回[にかい]です karena kedua informasi itu sudah dipahami."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang pelajar menulis dua kebiasaan dalam jurnalnya. Dalam catatan ini, 一日[いちにち] berarti “satu hari” dan 一週間[いっしゅうかん] berarti “satu minggu”.",
+      "ja": "一日[いちにち]に一回[いっかい]音楽[おんがく]を聞[き]きます。一週間[いっしゅうかん]に三回[さんかい]本[ほん]を読[よ]みます。",
+      "translation": "Saya mendengarkan musik sekali sehari. Saya membaca buku tiga kali seminggu.",
+      "note": "Pasangkan 一日[いちにち]に一回[いっかい] dengan 音楽[おんがく]を聞[き]きます, “mendengarkan musik”. Pasangkan 一週間[いっしゅうかん]に三回[さんかい] dengan 本[ほん]を読[よ]みます, “membaca buku”."
+    }
   ],
-  production: { prompt: 'Katakan kamu berenang tiga kali seminggu.', given: ['週[しゅう] — seminggu', '3回[かい] — tiga kali', '泳[およ]ぎます — berenang'], rubric: ['に menempel pada periode 週[しゅう].', 'Jumlah 3回[かい] disebut sebelum kata kerja.', 'Kalimat memakai ます sebagai penutup.'], sample: '週[しゅう]に3回[かい]泳[およ]ぎます。', translation: 'Saya berenang tiga kali seminggu.', note: 'Jangan menaruh に setelah 3回[かい] — に menempel pada periodenya.' },
-  questions: [
-    { prompt: 'Kamu berenang tiga kali seminggu. Lengkapi kalimatmu.', stem: '週[しゅう]＿＿3回[かい]泳[およ]ぎます。', options: ['で', 'を', 'に', 'へ'], answer: 2, feedback: ['で menandai tempat atau alat, bukan periode.', 'を menandai objek; periode bukan objek.', 'Tepat. に menempel pada periode 週[しゅう] dan membagi frekuensinya.', 'へ menandai arah perpindahan, bukan periode.'] },
-    { prompt: 'Apa perbedaan utama kedua kalimat berikut?', stem: '週[しゅう]に3回[かい]泳[およ]ぎます。／ 月曜日[げつようび]に泳[およ]ぎます。', options: ['Kalimat pertama salah tata bahasa.', 'Kalimat pertama menghitung frekuensi, kalimat kedua menandai hari.', 'Kalimat kedua berarti tiga kali seminggu.', 'Kedua kalimat berarti hal yang sama.'], answer: 1, feedback: ['Kalimat pertama gramatikal.', 'Tepat. Frekuensi vs titik waktu — bentuk に-nya sama, fungsinya beda.', 'Kalimat kedua tidak menyebut jumlah.', 'Yang satu menghitung, yang satu menandai hari.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '週[しゅう]3回[かい]に泳[およ]ぎます。', options: ['週[しゅう]に3回[かい]泳[およ]ぎます。', '週[しゅう]で3回[かい]泳[およ]ぎます。', '週[しゅう]を3回[かい]泳[およ]ぎます。', '週[しゅう]へ3回[かい]泳[およ]ぎます。'], answer: 0, feedback: ['Tepat. に menempel pada periode 週[しゅう], bukan pada jumlah.', 'で tidak menandai periode frekuensi.', 'を menandai objek; periode bukan objek.', 'へ menandai arah perpindahan.'] },
-    { prompt: 'Lihat jadwal Ani: ia menonton film dua kali sebulan. Pilih kalimat yang sesuai.', stem: '', options: ['アニさんは月[つき]に2回[かい]映画[えいが]を見[み]ます。', 'アニさんは月[つき]2回[かい]に映画[えいが]を見[み]ます。', 'アニさんは月曜日[げつようび]に2回[かい]映画[えいが]を見[み]ます。', 'アニさんは月[つき]で2回[かい]映画[えいが]を見[み]ます。'], answer: 0, feedback: ['Tepat. Periode 月[つき] ＋ に ＋ jumlah 2回[かい].', 'に salah tempat: ia menempel pada periode, bukan jumlah.', '月曜日[げつようび] adalah hari tertentu — itu titik waktu (G014), bukan frekuensi sebulan.', 'で tidak menandai periode frekuensi.'] }
+  "production": {
+    "prompt": "Seorang teman ingin tahu frekuensi olahragamu. Kamu berolahraga dua kali seminggu. Tulis satu kalimat sopan yang menyebut periode, に, jumlah dengan 回[かい], dan kegiatanmu.",
+    "given": [
+      "一週間[いっしゅうかん] — satu minggu",
+      "二回[にかい] — dua kali",
+      "運動[うんどう]します — berolahraga"
+    ],
+    "rubric": [
+      "Frasa periode menyebut satu minggu dan langsung diikuti に.",
+      "Jumlah kejadian ditulis sebagai 二回[にかい], dua kali dalam periode tersebut.",
+      "Kalimat menyatakan kegiatan berolahraga dalam bentuk sopan."
+    ],
+    "sample": "一週間[いっしゅうかん]に二回[にかい]運動[うんどう]します。",
+    "translation": "Saya berolahraga dua kali seminggu.",
+    "note": "一週間[いっしゅうかん]に menetapkan periode satu minggu, sedangkan 二回[にかい] menghitung berapa kali kamu berolahraga."
+  },
+  "questions": [
+    {
+      "prompt": "Seorang teman bertanya berapa kali kamu belajar bahasa Jepang dalam seminggu. Kamu belajar tiga kali seminggu. Pilih jawaban yang menyebut periode dan jumlahnya.",
+      "stem": "",
+      "options": [
+        "一週間[いっしゅうかん]に二回[にかい]日本語[にほんご]を勉強[べんきょう]します。",
+        "七時[しちじ]に日本語[にほんご]を勉強[べんきょう]します。",
+        "一週間[いっしゅうかん]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。",
+        "一日[いちにち]に三回[さんかい]日本語[にほんご]を勉強[べんきょう]します。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Periodenya sudah tepat. 二回[にかい] berarti dua kali, sedangkan kebiasaan yang ingin kamu sampaikan adalah tiga kali.",
+        "七時[しちじ]に menyebut jam belajar. Pertanyaannya meminta periode dan jumlah sesi.",
+        "Tepat. 一週間[いっしゅうかん]に menyebut periode satu minggu dan 三回[さんかい] menyebut tiga kali.",
+        "Jumlahnya sudah tepat. 一日[いちにち]に berarti periode satu hari, sehingga kalimat ini menyatakan tiga kali sehari."
+      ]
+    },
+    {
+      "prompt": "Emi menulis kebiasaan menonton beritanya. Periode dan jumlah kejadian apa yang disebut dalam catatan ini?",
+      "stem": "一日[いちにち]に二回[にかい]ニュースを見[み]ます。",
+      "options": [
+        "Satu hari, dua kali.",
+        "Satu minggu, dua kali.",
+        "Satu hari, satu kali.",
+        "Dua hari, satu kali."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 一日[いちにち] memberi periode satu hari. 二回[にかい] menyebut dua kali menonton dalam satu hari.",
+        "Jumlahnya benar. 一日[いちにち] berarti satu hari, sedangkan satu minggu adalah 一週間[いっしゅうかん].",
+        "Periodenya benar. 二回[にかい] menyebut dua kali. Sekali ditulis 一回[いっかい].",
+        "一日[いちにち] menyebut satu hari. Angka dua pada 二回[にかい] menghitung kejadian menonton."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin mengatakan “Saya mendengarkan musik sekali sehari.” Pilih revisi yang memperbaiki posisi に dan mempertahankan kegiatan serta frekuensinya.",
+      "stem": "に一日[いちにち]一回[いっかい]音楽[おんがく]を聞[き]きます。",
+      "options": [
+        "一日[いちにち]に二回[にかい]音楽[おんがく]を聞[き]きます。",
+        "一日[いちにち]に一回[いっかい]音楽[おんがく]を聞[き]きます。",
+        "一週間[いっしゅうかん]に一回[いっかい]音楽[おんがく]を聞[き]きます。",
+        "一日[いちにち]に一回[いっかい]ラジオを聞[き]きます。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Posisi に sudah tepat. 二回[にかい] mengubah frekuensinya menjadi dua kali sehari.",
+        "Tepat. に mengikuti 一日[いちにち], lalu 一回[いっかい] menyatakan satu kali mendengarkan musik dalam periode itu.",
+        "Posisi に sudah tepat. 一週間[いっしゅうかん] mengubah periodenya menjadi satu minggu.",
+        "Frekuensinya benar. ラジオ adalah radio, sementara yang ingin kamu sebut adalah 音楽[おんがく], “musik”."
+      ]
+    },
+    {
+      "prompt": "Catatan Nao menyebut dua kebiasaan. Ia membaca buku dua kali seminggu dan menonton berita sekali sehari. Pilih kalimat yang menyatakan frekuensi membaca buku dengan tepat.",
+      "stem": "",
+      "options": [
+        "一日[いちにち]に一回[いっかい]ニュースを見[み]ます。",
+        "一日[いちにち]に二回[にかい]本[ほん]を読[よ]みます。",
+        "一週間[いっしゅうかん]に一回[いっかい]本[ほん]を読[よ]みます。",
+        "一週間[いっしゅうかん]に二回[にかい]本[ほん]を読[よ]みます。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Kalimat ini sesuai dengan kebiasaan Nao menonton berita. Yang ditanyakan adalah kebiasaan membaca buku.",
+        "Kalimat ini menyebut membaca buku dua kali. 一日[いちにち]に memberi periode sehari, sedangkan catatan Nao menghitung kegiatan membaca per minggu.",
+        "Kegiatan dan periodenya benar. 一回[いっかい] berarti sekali, sementara Nao membaca dua kali dalam seminggu.",
+        "Tepat. 本[ほん]を読[よ]みます menyebut kegiatan membaca buku. 一週間[いっしゅうかん]に二回[にかい] memberi frekuensi dua kali seminggu."
+      ]
+    }
   ],
-  summary: ['に frekuensi: periode ＋ に ＋ jumlah (回[かい]) ＋ kata kerja.', 'に menempel pada periode, bukan pada jumlah.', 'Jangan campur dengan に titik waktu (G014) — bentuk sama, fungsi beda.']
+  "summary": [
+    "Letakkan に setelah seluruh frasa periode. Jumlah dengan 回[かい] menunjukkan berapa kali kegiatan dilakukan dalam periode itu.",
+    "Saat ada beberapa kegiatan, baca periode dan jumlah bersama kegiatan yang diterangkannya."
+  ]
 };

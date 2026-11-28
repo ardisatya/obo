@@ -10,7 +10,7 @@ export function migrateDatabase(db:Database.Database){
  try{db.transaction(()=>{
   if(version<2)db.exec(version2);
   if(version<3)db.exec(version3);
-  db.exec(`CREATE TABLE vocabulary_cards_next(
+  if(version<4)db.exec(`CREATE TABLE vocabulary_cards_next(
    id TEXT PRIMARY KEY,deckId TEXT NOT NULL REFERENCES vocabulary_decks(id) ON DELETE CASCADE,
    term TEXT NOT NULL,reading TEXT NOT NULL,termKey TEXT NOT NULL,readingKey TEXT NOT NULL,
    meaning TEXT NOT NULL,dictionary TEXT NOT NULL,suspended INTEGER NOT NULL DEFAULT 0,
@@ -28,6 +28,97 @@ export function migrateDatabase(db:Database.Database){
    CREATE TABLE learn_track_answers(submissionId TEXT PRIMARY KEY,sessionId TEXT NOT NULL REFERENCES learn_track_sessions(id),questionId TEXT NOT NULL,optionId TEXT NOT NULL,correct INTEGER NOT NULL,createdAt TEXT NOT NULL,UNIQUE(sessionId,questionId));
    CREATE TABLE learn_track_positions(courseId TEXT NOT NULL,track TEXT NOT NULL,position TEXT NOT NULL,PRIMARY KEY(courseId,track));
    PRAGMA user_version=4;`);
+  if(version<5)db.exec(`CREATE TABLE learn_grammar_explanations(
+   courseId TEXT NOT NULL,objectiveId TEXT NOT NULL,language TEXT NOT NULL,
+   content TEXT NOT NULL,model TEXT NOT NULL,createdAt TEXT NOT NULL,contextHash TEXT NOT NULL,
+   PRIMARY KEY(courseId,objectiveId,language));
+   PRAGMA user_version=5;`);
+  if(version<6)db.exec(`CREATE TABLE speaking_sessions(
+   id TEXT PRIMARY KEY,
+   stage TEXT NOT NULL CHECK(stage IN ('guided','semi','freetalk')),
+   scenarioId TEXT NOT NULL,
+   level TEXT NOT NULL,
+   register TEXT NOT NULL CHECK(register IN ('polite','casual','keigo')),
+   title TEXT NOT NULL,
+   contextJson TEXT NOT NULL,
+   status TEXT NOT NULL CHECK(status IN ('active','reviewed')),
+   round INTEGER NOT NULL DEFAULT 1,
+   parentSessionId TEXT REFERENCES speaking_sessions(id) ON DELETE SET NULL,
+   audioFirst INTEGER NOT NULL DEFAULT 0,
+   hintsUsed INTEGER NOT NULL DEFAULT 0,
+   translationsPeeked INTEGER NOT NULL DEFAULT 0,
+   textPeeked INTEGER NOT NULL DEFAULT 0,
+   createdAt TEXT NOT NULL,
+   updatedAt TEXT NOT NULL,
+   completedAt TEXT);
+   CREATE INDEX speaking_sessions_scenario ON speaking_sessions(scenarioId,createdAt DESC);
+   CREATE TABLE speaking_turns(
+   id TEXT PRIMARY KEY,
+   sessionId TEXT NOT NULL REFERENCES speaking_sessions(id) ON DELETE CASCADE,
+   position INTEGER NOT NULL,
+   sender TEXT NOT NULL CHECK(sender IN ('partner','user')),
+   text TEXT NOT NULL,
+   reading TEXT NOT NULL,
+   translation TEXT NOT NULL DEFAULT '',
+   inputMode TEXT NOT NULL CHECK(inputMode IN ('voice','text','system')),
+   usedTargetsJson TEXT NOT NULL DEFAULT '[]',
+   createdAt TEXT NOT NULL);
+   CREATE INDEX speaking_turns_session ON speaking_turns(sessionId,position);
+   CREATE TABLE speaking_reviews(
+   sessionId TEXT PRIMARY KEY REFERENCES speaking_sessions(id) ON DELETE CASCADE,
+   model TEXT NOT NULL,
+   language TEXT NOT NULL,
+   canDoSummaryJson TEXT NOT NULL,
+   itemsJson TEXT NOT NULL,
+   recurringNotesJson TEXT NOT NULL DEFAULT '[]',
+   createdAt TEXT NOT NULL);
+   CREATE TABLE speaking_progress(
+   scenarioId TEXT PRIMARY KEY,
+   attempts INTEGER NOT NULL DEFAULT 0,
+   bestIndependent INTEGER NOT NULL DEFAULT 0,
+   lastCompletedAt TEXT,
+   lastSessionId TEXT REFERENCES speaking_sessions(id) ON DELETE SET NULL);
+   PRAGMA user_version=6;`);
+  if(version<7)db.exec(`ALTER TABLE learn_answers ADD COLUMN response TEXT;
+   PRAGMA user_version=7;`);
+  if(version<8)db.exec(`CREATE TABLE reading_sessions(
+   id TEXT PRIMARY KEY,
+   courseId TEXT NOT NULL,
+   passageId TEXT NOT NULL,
+   mode TEXT NOT NULL CHECK(mode IN ('practice','exam')),
+   contentVersion TEXT NOT NULL,
+   snapshot TEXT NOT NULL,
+   createdAt TEXT NOT NULL,
+   completedAt TEXT);
+   CREATE INDEX reading_sessions_passage ON reading_sessions(courseId,passageId,createdAt);
+   CREATE TABLE reading_answers(
+   submissionId TEXT PRIMARY KEY,
+   sessionId TEXT NOT NULL REFERENCES reading_sessions(id) ON DELETE CASCADE,
+   questionId TEXT NOT NULL,
+   optionId TEXT NOT NULL,
+   correct INTEGER NOT NULL,
+   createdAt TEXT NOT NULL,
+   UNIQUE(sessionId,questionId));
+   PRAGMA user_version=8;`);
+  if(version<9)db.exec(`CREATE TABLE listening_sessions(
+   id TEXT PRIMARY KEY,
+   courseId TEXT NOT NULL,
+   setId TEXT NOT NULL,
+   mode TEXT NOT NULL CHECK(mode IN ('practice','exam')),
+   contentVersion TEXT NOT NULL,
+   snapshot TEXT NOT NULL,
+   createdAt TEXT NOT NULL,
+   completedAt TEXT);
+   CREATE INDEX listening_sessions_set ON listening_sessions(courseId,setId,createdAt);
+   CREATE TABLE listening_answers(
+   submissionId TEXT PRIMARY KEY,
+   sessionId TEXT NOT NULL REFERENCES listening_sessions(id) ON DELETE CASCADE,
+   questionId TEXT NOT NULL,
+   optionId TEXT NOT NULL,
+   correct INTEGER NOT NULL,
+   createdAt TEXT NOT NULL,
+   UNIQUE(sessionId,questionId));
+   PRAGMA user_version=9;`);
   if((db.pragma('foreign_key_check') as unknown[]).length)throw Error('Migrasi gagal memvalidasi relasi data.');
  })();}finally{db.pragma('foreign_keys=ON');}
 }

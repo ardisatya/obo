@@ -1,80 +1,475 @@
 export default {
-  id: 'G017',
-  title: 'Menyatakan rentang waktu dengan ～から～まで',
-  heading: 'から … まで: satu gerbang buka, satu gerbang tutup.',
-  definition: 'Bahasa Indonesia memakai “dari ... sampai ...”. Bahasa Jepang memakai pasangan yang sama: から membuka rentang, まで menutupnya. Bab ini menggabungkan G015 dan G016 menjadi satu konstruksi utuh — rentang waktu yang lengkap dengan awal dan akhir.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'から … まで', description: 'Rentang lengkap: awal dan akhir.', ja: '授業[じゅぎょう]は9時[じ]から12時[じ]までです。', translation: 'Pelajaran dari pukul 9 sampai pukul 12.' },
-    { label: 'から saja', description: 'Awal saja, ujungnya tidak disebut.', ja: '授業[じゅぎょう]は9時[じ]からです。', translation: 'Pelajaran dari pukul 9. (G015)' }
-  ], note: 'から … まで adalah satu konstruksi: dua partikel, satu rentang. Jangan menukar urutannya — awal selalu から, akhir selalu まで.' },
-  particlePages: {
-    formation: { heading: 'Awal dengan から, akhir dengan まで.', pattern: 'Waktu1 ＋ から ＋ Waktu2 ＋ まで', rows: [
-      { use: 'Jam', ja: '9時[じ]から12時[じ]までです。', translation: 'Dari pukul 9 sampai pukul 12.' },
-      { use: 'Hari', ja: '月曜日[げつようび]から金曜日[きんようび]までです。', translation: 'Dari hari Senin sampai hari Jumat.' },
-      { use: 'Tanggal', ja: '3日[にち]から5日[にち]までです。', translation: 'Dari tanggal 3 sampai tanggal 5.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan menukar urutan — 12時[じ]まで9時[じ]から salah. Jangan juga memakai から … から atau まで … まで. Dan jangan mencampur waktu dengan tempat dalam satu rentang: 9時[じ]から学校[がっこう]まで tidak membentuk rentang yang sejenis.', note: 'Catatan unit: pola ini memakai kata kerja ます sebagai pembawa di beberapa contoh; kata kerjanya sendiri dipelajari di U04. Di bab ini, fokuslah pada pasangan から … まで.' },
-    examples: { heading: 'Tiga situasi rentang.',
-      sentence: { label: '1 · Kalimat tunggal — jam perpustakaan', ja: '図書館[としょかん]は9時[じ]から5時[じ]までです。', translation: 'Perpustakaan (buka) dari pukul 9 sampai pukul 5.' },
-      dialogue: { label: '2 · Dialog — bertanya rentang', turns: [
-        { ja: 'A：授業[じゅぎょう]は何時[なんじ]から何時[なんじ]までですか。', translation: 'Pelajaran dari jam berapa sampai jam berapa?' },
-        { ja: 'B：9時[じ]から12時[じ]までです。', translation: 'Dari jam 9 sampai jam 12.' }
-      ], note: 'Pertanyaan rentang mengulang dua kata tanya: 何時[なんじ]から (awal) dan 何時[なんじ]まで (akhir). Jawabannya mengulang pasangan yang sama.' },
-      reading: { label: '3 · Bacaan singkat — jadwal ujian', ja: '試験[しけん]は月曜日[げつようび]から金曜日[きんようび]までです。毎日[まいにち]9時[じ]から12時[じ]までです。', translation: 'Ujian dari hari Senin sampai hari Jumat. Setiap hari dari pukul 9 sampai pukul 12. Dua rentang: rentang hari dan rentang jam.' }
-    },
-    usage: { heading: 'Cara menyusunnya dalam 4 langkah.', steps: [
-      'Tentukan titik awalnya — taruh sebelum から.',
-      'Tentukan titik akhirnya — taruh sebelum まで.',
-      'Pastikan awal lebih dulu daripada akhir: 9時[じ]から12時[じ]まで, bukan sebaliknya.',
-      'Pastikan keduanya sejenis: jam dengan jam, hari dengan hari.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '9時[じ]から12時[じ]までです。', description: 'Rentang lengkap: awal dan akhir disebut.' },
-      { ja: '9時[じ]からです。', description: 'Hanya awal yang disebut — ujungnya dianggap sudah diketahui. Tetap benar, tetapi bukan konstruksi lengkap bab ini.' }
-    ], note: 'Rentang yang lengkap selalu punya dua ujung. Kalau hanya satu ujung yang disebut, pendengar mengisi ujung lainnya dari konteks — bukan dari kalimat.' },
-    comparison: { heading: 'から … まで vs に — rentang vs satu titik.', leftLabel: 'から … まで', rightLabel: 'に (G014)', rows: [
-      { aspect: 'Peran', left: 'Rentang dengan awal dan akhir', right: 'Satu titik kejadian' },
-      { aspect: 'Jumlah titik', left: 'Dua titik', right: 'Satu titik' },
-      { aspect: 'Contoh', left: '9時[じ]から12時[じ]までです。', right: '9時[じ]に始[はじ]まります。' },
-      { aspect: 'Pertanyaan', left: '何時[なんじ]から何時[なんじ]まで？', right: '何時[なんじ]に？' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '12時[じ]まで9時[じ]からです。', right: '9時[じ]から12時[じ]までです。', reason: 'Urutan terbalik: awal (から) selalu disebut dulu, akhir (まで) belakangan.' },
-      { wrong: '9時[じ]から12時[じ]です。', right: '9時[じ]から12時[じ]までです。', reason: 'Ujung rentang wajib ditutup dengan まで. Tanpa まで, rentangnya tidak tertutup.' },
-      { wrong: '9時[じ]から学校[がっこう]までです。', right: '9時[じ]から12時[じ]までです。', reason: 'Awal dan akhir harus sejenis: jam dengan jam. Mencampur waktu dan tempat tidak membentuk satu rentang.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'から … まで adalah satu konstruksi: awal dengan から, akhir dengan まで.',
-      'Urutan tidak bisa ditukar, dan awal-akhir harus sejenis.',
-      'Satu titik kejadian tanpa rentang memakai に (G014).'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan pelajaranmu dari pukul 9 sampai pukul 12.' } }
+  "id": "G017",
+  "title": "Menyebut rentang waktu dengan ～から～まで",
+  "heading": "から menandai waktu awal, dan まで menandai waktu akhir.",
+  "definition": "Saat orientasi kampus, seorang peserta ingin menentukan kapan bisa datang untuk mendaftar. Panitia menunjukkan jam buka dan jam tutup meja pendaftaran. Dalam jadwal itu, 受付[うけつけ] berarti “layanan pendaftaran”.",
+  "meaningPage": {
+    "layout": "particles",
+    "examples": [
+      {
+        "label": "Jam layanan pendaftaran",
+        "description": "Panitia menyebut kedua batas waktu agar peserta bisa memilih kapan akan datang.",
+        "ja": "受付[うけつけ]は午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。",
+        "translation": "Pendaftaran buka dari pukul sembilan pagi sampai pukul lima sore."
+      }
+    ],
+    "note": "Kedua batas waktu berlaku untuk layanan pendaftaran yang sama."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “dari ... sampai ...” sebagai satu frasa yang sudah menyatu. Bahasa Jepang memakai dua partikel yang masing-masing sudah dipelajari terpisah (から di G015, まで di G016) dan digabungkan di sini. Kalau satu bagiannya salah, rentangnya ikut salah.',
-  meaning: 'Bayangkan garis waktu dengan dua gerbang: gerbang pertama dibuka dengan から, gerbang kedua ditutup dengan まで. Semua yang berada di antara kedua gerbang itu adalah rentangnya: 9時[じ]から12時[じ]までです berarti pelajaran mengisi waktu di antara kedua gerbang itu.\n\nKarena itu urutannya tidak bisa ditukar dan jenisnya harus sama. 12時[じ]まで9時[じ]から menaruh gerbang tutup sebelum gerbang buka — tidak masuk akal. 9時[じ]から学校[がっこう]まで mencampur jam dengan tempat — gerbangnya tidak berada di garis yang sama.\n\nRentang juga bisa dibuat dari hari atau tanggal, bukan hanya jam: 月曜日[げつようび]から金曜日[きんようび]までです. Aturannya sama: awal dulu, akhir belakangan, sejenis dengan sejenis.',
-  visual: { kind: 'focus', caption: 'Dua gerbang, satu rentang: から membukanya, まで menutupnya — dan keduanya harus berada di garis waktu yang sama.', items: [
-    { label: 'GERBANG BUKA', form: '9時[じ]から', description: 'titik awal rentang' },
-    { label: 'GERBANG TUTUP', form: '12時[じ]まで', description: 'titik akhir rentang' }
-  ] },
-  decisions: { steps: [
-    'Tentukan titik awalnya dan taruh sebelum から.',
-    'Tentukan titik akhirnya dan taruh sebelum まで.',
-    'Periksa urutannya: awal dulu, akhir belakangan.',
-    'Periksa jenisnya: jam dengan jam, hari dengan hari.'
-  ], borderline: { situation: 'Kamu hanya tahu pelajaran berakhir jam 12, tetapi tidak tahu jam mulainya.', choice: '授業[じゅぎょう]は12時[じ]までです。', reason: 'Kalau awalnya tidak diketahui, jangan mengarang rentang lengkap. Pakai まで saja (G016). Konstruksi から … まで hanya dipakai kalau kedua ujungnya diketahui.' } },
-  comparison: { title: 'Rentang lengkap atau satu titik', leftLabel: '9時[じ]から12時[じ]までです。', rightLabel: '9時[じ]に始[はじ]まります。', rows: [
-    { aspect: 'Informasi', left: 'Awal dan akhir rentang.', right: 'Satu titik mulai.' },
-    { aspect: 'Partikel', left: 'Dua: から dan まで.', right: 'Satu: に.' },
-    { aspect: 'Dipakai saat', left: 'Jadwal atau durasi perlu dijelaskan.', right: 'Hanya titik kejadiannya yang penting.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu melihat jam buka perpustakaan di papan pengumuman.', ja: '図書館[としょかん]は9時[じ]から5時[じ]までです。', translation: 'Perpustakaan (buka) dari pukul 9 sampai pukul 5.', note: 'Rentang lengkap: awal 9時[じ]から, akhir 5時[じ]まで.' },
-    { kind: 'dialogue', context: 'Teman menanyakan rentang ujian minggu ini.', ja: 'A：試験[しけん]は何時[なんじ]から何時[なんじ]までですか。\nB：9時[じ]から12時[じ]までです。', translation: 'A: Ujian dari jam berapa sampai jam berapa?\nB: Dari jam 9 sampai jam 12.', note: 'Pertanyaan dan jawaban sama-sama memakai pasangan から … まで.' },
-    { kind: 'reading', context: 'Kamu menulis jadwal ujian di buku catatan.', ja: '試験[しけん]は月曜日[げつようび]から金曜日[きんようび]までです。毎日[まいにち]9時[じ]から12時[じ]までです。', translation: 'Ujian dari hari Senin sampai hari Jumat. Setiap hari dari pukul 9 sampai pukul 12.', note: 'Kalimat pertama merentang hari; kalimat kedua merentang jam. Keduanya memakai konstruksi yang sama.' }
+  "particlePages": {
+    "formation": {
+      "heading": "Pasangkan setiap waktu dengan partikelnya.",
+      "pattern": "[topik dengan は] ＋ [waktu awal] ＋ から ＋ [waktu akhir] ＋ まで ＋ です",
+      "rows": [
+        {
+          "use": "Pameran pukul 10.00–15.00",
+          "ja": "展示[てんじ]は午前[ごぜん]十時[じゅうじ]から午後[ごご]三時[さんじ]までです。",
+          "translation": "Pameran buka dari pukul sepuluh pagi sampai pukul tiga sore."
+        },
+        {
+          "use": "Belajar pukul 9.00–11.00",
+          "ja": "九時[くじ]から十一時[じゅういちじ]まで勉強[べんきょう]します。",
+          "translation": "Saya akan belajar dari pukul sembilan sampai pukul sebelas."
+        }
+      ],
+      "explanation": "Dalam kalimat jadwal ini, sebut kegiatan atau layanan yang dibicarakan dengan は. Letakkan から setelah frasa waktu awal dan まで setelah frasa waktu akhir. Dalam pengumuman jadwal, gunakan です sebagai penutup sopan.",
+      "note": "Jika salah satu batas berubah, ganti frasa waktunya dan pertahankan partikel sesuai perannya. Rentang juga bisa diikuti kata kerja, seperti 勉強[べんきょう]します, “belajar”."
+    },
+    "examples": {
+      "heading": "Baca dua batas untuk setiap kegiatan.",
+      "sentence": {
+        "label": "Mengumumkan jadwal lokakarya",
+        "ja": "ワークショップは午後[ごご]一時半[いちじはん]から午後[ごご]三時[さんじ]までです。",
+        "translation": "Lokakarya berlangsung dari pukul setengah dua siang sampai pukul tiga sore."
+      },
+      "dialogue": {
+        "label": "Menanyakan jam layanan pendaftaran",
+        "turns": [
+          {
+            "ja": "A: 受付[うけつけ]は何時[なんじ]から何時[なんじ]までですか。",
+            "translation": "A: Pendaftaran buka dari pukul berapa sampai pukul berapa?"
+          },
+          {
+            "ja": "B: 午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。",
+            "translation": "B: Dari pukul sembilan pagi sampai pukul lima sore."
+          }
+        ],
+        "note": "A meminta jam buka sekaligus jam tutup. B memberikan keduanya tanpa mengulang 受付[うけつけ] karena layanan yang dibicarakan sudah jelas."
+      },
+      "reading": {
+        "label": "Membaca jadwal kunjungan kampus",
+        "ja": "説明会[せつめいかい]は午前[ごぜん]十時[じゅうじ]から午前[ごぜん]十一時[じゅういちじ]までです。見学[けんがく]は午後[ごご]一時[いちじ]から午後[ごご]二時[にじ]までです。",
+        "translation": "Sesi pengarahan berlangsung dari pukul sepuluh sampai sebelas pagi. Tur berlangsung dari pukul satu sampai dua siang."
+      }
+    },
+    "usage": {
+      "heading": "Ambil kedua batas dari jadwal kegiatan yang sama.",
+      "steps": [
+        "Temukan baris jadwal kegiatan atau layanan yang ditanyakan. Jika ada beberapa kegiatan, periksa nama kegiatan sebelum mengambil jam awal dan akhirnya.",
+        "Periksa satuan waktunya. Untuk jam, baca juga 午前[ごぜん] atau 午後[ごご] bila tercantum. Untuk jadwal hari, sebut hari pertama dengan から dan hari terakhir dengan まで."
+      ],
+      "borderlineTitle": "Saat jadwal menyebut rentang hari",
+      "cases": [
+        {
+          "ja": "受付[うけつけ]は月曜日[げつようび]から金曜日[きんようび]までです。",
+          "description": "Menjawab pertanyaan tentang hari pertama dan hari terakhir layanan."
+        },
+        {
+          "ja": "金曜日[きんようび]までです。",
+          "description": "Cukup untuk menjawab sampai hari apa pendaftaran buka jika topiknya sudah jelas."
+        }
+      ],
+      "note": "月曜日[げつようび]から金曜日[きんようび]まで menyebut Senin sebagai hari pertama dan Jumat sebagai hari terakhir. Cari jam buka dan tutup harian di bagian lain jadwal. Ketentuan seperti jeda siang dan batas penerimaan peserta mengikuti pengumuman layanan."
+    },
+    "comparison": {
+      "heading": "Pilih berapa batas waktu yang perlu disebut.",
+      "leftLabel": "Satu batas waktu",
+      "rightLabel": "Kedua batas waktu",
+      "rows": [
+        {
+          "aspect": "Jika yang ditanyakan jam buka",
+          "left": "受付[うけつけ]は午前[ごぜん]九時[くじ]からです。",
+          "right": "受付[うけつけ]は午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Pendaftaran dibuka mulai pukul sembilan pagi.",
+          "right": "Pendaftaran buka dari pukul sembilan pagi sampai pukul lima sore."
+        },
+        {
+          "aspect": "Jika yang ditanyakan jam tutup",
+          "left": "受付[うけつけ]は午後[ごご]五時[ごじ]までです。",
+          "right": "Rentang yang sama juga menyebut jam tutup, yaitu pukul lima sore."
+        },
+        {
+          "aspect": "Arti jawaban tentang jam tutup",
+          "left": "Pendaftaran buka sampai pukul lima sore.",
+          "right": "Untuk pertanyaan “Dari jam berapa sampai jam berapa?”, sebutkan jam buka dan jam tutup sekaligus."
+        }
+      ],
+      "mistakesHeading": "Periksa urutan kedua partikel.",
+      "mistakes": [
+        {
+          "label": "Perbaikan bentuk",
+          "kind": "form",
+          "context": "Panitia ingin mengumumkan bahwa kelas berlangsung pukul 9.00–11.00 pada pagi yang sama.",
+          "wrong": "授業[じゅぎょう]はから九時[くじ]まで十一時[じゅういちじ]です。",
+          "right": "授業[じゅぎょう]は九時[くじ]から十一時[じゅういちじ]までです。",
+          "reason": "Untuk menyatakan satu rentang dengan urutan waktu awal lalu waktu akhir, pasangkan 九時[くじ] dengan から dan 十一時[じゅういちじ] dengan まで."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu.",
+      "intro": "Baca jadwal dan cocokkan kegiatan dengan waktu awal serta waktu akhirnya."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat.",
+      "points": [
+        "Letakkan から setelah frasa waktu awal dan まで setelah frasa waktu akhir.",
+        "Ambil kedua waktu dari kegiatan atau layanan yang sama. Jika yang disebut adalah rentang hari, periksa jam layanan harian pada jadwal.",
+        "Pertahankan urutan waktu mulai dengan から sebelum waktu selesai dengan まで, lalu tutup kalimat jadwal dengan です atau verba yang sesuai."
+      ],
+      "production": {
+        "heading": "Tulis jadwal ruang istirahat.",
+        "prompt": "Di festival kampus, ruang istirahat buka pukul 13.30 dan tutup pukul 16.30. Tulis satu kalimat pengumuman yang menyebut ruang istirahat dan kedua jamnya dengan から dan まで. Akhiri dengan です."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "受付[うけつけ]は午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。",
+          "translation": "Pendaftaran buka dari pukul sembilan pagi sampai pukul lima sore."
+        },
+        "explanation": "受付[うけつけ]は menetapkan pendaftaran sebagai topik. 午前[ごぜん]九時[くじ]から menyebut jam bukanya dan 午後[ごご]五時[ごじ]まで menyebut jam tutupnya. です menutup pengumuman dengan sopan.",
+        "conclusion": "Peserta mendapat jam buka dan jam tutup pendaftaran dalam satu jawaban.",
+        "note": {
+          "heading": "Baca setiap partikel bersama waktu di depannya.",
+          "body": "午前[ごぜん]九時[くじ]から adalah batas awal. 午後[ごご]五時[ごじ]まで adalah batas akhir. Keduanya menjelaskan jadwal pendaftaran."
+        },
+        "contrast": {
+          "heading": "Saat peserta menanyakan satu batas",
+          "body": "Untuk pertanyaan tentang jam buka saja, panitia cukup menjawab 午前[ごぜん]九時[くじ]からです。 Peserta yang ingin tahu jam buka dan jam tutup membutuhkan kedua batas."
+        }
+      },
+      "formation": {
+        "intro": "Jadwal pendaftaran mencantumkan pukul 09.00 sebagai jam buka dan 17.00 sebagai jam tutup. Susun kedua batas itu dalam satu pengumuman.",
+        "parts": [
+          {
+            "form": "Topik dengan は",
+            "label": "Kegiatan atau layanan yang dibicarakan"
+          },
+          {
+            "form": "Waktu awal",
+            "label": "Waktu layanan mulai tersedia"
+          },
+          {
+            "form": "から",
+            "label": "Penanda batas awal"
+          },
+          {
+            "form": "Waktu akhir",
+            "label": "Waktu layanan berakhir"
+          },
+          {
+            "form": "まで",
+            "label": "Penanda batas akhir"
+          },
+          {
+            "form": "です",
+            "label": "Penutup sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "受付[うけつけ]は",
+            "午前[ごぜん]九時[くじ]",
+            "から",
+            "午後[ごご]五時[ごじ]",
+            "まで",
+            "です。"
+          ],
+          "translation": "Pendaftaran buka dari pukul sembilan pagi sampai pukul lima sore."
+        },
+        "rowsHeading": "Rentang dalam jadwal dan rencana kegiatan.",
+        "headers": {
+          "type": "Kegiatan dan waktu",
+          "example": "Kalimat",
+          "translation": "Arti"
+        },
+        "questionHeading": "Dari jadwal ke jawaban.",
+        "questionContext": "Dua peserta sedang membicarakan pameran (展示[てんじ]). Salah satunya bertanya, “Pamerannya buka dari pukul berapa sampai pukul berapa?” Jadwal menunjukkan pukul 10.00–15.00.",
+        "turns": [
+          {
+            "label": "Jawaban",
+            "ja": "午前[ごぜん]十時[じゅうじ]から午後[ごご]三時[さんじ]までです。",
+            "translation": "Dari pukul sepuluh pagi sampai pukul tiga sore."
+          }
+        ],
+        "answerNote": "Pertanyaan sudah menyebut pameran. Jawaban bisa langsung dimulai dengan jam buka dan diakhiri dengan jam tutup yang diikuti までです。",
+        "noteHeading": "Pertahankan partikel sesuai fungsi waktunya."
+      },
+      "examples": {
+        "intro": "Perhatikan apakah kedua batas muncul dalam pengumuman, jawaban, atau bagian dari jadwal beberapa kegiatan.",
+        "sentenceContext": "Panitia menyampaikan jadwal lokakarya (ワークショップ) agar peserta bisa mengatur waktu kedatangan dan kepulangan.",
+        "dialogueContext": "Seorang peserta ingin mencocokkan jadwal pendaftaran dengan kegiatan lain. Ia menanyakan kedua batas kepada panitia.",
+        "readingContext": "Dalam jadwal kunjungan kampus, sesi pengarahan (説明会[せつめいかい]) diadakan pagi hari dan tur (見学[けんがく]) diadakan siang hari.",
+        "sentenceNote": "午後[ごご]一時半[いちじはん]から memberi waktu mulai pukul 13.30. 午後[ごご]三時[さんじ]まで memberi waktu selesai pukul 15.00.",
+        "readingNote": "Pasangkan pukul 10.00 dan 11.00 dengan sesi pengarahan, lalu pukul 13.00 dan 14.00 dengan tur. は menunjukkan kegiatan yang dijelaskan oleh masing-masing rentang."
+      },
+      "usage": {
+        "intro": "Sebelum menyebut rentang, pastikan kedua batas menjawab kebutuhan pendengar dan menjelaskan jadwal yang sama.",
+        "titles": [
+          "Kegiatan mana yang ditanyakan?",
+          "Apakah jadwal menyebut jam atau hari?"
+        ],
+        "examplesHeading": "Mengumumkan hari layanan.",
+        "context": "Pengumuman di meja pendaftaran mencantumkan hari pertama dan hari terakhir layanan.",
+        "examples": [
+          {
+            "label": "Hari layanan pendaftaran",
+            "ja": "受付[うけつけ]は月曜日[げつようび]から金曜日[きんようび]までです。",
+            "translation": "Pendaftaran buka dari hari Senin sampai Jumat."
+          },
+          {
+            "label": "Jawaban tentang hari terakhir",
+            "ja": "金曜日[きんようび]までです。",
+            "translation": "Sampai hari Jumat."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Meja pendaftaran buka pukul 09.00 dan tutup pukul 17.00. Jawaban singkat cukup saat peserta menanyakan satu batas. Sebut rentangnya jika peserta menanyakan keduanya."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G017-Q4",
+            "heading": "Menjawab pertanyaan pengunjung"
+          },
+          {
+            "questionId": "G017-Q5",
+            "heading": "Membaca jadwal hari layanan"
+          },
+          {
+            "questionId": "G017-Q6",
+            "heading": "Memperbaiki pengumuman kelas"
+          },
+          {
+            "questionId": "G017-Q7",
+            "heading": "Memilih rentang dari jadwal kunjungan"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "受付[うけつけ]は午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。",
+          "translation": "Pendaftaran buka dari pukul sembilan pagi sampai pukul lima sore."
+        },
+        "given": [
+          {
+            "ja": "休憩室[きゅうけいしつ]",
+            "translation": "ruang istirahat"
+          },
+          {
+            "ja": "午後[ごご]",
+            "translation": "penanda jam setelah tengah hari"
+          },
+          {
+            "ja": "一時半[いちじはん]",
+            "translation": "pukul setengah dua"
+          },
+          {
+            "ja": "四時半[よじはん]",
+            "translation": "pukul setengah lima"
+          }
+        ],
+        "rubric": [
+          "Kalimat menyebut ruang istirahat sebagai topik.",
+          "Frasa pukul 13.30 diikuti から, lalu frasa pukul 16.30 diikuti まで.",
+          "Kalimat jadwal diakhiri dengan です."
+        ],
+        "writingHint": "Tulis satu kalimat pengumuman jadwal."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “dari” dan “sampai” muncul sebelum waktu. Dalam pola Jepang ini, から mengikuti waktu awal dan まで mengikuti waktu akhir.",
+  "meaning": "Saat orientasi kampus, panitia memberi tahu peserta kapan meja pendaftaran buka dan tutup. Panitia berkata 「受付[うけつけ]は午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。」 Bagian 受付[うけつけ]は menetapkan pendaftaran sebagai topik.\n\n午前[ごぜん]九時[くじ]から menyebut pukul sembilan pagi sebagai awal layanan. 午後[ごご]五時[ごじ]まで menyebut pukul lima sore sebagai batas akhirnya. Kedua batas itu berlaku untuk pendaftaran yang sama, dan です menutup ucapan dengan sopan.",
+  "visual": {
+    "kind": "focus",
+    "caption": "Topik jadwal diikuti oleh batas awal dan batas akhir.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "受付[うけつけ]は",
+        "description": "Layanan yang dibicarakan adalah pendaftaran."
+      },
+      {
+        "label": "Batas awal",
+        "form": "午前[ごぜん]九時[くじ]から",
+        "description": "Pendaftaran mulai tersedia pukul sembilan pagi."
+      },
+      {
+        "label": "Batas akhir",
+        "form": "午後[ごご]五時[ごじ]まで",
+        "description": "Jadwal pendaftaran berakhir pukul lima sore."
+      },
+      {
+        "label": "Penutup sopan",
+        "form": "です。",
+        "description": "Menutup pengumuman jadwal dengan sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Temukan baris jadwal kegiatan atau layanan yang ditanyakan. Jika ada beberapa kegiatan, periksa nama kegiatan sebelum mengambil jam awal dan akhirnya.",
+      "Periksa satuan waktunya. Untuk jam, baca juga 午前[ごぜん] atau 午後[ごご] bila tercantum. Untuk jadwal hari, sebut hari pertama dengan から dan hari terakhir dengan まで."
+    ],
+    "borderline": {
+      "situation": "Pengumuman di meja pendaftaran mencantumkan hari pertama dan hari terakhir layanan.",
+      "choice": "受付[うけつけ]は月曜日[げつようび]から金曜日[きんようび]までです。",
+      "reason": "月曜日[げつようび]から金曜日[きんようび]まで menyebut Senin sebagai hari pertama dan Jumat sebagai hari terakhir. Cari jam buka dan tutup harian di bagian lain jadwal. Ketentuan seperti jeda siang dan batas penerimaan peserta mengikuti pengumuman layanan."
+    }
+  },
+  "comparison": {
+    "title": "Pilih berapa batas waktu yang perlu disebut.",
+    "leftLabel": "Satu batas waktu",
+    "rightLabel": "Kedua batas waktu",
+    "rows": [
+      {
+        "aspect": "Jika yang ditanyakan jam buka",
+        "left": "受付[うけつけ]は午前[ごぜん]九時[くじ]からです。",
+        "right": "受付[うけつけ]は午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Pendaftaran dibuka mulai pukul sembilan pagi.",
+        "right": "Pendaftaran buka dari pukul sembilan pagi sampai pukul lima sore."
+      },
+      {
+        "aspect": "Jika yang ditanyakan jam tutup",
+        "left": "受付[うけつけ]は午後[ごご]五時[ごじ]までです。",
+        "right": "Rentang yang sama juga menyebut jam tutup, yaitu pukul lima sore."
+      },
+      {
+        "aspect": "Arti jawaban tentang jam tutup",
+        "left": "Pendaftaran buka sampai pukul lima sore.",
+        "right": "Untuk pertanyaan “Dari jam berapa sampai jam berapa?”, sebutkan jam buka dan jam tutup sekaligus."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Panitia menyampaikan jadwal lokakarya (ワークショップ) agar peserta bisa mengatur waktu kedatangan dan kepulangan.",
+      "ja": "ワークショップは午後[ごご]一時半[いちじはん]から午後[ごご]三時[さんじ]までです。",
+      "translation": "Lokakarya berlangsung dari pukul setengah dua siang sampai pukul tiga sore.",
+      "note": "午後[ごご]一時半[いちじはん]から memberi waktu mulai pukul 13.30. 午後[ごご]三時[さんじ]まで memberi waktu selesai pukul 15.00."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Seorang peserta ingin mencocokkan jadwal pendaftaran dengan kegiatan lain. Ia menanyakan kedua batas kepada panitia.",
+      "ja": "A: 受付[うけつけ]は何時[なんじ]から何時[なんじ]までですか。\nB: 午前[ごぜん]九時[くじ]から午後[ごご]五時[ごじ]までです。",
+      "translation": "A: Pendaftaran buka dari pukul berapa sampai pukul berapa?\nB: Dari pukul sembilan pagi sampai pukul lima sore.",
+      "note": "A meminta jam buka sekaligus jam tutup. B memberikan keduanya tanpa mengulang 受付[うけつけ] karena layanan yang dibicarakan sudah jelas."
+    },
+    {
+      "kind": "reading",
+      "context": "Dalam jadwal kunjungan kampus, sesi pengarahan (説明会[せつめいかい]) diadakan pagi hari dan tur (見学[けんがく]) diadakan siang hari.",
+      "ja": "説明会[せつめいかい]は午前[ごぜん]十時[じゅうじ]から午前[ごぜん]十一時[じゅういちじ]までです。見学[けんがく]は午後[ごご]一時[いちじ]から午後[ごご]二時[にじ]までです。",
+      "translation": "Sesi pengarahan berlangsung dari pukul sepuluh sampai sebelas pagi. Tur berlangsung dari pukul satu sampai dua siang.",
+      "note": "Pasangkan pukul 10.00 dan 11.00 dengan sesi pengarahan, lalu pukul 13.00 dan 14.00 dengan tur. は menunjukkan kegiatan yang dijelaskan oleh masing-masing rentang."
+    }
   ],
-  production: { prompt: 'Katakan pelajaranmu dari pukul 9 sampai pukul 12.', given: ['授業[じゅぎょう] — pelajaran', '9時[じ] — pukul 9', '12時[じ] — pukul 12'], rubric: ['Awal memakai から, akhir memakai まで.', 'Urutan: awal dulu, akhir belakangan.', 'Kalimat memakai です sebagai penutup.'], sample: '授業[じゅぎょう]は9時[じ]から12時[じ]までです。', translation: 'Pelajaran dari pukul 9 sampai pukul 12.', note: 'Jangan menukar urutan atau menghilangkan まで — rentang yang tidak ditutup terasa belum selesai.' },
-  questions: [
-    { prompt: 'Pelajaran dari pukul 9 sampai pukul 12. Lengkapi kalimat jadwalmu.', stem: '授業[じゅぎょう]は9時[じ]＿＿12時[じ]＿＿です。', options: ['に／に', 'から／まで', 'まで／から', 'で／で'], answer: 1, feedback: ['に menandai satu titik, bukan rentang.', 'Tepat. Awal dengan から, akhir dengan まで.', 'Urutannya terbalik: から untuk awal, まで untuk akhir.', 'で tidak menandai awal atau akhir waktu.'] },
-    { prompt: 'Apa yang salah pada kalimat berikut?', stem: '12時[じ]まで9時[じ]からです。', options: ['Partikelnya tertukar urutannya.', 'Jamnya harus ditulis dengan kanji.', 'です harus diganti ではありません.', 'Kalimat ini benar dan tidak perlu diperbaiki.'], answer: 0, feedback: ['Tepat. Awal (から) selalu disebut dulu, akhir (まで) belakangan.', 'Penulisan jamnya sudah benar.', 'です sudah benar untuk pernyataan jadwal.', 'Kalimat ini salah urutan: gerbang tutup tidak boleh disebut sebelum gerbang buka.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah untuk maksud “dari jam 9 sampai jam 12”. Pilih perbaikannya.', stem: '9時[じ]から12時[じ]です。', options: ['9時[じ]から12時[じ]までです。', '9時[じ]に12時[じ]までです。', '9時[じ]まで12時[じ]からです。', '9時[じ]から12時[じ]にです。'], answer: 0, feedback: ['Tepat. Ujung rentang ditutup dengan まで.', 'に tidak membuka rentang.', 'Urutannya terbalik.', 'に tidak menutup rentang.'] },
-    { prompt: 'Lihat jadwal ujian: Senin sampai Jumat, tiap hari jam 9 sampai jam 12. Pilih kalimat yang sesuai untuk rentang harinya.', stem: '', options: ['試験[しけん]は月曜日[げつようび]に金曜日[きんようび]です。', '試験[しけん]は月曜日[げつようび]から金曜日[きんようび]までです。', '試験[しけん]は金曜日[きんようび]から月曜日[げつようび]までです。', '試験[しけん]は月曜日[げつようび]で金曜日[きんようび]です。'], answer: 1, feedback: ['に tidak membentuk rentang hari.', 'Tepat. Awal Senin dengan から, akhir Jumat dengan まで.', 'Urutannya terbalik: Senin lebih dulu daripada Jumat.', 'で tidak membentuk rentang waktu.'] }
+  "production": {
+    "prompt": "Di festival kampus, ruang istirahat buka pukul 13.30 dan tutup pukul 16.30. Tulis satu kalimat pengumuman yang menyebut ruang istirahat dan kedua jamnya dengan から dan まで. Akhiri dengan です.",
+    "given": [
+      "休憩室[きゅうけいしつ] — ruang istirahat",
+      "午後[ごご] — penanda jam setelah tengah hari",
+      "一時半[いちじはん] — pukul setengah dua",
+      "四時半[よじはん] — pukul setengah lima"
+    ],
+    "rubric": [
+      "Kalimat menyebut ruang istirahat sebagai topik.",
+      "Frasa pukul 13.30 diikuti から, lalu frasa pukul 16.30 diikuti まで.",
+      "Kalimat jadwal diakhiri dengan です."
+    ],
+    "sample": "休憩室[きゅうけいしつ]は午後[ごご]一時半[いちじはん]から午後[ごご]四時半[よじはん]までです。",
+    "translation": "Ruang istirahat buka dari pukul setengah dua siang sampai pukul setengah lima sore.",
+    "note": "午後[ごご]一時半[いちじはん]から memberi jam buka, dan 午後[ごご]四時半[よじはん]まで memberi jam tutup. Keduanya berlaku untuk ruang istirahat."
+  },
+  "questions": [
+    {
+      "prompt": "Di festival kampus, loket informasi (案内所[あんないじょ]) buka pukul 10.00 dan tutup pukul 16.00. Pengunjung menanyakan jam buka dan jam tutupnya. Pilih jawaban yang menyebut keduanya.",
+      "stem": "",
+      "options": [
+        "案内所[あんないじょ]は午前[ごぜん]十時[じゅうじ]からです。",
+        "案内所[あんないじょ]は午前[ごぜん]十時[じゅうじ]から午後[ごご]四時[よじ]までです。",
+        "案内所[あんないじょ]は午後[ごご]四時[よじ]までです。",
+        "案内所[あんないじょ]は午前[ごぜん]十時[じゅうじ]から午後[ごご]五時[ごじ]までです。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "から menyebut jam buka pukul 10.00 dengan tepat. Jawaban ini masih perlu menyebut jam tutup.",
+        "Tepat. Kalimat ini memberi pukul 10.00 sebagai jam buka dan pukul 16.00 sebagai jam tutup.",
+        "まで menyebut jam tutup pukul 16.00 dengan tepat. Pengunjung juga menanyakan jam buka.",
+        "Kalimat ini menyebut kedua batas. Namun, 午後[ごご]五時[ごじ] berarti pukul 17.00 dan jadwal menetapkan pukul 16.00."
+      ]
+    },
+    {
+      "prompt": "Panitia menempel pengumuman berikut. Informasi apa yang bisa kamu ambil dari pengumuman itu?",
+      "stem": "受付[うけつけ]は月曜日[げつようび]から金曜日[きんようび]までです。",
+      "options": [
+        "Layanan mulai pada Jumat dan berakhir pada Senin.",
+        "Layanan buka pukul sembilan pagi pada setiap hari yang disebut.",
+        "Layanan tersedia dari Senin sampai Jumat. Jam buka dan tutup harian perlu dilihat pada jadwal.",
+        "Layanan hanya tersedia pada Senin dan Jumat."
+      ],
+      "answer": 2,
+      "feedback": [
+        "から mengikuti 月曜日[げつようび], sehingga Senin adalah hari pertama. 金曜日[きんようび]まで menunjukkan hari terakhir.",
+        "Pengumuman menyebut batas dalam satuan hari. Pukul sembilan memerlukan keterangan jam pada jadwal layanan.",
+        "Tepat. 月曜日[げつようび]から memberi hari pertama dan 金曜日[きんようび]まで memberi hari terakhir.",
+        "Senin dan Jumat menjadi dua batas satu rentang hari. Jadwal ini mencakup hari-hari di antaranya. Rincian layanan harian tercantum terpisah."
+      ]
+    },
+    {
+      "prompt": "Kelas (授業[じゅぎょう]) dimulai pukul 9.00 dan selesai pukul 11.00 pada hari yang sama. Pilih revisi yang memasangkan setiap waktu dengan partikel yang tepat.",
+      "stem": "授業[じゅぎょう]はから九時[くじ]まで十一時[じゅういちじ]です。",
+      "options": [
+        "授業[じゅぎょう]は九時[くじ]から十一時[じゅういちじ]までです。",
+        "授業[じゅぎょう]は十一時[じゅういちじ]から九時[くじ]までです。",
+        "授業[じゅぎょう]は九時[くじ]から十一時[じゅういちじ]からです。",
+        "授業[じゅぎょう]は九時[くじ]まで十一時[じゅういちじ]までです。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 九時[くじ]から menandai waktu mulai dan 十一時[じゅういちじ]まで menandai waktu selesai.",
+        "Urutan partikelnya sesuai pola. Pasangan waktunya terbalik untuk kelas ini, yang dimulai pukul 9.00.",
+        "九時[くじ]から sudah menunjukkan awal. Untuk menjadikan pukul 11.00 sebagai batas akhir, ikuti 十一時[じゅういちじ] dengan まで.",
+        "まで cocok setelah 十一時[じゅういちじ]. Pukul 9.00 adalah waktu awal, jadi gunakan から setelah 九時[くじ]."
+      ]
+    },
+    {
+      "prompt": "Pada kunjungan kampus, sesi pengarahan (説明会[せつめいかい]) berlangsung pukul 10.00–11.30. Tur (見学[けんがく]) berlangsung pukul 13.00–14.30. Pilih pengumuman yang menyebut rentang tur secara lengkap.",
+      "stem": "",
+      "options": [
+        "見学[けんがく]は午後[ごご]一時[いちじ]から午後[ごご]二時[にじ]までです。",
+        "説明会[せつめいかい]は午前[ごぜん]十時[じゅうじ]から午前[ごぜん]十一時半[じゅういちじはん]までです。",
+        "見学[けんがく]は午前[ごぜん]十時[じゅうじ]から午後[ごご]二時半[にじはん]までです。",
+        "見学[けんがく]は午後[ごご]一時[いちじ]から午後[ごご]二時半[にじはん]までです。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Jam mulai tur sudah benar. 午後[ごご]二時[にじ]まで menunjukkan pukul 14.00, setengah jam lebih awal dari waktu selesai tur.",
+        "Kedua waktunya sesuai untuk sesi pengarahan. Pengumuman yang diminta membahas tur.",
+        "Jam selesai tur sudah benar. 午前[ごぜん]十時[じゅうじ]から menyebut jam mulai sesi pengarahan. Tur mulai pukul 13.00.",
+        "Tepat. 午後[ごご]一時[いちじ]から dan 午後[ごご]二時半[にじはん]まで menyebut pukul 13.00 dan 14.30 sebagai kedua batas tur."
+      ]
+    }
   ],
-  summary: ['から … まで adalah satu konstruksi: awal dengan から, akhir dengan まで.', 'Urutan tidak bisa ditukar, dan awal-akhir harus sejenis.', 'Satu titik kejadian tanpa rentang memakai に (G014).']
+  "summary": [
+    "Letakkan から setelah frasa waktu awal dan まで setelah frasa waktu akhir.",
+    "Ambil kedua waktu dari kegiatan atau layanan yang sama. Jika yang disebut adalah rentang hari, periksa jam layanan harian pada jadwal."
+  ]
 };

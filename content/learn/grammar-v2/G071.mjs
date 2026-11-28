@@ -1,121 +1,561 @@
 export default {
-  id: 'G071',
-  title: 'Sebelum melakukan: Vる前[まえ]に',
-  heading: 'Vる前[まえ]に — “sebelum...”.',
-  definition: 'Bahasa Indonesia menaruh “sebelum” di depan kegiatan pertama: “Sebelum makan, saya mencuci tangan.” Bahasa Jepang menempelkan 前[まえ]に langsung pada bentuk kamus kegiatan pertama: 食[た]べる前[まえ]に. Kegiatan yang disebut lebih dulu justru terjadi lebih dulu.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'Vる', label: 'BENTUK KAMUS', note: 'Kegiatan yang terjadi lebih dulu, selalu bentuk kamus (G068)' },
-      { form: '前[まえ]に', label: 'SEBELUM', note: 'Menempel pada bentuk kamus' },
-      { form: 'Vます', label: 'KEGIATAN UTAMA', note: 'Kegiatan yang terjadi sesudahnya' }
-    ],
-    caption: '食[た]べる前[まえ]に、手[て]を洗[あら]います — “Sebelum makan, saya mencuci tangan.” Urutan kalimat = urutan kejadian.',
-    example: { ja: '寝[ね]る前[まえ]に、歯[は]を磨[みが]きます。', translation: 'Sebelum tidur, saya menggosok gigi.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk kamus + 前[まえ]に, lalu kegiatan utama.', pattern: 'Vる ＋ 前[まえ]に ＋ Vます',
-      groups: [
-        { group: 'V1', verb: '食[た]べます', stem: '食[た]べる', result: '食[た]べる前[まえ]に' },
-        { group: 'V2', verb: '寝[ね]ます', stem: '寝[ね]る', result: '寝[ね]る前[まえ]に' },
-        { group: 'V3', verb: '来[き]ます', stem: '来[く]る', result: '来[く]る前[まえ]に' }
-      ],
-      variants: [
-        { use: 'Kegiatan harian', ja: '学校[がっこう]へ行[い]く前[まえ]に、朝[あさ]ご飯[はん]を食[た]べます。', translation: 'Sebelum pergi ke sekolah, saya makan pagi.' },
-        { use: 'Rencana', ja: '日本[にほん]へ行[い]く前[まえ]に、日本語[にほんご]を勉強[べんきょう]します。', translation: 'Sebelum pergi ke Jepang, saya belajar bahasa Jepang.' },
-        { use: 'Kegiatan utama lampau', ja: '日本[にほん]へ行[い]く前[まえ]に、かばんを買[か]いました。', translation: 'Sebelum pergi ke Jepang, saya membeli tas.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai bentuk ます atau bentuk lampau sebelum 前[まえ]に (× 食[た]べます前[まえ]に, × 食[た]べた前[まえ]に). Perhatikan varian ketiga: kegiatan utama boleh lampau, tetapi kata kerja sebelum 前[まえ]に tetap bentuk kamus.'
-    },
-    examples: {
-      heading: 'Tiga situasi “sebelum”.',
-      sentence: { label: '1 · Kalimat tunggal — kebiasaan', ja: '寝[ね]る前[まえ]に、歯[は]を磨[みが]きます。', translation: 'Sebelum tidur, saya menggosok gigi.' },
-      dialogue: {
-        label: '2 · Dialog — menanyakan kebiasaan',
-        turns: [
-          { ja: 'A：ご飯[はん]を食[た]べる前[まえ]に、何[なに]をしますか。', translation: 'Sebelum makan, kamu melakukan apa?' },
-          { ja: 'B：手[て]を洗[あら]います。', translation: 'Saya mencuci tangan.' }
-        ],
-        note: 'Pertanyaan memakai Vる前[まえ]に; jawabannya kegiatan utama yang terjadi sesudahnya.'
+  "id": "G071",
+  "title": "Menyusun urutan kegiatan dengan Vる前[まえ]に",
+  "heading": "Apa yang kamu lakukan sebelum berangkat?",
+  "definition": "Seorang teman bertanya bagaimana kamu akan bersiap untuk perjalanan. Kamu menjelaskan apa yang ingin kamu lakukan sebelum berangkat.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "出[で]かける前[まえ]に",
+        "label": "V1 · Kegiatan patokan"
       },
-      reading: { label: '3 · Bacaan singkat — pagi hari', ja: '学校[がっこう]へ行[い]く前[まえ]に、朝[あさ]ご飯[はん]を食[た]べます。家[いえ]を出[で]る前[まえ]に、かばんを見[み]ます。', translation: 'Sebelum pergi ke sekolah, saya makan pagi. Sebelum keluar rumah, saya memeriksa tas.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan dua kegiatan: mana yang terjadi lebih dulu?',
-        'Ubah kegiatan pertama ke bentuk kamus (G068).',
-        'Tempelkan 前[まえ]に pada bentuk kamus itu.',
-        'Tulis kegiatan utama sesudahnya — boleh bentuk sekarang atau lampau.'
-      ],
-      borderlineTitle: 'Kasus batas: kegiatan utama sudah lampau',
-      borderline: 'Kalimat 日本[にほん]へ行[い]く前[まえ]に、かばんを買[か]いました memakai kegiatan utama lampau (買[か]いました), tetapi kata kerja sebelum 前[まえ]に tetap 行[い]く, bukan 行[い]った. Waktu kegiatan pertama ditentukan oleh posisinya sebelum 前[まえ]に, bukan oleh bentuknya.'
-    },
-    comparison: {
-      heading: 'Vる前[まえ]に vs Vてから — sebelum vs sesudah.', leftLabel: 'Vる前[まえ]に', rightLabel: 'Vてから (G077)',
-      rows: [
-        { aspect: 'Posisi waktu', left: 'Kegiatan pertama terjadi lebih dulu', right: 'Kegiatan pertama sudah selesai, lalu kegiatan kedua' },
-        { aspect: 'Bentuk sebelum', left: 'Bentuk kamus (Vる)', right: 'Bentuk te (Vて)' },
-        { aspect: 'Contoh', left: '食[た]べる前[まえ]に、手[て]を洗[あら]います。', right: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。' }
-      ],
-      note: 'Keduanya menyusun dua kegiatan berurutan — bedanya dari sisi mana kamu melihatnya: sebelum atau sesudah. Pasangan “sesudah” yang memakai bentuk lampau adalah Vた後[あと]で (G123, U19).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '食[た]べます前[まえ]に、手[て]を洗[あら]います。', right: '食[た]べる前[まえ]に、手[て]を洗[あら]います。', reason: 'Sebelum 前[まえ]に hanya boleh bentuk kamus, bukan bentuk ます.' },
-        { wrong: '食[た]べた前[まえ]に、手[て]を洗[あら]います。', right: '食[た]べる前[まえ]に、手[て]を洗[あら]います。', reason: 'Bentuk lampau sebelum 前[まえ]に salah — kegiatan pertama memakai bentuk kamus walau kegiatan utama sudah lampau.' },
-        { wrong: '前[まえ]に食[た]べる、手[て]を洗[あら]います。', right: '食[た]べる前[まえ]に、手[て]を洗[あら]います。', reason: '前[まえ]に menempel sesudah kata kerja, bukan di awal kalimat seperti “sebelum” dalam bahasa Indonesia.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vる前[まえ]に = sebelum melakukan: bentuk kamus + 前[まえ]に.',
-        'Kata kerja sebelum 前[まえ]に selalu bentuk kamus, walau kegiatan utama sudah lampau.',
-        'Kebalikannya adalah “sesudah”: Vてから (G077) dan Vた後[あと]で (G123).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan: sebelum tidur, kamu menggosok gigi dan membaca buku.' }
+      {
+        "form": "荷物[にもつ]を準備[じゅんび]します",
+        "label": "V2 · Kegiatan yang dilakukan lebih dulu"
+      }
+    ],
+    "caption": "V2 dilakukan lebih dulu. V1 menjadi patokan waktu.",
+    "example": {
+      "ja": "出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]します。",
+      "translation": "Sebelum berangkat, saya menyiapkan barang bawaan."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menaruh “sebelum” di awal: “Sebelum makan, saya mencuci tangan.” Bahasa Jepang menaruh penandanya sesudah kegiatan pertama: 食[た]べる前[まえ]に. Dan kegiatan pertama itu wajib bentuk kamus, bukan bentuk ます seperti “makan” dalam bahasa Indonesia.',
-  meaning: 'Vる前[まえ]に menyusun dua kegiatan dalam urutan waktu: kegiatan yang disebut pertama terjadi lebih dulu. Polanya sederhana — bentuk kamus, lalu 前[まえ]に, lalu kegiatan utama: 寝[ね]る前[まえ]に、歯[は]を磨[みが]きます. Urutan kalimat sama dengan urutan kejadian, jadi pola ini mudah dibaca.\n\nSatu aturan yang tidak boleh dilanggar: kata kerja sebelum 前[まえ]に selalu bentuk kamus. Bukan bentuk ます, bukan bentuk lampau. Bahkan ketika kegiatan utama sudah lampau — 日本[にほん]へ行[い]く前[まえ]に、かばんを買[か]いました — kata kerja pertamanya tetap 行[い]く. Waktu kegiatan pertama tidak ditandai oleh bentuknya, melainkan oleh posisinya sebelum 前[まえ]に.\n\nKarena itu pola ini bergantung penuh pada G068: kalau bentuk kamusmu benar, Vる前[まえ]に-mu benar. Latih dulu perubahan ます → kamus (食[た]べます → 食[た]べる, 行[い]きます → 行[い]く), baru rangkai dengan 前[まえ]に.',
-  visual: { kind: 'formation', caption: 'Kegiatan pertama dalam bentuk kamus, lalu 前[まえ]に — urutan kalimat sama dengan urutan kejadian.', items: [
-    { label: 'Kegiatan pertama', form: '食[た]べる', description: 'Makan — bentuk kamus (G068).' },
-    { label: 'Penanda “sebelum”', form: '前[まえ]に', description: 'Menempel sesudah kata kerja.' },
-    { label: 'Kegiatan utama', form: '手[て]を洗[あら]います', description: 'Mencuci tangan — terjadi sesudahnya.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan dua kegiatan dan mana yang terjadi lebih dulu.',
-    'Ubah kegiatan pertama ke bentuk kamus.',
-    'Tempelkan 前[まえ]に pada bentuk kamus itu.',
-    'Tulis kegiatan utama — bentuk sekarang atau lampau, sesuai waktunya.'
-  ], borderline: { situation: 'Kamu bercerita tentang persiapan sebelum pergi ke Jepang tahun lalu. Kamu membeli tas sebelum berangkat.', choice: '日本[にほん]へ行[い]く前[まえ]に、かばんを買[か]いました。', reason: 'Kegiatan utama sudah lampau (買[か]いました), tetapi kata kerja sebelum 前[まえ]に tetap bentuk kamus 行[い]く. Mengubahnya menjadi 行[い]った adalah kesalahan.' } },
-  comparison: { title: 'Sebelum atau sesudah', leftLabel: '食[た]べる前[まえ]に、手[て]を洗[あら]います。', rightLabel: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', rows: [
-    { aspect: 'Yang ditandai', left: 'Kegiatan sebelum makan.', right: 'Kegiatan sesudah makan.' },
-    { aspect: 'Bentuk kegiatan pertama', left: 'Bentuk kamus: 食[た]べる.', right: 'Bentuk te: 食[た]べて.' },
-    { aspect: 'Urutan kejadian', left: 'Cuci tangan dulu, lalu makan.', right: 'Makan dulu, lalu mengerjakan PR.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan kebiasaanmu sebelum tidur.', ja: '寝[ね]る前[まえ]に、歯[は]を磨[みが]きます。', translation: 'Sebelum tidur, saya menggosok gigi.', note: '寝[ね]る adalah bentuk kamus dari 寝[ね]ます; 前[まえ]に menempel sesudahnya.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apa yang kamu lakukan sebelum makan.', ja: 'A：ご飯[はん]を食[た]べる前[まえ]に、何[なに]をしますか。\nB：手[て]を洗[あら]います。', translation: 'A: Sebelum makan, kamu melakukan apa?\nB: Saya mencuci tangan.', note: 'Pertanyaan memakai Vる前[まえ]に; jawabannya kegiatan utama.' },
-    { kind: 'reading', context: 'Kamu menulis rutinitas pagimu sebelum berangkat sekolah.', ja: '学校[がっこう]へ行[い]く前[まえ]に、朝[あさ]ご飯[はん]を食[た]べます。家[いえ]を出[で]る前[まえ]に、かばんを見[み]ます。', translation: 'Sebelum pergi ke sekolah, saya makan pagi. Sebelum keluar rumah, saya memeriksa tas.', note: 'Dua pola Vる前[まえ]に dalam satu bacaan: 行[い]く前[まえ]に dan 出[で]る前[まえ]に.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Pakai bentuk kamus untuk kegiatan patokan",
+      "pattern": "V1 (bentuk kamus) + 前[まえ]に、V2",
+      "groups": [
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "行[い]きます",
+          "stem": "行[い]く",
+          "result": "行[い]く前[まえ]に"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "出[で]かけます",
+          "stem": "出[で]かける",
+          "result": "出[で]かける前[まえ]に"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "寝[ね]ます",
+          "stem": "寝[ね]る",
+          "result": "寝[ね]る前[まえ]に"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "します",
+          "stem": "する",
+          "result": "する前[まえ]に"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "来[き]ます",
+          "stem": "来[く]る",
+          "result": "来[く]る前[まえ]に"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Rencana",
+          "ja": "明日[あした]、出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]します。",
+          "translation": "Besok saya akan menyiapkan barang bawaan sebelum berangkat."
+        },
+        {
+          "use": "Laporan lampau",
+          "ja": "昨日[きのう]、出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]しました。",
+          "translation": "Kemarin, sebelum berangkat, saya menyiapkan barang bawaan."
+        }
+      ],
+      "note": "Saat melaporkan kegiatan yang telah dilakukan, akhiri V2 dengan ました. V1 tetap memakai bentuk kamus. Dalam laporan tentang kemarin, 出[で]かける前[まえ]に tetap sama dan V2 menjadi 荷物[にもつ]を準備[じゅんび]しました。"
+    },
+    "examples": {
+      "heading": "Urutan dalam kebiasaan, rencana, dan laporan",
+      "sentence": {
+        "label": "Kebiasaan menjelang tidur",
+        "ja": "寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。",
+        "translation": "Sebelum tidur, saya membaca buku."
+      },
+      "dialogue": {
+        "label": "Memastikan rencana pembelian tiket",
+        "turns": [
+          {
+            "ja": "A: 電車[でんしゃ]が来[く]る前[まえ]に、切符[きっぷ]を買[か]いますか。",
+            "translation": "Apakah Anda akan membeli tiket sebelum kereta datang?"
+          },
+          {
+            "ja": "B: はい、買[か]います。",
+            "translation": "Ya, saya akan membelinya."
+          }
+        ],
+        "note": "A memakai kedatangan kereta sebagai kegiatan patokan. か menjadikan kalimat itu pertanyaan tentang rencana membeli tiket lebih dulu. B cukup memakai 買[か]います karena pembelian tiket dan batas waktunya sudah jelas dari pertanyaan."
+      },
+      "reading": {
+        "label": "Laporan persiapan kemarin",
+        "ja": "昨日[きのう]、出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]しました。\n駅[えき]へ行[い]きました。",
+        "translation": "Kemarin, sebelum berangkat, saya menyiapkan barang bawaan. Saya pergi ke stasiun."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan urutan sebelum memilih bentuk",
+      "steps": [
+        "Sebutkan keduanya. Dalam persiapan perjalanan, misalnya, kamu bisa membicarakan menyiapkan barang bawaan dan berangkat.",
+        "Tempatkan kegiatan itu sebagai V2. Jadikan kegiatan lainnya sebagai patokan waktu V1.",
+        "Gunakan bentuk kamusnya sebelum 前[まえ]に. Untuk kegiatan berangkat, pakai 出[で]かける.",
+        "Gunakan ます untuk kebiasaan atau rencana dalam ragam sopan. Gunakan ました untuk melaporkan kegiatan yang sudah dilakukan. Keterangan waktu membantu memperjelas konteksnya."
+      ],
+      "borderlineTitle": "Seberapa lama sebelum tidur?",
+      "borderline": "Temanmu mendengar kebiasaan membacamu dan bertanya apakah kamu membaca tepat sebelum tidur atau jauh sebelumnya.\n\n寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。 — Sebelum tidur, saya membaca buku.\n\n寝[ね]る前[まえ]に menetapkan tidur sebagai kegiatan patokan. Membaca dilakukan lebih dulu. Kalimat ini cocok baik ketika kamu membaca beberapa menit maupun beberapa jam sebelum tidur. Untuk menyebut selang waktunya, tambahkan keterangan waktu."
+    },
+    "comparison": {
+      "heading": "Kegiatan patokan berupa kata kerja atau kata benda",
+      "leftLabel": "Vる前[まえ]に",
+      "rightLabel": "Nの前[まえ]に",
+      "rows": [
+        {
+          "aspect": "Bentuk kegiatan patokan",
+          "left": "Frasa dengan kata kerja bentuk kamus, 旅行[りょこう]する",
+          "right": "Kata benda, 旅行[りょこう] (perjalanan)"
+        },
+        {
+          "aspect": "Susunan sebelum 前[まえ]に",
+          "left": "Bentuk kamus langsung diikuti 前[まえ]に",
+          "right": "Kata benda diikuti の sebelum 前[まえ]に"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "旅行[りょこう]する前[まえ]に、切符[きっぷ]を買[か]います。",
+          "right": "旅行[りょこう]の前[まえ]に、切符[きっぷ]を買[か]います。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Saya membeli tiket sebelum bepergian.",
+          "right": "Saya membeli tiket sebelum bepergian."
+        }
+      ],
+      "note": "旅行[りょこう]する menyatakan kegiatan bepergian. 旅行[りょこう] menyebut perjalanan sebagai kata benda. Keduanya dapat menjadi patokan waktu dengan susunan yang berbeda.",
+      "mistakesHeading": "Periksa bentuk dan urutan",
+      "mistakes": [
+        {
+          "wrong": "出[で]かけます前[まえ]に",
+          "right": "出[で]かける前[まえ]に",
+          "reason": "出[で]かけます前[まえ]に tidak sesuai dengan susunan standar pola ini. Bentuk kamus V1 langsung diikuti 前[まえ]に. Bentuk ます dapat berada di akhir V2 untuk menyampaikan rencana dengan sopan."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "本[ほん]を読[よ]む前[まえ]に、寝[ね]ます。",
+          "right": "寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。",
+          "reason": "本[ほん]を読[よ]む前[まえ]に、寝[ね]ます。 gramatikal dan menyatakan tidur lebih dulu. Untuk menyampaikan kebiasaan membaca sebelum tidur, jadikan tidur sebagai kegiatan patokan dan membaca sebagai kegiatan yang dilakukan lebih dulu."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan tentukan kegiatan yang dilakukan lebih dulu. Periksa bentuk kata kerja yang menyatakan masing-masing kegiatan."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Vる前[まえ]に menunjukkan bahwa kegiatan V2 dilakukan atau direncanakan lebih dulu daripada kegiatan patokan V1.",
+        "Gunakan bentuk kamus untuk V1. Pilih ます atau ました pada V2 sesuai konteks waktu.",
+        "Pola ini menunjukkan urutan. Selang waktu dan kepastian kegiatan patokan terlaksana memerlukan keterangan tambahan.\n\nKamu ingin mengatakan bahwa kamu membaca buku sebelum makan.\n食[た]べる前[まえ]に、本[ほん]を読[よ]みます。 — Sebelum makan, saya membaca buku."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat sopan untuk memberi tahu teman tentang persiapan perjalanan. Pertama, laporkan bahwa kemarin kamu menyiapkan barang bawaan sebelum berangkat. Kedua, sampaikan bahwa besok kamu akan membeli tiket sebelum kereta datang."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "出[で]かける前[まえ]に berarti “sebelum berangkat”. Bagian itu menetapkan keberangkatan sebagai kegiatan patokan. 荷物[にもつ]を準備[じゅんび]します menyebut kegiatan yang dilakukan lebih dulu. Dalam rencana ini, **barang bawaan disiapkan lebih dulu**. Penutur berencana berangkat sesudahnya.",
+        "conclusion": "V1 dan V2 menunjukkan posisi kata kerja dalam kalimat. Bagian V1 disebut lebih awal karena menjadi patokan, sedangkan kegiatan V2 direncanakan lebih dulu.",
+        "note": {
+          "heading": "Urutan dan pelaksanaan",
+          "body": "Pola ini menunjukkan urutan. Dalam percakapan ini, penutur sedang menjelaskan rencana, sehingga keberangkatan masih menjadi patokan yang direncanakan."
+        }
+      },
+      "formation": {
+        "intro": "Tentukan kegiatan patokan dan gunakan bentuk kamusnya sebagai V1. Tambahkan 前[まえ]に setelah V1. Lengkapi kalimat dengan V2, yaitu kegiatan yang dilakukan lebih dulu.\n\nKolom ketiga menampilkan bentuk kamus V1 secara utuh, seperti 行[い]く yang berakhir dengan く. Pada 来[く]る (datang), kanjinya dibaca く, sedangkan pada 来[き]ます dibaca き. 行[い]く berarti “pergi”, 寝[ね]る berarti “tidur” atau “beranjak tidur”, dan する berarti “melakukan”.\n\nTambahkan kegiatan V2 untuk melengkapi kalimat. Dalam rencana pada contoh utama, V2 adalah 荷物[にもつ]を準備[じゅんび]します.\n\nKegiatan patokan bisa memuat kata lain. 旅行[りょこう]する前[まえ]に berarti “sebelum bepergian”. Pada 電車[でんしゃ]が来[く]る前[まえ]に, 電車[でんしゃ] (kereta) adalah yang datang.",
+        "worked": [
+          {
+            "form": "出[で]かけます",
+            "label": "Bentuk ます dari kegiatan patokan"
+          },
+          {
+            "form": "出[で]かける",
+            "label": "Bentuk kamus V1"
+          },
+          {
+            "form": "出[で]かける前[まえ]に",
+            "label": "Frasa yang memberi patokan waktu"
+          }
+        ],
+        "translation": "Sebelum berangkat.",
+        "rowsHeading": "Kelompok · Bentuk ます · Bentuk kamus V1 · Frasa dengan 前[まえ]に",
+        "rows": [
+          {
+            "verb": "行[い]きます",
+            "stem": "行[い]く",
+            "result": "行[い]く前[まえ]に"
+          },
+          {
+            "verb": "出[で]かけます",
+            "stem": "出[で]かける",
+            "result": "出[で]かける前[まえ]に"
+          },
+          {
+            "verb": "寝[ね]ます",
+            "stem": "寝[ね]る",
+            "result": "寝[ね]る前[まえ]に"
+          },
+          {
+            "verb": "します",
+            "stem": "する",
+            "result": "する前[まえ]に"
+          },
+          {
+            "verb": "来[き]ます",
+            "stem": "来[く]る",
+            "result": "来[く]る前[まえ]に"
+          }
+        ],
+        "variantsHeading": "Rencana dan laporan lampau",
+        "noteHeading": "Bentuk V1 dalam laporan lampau"
+      },
+      "examples": {
+        "intro": "Cari kegiatan patokan dan kegiatan yang dilakukan lebih dulu, lalu baca konteks waktu dan akhir kalimatnya.",
+        "sentenceNote": "寝[ね]る adalah kegiatan patokan. 本[ほん]を読[よ]みます menyebut kegiatan yang dilakukan lebih dulu, yaitu membaca buku. Karena kalian sedang membahas rutinitas, ます di sini dipahami sebagai kebiasaan.",
+        "readingNote": "昨日[きのう] menempatkan cerita pada hari kemarin. 準備[じゅんび]しました melaporkan kegiatan menyiapkan barang yang dilakukan lebih dulu. 出[で]かける tetap berbentuk kamus, sementara kalimat kedua memberi tahu ke mana penutur pergi.",
+        "sentenceContext": "Seorang teman bertanya tentang kebiasaanmu pada malam hari. Kamu menceritakan kapan kamu biasanya membaca buku.",
+        "dialogueContext": "Dua rekan akan bepergian bersama. A ingin memastikan apakah B akan membeli 切符[きっぷ] (tiket) sebelum kereta datang.",
+        "readingContext": "Kamu bercerita kepada teman tentang persiapan kemarin dan perjalananmu ke 駅[えき] (stasiun)."
+      },
+      "usage": {
+        "intro": "Bayangkan urutan kegiatannya terlebih dahulu. Setelah itu, pilih kata kerja untuk kegiatan patokan dan akhiran yang sesuai untuk kegiatan yang dilakukan lebih dulu.",
+        "titles": [
+          "Apa saja dua kegiatannya?",
+          "Kegiatan mana yang dilakukan lebih dulu?",
+          "Apa bentuk kamus kegiatan patokan?",
+          "Akhiran apa yang sesuai untuk V2?"
+        ],
+        "examplesHeading": "Kegiatan yang sama dalam dua konteks waktu",
+        "examples": [
+          {
+            "label": "Rencana — Temanmu bertanya tentang rencana besok. Kamu akan menyiapkan barang bawaan lebih dulu.",
+            "ja": "明日[あした]、出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]します。",
+            "translation": "Besok saya akan menyiapkan barang bawaan sebelum berangkat."
+          },
+          {
+            "label": "Laporan lampau — Temanmu bertanya tentang kegiatan kemarin. Kamu melaporkan bahwa kamu menyiapkan barang bawaan lebih dulu.",
+            "ja": "昨日[きのう]、出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]しました。",
+            "translation": "Kemarin, sebelum berangkat, saya menyiapkan barang bawaan."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kedua kalimat menyampaikan urutan yang sama. Tiket dibeli lebih dulu, dan perjalanan menjadi patokan waktunya.",
+        "closing": "Dalam latihan ini, gunakan kegiatan patokan yang dinyatakan dengan kata kerja."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G071-Q4",
+            "heading": "Rencana makan dan berangkat"
+          },
+          {
+            "questionId": "G071-Q5",
+            "heading": "Persiapan perjalanan kemarin"
+          },
+          {
+            "questionId": "G071-Q6",
+            "heading": "Memeriksa catatan kemarin"
+          },
+          {
+            "questionId": "G071-Q7",
+            "heading": "Persiapan sebelum bertemu Mika"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "昨日[きのう]",
+            "translation": "kemarin"
+          },
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "出[で]かける",
+            "translation": "berangkat"
+          },
+          {
+            "ja": "荷物[にもつ]",
+            "translation": "barang bawaan"
+          },
+          {
+            "ja": "準備[じゅんび]する",
+            "translation": "mempersiapkan"
+          },
+          {
+            "ja": "電車[でんしゃ]",
+            "translation": "kereta"
+          },
+          {
+            "ja": "来[く]る",
+            "translation": "datang"
+          },
+          {
+            "ja": "切符[きっぷ]",
+            "translation": "tiket"
+          },
+          {
+            "ja": "買[か]う",
+            "translation": "membeli"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama menempatkan persiapan barang bawaan sebelum berangkat. Kalimat kedua menempatkan pembelian tiket sebelum kereta datang.",
+          "Kegiatan patokan pada kedua kalimat memakai bentuk kamus sebelum 前[まえ]に.",
+          "V2 memakai ました untuk laporan kemarin dan ます untuk rencana besok."
+        ],
+        "writingHint": "Tulis satu laporan kemarin dan satu rencana besok."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “sebelum” muncul sebelum kegiatan patokan, seperti “sebelum berangkat”. Dalam bahasa Jepang, kegiatan patokan muncul lebih dulu dalam frasa 出[で]かける前[まえ]に. Pada kedua bahasa, urutan kegiatannya sama.",
+  "meaning": "Seorang teman bertanya bagaimana kamu akan bersiap untuk perjalanan. Kamu menjelaskan apa yang ingin kamu lakukan sebelum berangkat.\n\n出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]します。 — Sebelum berangkat, saya menyiapkan barang bawaan.\n\n出[で]かける前[まえ]に berarti “sebelum berangkat”. Bagian itu menetapkan keberangkatan sebagai kegiatan patokan. 荷物[にもつ]を準備[じゅんび]します menyebut kegiatan yang dilakukan lebih dulu. Dalam rencana ini, **barang bawaan disiapkan lebih dulu**. Penutur berencana berangkat sesudahnya.\n\nV1 dan V2 menunjukkan posisi kata kerja dalam kalimat. Bagian V1 disebut lebih awal karena menjadi patokan, sedangkan kegiatan V2 direncanakan lebih dulu.\n\nPola ini menunjukkan urutan. Dalam percakapan ini, penutur sedang menjelaskan rencana, sehingga keberangkatan masih menjadi patokan yang direncanakan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Pakai bentuk kamus untuk kegiatan patokan",
+    "items": [
+      {
+        "label": "Bentuk ます dari kegiatan patokan",
+        "form": "出[で]かけます",
+        "description": "Mulai dari bentuk yang sudah dikenal untuk “berangkat”."
+      },
+      {
+        "label": "Bentuk kamus V1",
+        "form": "出[で]かける",
+        "description": "Gunakan bentuk kamus 出[で]かける sebagai V1."
+      },
+      {
+        "label": "Frasa yang memberi patokan waktu",
+        "form": "出[で]かける前[まえ]に",
+        "description": "Tambahkan 前[まえ]に untuk menyatakan “sebelum berangkat”."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa saja dua kegiatannya? Sebutkan keduanya. Dalam persiapan perjalanan, misalnya, kamu bisa membicarakan menyiapkan barang bawaan dan berangkat.",
+      "Kegiatan mana yang dilakukan lebih dulu? Tempatkan kegiatan itu sebagai V2. Jadikan kegiatan lainnya sebagai patokan waktu V1.",
+      "Apa bentuk kamus kegiatan patokan? Gunakan bentuk kamusnya sebelum 前[まえ]に. Untuk kegiatan berangkat, pakai 出[で]かける.",
+      "Akhiran apa yang sesuai untuk V2? Gunakan ます untuk kebiasaan atau rencana dalam ragam sopan. Gunakan ました untuk melaporkan kegiatan yang sudah dilakukan. Keterangan waktu membantu memperjelas konteksnya."
+    ],
+    "borderline": {
+      "situation": "Temanmu mendengar kebiasaan membacamu dan bertanya apakah kamu membaca tepat sebelum tidur atau jauh sebelumnya.",
+      "choice": "寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。",
+      "reason": "寝[ね]る前[まえ]に menetapkan tidur sebagai kegiatan patokan. Membaca dilakukan lebih dulu. Kalimat ini cocok baik ketika kamu membaca beberapa menit maupun beberapa jam sebelum tidur. Untuk menyebut selang waktunya, tambahkan keterangan waktu."
+    }
+  },
+  "comparison": {
+    "title": "Kegiatan patokan berupa kata kerja atau kata benda",
+    "leftLabel": "Vる前[まえ]に",
+    "rightLabel": "Nの前[まえ]に",
+    "rows": [
+      {
+        "aspect": "Bentuk kegiatan patokan",
+        "left": "Frasa dengan kata kerja bentuk kamus, 旅行[りょこう]する",
+        "right": "Kata benda, 旅行[りょこう] (perjalanan)"
+      },
+      {
+        "aspect": "Susunan sebelum 前[まえ]に",
+        "left": "Bentuk kamus langsung diikuti 前[まえ]に",
+        "right": "Kata benda diikuti の sebelum 前[まえ]に"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "旅行[りょこう]する前[まえ]に、切符[きっぷ]を買[か]います。",
+        "right": "旅行[りょこう]の前[まえ]に、切符[きっぷ]を買[か]います。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Saya membeli tiket sebelum bepergian.",
+        "right": "Saya membeli tiket sebelum bepergian."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman bertanya tentang kebiasaanmu pada malam hari. Kamu menceritakan kapan kamu biasanya membaca buku.",
+      "ja": "寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。",
+      "translation": "Sebelum tidur, saya membaca buku.",
+      "note": "寝[ね]る adalah kegiatan patokan. 本[ほん]を読[よ]みます menyebut kegiatan yang dilakukan lebih dulu, yaitu membaca buku. Karena kalian sedang membahas rutinitas, ます di sini dipahami sebagai kebiasaan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua rekan akan bepergian bersama. A ingin memastikan apakah B akan membeli 切符[きっぷ] (tiket) sebelum kereta datang.",
+      "ja": "A: 電車[でんしゃ]が来[く]る前[まえ]に、切符[きっぷ]を買[か]いますか。\nB: はい、買[か]います。",
+      "translation": "A: Apakah Anda akan membeli tiket sebelum kereta datang?\nB: Ya, saya akan membelinya.",
+      "note": "A memakai kedatangan kereta sebagai kegiatan patokan. か menjadikan kalimat itu pertanyaan tentang rencana membeli tiket lebih dulu. B cukup memakai 買[か]います karena pembelian tiket dan batas waktunya sudah jelas dari pertanyaan."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu bercerita kepada teman tentang persiapan kemarin dan perjalananmu ke 駅[えき] (stasiun).",
+      "ja": "昨日[きのう]、出[で]かける前[まえ]に、荷物[にもつ]を準備[じゅんび]しました。\n駅[えき]へ行[い]きました。",
+      "translation": "Kemarin, sebelum berangkat, saya menyiapkan barang bawaan. Saya pergi ke stasiun.",
+      "note": "昨日[きのう] menempatkan cerita pada hari kemarin. 準備[じゅんび]しました melaporkan kegiatan menyiapkan barang yang dilakukan lebih dulu. 出[で]かける tetap berbentuk kamus, sementara kalimat kedua memberi tahu ke mana penutur pergi."
+    }
   ],
-  production: { prompt: 'Katakan: sebelum tidur, kamu menggosok gigi dan membaca buku.', given: ['寝[ね]ます — tidur', '歯[は]を磨[みが]きます — menggosok gigi', '本[ほん]を読[よ]みます — membaca buku'], rubric: ['Kata kerja “tidur” memakai bentuk kamus sebelum 前[まえ]に.', 'Kedua kegiatan utama memakai bentuk ます.', 'Objek gigi dan buku memakai を.'], sample: '寝[ね]る前[まえ]に、歯[は]を磨[みが]きます。本[ほん]を読[よ]みます。', translation: 'Sebelum tidur, saya menggosok gigi. Saya membaca buku.', note: 'Kedua kegiatan utama terjadi sebelum tidur; 前[まえ]に hanya perlu disebut sekali.' },
-  questions: [
-    { prompt: 'Kamu menggosok gigi sebelum tidur. Lengkapi kalimatmu.', stem: '寝[ね]る＿＿、歯[は]を磨[みが]きます。', options: ['前[まえ]に', '後[あと]で', 'ときに', 'ながら'], answer: 0, feedback: ['Tepat. 寝[ね]る前[まえ]に berarti “sebelum tidur”.', '後[あと]で berarti “sesudah” — urutannya terbalik.', 'ときに berarti “ketika” — bukan “sebelum”.', 'ながら berarti “sambil” — kedua kegiatan bersamaan, bukan berurutan.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: '日本[にほん]へ行[い]く前[まえ]に、かばんを買[か]いました。', options: ['Pembicara membeli tas sesudah pergi ke Jepang.', 'Pembicara membeli tas sebelum pergi ke Jepang.', 'Pembicara belum membeli tas.', 'Pembicara tidak pergi ke Jepang.'], answer: 1, feedback: ['Urutan itu justru terbalik: 前[まえ]に menandai kegiatan yang lebih dulu.', 'Tepat. Membeli tas terjadi sebelum pergi, walau kegiatan utamanya lampau.', '買[か]いました menyatakan sudah membeli.', 'Kalimat tidak menyangkal keberangkatan; ia mengatur urutan dua kegiatan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '食[た]べます前[まえ]に、手[て]を洗[あら]います。', options: ['食[た]べた前[まえ]に、手[て]を洗[あら]います。', '食[た]べる前[まえ]に、手[て]を洗[あら]います。', '食[た]べない前[まえ]に、手[て]を洗[あら]います。', '食[た]べる前[まえ]に、手[て]を洗[あら]いません。'], answer: 1, feedback: ['Bentuk lampau juga tidak boleh sebelum 前[まえ]に.', 'Tepat. Sebelum 前[まえ]に hanya boleh bentuk kamus: 食[た]べる.', 'Artinya berubah menjadi “sebelum tidak makan” — bukan maksud kalimat.', 'Kegiatan utamanya berubah menjadi negatif; yang salah hanya bentuk sebelum 前[まえ]に.'] },
-    { prompt: 'Lengkapi kalimat tentang persiapan sebelum pergi ke Jepang.', stem: '日本[にほん]へ行[い]く前[まえ]に、日本語[にほんご]を＿＿。', options: ['勉強[べんきょう]します', '勉強[べんきょう]しました', '勉強[べんきょう]しません', '勉強[べんきょう]する'], answer: 0, feedback: ['Tepat. Kegiatan utama memakai bentuk ます; kegiatan pertama sudah ditandai 前[まえ]に.', 'Bentuk lampau mengubah waktu kegiatan utama; konteks ini rencana, bukan cerita lampau.', 'Artinya “tidak belajar” — berlawanan dengan maksud kalimat.', 'Bentuk kamus untuk kegiatan utama terdengar kasual; kalimat ini memakai gaya sopan.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat sopan untuk memberi tahu teman tentang persiapan perjalanan. Pertama, laporkan bahwa kemarin kamu menyiapkan barang bawaan sebelum berangkat. Kedua, sampaikan bahwa besok kamu akan membeli tiket sebelum kereta datang.",
+    "given": [
+      "昨日[きのう] — kemarin",
+      "明日[あした] — besok",
+      "出[で]かける — berangkat",
+      "荷物[にもつ] — barang bawaan",
+      "準備[じゅんび]する — mempersiapkan",
+      "電車[でんしゃ] — kereta",
+      "来[く]る — datang",
+      "切符[きっぷ] — tiket",
+      "買[か]う — membeli"
+    ],
+    "rubric": [
+      "Kalimat pertama menempatkan persiapan barang bawaan sebelum berangkat. Kalimat kedua menempatkan pembelian tiket sebelum kereta datang.",
+      "Kegiatan patokan pada kedua kalimat memakai bentuk kamus sebelum 前[まえ]に.",
+      "V2 memakai ました untuk laporan kemarin dan ます untuk rencana besok."
+    ],
+    "sample": "昨日[きのう]は、出[で]かける前[まえ]に荷物[にもつ]を準備[じゅんび]しました。\n明日[あした]は、電車[でんしゃ]が来[く]る前[まえ]に切符[きっぷ]を買[か]います。",
+    "translation": "Kemarin, sebelum berangkat, saya menyiapkan barang bawaan.\nBesok saya akan membeli tiket sebelum kereta datang.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Besok kamu akan sarapan lebih dulu, lalu berangkat. Pilih kalimat sopan yang menyatakan urutan itu. 朝[あさ]ご飯[はん] berarti “sarapan”.",
+      "stem": "",
+      "options": [
+        "明日[あした]、朝[あさ]ご飯[はん]を食[た]べる前[まえ]に、出[で]かけます。",
+        "明日[あした]、出[で]かける前[まえ]に、本[ほん]を読[よ]みます。",
+        "明日[あした]、出[で]かける前[まえ]に、朝[あさ]ご飯[はん]を食[た]べます。",
+        "明日[あした]、出[で]かけます前[まえ]に、朝[あさ]ご飯[はん]を食[た]べます。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat ini gramatikal. Sarapan menjadi kegiatan patokan, sehingga kalimatnya menyatakan bahwa kamu akan berangkat lebih dulu.",
+        "Susunannya tepat untuk rencana besok. Kegiatan yang dilakukan lebih dulu adalah membaca buku. Situasinya meminta sarapan lebih dulu.",
+        "出[で]かける menjadi kegiatan patokan. 朝[あさ]ご飯[はん]を食[た]べます menyatakan bahwa kamu akan sarapan lebih dulu.",
+        "Urutan yang dimaksud sudah tepat. 出[で]かけます tidak sesuai dengan susunan standar pola ini. Gunakan 出[で]かける sebelum 前[まえ]に."
+      ]
+    },
+    {
+      "prompt": "Seorang teman bercerita tentang persiapan perjalanan kemarin. 予約[よやく] berarti “reservasi”. Gabungan 予約[よやく] + する berarti “memesan”. Apa yang bisa kamu simpulkan dari ucapannya?",
+      "stem": "昨日[きのう]、ホテルを予約[よやく]する前[まえ]に、切符[きっぷ]を買[か]いました。",
+      "options": [
+        "Ia membeli tiket sebelum memesan hotel.",
+        "Ia memesan hotel sebelum membeli tiket.",
+        "Ia akan membeli tiket besok.",
+        "Ia membeli tiket tepat satu jam sebelum memesan hotel."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Memesan hotel menjadi kegiatan patokan. 買[か]いました melaporkan pembelian tiket sebagai kegiatan yang dilakukan lebih dulu.",
+        "Kalimat menempatkan ホテルを予約[よやく]する sebelum 前[まえ]に sebagai kegiatan patokan. Kegiatan yang dilakukan lebih dulu adalah membeli tiket.",
+        "昨日[きのう] berarti “kemarin”. 買[か]いました melaporkan pembelian yang sudah dilakukan.",
+        "Urutannya tepat, tetapi kalimat itu hanya menunjukkan bahwa tiket dibeli sebelum waktu pemesanan hotel. Selang satu jam perlu disebut tersendiri."
+      ]
+    },
+    {
+      "prompt": "Catatan ini harus menyatakan bahwa kemarin kamu membaca buku sebelum tidur. Pilih perbaikan yang sesuai.",
+      "stem": "昨日[きのう]、寝[ね]ます前[まえ]に、本[ほん]を読[よ]みました。",
+      "options": [
+        "昨日[きのう]、寝[ね]ました前[まえ]に、本[ほん]を読[よ]みました。",
+        "昨日[きのう]、寝[ね]る前[まえ]に、本[ほん]を読[よ]みました。",
+        "昨日[きのう]、寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。",
+        "昨日[きのう]、本[ほん]を読[よ]む前[まえ]に、寝[ね]ました。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "寝[ね]ました adalah bentuk sopan lampau. Sebagai kegiatan patokan pada pola ini, kata kerja tidur memakai bentuk kamus 寝[ね]る.",
+        "寝[ね]る tetap berbentuk kamus sebelum 前[まえ]に. 読[よ]みました melaporkan bahwa kamu membaca lebih dulu pada waktu lampau.",
+        "寝[ね]る sudah tepat. 読[よ]みます bisa dipakai untuk rutinitas atau rencana. Laporan tentang kegiatan membaca kemarin memakai 読[よ]みました.",
+        "Kalimat ini gramatikal, tetapi artinya kamu tidur lebih dulu. Situasinya meminta kegiatan membaca dilakukan lebih dulu."
+      ]
+    },
+    {
+      "prompt": "Besok Mika akan datang. Kamu berencana menyiapkan barang bawaan sebelum ia datang. Lengkapi kalimat sopan ini.",
+      "stem": "明日[あした]、ミカさんが＿＿前[まえ]に、荷物[にもつ]を準備[じゅんび]します。",
+      "options": [
+        "来[き]ます",
+        "行[い]く",
+        "来[き]ました",
+        "来[く]る"
+      ],
+      "answer": 3,
+      "feedback": [
+        "来[き]ます adalah bentuk sopan dari “datang”. Untuk kegiatan patokan sebelum 前[まえ]に, pakai bentuk kamus.",
+        "行[い]く berbentuk kamus dan berarti “pergi”. Kegiatan patokan yang diminta adalah Mika datang.",
+        "来[き]ました menyatakan bahwa seseorang sudah datang. Pada pola ini, kegiatan patokan memakai bentuk kamus 来[く]る.",
+        "来[く]る adalah bentuk kamus dari “datang”. Frasa itu membuat kedatangan Mika menjadi kegiatan patokan."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '食[た]べます', to: '食[た]べる → 食[た]べる前[まえ]に。', note: 'Ubah ke bentuk kamus dulu, baru tempel 前[まえ]に.' }], rows: [
-    { base: '食[た]べます', formed: '食[た]べる前[まえ]に。', note: 'V2: tambah る.' },
-    { base: '寝[ね]ます', formed: '寝[ね]る前[まえ]に。', note: 'V2: tambah る.' },
-    { base: '行[い]きます', formed: '行[い]く前[まえ]に。', note: 'V1: き → く.' },
-    { base: '来[き]ます', formed: '来[く]る前[まえ]に。', note: 'V3: tidak beraturan.' }
-  ], note: 'Kegiatan pertama selalu bentuk kamus. Kegiatan utama boleh ます atau ました, sesuai waktunya.' },
-  mistakes: [
-    { wrong: '食[た]べます前[まえ]に、手[て]を洗[あら]います。', right: '食[た]べる前[まえ]に、手[て]を洗[あら]います。', reason: 'Sebelum 前[まえ]に hanya boleh bentuk kamus, bukan bentuk ます.' },
-    { wrong: '前[まえ]に食[た]べる、手[て]を洗[あら]います。', right: '食[た]べる前[まえ]に、手[て]を洗[あら]います。', reason: '前[まえ]に menempel sesudah kata kerja, bukan di awal kalimat.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "出[で]かけます",
+        "to": "出[で]かける",
+        "note": "Gunakan bentuk kamus 出[で]かける sebagai V1."
+      },
+      {
+        "from": "出[で]かける",
+        "to": "出[で]かける前[まえ]に",
+        "note": "Tambahkan 前[まえ]に untuk menyatakan “sebelum berangkat”."
+      }
+    ],
+    "rows": [
+      {
+        "base": "行[い]く",
+        "formed": "行[い]く前[まえ]に",
+        "note": "Pertahankan bentuk kamus 行[い]く dan tambahkan 前[まえ]に."
+      },
+      {
+        "base": "出[で]かける",
+        "formed": "出[で]かける前[まえ]に",
+        "note": "Pertahankan bentuk kamus 出[で]かける dan tambahkan 前[まえ]に."
+      },
+      {
+        "base": "寝[ね]る",
+        "formed": "寝[ね]る前[まえ]に",
+        "note": "Pertahankan bentuk kamus 寝[ね]る dan tambahkan 前[まえ]に."
+      },
+      {
+        "base": "する",
+        "formed": "する前[まえ]に",
+        "note": "Pertahankan bentuk kamus する dan tambahkan 前[まえ]に."
+      },
+      {
+        "base": "来[く]る",
+        "formed": "来[く]る前[まえ]に",
+        "note": "Pertahankan bentuk kamus 来[く]る dan tambahkan 前[まえ]に."
+      }
+    ],
+    "note": "Saat melaporkan kegiatan yang telah dilakukan, akhiri V2 dengan ました. V1 tetap memakai bentuk kamus. Dalam laporan tentang kemarin, 出[で]かける前[まえ]に tetap sama dan V2 menjadi 荷物[にもつ]を準備[じゅんび]しました。"
+  },
+  "mistakes": [
+    {
+      "wrong": "出[で]かけます前[まえ]に",
+      "right": "出[で]かける前[まえ]に",
+      "reason": "出[で]かけます前[まえ]に tidak sesuai dengan susunan standar pola ini. Bentuk kamus V1 langsung diikuti 前[まえ]に. Bentuk ます dapat berada di akhir V2 untuk menyampaikan rencana dengan sopan."
+    },
+    {
+      "wrong": "本[ほん]を読[よ]む前[まえ]に、寝[ね]ます。",
+      "right": "寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。",
+      "reason": "本[ほん]を読[よ]む前[まえ]に、寝[ね]ます。 gramatikal dan menyatakan tidur lebih dulu. Untuk menyampaikan kebiasaan membaca sebelum tidur, jadikan tidur sebagai kegiatan patokan dan membaca sebagai kegiatan yang dilakukan lebih dulu."
+    }
   ]
 };

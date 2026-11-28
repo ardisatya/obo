@@ -1,121 +1,594 @@
 export default {
-  id: 'G122',
-  title: 'Pengalaman dengan Vたことがあります',
-  heading: '“Pernah...” — pengalaman yang sudah dilakukan.',
-  definition: 'Vたことがあります menyatakan pengalaman: pernah melakukan sesuatu setidaknya sekali dalam hidup. Bentuk ta menandai perbuatannya sudah terjadi; ことがあります menambahkan makna “ada pengalaman itu”. Negatifnya: Vたことがありません — belum pernah.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '行[い]った', label: 'BENTUK TA', note: '行[い]きます → 行[い]った' },
-      { form: 'こと', label: 'HAL / PENGALAMAN', note: 'membungkus perbuatan menjadi “hal”' },
-      { form: 'があります', label: 'ADA', note: 'pengalaman itu ada' }
-    ],
-    caption: '日本[にほん]へ行[い]ったことがあります。 — “Saya pernah pergi ke Jepang.”',
-    example: { ja: 'すしを食[た]べたことがあります。', translation: 'Saya pernah makan sushi. Sekali atau lebih — pengalaman itu ada.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk ta, tambah ことがあります.', pattern: 'V-ta ＋ ことがあります',
-      groups: [
-        { group: 'V1 (godan)', verb: '行[い]きます', stem: '行[い]った', result: '行[い]ったことがあります' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べた', result: '食[た]べたことがあります' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'した / 来[き]た', result: 'したことがあります / 来[き]たことがあります' }
-      ],
-      variants: [
-        { use: 'Negatif', ja: '日本[にほん]へ行[い]ったことがありません。', translation: 'Saya belum pernah pergi ke Jepang.' },
-        { use: 'Tanya', ja: 'すしを食[た]べたことがありますか。', translation: 'Apakah kamu pernah makan sushi?' },
-        { use: 'Jawaban singkat', ja: 'はい、あります。／いいえ、ありません。', translation: 'Ya, pernah. / Tidak, belum pernah.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai bentuk ました di pola ini. 行[い]きましたことがあります salah — selalu bentuk ta biasa. Dan jangan memakai ことがあります untuk satu kejadian lampau yang spesifik: 昨日[きのう]、すしを食[た]べたことがあります aneh — untuk kejadian kemarin yang spesifik, pakai ました saja.'
-    },
-    examples: {
-      heading: 'Tiga situasi pengalaman.',
-      sentence: { label: '1 · Kalimat tunggal — pernah', ja: '私[わたし]は日本[にほん]へ行[い]ったことがあります。', translation: 'Saya pernah pergi ke Jepang.' },
-      dialogue: {
-        label: '2 · Dialog — bertanya pengalaman',
-        turns: [
-          { ja: 'A：すしを食[た]べたことがありますか。', translation: 'Apakah kamu pernah makan sushi?' },
-          { ja: 'B：はい、あります。おいしかったです。', translation: 'Ya, pernah. Enak.' }
-        ],
-        note: 'Pertanyaan pengalaman memakai ことがありますか; jawaban singkatnya cukup はい、あります / いいえ、ありません.'
+  "id": "G122",
+  "title": "Menyatakan pengalaman dengan Vたことがあります",
+  "heading": "Menceritakan apa yang pernah kamu lakukan",
+  "definition": "Di apotek, seorang petugas menunjukkan kemasan obat dan bertanya tentang pengalaman pelanggan. Pelanggan mengenali kemasannya dan menjawab berdasarkan pengalamannya sendiri.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "この薬[くすり]を",
+        "label": "Objek yang diminum"
       },
-      reading: { label: '3 · Bacaan singkat — pengalaman saya', ja: '私[わたし]は日本[にほん]へ行[い]ったことがあります。富士山[ふじさん]を見[み]たことがあります。すしを食[た]べたことがあります。でも、スキーをしたことがありません。', translation: 'Saya pernah pergi ke Jepang. Pernah melihat Gunung Fuji. Pernah makan sushi. Tetapi saya belum pernah bermain ski. Tiga “pernah”, satu “belum pernah”.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah yang ditanyakan adalah pengalaman — pernah atau belum pernah?',
-        'Ubah kata kerjanya ke bentuk ta.',
-        'Tambahkan ことがあります (atau ことがありません untuk negatif).',
-        'Periksa: kalau kejadiannya spesifik dan waktunya jelas (kemarin, minggu lalu), pakai ました saja — bukan ことがあります.'
-      ],
-      borderlineTitle: 'Kasus batas: pengalaman vs kejadian lampau',
-      borderline: 'すしを食[た]べたことがあります (pernah makan sushi) vs 昨日[きのう]、すしを食[た]べました (kemarin makan sushi). Yang pertama berbicara tentang pengalaman hidup — kapan pun itu terjadi. Yang kedua berbicara tentang satu kejadian spesifik kemarin. ことがあります tidak memakai penanda waktu spesifik seperti 昨日[きのう]; ました memakainya.'
-    },
-    comparison: {
-      heading: 'Vたことがあります vs Vました — pernah vs sudah.', leftLabel: 'すしを食[た]べたことがあります。', rightLabel: '昨日[きのう]、すしを食[た]べました。',
-      rows: [
-        { aspect: 'Makna', left: 'Pernah — pengalaman hidup', right: 'Sudah — satu kejadian spesifik' },
-        { aspect: 'Waktu', left: 'Tidak spesifik — kapan pun', right: 'Spesifik — kemarin, minggu lalu' },
-        { aspect: 'Negatif', left: '食[た]べたことがありません — belum pernah', right: '食[た]べませんでした — tidak makan (saat itu)' }
-      ],
-      note: 'Pasangan bentuk ta lainnya: Vた＋N (G110) menerangkan kata benda (読[よ]んだ本[ほん]), dan Vた後[あと]で (G123) berarti “sesudah melakukan”. Ketiganya memakai bentuk ta yang sama untuk menandai “sudah selesai” — yang mengikutinya yang berbeda.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '日本[にほん]へ行[い]きましたことがあります。', right: '日本[にほん]へ行[い]ったことがあります。', reason: 'Pola ini memakai bentuk ta biasa, bukan bentuk ました.' },
-        { wrong: '昨日[きのう]、すしを食[た]べたことがあります。', right: '昨日[きのう]、すしを食[た]べました。', reason: 'Kejadian spesifik kemarin memakai ました; ことがあります untuk pengalaman tanpa waktu spesifik.' },
-        { wrong: 'すしを食[た]べることがあります。', right: 'すしを食[た]べたことがあります。', reason: 'Pengalaman memakai bentuk ta, bukan bentuk kamus — perbuatannya sudah terjadi.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vたことがあります = pernah melakukan: bentuk ta ＋ ことがあります.',
-        'Negatifnya: Vたことがありません — belum pernah.',
-        'Untuk kejadian spesifik dengan waktu jelas, pakai ました saja.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan satu hal yang pernah kamu lakukan dan satu hal yang belum pernah.' }
+      {
+        "form": "飲[の]んだ",
+        "label": "Tindakan dalam bentuk た"
+      },
+      {
+        "form": "ことがあります",
+        "label": "Pola untuk menyampaikan pengalaman"
+      }
+    ],
+    "caption": "Objek · Tindakan dalam bentuk た · Pengalaman",
+    "example": {
+      "ja": "この薬[くすり]を飲[の]んだことがあります。",
+      "translation": "Saya pernah minum obat ini."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai kata “pernah” yang berdiri sendiri: “Saya pernah makan sushi.” Bahasa Jepang memakai konstruksi ことがあります sesudah bentuk ta: 食[た]べたことがあります. “Belum pernah” juga berbeda: ことがありません, bukan sekadar “tidak pernah” dengan ません.',
-  meaning: 'Vたことがあります menyatakan pengalaman — pernah melakukan sesuatu setidaknya sekali. 日本[にほん]へ行[い]ったことがあります berarti “saya pernah pergi ke Jepang”; berapa kali dan kapan tidak penting, yang penting pengalaman itu ada dalam hidup si pembicara.\n\nBentuknya: kata kerja bentuk ta + こと + があります. こと di sini membungkus perbuatan menjadi “hal”, dan があります menyatakan hal itu ada. Negatifnya mengganti あります dengan ありません: 行[い]ったことがありません berarti “belum pernah pergi”. Jawaban singkat untuk pertanyaan pengalaman cukup はい、あります / いいえ、ありません.\n\nBedakan dengan bentuk lampau biasa ました. 昨日[きのう]、すしを食[た]べました berbicara tentang satu kejadian spesifik kemarin. すしを食[た]べたことがあります berbicara tentang pengalaman hidup tanpa waktu spesifik. Karena itu ことがあります tidak pernah memakai penanda waktu seperti 昨日[きのう] atau 先週[せんしゅう].',
-  visual: { kind: 'formation', caption: 'Bentuk ta menandai sudah terjadi — ことがあります menandai pengalaman itu ada.', items: [
-    { label: 'BENTUK TA', form: '行[い]った', description: 'dari 行[い]きます' },
-    { label: 'HAL', form: 'こと', description: 'perbuatan dibungkus menjadi “hal”' },
-    { label: 'PENGALAMAN ADA', form: '行[い]ったことがあります', description: 'pernah pergi' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah ini tentang pengalaman — pernah atau belum pernah?',
-    'Ubah kata kerjanya ke bentuk ta.',
-    'Tambahkan ことがあります (atau ことがありません).',
-    'Periksa: kalau waktunya spesifik (kemarin), pakai ました saja.'
-  ], borderline: { situation: 'Teman bertanya apakah kamu pernah makan sushi. Kamu pernah makan sushi sekali, dua tahun lalu.', choice: 'はい、すしを食[た]べたことがあります。', reason: 'Waktunya tidak spesifik dan yang ditanyakan adalah pengalaman — ことがあります. 昨日[きのう]、食[た]べました hanya untuk kejadian spesifik kemarin.' } },
-  comparison: { title: 'Pernah vs sudah (kejadian spesifik)', leftLabel: 'すしを食[た]べたことがあります。', rightLabel: '昨日[きのう]、すしを食[た]べました。', rows: [
-    { aspect: 'Isi utama', left: 'Pernah makan sushi.', right: 'Makan sushi kemarin.' },
-    { aspect: 'Waktu', left: 'Tidak spesifik.', right: 'Spesifik — kemarin.' },
-    { aspect: 'Negatif', left: '食[た]べたことがありません.', right: '食[た]べませんでした.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan pengalamanmu kepada teman.', ja: '私[わたし]は富士山[ふじさん]を見[み]たことがあります。', translation: 'Saya pernah melihat Gunung Fuji.', note: '見[み]たことがあります: bentuk ta 見[み]た + ことがあります — pengalaman, tanpa waktu spesifik.' },
-    { kind: 'dialogue', context: 'Teman bertanya apakah kamu pernah pergi ke Jepang.', ja: 'A：日本[にほん]へ行[い]ったことがありますか。\nB：はい、あります。去年[きょねん]行[い]きました。', translation: 'A: Apakah kamu pernah pergi ke Jepang?\nB: Ya, pernah. Saya pergi tahun lalu.', note: 'Jawaban singkat はい、あります, lalu detail waktunya memakai ました (去年[きょねん]行[い]きました).' },
-    { kind: 'reading', context: 'Kamu menulis tiga pengalamanmu.', ja: '私[わたし]はすしを食[た]べたことがあります。富士山[ふじさん]を見[み]たことがあります。でも、スキーをしたことがありません。', translation: 'Saya pernah makan sushi. Pernah melihat Gunung Fuji. Tetapi saya belum pernah bermain ski.', note: 'Dua “pernah” (ことがあります) dan satu “belum pernah” (ことがありません).' }
+  "verbPages": {
+    "formation": {
+      "heading": "Sambungkan bentuk た dengan ことがあります",
+      "pattern": "V bentuk た + ことが + あります",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "飲[の]む",
+          "stem": "飲[の]んだ",
+          "result": "飲[の]んだことがあります"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "行[い]く",
+          "stem": "行[い]った",
+          "result": "行[い]ったことがあります"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "受[う]ける",
+          "stem": "受[う]けた",
+          "result": "受[う]けたことがあります"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べた",
+          "result": "食[た]べたことがあります"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "した",
+          "result": "したことがあります"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[き]た",
+          "result": "来[き]たことがあります"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Pertanyaan · Petugas apotek ingin tahu pengalaman pelanggan.",
+          "ja": "この薬[くすり]を飲[の]んだことがありますか。",
+          "translation": "Apakah Anda pernah minum obat ini?"
+        },
+        {
+          "use": "Jawaban negatif lengkap · Pelanggan belum punya pengalaman minum obat itu.",
+          "ja": "この薬[くすり]を飲[の]んだことがありません。",
+          "translation": "Saya belum pernah minum obat ini."
+        }
+      ],
+      "note": "Letakkan こと langsung setelah bentuk た. Pada 飲[の]んだ, huruf akhir だ termasuk dalam bentuk た dan tetap dipakai saat membuat pertanyaan atau jawaban negatif."
+    },
+    "examples": {
+      "heading": "Bertukar informasi tentang pengalaman",
+      "sentence": {
+        "label": "Pengalaman pemeriksaan",
+        "ja": "病院[びょういん]で診察[しんさつ]を受[う]けたことがあります。",
+        "translation": "Saya pernah menjalani pemeriksaan di rumah sakit."
+      },
+      "dialogue": {
+        "label": "Mengobrol tentang dokter gigi",
+        "turns": [
+          {
+            "ja": "A: あの歯医者[はいしゃ]に行[い]ったことがありますか。",
+            "translation": "A: Kamu pernah pergi ke dokter gigi itu?"
+          },
+          {
+            "ja": "B: いいえ、ありません。",
+            "translation": "B: Belum pernah."
+          }
+        ],
+        "note": "Pertanyaan A sudah menyebut tempat dan tindakannya, jadi いいえ、ありません。 cukup sebagai jawaban. Bentuk lengkapnya bisa いいえ、あの歯医者[はいしゃ]に行[い]ったことがありません。 Jika B pernah ke sana, ia bisa menjawab はい、あります。 (“Ya, pernah.”)."
+      },
+      "reading": {
+        "label": "Catatan kunjungan ke apotek",
+        "ja": "駅[えき]の近[ちか]くの薬局[やっきょく]に行[い]ったことがあります。\n昨日[きのう]はそこで薬[くすり]を買[か]いました。",
+        "translation": "Saya pernah pergi ke apotek dekat stasiun.\nKemarin saya membeli obat di sana."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan pengalaman yang sedang dibicarakan",
+      "steps": [
+        "Pilih verba yang tepat. Pergi ke rumah sakit dan menjalani pemeriksaan di sana adalah dua pengalaman yang bisa ditanyakan secara terpisah.",
+        "Untuk menanyakan pengalaman, tambahkan か. Saat menjawab, sebutkan tindakan jika perlu memperjelas pengalaman yang dimaksud.",
+        "Jika obrolan membatasi rentangnya, misalnya sejak pindah ke suatu kota, pahami “pernah” dalam rentang itu. Untuk memberi waktu atau jumlah kejadian, tambahkan rincian yang sesuai.",
+        "Pilih あります jika pernah dan ありません jika belum pernah. Bentuk た sebelum こと tetap sama."
+      ],
+      "borderlineTitle": "“Belum pernah” mengikuti cakupan pertanyaan",
+      "borderline": "Seorang petugas klinik bertanya apakah pasien pernah membuat janji temu di klinik itu. Dengan bentuk negatif, 一度[いちど]も berarti “sekali pun”.\n\nいいえ、一度[いちど]もありません。 — Belum pernah, sekali pun.\n\nJawaban itu berarti pasien belum pernah membuat janji temu di klinik tersebut. Kalau pengalaman di klinik lain juga ingin diketahui, petugas perlu menanyakannya secara terpisah."
+    },
+    "comparison": {
+      "heading": "Pengalaman dan kejadian kemarin",
+      "leftLabel": "Vたことがあります",
+      "rightLabel": "Vました",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "この薬[くすり]を飲[の]んだことがあります。",
+          "right": "昨日[きのう]、この薬[くすり]を飲[の]みました。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Saya pernah minum obat ini.",
+          "right": "Kemarin saya minum obat ini."
+        },
+        {
+          "aspect": "Maksud",
+          "left": "Memberi tahu bahwa pengalaman itu ada.",
+          "right": "Melaporkan tindakan yang terjadi kemarin."
+        },
+        {
+          "aspect": "Bentuk predikat",
+          "left": "飲[の]んだ + ことがあります.",
+          "right": "飲[の]みました, bentuk lampau sopan."
+        },
+        {
+          "aspect": "Rincian waktu",
+          "left": "Tanggal dan jumlah pastinya belum disebut pada kalimat ini.",
+          "right": "昨日[きのう] menetapkan waktu tindakan yang dilaporkan."
+        }
+      ],
+      "note": "Kedua kalimat bisa merujuk pada satu kali minum obat yang sama. Carilah informasi yang sedang diminta, yaitu apakah pengalamannya ada atau apa yang terjadi pada waktu tertentu.",
+      "mistakesHeading": "Periksa bentuk verba sebelum こと",
+      "mistakes": [
+        {
+          "kind": "alternative",
+          "wrong": "飲[の]むことがあります",
+          "right": "飲[の]んだことがあります",
+          "reason": "飲[の]むことがあります dapat berarti “kadang minum” dalam konteks lain. Untuk menyampaikan maksud “pernah minum”, pakai bentuk た, yaitu 飲[の]んだ."
+        },
+        {
+          "wrong": "食[た]べましたことがあります",
+          "right": "食[た]べたことがあります",
+          "reason": "食[た]べました adalah bentuk lampau sopan. Pada pola pengalaman ini, gunakan bentuk た 食[た]べた sebelum こと. Kesopanan kalimat sudah ditandai oleh あります."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Perhatikan tindakan, tempat, dan rentang waktu yang ditanyakan. Lalu cocokkan bentuk jawaban dengan informasi yang diminta."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Pakai Vたことがあります untuk menyatakan bahwa **pengalaman itu pernah terjadi** setidaknya sekali dalam rentang yang dibicarakan.",
+        "Letakkan ことがあります setelah bentuk た. Tambahkan か untuk bertanya. Pakai ありません untuk menjawab “belum pernah”.",
+        "Kegiatan dan tempat yang disebut menentukan cakupan pengalaman. Untuk menyebut tanggal atau jumlah pastinya, beri keterangan tambahan.\n\nTemanmu ingin tahu apakah kamu sudah punya pengalaman membuat janji temu. Kamu menjawab secara singkat karena tindakannya sudah jelas.\nはい、あります。 — Ya, pernah."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Kamu dan seorang teman bertukar informasi tentang pengalaman di fasilitas kesehatan. Tulis dua kalimat.\n\n1. Saya pernah menjalani pemeriksaan di rumah sakit ini.\n2. Apa kamu pernah datang ke apotek ini?"
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "この薬[くすり]を menyebut obat yang diminum. 飲[の]んだことがあります menyatakan bahwa pengalaman minum obat itu terjadi **setidaknya sekali**. “Saya” dipahami karena pelanggan menjawab tentang dirinya sendiri.",
+        "conclusion": "Dari jawaban itu, petugas tahu bahwa pelanggan mengenal obat tersebut dari pengalaman sendiri.",
+        "note": {
+          "heading": "Pengalaman dan rinciannya",
+          "body": "この berarti “ini”, 薬[くすり] berarti “obat”, dan 飲[の]む berarti “minum”.\n\nKalimat ini menjawab apakah pelanggan pernah minum obat itu. Tanggal dan jumlah pastinya perlu keterangan tambahan."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk て yang sudah kamu kenal. Ganti akhiran て menjadi た atau で menjadi だ. Setelah itu, sambungkan langsung dengan こと. Frasa Vたこと menunjuk pengalaman melakukan tindakan tersebut, dan が menandai frasa itu sebelum あります.\n\n行[い]く berarti “pergi”, 受[う]ける “menerima” atau “menjalani”, 食[た]べる “makan”, する “melakukan”, dan 来[く]る “datang”. Perhatikan 行[い]って → 行[い]った dan perubahan bacaan 来[く]る → 来[き]た.\n\nSaat membantu teman menghubungi klinik, kamu menyebut pengalaman membuat janji temu. 予約[よやく]をする berarti “membuat janji temu” dalam konteks ini.\n\n予約[よやく]をしたことがあります。 — Saya pernah membuat janji temu.\n\nUntuk bertanya, tambahkan か setelah あります. Untuk menyatakan “belum pernah”, pertahankan 飲[の]んだ dan ubah あります menjadi ありません.",
+        "worked": [
+          {
+            "form": "飲[の]む",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "飲[の]んで",
+            "label": "Bentuk て"
+          },
+          {
+            "form": "飲[の]んだ",
+            "label": "Bentuk た dengan akhiran だ"
+          },
+          {
+            "form": "飲[の]んだことがあります",
+            "label": "Pola pengalaman"
+          },
+          {
+            "form": "この薬[くすり]を飲[の]んだことがあります。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Saya pernah minum obat ini.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk た · Bentuk pengalaman",
+        "rows": [
+          {
+            "verb": "飲[の]む",
+            "stem": "飲[の]んだ",
+            "result": "飲[の]んだことがあります"
+          },
+          {
+            "verb": "行[い]く",
+            "stem": "行[い]った",
+            "result": "行[い]ったことがあります"
+          },
+          {
+            "verb": "受[う]ける",
+            "stem": "受[う]けた",
+            "result": "受[う]けたことがあります"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べた",
+            "result": "食[た]べたことがあります"
+          },
+          {
+            "verb": "する",
+            "stem": "した",
+            "result": "したことがあります"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]た",
+            "result": "来[き]たことがあります"
+          }
+        ],
+        "variantsHeading": "Pertanyaan dan jawaban negatif",
+        "noteHeading": "Periksa bentuk tepat sebelum こと"
+      },
+      "examples": {
+        "intro": "Perhatikan siapa yang punya pengalaman, tindakan apa yang disebut, dan apakah penutur menyebut kejadian tertentu.",
+        "sentenceNote": "病院[びょういん]で menyebut tempat pemeriksaan. 受[う]けたことがあります mengabarkan adanya pengalaman menjalani pemeriksaan.",
+        "readingNote": "行[い]ったことがあります menjawab apakah penutur punya pengalaman pergi ke apotek itu. そこで berarti “di sana”, dan 昨日[きのう]は menyebut waktu pembelian obat pada kalimat berikutnya.",
+        "sentenceContext": "Saat mengobrol dengan teman, seorang pasien menceritakan pengalamannya menjalani pemeriksaan. 病院[びょういん] berarti “rumah sakit”, dan 診察[しんさつ]を受[う]ける berarti “menjalani pemeriksaan”.",
+        "dialogueContext": "A sedang mencari dokter gigi dan ingin tahu apakah B punya pengalaman berkunjung ke tempat yang sedang mereka bicarakan. あの berarti “itu”, dan 歯医者[はいしゃ] berarti “dokter gigi”.",
+        "readingContext": "Seorang penutur menulis catatan untuk teman yang bertanya tentang apotek di dekat stasiun. 駅[えき] berarti “stasiun”, 近[ちか]く “dekat”, 薬局[やっきょく] “apotek”, 昨日[きのう] “kemarin”, dan 買[か]う “membeli”."
+      },
+      "usage": {
+        "intro": "Sebelum bertanya atau menjawab, tentukan tindakan dan rentang waktu yang dimaksud. Keduanya membantu lawan bicara memahami pengalaman mana yang dibahas.",
+        "titles": [
+          "Tindakan apa yang dimaksud?",
+          "Apakah kamu bertanya atau menjawab?",
+          "Rentang waktu mana yang dibicarakan?",
+          "Apakah pengalaman itu ada?"
+        ],
+        "examplesHeading": "Pengalaman tanpa tanggal dan pengalaman dengan jumlah",
+        "examples": [
+          {
+            "label": "Pengalaman tanpa tanggal — Di depan rumah sakit, kamu memberi tahu teman bahwa kamu pernah datang ke tempat itu. ここ berarti “di sini”, atau “ke sini” bersama に dan verba datang.",
+            "ja": "ここに来[き]たことがあります。",
+            "translation": "Saya pernah datang ke sini."
+          },
+          {
+            "label": "Pengalaman dengan jumlah yang disebut — Saat diminta menyebut berapa kali pernah datang ke rumah sakit ini, kamu menyebut satu kunjungan. 一度[いちど] berarti “sekali”.",
+            "ja": "この病院[びょういん]に一度[いちど]来[き]たことがあります。",
+            "translation": "Saya pernah datang ke rumah sakit ini sekali."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan pelanggan di apotek menjawab dua pertanyaan. Pertanyaan pertama menanyakan pengalamannya dengan obat itu. Pertanyaan kedua menanyakan apakah ia minum obat itu kemarin.",
+        "closing": "Pola pengalaman juga dapat memakai keterangan waktu. Misalnya, 前[まえ]に berarti “sebelumnya” dan dapat memberi kerangka waktu pada laporan pengalaman."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G122-Q4",
+            "heading": "Di apotek"
+          },
+          {
+            "questionId": "G122-Q5",
+            "heading": "Obrolan tentang pemeriksaan"
+          },
+          {
+            "questionId": "G122-Q6",
+            "heading": "Catatan kunjungan"
+          },
+          {
+            "questionId": "G122-Q7",
+            "heading": "Janji temu"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "この病院[びょういん]で",
+            "translation": "di rumah sakit ini"
+          },
+          {
+            "ja": "この薬局[やっきょく]に",
+            "translation": "ke apotek ini"
+          },
+          {
+            "ja": "診察[しんさつ]を受[う]ける",
+            "translation": "menjalani pemeriksaan"
+          },
+          {
+            "ja": "来[く]る",
+            "translation": "datang"
+          }
+        ],
+        "rubric": [
+          "Sebutkan pemeriksaan di rumah sakit ini dan kedatangan ke apotek ini pada kalimat masing-masing.",
+          "Pakai bentuk た sebelum こと pada kedua kalimat.",
+          "Akhiri kalimat pertama dengan あります dan kalimat kedua dengan ありますか."
+        ],
+        "writingHint": "Gunakan で untuk tempat pemeriksaan dan に untuk tujuan datang. Pada kalimat kedua, tandai pertanyaan dengan か."
+      }
+    }
+  },
+  "indonesianContrast": "Bahasa Indonesia menaruh “pernah” sebelum verba. Dalam pola Jepang ini, bentuk た muncul sebelum ことがあります.",
+  "meaning": "Di apotek, seorang petugas menunjukkan kemasan obat dan bertanya tentang pengalaman pelanggan. Pelanggan mengenali kemasannya dan menjawab berdasarkan pengalamannya sendiri.\n\nこの薬[くすり]を飲[の]んだことがあります。 — Saya pernah minum obat ini.\n\nこの berarti “ini”, 薬[くすり] berarti “obat”, dan 飲[の]む berarti “minum”.\n\nこの薬[くすり]を menyebut obat yang diminum. 飲[の]んだことがあります menyatakan bahwa pengalaman minum obat itu terjadi **setidaknya sekali**. “Saya” dipahami karena pelanggan menjawab tentang dirinya sendiri.\n\nDari jawaban itu, petugas tahu bahwa pelanggan mengenal obat tersebut dari pengalaman sendiri.\n\nKalimat ini menjawab apakah pelanggan pernah minum obat itu. Tanggal dan jumlah pastinya perlu keterangan tambahan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Sambungkan bentuk た dengan ことがあります",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "飲[の]む",
+        "description": "Mulai dengan 飲[の]む, “minum”."
+      },
+      {
+        "label": "Bentuk て",
+        "form": "飲[の]んで",
+        "description": "Tinjau bentuk て dari 飲[の]む, yaitu 飲[の]んで."
+      },
+      {
+        "label": "Bentuk た dengan akhiran だ",
+        "form": "飲[の]んだ",
+        "description": "Ganti で di akhir dengan だ."
+      },
+      {
+        "label": "Pola pengalaman",
+        "form": "飲[の]んだことがあります",
+        "description": "Tambahkan ことがあります langsung setelah 飲[の]んだ."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "この薬[くすり]を飲[の]んだことがあります。",
+        "description": "Sebutkan obatnya dengan この薬[くすり]を sebelum verba."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tindakan apa yang dimaksud? Pilih verba yang tepat. Pergi ke rumah sakit dan menjalani pemeriksaan di sana adalah dua pengalaman yang bisa ditanyakan secara terpisah.",
+      "Apakah kamu bertanya atau menjawab? Untuk menanyakan pengalaman, tambahkan か. Saat menjawab, sebutkan tindakan jika perlu memperjelas pengalaman yang dimaksud.",
+      "Rentang waktu mana yang dibicarakan? Jika obrolan membatasi rentangnya, misalnya sejak pindah ke suatu kota, pahami “pernah” dalam rentang itu. Untuk memberi waktu atau jumlah kejadian, tambahkan rincian yang sesuai.",
+      "Apakah pengalaman itu ada? Pilih あります jika pernah dan ありません jika belum pernah. Bentuk た sebelum こと tetap sama."
+    ],
+    "borderline": {
+      "situation": "Seorang petugas klinik bertanya apakah pasien pernah membuat janji temu di klinik itu. Dengan bentuk negatif, 一度[いちど]も berarti “sekali pun”.",
+      "choice": "いいえ、一度[いちど]もありません。",
+      "reason": "Jawaban itu berarti pasien belum pernah membuat janji temu di klinik tersebut. Kalau pengalaman di klinik lain juga ingin diketahui, petugas perlu menanyakannya secara terpisah."
+    }
+  },
+  "comparison": {
+    "title": "Pengalaman dan kejadian kemarin",
+    "leftLabel": "Vたことがあります",
+    "rightLabel": "Vました",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "この薬[くすり]を飲[の]んだことがあります。",
+        "right": "昨日[きのう]、この薬[くすり]を飲[の]みました。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Saya pernah minum obat ini.",
+        "right": "Kemarin saya minum obat ini."
+      },
+      {
+        "aspect": "Maksud",
+        "left": "Memberi tahu bahwa pengalaman itu ada.",
+        "right": "Melaporkan tindakan yang terjadi kemarin."
+      },
+      {
+        "aspect": "Bentuk predikat",
+        "left": "飲[の]んだ + ことがあります.",
+        "right": "飲[の]みました, bentuk lampau sopan."
+      },
+      {
+        "aspect": "Rincian waktu",
+        "left": "Tanggal dan jumlah pastinya belum disebut pada kalimat ini.",
+        "right": "昨日[きのう] menetapkan waktu tindakan yang dilaporkan."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Saat mengobrol dengan teman, seorang pasien menceritakan pengalamannya menjalani pemeriksaan. 病院[びょういん] berarti “rumah sakit”, dan 診察[しんさつ]を受[う]ける berarti “menjalani pemeriksaan”.",
+      "ja": "病院[びょういん]で診察[しんさつ]を受[う]けたことがあります。",
+      "translation": "Saya pernah menjalani pemeriksaan di rumah sakit.",
+      "note": "病院[びょういん]で menyebut tempat pemeriksaan. 受[う]けたことがあります mengabarkan adanya pengalaman menjalani pemeriksaan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A sedang mencari dokter gigi dan ingin tahu apakah B punya pengalaman berkunjung ke tempat yang sedang mereka bicarakan. あの berarti “itu”, dan 歯医者[はいしゃ] berarti “dokter gigi”.",
+      "ja": "A: あの歯医者[はいしゃ]に行[い]ったことがありますか。\nB: いいえ、ありません。",
+      "translation": "A: Kamu pernah pergi ke dokter gigi itu?\nB: Belum pernah.",
+      "note": "Pertanyaan A sudah menyebut tempat dan tindakannya, jadi いいえ、ありません。 cukup sebagai jawaban. Bentuk lengkapnya bisa いいえ、あの歯医者[はいしゃ]に行[い]ったことがありません。 Jika B pernah ke sana, ia bisa menjawab はい、あります。 (“Ya, pernah.”)."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang penutur menulis catatan untuk teman yang bertanya tentang apotek di dekat stasiun. 駅[えき] berarti “stasiun”, 近[ちか]く “dekat”, 薬局[やっきょく] “apotek”, 昨日[きのう] “kemarin”, dan 買[か]う “membeli”.",
+      "ja": "駅[えき]の近[ちか]くの薬局[やっきょく]に行[い]ったことがあります。\n昨日[きのう]はそこで薬[くすり]を買[か]いました。",
+      "translation": "Saya pernah pergi ke apotek dekat stasiun.\nKemarin saya membeli obat di sana.",
+      "note": "行[い]ったことがあります menjawab apakah penutur punya pengalaman pergi ke apotek itu. そこで berarti “di sana”, dan 昨日[きのう]は menyebut waktu pembelian obat pada kalimat berikutnya."
+    }
   ],
-  production: { prompt: 'Teman bertanya pengalamanmu. Katakan satu hal yang pernah kamu lakukan dan satu hal yang belum pernah.', given: ['すしを食[た]べます — makan sushi', 'スキーをします — bermain ski', '日本[にほん]へ行[い]きます — pergi ke Jepang'], rubric: ['Kedua kalimat memakai bentuk ta + ことがあります / ことがありません.', 'Satu positif (pernah), satu negatif (belum pernah).', 'Tidak ada penanda waktu spesifik seperti 昨日[きのう].'], sample: 'すしを食[た]べたことがあります。でも、スキーをしたことがありません。', translation: 'Saya pernah makan sushi. Tetapi saya belum pernah bermain ski.', note: 'Jangan memakai ました — pengalaman memakai bentuk ta + ことがあります.' },
-  questions: [
-    { prompt: 'Teman bertanya apakah kamu pernah pergi ke Jepang. Kamu pernah pergi sekali. Pilih jawabanmu.', stem: '', options: ['日本[にほん]へ行[い]きました。', '日本[にほん]へ行[い]ったことがあります。', '日本[にほん]へ行[い]くことがあります。', '日本[にほん]へ行[い]っていません。'], answer: 1, feedback: ['行[い]きました menyatakan satu kejadian lampau — bukan “pernah” sebagai pengalaman.', 'Tepat. 行[い]ったことがあります menyatakan pengalaman pernah pergi.', 'Bentuk kamus 行[い]く salah — pengalaman memakai bentuk ta.', '行[い]っていません menyatakan tidak sedang pergi — bukan tentang pengalaman.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: 'すしを食[た]べたことがありません。', options: ['Pembicara tidak suka sushi.', 'Pembicara belum pernah makan sushi.', 'Pembicara tidak makan sushi kemarin.', 'Pembicara tidak akan makan sushi.'], answer: 1, feedback: ['Kalimat ini tidak menyatakan suka atau tidak suka — hanya pengalaman.', 'Tepat. ことがありません berarti belum pernah.', '“Tidak makan kemarin” memakai ませんでした — bukan ことがありません.', 'Kalimat ini tidak menyatakan rencana masa depan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '日本[にほん]へ行[い]きましたことがあります。', options: ['日本[にほん]へ行[い]ったことがあります。', '日本[にほん]へ行[い]くことがあります。', '日本[にほん]へ行[い]きました。', '日本[にほん]へ行[い]っています。'], answer: 0, feedback: ['Tepat. Pengalaman memakai bentuk ta biasa: 行[い]ったことがあります.', 'Bentuk kamus salah — pengalaman memakai bentuk ta.', 'Kalimat ini gramatikal, tetapi maknanya satu kejadian lampau, bukan “pernah”.', '行[い]っています berarti sedang pergi — bukan pengalaman.'] },
-    { prompt: 'Lengkapi pertanyaan tentang pengalaman: apakah lawan bicara pernah melihat Gunung Fuji?', stem: '富士山[ふじさん]を見[み]たことが＿＿か。', options: ['あります', 'ありません', 'います', 'でした'], answer: 0, feedback: ['Tepat. 見[み]たことがありますか menanyakan pengalaman pernah melihat.', 'ありません dipakai untuk pernyataan negatif — bukan untuk pertanyaan “pernah?”.', 'います tidak dipakai dalam pola pengalaman ini.', 'でした tidak cocok dengan ことが — pola pengalaman memakai あります.'] }
+  "production": {
+    "prompt": "Kamu dan seorang teman bertukar informasi tentang pengalaman di fasilitas kesehatan. Tulis dua kalimat.\n\n1. Saya pernah menjalani pemeriksaan di rumah sakit ini.\n2. Apa kamu pernah datang ke apotek ini?",
+    "given": [
+      "この病院[びょういん]で — di rumah sakit ini",
+      "この薬局[やっきょく]に — ke apotek ini",
+      "診察[しんさつ]を受[う]ける — menjalani pemeriksaan",
+      "来[く]る — datang"
+    ],
+    "rubric": [
+      "Sebutkan pemeriksaan di rumah sakit ini dan kedatangan ke apotek ini pada kalimat masing-masing.",
+      "Pakai bentuk た sebelum こと pada kedua kalimat.",
+      "Akhiri kalimat pertama dengan あります dan kalimat kedua dengan ありますか."
+    ],
+    "sample": "この病院[びょういん]で診察[しんさつ]を受[う]けたことがあります。\nこの薬局[やっきょく]に来[き]たことがありますか。",
+    "translation": "Saya pernah menjalani pemeriksaan di rumah sakit ini.\nApa kamu pernah datang ke apotek ini?",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Petugas bertanya apakah kamu pernah minum obat yang ia tunjukkan. Kamu memang pernah. Pilih jawaban yang menyatakan pengalaman minum obat ini tanpa menambahkan tanggal tertentu.",
+      "stem": "",
+      "options": [
+        "昨日[きのう]、この薬[くすり]を飲[の]みました。",
+        "この薬[くすり]を飲[の]んだことがありません。",
+        "この薬[くすり]を飲[の]んだことがあります。",
+        "この薬[くすり]を飲[の]んだことがありますか。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "飲[の]みました sah untuk melaporkan kejadian lampau. Kalimat ini menyebut “kemarin”, padahal yang diketahui hanya bahwa kamu punya pengalaman minum obat ini.",
+        "ありません menyatakan “belum pernah”. Situasinya menyebut bahwa kamu punya pengalaman minum obat itu.",
+        "飲[の]んだことがあります menyampaikan bahwa pengalaman itu ada. Kalimat ini sesuai dengan informasi yang diminta.",
+        "か menjadikannya pertanyaan tentang pengalaman. Di sini kamu sedang memberikan jawaban."
+      ]
+    },
+    {
+      "prompt": "Temanmu sedang membicarakan rumah sakit ini dan menjawab pertanyaan tentang pengalamannya. Apa arti jawabannya?",
+      "stem": "この病院[びょういん]で診察[しんさつ]を受[う]けたことがありません。",
+      "options": [
+        "Ia belum pernah menjalani pemeriksaan di rumah sakit ini.",
+        "Ia tidak menjalani pemeriksaan kemarin di rumah sakit ini.",
+        "Ia pernah menjalani pemeriksaan sekali di rumah sakit ini.",
+        "Ia belum pernah datang ke rumah sakit ini."
+      ],
+      "answer": 0,
+      "feedback": [
+        "受[う]けたことがありません berarti belum punya pengalaman menjalani pemeriksaan. この病院[びょういん]で membatasi tempatnya.",
+        "Kalimat membahas pengalaman sebelumnya di rumah sakit ini. Untuk membatasi laporan pada kemarin, perlu keterangan seperti 昨日[きのう].",
+        "ありません menyatakan belum pernah. Laporan pengalaman positif akan memakai あります, dan jumlah sekali memerlukan keterangan tersendiri.",
+        "Tindakan yang disebut adalah 診察[しんさつ]を受[う]ける, “menjalani pemeriksaan”. Pengalaman datang ke rumah sakit itu perlu ditanyakan secara terpisah."
+      ]
+    },
+    {
+      "prompt": "Seseorang ingin mengatakan “Saya pernah pergi ke dokter gigi itu.” Perbaiki bagian yang keliru sambil mempertahankan maksud tersebut.",
+      "stem": "あの歯医者[はいしゃ]に行[い]きましたことがあります。",
+      "options": [
+        "あの歯医者[はいしゃ]に行[い]ってことがあります。",
+        "あの歯医者[はいしゃ]に行[い]ったことがありません。",
+        "あの歯医者[はいしゃ]に行[い]きました。",
+        "あの歯医者[はいしゃ]に行[い]ったことがあります。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "行[い]って masih berbentuk て. Ubah akhiran て menjadi た untuk mendapatkan 行[い]った sebelum こと.",
+        "行[い]った sudah tepat, dan kalimatnya gramatikal. ありません mengubah maksudnya menjadi “belum pernah”.",
+        "行[い]きました bisa melaporkan kunjungan yang sudah terjadi. Untuk menyebut pengalaman secara eksplisit, gunakan bentuk た diikuti ことがあります.",
+        "行[い]った adalah bentuk た dari 行[い]く. Ketika diikuti ことがあります, hasilnya menyatakan pengalaman pergi ke dokter gigi itu."
+      ]
+    },
+    {
+      "prompt": "Kamu sedang membantu teman menelepon klinik. Kamu ingin tahu apakah ia pernah membuat janji temu sebelumnya. Kamu belum tahu jawabannya dan bertanya secara netral. Lengkapi pertanyaannya.",
+      "stem": "前[まえ]に予約[よやく]を＿＿＿。",
+      "options": [
+        "しませんでしたか",
+        "したことがありますか",
+        "したことがあります",
+        "したことがありません"
+      ],
+      "answer": 1,
+      "feedback": [
+        "しませんでしたか memakai bentuk tanya negatif lampau. Bentuk itu bisa dipakai untuk mengecek apakah suatu janji temu tertentu tidak dibuat. Di sini kamu bertanya apakah teman pernah membuat janji temu.",
+        "した adalah bentuk た dari する. ことがありますか menjadikannya pertanyaan tentang pengalaman membuat janji temu.",
+        "したことがあります mengabarkan bahwa pengalaman itu ada. Tambahkan か untuk menanyakannya.",
+        "したことがありません mengabarkan bahwa seseorang belum pernah membuat janji temu. Situasinya meminta pertanyaan tentang pengalaman teman."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '行[い]きます', to: '行[い]った → 行[い]ったことがあります。', note: 'Ubah ke bentuk ta, tambah ことがあります.' }], rows: [
-    { base: '見[み]ます', formed: '見[み]たことがあります。', note: 'Bentuk ta-nya 見[み]た.' },
-    { base: '食[た]べます', formed: '食[た]べたことがあります。', note: 'Bentuk ta-nya 食[た]べた.' },
-    { base: 'します', formed: 'したことがあります。', note: 'Bentuk ta-nya した.' },
-    { base: '来[き]ます', formed: '来[き]たことがあります。', note: 'Bentuk ta-nya 来[き]た.' }
-  ], note: 'Selalu bentuk ta biasa + ことがあります. Jangan memakai ました, bentuk kamus, atau penanda waktu spesifik.' },
-  mistakes: [
-    { wrong: '日本[にほん]へ行[い]きましたことがあります。', right: '日本[にほん]へ行[い]ったことがあります。', reason: 'Pola ini memakai bentuk ta biasa, bukan bentuk ました.' },
-    { wrong: '昨日[きのう]、すしを食[た]べたことがあります。', right: '昨日[きのう]、すしを食[た]べました。', reason: 'Kejadian spesifik kemarin memakai ました; ことがあります untuk pengalaman tanpa waktu spesifik.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "飲[の]む",
+        "to": "飲[の]んで",
+        "note": "Tinjau bentuk て dari 飲[の]む, yaitu 飲[の]んで."
+      },
+      {
+        "from": "飲[の]んで",
+        "to": "飲[の]んだ",
+        "note": "Ganti で di akhir dengan だ."
+      },
+      {
+        "from": "飲[の]んだ",
+        "to": "飲[の]んだことがあります",
+        "note": "Tambahkan ことがあります langsung setelah 飲[の]んだ."
+      },
+      {
+        "from": "飲[の]んだことがあります",
+        "to": "この薬[くすり]を飲[の]んだことがあります。",
+        "note": "Sebutkan obatnya dengan この薬[くすり]を sebelum verba."
+      }
+    ],
+    "rows": [
+      {
+        "base": "飲[の]んだ",
+        "formed": "飲[の]んだことがあります",
+        "note": "Sambungkan bentuk た langsung dengan ことがあります."
+      },
+      {
+        "base": "行[い]った",
+        "formed": "行[い]ったことがあります",
+        "note": "Sambungkan bentuk た langsung dengan ことがあります."
+      },
+      {
+        "base": "受[う]けた",
+        "formed": "受[う]けたことがあります",
+        "note": "Sambungkan bentuk た langsung dengan ことがあります."
+      },
+      {
+        "base": "食[た]べた",
+        "formed": "食[た]べたことがあります",
+        "note": "Sambungkan bentuk た langsung dengan ことがあります."
+      },
+      {
+        "base": "した",
+        "formed": "したことがあります",
+        "note": "Sambungkan bentuk た langsung dengan ことがあります."
+      },
+      {
+        "base": "来[き]た",
+        "formed": "来[き]たことがあります",
+        "note": "Sambungkan bentuk た langsung dengan ことがあります."
+      }
+    ],
+    "note": "Letakkan こと langsung setelah bentuk た. Pada 飲[の]んだ, huruf akhir だ termasuk dalam bentuk た dan tetap dipakai saat membuat pertanyaan atau jawaban negatif."
+  },
+  "mistakes": [
+    {
+      "wrong": "飲[の]むことがあります",
+      "right": "飲[の]んだことがあります",
+      "reason": "飲[の]むことがあります dapat berarti “kadang minum” dalam konteks lain. Untuk menyampaikan maksud “pernah minum”, pakai bentuk た, yaitu 飲[の]んだ."
+    },
+    {
+      "wrong": "食[た]べましたことがあります",
+      "right": "食[た]べたことがあります",
+      "reason": "食[た]べました adalah bentuk lampau sopan. Pada pola pengalaman ini, gunakan bentuk た 食[た]べた sebelum こと. Kesopanan kalimat sudah ditandai oleh あります."
+    }
   ]
 };

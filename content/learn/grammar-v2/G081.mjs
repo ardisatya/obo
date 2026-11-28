@@ -1,121 +1,583 @@
 export default {
-  id: 'G081',
-  title: 'Menawarkan bantuan: Vましょうか',
-  heading: 'Vましょうか — “Boleh saya...? / Mau saya...?”.',
-  definition: 'Bahasa Indonesia menawarkan bantuan dengan “Boleh saya bantu?” atau “Mau saya bawakan?”. Bahasa Jepang memakai masu stem + ましょうか: 荷物[にもつ]を持[も]ちましょうか. Pola ini bertanya apakah lawan bicara mau menerima bantuanmu — jawabannya bisa “ya, tolong” atau “tidak, terima kasih”.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'V masu stem', label: 'KEGIATAN YANG DITAWARKAN', note: 'Buang ます: 持[も]ちます → 持[も]ち' },
-      { form: 'ましょうか', label: 'TAWARAN', note: 'Menanyakan apakah tawaran diterima' },
-      { form: 'はい、お願[ねが]いします / いいえ、けっこうです', label: 'JAWABAN', note: 'Menerima atau menolak dengan sopan' }
-    ],
-    caption: '荷物[にもつ]を持[も]ちましょうか — “Boleh saya bawakan tasmu?” Tawaran bantuan, bukan ajakan bersama.',
-    example: { ja: '手伝[てつだ]いましょうか。', translation: 'Boleh saya bantu?' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Masu stem + ましょうか.', pattern: 'V-masu stem ＋ ましょうか',
-      groups: [
-        { group: 'V1', verb: '持[も]ちます', stem: '持[も]ち', result: '持[も]ちましょうか' },
-        { group: 'V2', verb: '手伝[てつだ]います', stem: '手伝[てつだ]い', result: '手伝[てつだ]いましょうか' },
-        { group: 'V3', verb: 'します', stem: 'し', result: 'しましょうか' }
-      ],
-      variants: [
-        { use: 'Membawakan barang', ja: '荷物[にもつ]を持[も]ちましょうか。', translation: 'Boleh saya bawakan tasmu?' },
-        { use: 'Membantu', ja: '手伝[てつだ]いましょうか。', translation: 'Boleh saya bantu?' },
-        { use: 'Membuka jendela', ja: '窓[まど]を開[あ]けましょうか。', translation: 'Boleh saya bukakan jendela?' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai bentuk ます utuh sebelum ましょうか (× 持[も]ちますましょうか). Jawaban yang menerima: はい、お願[ねが]いします. Jawaban yang menolak dengan sopan: いいえ、けっこうです.'
-    },
-    examples: {
-      heading: 'Tiga situasi tawaran.',
-      sentence: { label: '1 · Kalimat tunggal — menawarkan bantuan', ja: '荷物[にもつ]を持[も]ちましょうか。', translation: 'Boleh saya bawakan tasmu?' },
-      dialogue: {
-        label: '2 · Dialog — tawaran diterima',
-        turns: [
-          { ja: 'A：荷物[にもつ]を持[も]ちましょうか。', translation: 'Boleh saya bawakan tasmu?' },
-          { ja: 'B：はい、お願[ねが]いします。', translation: 'Ya, tolong.' }
-        ],
-        note: 'Jawaban yang menerima tawaran memakai お願[ねが]いします — “tolong (lakukan)”.'
+  "id": "G081",
+  "title": "Menawarkan bantuan dan mengusulkan kegiatan ~ Vましょうか",
+  "heading": "Mau aku bawakan barangnya?",
+  "definition": "Seorang teman kesulitan membawa beberapa barang. Kamu menunjuk salah satu barang dan menawarkan diri untuk membawakannya.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "荷物[にもつ]を",
+        "label": "Barang yang ditawarkan untuk dibawa"
       },
-      reading: { label: '3 · Bacaan singkat — tawaran ditolak dengan sopan', ja: 'A：窓[まど]を開[あ]けましょうか。\nB：いいえ、けっこうです。', translation: 'A: Boleh saya bukakan jendela?\nB: Tidak, terima kasih.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kegiatan yang kamu tawarkan untuk dilakukan bagi lawan bicara.',
-        'Ubah kata kerjanya ke masu stem.',
-        'Tempelkan ましょうか.',
-        'Dengarkan jawabannya: はい、お願[ねが]いします (terima) atau いいえ、けっこうです (tolak).'
-      ],
-      borderlineTitle: 'Kasus batas: tawaran vs ajakan bersama',
-      borderline: 'Kalimat 荷物[にもつ]を持[も]ちましょうか berarti “Boleh saya bawakan tasmu?” — kamulah yang membawa, untuk dia. Kalimat 一緒[いっしょ]に行[い]きましょう (G048) berarti “Mari pergi bersama” — kalian berdua pergi. Kalau kegiatannya kamu lakukan sendiri untuk orang lain, pakai ましょうか; kalau kalian melakukannya bersama, pakai ましょう.'
-    },
-    comparison: {
-      heading: 'Vましょうか vs Vましょう — tawaran vs ajakan.', leftLabel: 'Vましょうか (G081)', rightLabel: 'Vましょう (G048)',
-      rows: [
-        { aspect: 'Siapa yang melakukan', left: 'Saya, untuk lawan bicara', right: 'Kita bersama-sama' },
-        { aspect: 'Fungsi', left: 'Menawarkan bantuan', right: 'Mengajak melakukan bersama' },
-        { aspect: 'Contoh', left: '荷物[にもつ]を持[も]ちましょうか。', right: '一緒[いっしょ]に行[い]きましょう。' }
-      ],
-      note: 'Keduanya memakai masu stem + ましょう — bedanya hanya か di akhir dan siapa pelakunya.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '荷物[にもつ]を持[も]ちますましょうか。', right: '荷物[にもつ]を持[も]ちましょうか。', reason: 'Buang ます dulu; ましょうか menempel pada masu stem.' },
-        { wrong: '一緒[いっしょ]に映画[えいが]を見[み]ましょうか。（maksud: mengajak menonton bersama）', right: '一緒[いっしょ]に映画[えいが]を見[み]ましょう。', reason: 'Ajakan bersama memakai ましょう (G048); ましょうか adalah tawaran untuk melakukan sesuatu bagi orang lain.' },
-        { wrong: '手伝[てつだ]いましょうか。→ はい、行[い]きます。', right: '手伝[てつだ]いましょうか。→ はい、お願[ねが]いします。', reason: 'Tawaran dijawab dengan menerima bantuannya (お願[ねが]いします), bukan dengan menyatakan akan pergi.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vましょうか = menawarkan bantuan: masu stem + ましょうか.',
-        'Jawaban: はい、お願[ねが]いします (terima) atau いいえ、けっこうです (tolak).',
-        'Berbeda dengan Vましょう (G048, ajakan bersama) dan Vませんか (G049, undangan).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan: boleh saya bawakan tasmu? Boleh saya bantu?' }
+      {
+        "form": "持[も]ちましょうか",
+        "label": "Tawaran untuk membawa"
+      }
+    ],
+    "caption": "Barang yang dibawa · Tawaran tindakan",
+    "example": {
+      "ja": "荷物[にもつ]を持[も]ちましょうか？",
+      "translation": "Mau aku bawakan barangnya?"
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menawarkan bantuan dengan “Boleh saya...?” tanpa mengubah kata kerja. Bahasa Jepang mengubah kata kerja menjadi masu stem lalu menambah ましょうか: 持[も]ちましょうか. Pola ini juga berbeda dengan ajakan “Mari...” — tawaran dilakukan olehmu untuk orang lain, ajakan dilakukan bersama.',
-  meaning: 'Vましょうか dipakai untuk menawarkan bantuan: kamu melakukan sesuatu untuk lawan bicara, dan kamu bertanya apakah dia mau menerimanya. Polanya: masu stem + ましょうか — 荷物[にもつ]を持[も]ちましょうか, 手伝[てつだ]いましょうか, 窓[まど]を開[あ]けましょうか.\n\nJawaban atas tawaran ada dua. Menerima: はい、お願[ねが]いします (“Ya, tolong”). Menolak dengan sopan: いいえ、けっこうです (“Tidak, terima kasih”). Hafalkan pasangan ini bersama polanya — tawaran tanpa jawaban yang benar terasa belum lengkap.\n\nPola ini mudah tertukar dengan dua pola U08. Vましょう (G048) adalah ajakan bersama: 一緒[いっしょ]に行[い]きましょう (“Mari pergi bersama”) — kalian berdua yang pergi. Vませんか (G049) adalah undangan sopan: 一緒[いっしょ]に映画[えいが]を見[み]ませんか (“Maukah menonton film bersama?”) — mengundang orang lain ikut. Tiga pola, tiga peran: ましょうか = saya bantu kamu, ましょう = kita bersama, ませんか = maukah kamu ikut.',
-  visual: { kind: 'formation', caption: 'Masu stem + ましょうか: tawaran untuk melakukan sesuatu bagi lawan bicara.', items: [
-    { label: 'Kegiatan yang ditawarkan', form: '持[も]ち', description: 'Membawa — masu stem.' },
-    { label: 'Tawaran', form: 'ましょうか', description: 'Boleh saya...?' },
-    { label: 'Jawaban menerima', form: 'はい、お願[ねが]いします', description: 'Ya, tolong.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kegiatan yang kamu tawarkan untuk lawan bicara.',
-    'Ubah kata kerjanya ke masu stem.',
-    'Tempelkan ましょうか.',
-    'Periksa: apakah kamulah yang melakukan, atau kalian bersama? Kalau bersama, pakai ましょう (G048).'
-  ], borderline: { situation: 'Temanmu membawa tas yang berat. Kamu ingin membawakannya untuk dia, bukan pergi bersama.', choice: '荷物[にもつ]を持[も]ちましょうか。', reason: 'Kamulah yang membawa, untuk dia — itu tawaran (ましょうか), bukan ajakan bersama (ましょう).' } },
-  comparison: { title: 'Tawaran atau ajakan', leftLabel: '荷物[にもつ]を持[も]ちましょうか。', rightLabel: '一緒[いっしょ]に行[い]きましょう。', rows: [
-    { aspect: 'Isi utama', left: 'Boleh saya bawakan tasmu?', right: 'Mari pergi bersama.' },
-    { aspect: 'Siapa yang melakukan', left: 'Saya, untuk lawan bicara.', right: 'Kita bersama-sama.' },
-    { aspect: 'Jawaban yang diharapkan', left: 'はい、お願[ねが]いします / いいえ、けっこうです.', right: 'Persetujuan untuk ikut bersama.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu melihat teman membawa tas yang berat.', ja: '荷物[にもつ]を持[も]ちましょうか。', translation: 'Boleh saya bawakan tasmu?', note: '持[も]ちましょうか memakai masu stem 持[も]ち; tawaran untuk membantu teman.' },
-    { kind: 'dialogue', context: 'Kamu menawarkan bantuan dan temanmu menerimanya.', ja: 'A：荷物[にもつ]を持[も]ちましょうか。\nB：はい、お願[ねが]いします。', translation: 'A: Boleh saya bawakan tasmu?\nB: Ya, tolong.', note: 'Jawaban menerima tawaran: はい、お願[ねが]いします.' },
-    { kind: 'reading', context: 'Kamu menawarkan membuka jendela dan temanmu menolak dengan sopan.', ja: 'A：窓[まど]を開[あ]けましょうか。\nB：いいえ、けっこうです。', translation: 'A: Boleh saya bukakan jendela?\nB: Tidak, terima kasih.', note: 'Jawaban menolak tawaran dengan sopan: いいえ、けっこうです.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Ganti ます dengan ましょうか",
+      "pattern": "Vます → pangkal bentuk ます + ましょうか",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "持[も]ちます",
+          "stem": "持[も]ち",
+          "result": "持[も]ちましょうか"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "行[い]きます",
+          "stem": "行[い]き",
+          "result": "行[い]きましょうか"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "撮[と]ります",
+          "stem": "撮[と]り",
+          "result": "撮[と]りましょうか"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "見[み]ます",
+          "stem": "見[み]",
+          "result": "見[み]ましょうか"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べます",
+          "stem": "食[た]べ",
+          "result": "食[た]べましょうか"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "します",
+          "stem": "し",
+          "result": "しましょうか"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "準備[じゅんび]します",
+          "stem": "準備[じゅんび]し",
+          "result": "準備[じゅんび]しましょうか"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Tawaran kepada teman yang kewalahan",
+          "ja": "手伝[てつだ]いましょうか？",
+          "translation": "Mau aku bantu?"
+        },
+        {
+          "use": "Usulan ketika memilih kegiatan bersama",
+          "ja": "一緒[いっしょ]に準備[じゅんび]しましょうか？",
+          "translation": "Bagaimana kalau kita bersiap bersama?"
+        }
+      ],
+      "note": "Perhatikan seluruh akhir kata kerjanya. 持[も]ちますか terbentuk dengan menambahkan か pada 持[も]ちます. Dalam konteks menanyakan rencana teman, pertanyaan itu bisa berarti “Kamu akan membawanya?” Tawaran untuk membawakannya memakai 持[も]ちましょうか."
+    },
+    "examples": {
+      "heading": "Kenali tawaran dan usulannya",
+      "sentence": {
+        "label": "Menawarkan diri membeli tiket",
+        "ja": "切符[きっぷ]を買[か]いましょうか？",
+        "translation": "Mau aku belikan tiketnya?"
+      },
+      "dialogue": {
+        "label": "Menanggapi tawaran membawa tas",
+        "turns": [
+          {
+            "ja": "A: そのかばんも持[も]ちましょうか？",
+            "translation": "Mau aku bawakan tas itu juga?"
+          },
+          {
+            "ja": "B: はい、お願[ねが]いします。",
+            "translation": "Iya, tolong ya."
+          }
+        ],
+        "note": "A menawarkan diri membawa tas tambahan untuk B. B menerima tawaran itu dengan はい、お願[ねが]いします. Itu salah satu cara yang wajar untuk menerima bantuan."
+      },
+      "reading": {
+        "label": "Memilih kegiatan sambil menunggu bus",
+        "ja": "バスは三時[さんじ]です。\nまだ時間[じかん]があります。\n一緒[いっしょ]に公園[こうえん]へ行[い]きましょうか？",
+        "translation": "Busnya berangkat pukul tiga. Kita masih punya waktu. Bagaimana kalau kita ke taman bersama?"
+      }
+    },
+    "usage": {
+      "heading": "Kenali maksud dan pelakunya",
+      "steps": [
+        "Jika penutur melihat kesempatan untuk membantu, bacalah sebagai tawaran. Jika mereka sedang memilih kegiatan, bacalah sebagai usulan untuk dipertimbangkan.",
+        "Dalam tawaran, penutur bersedia ikut bertindak dan lawan bicara dapat menerima bantuannya. Dalam usulan bersama, penutur mengajak lawan bicara ikut melakukan kegiatan itu.",
+        "Lihat siapa yang sedang sibuk atau membutuhkan bantuan. Ungkapan 一緒[いっしょ]に memberi petunjuk bahwa kegiatannya diusulkan untuk dilakukan bersama.",
+        "Ambil pangkal bentuk ます, lalu tambahkan ましょうか. Beri lawan bicara kesempatan untuk menanggapi."
+      ],
+      "borderlineTitle": "Kalau kalimatnya berdiri sendiri",
+      "borderline": "Kamu melihat potongan percakapan tentang membeli tiket tanpa tahu apa yang sedang dilakukan kedua orang itu.\n\n切符[きっぷ]を買[か]いましょうか？ — “Mau aku belikan tiketnya?” atau “Bagaimana kalau kita beli tiketnya?”\n\nKalimat ini bisa menjadi tawaran membeli tiket atau usulan membelinya bersama. Jika maksudnya membeli bersama, 一緒[いっしょ]に切符[きっぷ]を買[か]いましょうか？ bisa membuat pelakunya lebih jelas."
+    },
+    "comparison": {
+      "heading": "Meminta tanggapan dan mengajak langsung",
+      "leftLabel": "Vましょうか",
+      "rightLabel": "Vましょう",
+      "rows": [
+        {
+          "aspect": "Maksud ucapan",
+          "left": "Mengajukan usulan dalam bentuk pertanyaan.",
+          "right": "Menyampaikan ajakan secara langsung."
+        },
+        {
+          "aspect": "Konteks",
+          "left": "Kamu mengusulkan pergi ke taman dan ingin tahu tanggapan temanmu.",
+          "right": "Kalian sudah sepakat dan kamu mengajak temanmu berangkat."
+        },
+        {
+          "aspect": "Contoh",
+          "left": "一緒[いっしょ]に公園[こうえん]へ行[い]きましょうか？",
+          "right": "一緒[いっしょ]に公園[こうえん]へ行[い]きましょう。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Bagaimana kalau kita ke taman bersama?",
+          "right": "Ayo kita ke taman bersama."
+        }
+      ],
+      "note": "Kedua bentuk bisa dipakai untuk mengajak. Akhiran か pada 行[い]きましょうか menjadikan usulan itu sebuah pertanyaan.",
+      "mistakesHeading": "Periksa pangkal dan maksud ucapan",
+      "mistakes": [
+        {
+          "wrong": "持[も]つましょうか",
+          "right": "持[も]ちましょうか",
+          "reason": "持[も]つ adalah bentuk kamus. Bentuk ましょうか memakai pangkal 持[も]ち dari 持[も]ちます."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "行[い]きましょう",
+          "right": "行[い]きましょうか",
+          "reason": "行[い]きましょう gramatikal sebagai ajakan langsung. Jika tugasnya meminta usulan dalam bentuk pertanyaan, akhiri dengan か."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan perhatikan siapa yang akan bertindak. Pilih ucapan atau penafsiran yang paling sesuai."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Pakai Vましょうか untuk menawarkan bantuan atau mengusulkan tindakan bersama sambil memberi lawan bicara ruang untuk menanggapi.",
+        "Lepas ます dari bentuk ます, lalu tambahkan ましょうか pada pangkalnya.",
+        "Untuk mengetahui siapa yang akan bertindak, perhatikan situasi dan petunjuk seperti 一緒[いっしょ]に.\n\nTemanmu kesulitan membawa tas ini. この berarti “ini” sebelum kata benda.\nこのかばんを持[も]ちましょうか？ — Mau aku bawakan tas ini?"
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua ucapan, masing-masing satu kalimat. Pertama, dua temanmu ingin berfoto bersama dan kamu menawarkan diri untuk memotret mereka. Kedua, kalian sedang memilih kegiatan dan kamu mengusulkan agar kalian menonton film bersama. Buat keduanya sebagai pertanyaan yang bisa ditanggapi temanmu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "荷物[にもつ]を menunjuk barang yang akan dibawa. 持[も]ちましょうか menyampaikan tawaran untuk membawanya dan memberi teman kesempatan untuk menerima atau menolak sebelum kamu bertindak.",
+        "conclusion": "Temanmu kesulitan membawa barang, dan kamu menawarkan diri. Situasi ini membuat “aku” menjadi terjemahan yang wajar untuk orang yang akan membawa barang.",
+        "note": {
+          "heading": "Siapa yang akan bertindak?",
+          "body": "荷物[にもつ] berarti “barang bawaan”. 持[も]つ di sini berarti “membawa”.\n\nSaat membaca ましょうか, cari petunjuk siapa yang akan bertindak. Di sini yang membutuhkan bantuan adalah temanmu, dan yang akan membawakan barang adalah kamu."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk ます. Lepas seluruh akhiran ます untuk mendapatkan pangkal. Pertahankan pangkal itu, lalu tambahkan ましょうか.\n\n行[い]く berarti “pergi”, 撮[と]る “memotret”, 見[み]る “melihat” atau “menonton”, 食[た]べる “makan”, する “melakukan”, dan 準備[じゅんび]する “mempersiapkan”.\n\n手伝[てつだ]う berarti “membantu” dan 一緒[いっしょ]に berarti “bersama”. Pada contoh pertama, penutur menawarkan bantuan. Pada contoh kedua, 一緒[いっしょ]に menunjukkan bahwa penutur mengusulkan agar mereka bersiap bersama.",
+        "worked": [
+          {
+            "form": "持[も]ち",
+            "label": "Pangkal setelah ます dilepas"
+          },
+          {
+            "form": "持[も]ちましょうか",
+            "label": "Bentuk untuk menawarkan atau mengusulkan"
+          },
+          {
+            "form": "荷物[にもつ]を持[も]ちましょうか？",
+            "label": "Kalimat tawaran lengkap"
+          }
+        ],
+        "translation": "Mau aku bawakan barangnya?",
+        "rowsHeading": "Kelompok · Bentuk ます · Pangkal bentuk ます · Bentuk ましょうか",
+        "rows": [
+          {
+            "verb": "持[も]ちます",
+            "stem": "持[も]ち",
+            "result": "持[も]ちましょうか"
+          },
+          {
+            "verb": "行[い]きます",
+            "stem": "行[い]き",
+            "result": "行[い]きましょうか"
+          },
+          {
+            "verb": "撮[と]ります",
+            "stem": "撮[と]り",
+            "result": "撮[と]りましょうか"
+          },
+          {
+            "verb": "見[み]ます",
+            "stem": "見[み]",
+            "result": "見[み]ましょうか"
+          },
+          {
+            "verb": "食[た]べます",
+            "stem": "食[た]べ",
+            "result": "食[た]べましょうか"
+          },
+          {
+            "verb": "します",
+            "stem": "し",
+            "result": "しましょうか"
+          },
+          {
+            "verb": "準備[じゅんび]します",
+            "stem": "準備[じゅんび]し",
+            "result": "準備[じゅんび]しましょうか"
+          }
+        ],
+        "variantsHeading": "Tawaran bantuan dan usulan bersama",
+        "noteHeading": "Periksa akhir kata kerja"
+      },
+      "examples": {
+        "intro": "Coba tentukan siapa yang akan bertindak jika tawaran atau usulannya diterima.",
+        "sentenceNote": "Temanmu akan menjaga barang. Karena kamulah yang bisa ke loket, 買[か]いましょうか terdengar sebagai tawaran untuk membeli tiket bagi kalian.",
+        "readingNote": "Penutur mengajak temannya mempertimbangkan usulan pergi ke taman. Karena mereka sama-sama menunggu dan penutur memakai 一緒[いっしょ]に, keduanya akan pergi jika usulan itu disetujui.",
+        "sentenceContext": "Di stasiun, temanmu perlu tetap di dekat barang bawaan kalian. Kamu bisa pergi ke loket. 切符[きっぷ] berarti “tiket” dan 買[か]う berarti “membeli”.",
+        "dialogueContext": "A sudah membawa salah satu barang B dan melihat B masih membawa sebuah tas. かばん berarti “tas”, そのかばん “tas itu”, dan お願[ねが]いします berarti “tolong, ya” saat menerima tawaran seperti ini.",
+        "readingContext": "Dua teman menunggu bus. Taman berada dekat halte. Salah satu teman mengusulkan kegiatan untuk mengisi waktu tunggu. バス berarti “bus”, 三時[さんじ] “pukul tiga”, まだ “masih”, 時間[じかん] “waktu”, dan 公園[こうえん] “taman”."
+      },
+      "usage": {
+        "intro": "Bentuk ましょうか bisa terdengar sebagai tawaran atau usulan. Gunakan keadaan di sekitar percakapan untuk memahaminya.",
+        "titles": [
+          "Apa tujuan ucapannya?",
+          "Siapa yang akan bertindak?",
+          "Petunjuk apa yang mendukung tafsir itu?",
+          "Bagaimana membentuk ucapannya?"
+        ],
+        "examplesHeading": "Kalimat sama, dua situasi",
+        "examples": [
+          {
+            "label": "Tawaran membeli tiket — Temanmu sedang menjaga barang bawaan kalian. Kamu menawarkan diri untuk pergi ke loket dan membeli tiket.",
+            "ja": "切符[きっぷ]を買[か]いましょうか？",
+            "translation": "Mau aku belikan tiketnya?"
+          },
+          {
+            "label": "Usulan membeli tiket bersama — Kalian berdua sedang menentukan langkah berikutnya. Kalian masih punya waktu dan kamu mengusulkan untuk bersama-sama membeli tiket sekarang.",
+            "ja": "切符[きっぷ]を買[か]いましょうか？",
+            "translation": "Bagaimana kalau kita beli tiketnya sekarang?"
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kalian ingin pergi ke taman. Cara mengucapkannya bisa disesuaikan dengan apakah kalian masih mempertimbangkan usulannya atau sudah siap berangkat.",
+        "closing": "行[い]きましょう juga wajar ketika ajakan disampaikan sebagai langkah yang sudah disepakati."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G081-Q4",
+            "heading": "Menyiapkan barang"
+          },
+          {
+            "questionId": "G081-Q5",
+            "heading": "Obrolan di stasiun"
+          },
+          {
+            "questionId": "G081-Q6",
+            "heading": "Membeli roti"
+          },
+          {
+            "questionId": "G081-Q7",
+            "heading": "Memilih kegiatan siang hari"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "写真[しゃしん]",
+            "translation": "foto"
+          },
+          {
+            "ja": "撮[と]ります",
+            "translation": "memotret"
+          },
+          {
+            "ja": "一緒[いっしょ]に",
+            "translation": "bersama"
+          },
+          {
+            "ja": "映画[えいが]",
+            "translation": "film"
+          },
+          {
+            "ja": "見[み]ます",
+            "translation": "menonton"
+          }
+        ],
+        "rubric": [
+          "Ucapan pertama menawarkan bantuan memotret. Ucapan kedua mengusulkan kegiatan menonton film bersama.",
+          "Pelakunya jelas dari situasi atau pilihan kata. Kamu yang akan memotret pada situasi pertama. Kamu dan teman-teman akan menonton pada situasi kedua jika usulannya diterima.",
+          "Pada kedua kalimat, ましょうか menempel pada pangkal yang tepat dari 撮[と]ります atau 見[み]ます."
+        ],
+        "writingHint": "Bayangkan siapa yang akan memegang kamera pada situasi pertama dan siapa yang akan ikut menonton pada situasi kedua."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “Mau aku …?” menunjukkan tawaran dan “Bagaimana kalau kita …?” menunjukkan usulan bersama. Keduanya dapat memakai Vましょうか dalam bahasa Jepang. Pilih “aku” atau “kita” sesuai situasinya.",
+  "meaning": "Seorang teman kesulitan membawa beberapa barang. Kamu menunjuk salah satu barang dan menawarkan diri untuk membawakannya.\n\n荷物[にもつ]を持[も]ちましょうか？ — Mau aku bawakan barangnya?\n\n荷物[にもつ] berarti “barang bawaan”. 持[も]つ di sini berarti “membawa”.\n\n荷物[にもつ]を menunjuk barang yang akan dibawa. 持[も]ちましょうか menyampaikan tawaran untuk membawanya dan memberi teman kesempatan untuk menerima atau menolak sebelum kamu bertindak.\n\nTemanmu kesulitan membawa barang, dan kamu menawarkan diri. Situasi ini membuat “aku” menjadi terjemahan yang wajar untuk orang yang akan membawa barang.\n\nSaat membaca ましょうか, cari petunjuk siapa yang akan bertindak. Di sini yang membutuhkan bantuan adalah temanmu, dan yang akan membawakan barang adalah kamu.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Ganti ます dengan ましょうか",
+    "items": [
+      {
+        "label": "Bentuk ます dari kata kerja membawa",
+        "form": "持[も]ちます",
+        "description": "Mulai dari bentuk sopan kata kerja “membawa”."
+      },
+      {
+        "label": "Pangkal setelah ます dilepas",
+        "form": "持[も]ち",
+        "description": "Lepas seluruh akhiran ます."
+      },
+      {
+        "label": "Bentuk untuk menawarkan atau mengusulkan",
+        "form": "持[も]ちましょうか",
+        "description": "Tambahkan ましょうか tepat sesudah 持[も]ち."
+      },
+      {
+        "label": "Kalimat tawaran lengkap",
+        "form": "荷物[にもつ]を持[も]ちましょうか？",
+        "description": "Letakkan 荷物[にもつ]を di depan kata kerja untuk menyebut barang yang akan dibawa."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa tujuan ucapannya? Jika penutur melihat kesempatan untuk membantu, bacalah sebagai tawaran. Jika mereka sedang memilih kegiatan, bacalah sebagai usulan untuk dipertimbangkan.",
+      "Siapa yang akan bertindak? Dalam tawaran, penutur bersedia ikut bertindak dan lawan bicara dapat menerima bantuannya. Dalam usulan bersama, penutur mengajak lawan bicara ikut melakukan kegiatan itu.",
+      "Petunjuk apa yang mendukung tafsir itu? Lihat siapa yang sedang sibuk atau membutuhkan bantuan. Ungkapan 一緒[いっしょ]に memberi petunjuk bahwa kegiatannya diusulkan untuk dilakukan bersama.",
+      "Bagaimana membentuk ucapannya? Ambil pangkal bentuk ます, lalu tambahkan ましょうか. Beri lawan bicara kesempatan untuk menanggapi."
+    ],
+    "borderline": {
+      "situation": "Kamu melihat potongan percakapan tentang membeli tiket tanpa tahu apa yang sedang dilakukan kedua orang itu.",
+      "choice": "切符[きっぷ]を買[か]いましょうか？",
+      "reason": "Kalimat ini bisa menjadi tawaran membeli tiket atau usulan membelinya bersama. Jika maksudnya membeli bersama, 一緒[いっしょ]に切符[きっぷ]を買[か]いましょうか？ bisa membuat pelakunya lebih jelas."
+    }
+  },
+  "comparison": {
+    "title": "Meminta tanggapan dan mengajak langsung",
+    "leftLabel": "Vましょうか",
+    "rightLabel": "Vましょう",
+    "rows": [
+      {
+        "aspect": "Maksud ucapan",
+        "left": "Mengajukan usulan dalam bentuk pertanyaan.",
+        "right": "Menyampaikan ajakan secara langsung."
+      },
+      {
+        "aspect": "Konteks",
+        "left": "Kamu mengusulkan pergi ke taman dan ingin tahu tanggapan temanmu.",
+        "right": "Kalian sudah sepakat dan kamu mengajak temanmu berangkat."
+      },
+      {
+        "aspect": "Contoh",
+        "left": "一緒[いっしょ]に公園[こうえん]へ行[い]きましょうか？",
+        "right": "一緒[いっしょ]に公園[こうえん]へ行[い]きましょう。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Bagaimana kalau kita ke taman bersama?",
+        "right": "Ayo kita ke taman bersama."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Di stasiun, temanmu perlu tetap di dekat barang bawaan kalian. Kamu bisa pergi ke loket. 切符[きっぷ] berarti “tiket” dan 買[か]う berarti “membeli”.",
+      "ja": "切符[きっぷ]を買[か]いましょうか？",
+      "translation": "Mau aku belikan tiketnya?",
+      "note": "Temanmu akan menjaga barang. Karena kamulah yang bisa ke loket, 買[か]いましょうか terdengar sebagai tawaran untuk membeli tiket bagi kalian."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A sudah membawa salah satu barang B dan melihat B masih membawa sebuah tas. かばん berarti “tas”, そのかばん “tas itu”, dan お願[ねが]いします berarti “tolong, ya” saat menerima tawaran seperti ini.",
+      "ja": "A: そのかばんも持[も]ちましょうか？\nB: はい、お願[ねが]いします。",
+      "translation": "A: Mau aku bawakan tas itu juga?\nB: Iya, tolong ya.",
+      "note": "A menawarkan diri membawa tas tambahan untuk B. B menerima tawaran itu dengan はい、お願[ねが]いします. Itu salah satu cara yang wajar untuk menerima bantuan."
+    },
+    {
+      "kind": "reading",
+      "context": "Dua teman menunggu bus. Taman berada dekat halte. Salah satu teman mengusulkan kegiatan untuk mengisi waktu tunggu. バス berarti “bus”, 三時[さんじ] “pukul tiga”, まだ “masih”, 時間[じかん] “waktu”, dan 公園[こうえん] “taman”.",
+      "ja": "バスは三時[さんじ]です。\nまだ時間[じかん]があります。\n一緒[いっしょ]に公園[こうえん]へ行[い]きましょうか？",
+      "translation": "Busnya berangkat pukul tiga. Kita masih punya waktu. Bagaimana kalau kita ke taman bersama?",
+      "note": "Penutur mengajak temannya mempertimbangkan usulan pergi ke taman. Karena mereka sama-sama menunggu dan penutur memakai 一緒[いっしょ]に, keduanya akan pergi jika usulan itu disetujui."
+    }
   ],
-  production: { prompt: 'Katakan: boleh saya bawakan tasmu? Boleh saya bantu?', given: ['荷物[にもつ]を持[も]ちます — membawa tas', '手伝[てつだ]います — membantu'], rubric: ['Kedua tawaran memakai masu stem + ましょうか.', '持[も]ちます menjadi 持[も]ちましょうか dan 手伝[てつだ]います menjadi 手伝[てつだ]いましょうか.', 'Objek tas memakai を.'], sample: '荷物[にもつ]を持[も]ちましょうか。手伝[てつだ]いましょうか。', translation: 'Boleh saya bawakan tasmu? Boleh saya bantu?', note: 'Dua tawaran dalam satu situasi; keduanya dilakukan olehmu untuk lawan bicara.' },
-  questions: [
-    { prompt: 'Temanmu membawa tas yang berat. Kamu ingin membawakannya untuk dia. Pilih kalimat yang benar.', stem: '', options: ['荷物[にもつ]を持[も]ちます。', '荷物[にもつ]を持[も]ちましょうか。', '荷物[にもつ]を持[も]ちましょう。', '荷物[にもつ]を持[も]ちませんか。'], answer: 1, feedback: ['Itu pernyataan biasa, bukan tawaran.', 'Tepat. 持[も]ちましょうか menawarkan bantuanmu kepada teman.', 'Itu ajakan bersama; di sini kamulah yang membawa untuk dia.', 'Itu undangan; di sini kamu menawarkan bantuan, bukan mengundang.'] },
-    { prompt: 'Apa yang dinyatakan oleh kalimat berikut?', stem: '窓[まど]を開[あ]けましょうか。', options: ['Pembicara mengajak pendengar membuka jendela bersama.', 'Pembicara menawarkan untuk membukakan jendela bagi pendengar.', 'Pembicara meminta pendengar membuka jendela.', 'Pembicara menyatakan jendela sudah terbuka.'], answer: 1, feedback: ['Ajakan bersama memakai ましょう tanpa か.', 'Tepat. ましょうか adalah tawaran: pembicara yang membuka, untuk pendengar.', 'Permintaan memakai bentuk te + ください (di luar bab ini), bukan ましょうか.', 'Tidak ada penanda lampau atau keadaan pada kalimat ini.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '荷物[にもつ]を持[も]ちますましょうか。', options: ['荷物[にもつ]を持[も]ちましょうか。', '荷物[にもつ]を持[も]ちましょう。', '荷物[にもつ]を持[も]ちませんか。', '荷物[にもつ]を持[も]ちます。'], answer: 0, feedback: ['Tepat. Buang ます dulu: masu stem 持[も]ち + ましょうか.', 'Itu ajakan bersama; konteks ini tawaran bantuan.', 'Itu undangan; konteks ini tawaran bantuan.', 'Itu pernyataan biasa, bukan tawaran.'] },
-    { prompt: 'Lengkapi tawaran bantuan berikut.', stem: '手伝[てつだ]い＿＿。', options: ['ます', 'ましょうか', 'ましょう', 'ませんか'], answer: 1, feedback: ['Bentuk ます adalah pernyataan biasa, bukan tawaran.', 'Tepat. 手伝[てつだ]いましょうか = “Boleh saya bantu?”', 'ましょう adalah ajakan bersama, bukan tawaran.', 'ませんか adalah undangan, bukan tawaran bantuan.'] }
+  "production": {
+    "prompt": "Tulis dua ucapan, masing-masing satu kalimat. Pertama, dua temanmu ingin berfoto bersama dan kamu menawarkan diri untuk memotret mereka. Kedua, kalian sedang memilih kegiatan dan kamu mengusulkan agar kalian menonton film bersama. Buat keduanya sebagai pertanyaan yang bisa ditanggapi temanmu.",
+    "given": [
+      "写真[しゃしん] — foto",
+      "撮[と]ります — memotret",
+      "一緒[いっしょ]に — bersama",
+      "映画[えいが] — film",
+      "見[み]ます — menonton"
+    ],
+    "rubric": [
+      "Ucapan pertama menawarkan bantuan memotret. Ucapan kedua mengusulkan kegiatan menonton film bersama.",
+      "Pelakunya jelas dari situasi atau pilihan kata. Kamu yang akan memotret pada situasi pertama. Kamu dan teman-teman akan menonton pada situasi kedua jika usulannya diterima.",
+      "Pada kedua kalimat, ましょうか menempel pada pangkal yang tepat dari 撮[と]ります atau 見[み]ます."
+    ],
+    "sample": "写真[しゃしん]を撮[と]りましょうか？\n一緒[いっしょ]に映画[えいが]を見[み]ましょうか？",
+    "translation": "Mau aku fotokan?\nBagaimana kalau kita menonton film bersama?",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Temanmu sedang sibuk dengan barang bawaan. Kamu menawarkan diri menyiapkan keperluan lainnya dan ingin tahu apakah ia mau menerima bantuan itu. Pilih ucapan yang sesuai.",
+      "stem": "",
+      "options": [
+        "準備[じゅんび]します。",
+        "準備[じゅんび]しますか？",
+        "準備[じゅんび]しましょうか？",
+        "一緒[いっしょ]に準備[じゅんび]しましょう。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "準備[じゅんび]します bisa menyatakan bahwa kamu akan menyiapkannya. Tugas ini meminta tawaran yang memberi teman kesempatan menjawab.",
+        "準備[じゅんび]しますか bisa menanyakan apakah temanmu akan menyiapkannya. Kamu ingin menawarkan tindakan yang akan kamu lakukan sendiri dalam situasi ini.",
+        "準備[じゅんび]しましょうか menawarkan agar kamu yang menyiapkannya. Bentuk pertanyaannya memberi teman kesempatan untuk menerima atau menolak.",
+        "一緒[いっしょ]に dan ましょう menyampaikan ajakan langsung untuk menyiapkan bersama. Di sini kamu menawarkan diri karena temanmu sedang sibuk."
+      ]
+    },
+    {
+      "prompt": "A dan B perlu tiket. B harus tetap di dekat barang mereka. A menunjuk loket sambil berbicara kepada B. Apa maksud A?",
+      "stem": "切符[きっぷ]を買[か]いましょうか？",
+      "options": [
+        "A menawarkan diri untuk membeli tiket.",
+        "A mengusulkan agar mereka berdua pergi membeli tiket.",
+        "A menanyakan rencana B untuk membeli tiket.",
+        "A memberi tahu B bahwa ia sudah membeli tiket."
+      ],
+      "answer": 0,
+      "feedback": [
+        "B perlu tinggal bersama barang bawaan. Situasi itu mendukung tafsir bahwa A menawarkan diri untuk pergi membeli tiket.",
+        "Kalimat ini bisa mengusulkan kegiatan bersama pada situasi lain. Di sini B harus tetap di dekat barang dan A menunjuk loket.",
+        "Dalam situasi ini, 買[か]いましょうか menawarkan tindakan dari A. A memberi B kesempatan menanggapi tawaran itu.",
+        "買[か]いましょうか mengajukan tindakan yang akan dilakukan jika tawaran diterima. A belum menyatakan bahwa tiket sudah dibeli."
+      ]
+    },
+    {
+      "prompt": "Temanmu menjaga barang di bangku dan kamu menawarkan diri membeli roti. パン berarti “roti”. Pilih perbaikan yang mempertahankan tawaran dalam bentuk pertanyaan.",
+      "stem": "パンを買[か]うましょうか？",
+      "options": [
+        "パンを買[か]いますか？",
+        "パンを買[か]いましょうか？",
+        "パンを買[か]いますましょうか？",
+        "パンを買[か]いましょう。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "買[か]いますか gramatikal sebagai pertanyaan, misalnya untuk menanyakan apakah temanmu akan membeli roti. Tawaran dari penutur dalam situasi ini memakai 買[か]いましょうか.",
+        "Lepas ます dari 買[か]います, lalu tambahkan ましょうか pada 買[か]い. Hasilnya sesuai untuk menawarkan diri membeli roti.",
+        "Akhiran ます masih ada. Ganti seluruh ます dengan ましょうか.",
+        "買[か]いましょう gramatikal sebagai ajakan langsung untuk membeli. Tugas ini meminta tawaran dalam bentuk pertanyaan dengan か."
+      ]
+    },
+    {
+      "prompt": "Kamu dan temanmu sama-sama belum makan. Kalian sedang memilih kegiatan siang ini. Kamu ingin mengusulkan makan bersama dalam bentuk pertanyaan agar temanmu bisa menanggapi.",
+      "stem": "",
+      "options": [
+        "一緒[いっしょ]に食[た]べましょう。",
+        "一緒[いっしょ]に公園[こうえん]へ行[い]きましょうか？",
+        "一緒[いっしょ]に食[た]べます。",
+        "一緒[いっしょ]に食[た]べましょうか？"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Kegiatan makan bersama sesuai dan bentuk ini gramatikal sebagai ajakan langsung. Tugasnya meminta usulan yang secara eksplisit berbentuk pertanyaan.",
+        "Usulannya berbentuk pertanyaan dan melibatkan kalian berdua. Kegiatan yang diusulkan adalah pergi ke taman. Konteks tugas meminta usulan untuk makan bersama.",
+        "食[た]べます dapat dipakai untuk menyatakan rencana makan bersama. Pada tugas ini, kamu mengajukan usulan dan menanyakan tanggapan temanmu.",
+        "一緒[いっしょ]に memperjelas bahwa kalian berdua akan makan. 食[た]べましょうか mengajukan usulan itu sebagai pertanyaan."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '持[も]ちます', to: '持[も]ち → 持[も]ちましょうか。', note: 'Buang ます, tempel ましょうか pada masu stem.' }], rows: [
-    { base: '持[も]ちます', formed: '持[も]ちましょうか。', note: 'V1: masu stem + ましょうか.' },
-    { base: '手伝[てつだ]います', formed: '手伝[てつだ]いましょうか。', note: 'V1: masu stem + ましょうか.' },
-    { base: '開[あ]けます', formed: '開[あ]けましょうか。', note: 'V2: masu stem + ましょうか.' },
-    { base: 'します', formed: 'しましょうか。', note: 'V3: し + ましょうか.' }
-  ], note: 'ましょうか menempel pada masu stem. Jawaban: はい、お願[ねが]いします atau いいえ、けっこうです.' },
-  mistakes: [
-    { wrong: '荷物[にもつ]を持[も]ちますましょうか。', right: '荷物[にもつ]を持[も]ちましょうか。', reason: 'Buang ます dulu; ましょうか menempel pada masu stem.' },
-    { wrong: '一緒[いっしょ]に映画[えいが]を見[み]ましょうか。（maksud: mengajak menonton bersama）', right: '一緒[いっしょ]に映画[えいが]を見[み]ましょう。', reason: 'Ajakan bersama memakai ましょう (G048); ましょうか adalah tawaran.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "持[も]ちます",
+        "to": "持[も]ち",
+        "note": "Lepas seluruh akhiran ます."
+      },
+      {
+        "from": "持[も]ち",
+        "to": "持[も]ちましょうか",
+        "note": "Tambahkan ましょうか tepat sesudah 持[も]ち."
+      },
+      {
+        "from": "持[も]ちましょうか",
+        "to": "荷物[にもつ]を持[も]ちましょうか？",
+        "note": "Letakkan 荷物[にもつ]を di depan kata kerja untuk menyebut barang yang akan dibawa."
+      }
+    ],
+    "rows": [
+      {
+        "base": "持[も]ちます",
+        "formed": "持[も]ちましょうか",
+        "note": "Lepas ます dan tambahkan ましょうか pada 持[も]ち."
+      },
+      {
+        "base": "行[い]きます",
+        "formed": "行[い]きましょうか",
+        "note": "Lepas ます dan tambahkan ましょうか pada 行[い]き."
+      },
+      {
+        "base": "撮[と]ります",
+        "formed": "撮[と]りましょうか",
+        "note": "Lepas ます dan tambahkan ましょうか pada 撮[と]り."
+      },
+      {
+        "base": "見[み]ます",
+        "formed": "見[み]ましょうか",
+        "note": "Lepas ます dan tambahkan ましょうか pada 見[み]."
+      },
+      {
+        "base": "食[た]べます",
+        "formed": "食[た]べましょうか",
+        "note": "Lepas ます dan tambahkan ましょうか pada 食[た]べ."
+      },
+      {
+        "base": "します",
+        "formed": "しましょうか",
+        "note": "Lepas ます dan tambahkan ましょうか pada し."
+      },
+      {
+        "base": "準備[じゅんび]します",
+        "formed": "準備[じゅんび]しましょうか",
+        "note": "Lepas ます dan tambahkan ましょうか pada 準備[じゅんび]し."
+      }
+    ],
+    "note": "Perhatikan seluruh akhir kata kerjanya. 持[も]ちますか terbentuk dengan menambahkan か pada 持[も]ちます. Dalam konteks menanyakan rencana teman, pertanyaan itu bisa berarti “Kamu akan membawanya?” Tawaran untuk membawakannya memakai 持[も]ちましょうか."
+  },
+  "mistakes": [
+    {
+      "wrong": "持[も]つましょうか",
+      "right": "持[も]ちましょうか",
+      "reason": "持[も]つ adalah bentuk kamus. Bentuk ましょうか memakai pangkal 持[も]ち dari 持[も]ちます."
+    },
+    {
+      "wrong": "行[い]きましょう",
+      "right": "行[い]きましょうか",
+      "reason": "行[い]きましょう gramatikal sebagai ajakan langsung. Jika tugasnya meminta usulan dalam bentuk pertanyaan, akhiri dengan か."
+    }
   ]
 };

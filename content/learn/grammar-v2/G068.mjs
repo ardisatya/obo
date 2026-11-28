@@ -1,121 +1,634 @@
 export default {
-  id: 'G068',
-  title: 'Bentuk kamus kata kerja: Vる',
-  heading: 'Bentuk kamus — bentuk dasar kata kerja.',
-  definition: 'Bahasa Indonesia punya satu bentuk dasar kata kerja: “makan”, “pergi”. Bahasa Jepang juga punya: bentuk kamus (Vる), bentuk yang tercantum di kamus. Dari bentuk inilah bentuk plain lain — Vない (G069) dan Vた (G073) — diturunkan.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '書[か]き → 書[か]く', label: 'V1 · BARIS-U', note: 'Masu stem berakhiran i, ganti ke baris-u: き → く' },
-      { form: '食[た]べ → 食[た]べる', label: 'V2 · + る', note: 'Buang ます, tambah る' },
-      { form: 'する / 来[く]る', label: 'V3 · TIDAK BERATURAN', note: 'します → する, 来[き]ます → 来[く]る' }
-    ],
-    caption: '書[か]く — “menulis” dalam bentuk kamus. Bentuk ini netral: belum sopan, belum kasual — ia adalah bahan baku bentuk plain.',
-    example: { ja: '私[わたし]は毎日[まいにち]、本[ほん]を読[よ]む。', translation: 'Saya membaca buku setiap hari. (gaya kasual, antar teman)' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Dari bentuk ます ke bentuk kamus.', pattern: 'V1: masu stem (baris-i → baris-u) · V2: masu stem ＋ る · V3: する / 来[く]る',
-      groups: [
-        { group: 'V1 (godan)', verb: '書[か]きます', stem: '書[か]き', result: '書[か]く' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べ', result: '食[た]べる' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'し / 来[き]', result: 'する / 来[く]る' }
-      ],
-      variants: [
-        { use: 'V1 lain', ja: '話[はな]します → 話[はな]す。', translation: 'Berbicara.' },
-        { use: 'V1 lain', ja: '買[か]います → 買[か]う。', translation: 'Membeli. Perhatikan: い → う.' },
-        { use: 'V2 lain', ja: '見[み]ます → 見[み]る。', translation: 'Melihat.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menempelkan る pada bentuk ます (× 食[た]べまする) dan jangan memakai bentuk kamus kepada guru atau orang yang dihormati — untuk mereka, pakai bentuk ます.'
-    },
-    examples: {
-      heading: 'Tiga situasi bentuk kamus.',
-      sentence: { label: '1 · Kalimat tunggal — kebiasaan', ja: '私[わたし]は朝[あさ]、コーヒーを飲[の]む。', translation: 'Pagi hari saya minum kopi.' },
-      dialogue: {
-        label: '2 · Dialog — antar teman',
-        turns: [
-          { ja: 'A：明日[あした]、何[なに]をする？', translation: 'Besok, kamu melakukan apa?' },
-          { ja: 'B：映画[えいが]を見[み]る。', translation: 'Saya menonton film.' }
-        ],
-        note: 'Antar teman dekat, bentuk kamus menggantikan ます. Pertanyaan kasual memakai する, bukan します.'
+  "id": "G068",
+  "title": "Bentuk kamus kata kerja untuk kebiasaan dan rencana",
+  "heading": "Menyampaikan rencana kepada teman dekat",
+  "definition": "Kamu dan teman dekatmu sedang menyiapkan perjalanan. Kalian membahas 切符[きっぷ] (tiket) yang masih perlu dibeli. Kamu menyampaikan rencanamu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "明日[あした]、",
+        "label": "Petunjuk waktu"
       },
-      reading: { label: '3 · Bacaan singkat — rencana', ja: '日曜日[にちようび]、公園[こうえん]へ行[い]く。友達[ともだち]と話[はな]す。', translation: 'Hari Minggu, (saya) pergi ke taman. Berbincang dengan teman.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kata kerjanya dan kelompoknya: V1, V2, atau V3.',
-        'V1: ubah akhiran masu stem dari baris-i ke baris-u (き → く, し → す, み → む).',
-        'V2: buang ます, tambah る. V3: hafalkan する dan 来[く]る.',
-        'Periksa lawan bicara: teman dekat → bentuk kamus boleh; guru atau orang yang dihormati → pakai ます.'
-      ],
-      borderlineTitle: 'Kasus batas: bentuk kamus kepada orang yang lebih tua',
-      borderline: 'Kepada 先生[せんせい], kalimat 私[わたし]は日本語[にほんご]を勉強[べんきょう]する terdengar kasar, meski artinya benar. Bentuk kamus bukan bentuk “salah” — ia bentuk yang salah alamat. Di U11, bentuk kamus dipelajari sebagai bahan baku pola lain (Vない, Vた, Vる前[まえ]に); untuk berbicara sopan, tetap pakai ます.'
-    },
-    comparison: {
-      heading: 'Vる vs Vます — sama artinya, beda sopan santun.', leftLabel: 'Vる (bentuk kamus)', rightLabel: 'Vます (bentuk sopan)',
-      rows: [
-        { aspect: 'Kesan', left: 'Kasual, antar teman dekat', right: 'Sopan, untuk umum' },
-        { aspect: 'Dipakai untuk', left: 'Percakapan santai; bahan baku pola plain', right: 'Percakapan sopan; bentuk dasar di U01–U10' },
-        { aspect: 'Contoh', left: '本[ほん]を読[よ]む。', right: '本[ほん]を読[よ]みます。' }
-      ],
-      note: 'Artinya sama — yang berubah hanya tingkat kesopanan dan fungsi sebagai bahan baku.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '食[た]べまする', right: '食[た]べる', reason: 'Buang ます dulu, baru tambah る. Jangan menumpuk keduanya.' },
-        { wrong: '書[か]きる', right: '書[か]く', reason: 'V1 tidak memakai る. Akhiran masu stem berubah ke baris-u: き → く.' },
-        { wrong: '来[き]ます → 来[き]る', right: '来[き]ます → 来[く]る', reason: '来[く]る tidak beraturan: き berubah menjadi く, bukan sekadar tambah る.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vる = bentuk kamus: V1 ubah baris-i ke baris-u, V2 tambah る, V3 hafalkan する / 来[く]る.',
-        'Bentuk kamus dipakai antar teman dekat dan sebagai bahan baku Vない (G069), Vた (G073), dan Vる前[まえ]に (G071).',
-        'Kepada guru atau orang yang dihormati, tetap pakai Vます.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan kepada teman dekatmu: besok kamu pergi ke Kyoto dan menonton film.' }
+      {
+        "form": "切符[きっぷ]を",
+        "label": "Objek"
+      },
+      {
+        "form": "買[か]う",
+        "label": "Kata kerja bentuk kamus"
+      }
+    ],
+    "caption": "Waktu · Objek · Kata kerja bentuk kamus",
+    "example": {
+      "ja": "明日[あした]、切符[きっぷ]を買[か]う。",
+      "translation": "Besok aku akan membeli tiket."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia tidak mengubah kata kerja untuk kesopanan: “membaca” tetap “membaca”. Bahasa Jepang mengubah ujungnya: 読[よ]みます (sopan) menjadi 読[よ]む (kamus). Bentuk kamus juga menjadi titik awal semua bentuk plain lain di U11.',
-  meaning: 'Bentuk kamus adalah bentuk yang tercantum di kamus Jepang. Cara membuatnya selalu berangkat dari bentuk ます yang sudah kamu kuasai: V1 mengubah akhiran masu stem dari baris-i ke baris-u (書[か]きます → 書[か]く, 飲[の]みます → 飲[の]む), V2 membuang ます lalu menambah る (食[た]べます → 食[た]べる), dan V3 dihafalkan (します → する, 来[き]ます → 来[く]る).\n\nBentuk kamus punya dua fungsi. Pertama, ia dipakai dalam percakapan kasual antar teman dekat, menggantikan ます. Kedua — dan ini alasan ia diajarkan di U11 — ia adalah bahan baku: Vない (G069) dan Vた (G073) diturunkan dari bentuk kamus, dan pola Vる前[まえ]に (G071) menempel langsung pada bentuk kamus.\n\nJangan menghafal bentuk kamus sebagai daftar kata baru. Kenali polanya dari bentuk ます: kalau kamu tahu ます-nya dan kelompoknya, kamusnya bisa diturunkan. Satu-satunya yang wajib dihafal di luar pola adalah V3 dan perubahan bunyi khusus V1 seperti 買[か]います → 買[か]う (い → う).',
-  visual: { kind: 'formation', caption: 'Dari ます ke bentuk kamus: ubah ujungnya, bukan menambah る di belakang ます.', items: [
-    { label: 'Bentuk sopan awal', form: '食[た]べます', description: 'Makan, disampaikan dengan sopan.' },
-    { label: 'Masu stem', form: '食[た]べ', description: 'Buang ます.' },
-    { label: 'Bentuk kamus', form: '食[た]べる', description: 'Tambah る — bentuk dasar V2.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kamu berbicara kasual atau sopan.',
-    'Tentukan kelompok kata kerjanya: V1, V2, atau V3.',
-    'Ubah bentuk ます sesuai kelompoknya.',
-    'Periksa: tidak ada ます yang tertinggal, dan lawan bicara memang teman dekat.'
-  ], borderline: { situation: 'Teman dekat bertanya apa yang kamu lakukan besok. Kamu menjawab dengan bentuk sopan.', choice: '明日[あした]、本[ほん]を読[よ]む。', reason: 'Antar teman dekat, bentuk kamus terdengar alami. 本[ほん]を読[よ]みます juga benar, tetapi terlalu formal untuk percakapan santai ini.' } },
-  comparison: { title: 'Bentuk kamus dan bentuk sopan', leftLabel: '本[ほん]を読[よ]む。', rightLabel: '本[ほん]を読[よ]みます。', rows: [
-    { aspect: 'Isi utama', left: 'Membaca buku.', right: 'Membaca buku.' },
-    { aspect: 'Tingkat kesopanan', left: 'Kasual — antar teman dekat.', right: 'Sopan — untuk umum.' },
-    { aspect: 'Fungsi lain', left: 'Bahan baku bentuk plain (G069, G073).', right: 'Bentuk dasar yang dipakai sejak U04.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu bercerita kepada teman dekat tentang kebiasaan pagimu.', ja: '毎朝[まいあさ]、コーヒーを飲[の]む。', translation: 'Setiap pagi, saya minum kopi.', note: '飲[の]みます → 飲[の]む (V1: み → む). Kalimat kasual antar teman.' },
-    { kind: 'dialogue', context: 'Teman dekat menanyakan rencanamu besok.', ja: 'A：明日[あした]、何[なに]をする？\nB：京都[きょうと]へ行[い]く。', translation: 'A: Besok kamu melakukan apa?\nB: Saya pergi ke Kyoto.', note: 'Pertanyaan dan jawaban kasual memakai bentuk kamus: する dan 行[い]く.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kegiatan hari Minggu dengan gaya kasual.', ja: '日曜日[にちようび]、公園[こうえん]へ行[い]く。友達[ともだち]と話[はな]す。映画[えいが]を見[み]る。', translation: 'Hari Minggu, saya pergi ke taman. Berbincang dengan teman. Menonton film.', note: 'Tiga kata kerja V1 dan V2 dalam bentuk kamus: 行[い]く, 話[はな]す, 見[み]る.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Kenali bentuk kamus dari pasangan ます",
+      "pattern": "Vる（辞書形[じしょけい]）",
+      "groups": [
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "読[よ]みます",
+          "stem": "読[よ]み",
+          "result": "読[よ]む"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "行[い]きます",
+          "stem": "行[い]き",
+          "result": "行[い]く"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "買[か]います",
+          "stem": "買[か]い",
+          "result": "買[か]う"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "帰[かえ]ります",
+          "stem": "帰[かえ]り",
+          "result": "帰[かえ]る"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "食[た]べます",
+          "stem": "食[た]べ",
+          "result": "食[た]べる"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "見[み]ます",
+          "stem": "見[み]",
+          "result": "見[み]る"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "借[か]ります",
+          "stem": "借[か]り",
+          "result": "借[か]りる"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "します",
+          "stem": "し",
+          "result": "する"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "準備[じゅんび]します",
+          "stem": "準備[じゅんび]し",
+          "result": "準備[じゅんび]する"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "来[き]ます",
+          "stem": "来[き]",
+          "result": "来[く]る"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Kebiasaan",
+          "ja": "毎日[まいにち]、本[ほん]を読[よ]む。",
+          "translation": "Aku membaca buku setiap hari."
+        },
+        {
+          "use": "Rencana",
+          "ja": "明日[あした]、本[ほん]を読[よ]む。",
+          "translation": "Besok aku akan membaca buku."
+        }
+      ],
+      "note": "帰[かえ]ります dan 借[か]ります sama-sama berakhir dengan ります. 帰[かえ]る termasuk Grup 1, sehingga り berubah menjadi る. 借[か]りる termasuk Grup 2, sehingga り dipertahankan dan diikuti る. Jika kelompoknya belum kamu kenal, cek pasangan bentuknya di kamus atau daftar kata kerja."
+    },
+    "examples": {
+      "heading": "Bentuk kamus dalam tiga situasi",
+      "sentence": {
+        "label": "Kebiasaan membaca",
+        "ja": "毎日[まいにち]、本[ほん]を読[よ]む。",
+        "translation": "Aku membaca buku setiap hari."
+      },
+      "dialogue": {
+        "label": "Membicarakan tiket",
+        "turns": [
+          {
+            "ja": "A: 切符[きっぷ]は？",
+            "translation": "Kalau tiketnya?"
+          },
+          {
+            "ja": "B: 明日[あした]、買[か]う。",
+            "translation": "Besok aku beli."
+          }
+        ],
+        "note": "B cukup memakai 買[か]う karena A sudah menyebut tiketnya. 明日[あした] membuat jawaban B dipahami sebagai rencana membeli tiket besok."
+      },
+      "reading": {
+        "label": "Catatan persiapan perjalanan",
+        "ja": "土曜日[どようび]は駅[えき]へ行[い]く。\n切符[きっぷ]を買[か]う。\n日曜日[にちようび]はホテルを予約[よやく]する。",
+        "translation": "Sabtu nanti aku akan pergi ke stasiun. Aku akan membeli tiket. Hari Minggu aku akan memesan hotel."
+      }
+    },
+    "usage": {
+      "heading": "Memilih bentuk sesuai waktu dan situasi",
+      "steps": [
+        "Pilih kata kerja yang sesuai. Untuk kegiatan membaca buku, gunakan 本[ほん]を読[よ]む dalam bentuk biasa.",
+        "Cari petunjuk seperti 毎日[まいにち] untuk kebiasaan atau 明日[あした] untuk rencana. Percakapan sebelumnya juga bisa memberi petunjuk itu.",
+        "Bentuk biasa wajar dalam banyak obrolan akrab dan dalam catatan pribadi. Saat menjelaskan rencana kepada orang yang baru dikenal, bentuk ます biasanya lebih sesuai.",
+        "Jika memulai dari bentuk ます, periksa kelompok kata kerjanya. Gunakan pasangan bentuk yang sudah kamu kenal atau cek di kamus."
+      ],
+      "borderlineTitle": "Saat waktu sudah dipahami dari obrolan",
+      "borderline": "Teman dekatmu bertanya apa yang kamu rencanakan untuk besok. Kamu hanya menyebut tindakannya.\n\n本[ほん]を読[よ]む。 — Aku akan membaca buku.\n\nDalam obrolan itu, pertanyaannya sudah menetapkan waktu besok. Kalimat yang sama dapat menyatakan kebiasaan ketika obrolannya membahas rutinitas. Jika waktunya penting dan belum jelas, sebutkan petunjuk seperti 明日[あした] atau 毎日[まいにち]."
+    },
+    "comparison": {
+      "heading": "Satu rencana dalam dua ragam",
+      "leftLabel": "Vる (bentuk kamus)",
+      "rightLabel": "Vます",
+      "rows": [
+        {
+          "aspect": "Ragam dalam contoh",
+          "left": "Biasa, saat berbicara dengan teman dekat",
+          "right": "Sopan, saat berbicara dengan orang yang baru dikenal"
+        },
+        {
+          "aspect": "Waktu dan maksud",
+          "left": "Rencana membeli tiket besok",
+          "right": "Rencana membeli tiket besok"
+        },
+        {
+          "aspect": "Bentuk kata kerja",
+          "left": "買[か]う",
+          "right": "買[か]います"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "明日[あした]、切符[きっぷ]を買[か]う。",
+          "right": "明日[あした]、切符[きっぷ]を買[か]います。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Besok aku akan membeli tiket.",
+          "right": "Besok saya akan membeli tiket."
+        }
+      ],
+      "note": "Kedua kalimat menyatakan rencana yang sama. 明日[あした] memberi petunjuk waktu, sementara 買[か]う dan 買[か]います menunjukkan pilihan ragam.",
+      "mistakesHeading": "Periksa kelompok dan pangkalnya",
+      "mistakes": [
+        {
+          "wrong": "読[よ]みる",
+          "right": "読[よ]む",
+          "reason": "読[よ]みる tidak gramatikal sebagai bentuk kamus dari 読[よ]みます. Kata kerja ini termasuk Grup 1. Ubah み menjadi む pada akhir pangkal."
+        },
+        {
+          "wrong": "食[た]べまする",
+          "right": "食[た]べる",
+          "reason": "食[た]べまする tidak sesuai sebagai bentuk kamus dari 食[た]べます. Untuk kata kerja Grup 2 ini, lepaskan ます agar tersisa 食[た]べ, lalu tambahkan る."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca konteksnya, lalu pilih satu jawaban yang memenuhi maksudnya. Saat mengubah bentuk kata kerja, perhatikan kelompoknya."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Bentuk kamus adalah bentuk entri kata kerja. Dalam kalimat berdiri sendiri seperti di pelajaran ini, bentuk itu dapat menjadi predikat biasa afirmatif nonlampau.",
+        "Jika mulai dari bentuk ます, lepaskan ます untuk menemukan pangkal, lalu gunakan perubahan sesuai kelompok kata kerjanya.",
+        "Kebiasaan dan rencana dapat memakai bentuk kamus yang sama. Baca petunjuk waktu dan konteksnya.\n\nDalam catatan pribadi, kamu menulis rencana untuk pergi ke stasiun besok.\n明日[あした]、駅[えき]へ行[い]く。 — Besok aku akan pergi ke stasiun."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat dalam ragam biasa untuk catatan persiapan perjalananmu. Pada kalimat pertama, catat bahwa besok kamu akan membeli tiket. Pada kalimat kedua, catat bahwa kamu akan memesan hotel pada hari yang sama."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "明日[あした] memberi tahu kapan rencana itu akan dilakukan. 切符[きっぷ]を menunjukkan apa yang dibeli, dan 買[か]う menyatakan tindakannya dalam ragam biasa. Dalam obrolan ini, temanmu paham bahwa kamu sedang menyampaikan rencanamu sendiri.",
+        "conclusion": "買[か]う juga merupakan bentuk yang dicari sebagai entri kamus (辞書形[じしょけい]). Dalam materi ini, Vる adalah lambang untuk bentuk kamus. Akhirannya beragam, seperti む pada 読[よ]む (membaca) dan く pada 行[い]く (pergi).",
+        "note": {
+          "heading": "Petunjuk waktu membantu menafsirkan kalimat",
+          "body": "“Akan” terdengar alami karena 明日[あした] menunjuk waktu besok. Saat percakapan membahas rutinitas, bentuk kamus juga bisa menyatakan kebiasaan."
+        }
+      },
+      "formation": {
+        "intro": "**Pangkal bentuk ます** adalah bagian kata kerja yang tersisa setelah ます dihilangkan. Mulai dari bentuk ます yang sudah kamu kenal. Setelah menemukan pangkalnya, gunakan perubahan yang sesuai dengan kelompok kata kerjanya.\n\nBeberapa arti untuk membaca tabel. 帰[かえ]る berarti “pulang”, 借[か]りる berarti “meminjam”, dan 準備[じゅんび]する berarti “mempersiapkan”. 食[た]べる berarti “makan”, 見[み]る berarti “melihat” atau “menonton”, する berarti “melakukan”, dan 来[く]る berarti “datang”.\n\nGrup 1. Pada kana terakhir pangkal, pindah dari baris bunyi い ke baris bunyi う dalam kolom kana yang sama. Contohnya み → む pada 読[よ]む, き → く pada 行[い]く, い → う pada 買[か]う, dan り → る pada 帰[かえ]る.\n\nGrup 2. Tambahkan る setelah pangkal. Misalnya, 食[た]べ menjadi 食[た]べる dan 借[か]り menjadi 借[か]りる.\n\nGrup 3. Pelajari pasangannya, します → する dan 来[き]ます → 来[く]る. Pada 来[く]る, bacaan kanjinya berubah dari き menjadi く. Pada gabungan dengan する, bagian sebelumnya tetap. Contohnya 準備[じゅんび]します → 準備[じゅんび]する.",
+        "worked": [
+          {
+            "form": "読[よ]みます",
+            "label": "Bentuk awal"
+          },
+          {
+            "form": "読[よ]み",
+            "label": "Pangkal setelah ます dilepas"
+          },
+          {
+            "form": "読[よ]む",
+            "label": "Bentuk kamus Grup 1"
+          }
+        ],
+        "translation": "Membaca.",
+        "rowsHeading": "Kelompok · Bentuk ます · Pangkal bentuk ます · Bentuk kamus",
+        "rows": [
+          {
+            "verb": "読[よ]みます",
+            "stem": "読[よ]み",
+            "result": "読[よ]む"
+          },
+          {
+            "verb": "行[い]きます",
+            "stem": "行[い]き",
+            "result": "行[い]く"
+          },
+          {
+            "verb": "買[か]います",
+            "stem": "買[か]い",
+            "result": "買[か]う"
+          },
+          {
+            "verb": "帰[かえ]ります",
+            "stem": "帰[かえ]り",
+            "result": "帰[かえ]る"
+          },
+          {
+            "verb": "食[た]べます",
+            "stem": "食[た]べ",
+            "result": "食[た]べる"
+          },
+          {
+            "verb": "見[み]ます",
+            "stem": "見[み]",
+            "result": "見[み]る"
+          },
+          {
+            "verb": "借[か]ります",
+            "stem": "借[か]り",
+            "result": "借[か]りる"
+          },
+          {
+            "verb": "します",
+            "stem": "し",
+            "result": "する"
+          },
+          {
+            "verb": "準備[じゅんび]します",
+            "stem": "準備[じゅんび]し",
+            "result": "準備[じゅんび]する"
+          },
+          {
+            "verb": "来[き]ます",
+            "stem": "来[き]",
+            "result": "来[く]る"
+          }
+        ],
+        "variantsHeading": "Kebiasaan dan rencana",
+        "noteHeading": "Periksa kelompok kata kerjanya"
+      },
+      "examples": {
+        "intro": "Perhatikan petunjuk yang menunjukkan apakah penutur sedang membicarakan kebiasaan atau rencana.",
+        "sentenceNote": "毎日[まいにち] berarti “setiap hari”. Kata itu menunjukkan bahwa 読[よ]む menyatakan kebiasaan membaca. Bentuk biasa sesuai dengan obrolan antarteman dekat.",
+        "readingNote": "土曜日[どようび]は memberi waktu untuk 行[い]く dan 買[か]う dalam catatan ini. 日曜日[にちようび]は mengalihkan waktu ke hari Minggu untuk 予約[よやく]する. Ketiga kata kerja muncul dalam bentuk kamus.",
+        "sentenceContext": "Seorang teman dekat ingin tahu seberapa sering kamu membaca. Kamu menceritakan kebiasaan membaca 本[ほん] (buku).",
+        "dialogueContext": "Dua teman dekat sedang membagi tugas untuk persiapan perjalanan. A menanyakan tiket yang masih perlu dibeli.",
+        "readingContext": "Kamu mencatat apa yang akan kamu urus akhir pekan ini. 駅[えき] berarti “stasiun”, ホテル berarti “hotel”, dan 予約[よやく] berarti “reservasi”. Gabungan 予約[よやく] + する berarti “memesan”."
+      },
+      "usage": {
+        "intro": "Tentukan tindakan dan waktunya, lalu pikirkan kepada siapa kamu berbicara atau untuk siapa kamu menulis.",
+        "titles": [
+          "Tindakan apa yang ingin kamu sampaikan?",
+          "Kebiasaan atau rencana?",
+          "Kepada siapa kamu menyampaikannya?",
+          "Sudah cocok dengan bentuk kamusnya?"
+        ],
+        "examplesHeading": "Satu kata kerja, dua konteks",
+        "examples": [
+          {
+            "label": "Kebiasaan — Teman dekatmu ingin tahu kegiatan yang kamu lakukan setiap hari.",
+            "ja": "毎日[まいにち]、本[ほん]を読[よ]む。",
+            "translation": "Aku membaca buku setiap hari."
+          },
+          {
+            "label": "Rencana — Teman dekatmu ingin tahu kegiatan yang kamu rencanakan untuk besok.",
+            "ja": "明日[あした]、本[ほん]を読[よ]む。",
+            "translation": "Besok aku akan membaca buku."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kamu ingin menyampaikan rencana yang sama kepada dua orang. Dengan teman dekat, kamu memakai bentuk biasa. Kepada orang yang baru kamu kenal, bentuk sopan sesuai untuk percakapan ini.",
+        "closing": "Pilih ragam sesuai hubunganmu dengan lawan bicara dan situasi saat kalian berbicara."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G068-Q4",
+            "heading": "Catatan besok"
+          },
+          {
+            "questionId": "G068-Q5",
+            "heading": "Obrolan tentang buku"
+          },
+          {
+            "questionId": "G068-Q6",
+            "heading": "Memeriksa kalimat"
+          },
+          {
+            "questionId": "G068-Q7",
+            "heading": "Kabar dari Mika"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "切符[きっぷ]",
+            "translation": "tiket"
+          },
+          {
+            "ja": "ホテル",
+            "translation": "hotel"
+          },
+          {
+            "ja": "買[か]います",
+            "translation": "membeli (bentuk sopan)"
+          },
+          {
+            "ja": "予約[よやく]します",
+            "translation": "memesan (bentuk sopan)"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama menyebut kegiatan membeli tiket. Kalimat kedua menyebut kegiatan memesan hotel.",
+          "Kedua kata kerja memakai bentuk kamus.",
+          "Jelas dari catatan bahwa kedua kegiatan direncanakan untuk besok."
+        ],
+        "writingHint": "Tulis dua kalimat bentuk biasa untuk catatanmu."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, kata kerja “membaca” bisa muncul dalam “membaca setiap hari” dan “akan membaca besok”. Dalam bahasa Jepang, 読[よ]む bisa dipakai pada kedua konteks itu. Keterangan waktu dan percakapan membantu menentukan apakah yang dimaksud kebiasaan atau rencana.",
+  "meaning": "Kamu dan teman dekatmu sedang menyiapkan perjalanan. Kalian membahas 切符[きっぷ] (tiket) yang masih perlu dibeli. Kamu menyampaikan rencanamu.\n\n明日[あした]、切符[きっぷ]を買[か]う。 — Besok aku akan membeli tiket.\n\n明日[あした] memberi tahu kapan rencana itu akan dilakukan. 切符[きっぷ]を menunjukkan apa yang dibeli, dan 買[か]う menyatakan tindakannya dalam ragam biasa. Dalam obrolan ini, temanmu paham bahwa kamu sedang menyampaikan rencanamu sendiri.\n\n買[か]う juga merupakan bentuk yang dicari sebagai entri kamus (辞書形[じしょけい]). Dalam materi ini, Vる adalah lambang untuk bentuk kamus. Akhirannya beragam, seperti む pada 読[よ]む (membaca) dan く pada 行[い]く (pergi).\n\n“Akan” terdengar alami karena 明日[あした] menunjuk waktu besok. Saat percakapan membahas rutinitas, bentuk kamus juga bisa menyatakan kebiasaan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Kenali bentuk kamus dari pasangan ます",
+    "items": [
+      {
+        "label": "Bentuk awal",
+        "form": "読[よ]みます",
+        "description": "Mulai dari bentuk sopan untuk “membaca”."
+      },
+      {
+        "label": "Pangkal setelah ます dilepas",
+        "form": "読[よ]み",
+        "description": "Lepaskan ます untuk mendapatkan pangkal 読[よ]み."
+      },
+      {
+        "label": "Bentuk kamus Grup 1",
+        "form": "読[よ]む",
+        "description": "Ubah み menjadi む pada kolom kana yang sama."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tindakan apa yang ingin kamu sampaikan? Pilih kata kerja yang sesuai. Untuk kegiatan membaca buku, gunakan 本[ほん]を読[よ]む dalam bentuk biasa.",
+      "Kebiasaan atau rencana? Cari petunjuk seperti 毎日[まいにち] untuk kebiasaan atau 明日[あした] untuk rencana. Percakapan sebelumnya juga bisa memberi petunjuk itu.",
+      "Kepada siapa kamu menyampaikannya? Bentuk biasa wajar dalam banyak obrolan akrab dan dalam catatan pribadi. Saat menjelaskan rencana kepada orang yang baru dikenal, bentuk ます biasanya lebih sesuai.",
+      "Sudah cocok dengan bentuk kamusnya? Jika memulai dari bentuk ます, periksa kelompok kata kerjanya. Gunakan pasangan bentuk yang sudah kamu kenal atau cek di kamus."
+    ],
+    "borderline": {
+      "situation": "Teman dekatmu bertanya apa yang kamu rencanakan untuk besok. Kamu hanya menyebut tindakannya.",
+      "choice": "本[ほん]を読[よ]む。",
+      "reason": "Dalam obrolan itu, pertanyaannya sudah menetapkan waktu besok. Kalimat yang sama dapat menyatakan kebiasaan ketika obrolannya membahas rutinitas. Jika waktunya penting dan belum jelas, sebutkan petunjuk seperti 明日[あした] atau 毎日[まいにち]."
+    }
+  },
+  "comparison": {
+    "title": "Satu rencana dalam dua ragam",
+    "leftLabel": "Vる (bentuk kamus)",
+    "rightLabel": "Vます",
+    "rows": [
+      {
+        "aspect": "Ragam dalam contoh",
+        "left": "Biasa, saat berbicara dengan teman dekat",
+        "right": "Sopan, saat berbicara dengan orang yang baru dikenal"
+      },
+      {
+        "aspect": "Waktu dan maksud",
+        "left": "Rencana membeli tiket besok",
+        "right": "Rencana membeli tiket besok"
+      },
+      {
+        "aspect": "Bentuk kata kerja",
+        "left": "買[か]う",
+        "right": "買[か]います"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "明日[あした]、切符[きっぷ]を買[か]う。",
+        "right": "明日[あした]、切符[きっぷ]を買[か]います。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Besok aku akan membeli tiket.",
+        "right": "Besok saya akan membeli tiket."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman dekat ingin tahu seberapa sering kamu membaca. Kamu menceritakan kebiasaan membaca 本[ほん] (buku).",
+      "ja": "毎日[まいにち]、本[ほん]を読[よ]む。",
+      "translation": "Aku membaca buku setiap hari.",
+      "note": "毎日[まいにち] berarti “setiap hari”. Kata itu menunjukkan bahwa 読[よ]む menyatakan kebiasaan membaca. Bentuk biasa sesuai dengan obrolan antarteman dekat."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua teman dekat sedang membagi tugas untuk persiapan perjalanan. A menanyakan tiket yang masih perlu dibeli.",
+      "ja": "A: 切符[きっぷ]は？\nB: 明日[あした]、買[か]う。",
+      "translation": "A: Kalau tiketnya?\nB: Besok aku beli.",
+      "note": "B cukup memakai 買[か]う karena A sudah menyebut tiketnya. 明日[あした] membuat jawaban B dipahami sebagai rencana membeli tiket besok."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu mencatat apa yang akan kamu urus akhir pekan ini. 駅[えき] berarti “stasiun”, ホテル berarti “hotel”, dan 予約[よやく] berarti “reservasi”. Gabungan 予約[よやく] + する berarti “memesan”.",
+      "ja": "土曜日[どようび]は駅[えき]へ行[い]く。\n切符[きっぷ]を買[か]う。\n日曜日[にちようび]はホテルを予約[よやく]する。",
+      "translation": "Sabtu nanti aku akan pergi ke stasiun. Aku akan membeli tiket. Hari Minggu aku akan memesan hotel.",
+      "note": "土曜日[どようび]は memberi waktu untuk 行[い]く dan 買[か]う dalam catatan ini. 日曜日[にちようび]は mengalihkan waktu ke hari Minggu untuk 予約[よやく]する. Ketiga kata kerja muncul dalam bentuk kamus."
+    }
   ],
-  production: { prompt: 'Katakan kepada teman dekatmu: besok kamu pergi ke Kyoto dan menonton film.', given: ['明日[あした] — besok', '京都[きょうと]へ行[い]きます — pergi ke Kyoto', '映画[えいが]を見[み]ます — menonton film'], rubric: ['Kedua kata kerja memakai bentuk kamus.', '行[い]きます menjadi 行[い]く dan 見[み]ます menjadi 見[み]る.', 'Tujuan memakai へ dan objek memakai を.'], sample: '明日[あした]、京都[きょうと]へ行[い]く。映画[えいが]を見[み]る。', translation: 'Besok, saya pergi ke Kyoto. Menonton film.', note: 'Periksa lawan bicaramu: kalimat ini untuk teman dekat, bukan untuk guru.' },
-  questions: [
-    { prompt: 'Teman dekat bertanya apa yang kamu lakukan setiap pagi. Kamu minum kopi. Pilih jawaban yang kasual dan benar.', stem: '', options: ['毎朝[まいあさ]、コーヒーを飲[の]みます。', '毎朝[まいあさ]、コーヒーを飲[の]む。', '毎朝[まいあさ]、コーヒーを飲[の]まない。', '毎朝[まいあさ]、コーヒーを飲[の]んだ。'], answer: 1, feedback: ['Gramatikal dan sopan, tetapi terlalu formal untuk teman dekat dalam konteks ini.', 'Tepat. 飲[の]む adalah bentuk kamus dari 飲[の]みます, cocok untuk percakapan kasual.', 'Artinya “tidak minum” — berlawanan dengan maksudmu.', 'Artinya “sudah minum” (lampau) — bukan kebiasaan pagi.'] },
-    { prompt: 'Apa yang dinyatakan oleh kalimat berikut?', stem: '私[わたし]は日本語[にほんご]を勉強[べんきょう]する。', options: ['Pembicara belajar bahasa Jepang, dengan gaya kasual.', 'Pembicara sudah selesai belajar bahasa Jepang.', 'Pembicara tidak belajar bahasa Jepang.', 'Pembicara meminta pendengar belajar bahasa Jepang.'], answer: 0, feedback: ['Tepat. する adalah bentuk kamus dari します; kalimatnya kasual, bukan lampau atau perintah.', 'Tidak ada penanda lampau pada kalimat ini.', 'Bentuk negatifnya adalah しない, bukan する.', 'Kalimat menyatakan kegiatan pembicara, bukan permintaan kepada pendengar.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]は毎日[まいにち]、本[ほん]を読[よ]みまする。', options: ['私[わたし]は毎日[まいにち]、本[ほん]を読[よ]みます。', '私[わたし]は毎日[まいにち]、本[ほん]を読[よ]む。', '私[わたし]は毎日[まいにち]、本[ほん]を読[よ]まない。', '私[わたし]は毎日[まいにち]、本[ほん]を読[よ]んだ。'], answer: 1, feedback: ['Kalimat ini sopan dan benar, tetapi soal meminta bentuk kamus, bukan bentuk ます.', 'Tepat. 読[よ]みます menjadi 読[よ]む; ます harus dibuang, bukan ditambah る di belakangnya.', 'Artinya “tidak membaca” — maknanya berubah.', 'Artinya “sudah membaca” — waktunya berubah menjadi lampau.'] },
-    { prompt: 'Lengkapi kalimat kasual berikut.', stem: '明日[あした]、友達[ともだち]と映画[えいが]を＿＿。', options: ['見[み]ます', '見[み]る', '見[み]ない', '見[み]た'], answer: 1, feedback: ['Bentuk sopan; kalimat ini kasual, antar teman.', 'Tepat. 見[み]ます menjadi 見[み]る dalam bentuk kamus.', 'Artinya “tidak menonton” — berlawanan dengan rencana.', 'Bentuk lampau; rencana besok memakai bentuk non-lampau.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat dalam ragam biasa untuk catatan persiapan perjalananmu. Pada kalimat pertama, catat bahwa besok kamu akan membeli tiket. Pada kalimat kedua, catat bahwa kamu akan memesan hotel pada hari yang sama.",
+    "given": [
+      "明日[あした] — besok",
+      "切符[きっぷ] — tiket",
+      "ホテル — hotel",
+      "買[か]います — membeli (bentuk sopan)",
+      "予約[よやく]します — memesan (bentuk sopan)"
+    ],
+    "rubric": [
+      "Kalimat pertama menyebut kegiatan membeli tiket. Kalimat kedua menyebut kegiatan memesan hotel.",
+      "Kedua kata kerja memakai bentuk kamus.",
+      "Jelas dari catatan bahwa kedua kegiatan direncanakan untuk besok."
+    ],
+    "sample": "明日[あした]は切符[きっぷ]を買[か]う。\nホテルを予約[よやく]する。",
+    "translation": "Besok aku akan membeli tiket.\nAku akan memesan hotel.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kamu menulis catatan pribadi dalam ragam biasa. Catat bahwa besok kamu akan membeli buku. 今日[きょう] berarti “hari ini”. Pilih kalimat yang sesuai.",
+      "stem": "",
+      "options": [
+        "明日[あした]、本[ほん]を買[か]います。",
+        "今日[きょう]、本[ほん]を買[か]う。",
+        "明日[あした]、本[ほん]を買[か]う。",
+        "明日[あした]、切符[きっぷ]を買[か]う。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat ini menyampaikan rencana yang tepat dalam ragam sopan. Catatan yang diminta memakai ragam biasa.",
+        "買[か]う sudah berbentuk biasa. 今日[きょう] berarti “hari ini”, sementara catatanmu membahas besok.",
+        "明日[あした] menunjukkan waktu besok, 本[ほん]を menunjukkan buku yang dibeli, dan 買[か]う sesuai dengan ragam yang diminta.",
+        "Waktu dan ragamnya sesuai. 切符[きっぷ] berarti “tiket”, sementara barang yang ingin kamu beli adalah buku."
+      ]
+    },
+    {
+      "prompt": "Saat mengobrol denganmu, seorang teman dekat mengatakan kalimat berikut. Apa maksudnya?",
+      "stem": "明日[あした]、本[ほん]を借[か]りる。",
+      "options": [
+        "Dia berencana meminjam buku besok.",
+        "Dia biasa meminjam buku setiap hari.",
+        "Dia berencana membeli buku besok.",
+        "Dia berencana meminjam buku hari ini."
+      ],
+      "answer": 0,
+      "feedback": [
+        "借[か]りる berarti “meminjam” dan 明日[あした] berarti “besok”. Kalimat ini menyampaikan rencana.",
+        "Bentuk kamus dapat menyatakan kebiasaan dalam konteks rutinitas. Di sini, 明日[あした] memberi waktu untuk sebuah rencana.",
+        "Waktunya tepat. Untuk “membeli”, kata kerjanya 買[か]う. Kalimat ini memakai 借[か]りる, yaitu “meminjam”.",
+        "Kegiatannya tepat. 明日[あした] menunjuk besok, sehingga rencana ini berlaku untuk besok."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin menulis “Besok aku pulang” dalam ragam biasa. Kata kerja yang kamu kenal adalah 帰[かえ]ります (Grup 1). Pilih perbaikan untuk catatan ini.",
+      "stem": "明日[あした]、帰[かえ]りる。",
+      "options": [
+        "明日[あした]、帰[かえ]り。",
+        "明日[あした]、帰[かえ]ります。",
+        "明日[あした]、帰[かえ]るます。",
+        "明日[あした]、帰[かえ]る。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "帰[かえ]り adalah pangkal bentuk ます. Untuk predikat biasa dalam kalimat ini, ubah り menjadi る.",
+        "帰[かえ]ります menyatakan rencana pulang dalam ragam sopan. Untuk catatan ini, tugasnya meminta bentuk biasa.",
+        "帰[かえ]る sudah merupakan bentuk kamusnya. Penambahan ます setelah 帰[かえ]る menghasilkan bentuk yang tidak gramatikal.",
+        "Untuk kata kerja Grup 1 ini, lepaskan ます dari 帰[かえ]ります dan ubah り menjadi る. Hasilnya 帰[かえ]る."
+      ]
+    },
+    {
+      "prompt": "Mika mengatakan bahwa ia akan datang besok. Kamu ingin mencatat kabar itu dalam ragam biasa. Bentuk sopan yang kamu kenal adalah 来[き]ます. Lengkapi catatanmu.",
+      "stem": "明日[あした]、ミカさんは＿＿。",
+      "options": [
+        "行[い]く",
+        "来[く]る",
+        "来[き]ます",
+        "帰[かえ]る"
+      ],
+      "answer": 1,
+      "feedback": [
+        "行[い]く berarti “pergi”. Catatanmu menyampaikan bahwa Mika akan datang.",
+        "来[く]る adalah pasangan bentuk biasa dari 来[き]ます. Bacaan kanjinya berubah dari き menjadi く.",
+        "来[き]ます menyampaikan tindakan datang dalam ragam sopan. Catatan yang diminta memakai bentuk biasa.",
+        "帰[かえ]る berarti “pulang”. Tindakan yang diminta adalah datang."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '食[た]べます', to: '食[た]べ → 食[た]べる。', note: 'Buang ます, tambah る untuk V2.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]く。', note: 'V1: き → く.' },
-    { base: '話[はな]します', formed: '話[はな]す。', note: 'V1: し → す.' },
-    { base: '見[み]ます', formed: '見[み]る。', note: 'V2: tambah る.' },
-    { base: 'します', formed: 'する。', note: 'V3: tidak beraturan.' }
-  ], note: 'Mulai dari bentuk ます yang benar; V1 mengubah akhiran masu stem ke baris-u, V2 menambah る, V3 dihafalkan.' },
-  mistakes: [
-    { wrong: '食[た]べまする', right: '食[た]べる', reason: 'Buang ます dulu sebelum menambah る.' },
-    { wrong: '来[き]ます → 来[き]る', right: '来[き]ます → 来[く]る', reason: '来[く]る tidak beraturan: き menjadi く.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "読[よ]みます",
+        "to": "読[よ]み",
+        "note": "Lepaskan ます untuk mendapatkan pangkal 読[よ]み."
+      },
+      {
+        "from": "読[よ]み",
+        "to": "読[よ]む",
+        "note": "Ubah み menjadi む pada kolom kana yang sama."
+      }
+    ],
+    "rows": [
+      {
+        "base": "読[よ]みます",
+        "formed": "読[よ]む",
+        "note": "Ubah み menjadi む."
+      },
+      {
+        "base": "行[い]きます",
+        "formed": "行[い]く",
+        "note": "Ubah き menjadi く."
+      },
+      {
+        "base": "買[か]います",
+        "formed": "買[か]う",
+        "note": "Ubah い menjadi う."
+      },
+      {
+        "base": "帰[かえ]ります",
+        "formed": "帰[かえ]る",
+        "note": "Ubah り menjadi る."
+      },
+      {
+        "base": "食[た]べます",
+        "formed": "食[た]べる",
+        "note": "Tambahkan る pada pangkal 食[た]べ."
+      },
+      {
+        "base": "見[み]ます",
+        "formed": "見[み]る",
+        "note": "Tambahkan る pada pangkal 見[み]."
+      },
+      {
+        "base": "借[か]ります",
+        "formed": "借[か]りる",
+        "note": "Pertahankan り pada pangkal 借[か]り, lalu tambahkan る."
+      },
+      {
+        "base": "します",
+        "formed": "する",
+        "note": "Pasangkan します dengan する."
+      },
+      {
+        "base": "準備[じゅんび]します",
+        "formed": "準備[じゅんび]する",
+        "note": "Pertahankan 準備[じゅんび] dan gunakan する."
+      },
+      {
+        "base": "来[き]ます",
+        "formed": "来[く]る",
+        "note": "Pasangkan 来[き]ます dengan 来[く]る. Bacaan kanjinya berubah dari き menjadi く."
+      }
+    ],
+    "note": "帰[かえ]ります dan 借[か]ります sama-sama berakhir dengan ります. 帰[かえ]る termasuk Grup 1, sehingga り berubah menjadi る. 借[か]りる termasuk Grup 2, sehingga り dipertahankan dan diikuti る. Jika kelompoknya belum kamu kenal, cek pasangan bentuknya di kamus atau daftar kata kerja."
+  },
+  "mistakes": [
+    {
+      "wrong": "読[よ]みる",
+      "right": "読[よ]む",
+      "reason": "読[よ]みる tidak gramatikal sebagai bentuk kamus dari 読[よ]みます. Kata kerja ini termasuk Grup 1. Ubah み menjadi む pada akhir pangkal."
+    },
+    {
+      "wrong": "食[た]べまする",
+      "right": "食[た]べる",
+      "reason": "食[た]べまする tidak sesuai sebagai bentuk kamus dari 食[た]べます. Untuk kata kerja Grup 2 ini, lepaskan ます agar tersisa 食[た]べ, lalu tambahkan る."
+    }
   ]
 };

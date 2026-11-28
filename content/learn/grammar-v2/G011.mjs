@@ -1,16 +1,476 @@
 export default {
- id:'G011',heading:'Dua kemungkinan memerlukan jawaban yang menyebut pilihan',definition:'N1ですか、N2ですか menawarkan dua identitas sebagai alternatif dan meminta lawan bicara menentukan yang sesuai.',
- indonesianContrast:'Bahasa Indonesia menghubungkan dua pilihan dengan “atau”. Dalam pola Jepang yang dilatih, masing-masing alternatif menjadi pertanyaan pendek dengan ですか. Jawaban “ya” saja belum menjelaskan alternatif yang dipilih.',
- meaning:'辞書[じしょ]ですか、教科書[きょうかしょ]ですか menanyakan apakah benda itu kamus atau buku pelajaran. Penutup ですか muncul pada kedua alternatif; ini bukan daftar yang menyatakan bahwa bendanya sekaligus dua barang.\n\nJawaban yang jelas menyebut pilihan, misalnya 教科書[きょうかしょ]です. Dua alternatif mencerminkan dugaan pembicara, bukan jaminan bahwa salah satunya benar. Jika bendanya ternyata buku catatan, pendengar boleh memberi koreksi ノートです.',
- visual:{kind:'frame',caption:'Dua kemungkinan ditawarkan, lalu salah satunya atau koreksi disebut.',items:[{label:'Kemungkinan pertama',form:'辞書[じしょ]ですか',description:'Apakah benda itu kamus?'},{label:'Kemungkinan kedua',form:'教科書[きょうかしょ]ですか',description:'Ataukah buku pelajaran?'},{label:'Pilihan dalam jawaban',form:'教科書[きょうかしょ]です。',description:'Nama pilihan memberi jawaban yang jelas.'}]},
- decisions:{steps:['Tentukan dua identitas yang ingin dibedakan untuk benda yang sama.','Beri masing-masing alternatif penutup ですか.','Saat menjawab, sebutkan identitas yang benar, bukan hanya はい.','Jika kedua dugaan salah, berikan identitas yang benar sebagai koreksi.'],borderline:{situation:'Teman bertanya apakah barang Anda kamus atau buku pelajaran, tetapi barang itu buku catatan.',choice:'ノートです。',reason:'Anda boleh mengoreksi kedua dugaan. Pertanyaan menawarkan kemungkinan, bukan memaksa Anda memilih jawaban yang tidak benar.'}},
- comparison:{title:'Konfirmasi satu dugaan dan pilihan dua dugaan',leftLabel:'本[ほん]ですか。',rightLabel:'本[ほん]ですか、ノートですか。',rows:[{aspect:'Yang diminta',left:'Apakah identitas buku benar?',right:'Apakah identitasnya buku atau buku catatan?'},{aspect:'Jawaban positif singkat',left:'はい dapat membenarkan satu dugaan; keterangannya dapat diulang agar jelas.',right:'Sebut 本[ほん]です atau ノートです agar pilihannya jelas.'},{aspect:'Jumlah dugaan',left:'Satu dugaan disebut.',right:'Dua dugaan disebut; keduanya masih dapat dikoreksi.'}]},
- examples:[{kind:'sentence',context:'Anda sulit membedakan alat tulis yang sedang dipegang teman.',ja:'それはペンですか、鉛筆[えんぴつ]ですか。',translation:'Itu pena atau pensil?',note:'Satu benda memiliki dua kemungkinan identitas, masing-masing dengan ですか.'},{kind:'dialogue',context:'A memegang sebuah buku pelajaran dan menanyakan jenisnya kepada B.',ja:'A: これは辞書[じしょ]ですか、教科書[きょうかしょ]ですか。\nB: 教科書[きょうかしょ]です。',translation:'A: Ini kamus atau buku pelajaran?\nB: Buku pelajaran.',note:'B menyebut alternatif kedua secara langsung sehingga tidak ada keraguan tentang pilihan jawabannya.'},{kind:'reading',context:'Anda menulis dua alternatif tentang pemilik satu buku yang tertinggal dan menyatakan buku itu bukan milik Anda.',ja:'これはアニさんの本[ほん]ですか、リナさんの本[ほん]ですか。私[わたし]の本[ほん]ではありません。',translation:'Ini buku Ani atau buku Rina? Ini bukan buku saya.',note:'Alternatif dapat berbeda pada pemilik, bukan hanya jenis benda; kedua frasa pemilik tetap ditutup dengan ですか.'}],
- production:{prompt:'Tanyakan apakah barang itu pena atau pensil. Tulis juga jawaban yang memilih pensil.',given:['ペン — pena','鉛筆[えんぴつ] — pensil'],rubric:['Kedua alternatif memakai ですか.','Jawaban menyebut pensil dengan です tanpa か.'],sample:'ペンですか、鉛筆[えんぴつ]ですか。鉛筆[えんぴつ]です。',translation:'Pena atau pensil? Pensil.',note:'Jawaban menyebut pilihan, bukan mengulang kedua alternatif.'},
- questions:[
- {prompt:'Anda ingin membedakan apakah benda itu kamus atau buku catatan. Pilih pertanyaan yang secara eksplisit menawarkan keduanya.',stem:'',options:['辞書[じしょ]のノートですか。','辞書[じしょ]ですか、ノートですか。','辞書[じしょ]もノートです。','辞書[じしょ]です。ノートです。'],answer:1,feedback:['の menghubungkan dua kata benda menjadi satu frasa, bukan dua alternatif.','Masing-masing identitas diberi ですか sehingga dua kemungkinan ditawarkan jelas.','も menambahkan kesamaan; ini tidak menanyakan dua pilihan identitas.','Dua pernyataan tidak meminta pendengar memilih salah satunya.']},
- {prompt:'Mengapa jawaban yang hanya berbunyi はい kurang jelas untuk pertanyaan ini?',stem:'先生[せんせい]の本[ほん]ですか、アニさんの本[ほん]ですか。',options:['Karena はい selalu berarti bukan.','Karena tidak ada pertanyaan pada kalimat itu.','Karena belum jelas pemilik mana yang dibenarkan.','Karena jawaban harus menyebut kedua pemilik sekaligus.'],answer:2,feedback:['はい membenarkan, bukan selalu menyangkal; masalahnya ada dua kemungkinan.','Kedua alternatif justru ditutup dengan ですか.','Nama pilihan perlu disebut untuk membedakan buku guru dari buku Ani.','Tidak harus menyebut keduanya; satu identitas yang benar cukup.']},
- {prompt:'Penulis ingin menanyakan “buku atau kamus” dengan dua pertanyaan sejajar. Pilih perbaikan alternatif keduanya.',stem:'本[ほん]ですか、辞書[じしょ]をです。',options:['本[ほん]ですか、辞書[じしょ]ですか。','本[ほん]ですか、辞書[じしょ]の。','本[ほん]ですか、辞書[じしょ]ます。','本[ほん]です。辞書[じしょ]です。'],answer:0,feedback:['Alternatif kedua memakai ですか seperti alternatif pertama.','の tidak melengkapi pertanyaan identitas kedua.','ます tidak langsung melekat pada kata benda 辞書[じしょ].','Menghapus kedua か mengubah pertanyaan pilihan menjadi pernyataan.']},
- {prompt:'Barang di tangan Anda adalah pensil. Pilih jawaban paling jelas untuk pertanyaan berikut.',stem:'ペンですか、鉛筆[えんぴつ]ですか。',options:['はい。','ペンです。','鉛筆[えんぴつ]ですか。','鉛筆[えんぴつ]です。'],answer:3,feedback:['はい tidak menentukan alternatif mana yang benar.','Ini memilih pena, berlawanan dengan benda yang disebut dalam soal.','Ini masih menanyakan apakah pensil, bukan memberi pilihan sebagai jawaban.','Nama pensil dan です memberikan jawaban jelas tanpa pertanyaan baru.']}
- ]
+  "id": "G011",
+  "title": "Menanyakan dua pilihan dengan ですか、ですか",
+  "heading": "Sebutkan dua kemungkinan untuk satu benda.",
+  "definition": "Ani memegang satu buku bersampul polos dari tumpukan buku pelajaran dan kamus di ruang kelas. Ia tahu buku itu salah satu dari dua jenis tadi. Rin melihat halaman yang terbuka, sedangkan Ani masih bingung menentukan jenisnya.",
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+      "translation": "Ini buku pelajaran atau kamus?"
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Bentuk dua pilihan dalam satu pertanyaan.",
+      "pattern": "topik + は + N1ですか、N2ですか",
+      "rows": [
+        {
+          "use": "Jenis buku, dengan これは",
+          "ja": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+          "translation": "Ini buku pelajaran atau kamus?"
+        },
+        {
+          "use": "Pilihan alat tulis, dengan topik tersirat",
+          "ja": "鉛筆[えんぴつ]ですか、ボールペンですか。",
+          "translation": "Pensil atau bolpoin?"
+        },
+        {
+          "use": "Kategori barang di dekat pendengar, dengan それは",
+          "ja": "それはノートですか、辞書[じしょ]ですか。",
+          "translation": "Itu buku catatan atau kamus?"
+        }
+      ],
+      "note": "Akhiri tiap pilihan dengan ですか. Dalam contoh ini, 、 memisahkan dua pilihan dalam satu pertanyaan dan 。 menutupnya. Jika topik ditulis, sebutkan sekali di awal karena kedua pilihan merujuk pada hal yang sama."
+    },
+    "examples": {
+      "heading": "Cari hal yang sedang ditentukan.",
+      "sentence": {
+        "label": "Memilah barang di kelas",
+        "ja": "これは教科書[きょうかしょ]ですか、ノートですか。",
+        "translation": "Ini buku pelajaran atau buku catatan?"
+      },
+      "dialogue": {
+        "label": "Memilih alat tulis untuk dipinjam",
+        "turns": [
+          {
+            "ja": "A: 鉛筆[えんぴつ]ですか、ボールペンですか。",
+            "translation": "A: Pensil atau bolpoin?"
+          },
+          {
+            "ja": "B: 鉛筆[えんぴつ]です。",
+            "translation": "B: Pensil."
+          }
+        ],
+        "note": "Karena alat tulis yang akan dipinjam sudah menjadi pokok pembicaraan, A langsung menyebut dua pilihan. B memilih 鉛筆[えんぴつ] dan menjawab dengan 鉛筆[えんぴつ]です。"
+      },
+      "reading": {
+        "label": "Mencari pemilik payung",
+        "ja": "忘[わす]れ物[もの]です。これはユイさんの傘[かさ]ですか、メイさんの傘[かさ]ですか。",
+        "translation": "Ini barang yang tertinggal. Ini payung Yui atau payung Mei?"
+      }
+    },
+    "usage": {
+      "heading": "Pastikan rujukan, pilihan, dan jawaban yang dibutuhkan.",
+      "steps": [
+        "Pastikan orang yang ditanya tahu benda atau hal yang kamu bicarakan. Sebutkan topiknya sekali di awal jika kamu perlu memperjelas rujukan.",
+        "Tentukan dua kemungkinan yang berbeda. Pensil dan bolpoin bisa dibandingkan ketika yang sedang dibahas adalah satu alat tulis.",
+        "Gunakan dua bagian berakhir ですか jika kamu ingin lawan bicara menyebut pilihan yang sesuai. Jika kamu hanya perlu memastikan satu dugaan, cukup ajukan satu pertanyaan ya atau tidak."
+      ],
+      "borderlineTitle": "Jika kedua dugaan meleset",
+      "borderline": "Seorang peserta memegang sebuah benda kecil yang belum ia kenali dan bertanya これは鉛筆[えんぴつ]ですか、ボールペンですか。 Temannya melihat benda itu dan tahu bahwa itu penghapus. Ia dapat menjawab 消[け]しゴムです。 Dua pilihan itu mencerminkan dugaan penanya. Jika keduanya meleset, jawaban dapat menyebut fakta yang benar."
+    },
+    "comparison": {
+      "heading": "Mengecek satu dugaan atau meminta satu pilihan",
+      "leftLabel": "Pertanyaan ya atau tidak (G004)",
+      "rightLabel": "Pertanyaan dua pilihan (G011)",
+      "rows": [
+        {
+          "aspect": "Pertanyaan",
+          "left": "これは教科書[きょうかしょ]ですか。",
+          "right": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Apakah ini buku pelajaran?",
+          "right": "Ini buku pelajaran atau kamus?"
+        },
+        {
+          "aspect": "Tujuan",
+          "left": "Memastikan apakah benda ini buku pelajaran.",
+          "right": "Meminta lawan bicara menentukan apakah benda ini buku pelajaran atau kamus."
+        },
+        {
+          "aspect": "Respons ketika bendanya kamus",
+          "left": "いいえ、辞書[じしょ]です。 — Bukan, ini kamus.",
+          "right": "辞書[じしょ]です。 — Ini kamus."
+        }
+      ],
+      "mistakesHeading": "Periksa tujuan dan susunannya.",
+      "mistakes": [
+        {
+          "wrong": "これは教科書[きょうかしょ]ですか。",
+          "right": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+          "reason": "Pertanyaan awal wajar untuk mengecek buku pelajaran saja. Jika penanya juga mempertimbangkan kamus dan ingin lawan bicara menyebut jenisnya, ia menambahkan 辞書[じしょ]ですか sebagai pilihan kedua. Benda yang dibahas tetap sama.",
+          "context": "Ani masih memegang buku yang sama, tetapi kini ingin menanyakan dua kemungkinan sekaligus.",
+          "label": "Menambahkan kemungkinan kedua",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "これは教科書[きょうかしょ]ですか、辞書[じしょ]かです。",
+          "right": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+          "reason": "Pada bagian kedua, か diletakkan sesudah です. Pertahankan 辞書[じしょ] sebagai pilihan kedua dan tutup dengan ですか.",
+          "context": "Ani ingin menanyakan apakah buku di tangannya buku pelajaran atau kamus dengan pola lengkap.",
+          "label": "Urutan pada pilihan kedua",
+          "kind": "form"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Pahami pilihan yang ditanyakan.",
+      "intro": "Baca situasi untuk menentukan benda dan dua kemungkinan. Perhatikan apakah soal meminta pertanyaan, jawaban, atau perbaikan susunan."
+    },
+    "summary": {
+      "heading": "Ingat bentuk dan cara menjawab.",
+      "points": [
+        "Satu topik dapat dipakai bersama oleh dua pilihan. Jika bendanya sudah jelas, topik boleh tersirat.",
+        "Sebutkan dua pilihan dan akhiri masing-masing dengan ですか.",
+        "Jawaban Nです menyebut pilihan yang sesuai secara langsung."
+      ],
+      "production": {
+        "heading": "Tulis satu pertanyaan dengan dua pilihan.",
+        "prompt": "Di meja seberang, Yui mengangkat satu barang yang bungkusnya belum dibuka. Kamu tahu isinya hanya mungkin pensil atau penghapus. Pakai それ sebagai topik dan tulis satu pertanyaan sopan yang menawarkan pensil lebih dahulu, lalu penghapus."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "Ani memakai **これは** untuk merujuk pada buku di tangannya. **教科書[きょうかしょ]ですか** menanyakan kemungkinan buku pelajaran, lalu **辞書[じしょ]ですか** menanyakan kemungkinan kamus untuk buku yang sama.",
+        "conclusion": "Gabungan dua kemungkinan itu menjadi “buku pelajaran atau kamus?” dalam bahasa Indonesia. Masing-masing か menandai bagian pertanyaan. Makna “atau” muncul dari susunan kedua pilihan.",
+        "note": {
+          "heading": "Apa yang Rin jawab?",
+          "body": "Rin melihat bahwa halaman-halamannya memuat entri kata berurutan dengan artinya. Ia menjawab 辞書[じしょ]です。 (“Ini kamus.”) karena kamus adalah pilihan yang sesuai dengan isi buku."
+        }
+      },
+      "formation": {
+        "intro": "Bentuk dasarnya N1ですか、N2ですか. N1 dan N2 adalah nomina yang menyebut dua kemungkinan. Jika topik ditulis, tambahkan topik dan は sebelum pilihan pertama. Pada tanya–jawab di bawah, Rin mengenali entri kata berurutan beserta artinya pada buku yang Ani pegang.",
+        "parts": [
+          {
+            "form": "topik + は",
+            "label": "Benda yang dibahas bersama"
+          },
+          {
+            "form": "N1ですか、",
+            "label": "Pilihan pertama"
+          },
+          {
+            "form": "N2ですか",
+            "label": "Pilihan kedua"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "これは",
+            "教科書[きょうかしょ]ですか、",
+            "辞書[じしょ]ですか。"
+          ],
+          "translation": "Ini buku pelajaran atau kamus?"
+        },
+        "rowsHeading": "Ganti pasangan nomina sesuai situasi.",
+        "typeNote": "Pilih dua nomina yang masuk akal untuk satu benda atau keputusan. Jika alat tulis yang akan dipilih sudah jelas, pertanyaan bisa langsung dimulai dari kedua pilihan.",
+        "questionHeading": "Jawab dengan pilihan yang sesuai.",
+        "turns": [
+          {
+            "label": "Ani",
+            "ja": "A: これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+            "translation": "A: Ini buku pelajaran atau kamus?"
+          },
+          {
+            "label": "Rin",
+            "ja": "B: 辞書[じしょ]です。",
+            "translation": "B: Ini kamus."
+          }
+        ],
+        "noteHeading": "Akhiri kedua pilihan dengan ですか."
+      },
+      "examples": {
+        "intro": "Bentuk yang sama bisa membantu mengidentifikasi satu benda, memilih yang akan dipinjam, atau memastikan siapa pemiliknya.",
+        "sentenceContext": "Di meja perlengkapan kelas, ada satu benda bersampul polos dalam baki yang khusus berisi buku pelajaran dan buku catatan. Nami mengangkat benda itu dan bertanya kepada petugas agar bisa menaruhnya di rak yang sesuai.",
+        "dialogueContext": "B akan meminjam satu alat tulis untuk membuat sketsa. A, petugas meja pinjam, menunjukkan pilihan pensil dan bolpoin. B memilih pensil agar garisnya bisa dihapus.",
+        "readingContext": "Mio menemukan satu payung polos di ruang kelas. Hanya Yui dan Mei yang membawa payung seperti itu hari ini. Sambil menunjukkan foto payung itu di grup kelas, Mio mengirim pesan singkat.",
+        "sentenceNote": "これは menunjuk benda yang Nami pegang. Nami menawarkan 教科書[きょうかしょ] dan ノート sebagai dua kemungkinan untuk benda yang sama agar petugas bisa menyebut kategori raknya.",
+        "readingNote": "Kalimat pertama menandai payung di foto sebagai barang temuan. Ini memberi rujukan untuk これは. Kedua frasa berakhir dengan 傘[かさ], dan nama yang berbeda menunjukkan dua kemungkinan pemilik."
+      },
+      "usage": {
+        "intro": "Pikirkan informasi yang perlu diberikan lawan bicara setelah mendengar pertanyaanmu.",
+        "titles": [
+          "Tetapkan topiknya.",
+          "Tentukan dua kemungkinan.",
+          "Periksa bentuk jawaban yang kamu butuhkan."
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Memilih minuman",
+            "ja": "コーヒーですか、紅茶[こうちゃ]ですか。",
+            "translation": "Kopi atau teh hitam?"
+          },
+          {
+            "label": "Memastikan hari",
+            "ja": "試験[しけん]は火曜日[かようび]ですか、水曜日[すいようび]ですか。",
+            "translation": "Ujiannya hari Selasa atau hari Rabu?"
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Ani memakai dua pertanyaan yang berbeda sesuai tujuannya. Ia memegang buku yang sama, dan kemungkinan pertama tetap buku pelajaran.",
+        "closing": "Dalam pertanyaan dua pilihan ini, はい atau いいえ saja belum menyebut jenis buku. Jawaban 辞書[じしょ]です。 langsung memberi tahu pilihan yang benar."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G011-Q4",
+            "heading": "Barang di tangan Emi"
+          },
+          {
+            "questionId": "G011-Q5",
+            "heading": "Dua sampul biru"
+          },
+          {
+            "questionId": "G011-Q6",
+            "heading": "Alat tulis Haru"
+          },
+          {
+            "questionId": "G011-Q7",
+            "heading": "Di meja informasi"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "それ",
+            "translation": "benda itu"
+          },
+          {
+            "ja": "鉛筆[えんぴつ]",
+            "translation": "pensil"
+          },
+          {
+            "ja": "消[け]しゴム",
+            "translation": "penghapus"
+          }
+        ],
+        "rubric": [
+          "Apakah それは mengarahkan pertanyaan ke satu barang yang dipegang Yui?",
+          "Apakah pensil dan penghapus disebut dalam urutan yang diminta dan masing-masing diakhiri dengan ですか?",
+          "Apakah kedua pilihan membentuk satu pertanyaan? Bentuk kana えんぴつ dan けしゴム juga diterima."
+        ],
+        "writingHint": "Tulis satu pertanyaan lengkap dengan topik dan kata bantu yang tersedia."
+      }
+    }
+  },
+  "indonesianContrast": "Bahasa Indonesia memakai “atau” untuk menghubungkan pilihan. Pada pola Jepang ini, setiap pilihan berakhir dengan ですか. Susunan kedua bagian meminta lawan bicara memilih jawaban untuk topik yang sama, misalnya buku yang dipegang Ani.",
+  "meaning": "Ani ingin mengetahui jenis satu buku yang sedang ia pegang. Ia mengatakan これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。 Kedua nomina menyebut kemungkinan untuk buku yang sama. Masing-masing diikuti ですか sehingga pertanyaan memberi dua pilihan kepada Rin.\n\nRin mengenali deretan entri kata beserta artinya dan memilih kamus. Ia dapat menjawab 辞書[じしょ]です。 karena sudah jelas buku mana yang dibicarakan. Terjemahan Indonesia menghubungkan kedua pilihan dengan “atau”.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Satu topik diikuti dua kemungkinan.",
+    "items": [
+      {
+        "label": "Topik bersama",
+        "form": "これは",
+        "description": "Merujuk pada buku di tangan Ani."
+      },
+      {
+        "label": "Pilihan pertama",
+        "form": "教科書[きょうかしょ]ですか、",
+        "description": "Menanyakan kemungkinan buku pelajaran."
+      },
+      {
+        "label": "Pilihan kedua",
+        "form": "辞書[じしょ]ですか。",
+        "description": "Menanyakan kemungkinan kamus untuk buku yang sama."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Pastikan orang yang ditanya tahu benda atau hal yang kamu bicarakan. Sebutkan topiknya sekali di awal jika kamu perlu memperjelas rujukan.",
+      "Tentukan dua kemungkinan yang berbeda. Pensil dan bolpoin bisa dibandingkan ketika yang sedang dibahas adalah satu alat tulis.",
+      "Gunakan dua bagian berakhir ですか jika kamu ingin lawan bicara menyebut pilihan yang sesuai. Jika kamu hanya perlu memastikan satu dugaan, cukup ajukan satu pertanyaan ya atau tidak."
+    ],
+    "borderline": {
+      "situation": "Seorang peserta memegang sebuah benda kecil yang belum ia kenali dan bertanya これは鉛筆[えんぴつ]ですか、ボールペンですか。",
+      "choice": "Temannya melihat benda itu dan tahu bahwa itu penghapus. Ia dapat menjawab 消[け]しゴムです。",
+      "reason": "Dua pilihan itu mencerminkan dugaan penanya. Jika keduanya meleset, jawaban dapat menyebut fakta yang benar."
+    }
+  },
+  "comparison": {
+    "title": "Mengecek satu dugaan atau meminta satu pilihan",
+    "leftLabel": "Pertanyaan ya atau tidak (G004)",
+    "rightLabel": "Pertanyaan dua pilihan (G011)",
+    "rows": [
+      {
+        "aspect": "Pertanyaan",
+        "left": "これは教科書[きょうかしょ]ですか。",
+        "right": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Apakah ini buku pelajaran?",
+        "right": "Ini buku pelajaran atau kamus?"
+      },
+      {
+        "aspect": "Tujuan",
+        "left": "Memastikan apakah benda ini buku pelajaran.",
+        "right": "Meminta lawan bicara menentukan apakah benda ini buku pelajaran atau kamus."
+      },
+      {
+        "aspect": "Respons ketika bendanya kamus",
+        "left": "いいえ、辞書[じしょ]です。 — Bukan, ini kamus.",
+        "right": "辞書[じしょ]です。 — Ini kamus."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Di meja perlengkapan kelas, ada satu benda bersampul polos dalam baki yang khusus berisi buku pelajaran dan buku catatan. Nami mengangkat benda itu dan bertanya kepada petugas agar bisa menaruhnya di rak yang sesuai.",
+      "ja": "これは教科書[きょうかしょ]ですか、ノートですか。",
+      "translation": "Ini buku pelajaran atau buku catatan?",
+      "note": "これは menunjuk benda yang Nami pegang. Nami menawarkan 教科書[きょうかしょ] dan ノート sebagai dua kemungkinan untuk benda yang sama agar petugas bisa menyebut kategori raknya."
+    },
+    {
+      "kind": "dialogue",
+      "context": "B akan meminjam satu alat tulis untuk membuat sketsa. A, petugas meja pinjam, menunjukkan pilihan pensil dan bolpoin. B memilih pensil agar garisnya bisa dihapus.",
+      "ja": "A: 鉛筆[えんぴつ]ですか、ボールペンですか。\nB: 鉛筆[えんぴつ]です。",
+      "translation": "A: Pensil atau bolpoin?\nB: Pensil.",
+      "note": "Karena alat tulis yang akan dipinjam sudah menjadi pokok pembicaraan, A langsung menyebut dua pilihan. B memilih 鉛筆[えんぴつ] dan menjawab dengan 鉛筆[えんぴつ]です。"
+    },
+    {
+      "kind": "reading",
+      "context": "Mio menemukan satu payung polos di ruang kelas. Hanya Yui dan Mei yang membawa payung seperti itu hari ini. Sambil menunjukkan foto payung itu di grup kelas, Mio mengirim pesan singkat.",
+      "ja": "忘[わす]れ物[もの]です。これはユイさんの傘[かさ]ですか、メイさんの傘[かさ]ですか。",
+      "translation": "Ini barang yang tertinggal. Ini payung Yui atau payung Mei?",
+      "note": "Kalimat pertama menandai payung di foto sebagai barang temuan. Ini memberi rujukan untuk これは. Kedua frasa berakhir dengan 傘[かさ], dan nama yang berbeda menunjukkan dua kemungkinan pemilik."
+    }
+  ],
+  "production": {
+    "prompt": "Di meja seberang, Yui mengangkat satu barang yang bungkusnya belum dibuka. Kamu tahu isinya hanya mungkin pensil atau penghapus. Pakai それ sebagai topik dan tulis satu pertanyaan sopan yang menawarkan pensil lebih dahulu, lalu penghapus.",
+    "given": [
+      "それ — benda itu",
+      "鉛筆[えんぴつ] — pensil",
+      "消[け]しゴム — penghapus"
+    ],
+    "rubric": [
+      "Apakah それは mengarahkan pertanyaan ke satu barang yang dipegang Yui?",
+      "Apakah pensil dan penghapus disebut dalam urutan yang diminta dan masing-masing diakhiri dengan ですか?",
+      "Apakah kedua pilihan membentuk satu pertanyaan? Bentuk kana えんぴつ dan けしゴム juga diterima."
+    ],
+    "sample": "それは鉛筆[えんぴつ]ですか、消[け]しゴムですか。",
+    "translation": "Itu pensil atau penghapus?",
+    "note": "それは menetapkan barang yang ditunjukkan Yui sebagai topik bersama. 鉛筆[えんぴつ] dan 消[け]しゴム menjadi pilihan pertama dan kedua. Keduanya diakhiri dengan ですか."
+  },
+  "questions": [
+    {
+      "prompt": "Saat kelas berakhir, Nao melihat Emi memegang satu dari dua barang yang baru dipinjam, bolpoin atau penghapus. Nao ingin menanyakan kedua kemungkinan dalam satu pertanyaan sopan agar Emi menyebut jenis barang yang dipegangnya. Ucapan mana yang sesuai?",
+      "stem": "",
+      "options": [
+        "それはボールペンですか。",
+        "それはボールペンです。",
+        "それはボールペンですか、消[け]しゴムですか。",
+        "それは鉛筆[えんぴつ]ですか、消[け]しゴムですか。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Pertanyaan ini hanya mengecek kemungkinan bolpoin. Nao ingin menyebut penghapus sebagai pilihan kedua.",
+        "Kalimat ini menyatakan bahwa barangnya bolpoin. Nao masih menunggu Emi mengidentifikasi barang yang dipegangnya.",
+        "Tepat. それは menunjuk satu barang di tangan Emi, lalu kedua jenis yang dimaksud disebut dengan ですか.",
+        "Bentuknya sudah memuat dua pilihan. Namun, 鉛筆[えんぴつ] berarti pensil. Pilihan yang perlu disebut adalah bolpoin dan penghapus."
+      ]
+    },
+    {
+      "prompt": "Dua barang bersampul biru dibagikan di kelas, satu kamus cetak dan satu buku catatan kosong. Ken bertanya tentang satu barang yang dipegang Rika. Rika membuka barang di tangannya, melihat halaman kosong bergaris, lalu menjawab. Apa yang dipastikan oleh jawaban Rika?",
+      "stem": "A: それは辞書[じしょ]ですか、ノートですか。\nB: ノートです。",
+      "options": [
+        "Barang di tangan Rika adalah buku catatan.",
+        "Barang di tangan Rika adalah kamus.",
+        "Rika memegang kedua barang sekaligus.",
+        "Rika mengatakan bahwa kedua pilihan keliru."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. ノートです。 memilih buku catatan, sesuai halaman kosong bergaris yang dilihat Rika.",
+        "Kamus disebut dalam pertanyaan. Dalam jawabannya, Rika menyebut ノート, yaitu buku catatan.",
+        "Ken menanyakan satu barang yang sedang dipegang Rika. ノートです。 menyebut jenis barang itu.",
+        "Jawaban menyebut ノート, salah satu dari dua pilihan yang ditanyakan."
+      ]
+    },
+    {
+      "prompt": "Haru memegang satu alat tulis di dalam sarung buram. Temannya tahu isinya. Perbaiki pertanyaannya agar ia menawarkan dua pilihan dengan sopan. Tunjuk benda yang dipegang Haru dan pertahankan urutan pensil lalu bolpoin.",
+      "stem": "これは鉛筆[えんぴつ]です、ボールペンですか。",
+      "options": [
+        "これは鉛筆[えんぴつ]ですか。",
+        "これはボールペンですか、鉛筆[えんぴつ]ですか。",
+        "これは鉛筆[えんぴつ]ですか、ボールペン。",
+        "これは鉛筆[えんぴつ]ですか、ボールペンですか。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Ini pertanyaan sopan tentang kemungkinan pensil. Tugas ini juga meminta pilihan bolpoin.",
+        "Kedua pilihan sudah diakhiri dengan ですか. Tugas meminta pensil disebut sebelum bolpoin.",
+        "Nomina dan urutannya sudah sesuai. Bagian ボールペン masih perlu diakhiri dengan ですか agar pola lengkap.",
+        "Tepat. Topik dan urutan pilihan tetap sama. Kini 鉛筆[えんぴつ] dan ボールペン sama-sama diakhiri dengan ですか."
+      ]
+    },
+    {
+      "prompt": "Di meja informasi, petugas memegang satu benda dari rak khusus tas dan payung. Hina sedang duduk beberapa langkah dari meja. Lengkapi pertanyaan sopan Hina, “Itu tas atau payung?” dengan pola dua pilihan yang lengkap.",
+      "stem": "それは鞄[かばん]ですか、傘[かさ]＿＿。",
+      "options": [
+        "です",
+        "ですか",
+        "か",
+        "かです"
+      ],
+      "answer": 1,
+      "feedback": [
+        "です menyatakan bahwa benda itu payung. Dalam pola yang diminta, kemungkinan payung juga perlu ditanyakan.",
+        "Tepat. 傘[かさ]ですか menjadi pilihan kedua dan sejajar dengan 鞄[かばん]ですか.",
+        "か menandai pertanyaan. Pada pola lengkap yang dilatih, nomina diikuti です dahulu, lalu か.",
+        "Urutannya perlu dibalik. Tempatkan です sebelum か untuk menutup pilihan kedua."
+      ]
+    }
+  ],
+  "goal": "Mengajukan satu pertanyaan alternatif sopan dengan dua predikat nomina dan memahami jawaban yang menyebut pilihan yang sesuai.",
+  "situation": "Ani memegang satu buku bersampul polos dari tumpukan buku pelajaran dan kamus di ruang kelas. Ia tahu buku itu salah satu dari dua jenis tadi. Rin melihat halaman yang terbuka, sedangkan Ani masih bingung menentukan jenisnya.",
+  "formationPattern": "N1ですか、N2ですか",
+  "formation": {
+    "steps": [
+      {
+        "from": "これは・教科書[きょうかしょ]・辞書[じしょ]",
+        "to": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+        "note": "Pakai これは sekali untuk satu buku dan akhiri setiap kemungkinan dengan ですか."
+      }
+    ],
+    "rows": [
+      {
+        "base": "教科書[きょうかしょ]・辞書[じしょ]",
+        "formed": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+        "note": "Memastikan jenis buku dengan topik tertulis."
+      },
+      {
+        "base": "鉛筆[えんぴつ]・ボールペン",
+        "formed": "鉛筆[えんぴつ]ですか、ボールペンですか。",
+        "note": "Menanyakan pilihan alat tulis saat topiknya sudah diketahui."
+      },
+      {
+        "base": "ノート・辞書[じしょ]",
+        "formed": "それはノートですか、辞書[じしょ]ですか。",
+        "note": "Menggunakan それは untuk benda di dekat lawan bicara."
+      }
+    ],
+    "note": "Akhiri tiap pilihan dengan ですか. Dalam contoh ini, 、 memisahkan dua pilihan dalam satu pertanyaan dan 。 menutupnya. Jika topik ditulis, sebutkan sekali di awal karena kedua pilihan merujuk pada hal yang sama."
+  },
+  "mistakes": [
+    {
+      "wrong": "これは教科書[きょうかしょ]ですか、辞書[じしょ]かです。",
+      "right": "これは教科書[きょうかしょ]ですか、辞書[じしょ]ですか。",
+      "reason": "Pada bagian kedua, か diletakkan sesudah です. Pertahankan 辞書[じしょ] sebagai pilihan kedua dan tutup dengan ですか.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Satu topik dapat dipakai bersama oleh dua pilihan. Jika bendanya sudah jelas, topik boleh tersirat.",
+    "Sebutkan dua pilihan dan akhiri masing-masing dengan ですか.",
+    "Jawaban Nです menyebut pilihan yang sesuai secara langsung."
+  ]
 };

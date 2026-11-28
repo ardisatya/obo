@@ -1,17 +1,456 @@
 export default {
- id:'G008',heading:'Penunjuk dan nama benda menjadi satu frasa',definition:'この・その・あの langsung diikuti kata benda untuk menunjuk benda tertentu sambil menyebut jenisnya.',
- indonesianContrast:'“Buku ini” menempatkan penunjuk setelah benda dalam bahasa Indonesia. Bahasa Jepang menyusun この本[ほん], dengan penunjuk di depan. Berbeda dari これ, この belum lengkap tanpa kata benda.',
- meaning:'この本[ほん] berarti “buku ini”. Pilih この untuk benda dekat pembicara, その untuk benda dekat lawan bicara, dan あの untuk benda jauh dari keduanya ketika kalian berhadapan. Kepemilikan tidak menentukan pilihan; buku milik teman yang Anda pegang tetap dapat disebut この本[ほん].\n\nPenunjuk dan nama benda membentuk satu frasa. Jika frasa itu menjadi topik, は ditempatkan setelah seluruhnya: この本[ほん]は. Jangan menyisipkan は di antara この dan 本[ほん], dan jangan memakai これ langsung sebagai penerang nama benda.',
- visual:{kind:'anatomy',caption:'Bentuk frasanya dahulu, lalu tambahkan partikel topik.',items:[{label:'Penunjuk',form:'この',description:'Memilih benda dekat pembicara.'},{label:'Nama benda',form:'本[ほん]',description:'Melengkapi penunjuk sebagai buku ini.'},{label:'Batas topik',form:'は',description:'Ditempatkan setelah seluruh frasa buku ini.'}]},
- decisions:{steps:['Tentukan apakah nama benda perlu disebut bersama penunjuk.','Pilih この・その・あの menurut posisi orang yang sedang berbicara.','Letakkan nama benda tepat setelah penunjuk.','Tambahkan は sesudah frasa jika frasa itu menjadi topik kalimat.'],borderline:{situation:'Anda memegang buku milik Rina, sedangkan Rina berdiri di seberang meja. Anda menyebut buku itu kepada Rina.',choice:'この本[ほん]',reason:'Buku dekat Anda sehingga この sesuai. その tidak dipilih hanya karena Rina pemiliknya; penunjuk mengikuti posisi, bukan pemilik.'}},
- comparison:{title:'Menunjuk mandiri atau bersama nama benda',leftLabel:'これ',rightLabel:'この本[ほん]',rows:[{aspect:'Susunan',left:'Sudah dapat berdiri sendiri.',right:'この memerlukan 本[ほん] setelahnya.'},{aspect:'Informasi jenis',left:'Jenis benda dipahami atau dijelaskan kemudian.',right:'Jenis buku langsung disebut dalam frasa.'},{aspect:'Sebagai topik',left:'これは',right:'この本[ほん]は; は sesudah seluruh frasa.'}]},
- examples:[{kind:'sentence',context:'Anda memegang buku guru dan menunjukkannya kepada teman.',ja:'この本[ほん]は先生[せんせい]の本[ほん]です。',translation:'Buku ini milik guru.',note:'この本[ほん] adalah topik lengkap, sedangkan 先生[せんせい]の本[ほん] memberi keterangan pemilik.'},{kind:'dialogue',context:'A menunjuk payung di tangan B; payung tetap di tangan B.',ja:'A: その傘[かさ]はアニさんの傘[かさ]ですか。\nB: はい、この傘[かさ]は私[わたし]の傘[かさ]です。',translation:'A: Apakah payung itu milik Ani?\nB: Ya, payung ini milik saya.',note:'B adalah Ani. その menjadi この dari sudut B, tetapi nama benda tetap mengikuti penunjuk pada kedua giliran.'},{kind:'reading',context:'Anda dan Rina berdiri berhadapan. Kamus di tangan Anda milik Anda; tas yang jauh dari kalian milik Rina.',ja:'この辞書[じしょ]は私[わたし]の辞書[じしょ]です。あのかばんはリナさんのかばんです。',translation:'Kamus ini milik saya. Tas di sana itu milik Rina.',note:'この dan あの membedakan posisi; frasa pemilik dengan の menyampaikan informasi yang berbeda.'}],
- production:{prompt:'Anda menunjuk jam di pergelangan teman yang berdiri di seberang meja. Tulis frasa “jam itu”.',given:['時計[とけい] — jam','Benda dekat lawan bicara; nama bendanya harus tetap disebut.'],rubric:['その dipilih dari sudut pembicara.','時計[とけい] langsung mengikuti penunjuk tanpa partikel di antaranya.'],sample:'その時計[とけい]',translation:'Jam itu.',note:'Yang diminta frasa, bukan kalimat identifikasi.'},
- mistakes:[{wrong:'これは本[ほん]は先生[せんせい]の本[ほん]です。',right:'この本[ほん]は先生[せんせい]の本[ほん]です。',reason:'Untuk satu topik “buku ini”, bentuk frasa この本[ほん] dahulu. これ tidak langsung menerangkan 本[ほん].'}],
- questions:[
- {prompt:'Kamus dipegang teman di seberang meja. Pilih frasa “kamus itu” yang tetap menyebut nama bendanya.',stem:'',options:['それ辞書[じしょ]','その辞書[じしょ]','この辞書[じしょ]','あの辞書[じしょ]'],answer:1,feedback:['それ berdiri sendiri; untuk langsung menerangkan kamus gunakan その.','その diikuti 辞書[じしょ] sesuai untuk kamus dekat lawan bicara.','この辞書[じしょ] benar sebagai frasa, tetapi menempatkan kamus dekat pembicara.','あの辞書[じしょ] menunjuk kamus jauh dari kedua orang.']},
- {prompt:'Apa peran この pada ungkapan berikut?',stem:'このカメラ',options:['Menunjuk tempat untuk mengambil foto.','Menyatakan kamera milik pembicara.','Menerangkan kamera tertentu yang dekat pembicara.','Menggantikan seluruh nama benda tanpa perlu カメラ.'],answer:2,feedback:['この menerangkan benda, bukan menunjuk lokasi kegiatan.','Kepemilikan belum disebut; この menunjukkan posisi.','この memilih kamera dekat pembicara dan langsung menerangkan カメラ.','この memerlukan kata benda; bentuk yang dapat berdiri sendiri adalah これ.']},
- {prompt:'Penulis ingin menyebut “buku ini” sebagai satu topik. Pilih perbaikan susunannya.',stem:'このは本[ほん]は私[わたし]の本[ほん]です。',options:['この本[ほん]は私[わたし]の本[ほん]です。','これ本[ほん]は私[わたし]の本[ほん]です。','その本[ほん]は私[わたし]の本[ほん]です。','この本[ほん]は先生[せんせい]の本[ほん]です。'],answer:0,feedback:['Hilangkan は di tengah frasa; この本[ほん] menjadi satu topik sebelum は.','これ tidak langsung menerangkan 本[ほん] sebagai frasa buku ini.','Frasanya benar, tetapi その mengubah posisi buku ke dekat lawan bicara.','Frasanya benar, tetapi pemilik berubah dari saya menjadi guru.']},
- {prompt:'Tas berada jauh dari kedua orang. Lengkapi frasa yang menjadi topik kalimat.',stem:'＿＿かばんはアニさんのかばんです。',options:['これ','それ','この','あの'],answer:3,feedback:['これ tidak langsung menerangkan かばん.','それ juga bentuk mandiri, bukan penerang langsung かばん.','このかばん menunjuk tas dekat pembicara, berlawanan dengan posisi jauh.','あの langsung menerangkan tas yang jauh dari kedua orang.']}
- ]
+  "id": "G008",
+  "title": "Menunjuk benda dengan この・その・あの",
+  "heading": "Tunjuk bendanya dan sebut jenisnya.",
+  "definition": "Sora dan Nami berdiri di dua ujung meja panjang di ruang kelas. Sora memegang satu buku. Ia mengangkat buku itu agar Nami melihatnya, lalu menjelaskan bahwa buku yang ia pegang adalah kamus.",
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "この本[ほん]は辞書[じしょ]です。",
+      "translation": "Buku ini kamus."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Satukan kata tunjuk dan nomina.",
+      "pattern": "kata tunjuk + N",
+      "rows": [
+        {
+          "use": "この",
+          "ja": "この本[ほん]は辞書[じしょ]です。",
+          "translation": "Buku ini kamus."
+        },
+        {
+          "use": "その",
+          "ja": "そのペンはボールペンですか。",
+          "translation": "Apakah pena itu pulpen?"
+        },
+        {
+          "use": "あの",
+          "ja": "あの傘[かさ]はサキさんの傘[かさ]です。",
+          "translation": "Payung di sana itu milik Saki."
+        }
+      ],
+      "note": "Tulis nomina langsung sesudah この・その・あの. Pada tanya–jawab tadi, A menyebut そのペン sebagai satu frasa karena pena berada di tangan B. B cukup menjawab bahwa benda itu pulpen karena pena yang dibicarakan sudah jelas."
+    },
+    "examples": {
+      "heading": "Ikuti posisi benda dan orang yang berbicara.",
+      "sentence": {
+        "label": "Tas di ujung ruangan",
+        "ja": "あの鞄[かばん]はミナさんの鞄[かばん]です。",
+        "translation": "Tas di sana itu milik Mina."
+      },
+      "dialogue": {
+        "label": "Memastikan pemilik payung",
+        "turns": [
+          {
+            "ja": "A: その傘[かさ]はユイさんの傘[かさ]ですか。",
+            "translation": "A: Apakah payung itu milik Anda, Yui?"
+          },
+          {
+            "ja": "B: はい、この傘[かさ]は私[わたし]の傘[かさ]です。",
+            "translation": "B: Ya, payung ini milik saya."
+          }
+        ],
+        "note": "Saat A bertanya, payung ada di tangan Yui sebagai lawan bicara, sehingga A memakai その傘[かさ]. Saat Yui menjawab, payung itu dekat dengan dirinya sebagai penutur, sehingga ia memakai この傘[かさ]. Payungnya tetap di tangan Yui."
+      },
+      "reading": {
+        "label": "Mendata barang tertinggal",
+        "ja": "このノートは忘[わす]れ物[もの]です。あの傘[かさ]も忘[わす]れ物[もの]です。",
+        "translation": "Buku catatan ini barang yang tertinggal. Payung di sana itu juga barang yang tertinggal."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan sudut pandang sebelum memilih.",
+      "steps": [
+        "Mulai dari orang yang sedang berbicara. Ketika giliran berubah, lihat lagi posisi benda dari sudut pandang penutur baru.",
+        "Jika penutur dan pendengar berada di posisi terpisah, pakai この untuk benda dekat penutur, その untuk benda dekat pendengar, dan あの untuk benda jauh dari keduanya.",
+        "Sebut jenis benda tepat setelah penunjuk. Misalnya dalam この本[ほん], この memilih buku yang dimaksud dan 本[ほん] menyebut jenis bendanya."
+      ],
+      "borderlineTitle": "Saat giliran bicara berganti",
+      "borderline": "A dan B duduk di ujung meja yang terpisah. Pena tetap di tangan B saat mereka bergantian berbicara. A menyebut pena itu そのペン. Saat B menjawab, B bisa menyebut pena yang sama このペン. Pena itu dekat dengan B. B adalah pendengar ketika A berbicara, lalu menjadi penutur ketika menjawab."
+    },
+    "comparison": {
+      "heading": "“Buku ini” dan “ini”",
+      "leftLabel": "この + N (G008)",
+      "rightLabel": "これ (G007)",
+      "rows": [
+        {
+          "aspect": "Bentuk dalam kalimat",
+          "left": "この本[ほん]は辞書[じしょ]です。",
+          "right": "これは辞書[じしょ]です。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Buku ini kamus.",
+          "right": "Ini kamus."
+        },
+        {
+          "aspect": "Cara menunjuk",
+          "left": "この本[ほん] menunjuk benda dan menyebut jenis umumnya, yaitu buku.",
+          "right": "これ menunjuk benda tanpa menyebut nomina setelahnya. Buku yang dimaksud dipahami dari apa yang Sora pegang."
+        }
+      ],
+      "mistakesHeading": "Saat perlu menyebut jenis benda",
+      "mistakes": [
+        {
+          "wrong": "これは辞書[じしょ]です。",
+          "right": "この本[ほん]は辞書[じしょ]です。",
+          "reason": "Kalimat awal sudah tepat saat Sora menunjuk buku di tangannya. Jika ia perlu menyebut jenis benda pada frasa tunjuk, この本[ほん] membuat informasi “buku” eksplisit. Kamus yang ditunjuk tetap sama.",
+          "label": "Saat jenis benda perlu disebut",
+          "context": "Sora masih menunjukkan buku yang sama dari posisi yang sama.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "これ本[ほん]",
+          "right": "この本[ほん]",
+          "reason": "これ dapat berdiri sendiri. Untuk menyebut “buku ini” dalam satu frasa, letakkan この tepat sebelum 本[ほん].",
+          "label": "Merangkai satu frasa",
+          "context": "Sora menunjukkan buku di tangannya dan ingin menyebut “buku ini”.",
+          "kind": "form"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Lihat siapa yang sedang menunjuk.",
+      "intro": "Baca posisi orang dan bendanya sebelum memilih. Periksa apakah tugasnya meminta kata tunjuk saja atau satu frasa yang menyebut jenis benda."
+    },
+    "summary": {
+      "heading": "Ingat posisi dan susunan frasanya.",
+      "points": [
+        "Saat giliran bicara berganti, lihat kembali posisi benda dari sudut pandang penutur baru.",
+        "Pakai この untuk benda dekat penutur, その dekat lawan bicara, dan あの jauh dari keduanya ketika posisi mereka terpisah.",
+        "Letakkan nomina tepat sesudah penunjuk agar jenis benda disebut dalam frasa yang sama."
+      ],
+      "production": {
+        "heading": "Tulis satu pernyataan sopan.",
+        "prompt": "Kamu berdiri di satu ujung meja layanan. Petugas di ujung seberang sedang memegang sebuah buku yang kamu tahu adalah kamus. Tulis satu pernyataan sopan yang berarti “Buku itu kamus.” Sebut “buku” di dalam frasa tunjukmu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "Dalam **この本[ほん]**, **この** membantu Nami mengenali buku mana yang Sora maksud, dan **本[ほん]** menyebut jenis bendanya. Keduanya membentuk satu frasa, “buku ini”. Sora kemudian menjelaskan bahwa buku itu kamus.",
+        "conclusion": "Bahasa Indonesia menaruh “ini” setelah “buku”. Dalam frasa Jepang この本[ほん], この berada tepat sebelum 本[ほん].",
+        "note": {
+          "heading": "Mengapa Sora memakai この?",
+          "body": "Sora adalah penutur dan bukunya ada di tangannya. Nami mendengar dari seberang meja, jadi この menunjuk buku yang dekat dengan Sora."
+        }
+      },
+      "formation": {
+        "intro": "N berarti nomina atau kata benda. Lihat bagaimana この digabung dengan 本[ほん] dari ucapan Sora. Pada tanya–jawab di bawah, A dan B duduk di ujung meja yang berbeda. B memegang pena, dan pena itu memang pulpen.",
+        "parts": [
+          {
+            "form": "kata tunjuk",
+            "label": "Memilih benda yang dimaksud"
+          },
+          {
+            "form": "N",
+            "label": "Menyebut jenis bendanya"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "この",
+            "本[ほん]"
+          ],
+          "translation": "buku ini"
+        },
+        "rowsHeading": "Pilih kata tunjuk dari posisi benda.",
+        "typeNote": "この・その・あの mengisi slot pertama. Nomina pada slot kedua menyebut jenis benda, misalnya 本[ほん], ペン, atau 傘[かさ].",
+        "questionHeading": "Menanyakan pena di tangan lawan bicara",
+        "turns": [
+          {
+            "label": "A",
+            "ja": "A: そのペンはボールペンですか。",
+            "translation": "A: Apakah pena itu pulpen?"
+          },
+          {
+            "label": "B",
+            "ja": "B: はい、ボールペンです。",
+            "translation": "B: Ya, ini pulpen."
+          }
+        ],
+        "noteHeading": "Letakkan nomina tepat sesudah penunjuk."
+      },
+      "examples": {
+        "intro": "Cari benda yang ditunjuk, lalu periksa posisi benda itu saat tiap kalimat diucapkan.",
+        "sentenceContext": "Petugas dan seorang peserta berdiri terpisah dekat pintu kelas. Satu tas milik Mina terlihat di bangku ujung ruangan, jauh dari mereka berdua. Petugas menunjuk ke arah tas itu.",
+        "dialogueContext": "A berdiri dekat pintu. Yui, yang menjadi B, berdiri di seberang ruangan dan memegang payung miliknya. A memastikan siapa pemilik payung yang Yui pegang.",
+        "readingContext": "Dua petugas mendata barang yang tertinggal di kelas. Mio memegang sebuah buku catatan, sementara rekannya berdiri di ujung meja. Saat Mio berbicara, ia menunjukkan buku catatan di tangannya, lalu payung di dekat jendela yang jauh dari keduanya.",
+        "sentenceNote": "あの鞄[かばん] merujuk pada tas di bangku ujung ruangan. Petugas memakai あの karena tas itu jauh dari dirinya dan dari peserta yang mendengarkan.",
+        "readingNote": "Mio memakai このノート untuk buku catatan di tangannya dan あの傘[かさ] untuk payung yang jauh dari kedua petugas. Kedua kalimat mencatat jenis barangnya sekaligus memberi tahu bahwa keduanya tertinggal."
+      },
+      "usage": {
+        "intro": "Mulai dengan melihat orang yang berbicara sekarang. Setelah itu, tentukan posisi benda dan sebut jenisnya.",
+        "titles": [
+          "Kenali penuturnya.",
+          "Lihat letak bendanya.",
+          "Pasangkan dengan nomina."
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Benda dekat lawan bicara",
+            "ja": "そのノートは私[わたし]のノートです。",
+            "translation": "Buku catatan itu milik saya."
+          },
+          {
+            "label": "Benda jauh dari keduanya",
+            "ja": "あの建物[たてもの]は図書館[としょかん]です。",
+            "translation": "Gedung di sana itu perpustakaan."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Sora memegang satu buku dan menjelaskan bahwa buku itu kamus. Kedua kalimat menunjuk benda yang sama. Dalam frasa “buku ini”, jenis benda sudah disebut sebelum Sora memberi keterangan bahwa buku itu kamus.",
+        "closing": "これ・それ・あれ dapat berdiri sendiri. この・その・あの langsung diikuti nomina yang menyebut benda yang ditunjuk."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G008-Q4",
+            "heading": "Buku catatan Mika"
+          },
+          {
+            "questionId": "G008-Q5",
+            "heading": "Kamus di tangan B"
+          },
+          {
+            "questionId": "G008-Q6",
+            "heading": "Menyebut payung"
+          },
+          {
+            "questionId": "G008-Q7",
+            "heading": "Tas di rak belakang"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "本[ほん]",
+            "translation": "buku"
+          },
+          {
+            "ja": "辞書[じしょ]",
+            "translation": "kamus"
+          }
+        ],
+        "rubric": [
+          "Apakah penunjuknya sesuai dengan buku di tangan lawan bicara dari posisimu?",
+          "Apakah kata yang berarti “buku” langsung mengikuti kata tunjuk? Tulisan kana ほん dan じしょ juga diterima.",
+          "Apakah kalimatmu menyatakan dengan sopan bahwa buku itu kamus?"
+        ],
+        "writingHint": "Tulis satu kalimat lengkap dengan kata bantu yang tersedia."
+      }
+    }
+  },
+  "indonesianContrast": "この本[ほん] berarti “buku ini”. Kata tunjuk muncul sebelum nomina dalam bahasa Jepang. Terjemahan “itu” dapat mewakili その atau あの. Di adegan dengan posisi terpisah, perhatikan apakah benda dekat lawan bicara atau jauh dari kedua orang.",
+  "meaning": "Sora memegang buku saat mengatakan この本[ほん]は辞書[じしょ]です。 Ia memilih この karena buku itu dekat dengan dirinya sebagai penutur. 本[ほん] menyebut jenis benda, sehingga この本[ほん] menjadi satu frasa yang berarti “buku ini”.\n\nNami berdiri di seberang meja. Dalam adegan dengan posisi terpisah seperti ini, penutur memakai その untuk benda dekat lawan bicara dan あの untuk benda jauh dari keduanya. Letak benda membantu memilih kata tunjuk, lalu nomina menjelaskan jenis bendanya.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Frasa penunjuk tetap utuh dalam kalimat.",
+    "items": [
+      {
+        "label": "Benda yang ditunjuk",
+        "form": "この本[ほん]",
+        "description": "この menunjuk buku dalam jangkauan Sora. 本[ほん] menyebut jenis bendanya."
+      },
+      {
+        "label": "Penanda topik",
+        "form": "は",
+        "description": "Muncul setelah frasa utuh この本[ほん]."
+      },
+      {
+        "label": "Keterangan tentang buku",
+        "form": "辞書[じしょ]です。",
+        "description": "Sora menyatakan bahwa buku yang ia pegang adalah kamus."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Mulai dari orang yang sedang berbicara. Ketika giliran berubah, lihat lagi posisi benda dari sudut pandang penutur baru.",
+      "Jika penutur dan pendengar berada di posisi terpisah, pakai この untuk benda dekat penutur, その untuk benda dekat pendengar, dan あの untuk benda jauh dari keduanya.",
+      "Sebut jenis benda tepat setelah penunjuk. Misalnya dalam この本[ほん], この memilih buku yang dimaksud dan 本[ほん] menyebut jenis bendanya."
+    ],
+    "borderline": {
+      "situation": "A dan B duduk di ujung meja yang terpisah. Pena tetap di tangan B saat mereka bergantian berbicara.",
+      "choice": "A menyebut pena itu そのペン. Saat B menjawab, B bisa menyebut pena yang sama このペン.",
+      "reason": "Pena itu dekat dengan B. B adalah pendengar ketika A berbicara, lalu menjadi penutur ketika menjawab."
+    }
+  },
+  "comparison": {
+    "title": "“Buku ini” dan “ini”",
+    "leftLabel": "この + N (G008)",
+    "rightLabel": "これ (G007)",
+    "rows": [
+      {
+        "aspect": "Bentuk dalam kalimat",
+        "left": "この本[ほん]は辞書[じしょ]です。",
+        "right": "これは辞書[じしょ]です。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Buku ini kamus.",
+        "right": "Ini kamus."
+      },
+      {
+        "aspect": "Cara menunjuk",
+        "left": "この本[ほん] menunjuk benda dan menyebut jenis umumnya, yaitu buku.",
+        "right": "これ menunjuk benda tanpa menyebut nomina setelahnya. Buku yang dimaksud dipahami dari apa yang Sora pegang."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Petugas dan seorang peserta berdiri terpisah dekat pintu kelas. Satu tas milik Mina terlihat di bangku ujung ruangan, jauh dari mereka berdua. Petugas menunjuk ke arah tas itu.",
+      "ja": "あの鞄[かばん]はミナさんの鞄[かばん]です。",
+      "translation": "Tas di sana itu milik Mina.",
+      "note": "あの鞄[かばん] merujuk pada tas di bangku ujung ruangan. Petugas memakai あの karena tas itu jauh dari dirinya dan dari peserta yang mendengarkan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A berdiri dekat pintu. Yui, yang menjadi B, berdiri di seberang ruangan dan memegang payung miliknya. A memastikan siapa pemilik payung yang Yui pegang.",
+      "ja": "A: その傘[かさ]はユイさんの傘[かさ]ですか。\nB: はい、この傘[かさ]は私[わたし]の傘[かさ]です。",
+      "translation": "A: Apakah payung itu milik Anda, Yui?\nB: Ya, payung ini milik saya.",
+      "note": "Saat A bertanya, payung ada di tangan Yui sebagai lawan bicara, sehingga A memakai その傘[かさ]. Saat Yui menjawab, payung itu dekat dengan dirinya sebagai penutur, sehingga ia memakai この傘[かさ]. Payungnya tetap di tangan Yui."
+    },
+    {
+      "kind": "reading",
+      "context": "Dua petugas mendata barang yang tertinggal di kelas. Mio memegang sebuah buku catatan, sementara rekannya berdiri di ujung meja. Saat Mio berbicara, ia menunjukkan buku catatan di tangannya, lalu payung di dekat jendela yang jauh dari keduanya.",
+      "ja": "このノートは忘[わす]れ物[もの]です。あの傘[かさ]も忘[わす]れ物[もの]です。",
+      "translation": "Buku catatan ini barang yang tertinggal. Payung di sana itu juga barang yang tertinggal.",
+      "note": "Mio memakai このノート untuk buku catatan di tangannya dan あの傘[かさ] untuk payung yang jauh dari kedua petugas. Kedua kalimat mencatat jenis barangnya sekaligus memberi tahu bahwa keduanya tertinggal."
+    }
+  ],
+  "production": {
+    "prompt": "Kamu berdiri di satu ujung meja layanan. Petugas di ujung seberang sedang memegang sebuah buku yang kamu tahu adalah kamus. Tulis satu pernyataan sopan yang berarti “Buku itu kamus.” Sebut “buku” di dalam frasa tunjukmu.",
+    "given": [
+      "本[ほん] — buku",
+      "辞書[じしょ] — kamus"
+    ],
+    "rubric": [
+      "Apakah penunjuknya sesuai dengan buku di tangan lawan bicara dari posisimu?",
+      "Apakah kata yang berarti “buku” langsung mengikuti kata tunjuk? Tulisan kana ほん dan じしょ juga diterima.",
+      "Apakah kalimatmu menyatakan dengan sopan bahwa buku itu kamus?"
+    ],
+    "sample": "その本[ほん]は辞書[じしょ]です。",
+    "translation": "Buku itu kamus.",
+    "note": "その menunjuk buku di tangan petugas sebagai lawan bicara. 本[ほん] langsung sesudahnya menyebut jenis benda, lalu 辞書[じしょ]です menyatakan bahwa buku itu kamus."
+  },
+  "questions": [
+    {
+      "prompt": "Mika dan Hana duduk di ujung meja yang berbeda. Mika memegang sebuah buku catatan dan ingin menunjukkan buku catatan di tangannya kepada Hana. Pilih frasa kata tunjuk + nomina yang Mika ucapkan.",
+      "stem": "",
+      "options": [
+        "そのノート",
+        "あのノート",
+        "このノート",
+        "これノート"
+      ],
+      "answer": 2,
+      "feedback": [
+        "そのノート cocok untuk buku catatan dekat Hana sebagai pendengar. Buku catatan ini berada di tangan Mika.",
+        "あのノート cocok untuk buku catatan yang jauh dari Mika dan Hana. Buku catatan ini dekat dengan Mika.",
+        "Tepat. Mika yang berbicara dan buku catatan ada di tangannya. この langsung diikuti ノート.",
+        "これ dapat menunjuk benda dekat Mika sebagai kata yang berdiri sendiri. Untuk frasa yang langsung menyebut ノート, gunakan この."
+      ]
+    },
+    {
+      "prompt": "A dan B berdiri di dua ujung meja panjang. B memegang kamus. A menyebut kamus itu seperti pada kutipan di bawah. Sekarang B menjawab sambil tetap memegang kamus yang sama. Frasa mana yang sesuai dari sudut pandang B?",
+      "stem": "その辞書[じしょ]",
+      "options": [
+        "その辞書[じしょ]",
+        "この辞書[じしょ]",
+        "あの辞書[じしょ]",
+        "これ辞書[じしょ]"
+      ],
+      "answer": 1,
+      "feedback": [
+        "その sesuai saat A berbicara karena kamus dekat pendengarnya, B. Sekarang B yang berbicara sambil memegang kamus.",
+        "Tepat. Setelah giliran beralih ke B, kamus ada di tangan penutur, sehingga B memakai この辞書[じしょ].",
+        "あの sesuai bila kamus jauh dari kedua orang. Kamus masih berada di tangan B.",
+        "これ bisa menunjuk kamus dari posisi B jika dipakai sendiri. Untuk frasa yang menyebut 辞書[じしょ], pilih この."
+      ]
+    },
+    {
+      "prompt": "Nori menunjuk payung yang sedang dipegang Aki di ujung seberang meja panjang. Nori mencoba menyebut “payung itu”. Pilih perbaikan yang tetap menunjuk payung yang sama dan menyertakan 傘[かさ] tepat setelah kata tunjuk.",
+      "stem": "それ傘[かさ]",
+      "options": [
+        "この傘[かさ]",
+        "それ",
+        "あの傘[かさ]",
+        "その傘[かさ]"
+      ],
+      "answer": 3,
+      "feedback": [
+        "この傘[かさ] adalah frasa lengkap untuk payung dekat penutur. Payung yang dimaksud berada di tangan Aki, lawan bicara Nori.",
+        "それ dapat menunjuk payung di tangan Aki. Tugas ini juga meminta nomina 傘[かさ] disebut dalam frasa yang sama.",
+        "あの傘[かさ] adalah frasa lengkap untuk payung yang jauh dari kedua orang. Payung ini dekat dengan Aki.",
+        "Tepat. その sesuai untuk payung dekat Aki sebagai lawan bicara, dan 傘[かさ] langsung sesudahnya menyebut jenis benda."
+      ]
+    },
+    {
+      "prompt": "Rui dan Emi berdiri di dua meja berbeda di bagian depan kelas. Rui menunjuk tas miliknya yang ada di rak belakang, jauh dari mereka berdua. Lengkapi ucapannya, “Tas di sana itu milik saya.”",
+      "stem": "＿＿鞄[かばん]は私[わたし]の鞄[かばん]です。",
+      "options": [
+        "あの",
+        "この",
+        "その",
+        "あれ"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. あの berada tepat sebelum 鞄[かばん] dan sesuai untuk tas di rak yang jauh dari keduanya.",
+        "この cocok untuk tas yang dekat dengan Rui sebagai penutur. Tasnya berada di rak belakang.",
+        "その cocok untuk tas yang dekat dengan Emi sebagai pendengar. Rak itu jauh dari Emi juga.",
+        "あれ sesuai untuk menunjuk benda yang jauh jika dipakai sendiri. Karena isian langsung diikuti 鞄[かばん], gunakan あの."
+      ]
+    }
+  ],
+  "goal": "Memilih この・その・あの menurut posisi benda dan memasangkannya dengan nomina yang menyebut jenis benda.",
+  "situation": "Sora dan Nami berdiri di dua ujung meja panjang di ruang kelas. Sora memegang satu buku. Ia mengangkat buku itu agar Nami melihatnya, lalu menjelaskan bahwa buku yang ia pegang adalah kamus.",
+  "formationPattern": "kata tunjuk + N",
+  "formation": {
+    "steps": [
+      {
+        "from": "本[ほん]",
+        "to": "この本[ほん]",
+        "note": "Untuk buku yang dipegang Sora, letakkan この di depan nomina 本[ほん]."
+      }
+    ],
+    "rows": [
+      {
+        "base": "本[ほん]",
+        "formed": "この本[ほん]",
+        "note": "Buku dekat penutur."
+      },
+      {
+        "base": "ペン",
+        "formed": "そのペン",
+        "note": "Pena dekat lawan bicara."
+      },
+      {
+        "base": "傘[かさ]",
+        "formed": "あの傘[かさ]",
+        "note": "Payung jauh dari penutur dan lawan bicara."
+      }
+    ],
+    "note": "Tulis nomina langsung sesudah この・その・あの. Pada tanya–jawab tadi, A menyebut そのペン sebagai satu frasa karena pena berada di tangan B. B cukup menjawab bahwa benda itu pulpen karena pena yang dibicarakan sudah jelas."
+  },
+  "mistakes": [
+    {
+      "wrong": "これ本[ほん]",
+      "right": "この本[ほん]",
+      "reason": "これ dapat berdiri sendiri. Untuk menyebut “buku ini” dalam satu frasa, letakkan この tepat sebelum 本[ほん].",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Saat giliran bicara berganti, lihat kembali posisi benda dari sudut pandang penutur baru.",
+    "Pakai この untuk benda dekat penutur, その dekat lawan bicara, dan あの jauh dari keduanya ketika posisi mereka terpisah.",
+    "Letakkan nomina tepat sesudah penunjuk agar jenis benda disebut dalam frasa yang sama."
+  ]
 };

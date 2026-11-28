@@ -1,18 +1,50 @@
 /* New Learn surfaces inherit the shared Airy Focus foundations. */
-.learn-tracks{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;gap:var(--space-4);}
-.learn-track-tabs{display:flex;align-self:center;gap:var(--space-1);padding:var(--space-1);background:var(--surface);border-radius:var(--radius-pill);box-shadow:var(--shadow-surface);}
-.learn-track-tabs button{min-height:44px;min-width:120px;padding:var(--space-3) var(--space-6);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--muted);font:inherit;font-size:var(--text-sm);font-weight:600;cursor:pointer;}
+.learn-tracks{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;gap:var(--space-3);animation:obo-fade-in var(--duration-fast) var(--ease-out);}
+.learn-course-select{grid-column:1;justify-self:start;display:flex;gap:var(--space-2);}
+.learn-course-select button{min-height:44px;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
+.learn-course-select button:disabled{opacity:1;}
+.learn-course-select button[aria-pressed="true"]{background:var(--mint);border-color:var(--focus);color:var(--mint-ink);}
+.learn-track-header{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-3);}
+.learn-track-tabs{position:relative;isolation:isolate;grid-column:2;display:flex;gap:var(--space-1);padding:var(--space-1);background:var(--surface);border-radius:var(--radius-pill);box-shadow:var(--shadow-surface);}
+.learn-track-tabs button{position:relative;z-index:1;min-height:44px;min-width:90px;padding:var(--space-3) var(--space-4);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--muted);font:inherit;font-size:var(--text-sm);font-weight:600;cursor:pointer;white-space:nowrap;}
+.learn-track-tabs button:disabled{opacity:1;}
+.learn-track-tabs[data-loading="true"] button:disabled{opacity:.45;}
 .learn-track-tabs button[aria-selected=true]{background:var(--mint);color:var(--mint-ink);}
+.learn-track-tabs[data-sliding="true"] button[aria-selected=true]{background:transparent;}
+.learn-track-tabs>.sliding-pill{background:var(--mint);}
 .learn-track-tabs button:hover:not([aria-selected=true]){background:var(--surface-subtle);color:var(--ink);}
+.learn-furigana-control{justify-self:end;position:relative;display:flex;align-items:center;gap:var(--space-2);min-height:44px;padding-inline:var(--space-2);font-size:var(--text-sm);cursor:pointer;}
+.learn-furigana-control input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;}
+.learn-furigana-switch{position:relative;width:40px;height:24px;background:var(--muted);border:1px solid var(--muted);border-radius:var(--radius-pill);pointer-events:none;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);}
+.learn-furigana-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:var(--radius-pill);background:var(--surface);transition:left var(--duration-fast) var(--ease-out);}
+.learn-furigana-control input:checked+.learn-furigana-switch{background:var(--focus);border-color:var(--focus);}
+.learn-furigana-control input:checked+.learn-furigana-switch::after{left:19px;}
+.learn-furigana-control input:focus-visible+.learn-furigana-switch{outline:2px solid var(--focus);outline-offset:4px;}
+.learn-furigana-control:hover .learn-furigana-switch{box-shadow:0 0 0 3px var(--mint);}
+.learn-furigana-control:has(input:disabled){opacity:.6;}
+.learn-furigana-control input:disabled{cursor:wait;}
+.learn-script-error.learn-error{margin-bottom:0;flex-wrap:wrap;}
+@media(max-width:740px){
+ .learn-track-header{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);}
+ .learn-track-header .learn-track-tabs button{min-width:0;padding-inline:var(--space-4);}
+}
+.learn-course-view{display:flex;flex:1;min-height:0;min-width:0;}
+.learn-course-view[data-dir="forward"] :is(.learn-route-view[data-dir="fade"]>*,.lexicon-view[data-dir="fade"]>*){animation:obo-slide-in-right var(--duration-fluid) var(--ease-fluid);}
+.learn-course-view[data-dir="back"] :is(.learn-route-view[data-dir="fade"]>*,.lexicon-view[data-dir="fade"]>*){animation:obo-slide-in-left var(--duration-fluid) var(--ease-fluid);}
+.learn-track-stage{position:relative;display:flex;flex:1;min-height:0;min-width:0;}
 .learn-track-view{display:flex;flex:1;min-height:0;min-width:0;}
+.learn-track-view[data-dir="forward"]:not([hidden]):not(.is-leaving){z-index:2;animation:obo-slide-in-right var(--duration-fluid) var(--ease-fluid);}
+.learn-track-view[data-dir="back"]:not([hidden]):not(.is-leaving){z-index:2;animation:obo-slide-in-left var(--duration-fluid) var(--ease-fluid);}
+.learn-track-view.is-leaving{position:absolute;inset:0;z-index:1;pointer-events:none;animation:obo-track-out-forward var(--duration-fast) var(--ease-out) forwards;}
+.learn-track-view.is-leaving[data-dir="back"]{animation:obo-track-out-back var(--duration-fast) var(--ease-out) forwards;}
 .learn-track-view[hidden]{display:none;}
+.lexicon-view{display:contents;}
+.lexicon-view[data-dir="forward"]>*{animation:obo-slide-in-right var(--duration-fluid) var(--ease-fluid);}
+.lexicon-view[data-dir="back"]>*{animation:obo-slide-in-left var(--duration-fluid) var(--ease-fluid);}
 .unit-track-links{display:flex;gap:var(--space-4);flex-wrap:wrap;}
 .lexicon-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding-bottom:var(--space-5);}
 .lexicon-heading h1{font-size:var(--text-heading);letter-spacing:-.025em;line-height:1.3;margin:0 0 var(--space-2);}
 .lexicon-heading p,.lexicon-unit-content>header p{color:var(--muted);line-height:1.8;margin:0;}
-.lexicon-course-progress{padding:var(--space-4) 0 var(--space-6);border-bottom:1px solid var(--border);margin-bottom:var(--space-6);}
-.lexicon-course-progress p{font-size:var(--text-sm);margin:0 0 var(--space-3);line-height:1.8;}
-.lexicon-course-progress p>span{color:var(--muted);}
 .lexicon-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:var(--space-8);}
 .lexicon-unit-index{max-height:560px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:var(--space-1);align-self:start;}
 .lexicon-unit-row{display:flex;align-items:center;gap:var(--space-3);width:100%;text-align:left;padding:var(--space-3);margin-bottom:var(--space-1);border:0;border-radius:var(--radius-control);background:transparent;color:var(--ink);cursor:pointer;font:inherit;min-height:64px;}
@@ -38,6 +70,7 @@
 .lexicon-item-open{display:grid;grid-template-columns:minmax(100px,.8fr) minmax(0,1.3fr) 130px 16px;align-items:center;gap:var(--space-3);min-width:0;flex:1;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:var(--radius-control);padding:var(--space-4) var(--space-2);cursor:pointer;font:inherit;}
 .lexicon-item-open:hover{background:var(--surface-subtle);}
 .lexicon-item-open strong{font-size:var(--text-lg);font-weight:500;overflow-wrap:anywhere;}
+.lexicon-item-open strong>.learn-japanese{font-weight:inherit;}
 .lexicon-item-open>span{font-size:var(--text-sm);line-height:1.7;overflow-wrap:anywhere;}
 .lexicon-item-open>small{font-size:var(--text-xs);color:var(--muted);}
 .lexicon-material{max-width:900px;margin:0 auto;}
@@ -68,7 +101,7 @@
 .study-course-sources [lang=ja]{font-family:var(--font-japanese);}
 .study-course-sources .text-button{min-height:44px;}
 @media(max-width:1100px){.lexicon-layout{grid-template-columns:195px minmax(0,1fr);gap:var(--space-5);}.lexicon-item-open{grid-template-columns:minmax(80px,.8fr) minmax(0,1.2fr) 16px;}.lexicon-item-open>small{grid-column:2;grid-row:2;}.lexicon-item-open>svg{grid-column:3;grid-row:1;}}
-@media(max-width:850px){.learn-tracks{gap:var(--space-3);}.learn-track-tabs button{min-width:110px;padding:var(--space-3) var(--space-5);}.lexicon-shell{padding:var(--space-5);}.lexicon-heading{align-items:flex-start;flex-wrap:wrap;gap:var(--space-3);}.lexicon-heading h1{font-size:var(--text-title);}.lexicon-layout{grid-template-columns:165px minmax(0,1fr);gap:var(--space-4);}.lexicon-unit-index{max-height:460px;}.lexicon-unit-row{padding:var(--space-3) var(--space-2);gap:var(--space-2);}.lexicon-batches>div{align-items:flex-start;flex-direction:column;gap:var(--space-3);}.lexicon-batches button{align-self:flex-end;}.lexicon-item-open{grid-template-columns:minmax(0,1fr) 16px;}.lexicon-item-open>span,.lexicon-item-open>small{grid-column:1;}.lexicon-item-open>svg{grid-column:2;}.lexicon-material-title{align-items:flex-start;flex-direction:column;gap:var(--space-3);}.lexicon-material-meta{justify-content:flex-start;}.lexicon-example-ja{font-size:var(--text-lg);}.lexicon-meaning{font-size:var(--text-lg);}.lexicon-course-progress p>span{display:block;}.lexicon-list-heading{align-items:flex-start;flex-wrap:wrap;}.lexicon-item-actions>button{flex:1 1 200px;}.lexicon-session-nav>button{flex:1 1 200px;}}
+@media(max-width:850px){.learn-tracks{gap:var(--space-3);}.learn-track-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-2);}.learn-track-tabs{order:3;width:100%;justify-content:center;overflow-x:auto;}.learn-track-tabs button{min-width:0;padding:var(--space-2) var(--space-3);font-size:var(--text-xs);}.lexicon-shell{padding:var(--space-5);}.lexicon-heading{align-items:flex-start;flex-wrap:wrap;gap:var(--space-3);}.lexicon-heading h1{font-size:var(--text-title);}.lexicon-layout{grid-template-columns:165px minmax(0,1fr);gap:var(--space-4);}.lexicon-unit-index{max-height:460px;}.lexicon-unit-row{padding:var(--space-3) var(--space-2);gap:var(--space-2);}.lexicon-batches>div{align-items:flex-start;flex-direction:column;gap:var(--space-3);}.lexicon-batches button{align-self:flex-end;}.lexicon-item-open{grid-template-columns:minmax(0,1fr) 16px;}.lexicon-item-open>span,.lexicon-item-open>small{grid-column:1;}.lexicon-item-open>svg{grid-column:2;}.lexicon-material-title{align-items:flex-start;flex-direction:column;gap:var(--space-3);}.lexicon-material-meta{justify-content:flex-start;}.lexicon-example-ja{font-size:var(--text-lg);}.lexicon-meaning{font-size:var(--text-lg);}.lexicon-list-heading{align-items:flex-start;flex-wrap:wrap;}.lexicon-item-actions>button{flex:1 1 200px;}.lexicon-session-nav>button{flex:1 1 200px;}}
 
 .lexicon-select{display:grid;place-items:center;width:44px;min-width:44px;height:44px;cursor:pointer;}
 .unit-track-links button{min-height:44px;}

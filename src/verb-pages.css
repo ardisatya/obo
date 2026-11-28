@@ -1,10 +1,12 @@
 /* Verb Forms reference: stem + desire + politeness, with two formation tables. */
 .lesson-verb-meaning .lesson-concept-definition{font-size:var(--text-lg);line-height:1.9;margin:0 0 var(--space-5);}
 .grammar-concept.grammar-concept-verb{padding:var(--space-4);background:color-mix(in srgb,var(--mint) 15%,var(--surface));border:1px solid var(--border);}
-.verb-meaning-parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-6);}
+.verb-meaning-parts{display:grid;grid-template-columns:repeat(var(--verb-columns,3),minmax(0,1fr));gap:var(--space-6);}
+.verb-meaning-parts[data-flow="stacked"]{grid-template-columns:1fr;}
+.verb-meaning-parts[data-flow="stacked"] .verb-meaning-plus{right:50%;top:0;transform:translate(50%,-100%);height:var(--space-6);}
 .verb-meaning-part{position:relative;min-width:0;padding:var(--space-4);border-radius:var(--radius-control);background:var(--sky);text-align:center;}
-.verb-meaning-part:nth-child(2){background:var(--mint);}
-.verb-meaning-part:nth-child(3){background:var(--sand);}
+.verb-meaning-part:nth-child(3n+2){background:var(--mint);}
+.verb-meaning-part:nth-child(3n+3){background:var(--sand);}
 .verb-meaning-plus{position:absolute;right:100%;top:50%;width:var(--space-6);text-align:center;transform:translateY(-50%);font-size:var(--text-lg);color:var(--muted);}
 .grammar-concept-verb .verb-meaning-part .grammar-concept-form{font-size:var(--text-heading);line-height:1.5;padding:0;margin:0 0 var(--space-1);background:transparent;color:var(--ink);}
 .grammar-concept-verb .grammar-concept-form .learn-japanese{font-weight:700;}

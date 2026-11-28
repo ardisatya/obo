@@ -1,118 +1,522 @@
 export default {
-  id: 'G095',
-  title: 'Menyatakan lokasi orang dengan Nは場所[ばしょ]にいます',
-  heading: '“Guru ada di kelas.” — menyatakan lokasi seseorang.',
-  definition: 'Bahasa Indonesia memakai “ada di” untuk menyatakan lokasi orang. Bahasa Jepang memakai N は 場所[ばしょ][ばしょ]にいます: 先生[せんせい]は教室[きょうしつ]にいます — “Guru ada di kelas.” Orangnya menjadi topik dengan は, lokasinya ditandai に, dan kata kerjanya います — bukan あります (G094).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '先生[せんせい]は', label: 'TOPIK', note: '先生[せんせい]は — orang yang dibicarakan' },
-      { form: '教室[きょうしつ]に', label: 'LOKASI', note: 'に menandai tempat keberadaan' },
-      { form: 'います', label: 'KEBERADAAN ORANG', note: 'います = ada, untuk orang dan hewan' }
-    ],
-    caption: '先生[せんせい]は教室[きょうしつ]にいます — “Guru ada di kelas.” Pasangan dari Nは場所[ばしょ]にあります (G094), khusus untuk orang.',
-    example: { ja: '山田[やまだ]さんは今[いま]、図書館[としょかん]にいます。', translation: 'Yamada sekarang ada di perpustakaan.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Topik は, lokasi に, tutup います.', pattern: 'N は 場所[ばしょ]にいます',
-      groups: [
-        { group: 'Guru', verb: '先生[せんせい]', stem: '教室[きょうしつ]に', result: '先生[せんせい]は教室[きょうしつ]にいます。' },
-        { group: 'Teman', verb: '友達[ともだち]', stem: '家[いえ]に', result: '友達[ともだち]は家[いえ]にいます。' },
-        { group: 'Keluarga', verb: '母[はは]', stem: '台所[だいどころ]に', result: '母[はは]は台所[だいどころ]にいます。' }
-      ],
-      variants: [
-        { use: 'Negatif', ja: '先生[せんせい]は教室[きょうしつ]にいません。', translation: 'Guru tidak ada di kelas.' },
-        { use: 'Lampau', ja: '先生[せんせい]は教室[きょうしつ]にいました。', translation: 'Guru ada di kelas (dulu).' },
-        { use: 'Pertanyaan — bukan di sini', ja: '先生[せんせい]はどこにいますか。', translation: 'Guru ada di mana? (G093 — pertanyaan lokasi orang)' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai います untuk benda. 本[ほん]は机[つくえ]の上[うえ]にいます salah — benda memakai あります (G094). Jangan juga memakai で untuk tempat berada; tempat keberadaan memakai に. 上[うえ]・下[した]・中[なか] di sini hanya kosakata lokasi; polanya diajarkan di G089, bukan di bab ini.'
-    },
-    examples: {
-      heading: 'Tiga situasi menyatakan lokasi orang.',
-      sentence: { label: '1 · Kalimat tunggal — di sekolah', ja: '先生[せんせい]は教室[きょうしつ]にいます。', translation: 'Guru ada di kelas.' },
-      dialogue: {
-        label: '2 · Dialog — mencari teman',
-        turns: [
-          { ja: 'A：山田[やまだ]さんはどこにいますか。', translation: 'Yamada ada di mana?' },
-          { ja: 'B：山田[やまだ]さんは図書館[としょかん]にいますよ。', translation: 'Yamada ada di perpustakaan.' }
-        ],
-        note: 'A bertanya dengan G093 (versi orang); B menjawab dengan pola bab ini — topik yang sama (山田[やまだ]さんは) diulang, lalu lokasinya disebut.'
+  "summary": [
+    "Menyebut lokasi orang yang sudah menjadi topik.",
+    "Susun orang/hewan＋は＋tempat＋にいます untuk memberi lokasi orang atau hewan.",
+    "は memperlakukan orang sebagai topik; が memperkenalkan siapa yang ada."
+  ],
+  "id": "G095",
+  "title": "Nは場所[ばしょ]にいます · Menyatakan letak orang dan hewan",
+  "heading": "Beri tahu di mana seseorang berada",
+  "definition": "Seorang teman bertamu ke rumahmu. Ia sudah tahu ibumu ada di rumah dan ingin tahu di ruangan mana beliau berada. Kamu memberi tahu letaknya.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "母[はは]は",
+        "label": "Orang yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — keluargaku di rumah', ja: '今日[きょう]は日曜日[にちようび]です。父[ちち]は庭[にわ]にいます。母[はは]は台所[だいどころ]にいます。私[わたし]は部屋[へや]にいます。', translation: 'Hari ini hari Minggu. Ayah ada di taman. Ibu ada di dapur. Saya ada di kamar.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Kamu menyatakan lokasi seseorang? Kalau benda → G094.',
-        'Taruh orangnya sebagai topik dengan は.',
-        'Sebut lokasinya, lalu tempel に.',
-        'Tutup dengan います — dan periksa bahwa yang dibicarakan memang orang atau hewan.'
-      ],
-      borderlineTitle: 'Kasus batas: orang atau benda?',
-      borderline: 'います untuk orang dan hewan (先生[せんせい], 友達[ともだち], 猫[ねこ]), あります untuk benda (本[ほん], かばん, 図書館[としょかん]). 本[ほん]は机[つくえ]の上[うえ]にいます salah karena buku adalah benda. Uji cepatnya: apakah yang dibicarakan bisa bergerak sendiri? Kalau ya, います; kalau tidak, あります (G094).'
-    },
-    comparison: {
-      heading: 'Nは場所[ばしょ]にいます vs Nは場所[ばしょ]にあります — orang vs benda.', leftLabel: 'Nは場所[ばしょ]にいます', rightLabel: 'Nは場所[ばしょ]にあります',
-      rows: [
-        { aspect: 'Yang dibicarakan', left: 'Orang atau hewan', right: 'Benda atau tempat' },
-        { aspect: 'Kata kerja', left: 'います', right: 'あります' },
-        { aspect: 'Contoh', left: '先生[せんせい]は教室[きょうしつ]にいます。 guru ada di kelas', right: '本[ほん]は机[つくえ]の上[うえ]にあります。 buku ada di atas meja' }
-      ],
-      note: 'Susunannya sama persis — topik は, lokasi に — hanya kata kerjanya yang berubah. Salah memilih kata kerja membuat kalimatmu salah meski lokasinya benar.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '本[ほん]は机[つくえ]の上[うえ]にいます。', right: '本[ほん]は机[つくえ]の上[うえ]にあります。', reason: 'Buku adalah benda — benda memakai あります (G094), bukan います.' },
-        { wrong: '先生[せんせい]は教室[きょうしつ]でいます。', right: '先生[せんせい]は教室[きょうしつ]にいます。', reason: 'Tempat keberadaan memakai に, bukan で. で dipakai untuk tempat kegiatan (G022).' },
-        { wrong: '教室[きょうしつ]に先生[せんせい]はいます。', right: '先生[せんせい]は教室[きょうしつ]にいます。', reason: 'Topik (先生[せんせい]は) di awal, lokasi di tengah. Pola bab ini dimulai dari orangnya, bukan dari lokasinya.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Nは場所[ばしょ]にいます = “orang ada di lokasi”: topik は, lokasi に, tutup います.',
-        'Benda memakai あります, bukan います (G094).',
-        'Ini jawaban lengkap atas pertanyaan どこにいますか (G093).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Jelaskan di mana gurumu dan di mana temanmu: guru di kelas, teman di perpustakaan.' }
+      {
+        "form": "台所[だいどころ]に",
+        "label": "Tempat keberadaan"
+      },
+      {
+        "form": "います",
+        "label": "Predikat keberadaan"
+      }
+    ],
+    "caption": "Topik · Tempat keberadaan · Predikat",
+    "example": {
+      "ja": "母[はは]は台所[だいどころ]にいます。",
+      "translation": "Ibu saya ada di dapur."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “ada di” untuk orang maupun benda: “Guru ada di kelas” dan “Buku ada di atas meja” sama-sama memakai “ada”. Bahasa Jepang membedakan kata kerjanya: orang memakai います, benda memakai あります. Jadi “guru ada di kelas” menjadi 先生[せんせい]は教室[きょうしつ]にいます, sedangkan “buku ada di atas meja” menjadi 本[ほん]は机[つくえ]の上[うえ]にあります. Urutannya juga terbalik: bahasa Indonesia menaruh lokasi setelah “ada di”, bahasa Jepang menaruh lokasi sebelum kata kerja.',
-  meaning: 'Nは場所[ばしょ]にいます menyatakan lokasi seseorang. Susunannya tetap: orang yang dibicarakan menjadi topik dengan は, lokasinya disebut lalu ditandai に, dan kalimat ditutup います. 先生[せんせい]は教室[きょうしつ]にいます berarti “guru ada di kelas” — dan pola ini adalah jawaban lengkap atas pertanyaan どこにいますか (G093).\n\nUntuk benda, kata kerjanya berubah menjadi あります (G094). Ini bukan pilihan gaya — memakai います untuk benda adalah kesalahan. Susunan kalimatnya sama persis, hanya kata kerjanya yang berbeda, jadi pembeda います/あります harus dihafalkan sebagai pasangan.\n\nPerhatikan juga partikelnya: tempat keberadaan memakai に, bukan で. で dipakai untuk tempat kegiatan (G022) — “belajar di kelas” memakai で, tetapi “guru ada di kelas” memakai に. Tertukar keduanya adalah kesalahan khas bab ini.',
-  visual: { kind: 'formation', caption: 'Topik は, lokasi に, tutup います.', items: [
-    { label: 'Topik orangnya', form: '先生[せんせい]は', description: 'guru — yang dibicarakan' },
-    { label: 'Lokasi', form: '教室[きょうしつ]に', description: 'di kelas' },
-    { label: 'Keberadaan orang', form: 'います', description: 'ada (orang)' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kamu menyatakan lokasi seseorang.',
-    'Pastikan yang dibicarakan adalah orang atau hewan, bukan benda.',
-    'Taruh orangnya sebagai topik dengan は.',
-    'Sebut lokasinya dengan に, lalu tutup dengan います.'
-  ], borderline: { situation: 'Temanmu bertanya di mana Yamada. Yamada ada di perpustakaan.', choice: '山田[やまだ]さんは図書館[としょかん]にいます。', reason: 'Yamada adalah orang, jadi kata kerjanya います dan lokasinya ditandai に. Topiknya adalah Yamada, bukan perpustakaan — perpustakaan hanya lokasinya.' } },
-  comparison: { title: 'Menyatakan lokasi atau menanyakan lokasi', leftLabel: '先生[せんせい]は教室[きょうしつ]にいます。', rightLabel: '先生[せんせい]はどこにいますか。', rows: [
-    { aspect: 'Isi utama', left: 'Guru ada di kelas (pernyataan).', right: 'Guru ada di mana? (pertanyaan).' },
-    { aspect: 'Kata tanya', left: 'Tidak ada どこ — lokasinya sudah disebut.', right: 'Ada どこ — menanyakan lokasi.' },
-    { aspect: 'Hubungan keduanya', left: 'Jawaban atas pertanyaan di kanan.', right: 'Pertanyaan yang dijawab kalimat di kiri.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Temanmu bertanya di mana guru.', ja: '先生[せんせい]は教室[きょうしつ]にいます。', translation: 'Guru ada di kelas.', note: '先生[せんせい]は menjadi topik; 教室[きょうしつ]に menyatakan lokasinya.' },
-    { kind: 'dialogue', context: 'Di sekolah, seseorang mencari Yamada.', ja: 'A：山田[やまだ]さんはどこにいますか。\nB：山田[やまだ]さんは図書館[としょかん]にいますよ。', translation: 'A: Yamada ada di mana?\nB: Yamada ada di perpustakaan.', note: 'A bertanya (G093, versi orang); B menjawab dengan pola bab ini, mengulang topik 山田[やまだ]さんは.' },
-    { kind: 'reading', context: 'Kamu menjelaskan keberadaan keluargamu di rumah pada hari Minggu.', ja: '父[ちち]は庭[にわ]にいます。母[はは]は台所[だいどころ]にいます。私[わたし]は部屋[へや]にいます。', translation: 'Ayah ada di taman. Ibu ada di dapur. Saya ada di kamar.', note: 'Tiga kalimat lokasi orang, semuanya memakai います dengan lokasi yang berbeda.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Rangkai topik dan tempatnya",
+      "pattern": "Orang/hewan + は + Tempat + に + います",
+      "groups": [
+        {
+          "group": "Memberi tahu letak ibu",
+          "verb": "母[はは]は",
+          "stem": "台所[だいどころ]に",
+          "result": "母[はは]は台所[だいどころ]にいます。"
+        },
+        {
+          "group": "Menunjukkan ruang kelas tempat guru berada",
+          "verb": "先生[せんせい]は",
+          "stem": "教室[きょうしつ]に",
+          "result": "先生[せんせい]は教室[きょうしつ]にいます。"
+        },
+        {
+          "group": "Menunjukkan posisi kucing",
+          "verb": "猫[ねこ]は",
+          "stem": "テーブルの下[した]に",
+          "result": "猫[ねこ]はテーブルの下[した]にいます。"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Nama tempat · Seorang siswa menunjukkan tempat gurunya berada.",
+          "ja": "先生[せんせい]は教室[きょうしつ]にいます。",
+          "translation": "Gurunya ada di ruang kelas."
+        },
+        {
+          "use": "Posisi relatif · Kamu melihat kucing yang sedang dicari temanmu.",
+          "ja": "猫[ねこ]はテーブルの下[した]にいます。",
+          "translation": "Kucingnya ada di bawah meja."
+        }
+      ],
+      "note": "Dalam テーブルの下[した]に, の menghubungkan meja sebagai patokan dengan posisi di bawahnya. に diletakkan setelah seluruh frasa テーブルの下[した] dan menandainya sebagai tempat kucing berada. Akhiri dengan います karena yang dibicarakan adalah kucing. Untuk nama tempat seperti 教室[きょうしつ], に langsung mengikuti nama tempatnya."
+    },
+    "examples": {
+      "heading": "Kenali siapa yang berada di sana",
+      "sentence": {
+        "label": "Ayah di halaman rumah",
+        "ja": "父[ちち]は庭[にわ]にいます。",
+        "translation": "Ayah saya ada di halaman rumah."
+      },
+      "dialogue": {
+        "label": "Mencari guru di sekolah",
+        "turns": [
+          {
+            "ja": "A: 先生[せんせい]はどこにいますか。",
+            "translation": "A: Gurunya ada di mana?"
+          },
+          {
+            "ja": "B: 教室[きょうしつ]にいます。",
+            "translation": "B: Di ruang kelas."
+          }
+        ],
+        "note": "A sudah menyebut 先生[せんせい] dalam pertanyaannya. B menjawab bagian どこに dengan 教室[きょうしつ]に dan tetap memakai います. Keduanya sudah tahu bahwa yang dibicarakan adalah guru itu."
+      },
+      "reading": {
+        "label": "Dua hewan di rumah",
+        "ja": "犬[いぬ]は玄関[げんかん]にいます。\n猫[ねこ]は椅子[いす]の隣[となり]にいます。",
+        "translation": "Anjingnya ada di area masuk rumah.\nKucingnya ada di sebelah kursi."
+      }
+    },
+    "usage": {
+      "heading": "Berikan petunjuk letak yang jelas",
+      "steps": [
+        "Kenali dulu rujukannya. Nama atau sebutan yang spesifik membantu saat ada beberapa orang atau hewan.",
+        "Sebut nama tempat jika itu cukup. Untuk posisi yang lebih rinci, sebut benda yang menjadi patokan dan letak terhadapnya.",
+        "Letakkan に setelah nama tempat atau setelah frasa posisi yang sudah lengkap, seperti 椅子[いす]の隣[となり]に.",
+        "Kalau lawan bicara sudah tahu siapa yang dimaksud, kamu bisa langsung menyebut tempat dan memakai にいます. Kalau rujukannya bisa tertukar, sebut kembali topiknya dengan は."
+      ],
+      "borderlineTitle": "Jika kucing dan anjing sama-sama dibahas",
+      "borderline": "Temanmu menanyakan letak kucing dan anjingmu. Kamu mulai dengan memberi tahu letak kucing.\n\n猫[ねこ]は庭[にわ]にいます。 — Kucingnya ada di halaman rumah.\n\n庭[にわ]にいます。 saja bisa merujuk pada kucing atau anjing. Dengan menyebut 猫[ねこ]は, kamu memperjelas bahwa kucingnya yang ada di halaman. Jika pertanyaan sebelumnya hanya tentang kucing, jawaban singkat itu sudah cukup."
+    },
+    "comparison": {
+      "heading": "Memilih predikat untuk kucing dan kunci",
+      "leftLabel": "Nは場所[ばしょ]にいます",
+      "rightLabel": "Nは場所[ばしょ]にあります",
+      "rows": [
+        {
+          "aspect": "Yang dibicarakan",
+          "left": "Kucing, yaitu hewan yang dicari.",
+          "right": "Kunci, yaitu benda konkret yang dicari."
+        },
+        {
+          "aspect": "Kalimat",
+          "left": "猫[ねこ]はテーブルの下[した]にいます。",
+          "right": "鍵[かぎ]はテーブルの下[した]にあります。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Kucingnya ada di bawah meja.",
+          "right": "Kuncinya ada di bawah meja."
+        },
+        {
+          "aspect": "Predikat",
+          "left": "います untuk kucing.",
+          "right": "あります untuk kunci."
+        }
+      ],
+      "note": "Pada kedua kalimat, テーブルの下[した]に menunjuk lokasi yang sama. Jenis topik menentukan predikat dalam contoh ini.",
+      "mistakesHeading": "Periksa predikat dan partikel lokasi",
+      "mistakes": [
+        {
+          "wrong": "母[はは]は台所[だいどころ]にあります。",
+          "right": "母[はは]は台所[だいどころ]にいます。",
+          "reason": "台所[だいどころ]に sudah tepat sebagai lokasi. Pada kalimat ini, 母[はは] adalah orang yang sedang dibicarakan, sehingga predikat あります perlu diganti dengan います."
+        },
+        {
+          "wrong": "猫[ねこ]はテーブルの下[した]でいます。",
+          "right": "猫[ねこ]はテーブルの下[した]にいます。",
+          "reason": "います sudah sesuai untuk kucing. Pada kalimat ini, ganti で dengan に untuk menandai tempat kucing berada. Letakkan に setelah seluruh frasa テーブルの下[した]."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan perhatikan siapa atau apa yang dibicarakan. Pilih bentuk atau petunjuk lokasi yang sesuai."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Pakai pola ini untuk **menyatakan letak orang atau hewan yang dibicarakan**.",
+        "Rangkai topik + は, frasa tempat utuh + に, lalu います.",
+        "Sebut kembali topiknya saat rujukan bisa tertukar. Jika rujukannya jelas, cukup sebutkan tempat dengan にいます.\n\nKamu sedang menelepon teman. Ia ingin tahu di mana ibumu berada. 家[いえ] berarti “rumah”.\n母[はは]は家[いえ]にいます。 — Ibu saya ada di rumah."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat lengkap untuk memberi tahu temanmu letak orang atau hewan yang dibicarakan.\n\n1. Ayahmu ada di ruang keluarga.\n2. Anjing yang sedang dicari ada di sebelah kursi."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "母[はは]は menjadikan ibu sebagai topik. 台所[だいどころ]に menyebut tempat beliau berada, dan います menyatakan keberadaan beliau di sana.",
+        "conclusion": "Temanmu bisa menuju dapur untuk menemui ibumu.",
+        "note": {
+          "heading": "Letak dan kegiatan",
+          "body": "母[はは] berarti “ibu saya” dalam percakapan ini. 台所[だいどころ] berarti “dapur”.\n\nKalimat ini memberi tahu **di mana ibu berada**. Kalau temanmu ingin tahu apa yang sedang ibu lakukan di dapur, ia perlu bertanya lagi."
+        }
+      },
+      "formation": {
+        "intro": "Letakkan は setelah nama atau sebutan orang atau hewan yang sedang dibicarakan. Rangkai tempatnya, lalu tambahkan に di ujung frasa tempat. Akhiri dengan います. 場所[ばしょ] berarti “tempat” dan bisa berupa nama ruangan atau posisi seperti “di bawah meja”.\n\n先生[せんせい] berarti “guru”, 教室[きょうしつ] “ruang kelas”, 猫[ねこ] “kucing”, テーブル “meja”, dan 下[した] “bagian bawah”.",
+        "worked": [
+          {
+            "form": "母[はは]は",
+            "label": "Potongan awal · orang yang dibahas"
+          },
+          {
+            "form": "母[はは]は台所[だいどころ]に",
+            "label": "Potongan kedua · topik dan tempat"
+          },
+          {
+            "form": "母[はは]は台所[だいどころ]にいます。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Ibu saya ada di dapur.",
+        "rowsHeading": "Konteks · Topik + は · Tempat + に · Kalimat lengkap",
+        "rows": [
+          {
+            "verb": "母[はは]は",
+            "stem": "台所[だいどころ]に",
+            "result": "母[はは]は台所[だいどころ]にいます。"
+          },
+          {
+            "verb": "先生[せんせい]は",
+            "stem": "教室[きょうしつ]に",
+            "result": "先生[せんせい]は教室[きょうしつ]にいます。"
+          },
+          {
+            "verb": "猫[ねこ]は",
+            "stem": "テーブルの下[した]に",
+            "result": "猫[ねこ]はテーブルの下[した]にいます。"
+          }
+        ],
+        "variantsHeading": "Nama tempat dan posisi relatif",
+        "noteHeading": "Periksa letak に"
+      },
+      "examples": {
+        "intro": "Perhatikan siapa yang dibicarakan, lalu cari bagian yang menjelaskan tempatnya.",
+        "sentenceNote": "父[ちち]は menyebut orang yang ingin ditemui temanmu. 庭[にわ]に menunjukkan halaman sebagai tempat ayah berada.",
+        "readingNote": "Untuk mencari anjing, langsung menuju 玄関[げんかん]. Untuk mencari kucing, gunakan kursi sebagai patokan dan lihat ke sebelahnya. Kedua hewan disebut dengan は agar setiap petunjuk punya rujukan yang jelas.",
+        "sentenceContext": "Seorang teman datang dan ingin menemui ayahmu. Kamu menunjukkan tempat beliau berada. 父[ちち] berarti “ayah saya” dan 庭[にわ] “halaman atau taman rumah”.",
+        "dialogueContext": "Seorang siswa (A) mencari gurunya dan bertanya kepada siswa lain (B). Keduanya tahu guru yang dimaksud.",
+        "readingContext": "Temanmu sudah mengenal anjing dan kucing yang tinggal di rumahmu. Kamu memberi tahu letak keduanya. 犬[いぬ] berarti “anjing”, 玄関[げんかん] “area masuk rumah”, 椅子[いす] “kursi”, dan 隣[となり] “sebelah”."
+      },
+      "usage": {
+        "intro": "Saat seseorang mencari orang atau hewan, pilih petunjuk tempat yang cukup jelas untuk diikuti. Jika kamu sedang menjelaskan keadaan di rumah, sebutkan topiknya agar setiap petunjuk mudah dipahami.",
+        "titles": [
+          "Siapa atau hewan mana yang dibicarakan?",
+          "Petunjuk tempat apa yang diperlukan?",
+          "Di mana に diletakkan?",
+          "Perlukah topik disebut lagi?"
+        ],
+        "examplesHeading": "Petunjuk letak dengan dan tanpa topik tersurat",
+        "examples": [
+          {
+            "label": "Jawaban ringkas — Tamu bertanya khusus tentang anjingmu. Karena anjingnya sudah disebut, kamu langsung memberi tahu tempatnya.",
+            "ja": "玄関[げんかん]にいます。",
+            "translation": "Di area masuk rumah."
+          },
+          {
+            "label": "Deskripsi dengan topik disebut — Kamu memberi tahu anggota keluarga tempat seorang teman sedang menunggu. 友達[ともだち] berarti “teman” dan 居間[いま] “ruang keluarga”.",
+            "ja": "友達[ともだち]は居間[いま]にいます。",
+            "translation": "Teman saya ada di ruang keluarga."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan seekor kucing dan sebuah kunci berada di bawah meja yang sama. Kamu bisa menunjukkan letak keduanya dengan frasa tempat yang sama. 鍵[かぎ] berarti “kunci”.",
+        "closing": "Sebelum memilih います atau あります, lihat siapa atau apa yang sedang kamu tunjukkan letaknya."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G095-Q4",
+            "heading": "Di area masuk rumah"
+          },
+          {
+            "questionId": "G095-Q5",
+            "heading": "Mencari kucing"
+          },
+          {
+            "questionId": "G095-Q6",
+            "heading": "Petunjuk letak anjing"
+          },
+          {
+            "questionId": "G095-Q7",
+            "heading": "Bertemu di taman"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "父[ちち]",
+            "translation": "ayah saya"
+          },
+          {
+            "ja": "居間[いま]",
+            "translation": "ruang keluarga"
+          },
+          {
+            "ja": "犬[いぬ]",
+            "translation": "anjing"
+          },
+          {
+            "ja": "椅子[いす]",
+            "translation": "kursi"
+          },
+          {
+            "ja": "隣[となり]",
+            "translation": "sebelah"
+          },
+          {
+            "ja": "います",
+            "translation": "ada, untuk orang atau hewan"
+          }
+        ],
+        "rubric": [
+          "Sebut ayah di ruang keluarga dan anjing di sebelah kursi.",
+          "Letakkan は setelah nama atau sebutan orang atau hewan yang dibicarakan.",
+          "Letakkan に setelah frasa tempat yang utuh, lalu akhiri kalimat dengan います."
+        ],
+        "writingHint": "Kalimat pertama memakai nama ruangan. Pada kalimat kedua, rangkai dulu kursi sebagai patokan dengan kata posisi “sebelah”."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam “Ibu saya ada di dapur”, tempat muncul setelah “ada”. Pada pola Jepang ini, tempat dengan に muncul sebelum います.",
+  "meaning": "Seorang teman bertamu ke rumahmu. Ia sudah tahu ibumu ada di rumah dan ingin tahu di ruangan mana beliau berada. Kamu memberi tahu letaknya.\n\n母[はは]は台所[だいどころ]にいます。 — Ibu saya ada di dapur.\n\n母[はは] berarti “ibu saya” dalam percakapan ini. 台所[だいどころ] berarti “dapur”.\n\n母[はは]は menjadikan ibu sebagai topik. 台所[だいどころ]に menyebut tempat beliau berada, dan います menyatakan keberadaan beliau di sana.\n\nTemanmu bisa menuju dapur untuk menemui ibumu.\n\nKalimat ini memberi tahu **di mana ibu berada**. Kalau temanmu ingin tahu apa yang sedang ibu lakukan di dapur, ia perlu bertanya lagi.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Rangkai topik dan tempatnya",
+    "items": [
+      {
+        "label": "Potongan awal · orang yang dibahas",
+        "form": "母[はは]は",
+        "description": "Tambahkan は setelah 母[はは] untuk menjadikan ibu sebagai topik."
+      },
+      {
+        "label": "Potongan kedua · topik dan tempat",
+        "form": "母[はは]は台所[だいどころ]に",
+        "description": "Tambahkan 台所[だいどころ]に untuk menyebut tempatnya."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "母[はは]は台所[だいどころ]にいます。",
+        "description": "Tambahkan います untuk menyatakan bahwa ibu berada di dapur."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Siapa atau hewan mana yang dibicarakan? Kenali dulu rujukannya. Nama atau sebutan yang spesifik membantu saat ada beberapa orang atau hewan.",
+      "Petunjuk tempat apa yang diperlukan? Sebut nama tempat jika itu cukup. Untuk posisi yang lebih rinci, sebut benda yang menjadi patokan dan letak terhadapnya.",
+      "Di mana に diletakkan? Letakkan に setelah nama tempat atau setelah frasa posisi yang sudah lengkap, seperti 椅子[いす]の隣[となり]に.",
+      "Perlukah topik disebut lagi? Kalau lawan bicara sudah tahu siapa yang dimaksud, kamu bisa langsung menyebut tempat dan memakai にいます. Kalau rujukannya bisa tertukar, sebut kembali topiknya dengan は."
+    ],
+    "borderline": {
+      "situation": "Temanmu menanyakan letak kucing dan anjingmu. Kamu mulai dengan memberi tahu letak kucing.",
+      "choice": "猫[ねこ]は庭[にわ]にいます。",
+      "reason": "庭[にわ]にいます。 saja bisa merujuk pada kucing atau anjing. Dengan menyebut 猫[ねこ]は, kamu memperjelas bahwa kucingnya yang ada di halaman. Jika pertanyaan sebelumnya hanya tentang kucing, jawaban singkat itu sudah cukup."
+    }
+  },
+  "comparison": {
+    "title": "Memilih predikat untuk kucing dan kunci",
+    "leftLabel": "Nは場所[ばしょ]にいます",
+    "rightLabel": "Nは場所[ばしょ]にあります",
+    "rows": [
+      {
+        "aspect": "Yang dibicarakan",
+        "left": "Kucing, yaitu hewan yang dicari.",
+        "right": "Kunci, yaitu benda konkret yang dicari."
+      },
+      {
+        "aspect": "Kalimat",
+        "left": "猫[ねこ]はテーブルの下[した]にいます。",
+        "right": "鍵[かぎ]はテーブルの下[した]にあります。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Kucingnya ada di bawah meja.",
+        "right": "Kuncinya ada di bawah meja."
+      },
+      {
+        "aspect": "Predikat",
+        "left": "います untuk kucing.",
+        "right": "あります untuk kunci."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman datang dan ingin menemui ayahmu. Kamu menunjukkan tempat beliau berada. 父[ちち] berarti “ayah saya” dan 庭[にわ] “halaman atau taman rumah”.",
+      "ja": "父[ちち]は庭[にわ]にいます。",
+      "translation": "Ayah saya ada di halaman rumah.",
+      "note": "父[ちち]は menyebut orang yang ingin ditemui temanmu. 庭[にわ]に menunjukkan halaman sebagai tempat ayah berada."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Seorang siswa (A) mencari gurunya dan bertanya kepada siswa lain (B). Keduanya tahu guru yang dimaksud.",
+      "ja": "A: 先生[せんせい]はどこにいますか。\nB: 教室[きょうしつ]にいます。",
+      "translation": "A: Gurunya ada di mana?\nB: Di ruang kelas.",
+      "note": "A sudah menyebut 先生[せんせい] dalam pertanyaannya. B menjawab bagian どこに dengan 教室[きょうしつ]に dan tetap memakai います. Keduanya sudah tahu bahwa yang dibicarakan adalah guru itu."
+    },
+    {
+      "kind": "reading",
+      "context": "Temanmu sudah mengenal anjing dan kucing yang tinggal di rumahmu. Kamu memberi tahu letak keduanya. 犬[いぬ] berarti “anjing”, 玄関[げんかん] “area masuk rumah”, 椅子[いす] “kursi”, dan 隣[となり] “sebelah”.",
+      "ja": "犬[いぬ]は玄関[げんかん]にいます。\n猫[ねこ]は椅子[いす]の隣[となり]にいます。",
+      "translation": "Anjingnya ada di area masuk rumah.\nKucingnya ada di sebelah kursi.",
+      "note": "Untuk mencari anjing, langsung menuju 玄関[げんかん]. Untuk mencari kucing, gunakan kursi sebagai patokan dan lihat ke sebelahnya. Kedua hewan disebut dengan は agar setiap petunjuk punya rujukan yang jelas."
+    }
   ],
-  production: { prompt: 'Jelaskan di mana gurumu dan di mana temanmu: guru di kelas, teman di perpustakaan.', given: ['先生[せんせい] — guru', '教室[きょうしつ] — kelas', '図書館[としょかん] — perpustakaan'], rubric: ['Kedua kalimat memakai N は 場所[ばしょ]にいます.', 'Orang (guru, teman) menjadi topik dengan は.', 'Lokasi ditandai に dan kata kerjanya います.'], sample: '先生[せんせい]は教室[きょうしつ]にいます。友達[ともだち]は図書館[としょかん]にいます。', translation: 'Guru ada di kelas. Teman ada di perpustakaan.', note: 'Nilai apakah kedua kalimatmu menyatakan lokasi orang dengan います, bukan あります.' },
-  questions: [
-    { prompt: 'Temanmu bertanya di mana guru. Guru ada di kelas. Pilih jawaban yang tepat.', stem: '', options: ['先生[せんせい]は教室[きょうしつ]にあります。', '先生[せんせい]は教室[きょうしつ]でいます。', '先生[せんせい]は教室[きょうしつ]にいます。', '先生[せんせい]は教室[きょうしつ]にいますか。'], answer: 2, feedback: ['Guru adalah orang — benda memakai あります, bukan guru.', 'Tempat keberadaan memakai に, bukan で.', 'Tepat. 先生[せんせい]は教室[きょうしつ]にいます menyatakan lokasi guru.', 'Kalimat ini pertanyaan, bukan jawaban — temanmu yang bertanya, kamulah yang menjawab.'] },
-    { prompt: 'Apa yang dinyatakan oleh kalimat berikut?', stem: '山田[やまだ]さんは今[いま]、図書館[としょかん]にいます。', options: ['Yamada ada di perpustakaan sekarang.', 'Yamada ada di mana?', 'Yamada pergi ke perpustakaan.', 'Yamada tidak ada di perpustakaan.'], answer: 0, feedback: ['Tepat. Kalimat ini menyatakan lokasi Yamada sekarang.', 'Menanyakan lokasi memakai 〜どこにいますか (G093).', 'Tidak ada kata kerja pergi di sini — ini kalimat keberadaan.', 'Bentuk negatifnya adalah いません; kalimat ini positif.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '本[ほん]は机[つくえ]の上[うえ]にいます。', options: ['本[ほん]は机[つくえ]の上[うえ]にあります。', '本[ほん]は机[つくえ]の上[うえ]でいます。', '本[ほん]は机[つくえ]の上[うえ]にいますか。', '本[ほん]は机[つくえ]の上[うえ]にいません。'], answer: 0, feedback: ['Tepat. Buku adalah benda, jadi memakai あります (G094).', 'Tempat keberadaan memakai に, dan kata kerjanya tetap salah untuk benda.', 'Kalimat ini pertanyaan dengan kata kerja yang salah untuk benda.', 'Kalimat ini menyatakan buku tidak ada di atas meja — maknanya berlawanan.'] },
-    { prompt: 'Lihat gambar: Ayah ada di taman pada hari Minggu. Pilih kalimat yang sesuai dengan gambar.', stem: '', options: ['父[ちち]は庭[にわ]にあります。', '父[ちち]は庭[にわ]でいます。', '父[ちち]は庭[にわ]にいます。', '父[ちち]は庭[にわ]にいません。'], answer: 2, feedback: ['Ayah adalah orang — benda memakai あります, bukan ayah.', 'Tempat keberadaan memakai に, bukan で.', 'Tepat. 父[ちち]は庭[にわ]にいます menyatakan ayah ada di taman.', 'Kalimat ini menyatakan ayah tidak ada di taman — berlawanan dengan gambar.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat lengkap untuk memberi tahu temanmu letak orang atau hewan yang dibicarakan.\n\n1. Ayahmu ada di ruang keluarga.\n2. Anjing yang sedang dicari ada di sebelah kursi.",
+    "given": [
+      "父[ちち] — ayah saya",
+      "居間[いま] — ruang keluarga",
+      "犬[いぬ] — anjing",
+      "椅子[いす] — kursi",
+      "隣[となり] — sebelah",
+      "います — ada, untuk orang atau hewan"
+    ],
+    "rubric": [
+      "Sebut ayah di ruang keluarga dan anjing di sebelah kursi.",
+      "Letakkan は setelah nama atau sebutan orang atau hewan yang dibicarakan.",
+      "Letakkan に setelah frasa tempat yang utuh, lalu akhiri kalimat dengan います."
+    ],
+    "sample": "父[ちち]は居間[いま]にいます。\n犬[いぬ]は椅子[いす]の隣[となり]にいます。",
+    "translation": "Ayah saya ada di ruang keluarga.\nAnjingnya ada di sebelah kursi.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Adikmu sedang mencari anjing. Kamu melihat anjing itu di area masuk rumah. Pilih kalimat yang menyampaikan letaknya.",
+      "stem": "",
+      "options": [
+        "犬[いぬ]は玄関[げんかん]にあります。",
+        "犬[いぬ]は玄関[げんかん]にいます。",
+        "鍵[かぎ]は玄関[げんかん]にあります。",
+        "犬[いぬ]は庭[にわ]にいます。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Tempatnya sudah sesuai. Anjing adalah hewan, jadi gunakan います untuk menyebut keberadaannya di sana.",
+        "犬[いぬ]は menyebut anjing yang dicari dan 玄関[げんかん]に menunjukkan lokasinya. います sesuai untuk anjing.",
+        "Kalimat ini gramatikal dan memberi tahu letak kunci. Adikmu sedang mencari anjing.",
+        "います tepat untuk anjing. 庭[にわ]に menunjuk halaman rumah, sementara anjingnya ada di area masuk."
+      ]
+    },
+    {
+      "prompt": "Temanmu sudah tahu bahwa kamu mencari kucing. Ia memberi jawaban berikut. Ke mana kamu perlu melihat?",
+      "stem": "椅子[いす]の下[した]にいます。",
+      "options": [
+        "Ke sebelah kursi.",
+        "Ke atas kursi.",
+        "Ke bawah meja.",
+        "Ke bawah kursi."
+      ],
+      "answer": 3,
+      "feedback": [
+        "隣[となり] menunjukkan posisi di sebelah. Jawaban ini memakai 下[した], yaitu bagian bawah.",
+        "下[した] berarti “bagian bawah”. Karena kursi adalah patokannya, petunjuk ini mengarahkanmu ke bawah kursi.",
+        "Posisi bawahnya sudah tepat. Patokan yang disebut adalah 椅子[いす], yaitu kursi.",
+        "椅子[いす] adalah patokannya dan 下[した] menunjukkan posisi di bawahnya. Kucing tetap menjadi topik yang dipahami dari percakapan."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin memberi tahu bahwa anjing ada di sebelah meja. Partikel apa yang perlu menggantikan で?",
+      "stem": "犬[いぬ]はテーブルの隣[となり]でいます。",
+      "options": [
+        "に",
+        "の",
+        "を",
+        "が"
+      ],
+      "answer": 0,
+      "feedback": [
+        "に menandai lokasi keberadaan anjing. Letakkan setelah seluruh frasa テーブルの隣[となり].",
+        "の sudah menghubungkan テーブル dengan 隣[となり]. Setelah frasa itu lengkap, gunakan に untuk menandainya sebagai lokasi.",
+        "を lazim menandai objek tindakan. Di kalimat ini テーブルの隣[となり] menyebut lokasi keberadaan anjing, sehingga perlu に.",
+        "が dapat menandai orang atau hewan yang ada. Bagian yang sedang diperbaiki mengikuti frasa tempat, sehingga partikel yang tepat adalah に."
+      ]
+    },
+    {
+      "prompt": "Kakakmu bertanya di mana temanmu menunggu. Temanmu ada di taman umum. Lengkapi kalimatnya. 公園[こうえん] berarti “taman umum”.",
+      "stem": "友達[ともだち]は＿＿＿。",
+      "options": [
+        "庭[にわ]にいます",
+        "公園[こうえん]でいます",
+        "公園[こうえん]にいます",
+        "公園[こうえん]にあります"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Susunannya gramatikal, tetapi 庭[にわ] menunjuk halaman atau taman rumah. Di sini yang dimaksud adalah taman umum.",
+        "公園[こうえん] menyebut tempat yang benar. Pada pola lokasi keberadaan ini, gunakan に setelah nama tempat.",
+        "公園[こうえん]に menunjukkan taman umum sebagai tempat temanmu berada. います sesuai untuk orang.",
+        "公園[こうえん]に sudah tepat sebagai lokasi. Karena topiknya temanmu, gunakan います untuk menyatakan keberadaan orang."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '先生[せんせい]', to: '先生[せんせい]は → 先生[せんせい]は教室[きょうしつ]にいます。', note: 'Topik は, lokasi に, tutup dengan います.' }], rows: [
-    { base: '先生[せんせい]', formed: '先生[せんせい]は教室[きょうしつ]にいます。', note: 'Lokasi: di kelas.' },
-    { base: '友達[ともだち]', formed: '友達[ともだち]は家[いえ]にいます。', note: 'Lokasi: di rumah.' },
-    { base: '母[はは]', formed: '母[はは]は台所[だいどころ]にいます。', note: 'Lokasi: di dapur.' },
-    { base: '山田[やまだ]さん', formed: '山田[やまだ]さんは図書館[としょかん]にいます。', note: 'Lokasi: di perpustakaan.' }
-  ], note: 'Selalu mulai dari orangnya sebagai topik; lokasi hanya penjelas, bukan topik.' },
-  mistakes: [{ wrong: '本[ほん]は机[つくえ]の上[うえ]にいます。', right: '本[ほん]は机[つくえ]の上[うえ]にあります。', reason: 'Buku adalah benda — benda memakai あります (G094), bukan います.' }]
+  "formation": {
+    "steps": [
+      {
+        "from": "母[はは]は",
+        "to": "母[はは]は台所[だいどころ]に",
+        "note": "Tambahkan 台所[だいどころ]に untuk menyebut tempatnya."
+      },
+      {
+        "from": "母[はは]は台所[だいどころ]に",
+        "to": "母[はは]は台所[だいどころ]にいます。",
+        "note": "Tambahkan います untuk menyatakan bahwa ibu berada di dapur."
+      }
+    ],
+    "rows": [
+      {
+        "base": "母[はは]は",
+        "formed": "母[はは]は台所[だいどころ]にいます。",
+        "note": "Rangkai 母[はは]は dan 台所[だいどころ]に, lalu tambahkan います."
+      },
+      {
+        "base": "先生[せんせい]は",
+        "formed": "先生[せんせい]は教室[きょうしつ]にいます。",
+        "note": "Rangkai 先生[せんせい]は dan 教室[きょうしつ]に, lalu tambahkan います."
+      },
+      {
+        "base": "猫[ねこ]は",
+        "formed": "猫[ねこ]はテーブルの下[した]にいます。",
+        "note": "Rangkai 猫[ねこ]は dan テーブルの下[した]に, lalu tambahkan います."
+      }
+    ],
+    "note": "Dalam テーブルの下[した]に, の menghubungkan meja sebagai patokan dengan posisi di bawahnya. に diletakkan setelah seluruh frasa テーブルの下[した] dan menandainya sebagai tempat kucing berada. Akhiri dengan います karena yang dibicarakan adalah kucing. Untuk nama tempat seperti 教室[きょうしつ], に langsung mengikuti nama tempatnya."
+  },
+  "mistakes": [
+    {
+      "wrong": "母[はは]は台所[だいどころ]にあります。",
+      "right": "母[はは]は台所[だいどころ]にいます。",
+      "reason": "台所[だいどころ]に sudah tepat sebagai lokasi. Pada kalimat ini, 母[はは] adalah orang yang sedang dibicarakan, sehingga predikat あります perlu diganti dengan います."
+    },
+    {
+      "wrong": "猫[ねこ]はテーブルの下[した]でいます。",
+      "right": "猫[ねこ]はテーブルの下[した]にいます。",
+      "reason": "います sudah sesuai untuk kucing. Pada kalimat ini, ganti で dengan に untuk menandai tempat kucing berada. Letakkan に setelah seluruh frasa テーブルの下[した]."
+    }
+  ]
 };

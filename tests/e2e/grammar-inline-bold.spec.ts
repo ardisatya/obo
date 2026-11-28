@@ -3,7 +3,7 @@ import {mkdtemp,rm,mkdir} from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-test('authored bold explanations preserve Kana, section navigation and read-only progress',async()=>{
+test('authored bold explanations preserve Furigana, section navigation and read-only progress',async()=>{
  const dataPath=await mkdtemp(path.join(os.tmpdir(),'obo-grammar-bold-'));
  let app:ElectronApplication|undefined;
  try{
@@ -32,11 +32,11 @@ test('authored bold explanations preserve Kana, section navigation and read-only
   const explanation=page.locator('.lesson-meaning-function');
   await expect(explanation.locator('strong.learn-inline-strong')).toHaveText(['penutup sopan','学生 sebagai topik']);
   await expect(explanation).toContainText('Tanda **belum ditutup tetap terlihat.');
-  const kana=page.getByRole('switch',{name:'Gunakan kana',exact:true});
-  await kana.check();
-  await expect.poll(async()=>(await explanation.locator('strong.learn-inline-strong').nth(1).textContent())?.replace(/\s/gu,'')).toBe('がくせいsebagaitopik');
-  await expect(explanation.locator('strong .learn-japanese')).not.toContainText(/\p{Script=Han}/u);
-  await kana.uncheck();
+  const furigana=page.getByRole('switch',{name:'Tampilkan furigana',exact:true});
+  await furigana.check();
+  await expect.poll(async()=>(await explanation.locator('strong.learn-inline-strong').nth(1).textContent())?.replace(/\s/gu,'')).toBe('学生がくせいsebagaitopik');
+  await expect(explanation.locator('strong .learn-japanese ruby rt')).toHaveText('がくせい');
+  await furigana.uncheck();
   await expect(explanation.locator('strong .learn-japanese')).toHaveText('学生');
   await mkdir('.impeccable/review',{recursive:true});
   for(const [width,height,theme]of [[1141,900,'light'],[760,620,'dark']]as const){
@@ -48,7 +48,7 @@ test('authored bold explanations preserve Kana, section navigation and read-only
    await explanation.scrollIntoViewIfNeeded();
    await expect(explanation.locator('strong.learn-inline-strong').first()).toHaveCSS('font-weight','700');
    await expect(explanation.locator('strong .learn-japanese')).toHaveCSS('font-weight','700');
-   const fonts=await explanation.evaluate(el=>({prose:getComputedStyle(el.querySelector('strong')!).fontFamily,japanese:getComputedStyle(el.querySelector('.learn-japanese')!).fontFamily}));
+   const fonts=await explanation.evaluate(el=>({prose:getComputedStyle(el.querySelector('strong')!).fontFamily,japanese:getComputedStyle(el.querySelector('strong .learn-japanese')!).fontFamily}));
    expect(fonts.prose).toContain('Plus Jakarta Sans');expect(fonts.japanese).toContain('Noto Serif JP');
    expect(await explanation.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
    await page.evaluate(()=>document.fonts.ready.then(()=>undefined));
@@ -61,6 +61,7 @@ test('authored bold explanations preserve Kana, section navigation and read-only
   await expect(page.locator('.lesson-example').first().locator('.lesson-explanation strong.learn-inline-strong')).toHaveText('bentuk sopan');
   await page.locator('[data-lesson-step="6"]').click();
   await expect(page.locator('.lesson-writing strong.learn-inline-strong')).toHaveText('dua kalimat');
+  await page.getByRole('switch',{name:/Romaji → Hiragana/}).click();
   await page.getByLabel('Kalimatmu',{exact:true}).fill('**teks saya**');
   await page.getByRole('button',{name:'Pengaturan',exact:true}).click();await page.keyboard.press('Escape');
   await expect(page.getByLabel('Kalimatmu',{exact:true})).toHaveValue('**teks saya**');

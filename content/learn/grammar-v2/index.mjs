@@ -1,3 +1,26 @@
 /** Explicit active revisions; drafts outside this list are not loaded or published. */
-export const lessonFiles = ['G007.mjs', 'G018.mjs', 'G040.mjs', 'G103.mjs', 'G115.mjs', 'G003.mjs', 'G005.mjs', 'G006.mjs', 'G014.mjs', 'G015.mjs', 'G016.mjs', 'G017.mjs', 'G021.mjs', 'G022.mjs', 'G023.mjs', 'G024.mjs', 'G026.mjs', 'G027.mjs', 'G029.mjs', 'G030.mjs', 'G031.mjs', 'G033.mjs', 'G050.mjs', 'G060.mjs', 'G107.mjs', 'G124.mjs'];
+export const lessonFiles = [
+    "G001.mjs", "G002.mjs", "G003.mjs", "G004.mjs", "G005.mjs", "G006.mjs",
+    "G007.mjs", "G008.mjs", "G009.mjs", "G010.mjs", "G011.mjs", "G012.mjs",
+    "G013.mjs", "G014.mjs", "G015.mjs", "G016.mjs", "G017.mjs", "G018.mjs",
+    "G019.mjs", "G020.mjs", "G021.mjs", "G022.mjs", "G023.mjs", "G024.mjs",
+    "G025.mjs", "G026.mjs", "G027.mjs", "G028.mjs", "G029.mjs", "G030.mjs",
+    "G031.mjs", "G032.mjs", "G033.mjs", "G034.mjs", "G035.mjs", "G036.mjs",
+    "G037.mjs", "G038.mjs", "G039.mjs", "G040.mjs", "G041.mjs", "G042.mjs",
+    "G043.mjs", "G044.mjs", "G045.mjs", "G046.mjs", "G047.mjs", "G048.mjs",
+    "G049.mjs", "G050.mjs", "G051.mjs", "G052.mjs", "G053.mjs", "G054.mjs",
+    "G055.mjs", "G056.mjs", "G057.mjs", "G058.mjs", "G059.mjs", "G060.mjs",
+    "G061.mjs", "G062.mjs", "G063.mjs", "G064.mjs", "G065.mjs", "G066.mjs",
+    "G067.mjs", "G068.mjs", "G069.mjs", "G070.mjs", "G071.mjs", "G072.mjs",
+    "G073.mjs", "G074.mjs", "G075.mjs", "G076.mjs", "G077.mjs", "G078.mjs",
+    "G079.mjs", "G080.mjs", "G081.mjs", "G082.mjs", "G083.mjs", "G084.mjs",
+    "G085.mjs", "G086.mjs", "G087.mjs", "G088.mjs", "G089.mjs", "G090.mjs",
+    "G091.mjs", "G092.mjs", "G093.mjs", "G094.mjs", "G095.mjs", "G096.mjs",
+    "G097.mjs", "G098.mjs", "G099.mjs", "G100.mjs", "G101.mjs", "G102.mjs",
+    "G103.mjs", "G104.mjs", "G105.mjs", "G106.mjs", "G107.mjs", "G108.mjs",
+    "G109.mjs", "G110.mjs", "G111.mjs", "G112.mjs", "G113.mjs", "G114.mjs",
+    "G115.mjs", "G116.mjs", "G117.mjs", "G118.mjs", "G119.mjs", "G120.mjs",
+    "G121.mjs", "G122.mjs", "G123.mjs", "G124.mjs", "G125.mjs", "G126.mjs",
+    "G127.mjs", "G128.mjs", "G129.mjs", "G130.mjs", "G131.mjs", "G132.mjs",
+]
 export const authoredFiles = ['content/learn/grammar-v2/index.mjs', ...lessonFiles.map(file => 'content/learn/grammar-v2/' + file)];

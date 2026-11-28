@@ -1,80 +1,562 @@
 export default {
-  id: 'G029',
-  title: 'Menandai teman kegiatan dengan ～と',
-  heading: 'と berarti “bersama”: “dengan siapa.”',
-  definition: 'Bahasa Indonesia memakai “dengan / bersama” untuk teman kegiatan: “Saya pergi dengan Ani.” Bahasa Jepang memakai と: orang sebelum と adalah teman yang melakukan kegiatan itu bersama pembicara. と yang sama juga dipakai untuk mendaftar kata benda (G050) — yang membedakan adalah kata yang mengikutinya.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'と (teman)', description: 'Teman kegiatan — diikuti kata kerja.', ja: '友達[ともだち]と行[い]きます。', translation: 'Saya pergi bersama teman.' },
-    { label: 'と (daftar)', description: 'Daftar kata benda — diikuti kata benda.', ja: '友達[ともだち]と先生[せんせい]です。', translation: 'Teman dan guru. (G050 — daftar, bukan teman kegiatan.)' }
-  ], note: 'Uji cepatnya: sesudah と ada kata kerja → teman kegiatan (bab ini). Sesudah と ada kata benda → daftar (G050).' },
-  particlePages: {
-    formation: { heading: 'Teman dulu, kegiatan menyusul.', pattern: 'N (orang) ＋ と ＋ Vます', rows: [
-      { use: 'Pergi bersama', ja: '友達[ともだち]と学校[がっこう]へ行[い]きます。', translation: 'Pergi ke sekolah bersama teman.' },
-      { use: 'Makan bersama', ja: '家族[かぞく]とご飯[はん]を食[た]べます。', translation: 'Makan bersama keluarga.' },
-      { use: 'Dengan 一緒[いっしょ]に', ja: '友達[ともだち]と一緒[いっしょ]に行[い]きます。', translation: 'Pergi bersama-sama dengan teman.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan memakai と untuk alat. ペンと書[か]きます salah — alat memakai で. と hanya untuk teman kegiatan (orang), bukan benda.', note: '一緒[いっしょ]に (“bersama-sama”) sering ditambahkan setelah と untuk menegaskan, tetapi と saja sudah cukup: 友達[ともだち]と行[い]きます sudah berarti “pergi bersama teman”.' },
-    examples: { heading: 'Tiga situasi bersama.',
-      sentence: { label: '1 · Kalimat tunggal — pergi bersama', ja: '毎日[まいにち]、友達[ともだち]と学校[がっこう]へ行[い]きます。', translation: 'Setiap hari, saya pergi ke sekolah bersama teman.' },
-      dialogue: { label: '2 · Dialog — bertanya dengan siapa', turns: [
-        { ja: 'A：だれと行[い]きますか。', translation: 'Kamu pergi dengan siapa?' },
-        { ja: 'B：友達[ともだち]と行[い]きます。', translation: 'Saya pergi dengan teman.' }
-      ], note: 'Bertanya teman kegiatan memakai だれと — kata tanyanya ikut membawa と, dan jawabannya mengganti だれ dengan orangnya.' },
-      reading: { label: '3 · Bacaan singkat — akhir pekan', ja: '土曜日[どようび]、友達[ともだち]と映画[えいが]を見[み]ます。日曜日[にちようび]、家族[かぞく]とご飯[はん]を食[た]べます。', translation: 'Hari Sabtu, saya menonton film bersama teman. Hari Minggu, saya makan bersama keluarga. Dua teman yang berbeda, polanya sama.' }
-    },
-    usage: { heading: 'Cara memilih dalam 4 langkah.', steps: [
-      'Tanyakan: apakah kegiatannya dilakukan bersama seseorang?',
-      'Kalau ya, taruh orang itu sebelum と.',
-      'Kata kerjanya tetap satu — kegiatannya dilakukan bersama.',
-      'Kalau yang sesudah と adalah kata benda, itu daftar (G050), bukan teman kegiatan.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '友達[ともだち]と行[い]きます。', description: 'Sesudah と ada kata kerja — teman kegiatan.' },
-      { ja: '友達[ともだち]と先生[せんせい]です。', description: 'Sesudah と ada kata benda — daftar (G050).' }
-    ], note: 'Dua kalimat itu memakai と yang sama dengan fungsi yang berbeda. Yang membedakan selalu kata sesudah と.' },
-    comparison: { heading: 'と teman vs と daftar (G050).', leftLabel: 'と (teman)', rightLabel: 'と (daftar)', rows: [
-      { aspect: 'Sesudah と', left: 'Kata kerja', right: 'Kata benda' },
-      { aspect: 'Arti', left: '“Bersama”', right: '“Dan”' },
-      { aspect: 'Contoh', left: '友達[ともだち]と行[い]きます。', right: '友達[ともだち]と先生[せんせい]です。' },
-      { aspect: 'Pertanyaan', left: 'だれと～？', right: 'だれとだれ？' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: 'ペンと書[か]きます。', right: 'ペンで書[か]きます。', reason: 'と hanya untuk teman kegiatan (orang). Alat memakai で.' },
-      { wrong: '友達[ともだち]と行[い]きます — untuk maksud “teman dan saya pergi (daftar orang)”', right: '友達[ともだち]と私[わたし]が行[い]きます。', reason: 'Kalau mau mendaftar orangnya (“teman dan saya”), keduanya disebut sebagai subjek. と saja sudah berarti “bersama teman” — jangan menambahkan daftar di belakangnya.' },
-      { wrong: '友達[ともだち]で学校[がっこう]へ行[い]きます。', right: '友達[ともだち]と学校[がっこう]へ行[い]きます。', reason: 'Teman kegiatan memakai と, bukan で. で menandai tempat atau alat.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'と menandai teman kegiatan: orang yang melakukan bersama.',
-      'Sesudah と ada kata kerja → teman; ada kata benda → daftar (G050).',
-      'Bertanya teman kegiatan: だれと～？'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan kamu pergi ke sekolah bersama teman setiap hari.' } }
+  "id": "G029",
+  "title": "Menyebut pendamping dengan ～と",
+  "heading": "と menunjukkan siapa yang ikut melakukan kegiatan.",
+  "definition": "Kamu berencana pergi ke taman. Seorang teman sudah tahu tujuanmu dan bertanya siapa yang akan ikut. Kamu mengatakan bahwa Rina akan pergi bersamamu.",
+  "meaningPage": {
+    "layout": "particles",
+    "examples": [
+      {
+        "label": "Menyebut teman yang ikut ke taman",
+        "description": "Rina adalah pendamping dalam rencana perjalananmu.",
+        "ja": "リナさんと公園[こうえん]へ行[い]きます。",
+        "translation": "Saya akan pergi ke taman bersama Rina."
+      }
+    ],
+    "note": "リナさんと menjawab “Dengan siapa kamu pergi?”."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “dengan” untuk teman kegiatan dan juga untuk alat: “pergi dengan teman”, “menulis dengan pena”. Bahasa Jepang memisahkannya: teman kegiatan → と, alat → で. Pemula Indonesia sering memakai と untuk alat karena “dengan”-nya sama.',
-  meaning: 'Bayangkan dua orang berjalan berdampingan menuju tempat yang sama. と adalah penghubung di antara mereka: 友達[ともだち]と行[い]きます — saya dan teman berjalan bersama, satu kegiatan, dua orang.\n\nKarena itu と teman selalu diikuti kata kerja. Begitu sesudah と muncul kata benda, fungsinya berubah menjadi daftar (G050): 友達[ともだち]と先生[せんせい] berarti “teman dan guru” — bukan “bersama teman, guru (melakukan sesuatu)”.\n\n一緒[いっしょ]に (“bersama-sama”) sering ditambahkan untuk menegaskan: 友達[ともだち]と一緒[いっしょ]に行[い]きます. Ia opsional — と saja sudah cukup. Jangan menganggap 一緒[いっしょ]に wajib, dan jangan menganggap と tanpa 一緒[いっしょ]に berarti “dan”.',
-  visual: { kind: 'focus', caption: 'と adalah penghubung dua orang yang berjalan berdampingan: satu kegiatan, dua pelaku.', items: [
-    { label: 'TEMAN KEGIATAN', form: '友達[ともだち]と', description: 'sesudahnya kata kerja — “bersama teman”' },
-    { label: 'DAFTAR', form: '友達[ともだち]と先生[せんせい]', description: 'sesudahnya kata benda — “teman dan guru” (G050)' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah kegiatannya dilakukan bersama seseorang?',
-    'Kalau ya, taruh orang itu sebelum と.',
-    'Periksa kata sesudah と: kata kerja berarti teman kegiatan.',
-    'Kalau kata benda, itu daftar (G050) — bukan bab ini.'
-  ], borderline: { situation: 'Kamu makan bersama keluarga. Keluargamu ikut makan, bukan hanya menemani.', choice: '家族[かぞく]とご飯[はん]を食[た]べます。', reason: 'Keluarga ikut melakukan kegiatan yang sama (makan). Selama orang itu ikut melakukan kata kerjanya, ia teman kegiatan dengan と.' } },
-  comparison: { title: 'Bersama atau dan', leftLabel: '友達[ともだち]と行[い]きます。', rightLabel: '友達[ともだち]と先生[せんせい]です。', rows: [
-    { aspect: 'Sesudah と', left: 'Kata kerja (行[い]きます).', right: 'Kata benda (先生[せんせい]).' },
-    { aspect: 'Arti', left: '“Pergi bersama teman.”', right: '“Teman dan guru.”' },
-    { aspect: 'Bab', left: 'Bab ini (G029).', right: 'G050.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan rutinitas pagimu.', ja: '毎日[まいにち]、友達[ともだち]と学校[がっこう]へ行[い]きます。', translation: 'Setiap hari, saya pergi ke sekolah bersama teman.', note: '友達[ともだち]と menandai teman yang ikut pergi.' },
-    { kind: 'dialogue', context: 'Teman menanyakan dengan siapa kamu menonton film.', ja: 'A：だれと映画[えいが]を見[み]ますか。\nB：友達[ともだち]と見[み]ます。', translation: 'A: Kamu menonton film dengan siapa?\nB: Saya menonton dengan teman.', note: 'だれと menanyakan teman kegiatan; jawabannya mengganti だれ dengan 友達[ともだち].' },
-    { kind: 'reading', context: 'Kamu menulis dua kegiatan akhir pekan dengan orang yang berbeda.', ja: '土曜日[どようび]、友達[ともだち]と映画[えいが]を見[み]ます。日曜日[にちようび]、家族[かぞく]とご飯[はん]を食[た]べます。', translation: 'Hari Sabtu, saya menonton film bersama teman. Hari Minggu, saya makan bersama keluarga.', note: 'Dua teman kegiatan yang berbeda, polanya sama.' }
+  "particlePages": {
+    "formation": {
+      "heading": "Letakkan と setelah seluruh frasa pendamping.",
+      "pattern": "[pendamping] ＋ と ＋ [tempat] ＋ へ ＋ [verba]",
+      "rows": [
+        {
+          "use": "Pergi ke taman bersama Rina",
+          "ja": "リナさんと公園[こうえん]へ行[い]きます。",
+          "translation": "Saya akan pergi ke taman bersama Rina."
+        },
+        {
+          "use": "Menyebut kebersamaan secara eksplisit",
+          "ja": "リナさんと一緒[いっしょ]に公園[こうえん]へ行[い]きます。",
+          "translation": "Saya akan pergi ke taman bersama Rina."
+        },
+        {
+          "use": "Belajar bersama Nao",
+          "ja": "ナオさんと勉強[べんきょう]します。",
+          "translation": "Saya belajar bersama Nao."
+        }
+      ],
+      "explanation": "Inti polanya adalah pendamping ＋ と ＋ predikat kegiatan. Dalam contoh perjalanan, 公園[こうえん]へ menambahkan tujuan. Susunan pada contoh adalah salah satu urutan yang wajar.",
+      "note": "Kedua kalimat tentang Rina wajar. と cukup untuk menyebut siapa yang ikut. Kamu dapat menaruh 一緒[いっしょ]に, “bersama-sama”, setelah リナさんと untuk menyatakan kebersamaan secara eksplisit."
+    },
+    "examples": {
+      "heading": "Cari siapa yang ikut dalam setiap rencana.",
+      "sentence": {
+        "label": "Menyebut teman perjalanan",
+        "ja": "エミさんと駅[えき]へ行[い]きます。",
+        "translation": "Saya akan pergi ke stasiun bersama Emi."
+      },
+      "dialogue": {
+        "label": "Menanyakan siapa yang ikut",
+        "turns": [
+          {
+            "ja": "A: 誰[だれ]と図書館[としょかん]へ行[い]きますか。",
+            "translation": "A: Kamu akan pergi ke perpustakaan bersama siapa?"
+          },
+          {
+            "ja": "B: ナオさんと一緒[いっしょ]に行[い]きます。",
+            "translation": "B: Saya akan pergi bersama Nao."
+          }
+        ],
+        "note": "A memakai 誰[だれ]と untuk menanyakan pendamping. B mengganti 誰[だれ] dengan ナオさん dan memakai 一緒[いっしょ]に untuk menyebut kebersamaan secara eksplisit."
+      },
+      "reading": {
+        "label": "Mengikuti dua kegiatan dalam satu rencana",
+        "ja": "ユキさんと学校[がっこう]へ行[い]きます。学校[がっこう]でケンさんと勉強[べんきょう]します。",
+        "translation": "Saya akan pergi ke sekolah bersama Yuki. Di sekolah, saya akan belajar bersama Ken."
+      }
+    },
+    "usage": {
+      "heading": "Pertimbangkan apakah pendamping perlu disebut.",
+      "steps": [
+        "Temukan kegiatan yang disebut, lalu tanyakan “Dengan siapa?”. Jika pendengar perlu tahu siapa yang ikut, taruh と setelah seluruh frasa yang menyebut pendamping.",
+        "Periksa apa yang sudah dipahami bersama. Jika kamu dan temanmu sudah sepakat pergi bersama dan sedang menentukan tujuan, kamu dapat langsung menyebut tempatnya."
+      ],
+      "borderlineTitle": "Saat rencana pergi bersama sudah disepakati",
+      "cases": [
+        {
+          "ja": "公園[こうえん]へ行[い]きます。",
+          "description": "Menyebut tujuan saat pendamping sudah dipahami."
+        },
+        {
+          "ja": "リナさんと公園[こうえん]へ行[い]きます。",
+          "description": "Menyebut tujuan dan pendamping kepada teman yang ingin tahu siapa yang ikut."
+        }
+      ],
+      "note": "Kalimat pertama wajar saat tujuan saja yang sedang dibicarakan. Rina tetap memahami bahwa kalian akan pergi bersama karena kalian sudah sepakat sebelumnya. Saat teman lain bertanya siapa yang ikut, リナさんと menyebut pendamping secara jelas."
+    },
+    "comparison": {
+      "heading": "Pendamping dan sarana dalam satu perjalanan.",
+      "leftLabel": "と untuk pendamping",
+      "rightLabel": "で untuk sarana perjalanan",
+      "rows": [
+        {
+          "aspect": "Frasa",
+          "left": "リナさんと",
+          "right": "バスで"
+        },
+        {
+          "aspect": "Pertanyaan yang dijawab",
+          "left": "Dengan siapa kamu pergi?",
+          "right": "Naik apa kamu pergi?"
+        },
+        {
+          "aspect": "Peran dalam 行[い]きます",
+          "left": "Rina adalah orang yang ikut pergi.",
+          "right": "Bus adalah kendaraan yang dipakai untuk pergi."
+        }
+      ],
+      "mistakesHeading": "Periksa posisi と.",
+      "mistakes": [
+        {
+          "label": "Perbaikan bentuk",
+          "kind": "form",
+          "context": "Kamu akan pergi ke stasiun bersama Emi.",
+          "wrong": "とエミさん駅[えき]へ行[い]きます。",
+          "right": "エミさんと駅[えき]へ行[い]きます。",
+          "reason": "エミさん menyebut orang yang ikut. Letakkan と langsung setelah namanya. 駅[えき]へ tetap menyebut tujuan perjalanan."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu.",
+      "intro": "Baca situasinya, lalu cocokkan orang yang ikut dengan kegiatan atau perjalanan yang disebut."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat.",
+      "points": [
+        "Pada pola kegiatan bersama, letakkan と setelah seluruh frasa yang menyebut pendamping.",
+        "Gunakan pertanyaan “Dengan siapa?” untuk mencari pendamping. Dalam perjalanan, kendaraan dan tujuan bisa disebut secara terpisah.",
+        "一緒[いっしょ]に dapat ditambahkan setelah frasa berpartikel と untuk menyebut kebersamaan secara eksplisit."
+      ],
+      "production": {
+        "heading": "Sampaikan rencana perjalananmu.",
+        "prompt": "Kamu bercerita kepada seorang teman tentang rencana besok. Kamu akan pergi ke kota bersama Mina. Tulis satu kalimat sopan yang menyebut Mina dengan と dan menyampaikan tujuan perjalananmu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "リナさんと公園[こうえん]へ行[い]きます。",
+          "translation": "Saya akan pergi ke taman bersama Rina."
+        },
+        "explanation": "リナさん adalah orang yang ikut. と mengikuti namanya dan menandainya sebagai pendamping. 公園[こうえん]へ menyebut tujuan, dan 行[い]きます menyatakan tindakan pergi dalam bentuk sopan.",
+        "conclusion": "Dalam obrolan tentang rencanamu, pendengar memahami bahwa kamu dan Rina akan pergi ke taman bersama.",
+        "note": {
+          "heading": "Cari siapa yang ikut dalam kegiatan.",
+          "body": "Mulai dari 行[い]きます, “pergi”. Untuk mencari pendamping, tanyakan “Dengan siapa kamu pergi?”. リナさんと menjawab pertanyaan itu."
+        },
+        "contrast": {
+          "heading": "Pendamping dan kendaraan",
+          "body": "Jika kalian naik bus, バスで memberi tahu sarana perjalanan. リナさんと memberi tahu siapa yang ikut."
+        }
+      },
+      "formation": {
+        "intro": "Susun kalimat sesuai rencana ke taman. と mengikuti nama pendamping, dan へ mengikuti tempat tujuan.",
+        "parts": [
+          {
+            "form": "Pendamping",
+            "label": "Orang yang ikut dalam kegiatan"
+          },
+          {
+            "form": "と",
+            "label": "Penanda pendamping"
+          },
+          {
+            "form": "Tempat",
+            "label": "Tempat yang dituju"
+          },
+          {
+            "form": "へ",
+            "label": "Penanda arah menuju tempat"
+          },
+          {
+            "form": "Verba",
+            "label": "Tindakan dalam bentuk sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "リナさん",
+            "と",
+            "公園[こうえん]",
+            "へ",
+            "行[い]きます。"
+          ],
+          "translation": "Saya akan pergi ke taman bersama Rina."
+        },
+        "rowsHeading": "Menyebut pendamping dalam perjalanan dan kegiatan lain.",
+        "headers": {
+          "type": "Situasi",
+          "example": "Kalimat",
+          "translation": "Arti"
+        },
+        "typeNote": "一緒[いっしょ]に berarti “bersama-sama”. 勉強[べんきょう]します berarti “belajar”.",
+        "questionHeading": "Menjawab pertanyaan tentang pendamping.",
+        "questionContext": "Temanmu sudah tahu kamu akan pergi ke taman. Ia ingin tahu siapa yang akan ikut.",
+        "turns": [
+          {
+            "label": "Pertanyaan",
+            "ja": "誰[だれ]と公園[こうえん]へ行[い]きますか。",
+            "translation": "Kamu akan pergi ke taman bersama siapa?"
+          },
+          {
+            "label": "Jawaban",
+            "ja": "リナさんと行[い]きます。",
+            "translation": "Saya akan pergi bersama Rina."
+          }
+        ],
+        "answerNote": "Pertanyaan sudah menyebut taman. Jawaban cukup menyebut リナさんと dan tindakan pergi.",
+        "noteHeading": "Kapan memakai 一緒[いっしょ]に?"
+      },
+      "examples": {
+        "intro": "Perhatikan cara pendamping disebut dalam kalimat tunggal, jawaban, dan catatan dua kegiatan.",
+        "sentenceContext": "Emi akan mengantarmu ke stasiun. Saat seorang teman bertanya siapa yang akan ikut, kamu memberi tahu rencanamu. 駅[えき] berarti “stasiun”.",
+        "dialogueContext": "A dan B baru selesai mengikuti kelas. A sudah tahu B akan pergi ke perpustakaan dan ingin tahu siapa yang akan ikut. 図書館[としょかん] berarti “perpustakaan”.",
+        "readingContext": "Seorang murid menulis rencana hariannya. Yuki akan berangkat bersamanya ke sekolah. Di sekolah, murid itu punya janji belajar dengan Ken.",
+        "sentenceNote": "エミさんと menyebut orang yang ikut dalam perjalanan. 駅[えき]へ memberi tahu ke mana kamu dan Emi akan pergi.",
+        "readingNote": "ユキさんと menerangkan 行[い]きます, sehingga Yuki ikut pergi ke sekolah. ケンさんと menerangkan 勉強[べんきょう]します, sehingga Ken ikut belajar."
+      },
+      "usage": {
+        "intro": "Sesuaikan informasi tentang pendamping dengan pertanyaan yang diajukan.",
+        "titles": [
+          "Siapa yang ikut?",
+          "Apa yang sudah diketahui pendengar?"
+        ],
+        "examplesHeading": "Dua cara menyampaikan rencana ke taman.",
+        "context": "Kamu dan Rina sudah sepakat akan pergi bersama. Saat menentukan tujuan dengan Rina, kamu menyebut taman. Nanti, seorang teman lain ingin tahu siapa yang akan ikut.",
+        "examples": [
+          {
+            "label": "Tujuan saat pendamping sudah dipahami",
+            "ja": "公園[こうえん]へ行[い]きます。",
+            "translation": "Saya akan pergi ke taman."
+          },
+          {
+            "label": "Tujuan dan pendamping disebut",
+            "ja": "リナさんと公園[こうえん]へ行[い]きます。",
+            "translation": "Saya akan pergi ke taman bersama Rina."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kamu dan Rina akan naik bus ke taman. Dalam kalimat ini, kedua frasa memberi informasi tentang tindakan pergi. 公園[こうえん]へ menyebut tempat tujuan.",
+        "context": "リナさんとバスで公園[こうえん]へ行[い]きます。 “Saya akan pergi ke taman bersama Rina naik bus.”"
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G029-Q4",
+            "heading": "Memilih penanda pendamping dalam dialog"
+          },
+          {
+            "questionId": "G029-Q5",
+            "heading": "Membedakan pergi sendiri dan bersama orang lain"
+          },
+          {
+            "questionId": "G029-Q6",
+            "heading": "Susun kalimat bersama pendamping dengan ★"
+          },
+          {
+            "questionId": "G029-Q7",
+            "heading": "Tulis rencana pergi ke perpustakaan"
+          },
+          {
+            "questionId": "G029-Q8",
+            "heading": "Jawab pertanyaan tentang teman perjalanan"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "リナさんと公園[こうえん]へ行[い]きます。",
+          "translation": "Saya akan pergi ke taman bersama Rina."
+        },
+        "given": [
+          {
+            "ja": "ミナさん",
+            "translation": "Mina"
+          },
+          {
+            "ja": "町[まち]",
+            "translation": "kota"
+          },
+          {
+            "ja": "行[い]きます",
+            "translation": "pergi"
+          }
+        ],
+        "rubric": [
+          "Kalimat menyebut Mina sebagai pendamping dan meletakkan と setelah namanya.",
+          "Kalimat menyebut kota sebagai tujuan dan menggunakan verba pergi dalam bentuk sopan.",
+          "Bentuk dengan atau tanpa 一緒[いっしょ]に sesuai selama Mina tetap disebut sebagai pendamping."
+        ],
+        "writingHint": "Tulis satu kalimat tentang rencana perjalanan."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam “bersama Rina”, kata “bersama” muncul sebelum nama. Pada contoh Jepang ini, と mengikuti nama, seperti pada リナさんと. Jika menyebut kendaraan, バスで diterjemahkan “naik bus”.",
+  "meaning": "Kamu berencana pergi ke taman. Seorang teman sudah tahu tujuanmu dan bertanya siapa yang akan ikut. Kamu mengatakan bahwa Rina akan pergi bersamamu.\n\nリナさん adalah orang yang ikut. と mengikuti namanya dan menandainya sebagai pendamping. 公園[こうえん]へ menyebut tujuan, dan 行[い]きます menyatakan tindakan pergi dalam bentuk sopan. Dalam obrolan tentang rencanamu, pendengar memahami bahwa kamu dan Rina akan pergi ke taman bersama.",
+  "visual": {
+    "kind": "focus",
+    "caption": "Pendamping, tujuan, dan tindakan dalam satu rencana.",
+    "items": [
+      {
+        "label": "Pendamping",
+        "form": "リナさん",
+        "description": "Rina, orang yang ikut pergi."
+      },
+      {
+        "label": "Penanda pendamping",
+        "form": "と",
+        "description": "Menghubungkan Rina dengan kegiatan yang dilakukan bersama."
+      },
+      {
+        "label": "Tujuan",
+        "form": "公園[こうえん]へ",
+        "description": "Ke taman."
+      },
+      {
+        "label": "Tindakan",
+        "form": "行[い]きます。",
+        "description": "Pergi, dalam bentuk sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Temukan kegiatan yang disebut, lalu tanyakan “Dengan siapa?”. Jika pendengar perlu tahu siapa yang ikut, taruh と setelah seluruh frasa yang menyebut pendamping.",
+      "Periksa apa yang sudah dipahami bersama. Jika kamu dan temanmu sudah sepakat pergi bersama dan sedang menentukan tujuan, kamu dapat langsung menyebut tempatnya."
+    ],
+    "borderline": {
+      "situation": "Kamu dan Rina sudah sepakat akan pergi bersama. Saat menentukan tujuan dengan Rina, kamu menyebut taman. Nanti, seorang teman lain ingin tahu siapa yang akan ikut.",
+      "choice": "公園[こうえん]へ行[い]きます。",
+      "reason": "Kalimat pertama wajar saat tujuan saja yang sedang dibicarakan. Rina tetap memahami bahwa kalian akan pergi bersama karena kalian sudah sepakat sebelumnya. Saat teman lain bertanya siapa yang ikut, リナさんと menyebut pendamping secara jelas."
+    }
+  },
+  "comparison": {
+    "title": "Pendamping dan sarana dalam satu perjalanan.",
+    "leftLabel": "と untuk pendamping",
+    "rightLabel": "で untuk sarana perjalanan",
+    "rows": [
+      {
+        "aspect": "Frasa",
+        "left": "リナさんと",
+        "right": "バスで"
+      },
+      {
+        "aspect": "Pertanyaan yang dijawab",
+        "left": "Dengan siapa kamu pergi?",
+        "right": "Naik apa kamu pergi?"
+      },
+      {
+        "aspect": "Peran dalam 行[い]きます",
+        "left": "Rina adalah orang yang ikut pergi.",
+        "right": "Bus adalah kendaraan yang dipakai untuk pergi."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Emi akan mengantarmu ke stasiun. Saat seorang teman bertanya siapa yang akan ikut, kamu memberi tahu rencanamu. 駅[えき] berarti “stasiun”.",
+      "ja": "エミさんと駅[えき]へ行[い]きます。",
+      "translation": "Saya akan pergi ke stasiun bersama Emi.",
+      "note": "エミさんと menyebut orang yang ikut dalam perjalanan. 駅[えき]へ memberi tahu ke mana kamu dan Emi akan pergi."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B baru selesai mengikuti kelas. A sudah tahu B akan pergi ke perpustakaan dan ingin tahu siapa yang akan ikut. 図書館[としょかん] berarti “perpustakaan”.",
+      "ja": "A: 誰[だれ]と図書館[としょかん]へ行[い]きますか。\nB: ナオさんと一緒[いっしょ]に行[い]きます。",
+      "translation": "A: Kamu akan pergi ke perpustakaan bersama siapa?\nB: Saya akan pergi bersama Nao.",
+      "note": "A memakai 誰[だれ]と untuk menanyakan pendamping. B mengganti 誰[だれ] dengan ナオさん dan memakai 一緒[いっしょ]に untuk menyebut kebersamaan secara eksplisit."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang murid menulis rencana hariannya. Yuki akan berangkat bersamanya ke sekolah. Di sekolah, murid itu punya janji belajar dengan Ken.",
+      "ja": "ユキさんと学校[がっこう]へ行[い]きます。学校[がっこう]でケンさんと勉強[べんきょう]します。",
+      "translation": "Saya akan pergi ke sekolah bersama Yuki. Di sekolah, saya akan belajar bersama Ken.",
+      "note": "ユキさんと menerangkan 行[い]きます, sehingga Yuki ikut pergi ke sekolah. ケンさんと menerangkan 勉強[べんきょう]します, sehingga Ken ikut belajar."
+    }
   ],
-  production: { prompt: 'Katakan kamu pergi ke sekolah bersama teman setiap hari.', given: ['毎日[まいにち] — setiap hari', '友達[ともだち] — teman', '学校[がっこう]へ行[い]きます — pergi ke sekolah'], rubric: ['Teman kegiatan memakai と.', 'Tujuan pergi memakai へ (G026).', '毎日[まいにち] berada di awal sebagai keterangan waktu.'], sample: '毎日[まいにち]、友達[ともだち]と学校[がっこう]へ行[い]きます。', translation: 'Setiap hari, saya pergi ke sekolah bersama teman.', note: 'Jangan memakai で untuk teman — で menandai tempat atau alat.' },
-  questions: [
-    { prompt: 'Kamu pergi ke sekolah bersama teman. Lengkapi kalimatmu.', stem: '友達[ともだち]＿＿学校[がっこう]へ行[い]きます。', options: ['で', 'と', 'を', 'に'], answer: 1, feedback: ['で menandai tempat atau alat, bukan teman kegiatan.', 'Tepat. と menandai teman yang ikut pergi.', 'を menandai objek; teman bukan objek.', 'に menandai tujuan atau penerima, bukan teman kegiatan.'] },
-    { prompt: 'Apa perbedaan utama kedua kalimat berikut?', stem: '友達[ともだち]と行[い]きます。／ 友達[ともだち]と先生[せんせい]です。', options: ['Kalimat pertama salah tata bahasa.', 'Kalimat pertama “bersama teman”, kalimat kedua “teman dan guru”.', 'Kalimat kedua berarti pergi bersama guru.', 'Kedua kalimat berarti hal yang sama.'], answer: 1, feedback: ['Kalimat pertama gramatikal.', 'Tepat. Sesudah と ada kata kerja → teman; ada kata benda → daftar (G050).', 'Kalimat kedua tidak punya kata kerja pergi.', 'Fungsi と-nya berbeda.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: 'ペンと書[か]きます。', options: ['ペンで書[か]きます。', 'ペンと書[か]きません。', 'ペンに書[か]きます。', 'ペンを書[か]きます。'], answer: 0, feedback: ['Tepat. Alat menulis memakai で, bukan と.', 'Kalimat ini tetap memakai と untuk alat — salahnya tidak diperbaiki.', 'に tidak menandai alat.', 'Kalimat ini berarti “menulis pena” — penanya menjadi objek, bukan alat.'] },
-    { prompt: 'Lihat gambar: Ani makan bersama keluarganya. Pilih kalimat yang sesuai.', stem: '', options: ['アニさんは家族[かぞく]でご飯[はん]を食[た]べます。', 'アニさんは家族[かぞく]とご飯[はん]を食[た]べます。', 'アニさんは家族[かぞく]にご飯[はん]を食[た]べます。', 'アニさんは家族[かぞく]を食[た]べます。'], answer: 1, feedback: ['で menandai tempat atau alat, bukan teman makan.', 'Tepat. と menandai keluarga sebagai teman kegiatan.', 'に menandai penerima atau tujuan, bukan teman kegiatan.', 'Kalimat ini berarti “memakan keluarga” — salah fatal.'] }
+  "production": {
+    "prompt": "Kamu bercerita kepada seorang teman tentang rencana besok. Kamu akan pergi ke kota bersama Mina. Tulis satu kalimat sopan yang menyebut Mina dengan と dan menyampaikan tujuan perjalananmu.",
+    "given": [
+      "ミナさん — Mina",
+      "町[まち] — kota",
+      "行[い]きます — pergi"
+    ],
+    "rubric": [
+      "Kalimat menyebut Mina sebagai pendamping dan meletakkan と setelah namanya.",
+      "Kalimat menyebut kota sebagai tujuan dan menggunakan verba pergi dalam bentuk sopan.",
+      "Bentuk dengan atau tanpa 一緒[いっしょ]に sesuai selama Mina tetap disebut sebagai pendamping."
+    ],
+    "sample": "ミナさんと町[まち]へ行[い]きます。",
+    "translation": "Saya akan pergi ke kota bersama Mina.",
+    "note": "ミナさんと menunjukkan siapa yang ikut. 町[まち]へ menunjukkan tujuan dari 行[い]きます. Kamu juga bisa menggunakan ミナさんと一緒[いっしょ]に町[まち]へ行[い]きます。"
+  },
+  "questions": [
+    {
+      "skill": "context",
+      "prompt": "Baca percakapan tentang rencana makan siang berikut dan pilih partikel yang tepat.",
+      "stem": "A：きょうの昼[ひる]、だれ＿＿レストランへ行[い]きますか。\nB：田中[たなか]さん＿＿行[い]きます。",
+      "options": [
+        "で",
+        "へ",
+        "と",
+        "から"
+      ],
+      "answer": 2,
+      "feedback": [
+        "で menandai sarana transportasi atau tempat kegiatan, bukan orang yang ikut bersama.",
+        "へ menandai tujuan perjalanan, bukan teman yang ikut makan bersama.",
+        "Tepat. だれと menanyakan teman perjalanan dan dijawab dengan 田中[たなか]さんと.",
+        "から menandai titik awal, bukan pendamping perjalanan."
+      ]
+    },
+    {
+      "skill": "nuance",
+      "prompt": "Kamu berencana pergi ke bioskop sendirian (tidak bersama siapa pun). Pilih jawaban yang tepat.",
+      "stem": "A：あした、だれと映画[えいが]を見[み]に行[い]きますか。\nB：＿＿行[い]きます。",
+      "options": [
+        "ひとりと",
+        "ひとりで",
+        "だれと",
+        "ひとりに"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Untuk menyatakan “sendirian”, tidak memakai と; bentuk yang tepat adalah ひとりで.",
+        "Tepat. ひとりで berarti “sendirian”, berbeda dengan orang + と yang dipakai ketika ada pendamping.",
+        "だれと adalah kata tanya “dengan siapa?”, bukan jawaban “sendirian”.",
+        "ひとりに tidak dipakai untuk menyatakan pergi sendirian."
+      ]
+    },
+    {
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat tentang pergi berbelanja bersama keluarga.",
+      "stem": "",
+      "starOrder": {
+        "before": "土曜日[どようび]、",
+        "after": "行[い]きます。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "バスで",
+        "家族[かぞく]",
+        "デパートへ",
+        "と"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. Urutannya 土曜日[どようび]、家族[かぞく]とバスでデパートへ行[い]きます。",
+        "家族[かぞく] berada di slot pertama tepat sebelum と.",
+        "デパートへ adalah tujuan perjalanan di slot terakhir sebelum 行[い]きます.",
+        "と langsung mengikuti 家族[かぞく] pada slot kedua."
+      ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat rencana besok berdasarkan situasi yang diberikan.",
+      "stem": "",
+      "explanation": "Gabungkan pendamping + と + tujuan + 行[い]きます: 妹[いもうと]と図書館[としょかん]へ行[い]きます.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あした、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pergi ke perpustakaan (図書館[としょかん]) bersama adik perempuan (妹[いもうと])"
+        ],
+        "accepted": [
+          [
+            "妹[いもうと]と図書館[としょかん]へ行[い]きます"
+          ],
+          [
+            "妹[いもうと]と図書館[としょかん]に行[い]きます"
+          ],
+          [
+            "妹[いもうと]と一緒[いっしょ]に図書館[としょかん]へ行[い]きます"
+          ],
+          [
+            "妹[いもうと]と一緒[いっしょ]に図書館[としょかん]に行[い]きます"
+          ]
+        ],
+        "sample": "あした、妹[いもうと]と図書館[としょかん]へ行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "妹[いもうと]で図書館[としょかん]へ行[い]きます",
+              "妹[いもうと]に図書館[としょかん]へ行[い]きます"
+            ],
+            "feedback": "Pendamping perjalanan ditandai dengan partikel と, bukan で atau に: 妹[いもうと]と図書館[としょかん]へ行[い]きます."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan rekanmu mengenai teman perjalananmu ke Tokyo.",
+      "stem": "",
+      "explanation": "Sebut orang + と + 行[い]きます: 友[とも]だちと行[い]きます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "来週[らいしゅう]、だれと東京[とうきょう]へ行[い]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "bersama teman (友[とも]だち)"
+        ],
+        "accepted": [
+          [
+            "友[とも]だちと行[い]きます"
+          ],
+          [
+            "友達[ともだち]と行[い]きます"
+          ],
+          [
+            "友[とも]だちと一緒[いっしょ]に行[い]きます"
+          ],
+          [
+            "友達[ともだち]と一緒[いっしょ]に行[い]きます"
+          ]
+        ],
+        "sample": "友[とも]だちと行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "友[とも]だちで行[い]きます",
+              "友達[ともだち]で行[い]きます"
+            ],
+            "feedback": "Gunakan と untuk orang yang menemani perjalanan, bukan で: 友[とも]だちと行[い]きます."
+          }
+        ]
+      }
+    }
   ],
-  summary: ['と menandai teman kegiatan: orang yang melakukan bersama.', 'Sesudah と ada kata kerja → teman; ada kata benda → daftar (G050).', 'Bertanya teman kegiatan: だれと～？']
+  "summary": [
+    "Pada pola kegiatan bersama, letakkan と setelah seluruh frasa yang menyebut pendamping.",
+    "Gunakan pertanyaan “Dengan siapa?” untuk mencari pendamping. Dalam perjalanan, kendaraan dan tujuan bisa disebut secara terpisah.",
+    "一緒[いっしょ]に dapat ditambahkan setelah frasa berpartikel と untuk menyebut kebersamaan secara eksplisit."
+  ]
 };

@@ -1,121 +1,589 @@
 export default {
-  id: 'G101',
-  title: 'Belum selesai dengan まだVていません',
-  heading: '“Belum...” — pekerjaan yang masih menunggu.',
-  definition: 'まだ + Vていません berarti “belum (melakukan)”: kegiatan itu seharusnya atau rencananya dilakukan, tetapi sampai sekarang belum selesai. まだ menambahkan nuansa “belum” pada negatif ている biasa (G099).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'まだ', label: 'BELUM', note: '“masih belum” — menambahkan nuansa belum' },
-      { form: 'して', label: 'BENTUK TE', note: 'します → して' },
-      { form: 'いません', label: 'NEGATIF ている', note: 'belum selesai sampai sekarang' }
-    ],
-    caption: 'まだ宿題[しゅくだい]をしていません。 — “Saya belum mengerjakan PR.”',
-    example: { ja: 'まだご飯[はん]を食[た]べていません。', translation: 'Saya belum makan. Makan itu rencananya dilakukan, tetapi belum terjadi.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'まだ di depan, ていません di belakang.', pattern: 'まだ ＋ V-te ＋ いません',
-      groups: [
-        { group: 'V1 (godan)', verb: '読[よ]みます', stem: '読[よ]んで', result: 'まだ読[よ]んでいません' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べて', result: 'まだ食[た]べていません' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'して / 来[き]て', result: 'まだしていません / まだ来[き]ていません' }
-      ],
-      variants: [
-        { use: 'Jawaban singkat', ja: 'A：もう宿題[しゅくだい]をしましたか。B：いいえ、まだです。', translation: 'A: Apakah kamu sudah mengerjakan PR? B: Belum.' },
-        { use: 'Pasangan もう (G102)', ja: 'もう宿題[しゅくだい]をしました。', translation: 'Saya sudah mengerjakan PR.' },
-        { use: 'Tanya', ja: 'まだご飯[はん]を食[た]べていませんか。', translation: 'Apakah kamu belum makan?' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai まだ dengan ません biasa untuk “belum selesai”. まだ宿題[しゅくだい]をしません terdengar seperti “saya belum akan mengerjakan PR” — maksudnya beda. “Belum selesai” selalu まだ〜ていません. Dan jangan memakai まだ untuk hal yang memang tidak direncanakan: まだテレビを見[み]ていません aneh kalau memang tidak ada rencana menonton.'
-    },
-    examples: {
-      heading: 'Tiga situasi “belum”.',
-      sentence: { label: '1 · Kalimat tunggal — PR belum dikerjakan', ja: 'まだ宿題[しゅくだい]をしていません。', translation: 'Saya belum mengerjakan PR.' },
-      dialogue: {
-        label: '2 · Dialog — ditanya sudah atau belum',
-        turns: [
-          { ja: 'A：もう昼[ひる]ご飯[はん]を食[た]べましたか。', translation: 'Apakah kamu sudah makan siang?' },
-          { ja: 'B：いいえ、まだ食[た]べていません。', translation: 'Belum, saya belum makan.' }
-        ],
-        note: 'Pasangan tetapnya: もう〜ました (sudah) vs まだ〜ていません (belum). Pertanyaan memakai もう, jawaban negatif memakai まだ.'
+  "goal": "Menyatakan dengan まだ〜ていません bahwa sampai saat yang dibicarakan suatu tindakan belum terjadi atau suatu tahap belum tercapai.",
+  "id": "G101",
+  "title": "まだ + V bentuk て + いません",
+  "heading": "Memberi kabar bahwa sesuatu belum terjadi",
+  "definition": "Seorang teman baru tiba di lapangan dan bertanya apakah pertandingan sudah dimulai. Kamu melihat para pemain masih bersiap, lalu memberi kabar.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "試合[しあい]は",
+        "label": "Pertandingan yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — pagi yang sibuk', ja: '今[いま]、朝[あさ]8時[じ]です。私[わたし]はまだ朝[あさ]ご飯[はん]を食[た]べていません。まだ歯[は]を磨[みが]いていません。でも、もう起[お]きました。', translation: 'Sekarang jam 8 pagi. Saya belum sarapan. Saya belum menggosok gigi. Tetapi saya sudah bangun. Dua “belum”, satu “sudah”.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah kegiatan itu direncanakan atau seharusnya sudah dilakukan?',
-        'Apakah kegiatan itu belum selesai sampai sekarang?',
-        'Taruh まだ di depan, ubah kata kerja ke bentuk te, tambah いません.',
-        'Periksa: kalau memang tidak ada rencana melakukannya sama sekali, pakai ていません biasa (G099) — tanpa まだ.'
-      ],
-      borderlineTitle: 'Kasus batas: belum vs tidak sedang',
-      borderline: 'まだ宿題[しゅくだい]をしていません (belum mengerjakan PR) vs 宿題[しゅくだい]をしていません (tidak sedang mengerjakan PR). Yang pertama menegaskan PR itu ada dan menunggu dikerjakan; yang kedua hanya menyangkal kegiatan saat ini — mungkin PR sudah selesai, mungkin memang tidak ada PR. Kata まだ yang membawa nuansa “menunggu”.'
-    },
-    comparison: {
-      heading: 'まだ〜ていません vs 〜ていません — belum vs tidak sedang.', leftLabel: 'まだ宿題[しゅくだい]をしていません。', rightLabel: '宿題[しゅくだい]をしていません。',
-      rows: [
-        { aspect: 'Makna', left: 'Belum — ada rencana, belum selesai', right: 'Tidak sedang — hanya menyangkal saat ini' },
-        { aspect: 'Harapan', left: 'Akan / seharusnya dilakukan', right: 'Tidak ada harapan khusus' },
-        { aspect: 'Jawaban untuk もう〜ましたか', left: 'いいえ、まだ〜ていません。', right: 'Kurang cocok — tidak menjawab “sudah atau belum”' }
-      ],
-      note: 'Pasangan positifnya adalah もう〜ました (G102): もう宿題[しゅくだい]をしました — “sudah mengerjakan PR”. もう dan まだ adalah pasangan tetap: sudah vs belum.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: 'まだ宿題[しゅくだい]をしません。', right: 'まだ宿題[しゅくだい]をしていません。', reason: '“Belum selesai” memakai まだ〜ていません, bukan まだ〜ません.' },
-        { wrong: '宿題[しゅくだい]をしていません（jawaban untuk “もう宿題[しゅくだい]をしましたか”）。', right: 'まだ宿題[しゅくだい]をしていません。', reason: 'Pertanyaan “sudah atau belum” dijawab dengan まだ — tanpa まだ, jawabannya tidak lengkap.' },
-        { wrong: 'まだテレビを見[み]ていません（padahal memang tidak berencana menonton）。', right: 'テレビを見[み]ていません。', reason: 'まだ hanya untuk hal yang direncanakan atau diharapkan — kalau memang tidak ada rencana, pakai ていません biasa (G099).' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'まだ〜ていません = belum selesai: まだ ＋ bentuk te ＋ いません.',
-        'まだ menandai ada rencana atau harapan — kegiatan itu menunggu dilakukan.',
-        'Pasangannya: もう〜ました (sudah, G102). Lawan bicaranya: ていません biasa (G099).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa kamu belum makan siang.' }
+      {
+        "form": "まだ",
+        "label": "Penanda “belum” pada kalimat ini"
+      },
+      {
+        "form": "始[はじ]まっていません",
+        "label": "Predikat yang melaporkan status mulai"
+      }
+    ],
+    "caption": "Topik · Penanda “belum” · Status tahap mulai",
+    "example": {
+      "ja": "試合[しあい]はまだ始[はじ]まっていません。",
+      "translation": "Pertandingannya belum dimulai."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai satu kata “belum” untuk semuanya: “Saya belum makan.” Bahasa Jepang membedakan: まだ〜ていません untuk “belum selesai” (ada rencana), sedangkan ていません saja hanya “tidak sedang”. Kata まだ tidak boleh dihilangkan kalau maksudnya “belum”.',
-  meaning: 'まだ〜ていません menyatakan suatu kegiatan yang seharusnya atau rencananya sudah dilakukan, tetapi sampai sekarang belum selesai. まだ宿題[しゅくだい]をしていません berarti “saya belum mengerjakan PR” — PR itu ada, menunggu, dan belum dikerjakan.\n\nPola ini adalah negatif ている (G099) yang ditambah まだ. Tanpa まだ, 宿題[しゅくだい]をしていません hanya berarti “tidak sedang mengerjakan PR” — mungkin PR sudah selesai, mungkin memang tidak ada PR. Kata まだ yang menambahkan nuansa “belum”: ada harapan bahwa kegiatan itu akan dilakukan.\n\nPasangan tetap pola ini adalah もう〜ました (G102). Pertanyaan もう宿題[しゅくだい]をしましたか (“sudah mengerjakan PR?”) dijawab ya dengan もうしました, dan dijawab belum dengan いいえ、まだしていません. Jawaban singkatnya cukup まだです — “belum”.',
-  visual: { kind: 'formation', caption: 'まだ di depan, ていません di belakang — “belum” membungkus keduanya.', items: [
-    { label: 'BELUM', form: 'まだ', description: 'menandai ada rencana yang menunggu' },
-    { label: 'BENTUK TE', form: '食[た]べて', description: 'dari 食[た]べます' },
-    { label: 'BELUM SELESAI', form: 'まだ食[た]べていません', description: 'belum makan sampai sekarang' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah kegiatan ini direncanakan atau seharusnya dilakukan?',
-    'Apakah kegiatan itu belum selesai sampai sekarang?',
-    'Taruh まだ di depan, bentuk te + いません di belakang.',
-    'Periksa: kalau tidak ada rencana sama sekali, buang まだ (G099).'
-  ], borderline: { situation: 'Ibu bertanya apakah kamu sudah makan siang. Kamu belum makan, tetapi akan makan sebentar lagi.', choice: 'まだ食[た]べていません。', reason: 'Makan siang itu direncanakan dan belum terjadi — まだ〜ていません. 食[た]べていません saja tidak menyampaikan “belum”.' } },
-  comparison: { title: 'Belum vs tidak sedang', leftLabel: 'まだ宿題[しゅくだい]をしていません。', rightLabel: '宿題[しゅくだい]をしていません。', rows: [
-    { aspect: 'Isi utama', left: 'Belum mengerjakan PR.', right: 'Tidak sedang mengerjakan PR.' },
-    { aspect: 'Harapan', left: 'PR menunggu dikerjakan.', right: 'Tidak ada harapan khusus.' },
-    { aspect: 'Kata kunci', left: 'まだ.', right: 'Tanpa まだ.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Ibu bertanya apakah kamu sudah sarapan. Kamu belum sarapan.', ja: 'まだ朝[あさ]ご飯[はん]を食[た]べていません。', translation: 'Saya belum sarapan.', note: 'まだ〜ていません: sarapan direncanakan tetapi belum terjadi.' },
-    { kind: 'dialogue', context: 'Teman bertanya apakah kamu sudah mengerjakan PR.', ja: 'A：もう宿題[しゅくだい]をしましたか。\nB：いいえ、まだしていません。', translation: 'A: Apakah kamu sudah mengerjakan PR?\nB: Belum, saya belum mengerjakannya.', note: 'Pertanyaan memakai もう〜ました; jawaban negatif memakai まだ〜ていません.' },
-    { kind: 'reading', context: 'Kamu menulis apa saja yang belum kamu lakukan pagi ini.', ja: '私[わたし]はまだ歯[は]を磨[みが]いていません。まだ顔[かお]を洗[あら]っていません。でも、もう起[お]きました。', translation: 'Saya belum menggosok gigi. Saya belum mencuci muka. Tetapi saya sudah bangun.', note: 'Dua “belum” (まだ〜ていません) dan satu “sudah” (もう〜ました) dalam satu bacaan.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Rangkai bentuk て dengan いません",
+      "pattern": "まだ + V bentuk て + いません",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "始[はじ]まる",
+          "stem": "始[はじ]まって",
+          "result": "まだ始[はじ]まっていません"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "読[よ]む",
+          "stem": "読[よ]んで",
+          "result": "まだ読[よ]んでいません"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べて",
+          "result": "まだ食[た]べていません"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "見[み]る",
+          "stem": "見[み]て",
+          "result": "まだ見[み]ていません"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "して",
+          "result": "まだしていません"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[き]て",
+          "result": "まだ来[き]ていません"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Belum berlatih · Seorang anggota klub bertanya apakah kamu sudah berlatih hari ini. 練習[れんしゅう] berarti “latihan”.",
+          "ja": "練習[れんしゅう]はまだしていません。",
+          "translation": "Saya belum berlatih."
+        },
+        {
+          "use": "Belum selesai · Musik masih terdengar dan konser masih berlangsung. コンサート berarti “konser”, dan 終[お]わる berarti “selesai” atau “berakhir”.",
+          "ja": "コンサートはまだ終[お]わっていません。",
+          "translation": "Konsernya belum selesai."
+        }
+      ],
+      "note": "Bentuk て bisa berakhir dengan て atau で. Pada 読[よ]んで, pertahankan で saat menambahkan いません. Untuk meninjau caranya, lihat kembali pelajaran bentuk て dan bentuk sopan Vていません."
+    },
+    "examples": {
+      "heading": "Mengecek kabar dalam tiga situasi",
+      "sentence": {
+        "label": "Menunggu teman di tempat janjian",
+        "ja": "ユイさんはまだ着[つ]いていません。",
+        "translation": "Yui belum tiba."
+      },
+      "dialogue": {
+        "label": "Mengecek pengiriman surel",
+        "turns": [
+          {
+            "ja": "A: メールはもう送[おく]りましたか。",
+            "translation": "A: Surelnya sudah kamu kirim?"
+          },
+          {
+            "ja": "B: いいえ、まだ送[おく]っていません。",
+            "translation": "B: Belum saya kirim."
+          }
+        ],
+        "note": "B menyebut pengiriman dengan 送[おく]っていません. B juga bisa menjawab まだです (“Belum”) karena pertanyaan A sudah menyebut tindakan dan surel yang dimaksud."
+      },
+      "reading": {
+        "label": "Kabar dari lapangan latihan",
+        "ja": "クラブのメンバーは今[いま]、練習[れんしゅう]しています。\n練習[れんしゅう]はまだ終[お]わっていません。",
+        "translation": "Anggota klub sedang berlatih.\nLatihannya belum selesai."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan tahap yang ditanyakan",
+      "steps": [
+        "Cari peristiwa atau tindakan yang sedang dicek, misalnya pengiriman surel atau latihan klub.",
+        "Pilih verba yang sesuai. 始[はじ]まる menunjuk tahap mulai, 着[つ]く tahap tiba, dan 終[お]わる tahap selesai.",
+        "Jika tahap itu belum tercapai, pakai まだ bersama predikat Vていません untuk melaporkan statusnya.",
+        "Bentuk verba terlebih dahulu, tambahkan いません, lalu letakkan まだ sebelum predikat."
+      ],
+      "borderlineTitle": "Saat kegiatan sudah berjalan",
+      "borderline": "Tim sudah di lapangan dan masih berlatih. Seorang teman bertanya apakah latihannya sudah selesai.\n\n練習[れんしゅう]はまだ終[お]わっていません。 — Latihannya belum selesai.\n\n終[お]わる mengecek titik akhir. Karena tim terlihat masih berlatih, kamu tahu latihan sudah dimulai. Untuk mengatakan “belum mulai”, tahap yang perlu disebut adalah 始[はじ]まる."
+    },
+    "comparison": {
+      "heading": "Mengecek tahap mulai dalam dua situasi",
+      "leftLabel": "まだ + Vていません",
+      "rightLabel": "もう + Vました",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "試合[しあい]はまだ始[はじ]まっていません。",
+          "right": "試合[しあい]はもう始[はじ]まりました。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Pertandingannya belum dimulai.",
+          "right": "Pertandingannya sudah dimulai."
+        },
+        {
+          "aspect": "Status tahap mulai",
+          "left": "Peluit pertama belum berbunyi. Pertandingan belum mulai.",
+          "right": "Peluit pertama sudah berbunyi dan pertandingan telah mulai."
+        },
+        {
+          "aspect": "Bentuk verba",
+          "left": "始[はじ]まって + いません, didahului まだ.",
+          "right": "始[はじ]まりました, bentuk sopan lampau, didahului もう."
+        }
+      ],
+      "note": "Kedua kalimat mengecek tahap yang sama, yaitu saat pertandingan dimulai. まだ menyertai status “belum” pada contoh pertama, dan もう menyertai status “sudah” pada contoh kedua.",
+      "mistakesHeading": "Periksa bentuk て dan akhir predikat",
+      "mistakes": [
+        {
+          "wrong": "まだ読[よ]んていません",
+          "right": "まだ読[よ]んでいません",
+          "reason": "Bentuk て dari 読[よ]む adalah 読[よ]んで. Bentuk 読[よ]んて keliru. Pertahankan で saat menyambungkan いません."
+        },
+        {
+          "wrong": "まだ見[み]ていませんです",
+          "right": "まだ見[み]ていません",
+          "reason": "見[み]ていません sudah merupakan predikat sopan yang lengkap. Penambahan です setelah いません keliru pada bentuk standar ini."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya, lalu cari tahap yang sedang dicek. Perhatikan juga bentuk verba yang membawa informasi itu."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Pakai pola ini untuk melaporkan bahwa tindakan atau tahap yang dicek **belum terjadi hingga saat yang dibicarakan**.",
+        "Tambahkan いません pada bentuk て yang utuh. Letakkan まだ sebelum predikatnya.",
+        "Verba menentukan tahap yang dicek. Jika yang disebut adalah tahap selesai, gunakan konteks untuk mengetahui apakah kegiatannya sudah berjalan.\n\nSeorang teman bertanya apakah kamu sudah makan.\nまだ食[た]べていません。 — Saya belum makan."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Kamu sedang menyiapkan kegiatan klub dan diminta memberi kabar. Tulis dua kalimat.\n\n1. Sampaikan bahwa kamu belum menyerahkan formulir.\n2. Sampaikan bahwa Ken belum tiba."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "試合[しあい]は menjadikan pertandingan sebagai topik. 始[はじ]まっていません menyatakan bahwa peristiwa mulai belum terjadi. まだ menegaskan status “belum” hingga saat kamu memberi kabar.",
+        "conclusion": "Karena yang ditanyakan adalah apakah pertandingan sudah dimulai, bagian yang kamu laporkan adalah **titik mulainya**.",
+        "note": {
+          "heading": "Status sampai saat ini",
+          "body": "試合[しあい] berarti “pertandingan”, dan 始[はじ]まる berarti “mulai”.\n\nKalimat ini memberi kabar sampai saat kamu berbicara. Untuk menilai apakah pertandingan terlambat, kamu perlu tahu jadwalnya. Untuk memastikan apakah dan kapan pertandingan akan dimulai, kamu perlu kabar tambahan."
+        }
+      },
+      "formation": {
+        "intro": "Ubah verba bentuk kamus ke bentuk て. Tambahkan いません pada bentuk て yang utuh, lalu letakkan まだ sebelum predikat itu. Topik dapat disebut di awal, seperti 試合[しあい]は.\n\n読[よ]む berarti “membaca”, 食[た]べる “makan”, 見[み]る “melihat” atau “menonton”, する “melakukan”, dan 来[く]る “datang”.",
+        "worked": [
+          {
+            "form": "始[はじ]まる",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "始[はじ]まって",
+            "label": "Bentuk て"
+          },
+          {
+            "form": "始[はじ]まっていません",
+            "label": "Bentuk て + いません"
+          },
+          {
+            "form": "まだ始[はじ]まっていません",
+            "label": "Tambahkan まだ sebelum predikat"
+          },
+          {
+            "form": "試合[しあい]はまだ始[はじ]まっていません。",
+            "label": "Kalimat lengkap dengan topik"
+          }
+        ],
+        "translation": "Pertandingannya belum dimulai.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk て · Bentuk akhir",
+        "rows": [
+          {
+            "verb": "始[はじ]まる",
+            "stem": "始[はじ]まって",
+            "result": "まだ始[はじ]まっていません"
+          },
+          {
+            "verb": "読[よ]む",
+            "stem": "読[よ]んで",
+            "result": "まだ読[よ]んでいません"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べて",
+            "result": "まだ食[た]べていません"
+          },
+          {
+            "verb": "見[み]る",
+            "stem": "見[み]て",
+            "result": "まだ見[み]ていません"
+          },
+          {
+            "verb": "する",
+            "stem": "して",
+            "result": "まだしていません"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]て",
+            "result": "まだ来[き]ていません"
+          }
+        ],
+        "variantsHeading": "Status kegiatan sebelum mulai dan sebelum selesai",
+        "noteHeading": "Pertahankan て atau で sebelum いません"
+      },
+      "examples": {
+        "intro": "Cari verba yang menunjukkan apa yang dicek. Pada contoh berikut, yang dicek adalah kedatangan, pengiriman, dan akhir kegiatan.",
+        "sentenceNote": "着[つ]く menyebut saat Yui sampai di tempat janjian. Kalimat ini memberi kabar tentang kedatangannya. Untuk tahu apakah Yui sudah berangkat, temanmu perlu bertanya lagi.",
+        "readingNote": "Kalimat pertama menyatakan bahwa latihan sedang berlangsung. Kalimat kedua, dengan 終[お]わる, melaporkan bahwa latihan belum mencapai tahap selesai.",
+        "sentenceContext": "Kamu sudah di tempat janjian. Seorang teman bertanya apakah Yui sudah sampai, dan kamu masih menunggunya. 着[つ]く berarti “tiba” atau “sampai”.",
+        "dialogueContext": "A dan B sedang mengurus kegiatan klub. A memastikan apakah B sudah mengirim surel yang mereka bahas. メール berarti “surel”, 送[おく]る berarti “mengirim”, dan もう pada pertanyaan ini berarti “sudah”.",
+        "readingContext": "Seorang pengurus melihat anggota klub berlatih di lapangan. Ia mengirim kabar kepada temannya yang sedang menunggu. クラブ berarti “klub”, メンバー “anggota”, dan 今[いま] “sekarang”."
+      },
+      "usage": {
+        "intro": "Saat memberi kabar, tentukan dulu peristiwa yang ditanyakan dan statusnya pada saat kamu menjawab.",
+        "titles": [
+          "Apa yang ingin diketahui lawan bicara?",
+          "Tahap mana yang dicek?",
+          "Apakah tahap itu sudah tercapai saat ini?",
+          "Bagaimana bentuk て dari verba itu?"
+        ],
+        "examplesHeading": "Pendaftaran dan kedatangan",
+        "examples": [
+          {
+            "label": "Mengecek waktu buka pendaftaran — Meja sudah siap, tetapi petugas belum membuka pendaftaran. 受付[うけつけ] di sini berarti “pendaftaran”.",
+            "ja": "受付[うけつけ]はまだ始[はじ]まっていません。",
+            "translation": "Pendaftarannya belum dibuka."
+          },
+          {
+            "label": "Mengecek kedatangan anggota — Anggota klub sudah berkumpul dan masih menunggu Nao.",
+            "ja": "ナオさんはまだ来[き]ていません。",
+            "translation": "Nao belum datang."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan kamu mengecek status pertandingan. Sebelum peluit pertama, semua pemain masih bersiap. Sesudah peluit pertama, permainan sudah berjalan.",
+        "closing": "Pernyataan “sudah dimulai” memberi kabar tentang titik mulai. Untuk memastikan apakah pertandingan sudah selesai, cek tahap akhir secara terpisah."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G101-Q4",
+            "heading": "Kabar sebelum konser"
+          },
+          {
+            "questionId": "G101-Q5",
+            "heading": "Pesan dari klub"
+          },
+          {
+            "questionId": "G101-Q6",
+            "heading": "Pesan tentang bacaan"
+          },
+          {
+            "questionId": "G101-Q7",
+            "heading": "Giliran Mika"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "フォーム",
+            "translation": "formulir"
+          },
+          {
+            "ja": "出[だ]す",
+            "translation": "menyerahkan"
+          },
+          {
+            "ja": "ケンさん",
+            "translation": "Ken"
+          },
+          {
+            "ja": "着[つ]く",
+            "translation": "tiba"
+          },
+          {
+            "ja": "まだ",
+            "translation": "belum, pada pola ini"
+          }
+        ],
+        "rubric": [
+          "Sebutkan penyerahan formulir pada kalimat pertama dan kedatangan Ken pada kalimat kedua.",
+          "Gunakan まだ sebelum predikat pada kedua kalimat.",
+          "Ubah tiap verba ke bentuk て yang tepat, lalu tambahkan いません."
+        ],
+        "writingHint": "Pilih verba yang menyebut tindakan atau tahap yang dicek. Dalam kabar yang kamu sampaikan sendiri, kata “saya” dapat dipahami dari konteks."
+      }
+    }
+  },
+  "indonesianContrast": "Bahasa Indonesia memakai “belum” sebelum predikat, misalnya “belum dimulai”. Pada pola Jepang ini, letakkan まだ sebelum predikat yang sudah berbentuk Vていません.",
+  "meaning": "Seorang teman baru tiba di lapangan dan bertanya apakah pertandingan sudah dimulai. Kamu melihat para pemain masih bersiap, lalu memberi kabar.\n\n試合[しあい]はまだ始[はじ]まっていません。 — Pertandingannya belum dimulai.\n\n試合[しあい] berarti “pertandingan”, dan 始[はじ]まる berarti “mulai”.\n\n試合[しあい]は menjadikan pertandingan sebagai topik. 始[はじ]まっていません menyatakan bahwa peristiwa mulai belum terjadi. まだ menegaskan status “belum” hingga saat kamu memberi kabar.\n\nKarena yang ditanyakan adalah apakah pertandingan sudah dimulai, bagian yang kamu laporkan adalah **titik mulainya**.\n\nKalimat ini memberi kabar sampai saat kamu berbicara. Untuk menilai apakah pertandingan terlambat, kamu perlu tahu jadwalnya. Untuk memastikan apakah dan kapan pertandingan akan dimulai, kamu perlu kabar tambahan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Rangkai bentuk て dengan いません",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "始[はじ]まる",
+        "description": "Mulai dari verba yang menyebut tahap yang dicek. 始[はじ]まる berarti “mulai”."
+      },
+      {
+        "label": "Bentuk て",
+        "form": "始[はじ]まって",
+        "description": "Ubah akhiran る pada 始[はじ]まる menjadi って."
+      },
+      {
+        "label": "Bentuk て + いません",
+        "form": "始[はじ]まっていません",
+        "description": "Pertahankan 始[はじ]まって secara utuh dan tambahkan いません."
+      },
+      {
+        "label": "Tambahkan まだ sebelum predikat",
+        "form": "まだ始[はじ]まっていません",
+        "description": "Letakkan まだ di depan predikat untuk melaporkan bahwa tahap mulai belum terjadi hingga sekarang."
+      },
+      {
+        "label": "Kalimat lengkap dengan topik",
+        "form": "試合[しあい]はまだ始[はじ]まっていません。",
+        "description": "Tambahkan 試合[しあい]は di awal kalimat agar jelas apa yang belum dimulai."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa yang ingin diketahui lawan bicara? Cari peristiwa atau tindakan yang sedang dicek, misalnya pengiriman surel atau latihan klub.",
+      "Tahap mana yang dicek? Pilih verba yang sesuai. 始[はじ]まる menunjuk tahap mulai, 着[つ]く tahap tiba, dan 終[お]わる tahap selesai.",
+      "Apakah tahap itu sudah tercapai saat ini? Jika tahap itu belum tercapai, pakai まだ bersama predikat Vていません untuk melaporkan statusnya.",
+      "Bagaimana bentuk て dari verba itu? Bentuk verba terlebih dahulu, tambahkan いません, lalu letakkan まだ sebelum predikat."
+    ],
+    "borderline": {
+      "situation": "Tim sudah di lapangan dan masih berlatih. Seorang teman bertanya apakah latihannya sudah selesai.",
+      "choice": "練習[れんしゅう]はまだ終[お]わっていません。",
+      "reason": "終[お]わる mengecek titik akhir. Karena tim terlihat masih berlatih, kamu tahu latihan sudah dimulai. Untuk mengatakan “belum mulai”, tahap yang perlu disebut adalah 始[はじ]まる."
+    }
+  },
+  "comparison": {
+    "title": "Mengecek tahap mulai dalam dua situasi",
+    "leftLabel": "まだ + Vていません",
+    "rightLabel": "もう + Vました",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "試合[しあい]はまだ始[はじ]まっていません。",
+        "right": "試合[しあい]はもう始[はじ]まりました。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Pertandingannya belum dimulai.",
+        "right": "Pertandingannya sudah dimulai."
+      },
+      {
+        "aspect": "Status tahap mulai",
+        "left": "Peluit pertama belum berbunyi. Pertandingan belum mulai.",
+        "right": "Peluit pertama sudah berbunyi dan pertandingan telah mulai."
+      },
+      {
+        "aspect": "Bentuk verba",
+        "left": "始[はじ]まって + いません, didahului まだ.",
+        "right": "始[はじ]まりました, bentuk sopan lampau, didahului もう."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu sudah di tempat janjian. Seorang teman bertanya apakah Yui sudah sampai, dan kamu masih menunggunya. 着[つ]く berarti “tiba” atau “sampai”.",
+      "ja": "ユイさんはまだ着[つ]いていません。",
+      "translation": "Yui belum tiba.",
+      "note": "着[つ]く menyebut saat Yui sampai di tempat janjian. Kalimat ini memberi kabar tentang kedatangannya. Untuk tahu apakah Yui sudah berangkat, temanmu perlu bertanya lagi."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B sedang mengurus kegiatan klub. A memastikan apakah B sudah mengirim surel yang mereka bahas. メール berarti “surel”, 送[おく]る berarti “mengirim”, dan もう pada pertanyaan ini berarti “sudah”.",
+      "ja": "A: メールはもう送[おく]りましたか。\nB: いいえ、まだ送[おく]っていません。",
+      "translation": "A: Surelnya sudah kamu kirim?\nB: Belum saya kirim.",
+      "note": "B menyebut pengiriman dengan 送[おく]っていません. B juga bisa menjawab まだです (“Belum”) karena pertanyaan A sudah menyebut tindakan dan surel yang dimaksud."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang pengurus melihat anggota klub berlatih di lapangan. Ia mengirim kabar kepada temannya yang sedang menunggu. クラブ berarti “klub”, メンバー “anggota”, dan 今[いま] “sekarang”.",
+      "ja": "クラブのメンバーは今[いま]、練習[れんしゅう]しています。\n練習[れんしゅう]はまだ終[お]わっていません。",
+      "translation": "Anggota klub sedang berlatih.\nLatihannya belum selesai.",
+      "note": "Kalimat pertama menyatakan bahwa latihan sedang berlangsung. Kalimat kedua, dengan 終[お]わる, melaporkan bahwa latihan belum mencapai tahap selesai."
+    }
   ],
-  production: { prompt: 'Ibu bertanya apakah kamu sudah makan siang. Jawab bahwa kamu belum makan siang.', given: ['まだ — belum', '昼[ひる]ご飯[はん]を食[た]べます — makan siang', 'いいえ — tidak'], rubric: ['まだ ada di awal kalimat.', 'Kata kerja memakai bentuk te + いません.', 'Jawaban diawali いいえ.'], sample: 'いいえ、まだ昼[ひる]ご飯[はん]を食[た]べていません。', translation: 'Belum, saya belum makan siang.', note: 'Jangan memakai 食[た]べません — “belum selesai” selalu まだ〜ていません.' },
-  questions: [
-    { prompt: 'Ibu bertanya apakah kamu sudah sarapan. Kamu belum sarapan. Pilih jawabanmu.', stem: '', options: ['朝[あさ]ご飯[はん]を食[た]べていません。', 'まだ朝[あさ]ご飯[はん]を食[た]べていません。', 'もう朝[あさ]ご飯[はん]を食[た]べました。', '朝[あさ]ご飯[はん]を食[た]べません。'], answer: 1, feedback: ['Tanpa まだ, ini hanya “tidak sedang sarapan” — tidak menjawab “sudah atau belum”.', 'Tepat. まだ〜ていません menyatakan belum sarapan.', 'もう〜ました berarti sudah sarapan — berlawanan dengan maksud.', '食[た]べません berarti tidak sarapan (umum) — bukan “belum”.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: 'まだ宿題[しゅくだい]をしていません。', options: ['Pembicara tidak punya PR.', 'Pembicara sudah selesai mengerjakan PR.', 'Pembicara punya PR tetapi belum mengerjakannya.', 'Pembicara tidak akan mengerjakan PR.'], answer: 2, feedback: ['まだ menandai PR itu ada dan menunggu.', 'まだ〜ていません berarti belum selesai — bukan sudah selesai.', 'Tepat. まだ〜ていません: PR ada, tetapi belum dikerjakan.', 'Kalimat ini tidak menyatakan penolakan — hanya “belum”.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: 'まだ宿題[しゅくだい]をしません。', options: ['まだ宿題[しゅくだい]をしていません。', 'まだ宿題[しゅくだい]をします。', '宿題[しゅくだい]をしていません。', 'もう宿題[しゅくだい]をしました。'], answer: 0, feedback: ['Tepat. “Belum selesai” memakai まだ〜ていません.', 'します berarti akan mengerjakan — bukan “belum mengerjakan”.', 'Tanpa まだ, nuansa “belum” hilang.', 'もう〜ました berarti sudah — berlawanan dengan maksud.'] },
-    { prompt: 'Lengkapi jawaban untuk pertanyaan “Apakah kamu sudah makan?” — orang itu belum makan.', stem: 'いいえ、まだ食[た]べ＿＿。', options: ['ません', 'ています', 'ていません', 'ました'], answer: 2, feedback: ['食[た]べません berarti tidak makan (umum) — bukan “belum”.', '食[た]べています berarti sedang makan — berlawanan dengan いいえ.', 'Tepat. まだ食[た]べていません = belum makan.', '食[た]べました berarti sudah makan — berlawanan dengan maksud.'] }
+  "production": {
+    "prompt": "Kamu sedang menyiapkan kegiatan klub dan diminta memberi kabar. Tulis dua kalimat.\n\n1. Sampaikan bahwa kamu belum menyerahkan formulir.\n2. Sampaikan bahwa Ken belum tiba.",
+    "given": [
+      "フォーム — formulir",
+      "出[だ]す — menyerahkan",
+      "ケンさん — Ken",
+      "着[つ]く — tiba",
+      "まだ — belum, pada pola ini"
+    ],
+    "rubric": [
+      "Sebutkan penyerahan formulir pada kalimat pertama dan kedatangan Ken pada kalimat kedua.",
+      "Gunakan まだ sebelum predikat pada kedua kalimat.",
+      "Ubah tiap verba ke bentuk て yang tepat, lalu tambahkan いません."
+    ],
+    "sample": "フォームはまだ出[だ]していません。\nケンさんはまだ着[つ]いていません。",
+    "translation": "Saya belum menyerahkan formulir.\nKen belum tiba.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Penonton sudah duduk. Pembawa acara memberi tahu bahwa konser akan dimulai setelah para pemusik selesai bersiap. Saat temanmu tiba, para pemusik masih bersiap. Pilih jawaban yang menyebut konser dan status mulainya.",
+      "stem": "",
+      "options": [
+        "コンサートはまだ終[お]わっていません。",
+        "練習[れんしゅう]はまだ始[はじ]まっていません。",
+        "コンサートはまだ始[はじ]まっていません。",
+        "コンサートは始[はじ]まりました。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "終[お]わる menyebut akhir konser. Situasi meminta kabar tentang tahap mulai.",
+        "始[はじ]まる memang menyebut tahap mulai. 練習[れんしゅう]は menjadikan latihan sebagai topik, sementara yang ingin diketahui temanmu adalah status konser.",
+        "コンサートは menyebut konser. Para pemusik masih bersiap, sehingga まだ始[はじ]まっていません sesuai untuk melaporkan status mulainya.",
+        "始[はじ]まりました menyatakan bahwa konser telah dimulai. Para pemusik masih bersiap, jadi tahap mulai belum tercapai."
+      ]
+    },
+    {
+      "prompt": "Seorang pengurus klub menerima pesan berikut. Informasi apa yang disampaikan secara langsung oleh pesan ini?",
+      "stem": "練習[れんしゅう]はまだ終[お]わっていません。",
+      "options": [
+        "Latihannya belum dimulai.",
+        "Latihannya belum selesai.",
+        "Latihannya sudah selesai.",
+        "Anggota klub sedang berlatih."
+      ],
+      "answer": 1,
+      "feedback": [
+        "“Belum dimulai” mengecek tahap mulai. Pesan memakai 終[お]わる, yang menyebut tahap selesai.",
+        "終[お]わる menunjuk akhir latihan. まだ終[お]わっていません berarti tahap itu belum tercapai.",
+        "まだ bersama いません melaporkan status “belum” pada pesan ini. Tahap selesai belum tercapai.",
+        "Anggota klub mungkin sedang berlatih. Untuk memastikan kegiatan sedang berlangsung, kamu perlu informasi tambahan. Pesan ini hanya menyebut status tahap akhir."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin membalas pesan teman dengan mengatakan bahwa kamu belum membaca surelnya. Perbaiki kalimat berikut dengan mempertahankan maksud itu.",
+      "stem": "メールはまだ読[よ]みていません。",
+      "options": [
+        "メールはまだ読[よ]んでいません。",
+        "メールはまだ読[よ]んていません。",
+        "メールはまだ読[よ]んでいませんです。",
+        "メールはまだ読[よ]むいません。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "読[よ]んで adalah bentuk て yang tepat. Sambungkan langsung dengan いません untuk menyatakan bahwa surelnya belum dibaca.",
+        "Akhiran pada bentuk て dari 読[よ]む adalah んで. Ganti んて dengan んで sebelum menambahkan いません.",
+        "読[よ]んでいません sudah lengkap dan sopan. Hapus です di akhir kalimat.",
+        "読[よ]む masih berbentuk kamus. Ubah dulu menjadi 読[よ]んで sebelum menambahkan いません."
+      ]
+    },
+    {
+      "prompt": "Mika sudah berada di lokasi pertunjukan dan sedang menunggu giliran. Ia belum memainkan gitar pada acara itu. Lengkapi kalimat untuk memberi kabar. ギター berarti “gitar”, dan 弾[ひ]く berarti “memainkan” alat musik berdawai.",
+      "stem": "ミカさんは＿＿＿。",
+      "options": [
+        "まだギターを弾[ひ]きていません",
+        "まだ来[き]ていません",
+        "まだギターを弾[ひ]いていませんです",
+        "まだギターを弾[ひ]いていません"
+      ],
+      "answer": 3,
+      "feedback": [
+        "弾[ひ]く berubah menjadi 弾[ひ]いて pada bentuk て. Bagian 弾[ひ]きて perlu diperbaiki sebelum disambungkan dengan いません.",
+        "まだ来[き]ていません adalah bentuk yang benar untuk “belum datang”. Mika sudah berada di lokasi. Tahap yang dicek adalah apakah ia sudah bermain gitar.",
+        "弾[ひ]いていません sudah berbentuk sopan. Akhiri predikatnya dengan いません.",
+        "弾[ひ]いて + いません membentuk predikat yang tepat. まだ memberi tahu bahwa Mika belum memainkan gitar hingga saat ini."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '食[た]べます', to: '食[た]べて → まだ食[た]べていません。', note: 'Taruh まだ di depan, ubah ke bentuk te, tambah いません.' }], rows: [
-    { base: '読[よ]みます', formed: 'まだ読[よ]んでいません。', note: '読[よ]んで + いません.' },
-    { base: '食[た]べます', formed: 'まだ食[た]べていません。', note: '食[た]べて + いません.' },
-    { base: 'します', formed: 'まだしていません。', note: 'して + いません.' },
-    { base: '来[き]ます', formed: 'まだ来[き]ていません。', note: '来[き]て + いません.' }
-  ], note: 'まだ selalu di depan. Jawaban singkat untuk “sudah atau belum” cukup: まだです.' },
-  mistakes: [
-    { wrong: 'まだ宿題[しゅくだい]をしません。', right: 'まだ宿題[しゅくだい]をしていません。', reason: '“Belum selesai” memakai まだ〜ていません, bukan まだ〜ません.' },
-    { wrong: '宿題[しゅくだい]をしていません（jawaban untuk “もう宿題[しゅくだい]をしましたか”）。', right: 'まだ宿題[しゅくだい]をしていません。', reason: 'Pertanyaan “sudah atau belum” dijawab dengan まだ — tanpa まだ, jawabannya tidak lengkap.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "始[はじ]まる",
+        "to": "始[はじ]まって",
+        "note": "Ubah akhiran る pada 始[はじ]まる menjadi って."
+      },
+      {
+        "from": "始[はじ]まって",
+        "to": "始[はじ]まっていません",
+        "note": "Pertahankan 始[はじ]まって secara utuh dan tambahkan いません."
+      },
+      {
+        "from": "始[はじ]まっていません",
+        "to": "まだ始[はじ]まっていません",
+        "note": "Letakkan まだ di depan predikat untuk melaporkan bahwa tahap mulai belum terjadi hingga sekarang."
+      },
+      {
+        "from": "まだ始[はじ]まっていません",
+        "to": "試合[しあい]はまだ始[はじ]まっていません。",
+        "note": "Tambahkan 試合[しあい]は di awal kalimat agar jelas apa yang belum dimulai."
+      }
+    ],
+    "rows": [
+      {
+        "base": "始[はじ]まっていません",
+        "formed": "まだ始[はじ]まっていません",
+        "note": "Letakkan まだ sebelum bentuk Vていません."
+      },
+      {
+        "base": "読[よ]んでいません",
+        "formed": "まだ読[よ]んでいません",
+        "note": "Letakkan まだ sebelum bentuk Vていません."
+      },
+      {
+        "base": "食[た]べていません",
+        "formed": "まだ食[た]べていません",
+        "note": "Letakkan まだ sebelum bentuk Vていません."
+      },
+      {
+        "base": "見[み]ていません",
+        "formed": "まだ見[み]ていません",
+        "note": "Letakkan まだ sebelum bentuk Vていません."
+      },
+      {
+        "base": "していません",
+        "formed": "まだしていません",
+        "note": "Letakkan まだ sebelum bentuk Vていません."
+      },
+      {
+        "base": "来[き]ていません",
+        "formed": "まだ来[き]ていません",
+        "note": "Letakkan まだ sebelum bentuk Vていません."
+      }
+    ],
+    "note": "Bentuk て bisa berakhir dengan て atau で. Pada 読[よ]んで, pertahankan で saat menambahkan いません. Untuk meninjau caranya, lihat kembali pelajaran bentuk て dan bentuk sopan Vていません."
+  },
+  "mistakes": [
+    {
+      "wrong": "まだ読[よ]んていません",
+      "right": "まだ読[よ]んでいません",
+      "reason": "Bentuk て dari 読[よ]む adalah 読[よ]んで. Bentuk 読[よ]んて keliru. Pertahankan で saat menyambungkan いません."
+    },
+    {
+      "wrong": "まだ見[み]ていませんです",
+      "right": "まだ見[み]ていません",
+      "reason": "見[み]ていません sudah merupakan predikat sopan yang lengkap. Penambahan です setelah いません keliru pada bentuk standar ini."
+    }
   ]
 };

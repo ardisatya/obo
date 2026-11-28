@@ -1,15 +1,33 @@
 import type Database from 'better-sqlite3';
-import {randomInt,randomUUID} from 'node:crypto';
-import type {LearnCourse,LearnQuestionKey,LearnFeedback} from '../src/learn-shared';
+import {randomUUID} from 'node:crypto';
+import type {LearnAnswerInput,LearnCourse,LearnLanguage} from '../src/learn-shared';
 import type {ItemTrack,LearnTrack,LexiconResource,LexiconItem,LexiconUnit,LexiconPractice,TrackCatalog,TrackState,TrackPosition,ItemProgress} from '../src/lexicon-shared';
 import type {CourseCardDraft} from '../src/study-shared';
+import {makePracticeSnapshot,practiceText} from './learn-store';
+import type {Localized,PracticeSnapshot,PracticeText} from './learn-store';
 type Inventory=Pick<LearnCourse,'courseId'|'units'|'vocabulary'|'kanji'>;
-type Snapshot={title:string;itemIds:string[];questions:LearnQuestionKey[]};
+export type LexiconContent={inventory:Inventory;resource:LexiconResource};
+type Snapshot=PracticeText & Partial<Pick<PracticeSnapshot,'language'|'translation'>> & {itemIds:string[]};
 type Session={id:string;track:ItemTrack;contextId:string;snapshot:string;completedAt:string|null};
 type Answer={submissionId:string;sessionId:string;questionId:string;optionId:string;correct:number};
+const sessionLabel=(language:LearnLanguage,number:number)=>language==='en'?`Session ${number}`:`Sesi ${number}`;
+
+function practiceContent({inventory,resource}:LexiconContent,language:LearnLanguage,track:ItemTrack,context:string) {
+ const authored=resource.items.filter(item=>item.track===track);
+ const item=authored.find(item=>item.id===context);
+ if(item)return {language,title:item.term,itemIds:[item.id],questions:item.questions};
+ const match=/^(U\d{2})-B(\d{2})$/.exec(context);
+ if(!match||!resource.readyUnits.includes(match[1]))return undefined;
+ const unit=inventory.units.find(unit=>unit.id===match[1]),number=Number(match[2]);
+ if(!unit||number<1)return undefined;
+ const items=inventory[track].filter(item=>item.unitId===unit.id).slice((number-1)*5,number*5);
+ const questions=items.map(item=>authored.find(entry=>entry.id===item.id)?.questions);
+ if(!items.length||!questions.every(keys=>keys!==undefined))return undefined;
+ return {language,title:`${unit.title} · ${sessionLabel(language,number)}`,itemIds:items.map(item=>item.id),questions:questions.flat()};
+}
 const plain=(text:string)=>text.replace(/([\p{Script=Han}々〆ヵヶ]+)\[([^\]]+)\]/gu,'$1');
 export class LexiconStore{
- constructor(private db:Database.Database,private inventory:Inventory,private resource:LexiconResource){}
+ constructor(private db:Database.Database,private inventory:Inventory,private resource:LexiconResource,private language:LearnLanguage='id',private alternate?:Localized<LexiconContent>){}
  private authored(track:ItemTrack,id:string){return this.resource.items.find(x=>x.track===track&&x.id===id);}
  private originals(track:ItemTrack){return this.inventory[track];}
  item(track:ItemTrack,id:string):LexiconItem{
@@ -39,7 +57,7 @@ export class LexiconStore{
   const unit=this.inventory.units.find(u=>u.id===id);if(!unit)throw Error('Unit tidak ditemukan.');
   const items=this.originals(track).filter(x=>x.unitId===id).map(x=>this.item(track,x.id)),batches=[];
   const started=this.db.prepare('SELECT DISTINCT contextId FROM learn_track_sessions WHERE courseId=? AND track=?').all(this.inventory.courseId,track) as {contextId:string}[];
-  if(this.resource.readyUnits.includes(id))for(let at=0;at<items.length;at+=5){const batchId=`${id}-B${String(at/5+1).padStart(2,'0')}`;batches.push({id:batchId,title:`Sesi ${at/5+1}`,itemIds:items.slice(at,at+5).map(x=>x.id),practiceStarted:started.some(s=>s.contextId===batchId)});}
+  if(this.resource.readyUnits.includes(id))for(let at=0;at<items.length;at+=5){const batchId=`${id}-B${String(at/5+1).padStart(2,'0')}`;batches.push({id:batchId,title:sessionLabel(this.language,at/5+1),itemIds:items.slice(at,at+5).map(x=>x.id),practiceStarted:started.some(s=>s.contextId===batchId)});}
   return {unit,items,batches,progress:this.progress(track)};
  }
  markRead(track:ItemTrack,ids:string[]){
@@ -51,44 +69,47 @@ export class LexiconStore{
   const progress=this.progress(track)[id];if(progress?.read&&progress.latest!==null)this.db.prepare('UPDATE learn_track_items SET completedAt=COALESCE(completedAt,?) WHERE courseId=? AND track=? AND itemId=?').run(new Date().toISOString(),this.inventory.courseId,track,id);
  }
  private answers(id:string):Answer[]{return this.db.prepare('SELECT * FROM learn_track_answers WHERE sessionId=? ORDER BY rowid').all(id) as Answer[];}
- private practice(session:Session):LexiconPractice{
-  const snapshot=JSON.parse(session.snapshot) as Snapshot,answers=this.answers(session.id);
-  const feedback:LearnFeedback[]=answers.map(a=>{const key=snapshot.questions.find(q=>q.id===a.questionId)!;return {questionId:a.questionId,optionId:a.optionId,correct:!!a.correct,correctOptionId:key.correctOptionId,explanation:key.optionFeedback![a.optionId]};});
-  return {id:session.id,contextId:session.contextId,track:session.track,title:snapshot.title,itemIds:snapshot.itemIds,questions:snapshot.questions.map(({id,prompt,stem,options,skill})=>({id,prompt,stem,options:options.map(({id,text})=>({id,text})),skill})),answers:feedback,completed:!!session.completedAt,score:session.completedAt?Math.round(100*answers.filter(a=>a.correct).length/snapshot.questions.length):null};
+ practice(sessionId:string,language=this.language):LexiconPractice{
+  const session=this.session(sessionId),stored=JSON.parse(session.snapshot) as Snapshot,answers=this.answers(session.id);
+  const snapshot={...stored,language:stored.language??'id'};
+  return {id:session.id,contextId:session.contextId,track:session.track,itemIds:snapshot.itemIds,...practiceText(snapshot,language,answers),completed:!!session.completedAt,score:session.completedAt?Math.round(100*answers.filter(a=>a.correct).length/snapshot.questions.length):null};
  }
- start(track:ItemTrack,context:string,fresh=false):LexiconPractice{
+ start(track:ItemTrack,context:string,fresh=false,language=this.language):LexiconPractice{
   const prior=this.db.prepare('SELECT * FROM learn_track_sessions WHERE courseId=? AND track=? AND contextId=? ORDER BY rowid DESC LIMIT 1').get(this.inventory.courseId,track,context) as Session|undefined;
   // Existing snapshots remain resumable even when a later source revision changes the lesson.
-  if(prior&&!fresh)return this.practice(prior);
-  const item=this.authored(track,context),batch=/^U\d{2}-B\d{2}$/.test(context)?this.unit(track,context.slice(0,3)).batches.find(b=>b.id===context):undefined;
-  const ids=item?[item.id]:batch?.itemIds;if(!ids)throw Error('Latihan untuk materi referensi belum tersedia.');
-  const questions=structuredClone(ids.flatMap(id=>this.authored(track,id)!.questions));
-  for(const question of questions)for(let i=question.options.length-1;i>0;i--){const j=randomInt(i+1);[question.options[i],question.options[j]]=[question.options[j],question.options[i]];}
-  const title=item?item.term:`${this.unit(track,context.slice(0,3)).unit.title} · ${batch!.title}`,snapshot:Snapshot={title,itemIds:ids,questions},id=randomUUID();
+  if(prior&&!fresh)return this.practice(prior.id,language);
+  const content=practiceContent({inventory:this.inventory,resource:this.resource},this.language,track,context);
+  if(!content)throw Error('Latihan untuk materi referensi belum tersedia.');
+  const alternate=this.alternate&&practiceContent(this.alternate.resource,this.alternate.language,track,context);
+  const {itemIds,...primary}=content;
+  const translation=alternate?{title:alternate.title,language:alternate.language,questions:alternate.questions}:undefined;
+  const snapshot:Snapshot={...makePracticeSnapshot(primary,translation),itemIds},id=randomUUID();
   this.db.prepare('INSERT INTO learn_track_sessions(id,courseId,track,contextId,contentVersion,snapshot,createdAt) VALUES(?,?,?,?,?,?,?)').run(id,this.inventory.courseId,track,context,this.resource.version,JSON.stringify(snapshot),new Date().toISOString());
-  return this.practice(this.session(id));
+  return this.practice(id,language);
  }
  private session(id:string){const row=this.db.prepare('SELECT * FROM learn_track_sessions WHERE id=? AND courseId=?').get(id,this.inventory.courseId) as Session|undefined;if(!row)throw Error('Sesi tidak ditemukan.');return row;}
- answer(input:{sessionId:string;questionId:string;optionId:string;submissionId:string}):LexiconPractice{
+ answer(input:LearnAnswerInput,language=this.language):LexiconPractice{
+  if(input.courseId!==undefined&&input.courseId!==this.inventory.courseId)throw Error('Sesi tidak ditemukan.');
   return this.db.transaction(()=>{
    const session=this.session(input.sessionId),snapshot=JSON.parse(session.snapshot) as Snapshot;
    const prior=this.db.prepare('SELECT * FROM learn_track_answers WHERE submissionId=?').get(input.submissionId) as Answer|undefined;
-   if(prior){if(prior.sessionId!==input.sessionId||prior.questionId!==input.questionId||prior.optionId!==input.optionId)throw Error('Identitas jawaban sudah digunakan.');return this.practice(session);}
+   if(prior){if(prior.sessionId!==input.sessionId||prior.questionId!==input.questionId||prior.optionId!==input.optionId)throw Error('Identitas jawaban sudah digunakan.');return this.practice(session.id,language);}
    const question=snapshot.questions.find(q=>q.id===input.questionId);
    if(!question||!question.options.some(o=>o.id===input.optionId))throw Error('Pilihan tidak tersedia dalam sesi ini.');
    if(session.completedAt||this.answers(session.id).some(a=>a.questionId===input.questionId))throw Error('Jawaban sudah disimpan. Mulai ulang untuk mencoba lagi.');
    this.db.prepare('INSERT INTO learn_track_answers VALUES(?,?,?,?,?,?)').run(input.submissionId,session.id,input.questionId,input.optionId,Number(question.correctOptionId===input.optionId),new Date().toISOString());
    if(this.answers(session.id).length===snapshot.questions.length)this.db.prepare('UPDATE learn_track_sessions SET completedAt=? WHERE id=?').run(new Date().toISOString(),session.id);
    for(const id of snapshot.itemIds)this.sync(session.track,id);
-   return this.practice(this.session(session.id));
+   return this.practice(session.id,language);
   })();
  }
+ private trackSetting(){return this.inventory.courseId==='jlpt-n5'?'learn-track':`learn-track:${this.inventory.courseId}`;}
  state():TrackState{
-  const selected=(this.db.prepare("SELECT value FROM settings WHERE key='learn-track'").get() as {value:LearnTrack}|undefined)?.value??'grammar';
+  const selected=(this.db.prepare('SELECT value FROM settings WHERE key=?').get(this.trackSetting()) as {value:LearnTrack}|undefined)?.value??'grammar';
   const rows=this.db.prepare('SELECT track,position FROM learn_track_positions WHERE courseId=?').all(this.inventory.courseId) as {track:ItemTrack;position:string}[];
   return {selected,positions:Object.fromEntries(rows.map(x=>[x.track,JSON.parse(x.position)]))};
  }
- select(track:LearnTrack){this.db.prepare("INSERT OR REPLACE INTO settings VALUES('learn-track',?)").run(track);}
+ select(track:LearnTrack){this.db.prepare('INSERT OR REPLACE INTO settings VALUES(?,?)').run(this.trackSetting(),track);}
  position(track:ItemTrack,position:TrackPosition){
   const unit=this.unit(track,position.unitId);
   if(position.itemId&&!unit.items.some(x=>x.id===position.itemId))throw Error('Materi bukan bagian unit ini.');

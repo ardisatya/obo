@@ -1,16 +1,19 @@
 import {createContext,Fragment,useContext,useMemo} from 'react';
-import {displayLearnText,type LearnScript} from './learn-script';
+import {displayLearnText,learnFuriganaParts,type LearnScript} from './learn-script';
 import {readableLearnText,learnTextLength} from './learn-reading-layout';
 import {useLearnWords} from './learn-tokenizer';
 export const LearnScriptContext=createContext<LearnScript>('kanji');
 export const LearnObjectiveContext=createContext<string|undefined>(undefined);
-/** Literal source spellings or kana readings; no HTML or active content enters Learn. */
-export function Japanese({text,objectiveId}:{text:string;objectiveId?:string}){
+/** Render the literal text and optional authored readings as React nodes. */
+export function Japanese({text,objectiveId,reading}:{text:string;objectiveId?:string;reading?:string}){
  const script=useContext(LearnScriptContext);
  const contextId=useContext(LearnObjectiveContext);
  const {words,pending}=useLearnWords(displayLearnText(text,'kanji',objectiveId??contextId),script==='kana');
  const display=useMemo(()=>readableLearnText(text,script,objectiveId??contextId,words),[text,script,objectiveId,contextId,words]);
- return <span lang="ja" className="learn-japanese" data-script={script} data-reading-length={learnTextLength(display)} aria-busy={pending||undefined}>{display}</span>;
+ const content=script==='furigana'?learnFuriganaParts(text,reading).map((part,index)=>part.reading
+  ?<ruby key={index}>{part.base}<rt>{part.reading}</rt></ruby>
+  :part.base):display;
+ return <span lang="ja" className="learn-japanese" data-script={script} data-reading-length={learnTextLength(display)} aria-busy={pending||undefined}>{content}</span>;
 }
 /** Keep Indonesian prose in the UI font while rendering literal Japanese reading groups offline. */
 function lessonRuns(text:string,objectiveId?:string){

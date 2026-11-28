@@ -1,9 +1,7 @@
 /* Session Focus: the approved composition, using the shared Airy Focus foundations. */
 .vocabulary-page>.learn-shell{max-width:none;padding:var(--space-6) var(--space-10) var(--space-8);}
-.vocabulary-home .vocabulary-heading{padding-bottom:var(--space-3);}
+.vocabulary-home .vocabulary-heading{padding-bottom:0;}
 .vocabulary-heading h1{margin-bottom:var(--space-2);}
-.vocabulary-home .vocabulary-progress{padding:var(--space-1) 0 var(--space-5);margin-bottom:0;}
-.vocabulary-home .vocabulary-progress p{font-size:var(--text-base);}
 .vocabulary-unit-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-5);border-bottom:1px solid var(--border);padding:var(--space-2) 0;min-height:60px;}
 .vocabulary-unit-picker{position:relative;max-width:100%;}
 .vocabulary-unit-picker>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}

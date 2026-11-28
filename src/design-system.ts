@@ -36,6 +36,8 @@ const foundation = {
   'space-1': '4px', 'space-2': '8px', 'space-3': '12px', 'space-4': '16px',
   'space-5': '20px', 'space-6': '24px', 'space-8': '32px', 'space-10': '40px',
   'duration-fast': '180ms', 'ease-out': 'cubic-bezier(.16, 1, .3, 1)',
+  'duration-fluid': '240ms', 'ease-fluid': 'cubic-bezier(.22, 1, .36, 1)',
+  'duration-ambient': '520ms',
 } as const;
 const declarations = (tokens: Record<string, string>) => Object.entries(tokens).map(([key, value]) => `--${key}:${value}`).join(';');
 export const designSystemCss = `:root{${declarations(foundation)};${declarations(themes.light)}}:root[data-theme="dark"]{${declarations(themes.dark)}}`;

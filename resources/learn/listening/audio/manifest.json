@@ -1,0 +1,488 @@
+{
+  "n5/N5-L01/N5-L01-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "d8af5449b04ca922e7a7b61178b3e599ad9146d1a2f40315fd7b5c473d1567bd"
+  },
+  "n5/N5-L01/N5-L01-Q1-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "0b5f0b534318691c691c280f7293ac3b8da5556b3e135b8f23088bbef6866900"
+  },
+  "n5/N5-L01/N5-L01-Q1-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "1e80b31add2bd701859ac56e612e0f8962997270d06c9eeae2c9d6bda6d38569"
+  },
+  "n5/N5-L01/N5-L01-Q1-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "68d0b7d7d73536a2a835d60f04bb01e6807c414d1c0dc413cdcaf62d73a2e37d"
+  },
+  "n5/N5-L01/N5-L01-Q1-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "57b64e4599090b91892561b8931333e13f6f2505de39fd04c96b93ef7754ec5d"
+  },
+  "n5/N5-L01/N5-L01-Q1-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "2c3ad047233e0b033e80643a2aed1766a45983641a91a40dffabbd19e352e2b7"
+  },
+  "n5/N5-L01/N5-L01-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "f01d94cd0039f6b8c3a5518aaf7cb141b436ffa088600c41d3b1449f473914d5"
+  },
+  "n5/N5-L01/N5-L01-Q2-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "7358a98437bd81c3519e879c753851a91bc57748efdb9d13e8f5ed669ceadb6d"
+  },
+  "n5/N5-L01/N5-L01-Q2-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "995f107d056f82b2e6d99a51fb37bfd40fd932a8496f5dda249589b41e63a697"
+  },
+  "n5/N5-L01/N5-L01-Q2-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "78f857ce949f5117797e0954ceb3572670706d20fb34b817b3e7cc825fc6cada"
+  },
+  "n5/N5-L01/N5-L01-Q2-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "4e615e1d81b3047e7317822c4b5c65dd764e84038976c9dcad6325fb1ecd2f9b"
+  },
+  "n5/N5-L01/N5-L01-Q2-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "0d012865e13c74b572089417862824ff6b756f95cd6acb6df002613a859c3b67"
+  },
+  "n5/N5-L02/N5-L02-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "16ef566cf07267650a2ca7a50e4d4b29e3942140fc64cc860bff502c2fe706c8"
+  },
+  "n5/N5-L02/N5-L02-Q1-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "4479a32de0d2845fe3818d8bc929476b6fc30c2f4a33f054bcb87a8bab4f04fb"
+  },
+  "n5/N5-L02/N5-L02-Q1-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "838826598f78f3a4ed13b7409ec84751e28535d4aab030383990a6e7d950c8c4"
+  },
+  "n5/N5-L02/N5-L02-Q1-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "0bb3f5401b03b412c0ec820bf4827875af1bc7641a02b1dc7398b2fd8ca33d4f"
+  },
+  "n5/N5-L02/N5-L02-Q1-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "efc4a491706a74d824d3a92707ebcb1de03f793e436d8df12946acbfe05269fe"
+  },
+  "n5/N5-L02/N5-L02-Q1-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "7a8fd400b8d5f0ed3ad6501456bf0dfe533765cebde0b5f24de1eaf3a7e83e8f"
+  },
+  "n5/N5-L02/N5-L02-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "2af66f838f959379976400b208fdb50693c8b588c8ec8f1e11d35806c220cfb3"
+  },
+  "n5/N5-L02/N5-L02-Q2-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "98234756368bc66997bf5d1d543af9892c184dc3b6e07197b11f07fca45cb314"
+  },
+  "n5/N5-L02/N5-L02-Q2-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "6c451a409ee2ca7e67c210d449313e7341aa2fd54f4963477a97580eaf206229"
+  },
+  "n5/N5-L02/N5-L02-Q2-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "309bc9df23a6b93df8ddcb4fde473ec46aa4dd3d2d1661b11d2c35f206a2d33a"
+  },
+  "n5/N5-L02/N5-L02-Q2-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "7c53c287733713fc14b45f4aa667121544900d44c769503f4bd837bf924f02f7"
+  },
+  "n5/N5-L02/N5-L02-Q2-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "4f42fe0c962ab377a1f7b6f5ddd18fe4a1e84c34ec08c544e2baf4c28d1c8cf7"
+  },
+  "n5/N5-L03/N5-L03-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "d1b63c13f1b777e52ffb395c902156904dc304345804ccf727ebb8b7f982580d"
+  },
+  "n5/N5-L03/N5-L03-Q1-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "54866d7f9c464ac68611c39c496c969a6681780d33f10b4d7adbdb40aa5993de"
+  },
+  "n5/N5-L03/N5-L03-Q1-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "fef516d2859fc566ff008a845333d53d4651c59b640c36bb3f84695842059c62"
+  },
+  "n5/N5-L03/N5-L03-Q1-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "703c7b4e8589886340b7bab7d13383cf7987db47a7d33029943e37792d424f65"
+  },
+  "n5/N5-L03/N5-L03-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "b6fbd02eea1382af977ce0b01b1fbf1f107df0ba36a63cbc2fa04f4a0c45bb35"
+  },
+  "n5/N5-L03/N5-L03-Q2-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "8894f62c1c9b5884de94ac87e72e664043a90109a4f2bb2fab9196d1774cf1e0"
+  },
+  "n5/N5-L03/N5-L03-Q2-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "18ac9bd16c7e19fe9ed44ea0aa767d8a948f29b8536bed6cca9cafcb97d23a08"
+  },
+  "n5/N5-L03/N5-L03-Q2-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "3a8301d48ef03d19cf0ad12ae9c385cc560a0811ee23e56d7a1ea12d37cc2c0c"
+  },
+  "n5/N5-L04/N5-L04-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "4a43e3197670caf18172c6581169663f596de0feb247a7c35f6ed67e746229b3"
+  },
+  "n5/N5-L04/N5-L04-Q1-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "86aa033e5accbe15ad4913bea481970d7f579cec38aedc038759dc5bf12d32a1"
+  },
+  "n5/N5-L04/N5-L04-Q1-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "11553bd09ca1175345e1daf41b2624a6edc5dca1670459c806055d19a9b1e2ff"
+  },
+  "n5/N5-L04/N5-L04-Q1-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "ca5d3066851b849ac1602f8cc6522b284cfd2b19f73bf5c97137560df9e34b31"
+  },
+  "n5/N5-L04/N5-L04-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "57e783b4c374ec13fd749ba4229ac5ecb3b6b79c97ffd028c5277078c45e09fa"
+  },
+  "n5/N5-L04/N5-L04-Q2-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "ca59ced23f3897df8863c05c45e3f82ec819184b2924aacf8c34e2a077185dc1"
+  },
+  "n5/N5-L04/N5-L04-Q2-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "cbafbbe880f51a811689f91d4ecbabdb12e4dcb1cf23d91c1fc28aa930939a4e"
+  },
+  "n5/N5-L04/N5-L04-Q2-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "dc0a9560e5dd962ba6b38d5777c7aba7070c18a9dfea2da81bf4a9b2676a314b"
+  },
+  "n4/N4-L01/N4-L01-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "048b13171f958d216fee755f7b70abe10d0858a8910e9ce2ccb5f2f81f734e0c"
+  },
+  "n4/N4-L01/N4-L01-Q1-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "c2f94bf863c3659063a263c54830f5aaece5a8a5f44920bdce397c287d17bd72"
+  },
+  "n4/N4-L01/N4-L01-Q1-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "3a1761e278efed0f507d6046266575ea6554ffc361f4c55ee576f5e977101f10"
+  },
+  "n4/N4-L01/N4-L01-Q1-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "551429d3832f5e6f83bc15c1f005b4878de3b6ca4fc7549a58d0ca87667005ed"
+  },
+  "n4/N4-L01/N4-L01-Q1-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "1a8b0652a9cfb125247af8cfcb8b2fbdcf5c00e66e7682cd90bf48884d38e578"
+  },
+  "n4/N4-L01/N4-L01-Q1-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "49d467a27daadf39fcdbb8fa67aa58262f8f8d84fbb6bc58ed754add0b533eea"
+  },
+  "n4/N4-L01/N4-L01-Q1-t7": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "cb9cc9647f3b7249c7fbf1d2e4963efbb91f62e2f89e6085dcf223769dd390b9"
+  },
+  "n4/N4-L01/N4-L01-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "a8d32e6d85cedba20d4c371c2e8e2f23b6ac4d4bd62a7639b6a3ba125fbcc259"
+  },
+  "n4/N4-L01/N4-L01-Q2-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "a9f960c936f1e4afa9f2e7ce95e123d9d502270b2dc0b51c44711c584e7a8dbd"
+  },
+  "n4/N4-L01/N4-L01-Q2-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "900926d3dadd19e37a52b68e1c96d01bebc74b0b7fa9d4b458b55f5b7fc7fe2f"
+  },
+  "n4/N4-L01/N4-L01-Q2-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "222306bd7d18e98a64a9aaff9714dbca67500f4ff0eafff723a1202cdd56cccc"
+  },
+  "n4/N4-L01/N4-L01-Q2-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "bcf1d8fb561f11e5d6c4dd5b5d57d6a04ece14d7ed43beda4c7d5aebea09131a"
+  },
+  "n4/N4-L01/N4-L01-Q2-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "fac84896b8547e3caf7251ca4576bae6eb853a1634ffd68597f29827d69a5aef"
+  },
+  "n4/N4-L02/N4-L02-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "a5124128a349391598ceb152f34a7b7dcb0effe502e06579c69ddc65202df39d"
+  },
+  "n4/N4-L02/N4-L02-Q1-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "987c1b114e64c90f7657ad116f409bb088e52cbc10501bae97e67a69b443f3e0"
+  },
+  "n4/N4-L02/N4-L02-Q1-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "f3f527826070691763e83de734267ca5dd642cef623569cd58f6c191b7f2bb30"
+  },
+  "n4/N4-L02/N4-L02-Q1-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "0831070f2c91b27ca53608847c453d2cf878e951e2cb9c204473745df8d8945f"
+  },
+  "n4/N4-L02/N4-L02-Q1-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "2badad8a6c4b32203e54311680eeea8fcfb0553a3050d456611b15e1e8b93140"
+  },
+  "n4/N4-L02/N4-L02-Q1-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "da6fb3053528a77df7bfd49cda59dd680e699b2409263de0f664d8bb140a3fda"
+  },
+  "n4/N4-L02/N4-L02-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "88019a1353a94923605046f05d77b96ad391a1ec78e563c44968ba0331dd4ee3"
+  },
+  "n4/N4-L02/N4-L02-Q2-t2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "d031810e1d25da2ba092d0d60398b69e1e8968f09b3fde076f8bd9c63ea6899e"
+  },
+  "n4/N4-L02/N4-L02-Q2-t3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "9dff22966234c1d317ee5567eaf41af270d7dbdf7c0bcba4fc3e2a17c42e8b77"
+  },
+  "n4/N4-L02/N4-L02-Q2-t4": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "3e917cc37e6886dbbe6ff1027d8e6256dab572791e6fbf85a98d59c5bc2041de"
+  },
+  "n4/N4-L02/N4-L02-Q2-t5": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "e875d85cef8aa203ec18d04db7061798ac005302f9dd15bb92f7703009c98e41"
+  },
+  "n4/N4-L02/N4-L02-Q2-t6": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "31f15644f922e83d50e065598b569ea4df64799e61f9c433f474d153ff0299bf"
+  },
+  "n4/N4-L03/N4-L03-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "38509e1c72ebacee6e3ae188d629f28d1172951cbd83462d8e5845c61b577b00"
+  },
+  "n4/N4-L03/N4-L03-Q1-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "fa2e38e4369956c4a3577d357e4c84bb39cb2ab196b802397a0f6f7589b0cc86"
+  },
+  "n4/N4-L03/N4-L03-Q1-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "edfe460396cdf1bbb7b44cc6e5b061c0caf44430e0ab01a304450e239336e024"
+  },
+  "n4/N4-L03/N4-L03-Q1-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "fb0c64a5f8427c0eef972357611a34dd0e3ed564cb041bb7993eb2559b8abe2b"
+  },
+  "n4/N4-L03/N4-L03-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Konoha - Professional JP Explainer",
+    "sha256": "60ddbcb14fdd6cba85add89d1a3574ad5e67bf4a577a66277466b6b5e3c3527f"
+  },
+  "n4/N4-L03/N4-L03-Q2-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "8cb82d7639b67aeaef5e44d13c69e92967b447f01059e120bd7c07db78f58f8c"
+  },
+  "n4/N4-L03/N4-L03-Q2-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "383b9c1b38827d208a125c3f46c0279a3bc848295b99ea90704c18abe9ee4f2b"
+  },
+  "n4/N4-L03/N4-L03-Q2-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "db628aa6048e07567f57d94ca2efe09833d4794f7a9bfd47f9fb729c3af3258e"
+  },
+  "n4/N4-L04/N4-L04-Q1-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "2de060806935409bd9cd4e062c264ac192793485d5c2a2da21ec26bb938d6ef6"
+  },
+  "n4/N4-L04/N4-L04-Q1-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "cfb7ac3eebbdf648fcc8307e5330ff8b5ba7dff5c0da22eb21c959f12ead2497"
+  },
+  "n4/N4-L04/N4-L04-Q1-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "45424ef04675ba6d17e9d3703e27bc090b7f5860adb75d50d6cf6fcc1f09ddfe"
+  },
+  "n4/N4-L04/N4-L04-Q1-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "8ccdd0236dc1fea0d1f7df2d286af07f983a388ef689697f74fa1c112129da07"
+  },
+  "n4/N4-L04/N4-L04-Q2-t1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Nao - Cute, Playful and Bright",
+    "sha256": "98210a1502ec7a18e682b39d989399c11c86c2dbddbd19515e901bbe89355010"
+  },
+  "n4/N4-L04/N4-L04-Q2-c1": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "0c8e111a888857ce155d405cfd03749639d2bbfb8501f8cf497dde52a4b41685"
+  },
+  "n4/N4-L04/N4-L04-Q2-c2": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "18567a0859e19cdf5e3a28f95699da1402111ae02b8496e5296b5bf4298aa04e"
+  },
+  "n4/N4-L04/N4-L04-Q2-c3": {
+    "source": "elevenlabs-web",
+    "model": "eleven_v4",
+    "voice": "eleven_v4:Yudai - Japanese Narrator",
+    "sha256": "5bd18000c475b4c8eae53781df000b548d09dd563a9723e03a108f2d66b5ac06"
+  }
+}

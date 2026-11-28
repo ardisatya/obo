@@ -1,80 +1,306 @@
 export default {
   id: 'G023',
-  title: 'Menandai penerima dengan ～に',
-  heading: 'に menunjuk penerima: “kepada siapa.”',
-  definition: 'Bahasa Indonesia memakai “kepada / untuk” untuk penerima: “Saya menulis surat kepada teman.” Bahasa Jepang memakai に: orang sebelum に adalah penerima dari kata kerja sesudahnya. に yang sama juga dipakai untuk waktu (G014) dan tujuan (G027) — yang membedakan adalah kata yang ditempelinya.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'に (penerima)', description: 'Orang yang menerima tindakan.', ja: '友達[ともだち]に手紙[てがみ]を書[か]きます。', translation: 'Saya menulis surat kepada teman.' },
-    { label: 'を (objek)', description: 'Benda yang menjadi sasaran.', ja: '手紙[てがみ]を書[か]きます。', translation: 'Saya menulis surat. (Suratnya adalah objek, G021.)' }
-  ], note: 'Satu kalimat bisa punya keduanya: penerima に dan objek を. Urutannya: penerima dulu, objek sesudahnya, kata kerja terakhir.' },
-  particlePages: {
-    formation: { heading: 'Penerima dulu, objek menyusul.', pattern: 'N (orang) ＋ に ＋ N を ＋ Vます', rows: [
-      { use: 'Menulis surat', ja: '友達[ともだち]に手紙[てがみ]を書[か]きます。', translation: 'Menulis surat kepada teman.' },
-      { use: 'Bertanya', ja: '先生[せんせい]に質問[しつもん]します。', translation: 'Bertanya kepada guru.' },
-      { use: 'Menelepon', ja: '母[はは]に電話[でんわ]をします。', translation: 'Menelepon ibu.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan memakai を untuk penerima. 友達[ともだち]を手紙[てがみ]を書[か]きます salah — teman bukan objek yang ditulis, melainkan penerima suratnya. Satu kalimat tidak boleh punya dua を.', note: 'に penerima selalu menempel pada orang (atau pihak yang diperlakukan seperti orang). Benda mati tidak bisa menjadi penerima.' },
-    examples: { heading: 'Tiga situasi penerima.',
-      sentence: { label: '1 · Kalimat tunggal — menulis surat', ja: '毎日[まいにち]、母[はは]に手紙[てがみ]を書[か]きます。', translation: 'Setiap hari, saya menulis surat kepada ibu.' },
-      dialogue: { label: '2 · Dialog — bertanya kepada siapa', turns: [
-        { ja: 'A：だれに手紙[てがみ]を書[か]きますか。', translation: 'Kamu menulis surat kepada siapa?' },
-        { ja: 'B：友達[ともだち]に書[か]きます。', translation: 'Saya menulis kepada teman.' }
-      ], note: 'Bertanya penerima memakai だれに — kata tanyanya ikut membawa に, dan jawabannya mengganti だれ dengan orangnya.' },
-      reading: { label: '3 · Bacaan singkat — tiga penerima', ja: '母[はは]に電話[でんわ]をします。先生[せんせい]に質問[しつもん]します。友達[ともだち]に手紙[てがみ]を書[か]きます。', translation: 'Saya menelepon ibu. Bertanya kepada guru. Menulis surat kepada teman. Tiga penerima yang berbeda, semuanya memakai に.' }
-    },
-    usage: { heading: 'Cara memilih dalam 4 langkah.', steps: [
-      'Tentukan kata kerjanya — apakah ada yang menerima?',
-      'Kalau ada orang yang menerima surat, pertanyaan, atau telepon — itulah penerimanya.',
-      'Taruh penerima sebelum kata kerja dengan に.',
-      'Objeknya (surat, pertanyaan) memakai を — jangan tertukar dengan に.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '友達[ともだち]に手紙[てがみ]を書[か]きます。', description: 'Teman menerima surat — pakai に. Surat adalah objek — pakai を.' },
-      { ja: '友達[ともだち]に会[あ]います。', description: '“Bertemu teman” — teman adalah lawan bertemu, juga memakai に. Bukan penerima surat, tetapi pola yang sama.' }
-    ], note: 'に penerima dan に tujuan (G027) memakai bentuk yang sama. Bedakan dari kata yang ditempelinya: orang berarti penerima, tempat berarti tujuan.' },
-    comparison: { heading: 'に penerima vs に tujuan (G027) — orang vs tempat.', leftLabel: 'に (penerima)', rightLabel: 'に (tujuan)', rows: [
-      { aspect: 'Menempel ke', left: 'Orang', right: 'Tempat' },
-      { aspect: 'Pertanyaan', left: 'だれに～？', right: 'どこに～？' },
-      { aspect: 'Contoh', left: '友達[ともだち]に書[か]きます。', right: '学校[がっこう]に行[い]きます。' },
-      { aspect: 'Kata kerja', left: 'Menulis, bertanya, menelepon', right: 'Pergi, datang, pulang' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '友達[ともだち]を手紙[てがみ]を書[か]きます。', right: '友達[ともだち]に手紙[てがみ]を書[か]きます。', reason: 'Teman bukan objek yang ditulis — ia penerimanya. Satu kalimat tidak boleh punya dua を.' },
-      { wrong: '先生[せんせい]を質問[しつもん]します。', right: '先生[せんせい]に質問[しつもん]します。', reason: 'Guru adalah pihak yang ditanya — penerima pertanyaan, bukan objek.' },
-      { wrong: '学校[がっこう]に手紙[てがみ]を書[か]きます — untuk maksud “menulis surat kepada teman di sekolah”', right: '友達[ともだち]に手紙[てがみ]を書[か]きます。', reason: 'に menempel pada penerima (teman), bukan pada tempatnya berada. Tempat ditulis terpisah bila perlu.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'に menandai penerima: orang yang menerima tindakan.',
-      'Penerima memakai に, objek memakai を — jangan tertukar.',
-      'Bertanya penerima: だれに～？'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan kamu menulis surat kepada teman setiap hari.' } }
+  title: 'Menandai penerima atau sasaran tindakan dengan ～に',
+  heading: 'に menunjukkan kepada siapa tindakan diarahkan.',
+  definition: 'Kamu baru selesai mencatat di kelas. Seorang teman bertanya apa yang akan kamu lakukan dengan buku catatanmu. Kamu menjelaskan rencanamu. 見[み]せます berarti “menunjukkan”.',
+  meaningPage: {
+    layout: 'particles',
+    examples: [
+      {
+        label: 'Menunjukkan catatan kepada guru',
+        description: 'Kamu menyebut kepada siapa kamu akan menunjukkan buku catatan.',
+        ja: '先生[せんせい]にノートを見[み]せます。',
+        translation: 'Saya akan menunjukkan buku catatan kepada guru.'
+      }
+    ],
+    note: 'Baca 先生[せんせい]に bersama 見[み]せます untuk mengetahui kepada siapa buku catatan ditunjukkan.'
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “kepada” untuk penerima dan membedakannya jelas dari objek: “menulis surat kepada teman”. Bahasa Jepang memakai に — partikel yang sama dengan waktu (G014) dan tujuan (G027). Yang membedakan bukan bentuknya, melainkan kata yang ditempelinya: orang berarti penerima.',
-  meaning: 'Bayangkan surat yang berpindah tangan. を menandai suratnya — benda yang ditulis. に menandai tangannya — orang yang menerima. 友達[ともだち]に手紙[てがみ]を書[か]きます menempatkan keduanya sekaligus: suratnya ditulis, temannya menerima.\n\nKarena itu urutan baku kalimatnya adalah penerimaに – objekを – kata kerja. Membalik keduanya tidak mengubah arti secara fatal, tetapi urutan baku inilah yang dipakai dalam buku dan ujian: penerima dulu, objek sesudahnya.\n\nHati-hati: tidak semua に adalah penerima. 学校[がっこう]に行[い]きます memakai に untuk tempat tujuan (G027), dan 9時[じ]に memakai に untuk waktu (G014). Ketiganya memakai bentuk yang sama — yang membedakan adalah kata sebelum に: orang, tempat, atau waktu.',
-  visual: { kind: 'focus', caption: 'に menunjuk tangan penerima: suratnya ditulis (を), temannya menerima (に).', items: [
-    { label: 'PENERIMA', form: '友達[ともだち]に', description: 'orang yang menerima — selalu orang' },
-    { label: 'OBJEK', form: '手紙[てがみ]を', description: 'benda yang menjadi sasaran' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kata kerjanya: menulis, bertanya, atau menelepon?',
-    'Tanyakan “kepada siapa?” — itulah penerimanya.',
-    'Taruh penerima sebelum kata kerja dengan に.',
-    'Objeknya (surat, pertanyaan) memakai を — bukan に.'
-  ], borderline: { situation: 'Kamu bertemu teman di sekolah. Teman adalah lawan bertemu, bukan penerima surat.', choice: '友達[ともだち]に会[あ]います。', reason: '会[あ]います juga memakai に untuk lawan bertemu. Bentuknya sama dengan penerima — tetapi di sini tidak ada objek を, karena “bertemu” tidak menulis atau memberi apa pun.' } },
-  comparison: { title: 'Penerima atau objek', leftLabel: '友達[ともだち]に手紙[てがみ]を書[か]きます。', rightLabel: '手紙[てがみ]を書[か]きます。', rows: [
-    { aspect: 'Informasi', left: 'Kepada siapa surat ditulis.', right: 'Hanya suratnya yang ditulis.' },
-    { aspect: 'Partikel', left: 'に untuk penerima, を untuk objek.', right: 'を saja.' },
-    { aspect: 'Dipakai saat', left: 'Penerimanya penting disebutkan.', right: 'Penerimanya sudah jelas dari konteks.' }
-  ] },
+  particlePages: {
+    formation: {
+      heading: 'Letakkan に setelah seluruh frasa yang menyebut orang.',
+      pattern: '[orang] ＋ に ＋ [objek] ＋ を ＋ [verba]',
+      rows: [
+        { use: 'Meminjamkan buku kepada teman', ja: '友達[ともだち]に本[ほん]を貸[か]します。', translation: 'Saya akan meminjamkan buku kepada teman.' },
+        { use: 'Mengajukan pertanyaan kepada guru', ja: '先生[せんせい]に質問[しつもん]をします。', translation: 'Saya akan mengajukan pertanyaan kepada guru.' }
+      ],
+      explanation: 'Pola intinya adalah orang ＋ に ＋ verba yang sesuai. Jika benda atau isi tindakan disebut, frasa objek diikuti を. Pada contoh utama, kedua frasa menjelaskan tindakan 見[み]せます.',
+      note: 'Jika orang yang dituju berubah, ganti frasa orang dan letakkan に setelah frasa yang baru. Jika bendanya berubah, ganti frasa yang diikuti を. Susunan pada contoh ini adalah salah satu urutan yang wajar.'
+    },
+    examples: {
+      heading: 'Hubungkan setiap orang dengan tindakan yang ditujukan kepadanya.',
+      sentence: {
+        label: 'Menyebut penerima pinjaman',
+        ja: 'ミカさんに本[ほん]を貸[か]します。',
+        translation: 'Saya akan meminjamkan buku kepada Mika.'
+      },
+      dialogue: {
+        label: 'Menentukan siapa yang akan ditanya',
+        turns: [
+          { ja: 'A: 誰[だれ]に聞[き]きますか。', translation: 'A: Kamu akan bertanya kepada siapa?' },
+          { ja: 'B: 先生[せんせい]に聞[き]きます。', translation: 'B: Saya akan bertanya kepada guru.' }
+        ],
+        note: 'A dan B sudah membicarakan pertanyaan tentang jadwal. A memakai 誰[だれ]に untuk meminta nama atau peran orang yang dituju. B menjawab dengan 先生[せんせい]に.'
+      },
+      reading: {
+        label: 'Membaca dua rencana setelah kelas',
+        ja: '先生[せんせい]にノートを見[み]せます。ユキさんに本[ほん]を貸[か]します。',
+        translation: 'Saya akan menunjukkan buku catatan kepada guru. Saya akan meminjamkan buku kepada Yuki.'
+      }
+    },
+    usage: {
+      heading: 'Sebut orang yang dituju jika pendengar perlu mengetahuinya.',
+      steps: [
+        'Mulai dari verbanya. Untuk 見[み]せます, tanyakan “Kepada siapa benda itu ditunjukkan?” Sebut orang tersebut, lalu letakkan に setelah seluruh frasanya.',
+        'Periksa apakah orangnya sudah disebut atau dipahami dari situasi. Jika sudah jelas, kamu bisa menyebut benda dan tindakannya saja.'
+      ],
+      borderlineTitle: 'Saat lawan bicara sudah tahu orang yang dituju',
+      cases: [
+        { ja: 'ノートを見[み]せます。', description: 'Menyebut buku catatan dan tindakan saat guru sudah dipahami sebagai orang yang dituju.' },
+        { ja: '先生[せんせい]にノートを見[み]せます。', description: 'Menyebut guru secara eksplisit saat lawan bicara ingin tahu kepada siapa buku catatan ditunjukkan.' }
+      ],
+      note: 'Kedua kalimat wajar dalam situasinya. Ketika lawan bicara sudah tahu bahwa gurulah orang yang akan melihat benda itu, ノートを見[み]せます。 cukup untuk menjelaskan tindakan dan bendanya. Jika lawan bicara menanyakan orang yang dituju, sebut 先生[せんせい]に.'
+    },
+    comparison: {
+      heading: 'Orang dan benda dalam satu tindakan.',
+      leftLabel: 'に untuk orang yang dituju',
+      rightLabel: 'を untuk objek',
+      rows: [
+        { aspect: 'Frasa', left: '先生[せんせい]に', right: 'ノートを' },
+        { aspect: 'Pertanyaan yang dijawab', left: 'Kepada siapa buku catatan ditunjukkan?', right: 'Apa yang ditunjukkan?' },
+        { aspect: 'Peran dalam 見[み]せます', left: 'Guru adalah orang yang akan melihat buku catatan itu.', right: 'Buku catatan adalah benda yang ditunjukkan.' }
+      ],
+      note: 'Makna verba memberi tahu peran orangnya. Dengan 見[み]せます, orang itu melihat benda yang ditunjukkan. Dengan 貸[か]します, orang itu menerima pinjaman.',
+      mistakesHeading: 'Periksa posisi に.',
+      mistakes: [
+        {
+          label: 'Perbaikan bentuk',
+          kind: 'form',
+          context: 'Kamu ingin mengatakan bahwa kamu akan menunjukkan buku catatan kepada guru.',
+          wrong: 'に先生[せんせい]ノートを見[み]せます。',
+          right: '先生[せんせい]にノートを見[み]せます。',
+          reason: 'Dalam pola ini, に mengikuti frasa yang menyebut orang yang dituju. Letakkan に setelah 先生[せんせい].'
+        }
+      ]
+    },
+    practice: {
+      heading: 'Cek pemahamanmu.',
+      intro: 'Baca situasinya. Cocokkan orang dan benda dengan tindakan yang disebut.'
+    },
+    summary: {
+      heading: 'Yang perlu diingat.',
+      points: [
+        'Dalam contoh ini, に mengikuti frasa yang menyebut orang yang dituju oleh tindakan.',
+        'Cari verbanya, lalu tanyakan kepada siapa tindakan diarahkan dan benda apa yang terlibat. を mengikuti frasa objek.',
+        'Jika orang yang dituju sudah dipahami, kalimat dapat langsung menyebut benda dan tindakannya.'
+      ],
+      production: {
+        heading: 'Jelaskan rencanamu di kelas.',
+        prompt: 'Kamu akan menunjukkan sebuah foto kepada Emi. Tulis satu kalimat sopan dengan に setelah orang yang dituju dan を setelah benda yang ditunjukkan.'
+      }
+    },
+    tutor: {
+      meaning: {
+        example: { ja: '先生[せんせい]にノートを見[み]せます。', translation: 'Saya akan menunjukkan buku catatan kepada guru.' },
+        explanation: '先生[せんせい] menyebut guru, orang yang dituju. に mengikuti nama atau sebutan orang itu. ノートを menyebut buku catatan yang ditunjukkan, dan 見[み]せます menyatakan tindakan menunjukkan.',
+        conclusion: 'Temanmu memahami siapa yang akan kamu tuju dan apa yang akan kamu tunjukkan.',
+        note: {
+          heading: 'Baca に bersama verbanya.',
+          body: 'Untuk 見[み]せます, tanyakan “Kepada siapa benda itu ditunjukkan?” Jawabannya dalam contoh ini adalah 先生[せんせい]に.'
+        },
+        contrast: {
+          heading: 'Siapa yang dituju dan benda apa yang ditunjukkan?',
+          body: '先生[せんせい]に menyebut orang yang dituju. ノートを menyebut bendanya. Kedua frasa menjelaskan tindakan yang sama.'
+        }
+      },
+      formation: {
+        intro: 'Kamu akan menunjukkan buku catatan kepada guru. Perhatikan letak に setelah orang yang dituju dan を setelah benda yang ditunjukkan.',
+        parts: [
+          { form: 'Orang', label: 'Orang yang dituju oleh tindakan' },
+          { form: 'に', label: 'Penanda orang yang dituju' },
+          { form: 'Objek', label: 'Benda atau isi tindakan' },
+          { form: 'を', label: 'Penanda objek langsung' },
+          { form: 'Verba', label: 'Tindakan dalam bentuk sopan' }
+        ],
+        worked: { parts: ['先生[せんせい]', 'に', 'ノート', 'を', '見[み]せます。'], translation: 'Saya akan menunjukkan buku catatan kepada guru.' },
+        rowsHeading: 'Siapa yang dituju dalam tiap tindakan?',
+        headers: { type: 'Orang dan tindakan', example: 'Kalimat', translation: 'Arti' },
+        typeNote: '友達[ともだち] berarti “teman”. 貸[か]します berarti “meminjamkan”. 質問[しつもん]をします berarti “mengajukan pertanyaan”.',
+        questionHeading: 'Menjawab pertanyaan tentang orang yang dituju.',
+        questionContext: 'Temanmu sudah tahu bahwa kamu akan menunjukkan buku catatan dan ingin tahu kepada siapa.',
+        turns: [
+          { label: 'Pertanyaan', ja: '誰[だれ]にノートを見[み]せますか。', translation: 'Kamu akan menunjukkan buku catatan kepada siapa?' },
+          { label: 'Jawaban', ja: '先生[せんせい]にノートを見[み]せます。', translation: 'Saya akan menunjukkan buku catatan kepada guru.' }
+        ],
+        answerNote: '誰[だれ] berarti “siapa”. Ganti 誰[だれ] dengan orang yang dituju, yaitu 先生[せんせい], dan pertahankan に setelahnya.',
+        noteHeading: 'Letak に mengikuti frasa orang.'
+      },
+      examples: {
+        intro: 'Pada setiap contoh, cari kepada siapa tindakan yang disebut diarahkan.',
+        sentenceContext: 'Mika membutuhkan buku yang kamu bawa ke kelas. Kamu memberi tahu teman lain bahwa kamu akan meminjamkannya kepada Mika. 貸[か]します berarti “meminjamkan”.',
+        dialogueContext: 'Dua murid ingin mengetahui jadwal kelas berikutnya. Mereka sedang memilih orang yang akan ditanya. Di sini, 聞[き]きます berarti “bertanya”.',
+        readingContext: 'Seorang murid menulis dua rencana setelah kelas. Ia ingin meminta guru melihat catatannya. Yuki juga membutuhkan buku yang ia bawa.',
+        sentenceNote: 'ミカさんに menyebut orang yang akan menerima buku sebagai pinjaman. 本[ほん]を menyebut benda yang dipinjamkan.',
+        readingNote: 'Pasangkan 先生[せんせい]に dengan 見[み]せます dan ユキさんに dengan 貸[か]します. Guru melihat catatan yang ditunjukkan, sementara Yuki menerima buku yang dipinjamkan.'
+      },
+      usage: {
+        intro: 'Tentukan siapa yang dituju oleh tindakan dan apakah lawan bicara sudah mengetahui orang itu.',
+        titles: ['Kepada siapa tindakan diarahkan?', 'Apakah orangnya sudah jelas?'],
+        examplesHeading: 'Dua cara menyampaikan rencana.',
+        context: 'Dua murid sedang membicarakan rencana menunjukkan buku catatan kepada guru. Dalam obrolan lain, seorang teman baru hanya tahu benda yang akan ditunjukkan.',
+        examples: [
+          { label: 'Orang yang dituju sudah diketahui', ja: 'ノートを見[み]せます。', translation: 'Saya akan menunjukkan buku catatan.' },
+          { label: 'Orang yang dituju disebut', ja: '先生[せんせい]にノートを見[み]せます。', translation: 'Saya akan menunjukkan buku catatan kepada guru.' }
+        ]
+      },
+      comparison: {
+        intro: 'Pada rencana menunjukkan catatan, pendengar bisa menanyakan orang yang dituju atau benda yang ditunjukkan.',
+        context: '先生[せんせい]にノートを見[み]せます。 “Saya akan menunjukkan buku catatan kepada guru.”'
+      },
+      practice: {
+        headings: [
+          { questionId: 'G023-Q4', heading: 'Menjawab pertanyaan teman' },
+          { questionId: 'G023-Q5', heading: 'Membaca peran orang dan benda' },
+          { questionId: 'G023-Q6', heading: 'Memperbaiki susunan kalimat' },
+          { questionId: 'G023-Q7', heading: 'Mencocokkan dua rencana' }
+        ]
+      },
+      summary: {
+        reminder: { ja: '先生[せんせい]にノートを見[み]せます。', translation: 'Saya akan menunjukkan buku catatan kepada guru.' },
+        given: [
+          { ja: 'エミさん', translation: 'Emi' },
+          { ja: '写真[しゃしん]', translation: 'foto' },
+          { ja: '見[み]せます', translation: 'menunjukkan' }
+        ],
+        rubric: [
+          'に mengikuti frasa yang menyebut Emi sebagai orang yang dituju.',
+          'を mengikuti kata yang menyebut foto sebagai benda yang ditunjukkan.',
+          'Verba menyatakan tindakan menunjukkan dalam bentuk sopan. Kalimat berarti bahwa foto akan ditunjukkan kepada Emi.'
+        ],
+        writingHint: 'Tulis satu kalimat tentang rencanamu.'
+      }
+    }
+  },
+  indonesianContrast: 'Dalam bahasa Indonesia, “kepada” bisa ditempatkan sebelum orang yang dituju, seperti “kepada guru”. Dalam contoh Jepang ini, に mengikuti sebutan orang itu, seperti 先生[せんせい]に.',
+  meaning: 'Kamu baru selesai mencatat di kelas. Saat menceritakan rencanamu, kamu mengatakan 「先生[せんせい]にノートを見[み]せます。」\n\n先生[せんせい]に menunjukkan bahwa buku catatan akan kamu perlihatkan kepada guru. ノートを menyebut benda yang ditunjukkan. Kedua frasa menjelaskan tindakan yang dinyatakan oleh 見[み]せます, yaitu menunjukkan.',
+  visual: {
+    kind: 'focus',
+    caption: 'Orang yang dituju dan benda yang ditunjukkan menjelaskan tindakan yang sama.',
+    items: [
+      { label: 'Orang yang dituju', form: '先生[せんせい]', description: 'Guru adalah orang yang akan melihat buku catatan yang ditunjukkan.' },
+      { label: 'Penanda orang yang dituju', form: 'に', description: 'に mengikuti sebutan guru dan menghubungkannya dengan tindakan menunjukkan.' },
+      { label: 'Objek', form: 'ノートを', description: 'Buku catatan adalah benda yang ditunjukkan. を menandainya sebagai objek.' },
+      { label: 'Tindakan', form: '見[み]せます。', description: 'Menunjukkan, dalam bentuk sopan.' }
+    ]
+  },
+  decisions: {
+    steps: [
+      'Mulai dari verbanya. Untuk 見[み]せます, tanyakan “Kepada siapa benda itu ditunjukkan?” Sebut orang tersebut, lalu letakkan に setelah seluruh frasanya.',
+      'Periksa apakah orangnya sudah disebut atau dipahami dari situasi. Jika sudah jelas, kamu bisa menyebut benda dan tindakannya saja.'
+    ],
+    borderline: {
+      situation: 'Dua murid sedang membicarakan rencana menunjukkan buku catatan kepada guru. Dalam obrolan lain, seorang teman baru hanya tahu benda yang akan ditunjukkan.',
+      choice: '先生[せんせい]にノートを見[み]せます。',
+      reason: 'Kedua kalimat wajar dalam situasinya. Ketika lawan bicara sudah tahu bahwa gurulah orang yang akan melihat benda itu, ノートを見[み]せます。 cukup untuk menjelaskan tindakan dan bendanya. Jika lawan bicara menanyakan orang yang dituju, sebut 先生[せんせい]に.'
+    }
+  },
+  comparison: {
+    title: 'Orang dan benda dalam satu tindakan.',
+    leftLabel: 'に untuk orang yang dituju',
+    rightLabel: 'を untuk objek',
+    rows: [
+      { aspect: 'Frasa', left: '先生[せんせい]に', right: 'ノートを' },
+      { aspect: 'Pertanyaan yang dijawab', left: 'Kepada siapa buku catatan ditunjukkan?', right: 'Apa yang ditunjukkan?' },
+      { aspect: 'Peran dalam 見[み]せます', left: 'Guru adalah orang yang akan melihat buku catatan itu.', right: 'Buku catatan adalah benda yang ditunjukkan.' }
+    ]
+  },
   examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan kebiasaanmu menulis surat.', ja: '毎日[まいにち]、母[はは]に手紙[てがみ]を書[か]きます。', translation: 'Setiap hari, saya menulis surat kepada ibu.', note: '母[はは]に penerima; 手紙[てがみ]を objek.' },
-    { kind: 'dialogue', context: 'Teman menanyakan kepada siapa kamu menulis surat.', ja: 'A：だれに手紙[てがみ]を書[か]きますか。\nB：友達[ともだち]に書[か]きます。', translation: 'A: Kamu menulis surat kepada siapa?\nB: Saya menulis kepada teman.', note: 'だれに menanyakan penerima; jawabannya mengganti だれ dengan 友達[ともだち].' },
-    { kind: 'reading', context: 'Kamu menulis tiga kebiasaan yang melibatkan orang lain.', ja: '母[はは]に電話[でんわ]をします。先生[せんせい]に質問[しつもん]します。友達[ともだち]に手紙[てがみ]を書[か]きます。', translation: 'Saya menelepon ibu. Bertanya kepada guru. Menulis surat kepada teman.', note: 'Tiga penerima yang berbeda, semuanya memakai に.' }
+    {
+      kind: 'sentence',
+      context: 'Mika membutuhkan buku yang kamu bawa ke kelas. Kamu memberi tahu teman lain bahwa kamu akan meminjamkannya kepada Mika. 貸[か]します berarti “meminjamkan”.',
+      ja: 'ミカさんに本[ほん]を貸[か]します。',
+      translation: 'Saya akan meminjamkan buku kepada Mika.',
+      note: 'ミカさんに menyebut orang yang akan menerima buku sebagai pinjaman. 本[ほん]を menyebut benda yang dipinjamkan.'
+    },
+    {
+      kind: 'dialogue',
+      context: 'Dua murid ingin mengetahui jadwal kelas berikutnya. Mereka sedang memilih orang yang akan ditanya. Di sini, 聞[き]きます berarti “bertanya”.',
+      ja: 'A: 誰[だれ]に聞[き]きますか。\nB: 先生[せんせい]に聞[き]きます。',
+      translation: 'A: Kamu akan bertanya kepada siapa?\nB: Saya akan bertanya kepada guru.',
+      note: 'A dan B sudah membicarakan pertanyaan tentang jadwal. A memakai 誰[だれ]に untuk meminta nama atau peran orang yang dituju. B menjawab dengan 先生[せんせい]に.'
+    },
+    {
+      kind: 'reading',
+      context: 'Seorang murid menulis dua rencana setelah kelas. Ia ingin meminta guru melihat catatannya. Yuki juga membutuhkan buku yang ia bawa.',
+      ja: '先生[せんせい]にノートを見[み]せます。ユキさんに本[ほん]を貸[か]します。',
+      translation: 'Saya akan menunjukkan buku catatan kepada guru. Saya akan meminjamkan buku kepada Yuki.',
+      note: 'Pasangkan 先生[せんせい]に dengan 見[み]せます dan ユキさんに dengan 貸[か]します. Guru melihat catatan yang ditunjukkan, sementara Yuki menerima buku yang dipinjamkan.'
+    }
   ],
-  production: { prompt: 'Katakan kamu menulis surat kepada teman setiap hari.', given: ['毎日[まいにち] — setiap hari', '友達[ともだち] — teman', '手紙[てがみ]を書[か]きます — menulis surat'], rubric: ['Penerima (teman) memakai に.', 'Objek (surat) memakai を.', '毎日[まいにち] berada di awal sebagai keterangan waktu.'], sample: '毎日[まいにち]、友達[ともだち]に手紙[てがみ]を書[か]きます。', translation: 'Setiap hari, saya menulis surat kepada teman.', note: 'Jangan memakai を untuk teman — satu kalimat tidak boleh punya dua を.' },
+  production: {
+    prompt: 'Kamu akan menunjukkan sebuah foto kepada Emi. Tulis satu kalimat sopan dengan に setelah orang yang dituju dan を setelah benda yang ditunjukkan.',
+    given: ['エミさん — Emi', '写真[しゃしん] — foto', '見[み]せます — menunjukkan'],
+    rubric: [
+      'に mengikuti frasa yang menyebut Emi sebagai orang yang dituju.',
+      'を mengikuti kata yang menyebut foto sebagai benda yang ditunjukkan.',
+      'Verba menyatakan tindakan menunjukkan dalam bentuk sopan. Kalimat berarti bahwa foto akan ditunjukkan kepada Emi.'
+    ],
+    sample: 'エミさんに写真[しゃしん]を見[み]せます。',
+    translation: 'Saya akan menunjukkan foto kepada Emi.',
+    note: 'エミさんに menyebut orang yang dituju. 写真[しゃしん]を menyebut apa yang ditunjukkan.'
+  },
   questions: [
-    { prompt: 'Kamu menulis surat kepada ibu. Lengkapi kalimatmu.', stem: '母[はは]＿＿手紙[てがみ]を書[か]きます。', options: ['を', 'に', 'で', 'へ'], answer: 1, feedback: ['を untuk objek (surat) sudah dipakai sekali; ibu bukan objek kedua.', 'Tepat. に menandai ibu sebagai penerima surat.', 'で menandai tempat kegiatan, bukan penerima.', 'へ menandai arah perpindahan, bukan penerima.'] },
-    { prompt: 'Apa peran 友達[ともだち] dalam kalimat berikut?', stem: '友達[ともだち]に手紙[てがみ]を書[か]きます。', options: ['Objek yang ditulis.', 'Penerima surat.', 'Tempat menulis.', 'Pelaku yang menulis.'], answer: 1, feedback: ['Objeknya adalah 手紙[てがみ], bukan teman.', 'Tepat. に menandai teman sebagai penerima surat.', 'Tempat kegiatan memakai で (G022).', 'Pelakunya tidak disebut dalam kalimat ini.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '友達[ともだち]を手紙[てがみ]を書[か]きます。', options: ['友達[ともだち]に手紙[てがみ]を書[か]きます。', '友達[ともだち]は手紙[てがみ]を書[か]きます。', '友達[ともだち]が手紙[てがみ]を書[か]きます。', '友達[ともだち]で手紙[てがみ]を書[か]きます。'], answer: 0, feedback: ['Tepat. Penerima memakai に; hanya objek yang memakai を.', 'は akan menjadikan teman topik — kalimatnya berarti “teman menulis surat”.', 'が akan menjadikan teman pelaku — kalimatnya berarti “teman yang menulis surat”.', 'で menandai tempat atau alat, bukan penerima.'] },
-    { prompt: 'Lihat gambar: Ani sedang menelepon ibunya. Pilih kalimat yang sesuai.', stem: '', options: ['アニさんは母[はは]を電話[でんわ]をします。', 'アニさんは母[はは]に電話[でんわ]をします。', 'アニさんは母[はは]で電話[でんわ]をします。', 'アニさんは母[はは]へ電話[でんわ]をします。'], answer: 1, feedback: ['Dua を dalam satu kalimat salah; ibu bukan objek.', 'Tepat. に menandai ibu sebagai penerima telepon.', 'で menandai tempat atau alat, bukan penerima.', 'へ menandai arah perpindahan, bukan penerima telepon.'] }
+    {
+      prompt: 'Temanmu ingin tahu kepada siapa kamu akan meminjamkan buku. Kamu akan meminjamkannya kepada Nao. Pilih kalimat yang menyebut penerima, benda, dan tindakan secara jelas.',
+      stem: '',
+      options: ['本[ほん]を貸[か]します。', 'ナオさんにノートを貸[か]します。', 'ナオさんに本[ほん]を貸[か]します。', 'ミカさんに本[ほん]を貸[か]します。'],
+      answer: 2,
+      feedback: [
+        'Kalimat ini menyebut kegiatan meminjamkan buku. Tambahkan nama penerima yang diikuti に untuk menjawab pertanyaan temanmu.',
+        'ナオさんに menyebut penerima yang tepat. ノート berarti buku catatan, sementara yang dimaksud dalam situasi ini adalah 本[ほん].',
+        'Tepat. ナオさんに menyebut Nao sebagai penerima pinjaman dan 本[ほん]を menyebut buku yang dipinjamkan.',
+        '本[ほん]を貸[か]します sudah sesuai dengan tindakan yang diminta. ミカさんに menyebut Mika sebagai penerima, sementara buku itu akan dipinjamkan kepada Nao.'
+      ]
+    },
+    {
+      prompt: 'Seorang murid menceritakan rencananya setelah kelas. Siapa yang dituju dan apa objek yang ditunjukkan?',
+      stem: '先生[せんせい]に写真[しゃしん]を見[み]せます。',
+      options: ['Guru yang dituju dan foto yang ditunjukkan.', 'Murid yang dituju dan foto yang ditunjukkan.', 'Guru yang dituju dan buku catatan yang ditunjukkan.', 'Guru yang akan menunjukkan foto kepada murid.'],
+      answer: 0,
+      feedback: [
+        'Tepat. 先生[せんせい]に menandai guru sebagai orang yang dituju. 写真[しゃしん]を menandai foto sebagai objek.',
+        'Foto memang objeknya. Guru, yang ditandai oleh 先生[せんせい]に, adalah orang yang dituju dalam kalimat.',
+        'Orang yang dituju memang guru. 写真[しゃしん] berarti foto, sehingga foto adalah benda yang ditunjukkan.',
+        'Dalam konteks ini, murid menceritakan rencananya sendiri. 先生[せんせい]に menunjukkan bahwa ia akan memperlihatkan foto kepada guru.'
+      ]
+    },
+    {
+      prompt: 'Kamu ingin mengatakan “Saya akan menunjukkan buku kepada Yuki.” Pilih revisi yang memperbaiki posisi に dan mempertahankan orang, benda, serta tindakan.',
+      stem: 'にユキさん本[ほん]を見[み]せます。',
+      options: ['ユキさんにノートを見[み]せます。', 'ユキさんに本[ほん]を見[み]せます。', '先生[せんせい]に本[ほん]を見[み]せます。', 'ユキさんに本[ほん]を貸[か]します。'],
+      answer: 1,
+      feedback: [
+        'Posisi に sudah tepat. ノート mengubah benda yang ditunjukkan menjadi buku catatan.',
+        'Tepat. に mengikuti ユキさん. 本[ほん]を tetap menyebut buku dan 見[み]せます tetap menyatakan tindakan menunjukkan.',
+        'Benda dan tindakannya sesuai. 先生[せんせい]に mengubah orang yang dituju menjadi guru.',
+        'Yuki dan bukunya sudah tepat. 貸[か]します mengubah tindakan menjadi meminjamkan.'
+      ]
+    },
+    {
+      prompt: 'Mika akan bertanya tentang jadwal kepada guru dan meminjamkan buku kepada Ren. Pilih kalimat yang menyatakan tindakan Mika terhadap guru. 聞[き]きます berarti “bertanya” dalam situasi ini.',
+      stem: '',
+      options: ['レンさんに聞[き]きます。', '先生[せんせい]に本[ほん]を貸[か]します。', 'レンさんに本[ほん]を貸[か]します。', '先生[せんせい]に聞[き]きます。'],
+      answer: 3,
+      feedback: [
+        'Tindakannya sesuai. レンさんに menyebut Ren, sementara Mika akan menanyakan jadwal kepada guru.',
+        '先生[せんせい]に menyebut orang yang tepat. 本[ほん]を貸[か]します menyatakan tindakan meminjamkan buku.',
+        'Kalimat ini sesuai dengan rencana Mika terhadap Ren. Pertanyaannya meminta rencana Mika terhadap guru.',
+        'Tepat. 先生[せんせい]に menyebut orang yang ditanya, dan 聞[き]きます menyatakan tindakan bertanya.'
+      ]
+    }
   ],
-  summary: ['に menandai penerima: orang yang menerima tindakan.', 'Penerima memakai に, objek memakai を — jangan tertukar.', 'Bertanya penerima: だれに～？']
+  summary: [
+    'Dalam contoh ini, に mengikuti frasa yang menyebut orang yang dituju oleh tindakan.',
+    'Cari verbanya, lalu tanyakan kepada siapa tindakan diarahkan dan benda apa yang terlibat. を mengikuti frasa objek.',
+    'Jika orang yang dituju sudah dipahami, kalimat dapat langsung menyebut benda dan tindakannya.'
+  ]
 };

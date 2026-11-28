@@ -1,80 +1,305 @@
 export default {
   id: 'G006',
-  title: 'Juga / pun dengan ～も',
-  heading: 'も menggantikan は: “saya juga.”',
-  definition: 'Bahasa Indonesia memakai “juga / pun” setelah topik: “Saya juga pelajar.” Bahasa Jepang memakai も sebagai pengganti は: topik yang sama beritanya dengan kalimat sebelumnya ditandai も, bukan は. も selalu mengacu pada sesuatu yang sudah disebut sebelumnya.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'も', description: 'Topik yang sama dengan sebelumnya — “juga”.', ja: '私[わたし]も学生[がくせい]です。', translation: 'Saya juga pelajar.' },
-    { label: 'は', description: 'Topik baru / netral.', ja: '私[わたし]は学生[がくせい]です。', translation: 'Saya pelajar.' }
-  ], note: 'も menggantikan は, bukan menempel sesudahnya. 私[わたし]はも学生[がくせい]です salah.' },
-  particlePages: {
-    formation: { heading: 'Berita yang sama, topik yang baru.', pattern: 'N ＋ も ＋ N です', rows: [
-      { use: 'Profesi sama', ja: 'アニさんも学生[がくせい]です。', translation: 'Ani juga pelajar.' },
-      { use: 'Benda sama', ja: 'これも私[わたし]の本[ほん]です。', translation: 'Ini juga buku saya.' },
-      { use: 'Negatif juga', ja: '私[わたし]も先生[せんせい]ではありません。', translation: 'Saya juga bukan guru.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan memakai は dan も bersamaan pada satu topik. Dan ingat: も menggantikan は — jadi kalimat dengan も tidak lagi punya は untuk topik yang sama.', note: 'も selalu mengacu pada sesuatu yang sudah disebut sebelumnya. Tanpa kalimat sebelumnya, “juga” tidak punya acuan.' },
-    examples: { heading: 'Tiga situasi “juga”.',
-      sentence: { label: '1 · Kalimat tunggal — profesi yang sama', ja: '田中[たなか]さんも日本人[にほんじん]です。', translation: 'Bapak Tanaka juga orang Jepang. (Kalimat sebelumnya menyebut orang Jepang lain.)' },
-      dialogue: { label: '2 · Dialog — menimpali', turns: [
-        { ja: 'A：私[わたし]は学生[がくせい]です。', translation: 'Saya seorang pelajar.' },
-        { ja: 'B：私[わたし]も学生[がくせい]です。', translation: 'Saya juga seorang pelajar.' }
-      ], note: 'B tidak mengulang は — ia memakai も karena beritanya (“pelajar”) sama dengan kalimat A. Inilah fungsi inti も: “sama seperti yang baru disebut”.' },
-      reading: { label: '3 · Bacaan singkat — は dan も bergantian', ja: 'アニさんは学生[がくせい]です。私[わたし]も学生[がくせい]です。田中[たなか]さんは先生[せんせい]です。私[わたし]は先生[せんせい]ではありません。', translation: 'Ani seorang pelajar. Saya juga seorang pelajar. Bapak Tanaka seorang guru. Saya bukan guru. Kalimat kedua memakai も karena beritanya sama; kalimat keempat kembali ke は karena beritanya berbeda.' }
-    },
-    usage: { heading: 'Cara memilih は atau も dalam 4 langkah.', steps: [
-      'Dengarkan dulu kalimat sebelumnya — apa beritanya?',
-      'Kalau beritanya sama untuk topik baru, pakai も.',
-      'も menggantikan は pada topik itu.',
-      'Kalau beritanya berbeda, kembali pakai は.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '私[わたし]も学生[がくせい]です。', description: '“Saya juga pelajar” — beritanya sama dengan kalimat sebelumnya.' },
-      { ja: '私[わたし]は先生[せんせい]です。', description: 'Berita baru (guru, bukan pelajar) — pakai は, bukan も.' }
-    ], note: 'も tidak menambah informasi baru tentang beritanya — ia hanya berkata “yang ini sama dengan yang tadi”.' },
-    comparison: { heading: 'は vs も — topik baru vs “juga”.', leftLabel: 'は', rightLabel: 'も', rows: [
-      { aspect: 'Peran', left: 'Menandai topik', right: 'Menandai topik yang “juga”' },
-      { aspect: 'Acuan', left: 'Tidak perlu kalimat sebelumnya', right: 'Wajib ada kalimat sebelumnya' },
-      { aspect: 'Berita', left: 'Apa pun', right: 'Sama dengan sebelumnya' },
-      { aspect: 'Gabungan', left: 'Berdiri sendiri', right: 'Menggantikan は, tidak menempel sesudahnya' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '私[わたし]はも学生[がくせい]です。', right: '私[わたし]も学生[がくせい]です。', reason: 'も menggantikan は — keduanya tidak dipakai bersamaan pada satu topik.' },
-      { wrong: '私[わたし]も先生[せんせい]です — padahal kalimat sebelumnya tentang pelajar', right: '私[わたし]は先生[せんせい]です。', reason: 'も berarti beritanya sama. Kalau beritanya berbeda (guru vs pelajar), pakai は.' },
-      { wrong: 'これも本[ほん]です — tanpa konteks sebelumnya', right: 'これも私[わたし]の本[ほん]です — setelah “これは私[わたし]の本[ほん]です”.', reason: 'も butuh acuan sebelumnya. Tanpa itu, pendengar tidak tahu “juga apa”.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'も berarti “juga”: beritanya sama dengan kalimat sebelumnya.',
-      'も menggantikan は — jangan pakai keduanya bersamaan.',
-      'Beritanya berbeda? Kembali pakai は.'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Temanmu berkata ia seorang pelajar. Jawab bahwa kamu juga seorang pelajar.' } }
+  title: 'Menambahkan orang dengan ～も',
+  heading: 'も menyatakan bahwa informasi yang sama berlaku bagi orang lain juga.',
+  definition: 'Saat orientasi kampus, seorang peserta memperkenalkan Ani dengan mengatakan 「アニさんは学生[がくせい]です。」 (“Ani mahasiswa.”). Lalu ia beralih kepada Rina.',
+  meaningPage: {
+    layout: 'particles',
+    examples: [
+      {
+        label: 'Menambahkan Rina dalam perkenalan',
+        description: 'Pembicara sudah mengatakan 「アニさんは学生[がくせい]です。」 (“Ani mahasiswa.”). Berikutnya, ia menyampaikan status Rina.',
+        ja: 'リナさんも学生[がくせい]です。',
+        translation: 'Rina juga mahasiswa.'
+      }
+    ],
+    note: 'Perhatikan siapa yang langsung diikuti も dan informasi apa yang berlaku bagi kedua orang.'
   },
-  indonesianContrast: 'Bahasa Indonesia menambahkan “juga” setelah topik tanpa mengubah apa pun: “Saya juga pelajar.” Bahasa Jepang mengganti penanda topiknya: は dicopot, diganti も. Hasilnya, “juga” itu bukan kata tambahan — ia adalah penanda topiknya sendiri.',
-  meaning: 'Bayangkan dua orang memperkenalkan diri bergantian. Orang pertama berkata 私[わたし]は学生[がくせい]です. Orang kedua tidak perlu mengulang は — ia berkata 私[わたし]も学生[がくせい]です. も berkata: “topik saya, beritanya sama dengan yang baru kamu dengar.”\n\nKarena itu も tidak pernah berdiri tanpa acuan. Kalimat pertama dalam percakapan hampir tidak pernah memakai も, kecuali acuannya sudah jelas dari situasi — misalnya dua orang sama-sama memegang kartu pelajar. Kalau tidak ada yang mendahului, pendengar akan bertanya: “juga seperti siapa?”\n\nも juga bisa dipakai untuk negatif: 私[わたし]も先生[せんせい]ではありません berarti “saya juga bukan guru” — beritanya (“bukan guru”) sama dengan kalimat sebelumnya. Yang sama selalu beritanya, bukan topiknya: topiknya justru yang baru.',
-  visual: { kind: 'focus', caption: 'は membuka topik baru; も berkata “topik ini ikut berita yang tadi”.', items: [
-    { label: 'TOPIK BARU', form: 'は', description: 'berita apa pun, tanpa acuan sebelumnya' },
-    { label: 'IKUT SERTA', form: 'も', description: 'beritanya sama dengan kalimat sebelumnya' }
-  ] },
-  decisions: { steps: [
-    'Dengarkan kalimat sebelumnya — apa beritanya?',
-    'Tentukan topik barumu: orang atau benda yang lain.',
-    'Kalau beritanya sama, ganti は dengan も.',
-    'Kalau beritanya berbeda, pakai は seperti biasa.'
-  ], borderline: { situation: 'Ani berkata ia pelajar. Kamu ingin berkata kamu guru — bukan pelajar.', choice: '私[わたし]は先生[せんせい]です。', reason: 'Beritanya berbeda (guru vs pelajar), jadi tidak ada “juga” yang bisa dipakai. も di sini akan mengklaim kamu juga pelajar.' } },
-  comparison: { title: 'Topik baru atau “juga”', leftLabel: '私[わたし]は学生[がくせい]です。', rightLabel: '私[わたし]も学生[がくせい]です。', rows: [
-    { aspect: 'Kapan dipakai', left: 'Memperkenalkan berita apa pun.', right: 'Menimpali berita yang sama.' },
-    { aspect: 'Acuan', left: 'Tidak perlu kalimat sebelumnya.', right: 'Wajib ada kalimat sebelumnya.' },
-    { aspect: 'Arti', left: '“Saya pelajar.”', right: '“Saya juga pelajar.”' }
-  ] },
+  particlePages: {
+    formation: {
+      heading: 'Letakkan も tepat setelah orang yang ditambahkan.',
+      pattern: 'N₁ ＋ も ＋ N₂ です',
+      rows: [
+        { use: 'Ani mahasiswa', ja: 'リナさんも学生[がくせい]です。', translation: 'Rina juga mahasiswa.' },
+        { use: 'Yuki seorang guru', ja: 'ケンさんも先生[せんせい]です。', translation: 'Ken juga seorang guru.' }
+      ],
+      explanation: 'N₁ menyebut orang yang ditambahkan. N₂ adalah kata benda yang menyatakan status atau perannya. Bagian N₂ です menyampaikan informasi itu dengan sopan.',
+      note: 'Saat beralih dari Ani ke Rina, nama orangnya berubah dan 学生[がくせい]です tetap menyatakan status yang sama. Dalam pola ini, も menempati posisi yang dipakai は pada pola topik.'
+    },
+    examples: {
+      heading: 'Temukan acuannya dalam setiap situasi.',
+      sentence: {
+        label: 'Memperkenalkan rekan kerja',
+        ja: 'ミカさんも会社員[かいしゃいん]です。',
+        translation: 'Mika juga karyawan perusahaan.'
+      },
+      dialogue: {
+        label: 'Menanggapi perkenalan teman',
+        turns: [
+          { ja: 'A: 私[わたし]は学生[がくせい]です。', translation: 'A: Saya mahasiswa.' },
+          { ja: 'B: 私[わたし]も学生[がくせい]です。', translation: 'B: Saya juga mahasiswa.' }
+        ],
+        note: '私[わたし] pada giliran A merujuk pada A. Pada giliran B, kata itu merujuk pada B. Dengan も, B menyampaikan bahwa dirinya memiliki status yang sama dengan A.'
+      },
+      reading: {
+        label: 'Membaca dua profil di buletin kampus',
+        ja: 'ハナさんは日本人[にほんじん]です。ソラさんも日本人[にほんじん]です。',
+        translation: 'Hana orang Jepang. Sora juga orang Jepang.'
+      }
+    },
+    usage: {
+      heading: 'Periksa siapa acuannya dan informasi yang sama.',
+      steps: [
+        'Cari orang yang sudah diketahui memiliki status atau peran yang sedang dibahas. Pendengar bisa mengetahuinya dari ucapan sebelumnya atau dari situasi.',
+        'Tentukan apakah informasi itu juga berlaku bagi orang berikutnya. Jika ingin menyatakan kesamaan itu, letakkan も setelah nama orang yang ditambahkan.'
+      ],
+      borderlineTitle: 'Ketika acuannya terlihat di kartu peserta',
+      cases: [
+        { ja: 'リナさんも学生[がくせい]です。', description: 'Kamu dan temanmu sudah membaca bahwa Ani mahasiswa pada kartu pesertanya.' },
+        { ja: 'リナさんは学生[がくせい]です。', description: 'Kamu hanya ingin memperkenalkan status Rina sebagai fakta tersendiri.' }
+      ],
+      note: 'Kartu peserta sudah memberi tahu kalian bahwa Ani mahasiswa, jadi orang yang menjadi acuan dapat dipahami langsung dari situasi. リナさんも学生[がくせい]です。 wajar meskipun status Ani belum diucapkan. リナさんは学生[がくせい]です。 juga gramatikal dan sesuai ketika kamu hanya ingin menyebut status Rina. Pakai は untuk menyampaikan fakta itu jika situasinya belum memberi acuan yang jelas.'
+    },
+    comparison: {
+      heading: 'Fakta tentang Rina dan fakta yang juga berlaku bagi Rina.',
+      leftLabel: 'は',
+      rightLabel: 'も',
+      rows: [
+        { aspect: 'Ucapan', left: 'リナさんは学生[がくせい]です。', right: 'リナさんも学生[がくせい]です。' },
+        { aspect: 'Terjemahan', left: 'Rina mahasiswa.', right: 'Rina juga mahasiswa.' },
+        { aspect: 'Peran partikel', left: 'は menetapkan Rina sebagai topik.', right: 'も menandai Rina sebagai orang yang ditambahkan.' },
+        { aspect: 'Informasi yang disampaikan', left: 'Rina berstatus mahasiswa.', right: 'Status mahasiswa juga berlaku bagi Rina, seperti pada Ani dalam situasi ini.' }
+      ],
+      note: 'Kedua ucapan gramatikal ketika Ani dan Rina sama-sama mahasiswa. も menyatakan kesamaan itu secara eksplisit. Dengan は, kamu cukup menyampaikan status Rina.',
+      mistakesHeading: 'Periksa posisi も.',
+      mistakes: [
+        {
+          label: 'Perbaikan bentuk',
+          kind: 'form',
+          context: 'Kamu baru saja mengatakan bahwa Ani mahasiswa. Sekarang kamu ingin mengatakan bahwa Rina juga mahasiswa.',
+          wrong: 'リナさんはも学生[がくせい]です。',
+          right: 'リナさんも学生[がくせい]です。',
+          reason: 'Dalam pola ini, letakkan も langsung setelah リナさん. Posisi yang dipakai は pada pola topik kini ditempati も.'
+        }
+      ]
+    },
+    practice: {
+      heading: 'Cek pemahamanmu.',
+      intro: 'Baca konteksnya. Cari orang yang menjadi acuan, orang yang dibicarakan berikutnya, dan informasi yang berlaku bagi keduanya.'
+    },
+    summary: {
+      heading: 'Yang perlu diingat.',
+      points: [
+        'Pada N₁ も N₂ です, も langsung mengikuti orang yang ditambahkan.',
+        'N₂ です menyatakan status atau peran yang juga berlaku bagi orang itu.',
+        'Pendengar perlu bisa mengenali acuannya dari percakapan atau situasi.'
+      ],
+      production: {
+        heading: 'Perkenalkan dua peserta dengan pekerjaan yang sama.',
+        prompt: 'Di pertemuan klub bahasa, kamu memperkenalkan Nao dan Emi. Keduanya karyawan perusahaan. Tulis dua kalimat sopan. Gunakan は untuk menyebut pekerjaan Nao pada kalimat pertama. Gunakan も pada kalimat kedua untuk menyatakan bahwa Emi juga karyawan perusahaan.'
+      }
+    },
+    tutor: {
+      meaning: {
+        example: { ja: 'リナさんも学生[がくせい]です。', translation: 'Rina juga mahasiswa.' },
+        explanation: 'Kalimat acuan 「アニさんは学生[がくせい]です。」 berarti “Ani mahasiswa.” リナさん adalah orang yang ditambahkan. も mengikuti namanya, dan 学生[がくせい]です menyebut status yang sama.',
+        conclusion: 'Pendengar kini tahu bahwa status mahasiswa berlaku bagi Ani dan Rina.',
+        note: {
+          heading: 'Cari orang yang menjadi acuan.',
+          body: 'Kata “juga” mengajak pendengar menghubungkan status Rina dengan informasi yang sudah ia ketahui. Di sini, acuannya adalah Ani.'
+        },
+        contrast: {
+          heading: 'Saat hanya menyebut status Rina',
+          body: 'リナさんは学生[がくせい]です。 cukup untuk memberi tahu bahwa Rina mahasiswa. Dengan も, pembicara sekaligus menghubungkan status Rina dengan status Ani.'
+        }
+      },
+      formation: {
+        intro: 'Ani sudah diperkenalkan sebagai mahasiswa. Gunakan susunan berikut untuk menyampaikan bahwa Rina memiliki status yang sama.',
+        parts: [
+          { form: 'N₁', label: 'Orang yang ditambahkan' },
+          { form: 'も', label: 'Penanda penambahan' },
+          { form: 'N₂ です', label: 'Status atau peran yang juga berlaku' }
+        ],
+        worked: { parts: ['リナさん', 'も', '学生[がくせい]です。'], translation: 'Rina juga mahasiswa.' },
+        rowsHeading: 'Hubungkan kabar baru dengan informasi yang sudah diketahui.',
+        headers: { type: 'Informasi acuan', example: 'Ucapan lanjutan', translation: 'Arti' },
+        questionHeading: 'Dari kabar pertama ke kabar berikutnya.',
+        questionContext: 'Yuki sudah diperkenalkan sebagai guru. Ken punya pekerjaan yang sama. Bagaimana kamu menyampaikan kesamaan itu?',
+        turns: [{ label: 'Jawaban', ja: 'ケンさんも先生[せんせい]です。', translation: 'Ken juga seorang guru.' }],
+        answerNote: 'も mengikuti ケンさん. Informasi 先生[せんせい]です tetap berlaku bagi Yuki dan Ken.',
+        noteHeading: 'Nama berganti, statusnya sama.'
+      },
+      examples: {
+        intro: 'Acuan bisa berasal dari fakta yang baru disampaikan, dari ucapan lawan bicara, atau dari kalimat sebelumnya dalam bacaan.',
+        sentenceContext: 'Di pertemuan klub, kamu baru mengatakan bahwa Emi bekerja sebagai karyawan perusahaan. Lalu kamu memperkenalkan Mika, yang juga bekerja sebagai karyawan perusahaan.',
+        dialogueContext: 'Dua peserta sedang berkenalan. Setelah A menyebut statusnya, B menanggapi dengan menyebut status dirinya.',
+        readingContext: 'Buletin kampus memperkenalkan dua peserta. Kalimat pertama memberi informasi tentang Hana dan kalimat berikutnya beralih kepada Sora.',
+        sentenceNote: 'ミカさんも menambahkan Mika setelah Emi. 会社員[かいしゃいん]です menunjukkan jenis pekerjaan yang sama. Kedua orang itu bisa bekerja di perusahaan yang berbeda.',
+        readingNote: 'Kalimat pertama menetapkan Hana sebagai acuan. ソラさんも menghubungkan Sora dengan informasi yang sama, yaitu 日本人[にほんじん]です.'
+      },
+      usage: {
+        intro: 'Sebelum memakai も, pikirkan apa yang sudah diketahui pendengar tentang orang lain.',
+        titles: ['Siapa yang menjadi acuan?', 'Informasi apa yang berlaku bagi keduanya?'],
+        examplesHeading: 'Dua cara menyampaikan status Rina.',
+        context: 'Kamu dan temanmu membaca kartu peserta Ani yang mencantumkan status mahasiswa. Lalu kamu menunjuk Rina.',
+        examples: [
+          { label: 'Menghubungkan Rina dengan Ani', ja: 'リナさんも学生[がくせい]です。', translation: 'Rina juga mahasiswa.' },
+          { label: 'Menyebut status Rina saja', ja: 'リナさんは学生[がくせい]です。', translation: 'Rina mahasiswa.' }
+        ]
+      },
+      comparison: {
+        intro: 'Bayangkan Ani dan Rina sama-sama mahasiswa. Perhatikan apa yang disampaikan tentang Rina ketika partikelnya berubah.'
+      },
+      practice: {
+        headings: [
+          { questionId: 'G006-Q4', heading: 'Perkenalan di kelas' },
+          { questionId: 'G006-Q5', heading: 'Membaca kabar tentang dua orang' },
+          { questionId: 'G006-Q6', heading: 'Memperbaiki kalimat perkenalan' },
+          { questionId: 'G006-Q7', heading: 'Perkenalan di stan orientasi' }
+        ]
+      },
+      summary: {
+        reminder: { ja: 'アニさんは学生[がくせい]です。リナさんも学生[がくせい]です。', translation: 'Ani mahasiswa. Rina juga mahasiswa.' },
+        given: [
+          { ja: 'ナオさん', translation: 'Nao' },
+          { ja: 'エミさん', translation: 'Emi' },
+          { ja: '会社員[かいしゃいん]', translation: 'karyawan perusahaan' }
+        ],
+        rubric: [
+          'Kalimat pertama memakai は setelah nama Nao dan menetapkan pekerjaannya sebagai acuan.',
+          'Kalimat kedua menempatkan も tepat setelah nama Emi.',
+          'Kedua kalimat memakai 会社員[かいしゃいん]です untuk menyampaikan pekerjaan yang sama dengan sopan.'
+        ],
+        writingHint: 'Tulis dua kalimat perkenalan.'
+      }
+    }
+  },
+  indonesianContrast: 'Dalam “Rina juga mahasiswa”, kata “juga” menunjukkan bahwa status mahasiswa berlaku bagi Rina seperti bagi Ani. Pada pola Jepang ini, tempatkan も langsung setelah nama orang yang ditambahkan.',
+  meaning: 'Saat orientasi kampus, seorang peserta mengatakan 「アニさんは学生[がくせい]です。」 (“Ani mahasiswa.”). Ia lalu berkata 「リナさんも学生[がくせい]です。」 (“Rina juga mahasiswa.”).\n\nリナさん adalah orang yang ditambahkan. も mengikuti namanya. 学生[がくせい]です menyatakan status yang juga berlaku bagi Rina, dengan Ani sebagai acuan.',
+  visual: {
+    kind: 'focus',
+    caption: 'Orang yang ditambahkan, penandanya, lalu status yang sama.',
+    items: [
+      { label: 'Orang yang ditambahkan', form: 'リナさん', description: 'Rina, orang yang sedang diperkenalkan.' },
+      { label: 'Penanda penambahan', form: 'も', description: 'Menghubungkan informasi tentang Rina dengan informasi yang sudah disampaikan tentang Ani.' },
+      { label: 'Status yang sama', form: '学生[がくせい]です。', description: 'Rina berstatus mahasiswa, sama seperti Ani.' }
+    ]
+  },
+  decisions: {
+    steps: [
+      'Cari orang yang sudah diketahui memiliki status atau peran yang sedang dibahas. Pendengar bisa mengetahuinya dari ucapan sebelumnya atau dari situasi.',
+      'Tentukan apakah informasi itu juga berlaku bagi orang berikutnya. Jika ingin menyatakan kesamaan itu, letakkan も setelah nama orang yang ditambahkan.'
+    ],
+    borderline: {
+      situation: 'Kamu dan temanmu membaca kartu peserta Ani yang mencantumkan status mahasiswa. Lalu kamu menunjuk Rina.',
+      choice: 'リナさんも学生[がくせい]です。',
+      reason: 'Kartu peserta sudah memberi tahu kalian bahwa Ani mahasiswa, jadi orang yang menjadi acuan dapat dipahami langsung dari situasi. リナさんも学生[がくせい]です。 wajar meskipun status Ani belum diucapkan. リナさんは学生[がくせい]です。 juga gramatikal dan sesuai ketika kamu hanya ingin menyebut status Rina. Pakai は untuk menyampaikan fakta itu jika situasinya belum memberi acuan yang jelas.'
+    }
+  },
+  comparison: {
+    title: 'Fakta tentang Rina dan fakta yang juga berlaku bagi Rina.',
+    leftLabel: 'は',
+    rightLabel: 'も',
+    rows: [
+      { aspect: 'Ucapan', left: 'リナさんは学生[がくせい]です。', right: 'リナさんも学生[がくせい]です。' },
+      { aspect: 'Terjemahan', left: 'Rina mahasiswa.', right: 'Rina juga mahasiswa.' },
+      { aspect: 'Peran partikel', left: 'は menetapkan Rina sebagai topik.', right: 'も menandai Rina sebagai orang yang ditambahkan.' },
+      { aspect: 'Informasi yang disampaikan', left: 'Rina berstatus mahasiswa.', right: 'Status mahasiswa juga berlaku bagi Rina, seperti pada Ani dalam situasi ini.' }
+    ]
+  },
   examples: [
-    { kind: 'sentence', context: 'Di kelas, guru baru saja menyebut dirinya orang Jepang. Kamu menimpali.', ja: '私[わたし]も日本人[にほんじん]です。', translation: 'Saya juga orang Jepang.', note: 'も mengacu pada kalimat guru sebelumnya: beritanya (“orang Jepang”) sama.' },
-    { kind: 'dialogue', context: 'Dua murid baru memperkenalkan diri bergantian.', ja: 'A：私[わたし]は学生[がくせい]です。\nB：私[わたし]も学生[がくせい]です。', translation: 'A: Saya seorang pelajar.\nB: Saya juga seorang pelajar.', note: 'B memakai も karena beritanya sama dengan A. Mengulang は juga gramatikal, tetapi kehilangan nuansa “juga”.' },
-    { kind: 'reading', context: 'Kamu mencatat siapa saja yang pelajar dan siapa yang guru.', ja: 'アニさんは学生[がくせい]です。私[わたし]も学生[がくせい]です。田中[たなか]さんは先生[せんせい]です。', translation: 'Ani seorang pelajar. Saya juga seorang pelajar. Bapak Tanaka seorang guru.', note: 'Kalimat kedua memakai も; kalimat ketiga kembali ke は karena topik dan beritanya baru.' }
+    {
+      kind: 'sentence',
+      context: 'Di pertemuan klub, kamu baru mengatakan bahwa Emi bekerja sebagai karyawan perusahaan. Lalu kamu memperkenalkan Mika, yang juga bekerja sebagai karyawan perusahaan.',
+      ja: 'ミカさんも会社員[かいしゃいん]です。',
+      translation: 'Mika juga karyawan perusahaan.',
+      note: 'ミカさんも menambahkan Mika setelah Emi. 会社員[かいしゃいん]です menunjukkan jenis pekerjaan yang sama. Kedua orang itu bisa bekerja di perusahaan yang berbeda.'
+    },
+    {
+      kind: 'dialogue',
+      context: 'Dua peserta sedang berkenalan. Setelah A menyebut statusnya, B menanggapi dengan menyebut status dirinya.',
+      ja: 'A: 私[わたし]は学生[がくせい]です。\nB: 私[わたし]も学生[がくせい]です。',
+      translation: 'A: Saya mahasiswa.\nB: Saya juga mahasiswa.',
+      note: '私[わたし] pada giliran A merujuk pada A. Pada giliran B, kata itu merujuk pada B. Dengan も, B menyampaikan bahwa dirinya memiliki status yang sama dengan A.'
+    },
+    {
+      kind: 'reading',
+      context: 'Buletin kampus memperkenalkan dua peserta. Kalimat pertama memberi informasi tentang Hana dan kalimat berikutnya beralih kepada Sora.',
+      ja: 'ハナさんは日本人[にほんじん]です。ソラさんも日本人[にほんじん]です。',
+      translation: 'Hana orang Jepang. Sora juga orang Jepang.',
+      note: 'Kalimat pertama menetapkan Hana sebagai acuan. ソラさんも menghubungkan Sora dengan informasi yang sama, yaitu 日本人[にほんじん]です.'
+    }
   ],
-  production: { prompt: 'Temanmu berkata ia seorang pelajar. Jawab bahwa kamu juga seorang pelajar.', given: ['私[わたし]は学生[がくせい]です — temanmu seorang pelajar', '私[わたし] — saya', '学生[がくせい]です — seorang pelajar'], rubric: ['も menggantikan は pada topik 私[わたし].', 'Berita “pelajar” sama dengan kalimat temanmu.', 'Kalimat ditutup dengan です.'], sample: '私[わたし]も学生[がくせい]です。', translation: 'Saya juga seorang pelajar.', note: 'Jangan menulis 私[わたし]はも学生[がくせい]です — は dan も tidak dipakai bersamaan.' },
+  production: {
+    prompt: 'Di pertemuan klub bahasa, kamu memperkenalkan Nao dan Emi. Keduanya karyawan perusahaan. Tulis dua kalimat sopan. Gunakan は untuk menyebut pekerjaan Nao pada kalimat pertama. Gunakan も pada kalimat kedua untuk menyatakan bahwa Emi juga karyawan perusahaan.',
+    given: ['ナオさん — Nao', 'エミさん — Emi', '会社員[かいしゃいん] — karyawan perusahaan'],
+    rubric: [
+      'Kalimat pertama memakai は setelah nama Nao dan menetapkan pekerjaannya sebagai acuan.',
+      'Kalimat kedua menempatkan も tepat setelah nama Emi.',
+      'Kedua kalimat memakai 会社員[かいしゃいん]です untuk menyampaikan pekerjaan yang sama dengan sopan.'
+    ],
+    sample: 'ナオさんは会社員[かいしゃいん]です。\nエミさんも会社員[かいしゃいん]です。',
+    translation: 'Nao karyawan perusahaan.\nEmi juga karyawan perusahaan.',
+    note: 'Ucapan pertama memberi informasi acuan tentang Nao. Ucapan kedua memakai も setelah Emi dan mempertahankan 会社員[かいしゃいん]です sebagai informasi yang sama.'
+  },
   questions: [
-    { prompt: 'Ani berkata ia seorang pelajar. Kamu juga pelajar. Lengkapi jawabanmu.', stem: '私[わたし]＿＿学生[がくせい]です。', options: ['は', 'も', 'が', 'の'], answer: 1, feedback: ['は gramatikal, tetapi tidak menyampaikan “juga” seperti yang diminta konteks.', 'Tepat. も menggantikan は dan berarti beritanya sama dengan kalimat Ani.', 'が menyorot subjek sebagai jawaban “siapa?” — bukan “juga”.', 'の menghubungkan kata benda; ia tidak menandai topik “juga”.'] },
-    { prompt: 'Apa yang disampaikan も dalam kalimat berikut?', stem: 'A：私[わたし]は学生[がくせい]です。\nB：私[わたし]も学生[がくせい]です。', options: ['B bukan pelajar.', 'B pelajar, sama seperti A.', 'B adalah guru A.', 'B bertanya tentang A.'], answer: 1, feedback: ['も berarti “juga” — B menyatakan dirinya pelajar.', 'Tepat. も menandai B ikut pada berita yang sama dengan A.', 'Tidak ada keterangan guru dalam kalimat B.', 'Kalimat B adalah pernyataan, bukan pertanyaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]はも学生[がくせい]です。', options: ['私[わたし]も学生[がくせい]です。', '私[わたし]はが学生[がくせい]です。', '私[わたし]はの学生[がくせい]です。', '私[わたし]はを学生[がくせい]です。'], answer: 0, feedback: ['Tepat. も menggantikan は — keduanya tidak dipakai bersamaan.', 'が tidak digabung dengan は seperti ini.', 'の tidak menggantikan は pada topik.', 'を tidak menggantikan は pada topik.'] },
-    { prompt: 'Guru berkata ia orang Jepang. Kamu juga orang Jepang. Pilih kalimat yang tepat untuk menimpali.', stem: '', options: ['私[わたし]は日本人[にほんじん]です。', '私[わたし]も日本人[にほんじん]です。', '私[わたし]が日本人[にほんじん]です。', '私[わたし]の日本人[にほんじん]です。'], answer: 1, feedback: ['Kalimat ini gramatikal, tetapi tidak menyampaikan “juga” — konteksnya menimpali.', 'Tepat. も berarti kamu ikut pada berita yang sama dengan guru.', 'が menyorot “saya” sebagai jawaban “siapa?” — bukan “juga”.', 'Kalimat ini tidak lengkap sebagai pernyataan “saya juga orang Jepang”.'] }
+    {
+      prompt: 'Di awal kelas, panitia sudah mengatakan bahwa Yuki seorang guru. Kini ia memperkenalkan Ken dan ingin menyampaikan secara eksplisit bahwa Ken juga seorang guru. Pilih ucapannya.',
+      stem: 'ユキさんは先生[せんせい]です。',
+      options: ['ケンさんは先生[せんせい]です。', 'ケンさんも先生[せんせい]です。', 'ユキさんは先生[せんせい]です。', 'ケンさんは学生[がくせい]です。'],
+      answer: 1,
+      feedback: [
+        'は menetapkan Ken sebagai topik. Kalimat ini menyebut pekerjaannya sebagai guru. Untuk menyatakan kesamaan pekerjaan dengan Yuki secara eksplisit, diperlukan も.',
+        'Tepat. ケンさんも menambahkan Ken dan mempertahankan 先生[せんせい]です sebagai informasi yang sama.',
+        'Kalimat ini mengulangi informasi tentang Yuki. Panitia kini ingin memperkenalkan Ken.',
+        'は memperkenalkan Ken sebagai topik. 学生[がくせい]です menyebut status mahasiswa, sementara Ken diperkenalkan sebagai guru.'
+      ]
+    },
+    {
+      prompt: 'Buletin kampus memperkenalkan dua peserta. Siapa yang ditambahkan dan informasi apa yang berlaku untuk keduanya?',
+      stem: 'ハナさんは日本人[にほんじん]です。\nソラさんも日本人[にほんじん]です。',
+      options: [
+        'Hana ditambahkan. Hana dan Sora sama-sama orang Jepang.',
+        'Sora ditambahkan. Hana dan Sora sama-sama mahasiswa.',
+        'Sora ditambahkan. Hana dan Sora sama-sama orang Jepang.',
+        'Sora ditambahkan. Hana dan Sora sama-sama guru.'
+      ],
+      answer: 2,
+      feedback: [
+        'Informasi tentang keduanya sudah tepat. も mengikuti ソラさん, sehingga Sora adalah orang yang ditambahkan setelah Hana.',
+        'も memang mengikuti Sora. Status mahasiswa memerlukan 学生[がくせい], sedangkan bacaan menyebut 日本人[にほんじん].',
+        'Tepat. Hana menjadi acuan. ソラさんも menambahkan Sora pada informasi 日本人[にほんじん]です.',
+        'Orang yang ditambahkan sudah tepat. Untuk menyatakan peran guru, kata yang digunakan adalah 先生[せんせい]. Di sini, informasi tentang keduanya adalah 日本人[にほんじん]です.'
+      ]
+    },
+    {
+      prompt: 'Kamu baru mengatakan bahwa Mika mahasiswa. Kamu ingin melanjutkan dengan kalimat yang berarti “Ren juga mahasiswa.” Pilih perbaikan untuk draf berikut.',
+      stem: 'レンさんはも学生[がくせい]です。',
+      options: ['レンさんも学生[がくせい]です。', 'レンさんは学生[がくせい]です。', 'ミカさんは学生[がくせい]です。', 'レンさんも先生[せんせい]です。'],
+      answer: 0,
+      feedback: [
+        'Tepat. も langsung mengikuti レンさん. 学生[がくせい]です menyatakan status yang sama dengan Mika.',
+        'は menyampaikan fakta yang benar tentang Ren. Untuk mempertahankan makna “juga”, pakai も di posisi itu.',
+        'Kalimatnya gramatikal dan mengulangi status Mika. Revisi perlu menyebut Ren sebagai orang yang ditambahkan.',
+        'Posisi も sudah tepat. 先生[せんせい]です mengubah informasinya menjadi guru, sementara maksud awalnya mahasiswa.'
+      ]
+    },
+    {
+      prompt: 'Di stan orientasi, panitia sudah mengatakan bahwa Mei mahasiswa internasional. Dai juga mahasiswa internasional. Ken seorang guru. Pilih ucapan yang secara eksplisit menambahkan peserta yang memiliki status sama dengan Mei.',
+      stem: 'メイさんは留学生[りゅうがくせい]です。',
+      options: ['ケンさんは先生[せんせい]です。', 'ダイさんは留学生[りゅうがくせい]です。', 'ケンさんは留学生[りゅうがくせい]です。', 'ダイさんも留学生[りゅうがくせい]です。'],
+      answer: 3,
+      feedback: [
+        'Kalimat itu menyampaikan peran Ken secara tepat. Yang dicari adalah peserta dengan status yang sama seperti Mei.',
+        'Kalimat itu menyampaikan status Dai secara tepat. は menetapkan Dai sebagai topik. Soal juga meminta kesamaan dengan Mei dinyatakan secara eksplisit.',
+        '留学生[りゅうがくせい] menunjukkan status yang dicari. Dalam situasi ini, status tersebut berlaku bagi Dai dan Mei, sementara Ken adalah guru.',
+        'Tepat. ダイさんも menambahkan Dai, dan 留学生[りゅうがくせい]です menyatakan status yang juga dimiliki Mei.'
+      ]
+    }
   ],
-  summary: ['も berarti “juga”: beritanya sama dengan kalimat sebelumnya.', 'も menggantikan は — jangan pakai keduanya bersamaan.', 'Beritanya berbeda? Kembali pakai は.']
+  summary: [
+    'Pada N₁ も N₂ です, も langsung mengikuti orang yang ditambahkan.',
+    'N₂ です menyatakan status atau peran yang juga berlaku bagi orang itu.',
+    'Pendengar perlu bisa mengenali acuannya dari percakapan atau situasi.'
+  ]
 };

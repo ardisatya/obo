@@ -1,8 +1,6 @@
 /* Session Focus catalog; shared foundations and unit picker match VocabularyHome. */
 .kanji-home-page>.learn-shell{max-width:none;padding:var(--space-6) var(--space-10) var(--space-8);}
-.kanji-home .vocabulary-heading{padding-bottom:var(--space-3);}
-.kanji-home .vocabulary-progress{padding:var(--space-1) 0 var(--space-5);margin-bottom:0;}
-.kanji-home .vocabulary-progress p{font-size:var(--text-base);}
+.kanji-home .vocabulary-heading{padding-bottom:0;}
 .kanji-home h2{font-size:var(--text-title);line-height:1.4;letter-spacing:-.025em;margin:0 0 var(--space-2);}
 .kanji-home-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--space-8);padding-top:var(--space-4);align-items:start;}
 .kanji-home-syllabus,.kanji-home-preview{min-width:0;}

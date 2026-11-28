@@ -2,15 +2,20 @@ import {validateLessonV2Shape} from './grammar-v2-validate.mjs';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {loadAuthoredLessons,authoredFiles as baseFiles} from './learn-sources.mjs';
-import {validateAnnotated,validateTeaching} from './learn-content.mjs';
+import {compileCourse,validateAnnotated,validateTeaching} from './learn-content.mjs';
 import {lessonFiles,authoredFiles} from '../content/learn/grammar-v2/index.mjs';
 export const GRAMMAR_CONTENT_VERSION='1.2.0';
 export {visualKinds} from './grammar-v2-validate.mjs';
-const skills=['context','nuance','correction','exam'];
+const skills=['context','nuance','correction','exam','application','form'];
 const digest=value=>createHash('sha256').update(value).digest('hex');
 const requireText=(value,label)=>{if(typeof value!=='string'||!value.trim()||/TODO|PLACEHOLDER|lorem ipsum|\uFFFD|\?{2,}|<[^>]+>/iu.test(value))throw Error(label+' tidak lengkap.');};
 const texts=(object,keys,label)=>{for(const key of keys)requireText(object?.[key],label+' '+key);};
 const list=(value,min,max,label)=>{if(!Array.isArray(value)||value.length<min||value.length>max)throw Error(label+' jumlah tidak valid.');return value;};
+
+export async function compileFullGrammarV2(inventory,lessons,editorial){
+ const {unitReviews}=await import('../content/learn/grammar-v2/unit-reviews.mjs');
+ return compileCourse(inventory,lessons,editorial,{version:GRAMMAR_CONTENT_VERSION,reviewQuestionCount:25,unitReviews});
+}
 
 /** Compose authored additions over explicit unchanged reviewed dependencies, without mutation. */
 export function composeLessonV2(base,patch){
@@ -28,11 +33,23 @@ export function composeLessonV2(base,patch){
  if(Object.hasOwn(data,'particlePages'))teaching.particlePages=data.particlePages;
  if(Object.hasOwn(data,'verbPages'))teaching.verbPages=data.verbPages;
  if(Object.hasOwn(data,'sentencePages'))teaching.sentencePages=data.sentencePages;
+ if(Object.hasOwn(data,'adjectivePages'))teaching.adjectivePages=data.adjectivePages;
+ if(Object.hasOwn(data,'timeCounterPages'))teaching.timeCounterPages=data.timeCounterPages;
  for(const key of ['goal','situation','formation','mistakes','summary'])if(Object.hasOwn(data,key))teaching[key]=data[key];
- const questions=list(data.questions,4,4,base.id+' questions').map((question,index)=>{
+ const questions=list(data.questions,4,6,base.id+' questions').map((question,index)=>{
+  const kind=question.kind??'mcq';
+  const id=`${base.id}-Q${index+4}`,skill=question.skill??skills[index]??'application';
+  if(kind==='production'){
+   return {id,kind,prompt:question.prompt,stem:question.stem??'',skill,options:[],correctOptionId:'',explanation:question.explanation,productionKey:question.productionKey};
+  }
   list(question.options,4,4,base.id+' options');list(question.feedback,4,4,base.id+' feedback');
   if(!Number.isInteger(question.answer)||question.answer<0||question.answer>3)throw Error(base.id+' answer key tidak valid.');
-  return {id:`${base.id}-Q${index+4}`,prompt:question.prompt,stem:question.stem,skill:skills[index],
+  const correctOrder=kind==='star-order'&&Array.isArray(question.correctOrder)?question.correctOrder.map(item=>typeof item==='number'?String.fromCharCode(97+item):item):undefined;
+  return {id,...(kind!=='mcq'?{kind}:{}),prompt:question.prompt,stem:question.stem??'',skill,
+   ...(question.targetText?{targetText:question.targetText}:{}),
+   ...(question.starOrder?{starOrder:question.starOrder}:{}),
+   ...(correctOrder?{correctOrder}:{}),
+   ...(question.cloze?{cloze:question.cloze}:{}),
    options:question.options.map((text,i)=>({id:String.fromCharCode(97+i),text})),
    correctOptionId:String.fromCharCode(97+question.answer),explanation:question.feedback[question.answer],
    optionFeedback:Object.fromEntries(question.feedback.map((text,i)=>[String.fromCharCode(97+i),text]))};

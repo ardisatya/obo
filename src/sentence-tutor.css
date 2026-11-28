@@ -1,0 +1,67 @@
+/* Sentence frames share tutor surfaces while keeping their own formation model. */
+.guided-lesson[data-sentence-tutor] .lesson-meaning-example .lesson-ja{font-size:var(--text-title);line-height:1.75;}
+.sentence-tutor-formula{list-style:none;display:grid;grid-template-columns:repeat(var(--verb-columns,3),minmax(0,1fr));gap:var(--space-8);padding:0;margin:var(--space-5) 0 var(--space-6);}
+.sentence-tutor-formula li{position:relative;min-width:0;padding:var(--space-3);border-radius:var(--radius-control);background:var(--mint);text-align:center;}
+.sentence-tutor-formula li:nth-child(3n+2){background:var(--sky);}
+.sentence-tutor-formula li:nth-child(3n+3){background:var(--sand);}
+.sentence-tutor-formula li>svg{position:absolute;top:50%;left:calc(-1 * var(--space-8));width:var(--space-8);transform:translateY(-50%);color:var(--muted);}
+.sentence-tutor-formula .lesson-ja{font-size:var(--text-title);line-height:1.7;}
+.sentence-tutor-formula p+p{font-size:var(--text-sm);margin-top:var(--space-1);}
+.sentence-tutor-formula[data-flow="stacked"]{grid-template-columns:1fr;}
+.sentence-tutor-formula[data-flow="stacked"] li>svg{top:calc(-1 * var(--space-8));left:calc(50% - var(--space-4));height:var(--space-8);transform:none;}
+.sentence-tutor-worked .lesson-ja{display:grid;grid-template-columns:repeat(var(--verb-columns,3),minmax(0,1fr));gap:var(--space-8);}
+.sentence-tutor-worked[data-flow="stacked"] .lesson-ja{grid-template-columns:1fr;}
+.sentence-tutor-worked .lesson-ja>span{min-width:0;text-align:center;padding:var(--space-1) var(--space-3);border-radius:var(--radius-control);background:var(--mint);}
+.sentence-tutor-worked .lesson-ja>span:nth-child(3n+2){background:var(--sky);}
+.sentence-tutor-worked .lesson-ja>span:nth-child(3n+3){background:var(--sand);}
+.sentence-tutor-worked p+p{margin-top:var(--space-2);}
+.sentence-tutor-type-table th:first-child{width:16%;}
+.sentence-tutor-type-table th:nth-child(2){width:48%;}
+.sentence-tutor-type-note{margin-top:var(--space-3);padding-left:var(--space-4);border-left:1px solid var(--border);}
+.sentence-tutor-question-table th:first-child{width:13%;}
+.sentence-tutor-question-table{position:relative;}
+.sentence-tutor-question-table td:nth-child(2){width:53%;}
+.sentence-tutor-question-table tbody tr:nth-child(odd)>th{background:var(--sky);}
+.sentence-tutor-question-table tbody tr:nth-child(even)>th{background:var(--mint);}
+.sentence-tutor-sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;}
+.tutor-example-context{margin:0 0 var(--space-2);font-size:var(--text-base);color:var(--muted);}
+.tutor-comparison-context{padding:var(--space-3) var(--space-4);border-radius:var(--radius-control);background:var(--sky);margin-bottom:var(--space-4);}
+.tutor-corrections article>h4{margin-bottom:var(--space-3);}
+.tutor-context-label{display:inline-block;padding:var(--space-1) var(--space-3);border-radius:var(--radius-pill);font-size:var(--text-sm);background:var(--danger-soft);color:var(--danger);}
+.guided-lesson[data-sentence-tutor] .tutor-examples article>.tutor-quote{padding:var(--space-3) var(--space-4);border-radius:var(--radius-control);background:var(--sky);}
+@media(max-width:850px){.sentence-tutor-formula{gap:var(--space-6);}.sentence-tutor-formula li>svg{left:calc(-1 * var(--space-6));width:var(--space-6);}.sentence-tutor-formula[data-flow="stacked"] li>svg{top:calc(-1 * var(--space-6));left:calc(50% - var(--space-3));height:var(--space-6);}.sentence-tutor-formula .lesson-ja{font-size:var(--text-lg);}}
+@media(max-width:600px){.sentence-tutor-formula{grid-template-columns:1fr;}.sentence-tutor-formula li>svg{top:calc(-1 * var(--space-6));left:calc(50% - var(--space-3));height:var(--space-6);transform:none;}.sentence-tutor-type-table th:first-child{width:20%;}.sentence-tutor-type-table th:nth-child(2){width:45%;}}
+@media(max-width:850px){.sentence-tutor-worked .lesson-ja{gap:var(--space-6);}}
+@media(max-width:600px){.sentence-tutor-worked .lesson-ja{grid-template-columns:1fr;}}
+/* Keep a formula slot and its example together when the frame wraps. */
+.sentence-tutor-formula.sentence-frame-grid{--frame-gap:var(--space-8);grid-template-columns:repeat(var(--verb-columns),minmax(0,1fr));column-gap:var(--frame-gap);row-gap:var(--space-6);}
+.sentence-tutor-formula.sentence-frame-grid>li{min-width:calc(var(--space-10)*3 + var(--space-2));padding:0;background:none;border-radius:0;}
+.sentence-frame-grid[data-worked]>li{display:grid;grid-template-rows:subgrid;grid-row:span 2;}
+.sentence-frame-part{position:relative;min-width:0;background:var(--mint);border-radius:var(--radius-control);padding:var(--space-3);text-align:center;}
+.sentence-frame-grid>li:nth-child(3n+2) .sentence-frame-part,.sentence-frame-grid>li:nth-child(3n+2) .sentence-tutor-worked .lesson-ja>span{background:var(--sky);}
+.sentence-frame-grid>li:nth-child(3n+3) .sentence-frame-part,.sentence-frame-grid>li:nth-child(3n+3) .sentence-tutor-worked .lesson-ja>span{background:var(--sand);}
+.sentence-frame-part>svg{position:absolute;left:calc(-1 * var(--frame-gap));top:50%;width:var(--frame-gap);transform:translateY(-50%);color:var(--muted);}
+.sentence-frame-grid>li[data-row-start] .sentence-frame-part>svg{left:calc(50% - var(--space-3));top:calc(-1 * var(--space-6));width:var(--space-6);height:var(--space-6);transform:none;}
+.sentence-frame-grid .sentence-tutor-worked .lesson-ja{grid-template-columns:1fr;gap:0;}
+.sentence-frame-grid .sentence-tutor-worked{display:grid;}
+.sentence-frame-grid .sentence-tutor-worked .lesson-ja>span{align-self:stretch;}
+.sentence-frame-grid[data-worked]{margin-bottom:var(--space-2);}
+@media(max-width:850px){
+ .sentence-tutor-formula.sentence-frame-grid{--frame-gap:var(--space-4);}
+ .sentence-tutor-formula.sentence-frame-grid>li{min-width:calc(var(--space-10)*2 + var(--space-6) + var(--space-1));}
+ .sentence-frame-part{padding:var(--space-2);}
+ .sentence-frame-grid .sentence-tutor-worked .lesson-ja>span{padding-inline:var(--space-2);}
+}
+/* Prefer a compact single row before moving slots to another row. */
+.sentence-tutor-formula.sentence-frame-grid[data-density="compact"]{--frame-gap:var(--space-4);}
+.sentence-tutor-formula.sentence-frame-grid[data-density="compact"]>li{min-width:calc(var(--space-10)*2 + var(--space-4));}
+.sentence-frame-grid[data-density="compact"] .sentence-frame-part{padding:var(--space-2);}
+.sentence-frame-grid[data-density="compact"] .lesson-ja{font-size:calc(var(--text-title) - var(--space-1));}
+.sentence-frame-grid[data-density="compact"] .sentence-tutor-worked .lesson-ja>span{padding:var(--space-1) var(--space-2);}
+.sentence-tutor-formula.sentence-frame-grid[data-density="dense"]{--frame-gap:var(--space-3);}
+.sentence-tutor-formula.sentence-frame-grid[data-density="dense"]>li{min-width:calc(var(--space-10) + var(--space-8));}
+.sentence-frame-grid[data-density="dense"] .sentence-frame-part{padding:var(--space-1);}
+.sentence-frame-grid[data-density="dense"] .lesson-ja{font-size:var(--text-base);}
+.sentence-frame-grid[data-density="dense"] .sentence-frame-part p+p{font-size:var(--text-xs);}
+.sentence-frame-grid[data-density="dense"] .sentence-tutor-worked .lesson-ja>span{padding:var(--space-1);}
+@media(max-width:850px){.sentence-frame-grid[data-density="compact"] .lesson-ja{font-size:var(--text-lg);}}

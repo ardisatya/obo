@@ -1,121 +1,560 @@
 export default {
-  id: 'G098',
-  title: 'Keadaan hasil dengan Vています',
-  heading: '“Sudah...” — hasil yang bertahan sebagai keadaan.',
-  definition: 'Fungsi ketiga ています: kata kerja perubahan keadaan yang sudah selesai, tetapi hasilnya masih bertahan sekarang. 結婚[けっこん]しています bukan “sedang menikah”, melainkan “sudah menikah (dan masih menikah)”. Di N5, fungsi ini dipakai untuk kata kerja perubahan yang paling dasar.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '結婚[けっこん]して', label: 'BENTUK TE', note: '結婚[けっこん]します → 結婚[けっこん]して' },
-      { form: 'います', label: 'HASIL BERTAHAN', note: 'keadaan sesudah perubahan' },
-      { form: '（今[いま]の状態[じょうたい]）', label: 'KEADAAN SEKARANG', note: 'bukan kegiatan yang sedang berjalan' }
-    ],
-    caption: '田中[たなか]さんは結婚[けっこん]しています。 — “Tanaka sudah menikah.”',
-    example: { ja: '私[わたし]は東京[とうきょう]に住[す]んでいます。', translation: 'Saya tinggal di Tokyo. Hasil dari pindah — keadaan yang bertahan.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuknya sama — kata kerjanya yang khusus.', pattern: 'V-perubahan-te ＋ います',
-      groups: [
-        { group: 'V1 (godan)', verb: '知[し]ります', stem: '知[し]って', result: '知[し]っています（tahu）' },
-        { group: 'V2 (ichidan)', verb: '着[き]ます', stem: '着[き]て', result: '着[き]ています（memakai）' },
-        { group: 'V3 (tidak beraturan)', verb: '結婚[けっこん]します', stem: '結婚[けっこん]して', result: '結婚[けっこん]しています（sudah menikah）' }
-      ],
-      variants: [
-        { use: 'Negatif', ja: '私[わたし]はまだ結婚[けっこん]していません。', translation: 'Saya belum menikah.' },
-        { use: 'Tanya', ja: '山田[やまだ]さんは結婚[けっこん]していますか。', translation: 'Apakah Yamada sudah menikah?' },
-        { use: 'Tempat tinggal', ja: '私[わたし]は大阪[おおさか]に住[す]んでいます。', translation: 'Saya tinggal di Osaka.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai ています hasil untuk semua kata kerja. 本[ほん]を読[よ]んでいます tidak berarti “sudah membaca” — itu progresif atau kebiasaan. Fungsi hasil hanya untuk kata kerja perubahan keadaan seperti 結婚[けっこん]する、知[し]る、住[す]む、着[き]る. Daftar lengkapnya di luar N5; di bab ini kuasai empat kata kerja ini. Daftar tertutup N5: 結婚[けっこん]する・知[し]る・住[す]む・着[き]る — jangan tambah kata kerja lain tanpa review editorial.'
-    },
-    examples: {
-      heading: 'Tiga situasi keadaan hasil.',
-      sentence: { label: '1 · Kalimat tunggal — status', ja: '山田[やまだ]さんは結婚[けっこん]しています。', translation: 'Yamada sudah menikah.' },
-      dialogue: {
-        label: '2 · Dialog — bertanya status',
-        turns: [
-          { ja: 'A：田中[たなか]さんは結婚[けっこん]していますか。', translation: 'Apakah Tanaka sudah menikah?' },
-          { ja: 'B：はい、結婚[けっこん]しています。', translation: 'Ya, sudah menikah.' }
-        ],
-        note: 'Pertanyaan tentang status memakai ています hasil; jawabannya menegaskan keadaan yang bertahan.'
+  "id": "G098",
+  "title": "Vています（結果状態[けっかじょうたい]） · Keadaan setelah perubahan",
+  "heading": "Ceritakan keadaan yang terlihat sekarang",
+  "definition": "Kamu tiba di depan sebuah ruangan bersama temanmu. Pintunya sudah rapat dan diam. Kamu memberi tahu temanmu apa yang terlihat.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ドアが",
+        "label": "Benda yang diamati"
       },
-      reading: { label: '3 · Bacaan singkat — perkenalan diri', ja: '私[わたし]はアニです。インドネシアに住[す]んでいます。日本語[にほんご]を知[し]っています。今日[きょう]は青[あお]いシャツを着[き]ています。', translation: 'Saya Ani. Saya tinggal di Indonesia. Saya tahu bahasa Jepang. Hari ini saya memakai kemeja biru. Empat keadaan hasil dalam satu perkenalan.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah kata kerjanya kata kerja perubahan keadaan (結婚[けっこん]する・知[し]る・住[す]む・着[き]る)?',
-        'Apakah perubahannya sudah terjadi dan hasilnya masih bertahan sekarang?',
-        'Ubah ke bentuk te, lalu tambah います.',
-        'Periksa: kalau yang dimaksud kegiatan yang sedang berjalan, itu progresif (G096) — bukan hasil.'
-      ],
-      borderlineTitle: 'Kasus batas: 知[し]っています vs 知[し]りません',
-      borderline: 'あの人[ひと]を知[し]っていますか。 “Apakah kamu kenal orang itu?” — 知[し]る adalah perubahan: dari tidak tahu menjadi tahu. Sekali tahu, keadaannya bertahan, jadi ています. Lawannya bukan 知[し]っていません (G099 memakai pola itu untuk kegiatan), melainkan 知[し]りません — bentuk negatif biasa dari 知[し]る. Ini pengecualian yang wajib dihafal: 知[し]りません, bukan 知[し]っていません.'
-    },
-    comparison: {
-      heading: '結果状態[けっかじょうたい] vs 進行[しんこう] — keadaan vs kegiatan.', leftLabel: '結婚[けっこん]しています。', rightLabel: '本[ほん]を読[よ]んでいます。',
-      rows: [
-        { aspect: 'Makna', left: 'Sudah berubah, hasilnya bertahan', right: 'Sedang melakukan sekarang' },
-        { aspect: 'Kata kerja', left: 'Perubahan keadaan (結婚[けっこん]する・知[し]る)', right: 'Kegiatan (読[よ]む・食[た]べる・走[はし]る)' },
-        { aspect: 'Penanda waktu', left: 'Tidak butuh 今[いま]; keadaannya sudah ada', right: '今[いま] — saat ini' }
-      ],
-      note: 'Kebiasaan (G097) memakai kata kerja kegiatan yang diulang: 毎日[まいにち]走[はし]っています. Hasil memakai kata kerja perubahan yang hanya terjadi sekali lalu bertahan: 結婚[けっこん]しています. Jenis kata kerjanya yang menentukan fungsi ている.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '田中[たなか]さんは今[いま]、結婚[けっこん]しています。', right: '田中[たなか]さんは結婚[けっこん]しています。', reason: '結婚[けっこん]しています adalah keadaan, bukan kegiatan sesaat — 今[いま] tidak diperlukan dan menyesatkan.' },
-        { wrong: 'あの人[ひと]を知[し]っていません。', right: 'あの人[ひと]を知[し]りません。', reason: 'Negatif dari 知[し]っています adalah 知[し]りません — pengecualian yang wajib dihafal.' },
-        { wrong: '本[ほん]を読[よ]んでいます（maksudnya: sudah membaca buku itu）。', right: '本[ほん]を読[よ]みました。', reason: '読[よ]む bukan kata kerja perubahan keadaan; “sudah membaca” memakai ました, bukan ています hasil.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vています hasil = perubahan sudah terjadi, hasilnya bertahan: 結婚[けっこん]しています.',
-        'Hanya untuk kata kerja perubahan keadaan (結婚[けっこん]する・知[し]る・住[す]む・着[き]る di N5).',
-        'Pengecualian: negatif “tidak tahu” adalah 知[し]りません, bukan 知[し]っていません.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Perkenalkan dirimu: katakan di mana kamu tinggal.' }
+      {
+        "form": "閉[し]まっています",
+        "label": "Keadaan pintu sekarang"
+      }
+    ],
+    "caption": "Terbuka → menutup → tertutup (tahap yang ditunjuk kalimat)",
+    "example": {
+      "ja": "ドアが閉[し]まっています。",
+      "translation": "Pintunya tertutup."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai kata yang berbeda untuk ketiganya: “sedang membaca”, “biasa membaca”, “sudah menikah”. Bahasa Jepang memakai satu bentuk, ています, untuk ketiganya — yang membedakan adalah jenis kata kerja dan konteksnya. 結婚[けっこん]しています tidak mungkin berarti “sedang menikah”, karena menikah bukan kegiatan yang sedang berjalan.',
-  meaning: 'ています hasil dipakai ketika suatu perubahan sudah terjadi dan hasilnya masih bertahan sampai sekarang. 結婚[けっこん]しています berarti “sudah menikah” — pernikahannya terjadi di masa lalu, statusnya masih berlaku sekarang. Begitu juga 住[す]んでいます (“tinggal”) dan 知[し]っています (“tahu”).\n\nDi N5, fungsi hasil ini hanya dipakai untuk kata kerja perubahan keadaan yang paling dasar: 結婚[けっこん]する (menikah), 知[し]る (menjadi tahu), 住[す]む (mulai tinggal), 着[き]る (memakai pakaian). Kata kerja kegiatan biasa seperti 読[よ]む atau 食[た]べる tidak punya fungsi hasil — 読[よ]んでいます selalu berarti sedang membaca atau biasa membaca, tidak pernah “sudah membaca”.\n\nAda satu pengecualian penting: negatif dari 知[し]っています bukan 知[し]っていません, melainkan 知[し]りません. Ini bentuk yang dipakai sehari-hari dan wajib dihafal. Sementara itu, negatif biasa ています (G099) tetap dipakai untuk kegiatan: 今[いま]、テレビを見[み]ていません.',
-  visual: { kind: 'formation', caption: 'Perubahan sudah terjadi — hasilnya yang bertahan sampai sekarang.', items: [
-    { label: 'PERUBAHAN', form: '結婚[けっこん]する', description: 'dari belum menikah menjadi menikah' },
-    { label: 'BENTUK TE', form: '結婚[けっこん]して', description: 'perubahan sudah terjadi' },
-    { label: 'KEADAAN BERTAHAN', form: '結婚[けっこん]しています', description: 'sudah menikah, dan masih menikah' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah kata kerjanya kata kerja perubahan keadaan?',
-    'Apakah perubahannya sudah terjadi dan hasilnya masih bertahan?',
-    'Ubah ke bentuk te, lalu tambah います.',
-    'Periksa: kata kerja kegiatan (読[よ]む・食[た]べる) tidak punya fungsi hasil.'
-  ], borderline: { situation: 'Teman bertanya apakah kamu kenal orang yang baru datang. Kamu tidak kenal dia.', choice: '知[し]りません。', reason: 'Negatif dari 知[し]っています adalah 知[し]りません — pengecualian. 知[し]っていません salah di sini.' } },
-  comparison: { title: 'Keadaan hasil vs kegiatan yang sedang berjalan', leftLabel: '山田[やまだ]さんは結婚[けっこん]しています。', rightLabel: '山田[やまだ]さんは今[いま]、ご飯[はん]を食[た]べています。', rows: [
-    { aspect: 'Isi utama', left: 'Sudah menikah (keadaan).', right: 'Sedang makan (kegiatan).' },
-    { aspect: 'Kata kerja', left: 'Perubahan keadaan.', right: 'Kegiatan.' },
-    { aspect: 'Waktu', left: 'Hasilnya bertahan sampai sekarang.', right: 'Berlangsung saat ini.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan status temanmu kepada orang lain.', ja: '山田[やまだ]さんは結婚[けっこん]しています。', translation: 'Yamada sudah menikah.', note: '結婚[けっこん]しています = sudah menikah; bukan “sedang menikah”.' },
-    { kind: 'dialogue', context: 'Kamu bertanya di mana temanmu tinggal.', ja: 'A：どこに住[す]んでいますか。\nB：東京[とうきょう]に住[す]んでいます。', translation: 'A: Kamu tinggal di mana?\nB: Saya tinggal di Tokyo.', note: '住[す]んでいます = tinggal; hasil dari pindah yang bertahan sebagai keadaan.' },
-    { kind: 'reading', context: 'Kamu menulis perkenalan singkat tentang dirimu.', ja: 'インドネシアに住[す]んでいます。日本語[にほんご]を少[すこ]し知[し]っています。今日[きょう]は白[しろ]いシャツを着[き]ています。', translation: 'Saya tinggal di Indonesia. Saya sedikit tahu bahasa Jepang. Hari ini saya memakai kemeja putih.', note: 'Tiga kata kerja hasil — 住[す]む、知[し]る、着[き]る — semuanya memakai ています untuk keadaan yang bertahan.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan います setelah bentuk て",
+      "pattern": "Kata kerja bentuk て + います",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "閉[し]まる",
+          "stem": "閉[し]まって",
+          "result": "閉[し]まっています"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "開[あ]く",
+          "stem": "開[あ]いて",
+          "result": "開[あ]いています"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "座[すわ]る",
+          "stem": "座[すわ]って",
+          "result": "座[すわ]っています"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "着[き]る",
+          "stem": "着[き]て",
+          "result": "着[き]ています"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "結婚[けっこん]する",
+          "stem": "結婚[けっこん]して",
+          "result": "結婚[けっこん]しています"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Keadaan benda · Kamu melihat celah pada jendela yang sudah terbuka dan diam. 窓[まど] berarti “jendela”, dan 今[いま] berarti “sekarang”.",
+          "ja": "今[いま]、窓[まど]が開[あ]いています。",
+          "translation": "Sekarang jendelanya terbuka."
+        },
+        {
+          "use": "Pakaian yang dikenakan · Kamu menunjuk Yui kepada temanmu. Kemejanya sudah terpasang. シャツ berarti “kemeja”.",
+          "ja": "ユイさんはシャツを着[き]ています。",
+          "translation": "Yui mengenakan kemeja."
+        },
+        {
+          "use": "Status seseorang · Dalam obrolan tentang keluarga, kamu menyebut status Ren. Ia sudah menikah.",
+          "ja": "レンさんは結婚[けっこん]しています。",
+          "translation": "Ren sudah menikah."
+        }
+      ],
+      "note": "Bentuk て dari 閉[し]まる adalah 閉[し]まって. Pertahankan っ saat menambahkan います. Jika ragu cara mengubah kata kerja lain, tinjau kembali pelajaran bentuk て."
+    },
+    "examples": {
+      "heading": "Kenali keadaan yang dilaporkan",
+      "sentence": {
+        "label": "Mika di kursi",
+        "ja": "ミカさんは椅子[いす]に座[すわ]っています。",
+        "translation": "Mika duduk di kursi."
+      },
+      "dialogue": {
+        "label": "Mengecek keadaan jendela",
+        "turns": [
+          {
+            "ja": "A: 窓[まど]はどうですか。",
+            "translation": "A: Bagaimana keadaan jendelanya?"
+          },
+          {
+            "ja": "B: 窓[まど]が開[あ]いています。",
+            "translation": "B: Jendelanya terbuka."
+          }
+        ],
+        "note": "B melaporkan keadaan jendela yang bisa dilihat saat itu. Pada 開[あ]いています, bagian 開[あ] dibaca あ, seperti pada bentuk kamus 開[あ]く. Karena waktu pengamatan sudah jelas, B bisa langsung menyebut keadaannya."
+      },
+      "reading": {
+        "label": "Menunjukkan dua orang di pertemuan",
+        "ja": "ハルさんは白[しろ]いシャツを着[き]ています。\nナオさんは入口[いりぐち]に立[た]っています。",
+        "translation": "Haru mengenakan kemeja putih.\nNao berdiri di pintu masuk."
+      }
+    },
+    "usage": {
+      "heading": "Kenali keadaan setelah perubahan",
+      "steps": [
+        "Kenali benda atau orang yang keadaannya perlu dijelaskan. Pada contoh pintu, ドアが menunjukkan benda yang diamati.",
+        "Tentukan apa yang bisa dilaporkan, misalnya benda dalam posisi terbuka atau seseorang dalam posisi duduk.",
+        "Bayangkan peralihan menuju keadaan itu. Saat seseorang sudah duduk, perubahan posisinya sudah terjadi dan posisi duduknya masih terlihat.",
+        "Pilih verba yang sesuai dengan perubahannya. Misalnya, gunakan 閉[し]まる ketika pintu menjadi tertutup. Ubah ke bentuk て, lalu tambahkan います."
+      ],
+      "borderlineTitle": "Jika kamu hanya melihat hasilnya",
+      "borderline": "Saat tiba, kamu mendapati pintu rapat. Kamu tidak menyaksikan pintu itu menutup.\n\nドアが閉[し]まっています。 — Pintunya tertutup.\n\nKeadaan pintu yang terlihat sudah cukup untuk memakai 閉[し]まっています. Kamu juga bisa menambahkan 今[いま] di awal jika ingin menegaskan keadaan saat ini. Untuk tahu penyebabnya atau apakah pintunya terkunci, kamu perlu memeriksa lebih lanjut."
+    },
+    "comparison": {
+      "heading": "Keadaan pintu dan kegiatan menggambar",
+      "leftLabel": "Vています untuk keadaan hasil",
+      "rightLabel": "Vています untuk kegiatan yang berlangsung",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "ドアが閉[し]まっています。",
+          "right": "ミカさんは絵[え]を描[か]いています。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Pintunya tertutup.",
+          "right": "Mika sedang menggambar."
+        },
+        {
+          "aspect": "Yang diamati",
+          "left": "Pintu sudah rapat dan diam.",
+          "right": "Mika masih menggerakkan pensil untuk membuat gambar."
+        },
+        {
+          "aspect": "Kata kerja",
+          "left": "閉[し]まる menyebut perubahan menuju posisi tertutup.",
+          "right": "描[か]く menyebut kegiatan yang bisa diamati saat berlangsung."
+        }
+      ],
+      "note": "Kedua kalimat berakhir dengan ています. 閉[し]まっています menggambarkan keadaan pintu setelah menutup. 描[か]いています menggambarkan kegiatan Mika saat ia masih membuat gambar.",
+      "mistakesHeading": "Periksa bentuk dan terjemahannya",
+      "mistakes": [
+        {
+          "wrong": "閉[し]まています",
+          "right": "閉[し]まっています",
+          "reason": "閉[し]まて keliru sebagai bentuk て dari 閉[し]まる. Pakai 閉[し]まって dengan っ kecil, lalu tambahkan います."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "窓[まど]が開[あ]いています。 — “Jendelanya sedang membuka.”",
+          "right": "窓[まど]が開[あ]いています。 — “Jendelanya terbuka.”",
+          "reason": "Kalimat Jepangnya sudah benar. Jendela sudah diam dalam posisi terbuka. Padanan “terbuka” menyampaikan keadaan yang terlihat."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasi sebelum memilih. Perhatikan keadaan yang terlihat dan bentuk kata kerja yang dipakai."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan pola ini untuk melaporkan **keadaan yang masih berlaku setelah perubahan**.",
+        "Tambahkan います setelah bentuk て yang utuh. Cocokkan partikel dengan yang dibicarakan, seperti が pada pintu dan を pada pakaian.",
+        "Jenis kata kerja dan situasi membantu menentukan tafsir. Untuk contoh keadaan hasil, “tertutup”, “duduk”, atau “mengenakan” bisa menjadi padanan yang alami.\n\nMika sudah mengenakan kemeja. Kamu menyebut pakaiannya agar temanmu bisa mengenalinya.\nミカさんはシャツを着[き]ています。 — Mika mengenakan kemeja."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Bayangkan kamu sedang melaporkan apa yang terlihat saat ini. Tulis satu kalimat untuk setiap keadaan.\n\n1. Pintunya tertutup dan diam.\n2. Seorang teman sudah mengenakan kemejanya. Laporkan pakaian yang ia kenakan."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "ドアが menyebut pintu sebagai benda yang diamati. 閉[し]まっています menggambarkan keadaan pintu setelah menutup. Pintu yang terlihat sudah rapat itulah yang dimaksud dengan “tertutup”.",
+        "conclusion": "Untuk tahu siapa yang menutupnya, kapan pintu menutup, atau apakah pintunya terkunci, kamu perlu informasi lain.",
+        "note": {
+          "heading": "Perubahan dan keadaan pintu",
+          "body": "ドア berarti “pintu”. 閉[し]まる berarti “menjadi tertutup”.\n\nPintu sudah berhenti bergerak. Kalimat ini melaporkan **keadaan setelah perubahan**, yaitu pintu dalam posisi tertutup."
+        }
+      },
+      "formation": {
+        "intro": "Ubah kata kerja ke bentuk て, lalu sambungkan bentuk yang utuh dengan います. Cara membentuknya sama seperti saat melaporkan kegiatan yang sedang berlangsung. Untuk memahami keadaan yang dimaksud, lihat jenis kata kerja dan situasinya.\n\n開[あ]く berarti “menjadi terbuka”, 座[すわ]る “duduk”, 着[き]る “mengenakan pakaian bagian atas”, dan 結婚[けっこん]する “menikah”.",
+        "worked": [
+          {
+            "form": "閉[し]まる",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "閉[し]まって",
+            "label": "Bentuk て utuh"
+          },
+          {
+            "form": "閉[し]まっています",
+            "label": "Hasil penambahan います"
+          },
+          {
+            "form": "ドアが閉[し]まっています。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Pintunya tertutup.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk て · Hasil + います",
+        "rows": [
+          {
+            "verb": "閉[し]まる",
+            "stem": "閉[し]まって",
+            "result": "閉[し]まっています"
+          },
+          {
+            "verb": "開[あ]く",
+            "stem": "開[あ]いて",
+            "result": "開[あ]いています"
+          },
+          {
+            "verb": "座[すわ]る",
+            "stem": "座[すわ]って",
+            "result": "座[すわ]っています"
+          },
+          {
+            "verb": "着[き]る",
+            "stem": "着[き]て",
+            "result": "着[き]ています"
+          },
+          {
+            "verb": "結婚[けっこん]する",
+            "stem": "結婚[けっこん]して",
+            "result": "結婚[けっこん]しています"
+          }
+        ],
+        "variantsHeading": "Keadaan benda dan orang",
+        "noteHeading": "Pertahankan bentuk て yang utuh"
+      },
+      "examples": {
+        "intro": "Perhatikan keadaan yang dilaporkan. Keadaan itu bisa berupa posisi tubuh, kondisi benda, atau pakaian yang dikenakan.",
+        "sentenceNote": "椅子[いす]に menyebut tempat Mika duduk. 座[すわ]っています menggambarkan posisi tubuhnya setelah ia duduk.",
+        "readingNote": "ハルさんは menyebut Haru dan 白[しろ]いシャツを menyebut pakaian yang sudah ia kenakan. Pada kalimat kedua, 入口[いりぐち]に menunjukkan tempat Nao berada dalam posisi berdiri. Kedua petunjuk membantu temanmu mengenali mereka.",
+        "sentenceContext": "Kamu melihat Mika sudah duduk dan tubuhnya bertumpu pada kursi. 椅子[いす] berarti “kursi”.",
+        "dialogueContext": "A dan B ingin tahu apakah udara bisa masuk lewat jendela. A bertanya setelah B mengeceknya. Jendela yang dilihat B sudah terbuka dan diam. どうですか berarti “bagaimana?” untuk menanyakan keadaan dalam percakapan ini.",
+        "readingContext": "Saat tiba di sebuah pertemuan, kamu membantu teman mengenali dua orang. Haru sudah memakai kemejanya dan Nao sudah berdiri tegak di pintu masuk. 白[しろ]い berarti “putih”, 入口[いりぐち] “pintu masuk”, dan 立[た]つ “berdiri”."
+      },
+      "usage": {
+        "intro": "Pakai pola ini saat kamu ingin menyebut keadaan yang berlaku setelah perubahan terjadi. Kamu bisa melihat keadaannya secara langsung, seperti pintu yang rapat atau kemeja yang sudah terpasang.",
+        "titles": [
+          "Siapa atau apa yang dibicarakan?",
+          "Keadaan apa yang tampak?",
+          "Perubahan apa yang sudah terjadi?",
+          "Kata kerja dan bentuk て apa yang sesuai?"
+        ],
+        "examplesHeading": "Keadaan benda dan posisi seseorang",
+        "examples": [
+          {
+            "label": "Keadaan benda — Kamu menghampiri ruang pertemuan dan melihat pintunya sudah terbuka. Pintu itu diam.",
+            "ja": "ドアが開[あ]いています。",
+            "translation": "Pintunya terbuka."
+          },
+          {
+            "label": "Posisi seseorang — Kamu menunjukkan Yui kepada teman. Yui sudah duduk di kursi dekat mereka.",
+            "ja": "ユイさんは座[すわ]っています。",
+            "translation": "Yui duduk."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Di depan ruangan, kamu melihat pintu sudah rapat dan diam. Di dalam ruangan lain, kamu melihat pensil Mika masih bergerak di atas kertas. 絵[え] berarti “gambar” dan 描[か]く berarti “menggambar”.",
+        "closing": "Untuk memilih padanan Indonesia, perhatikan arti kata kerja dan apa yang tampak saat penutur berbicara."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G098-Q4",
+            "heading": "Di depan ruangan"
+          },
+          {
+            "questionId": "G098-Q5",
+            "heading": "Mencari Mika"
+          },
+          {
+            "questionId": "G098-Q6",
+            "heading": "Catatan tentang pakaian"
+          },
+          {
+            "questionId": "G098-Q7",
+            "heading": "Di pintu masuk"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "ドア",
+            "translation": "pintu"
+          },
+          {
+            "ja": "閉[し]まる",
+            "translation": "menjadi tertutup"
+          },
+          {
+            "ja": "友達[ともだち]",
+            "translation": "teman"
+          },
+          {
+            "ja": "シャツ",
+            "translation": "kemeja"
+          },
+          {
+            "ja": "着[き]る",
+            "translation": "mengenakan pakaian bagian atas"
+          }
+        ],
+        "rubric": [
+          "Laporkan keadaan pintu yang sudah tertutup dan kemeja yang sudah dikenakan.",
+          "Gunakan が untuk pintu. Jadikan teman sebagai topik dengan は dan tandai pakaian dengan を.",
+          "Pakai bentuk て yang tepat, lalu sambungkan langsung dengan います."
+        ],
+        "writingHint": "Pada kalimat pertama, sebutkan benda yang kamu amati. Pada kalimat kedua, sebutkan teman yang dibicarakan dan pakaian yang ia kenakan."
+      }
+    }
+  },
+  "indonesianContrast": "Untuk pintu yang sudah rapat, padanan alami 閉[し]まっています adalah “tertutup”. Untuk kemeja yang sudah terpasang, 着[き]ています dapat diterjemahkan “mengenakan”.",
+  "meaning": "Kamu tiba di depan sebuah ruangan bersama temanmu. Pintunya sudah rapat dan diam. Kamu memberi tahu temanmu apa yang terlihat.\n\nドアが閉[し]まっています。 — Pintunya tertutup.\n\nドア berarti “pintu”. 閉[し]まる berarti “menjadi tertutup”.\n\nドアが menyebut pintu sebagai benda yang diamati. 閉[し]まっています menggambarkan keadaan pintu setelah menutup. Pintu yang terlihat sudah rapat itulah yang dimaksud dengan “tertutup”.\n\nTerbuka → menutup → tertutup (tahap yang ditunjuk kalimat)\n\nUntuk tahu siapa yang menutupnya, kapan pintu menutup, atau apakah pintunya terkunci, kamu perlu informasi lain.\n\nPintu sudah berhenti bergerak. Kalimat ini melaporkan **keadaan setelah perubahan**, yaitu pintu dalam posisi tertutup.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan います setelah bentuk て",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "閉[し]まる",
+        "description": "Mulai dari 閉[し]まる, “menjadi tertutup”."
+      },
+      {
+        "label": "Bentuk て utuh",
+        "form": "閉[し]まって",
+        "description": "Ubah 閉[し]まる menjadi 閉[し]まって."
+      },
+      {
+        "label": "Hasil penambahan います",
+        "form": "閉[し]まっています",
+        "description": "Pertahankan っ pada 閉[し]まって, lalu tambahkan います."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "ドアが閉[し]まっています。",
+        "description": "Letakkan ドアが di awal untuk menyebut benda yang diamati."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Siapa atau apa yang dibicarakan? Kenali benda atau orang yang keadaannya perlu dijelaskan. Pada contoh pintu, ドアが menunjukkan benda yang diamati.",
+      "Keadaan apa yang tampak? Tentukan apa yang bisa dilaporkan, misalnya benda dalam posisi terbuka atau seseorang dalam posisi duduk.",
+      "Perubahan apa yang sudah terjadi? Bayangkan peralihan menuju keadaan itu. Saat seseorang sudah duduk, perubahan posisinya sudah terjadi dan posisi duduknya masih terlihat.",
+      "Kata kerja dan bentuk て apa yang sesuai? Pilih verba yang sesuai dengan perubahannya. Misalnya, gunakan 閉[し]まる ketika pintu menjadi tertutup. Ubah ke bentuk て, lalu tambahkan います."
+    ],
+    "borderline": {
+      "situation": "Saat tiba, kamu mendapati pintu rapat. Kamu tidak menyaksikan pintu itu menutup.",
+      "choice": "ドアが閉[し]まっています。",
+      "reason": "Keadaan pintu yang terlihat sudah cukup untuk memakai 閉[し]まっています. Kamu juga bisa menambahkan 今[いま] di awal jika ingin menegaskan keadaan saat ini. Untuk tahu penyebabnya atau apakah pintunya terkunci, kamu perlu memeriksa lebih lanjut."
+    }
+  },
+  "comparison": {
+    "title": "Keadaan pintu dan kegiatan menggambar",
+    "leftLabel": "Vています untuk keadaan hasil",
+    "rightLabel": "Vています untuk kegiatan yang berlangsung",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "ドアが閉[し]まっています。",
+        "right": "ミカさんは絵[え]を描[か]いています。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Pintunya tertutup.",
+        "right": "Mika sedang menggambar."
+      },
+      {
+        "aspect": "Yang diamati",
+        "left": "Pintu sudah rapat dan diam.",
+        "right": "Mika masih menggerakkan pensil untuk membuat gambar."
+      },
+      {
+        "aspect": "Kata kerja",
+        "left": "閉[し]まる menyebut perubahan menuju posisi tertutup.",
+        "right": "描[か]く menyebut kegiatan yang bisa diamati saat berlangsung."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu melihat Mika sudah duduk dan tubuhnya bertumpu pada kursi. 椅子[いす] berarti “kursi”.",
+      "ja": "ミカさんは椅子[いす]に座[すわ]っています。",
+      "translation": "Mika duduk di kursi.",
+      "note": "椅子[いす]に menyebut tempat Mika duduk. 座[すわ]っています menggambarkan posisi tubuhnya setelah ia duduk."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B ingin tahu apakah udara bisa masuk lewat jendela. A bertanya setelah B mengeceknya. Jendela yang dilihat B sudah terbuka dan diam. どうですか berarti “bagaimana?” untuk menanyakan keadaan dalam percakapan ini.",
+      "ja": "A: 窓[まど]はどうですか。\nB: 窓[まど]が開[あ]いています。",
+      "translation": "A: Bagaimana keadaan jendelanya?\nB: Jendelanya terbuka.",
+      "note": "B melaporkan keadaan jendela yang bisa dilihat saat itu. Pada 開[あ]いています, bagian 開[あ] dibaca あ, seperti pada bentuk kamus 開[あ]く. Karena waktu pengamatan sudah jelas, B bisa langsung menyebut keadaannya."
+    },
+    {
+      "kind": "reading",
+      "context": "Saat tiba di sebuah pertemuan, kamu membantu teman mengenali dua orang. Haru sudah memakai kemejanya dan Nao sudah berdiri tegak di pintu masuk. 白[しろ]い berarti “putih”, 入口[いりぐち] “pintu masuk”, dan 立[た]つ “berdiri”.",
+      "ja": "ハルさんは白[しろ]いシャツを着[き]ています。\nナオさんは入口[いりぐち]に立[た]っています。",
+      "translation": "Haru mengenakan kemeja putih.\nNao berdiri di pintu masuk.",
+      "note": "ハルさんは menyebut Haru dan 白[しろ]いシャツを menyebut pakaian yang sudah ia kenakan. Pada kalimat kedua, 入口[いりぐち]に menunjukkan tempat Nao berada dalam posisi berdiri. Kedua petunjuk membantu temanmu mengenali mereka."
+    }
   ],
-  production: { prompt: 'Perkenalkan dirimu: katakan di mana kamu tinggal.', given: ['私[わたし]は — saya', 'インドネシアに住[す]みます — tinggal di Indonesia', '東京[とうきょう] — Tokyo'], rubric: ['Kata kerja memakai bentuk te + います.', 'Tempat tinggal ditandai に.', 'Kalimat menyatakan keadaan, bukan kegiatan sesaat.'], sample: '私[わたし]はインドネシアに住[す]んでいます。', translation: 'Saya tinggal di Indonesia.', note: '住[す]んでいます adalah keadaan hasil — jangan memakai 住[す]みます saja kalau maksudnya “tinggal (sekarang)”.' },
-  questions: [
-    { prompt: 'Teman bertanya apakah gurumu sudah menikah. Gurumu sudah menikah. Pilih jawabanmu.', stem: '', options: ['先生[せんせい]は結婚[けっこん]します。', '先生[せんせい]は結婚[けっこん]しています。', '先生[せんせい]は今[いま]、結婚[けっこん]します。', '先生[せんせい]は結婚[けっこん]しました。'], answer: 1, feedback: ['結婚[けっこん]します berarti akan menikah — bukan status sekarang.', 'Tepat. 結婚[けっこん]しています menyatakan sudah menikah dan masih menikah.', '今[いま] tidak cocok: menikah bukan kegiatan sesaat yang sedang berjalan.', '結婚[けっこん]しました menyatakan kejadiannya di masa lalu, tetapi tidak menegaskan statusnya sekarang.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: '私[わたし]は東京[とうきょう]に住[す]んでいます。', options: ['Pembicara sedang pindah ke Tokyo sekarang.', 'Pembicara tinggal di Tokyo.', 'Pembicara akan pindah ke Tokyo besok.', 'Pembicara sering berkunjung ke Tokyo.'], answer: 1, feedback: ['Tidak ada tanda perpindahan yang sedang terjadi.', 'Tepat. 住[す]んでいます menyatakan keadaan tinggal di Tokyo.', 'Tidak ada penanda masa depan; ini keadaan sekarang.', 'Kalimat ini menyatakan tempat tinggal, bukan kunjungan berulang.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: 'あの人[ひと]を知[し]っていません。', options: ['あの人[ひと]を知[し]りません。', 'あの人[ひと]を知[し]っています。', 'あの人[ひと]を知[し]りませんでした。', 'あの人[ひと]を知[し]りませんでしたか。'], answer: 0, feedback: ['Tepat. Negatif dari 知[し]っています adalah 知[し]りません — pengecualian yang wajib dihafal.', 'Ini berarti “tahu” — berlawanan dengan maksud “tidak tahu”.', 'Ini bentuk lampau — “dulu tidak tahu”, bukan “tidak tahu (sekarang)”.', 'Ini pertanyaan lampau — bukan pernyataan “tidak tahu”.'] },
-    { prompt: 'Lengkapi perkenalan diri: seseorang tinggal di Osaka.', stem: '私[わたし]は大阪[おおさか]に＿＿。', options: ['住[す]みます', '住[す]んでいます', '住[す]みました', '住[す]みません'], answer: 1, feedback: ['住[す]みます bisa berarti akan tinggal — bukan keadaan tinggal sekarang.', 'Tepat. 住[す]んでいます menyatakan keadaan tinggal di Osaka.', '住[す]みました menyatakan sudah tinggal (lampau) — bukan keadaan sekarang.', '住[す]みません adalah negatif — tidak tinggal.'] }
+  "production": {
+    "prompt": "Bayangkan kamu sedang melaporkan apa yang terlihat saat ini. Tulis satu kalimat untuk setiap keadaan.\n\n1. Pintunya tertutup dan diam.\n2. Seorang teman sudah mengenakan kemejanya. Laporkan pakaian yang ia kenakan.",
+    "given": [
+      "ドア — pintu",
+      "閉[し]まる — menjadi tertutup",
+      "友達[ともだち] — teman",
+      "シャツ — kemeja",
+      "着[き]る — mengenakan pakaian bagian atas"
+    ],
+    "rubric": [
+      "Laporkan keadaan pintu yang sudah tertutup dan kemeja yang sudah dikenakan.",
+      "Gunakan が untuk pintu. Jadikan teman sebagai topik dengan は dan tandai pakaian dengan を.",
+      "Pakai bentuk て yang tepat, lalu sambungkan langsung dengan います."
+    ],
+    "sample": "今[いま]、ドアが閉[し]まっています。\n友達[ともだち]はシャツを着[き]ています。",
+    "translation": "Sekarang pintunya tertutup.\nSeorang teman mengenakan kemeja.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kamu tiba di depan ruangan. Pintunya sudah rapat dan diam. Pilih kalimat yang memberi tahu temanmu keadaan pintu itu.",
+      "stem": "",
+      "options": [
+        "ドアが閉[し]まります。",
+        "ドアが開[あ]いています。",
+        "ドアが閉[し]まっています。",
+        "窓[まど]が閉[し]まっています。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "閉[し]まります gramatikal, misalnya saat memberi tahu bahwa pintu akan menutup. Situasi ini meminta laporan bahwa pintu sudah dalam posisi tertutup.",
+        "ドアが sudah menyebut pintu. 開[あ]いています menyatakan bahwa pintunya terbuka, padahal pintu terlihat rapat.",
+        "ドアが menyebut benda yang diamati. 閉[し]まっています melaporkan bahwa pintu sekarang dalam keadaan tertutup.",
+        "閉[し]まっています menyampaikan keadaan tertutup. 窓[まど]が merujuk pada jendela, sedangkan yang diamati adalah pintu."
+      ]
+    },
+    {
+      "prompt": "Kamu melihat Mika sudah berada dalam posisi duduk, lalu mengucapkan kalimat berikut. Apa yang kamu sampaikan?",
+      "stem": "ミカさんは椅子[いす]に座[すわ]っています。",
+      "options": [
+        "Mika duduk di kursi.",
+        "Mika sedang bergerak turun untuk duduk.",
+        "Mika akan duduk di kursi.",
+        "Mika berdiri di sebelah kursi."
+      ],
+      "answer": 0,
+      "feedback": [
+        "座[すわ]っています menggambarkan posisi duduk Mika, dan 椅子[いす]に menyebut tempat ia duduk.",
+        "Gerakan menuju posisi duduk sudah terjadi. Kalimat ini menggambarkan posisi Mika yang sudah bertumpu pada kursi.",
+        "Kalimat dan konteks sama-sama menunjukkan posisi Mika saat itu. Duduknya sudah terjadi.",
+        "座[すわ]る berkaitan dengan duduk, dan 椅子[いす]に menempatkan Mika di kursi. Letak di sebelah kursi akan memerlukan petunjuk posisi yang lain."
+      ]
+    },
+    {
+      "prompt": "Yui sudah mengenakan kemeja. Perbaiki bagian kata kerja pada catatan berikut.",
+      "stem": "ユイさんはシャツを着[き]っています。",
+      "options": [
+        "着[き]きています",
+        "着[き]ています",
+        "着[き]ていますか",
+        "着[き]ります"
+      ],
+      "answer": 1,
+      "feedback": [
+        "着[き]きて keliru sebagai bentuk て dari 着[き]る. Bentuk yang tepat sebelum います adalah 着[き]て.",
+        "Bentuk て dari 着[き]る adalah 着[き]て. Setelah ditambah います, kalimat memberi tahu pakaian yang sudah Yui kenakan.",
+        "着[き]ていますか gramatikal sebagai pertanyaan. Catatan ini perlu menyatakan pakaian yang Yui kenakan.",
+        "着[き]ります keliru sebagai konjugasi 着[き]る. Mulailah dari bentuk て, yaitu 着[き]て, untuk melaporkan keadaan pada contoh ini."
+      ]
+    },
+    {
+      "prompt": "Temanmu mencari Ren. Kamu melihat Ren sudah berdiri tegak di pintu masuk. Lengkapi kalimat untuk memberi tahu posisi Ren.",
+      "stem": "レンさんは入口[いりぐち]に＿＿＿。",
+      "options": [
+        "立[た]ちています",
+        "座[すわ]っています",
+        "立[た]ちます",
+        "立[た]っています"
+      ],
+      "answer": 3,
+      "feedback": [
+        "立[た]ちて keliru sebagai bentuk て dari 立[た]つ. Pakai 立[た]って sebelum います.",
+        "座[すわ]っています gramatikal untuk menyatakan posisi duduk. Ren terlihat sudah berdiri tegak.",
+        "立[た]ちます gramatikal, misalnya saat memberi tahu bahwa seseorang akan berdiri. Yang diminta di sini adalah laporan tentang posisi Ren saat ini.",
+        "立[た]つ berubah menjadi 立[た]って. Dengan penambahan います, kalimat menyatakan bahwa Ren berada dalam posisi berdiri."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '結婚[けっこん]します', to: '結婚[けっこん]して → 結婚[けっこん]しています。', note: 'Ubah ke bentuk te, lalu tambah います; maknanya “sudah ... (dan masih ...)”.' }], rows: [
-    { base: '知[し]ります', formed: '知[し]っています。', note: '知[し]って + います — “tahu”.' },
-    { base: '住[す]みます', formed: '住[す]んでいます。', note: '住[す]んで + います — “tinggal”.' },
-    { base: '着[き]ます', formed: '着[き]ています。', note: '着[き]て + います — “memakai”.' },
-    { base: '結婚[けっこん]します', formed: '結婚[けっこん]しています。', note: '結婚[けっこん]して + います — “sudah menikah”.' }
-  ], note: 'Di N5, fungsi hasil hanya untuk empat kata kerja perubahan ini. Kata kerja kegiatan tidak punya fungsi hasil.' },
-  mistakes: [
-    { wrong: 'あの人[ひと]を知[し]っていません。', right: 'あの人[ひと]を知[し]りません。', reason: 'Negatif dari 知[し]っています adalah 知[し]りません — pengecualian.' },
-    { wrong: '本[ほん]を読[よ]んでいます（maksudnya: sudah membaca）。', right: '本[ほん]を読[よ]みました。', reason: '読[よ]む bukan kata kerja perubahan keadaan; “sudah membaca” memakai ました.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "閉[し]まる",
+        "to": "閉[し]まって",
+        "note": "Ubah 閉[し]まる menjadi 閉[し]まって."
+      },
+      {
+        "from": "閉[し]まって",
+        "to": "閉[し]まっています",
+        "note": "Pertahankan っ pada 閉[し]まって, lalu tambahkan います."
+      },
+      {
+        "from": "閉[し]まっています",
+        "to": "ドアが閉[し]まっています。",
+        "note": "Letakkan ドアが di awal untuk menyebut benda yang diamati."
+      }
+    ],
+    "rows": [
+      {
+        "base": "閉[し]まって",
+        "formed": "閉[し]まっています",
+        "note": "Pertahankan 閉[し]まって secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "開[あ]いて",
+        "formed": "開[あ]いています",
+        "note": "Pertahankan 開[あ]いて secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "座[すわ]って",
+        "formed": "座[すわ]っています",
+        "note": "Pertahankan 座[すわ]って secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "着[き]て",
+        "formed": "着[き]ています",
+        "note": "Pertahankan 着[き]て secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "結婚[けっこん]して",
+        "formed": "結婚[けっこん]しています",
+        "note": "Pertahankan 結婚[けっこん]して secara utuh, lalu tambahkan います."
+      }
+    ],
+    "note": "Bentuk て dari 閉[し]まる adalah 閉[し]まって. Pertahankan っ saat menambahkan います. Jika ragu cara mengubah kata kerja lain, tinjau kembali pelajaran bentuk て."
+  },
+  "mistakes": [
+    {
+      "wrong": "閉[し]まています",
+      "right": "閉[し]まっています",
+      "reason": "閉[し]まて keliru sebagai bentuk て dari 閉[し]まる. Pakai 閉[し]まって dengan っ kecil, lalu tambahkan います."
+    },
+    {
+      "wrong": "窓[まど]が開[あ]いています。 — “Jendelanya sedang membuka.”",
+      "right": "窓[まど]が開[あ]いています。 — “Jendelanya terbuka.”",
+      "reason": "Kalimat Jepangnya sudah benar. Jendela sudah diam dalam posisi terbuka. Padanan “terbuka” menyampaikan keadaan yang terlihat."
+    }
   ]
 };

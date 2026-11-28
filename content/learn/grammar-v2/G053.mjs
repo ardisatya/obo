@@ -1,11 +1,477 @@
 export default {
- id:'G053',heading:'Informasi yang berguna bagi pendengar',definition:'よ menandai informasi atau penegasan yang disampaikan kepada lawan bicara.',indonesianContrast:'“Lho” dapat membantu menerjemahkan pemberitahuan, tetapi よ tidak selalu perlu diterjemahkan dan tidak otomatis membuat ucapan sopan.',
- meaning:'Teman hendak masuk perpustakaan, tetapi Anda mengetahui hari ini tutup. 休[やす]みですよ menyorot kabar itu agar teman mempertimbangkannya. よ ditempatkan setelah predikat, bukan di tengah kata kerja.\n\nTanpa よ kalimat tetap dapat menyampaikan fakta. Tambahannya memperlihatkan sikap memberi tahu atau menegaskan. Informasi tidak harus sepenuhnya baru; Anda juga dapat mengingatkan sesuatu. Gunakan nada sesuai hubungan karena penegasan yang terlalu kuat dapat terdengar menggurui.',
- visual:{kind:'focus',caption:'Dari pengetahuan pembicara ke keputusan pendengar.',items:[{label:'Fakta',form:'休[やす]みです',description:'Tempat itu tutup.'},{label:'Pemberitahuan',form:'休[やす]みですよ',description:'Kabar tutup disampaikan agar berguna bagi teman.'}]},
- decisions:{steps:['Pilih informasi yang ingin diberikan atau ditegaskan.','Susun predikat lengkap dalam tingkat kesopanan yang sesuai.','Tambahkan よ di akhir dan periksa apakah nada pemberitahuannya cocok.'],borderline:{situation:'Teman pernah mendengar jadwal, tetapi hampir berangkat pada hari libur toko.',choice:'今日[きょう]は休[やす]みですよ。',reason:'よ juga dapat mengingatkan informasi, bukan hanya menyampaikan fakta yang sama sekali baru.'}},
- comparison:{title:'Memberi tahu atau mencari keselarasan',leftLabel:'安[やす]いですよ',rightLabel:'安[やす]いですね',rows:[{aspect:'Arah interaksi',left:'Memberikan atau menegaskan informasi murah.',right:'Mengajak pendengar berbagi penilaian murah.'},{aspect:'Konteks yang jelas',left:'Teman belum melihat harga dan bertanya.',right:'Keduanya melihat harga dan membahasnya.'}]},
- examples:[{kind:'sentence',context:'Teman mencari minuman dan Anda melihat air tersedia.',ja:'ここに水[みず]がありますよ。',translation:'Ada air di sini, lho.',note:'Kabar keberadaan membantu pencarian teman.'},{kind:'dialogue',context:'Pendatang mengira harga kedai mahal.',ja:'A: この店[みせ]は高[たか]いですか。\nB: いいえ、安[やす]いですよ。',translation:'A: Kedai ini mahal?\nB: Tidak, murah, lho.',note:'B memperbaiki dugaan sambil memberi penilaian.'},{kind:'reading',context:'Anda memberi saran makanan pada teman yang belum mencoba.',ja:'このカレーは辛[から]いですよ。このスープは辛[から]くないです。',translation:'Kari ini pedas, lho. Sup ini tidak pedas.',note:'Informasi kedua memberi pilihan setelah pemberitahuan tentang kari.'}],
- production:{prompt:'Beri tahu teman bahwa stasiun dekat dan perjalanan berjalan kaki lima menit.',given:['駅[えき]は近[ちか]いです — stasiun dekat','五分[ごふん]です — lima menit'],rubric:['よ mengikuti predikat lengkap pada pemberitahuan.','Keterangan lima menit mendukung informasi jarak.'],sample:'駅[えき]は近[ちか]いですよ。五分[ごふん]です。',translation:'Stasiun dekat, lho. Lima menit.',note:'Jangan memasukkan よ ke tengah です atau kata kerja.'},
- questions:[{prompt:'Anda tahu kafe murah; teman yang belum pernah datang bertanya harganya. Beri tahu dengan よ.',stem:'',options:['安[やす]いですを。','安[やす]いにです。','安[やす]いよです。','安[やす]いですよ。'],answer:3,feedback:['を tidak menutup pemberitahuan sifat.','に tidak membentuk akhiran ini.','よ ditempatkan sesudah です, bukan sebelumnya.','よ mengikuti predikat lengkap 安[やす]いです.']},{prompt:'Apa fungsi よ pada pengingat ini?',stem:'図書館[としょかん]は今日[きょう]休[やす]みですよ。',options:['Menegaskan informasi tutup bagi pendengar.','Memastikan pendengar pasti setuju.','Membuat predikat lampau.','Menanyakan hari libur.'],answer:0,feedback:['Informasi tutup ditonjolkan agar diperhatikan teman.','よ tidak menjamin persetujuan pendengar.','Waktu predikat tidak berubah oleh よ.','Tidak ada penanda pertanyaan か.']},{prompt:'Pindahkan よ ke letak yang tepat, pertahankan pemberitahuan air tersedia.',stem:'水[みず]がありよます。',options:['水[みず]がよあります。','水[みず]がありますよ。','水[みず]がありませよ。','水[みず]がありますを。'],answer:1,feedback:['よ tidak diletakkan sebelum predikat untuk fungsi akhir ini.','Predikat あります lengkap lalu diikuti よ.','ありませ bukan predikat lengkap dalam bentuk ini.','を tidak menggantikan よ sebagai pemberitahuan.']},{prompt:'Lengkapi pemberitahuan kepada teman yang belum tahu rasa kari.',stem:'このカレーは辛[から]いです＿＿。',options:['を','に','よ','と'],answer:2,feedback:['を bukan partikel akhir informasi ini.','に tidak menegaskan kabar rasa.','よ menandai kabar yang ingin diberikan kepada teman.','と tidak menutup pemberitahuan ini.']}],
- mistakes:[{wrong:'休[やす]みですよね。',right:'今日[きょう]は休[やす]みですよ。',reason:'Jika tujuan Anda memberi tahu hari libur kepada teman yang belum tahu, よ sesuai. よね bukan tidak gramatikal; bentuk itu mengundang konfirmasi dan tidak cocok dengan tujuan khusus ini.'}]
+  "id": "G053",
+  "heading": "Menyoroti informasi dengan よ",
+  "definition": "Tambahkan よ di akhir pernyataan sopan untuk menarik perhatian lawan bicara pada informasi atau penilaian yang relevan baginya.",
+  "indonesianContrast": "“Lho” membantu menonjolkan informasi dalam terjemahan ucapan Ani. Pada situasi lain, terjemahan dapat menyampaikan informasinya tanpa padanan khusus untuk よ.",
+  "meaning": "Ani sudah mencicipi supnya. このスープは menyebut sup sebagai topik, lalu 美味[おい]しいです menyatakan penilaiannya tentang rasa sup. よ menyoroti penilaian itu agar Rin memperhatikannya saat memilih hidangan.\n\nAni menyampaikan sesuatu yang menurutnya perlu diketahui Rin. Apa yang sebenarnya sudah diketahui Rin tetap bergantung pada percakapan dan situasinya.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Ikuti ucapan Ani dari topik sampai informasi yang ingin ia soroti.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "このスープは",
+        "description": "Ani membicarakan sup yang sudah ia cicipi."
+      },
+      {
+        "label": "Predikat sopan",
+        "form": "美味[おい]しいです",
+        "description": "Ani menilai bahwa supnya enak."
+      },
+      {
+        "label": "Penanda perhatian",
+        "form": "よ。",
+        "description": "よ mengarahkan perhatian Rin pada penilaian Ani."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan informasi yang berguna bagi temanmu. Rasa sup relevan ketika Rin sedang memilih makanan. Adanya ramen relevan ketika Aya mencari pilihan lain.",
+      "Pertimbangkan informasi yang sudah terlihat atau terdengar oleh temanmu. Jika ia melewatkan bagian menu atau menduga sesuatu yang keliru, sebutkan informasi yang perlu ia perhatikan.",
+      "Susun pernyataan dalam bentuk sopan. Tambahkan よ jika kamu ingin menyoroti informasi itu. Sesuaikan nadanya dengan hubunganmu dan situasinya."
+    ],
+    "borderline": {
+      "situation": "Tadi Aya sudah diberi tahu bahwa kedai ini menyediakan ramen. Ia lupa dan mulai mencari kedai lain karena ingin makan ramen.",
+      "choice": "Nao bisa mengingatkannya dengan ラーメンもありますよ。 (“Di sini ada ramen juga, lho.”).",
+      "reason": "Pilihan ramen kembali relevan saat Aya akan beralih ke kedai lain. よ wajar untuk mengarahkan perhatiannya kembali pada informasi yang sudah pernah ia dengar."
+    }
+  },
+  "comparison": {
+    "title": "Penilaian yang sama, tujuan yang berbeda",
+    "leftLabel": "Menyoroti informasi dengan よ",
+    "rightLabel": "Mengajak berbagi kesan dengan ね",
+    "rows": [
+      {
+        "aspect": "Keadaan Rin",
+        "left": "Rin belum mencicipi sup dan sedang memilih hidangan.",
+        "right": "Rin sudah mencicipi sup yang sama dengan Ani."
+      },
+      {
+        "aspect": "Ucapan Ani",
+        "left": "このスープは美味[おい]しいですよ。",
+        "right": "このスープは美味[おい]しいですね。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Sup ini enak, lho.",
+        "right": "Supnya enak, ya."
+      },
+      {
+        "aspect": "Tujuan Ani",
+        "left": "Membantu pilihan Rin dengan memberi tahu bahwa supnya enak.",
+        "right": "Mengajak Rin menanggapi penilaian tentang sup yang sudah mereka cicipi."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Sora sudah mencicipi roti di kedai. Mio belum mencicipinya dan masih ragu mau memesan apa. Sora merekomendasikan roti itu.",
+      "ja": "このパンは美味[おい]しいですよ。",
+      "translation": "Roti ini enak, lho.",
+      "note": "美味[おい]しいです menyampaikan penilaian Sora tentang roti. よ menyoroti penilaian itu karena bisa membantu Mio memilih."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Aya (A) melihat kari di bagian atas menu, tetapi belum melihat bagian bawah. Ia bertanya apakah kedai juga menyediakan ramen. Nao (B) sudah membaca bagian yang memuat ramen dan menunjukkannya kepada Aya.",
+      "ja": "A: ラーメンもありますか。\nB: ラーメンもありますよ。",
+      "translation": "A: Ada ramen juga?\nB: Ada ramen juga, lho.",
+      "note": "も pada ラーメンも menambahkan ramen pada pilihan yang sudah diketahui, yaitu kari. あります menyatakan ketersediaannya. よ mengarahkan perhatian Aya pada pilihan tersebut."
+    },
+    {
+      "kind": "reading",
+      "context": "Rin mengira minuman di cangkirnya adalah kopi. Mei baru mendengar dari pelayan bahwa isinya teh. Mei meluruskan dugaan Rin.",
+      "ja": "いいえ、コーヒーではありません。これはお茶[ちゃ]ですよ。",
+      "translation": "Bukan kopi. Ini teh, lho.",
+      "note": "Kalimat pertama menyangkal dugaan bahwa minumannya kopi. Pada kalimat kedua, お茶[ちゃ]です menyebut minuman yang sebenarnya dan よ menyoroti koreksi itu untuk Rin."
+    }
+  ],
+  "production": {
+    "prompt": "Temanmu sudah melihat pilihan kopi. Ia belum membaca bagian menu yang juga mencantumkan teh. Tulis satu ucapan sopan dalam bahasa Jepang yang memakai よ untuk menarik perhatiannya pada pilihan teh.",
+    "given": [
+      "お茶[ちゃ] — teh",
+      "も — juga",
+      "あります — ada"
+    ],
+    "rubric": [
+      "Informasi yang disampaikan adalah bahwa teh juga tersedia.",
+      "よ berada setelah predikat sopan yang sudah lengkap.",
+      "Ucapan menyoroti pilihan yang belum temanmu baca.",
+      "Tulisan kana diterima untuk kanji yang belum dipelajari."
+    ],
+    "sample": "お茶[ちゃ]もありますよ。",
+    "translation": "Ada teh juga, lho.",
+    "note": "お茶[ちゃ]も menyebut teh sebagai tambahan pada pilihan kopi. あります menyatakan bahwa teh tersedia. よ menarik perhatian temanmu pada pilihan yang belum ia lihat."
+  },
+  "questions": [
+    {
+      "prompt": "Yui baru melihat bagian menu yang memuat nasi dan belum melihat pilihan mi. Nao tahu kedai juga menyajikan udon. Ucapan sopan mana yang memakai よ untuk menarik perhatian Yui pada pilihan udon?",
+      "stem": "",
+      "options": [
+        "うどんもあります。",
+        "うどんもありますよ。",
+        "ラーメンもありますよ。",
+        "うどんもありますか。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Kalimat ini menyatakan bahwa ada udon juga. Untuk menyoroti pilihan itu dengan pola yang diminta, tambahkan よ.",
+        "Tepat. うどんもあります menyebut bahwa ada udon juga. よ membuat pilihan itu lebih menonjol bagi Yui.",
+        "よ sudah dipakai untuk menyoroti informasi. Pilihan yang disebut adalah ramen, sedangkan Nao ingin menunjukkan udon.",
+        "か meminta konfirmasi apakah ada udon. Nao sudah tahu jawabannya dan ingin menyampaikannya kepada Yui."
+      ]
+    },
+    {
+      "prompt": "Sebelum Rin memesan, Ani mengucapkan kalimat pertama. Setelah Rin ikut mencicipi sup, Ani mengucapkan kalimat kedua. Apa perbedaan tujuan Ani?",
+      "stem": "このスープは美味[おい]しいですよ。\nこのスープは美味[おい]しいですね。",
+      "options": [
+        "Pertama mengajak berbagi kesan. Kedua memberi tahu agar Rin bisa memilih.",
+        "Pertama mengatakan supnya enak. Kedua mengubah penilaiannya setelah Rin mencicipi.",
+        "Pertama menyoroti rasa sup untuk membantu Rin memilih. Kedua mengajak Rin berbagi kesan.",
+        "Keduanya menyampaikan bahwa Rin pasti setuju supnya enak."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Urutannya terbalik. よ menyoroti penilaian Ani sebelum Rin memesan. ね mengajak Rin menanggapi setelah ia mencicipi.",
+        "美味[おい]しいです tetap menyampaikan penilaian yang sama. Partikel akhirnya mengubah tujuan ucapan Ani.",
+        "Tepat. よ membuat informasi rasa lebih menonjol saat Rin memilih. ね membuka ruang untuk berbagi kesan setelah keduanya mencicipi.",
+        "Kedua ucapan berasal dari Ani. Persetujuan Rin baru bisa diketahui dari tanggapannya."
+      ]
+    },
+    {
+      "prompt": "Mei ingin memberi tahu Ken bahwa kedai juga menyediakan jus, pilihan yang belum ia lihat. Perbaiki posisi よ. Pertahankan informasi dan bentuk sopannya.",
+      "stem": "ジュースもありよます。",
+      "options": [
+        "ジュースもあります。",
+        "ジュースもありますね。",
+        "ジュースもありよます。",
+        "ジュースもありますよ。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Informasinya sudah benar dan あります sudah lengkap. Tugas meminta よ untuk mengarahkan perhatian Ken pada pilihan jus.",
+        "ね dapat mengajak Ken memastikan informasi yang sama-sama mereka lihat. Mei ingin menyoroti pilihan yang belum Ken lihat dengan よ.",
+        "よ masih menyela bentuk あります. Letakkan よ setelah seluruh predikat, sebelum tanda akhir kalimat.",
+        "Tepat. あります tetap utuh dan よ di akhir menyoroti fakta bahwa kedai juga menyediakan jus."
+      ]
+    },
+    {
+      "prompt": "Mio datang ke kedai karena mengira kari adalah menu hari ini. Nao mengecek daftar menu dan mengatakan dua kalimat berikut. Informasi apa yang paling langsung disoroti dengan よ untuk meluruskan dugaan Mio?",
+      "stem": "カレーは明日[あした]ですよ。今日[きょう]はラーメンです。",
+      "options": [
+        "Kari dijadwalkan untuk besok.",
+        "Kari disajikan hari ini.",
+        "Ramen baru disajikan besok.",
+        "Nao merasa karinya enak."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 明日[あした]です menyatakan bahwa kari dijadwalkan besok. よ menyoroti koreksi itu untuk Mio.",
+        "Mio semula mengira kari tersedia hari ini. Kalimat pertama meluruskan dugaannya dengan 明日[あした].",
+        "Kalimat kedua menyebut ramen sebagai menu 今日[きょう], yaitu hari ini.",
+        "Nao menyampaikan jadwal menu. Ucapannya tidak memberi penilaian tentang rasa kari."
+      ]
+    }
+  ],
+  "goal": "Memakai よ setelah predikat sopan untuk menyoroti pemberitahuan, rekomendasi, atau koreksi sederhana.",
+  "situation": "Ani sudah mencicipi sup di restoran. Rin belum mencicipinya dan masih memilih hidangan. Ani merasa supnya enak dan ingin memberi Rin informasi yang bisa membantu pilihannya.",
+  "formationPattern": "topik + は + predikat sopan + よ",
+  "formation": {
+    "steps": [
+      {
+        "from": "このスープは美味[おい]しいです",
+        "to": "このスープは美味[おい]しいですよ。",
+        "note": "Pertahankan predikat sopan. Tambahkan よ setelah です untuk menyoroti penilaian Ani."
+      }
+    ],
+    "rows": [
+      {
+        "base": "美味[おい]しいです",
+        "formed": "美味[おい]しいですよ。",
+        "note": "よ menyoroti penilaian tentang rasa."
+      },
+      {
+        "base": "あります",
+        "formed": "ありますよ。",
+        "note": "よ mengikuti bentuk sopan verba yang sudah lengkap."
+      },
+      {
+        "base": "お茶[ちゃ]です",
+        "formed": "お茶[ちゃ]ですよ。",
+        "note": "よ dapat menyoroti penjelasan tentang minuman yang dimaksud."
+      }
+    ],
+    "note": "Letakkan よ setelah predikat sopan yang lengkap, sebelum tanda akhir kalimat. Dalam percakapan ini, よ mengarahkan perhatian Rin pada rasa sup. そうですか。 menanggapi informasi itu."
+  },
+  "mistakes": [
+    {
+      "wrong": "このスープは美味[おい]しいよです。",
+      "right": "このスープは美味[おい]しいですよ。",
+      "reason": "Ani tetap ingin memberi tahu Rin bahwa supnya enak. Lengkapi dahulu predikat 美味[おい]しいです, lalu tempatkan よ di akhir.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Letakkan よ setelah predikat sopan yang sudah lengkap.",
+    "Pakai よ untuk menyoroti informasi yang relevan, termasuk pilihan yang terlewat atau fakta yang perlu diluruskan.",
+    "Pertimbangkan tujuan penutur dan situasinya. Informasi yang sudah pernah disampaikan juga bisa disoroti kembali."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "このスープは美味[おい]しいですよ。",
+      "translation": "Sup ini enak, lho."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Tambahkan よ setelah predikat sopan",
+      "pattern": "topik + は + predikat sopan + よ",
+      "rows": [
+        {
+          "use": "い-adjektiva + ですよ · memberi saran berdasarkan rasa",
+          "ja": "このスープは美味[おい]しいですよ。",
+          "translation": "Sup ini enak, lho."
+        },
+        {
+          "use": "Verba sopan + よ · menunjukkan pilihan lain di menu",
+          "ja": "ラーメンもありますよ。",
+          "translation": "Ada ramen juga, lho."
+        },
+        {
+          "use": "Nomina + ですよ · meluruskan dugaan tentang minuman",
+          "ja": "これはお茶[ちゃ]ですよ。",
+          "translation": "Ini teh, lho."
+        }
+      ],
+      "note": "Letakkan よ setelah predikat sopan yang lengkap, sebelum tanda akhir kalimat. Dalam percakapan ini, よ mengarahkan perhatian Rin pada rasa sup. そうですか。 menanggapi informasi itu."
+    },
+    "examples": {
+      "heading": "Rekomendasi, pemberitahuan, dan koreksi",
+      "sentence": {
+        "label": "Rekomendasi roti",
+        "ja": "このパンは美味[おい]しいですよ。",
+        "translation": "Roti ini enak, lho."
+      },
+      "dialogue": {
+        "label": "Ramen di bagian bawah menu",
+        "turns": [
+          {
+            "ja": "A: ラーメンもありますか。",
+            "translation": "A: Ada ramen juga?"
+          },
+          {
+            "ja": "B: ラーメンもありますよ。",
+            "translation": "B: Ada ramen juga, lho."
+          }
+        ],
+        "note": "も pada ラーメンも menambahkan ramen pada pilihan yang sudah diketahui, yaitu kari. あります menyatakan ketersediaannya. よ mengarahkan perhatian Aya pada pilihan tersebut."
+      },
+      "reading": {
+        "label": "Meluruskan dugaan tentang minuman",
+        "ja": "いいえ、コーヒーではありません。これはお茶[ちゃ]ですよ。",
+        "translation": "Bukan kopi. Ini teh, lho."
+      }
+    },
+    "usage": {
+      "heading": "Pilih informasi yang perlu diperhatikan",
+      "steps": [
+        "Tentukan informasi yang berguna bagi temanmu. Rasa sup relevan ketika Rin sedang memilih makanan. Adanya ramen relevan ketika Aya mencari pilihan lain.",
+        "Pertimbangkan informasi yang sudah terlihat atau terdengar oleh temanmu. Jika ia melewatkan bagian menu atau menduga sesuatu yang keliru, sebutkan informasi yang perlu ia perhatikan.",
+        "Susun pernyataan dalam bentuk sopan. Tambahkan よ jika kamu ingin menyoroti informasi itu. Sesuaikan nadanya dengan hubunganmu dan situasinya."
+      ],
+      "borderlineTitle": "Ketika pilihan menu pernah disebut",
+      "borderline": "Tadi Aya sudah diberi tahu bahwa kedai ini menyediakan ramen. Ia lupa dan mulai mencari kedai lain karena ingin makan ramen. Nao bisa mengingatkannya dengan ラーメンもありますよ。 (“Di sini ada ramen juga, lho.”). Pilihan ramen kembali relevan saat Aya akan beralih ke kedai lain. よ wajar untuk mengarahkan perhatiannya kembali pada informasi yang sudah pernah ia dengar."
+    },
+    "comparison": {
+      "heading": "Penilaian yang sama, tujuan yang berbeda",
+      "leftLabel": "Menyoroti informasi dengan よ",
+      "rightLabel": "Mengajak berbagi kesan dengan ね",
+      "rows": [
+        {
+          "aspect": "Keadaan Rin",
+          "left": "Rin belum mencicipi sup dan sedang memilih hidangan.",
+          "right": "Rin sudah mencicipi sup yang sama dengan Ani."
+        },
+        {
+          "aspect": "Ucapan Ani",
+          "left": "このスープは美味[おい]しいですよ。",
+          "right": "このスープは美味[おい]しいですね。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Sup ini enak, lho.",
+          "right": "Supnya enak, ya."
+        },
+        {
+          "aspect": "Tujuan Ani",
+          "left": "Membantu pilihan Rin dengan memberi tahu bahwa supnya enak.",
+          "right": "Mengajak Rin menanggapi penilaian tentang sup yang sudah mereka cicipi."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan tujuan dan urutan kata",
+      "mistakes": [
+        {
+          "wrong": "このスープは美味[おい]しいですよ。",
+          "right": "このスープは美味[おい]しいですね。",
+          "reason": "Ucapan dengan よ wajar saat Ani menyoroti rasa sup untuk membantu Rin memilih. Setelah mereka sama-sama mencicipi, Ani bisa memakai ね jika ingin mengajak Rin berbagi kesan.",
+          "label": "Sesuaikan ucapan dengan tujuan Ani",
+          "context": "Rin akhirnya mencicipi sup. Ani kini ingin mendengar apakah Rin punya kesan yang sama.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "このスープは美味[おい]しいよです。",
+          "right": "このスープは美味[おい]しいですよ。",
+          "reason": "Ani tetap ingin memberi tahu Rin bahwa supnya enak. Lengkapi dahulu predikat 美味[おい]しいです, lalu tempatkan よ di akhir.",
+          "label": "Perbaiki letak よ",
+          "kind": "form"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Perhatikan informasi yang disampaikan, tujuan penutur, dan posisi よ."
+    },
+    "summary": {
+      "heading": "Menyoroti informasi dengan よ",
+      "points": [
+        "Letakkan よ setelah predikat sopan yang sudah lengkap.",
+        "Pakai よ untuk menyoroti informasi yang relevan, termasuk pilihan yang terlewat atau fakta yang perlu diluruskan.",
+        "Pertimbangkan tujuan penutur dan situasinya. Informasi yang sudah pernah disampaikan juga bisa disoroti kembali."
+      ],
+      "production": {
+        "heading": "Tunjukkan pilihan teh",
+        "prompt": "Temanmu sudah melihat pilihan kopi. Ia belum membaca bagian menu yang juga mencantumkan teh. Tulis satu ucapan sopan dalam bahasa Jepang yang memakai よ untuk menarik perhatiannya pada pilihan teh."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**このスープは** menetapkan sup sebagai topik. **美味[おい]しいです** menyatakan penilaian Ani bahwa supnya enak. **よ** membuat penilaian itu lebih menonjol bagi Rin yang sedang memilih hidangan.",
+        "conclusion": "Rin belum mencicipi supnya. Penilaian Ani bisa menjadi pertimbangan bagi Rin sebelum memesan.",
+        "note": {
+          "heading": "Lihat ucapan dari sisi Ani",
+          "body": "よ menunjukkan bahwa Ani menganggap penilaiannya patut diperhatikan. Dari よ saja, kita belum bisa tahu apa yang sebelumnya sudah Rin ketahui tentang sup itu."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari pernyataan sopan. Ani menyebut topik このスープは dan memakai predikat 美味[おい]しいです. Dalam dialog berikut, ia menambahkan よ karena ingin memberi tahu Rin tentang rasa sup saat Rin memilih hidangan.",
+        "parts": [
+          {
+            "form": "topik + は",
+            "label": "Hal yang dibicarakan"
+          },
+          {
+            "form": "predikat sopan",
+            "label": "Penilaian atau informasi"
+          },
+          {
+            "form": "よ",
+            "label": "Penanda perhatian"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "このスープは",
+            "美味[おい]しいです",
+            "よ。"
+          ],
+          "translation": "Sup ini enak, lho."
+        },
+        "rowsHeading": "Perhatikan letak よ pada beberapa predikat",
+        "typeNote": "Pada 美味[おい]しいですよ, よ mengikuti です. Pada ありますよ, よ mengikuti seluruh bentuk あります. Jika topiknya sudah jelas, kamu bisa langsung menyampaikan informasi yang diperlukan.",
+        "questionHeading": "Rin menanggapi informasi Ani",
+        "turns": [
+          {
+            "label": "Ani",
+            "ja": "A: このスープは美味[おい]しいですよ。",
+            "translation": "A: Sup ini enak, lho."
+          },
+          {
+            "label": "Rin",
+            "ja": "B: そうですか。",
+            "translation": "B: Oh, begitu."
+          }
+        ],
+        "noteHeading": "Lengkapi predikat sebelum menambah よ"
+      },
+      "examples": {
+        "intro": "Perhatikan apa yang perlu diketahui lawan bicara pada tiap situasi.",
+        "sentenceContext": "Sora sudah mencicipi roti di kedai. Mio belum mencicipinya dan masih ragu mau memesan apa. Sora merekomendasikan roti itu.",
+        "dialogueContext": "Aya (A) melihat kari di bagian atas menu, tetapi belum melihat bagian bawah. Ia bertanya apakah kedai juga menyediakan ramen. Nao (B) sudah membaca bagian yang memuat ramen dan menunjukkannya kepada Aya.",
+        "readingContext": "Rin mengira minuman di cangkirnya adalah kopi. Mei baru mendengar dari pelayan bahwa isinya teh. Mei meluruskan dugaan Rin.",
+        "sentenceNote": "美味[おい]しいです menyampaikan penilaian Sora tentang roti. よ menyoroti penilaian itu karena bisa membantu Mio memilih.",
+        "readingNote": "Kalimat pertama menyangkal dugaan bahwa minumannya kopi. Pada kalimat kedua, お茶[ちゃ]です menyebut minuman yang sebenarnya dan よ menyoroti koreksi itu untuk Rin."
+      },
+      "usage": {
+        "intro": "Lihat apa yang berguna bagi lawan bicara pada saat itu.",
+        "titles": [
+          "Pilih informasi yang berguna",
+          "Periksa apa yang mungkin terlewat",
+          "Soroti informasi itu dengan よ"
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Memberi tahu jadwal baru",
+            "ja": "明日[あした]の授業[じゅぎょう]は九時[くじ]からですよ。",
+            "translation": "Kelas besok mulai pukul sembilan, lho."
+          },
+          {
+            "label": "Memberi tahu letak barang",
+            "ja": "辞書[じしょ]はあの棚[たな]の上[うえ]にありますよ。",
+            "translation": "Kamusnya ada di atas rak itu, lho."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Pada kedua ucapan, Ani tetap menilai supnya enak. Pengalaman Rin membantu menjelaskan adegannya. Tujuan Ani menentukan apakah ia menyoroti informasi dengan よ atau mengajak Rin berbagi kesan dengan ね.",
+        "closingHeading": "Pernyataan biasa dan terjemahan よ",
+        "closing": "このスープは美味[おい]しいです。 juga wajar untuk menyampaikan penilaian bahwa supnya enak. よ menambahkan perhatian pada penilaian itu. Dalam terjemahan, “lho” cocok jika mendukung nada ucapan, seperti saat Ani memberi saran kepada Rin. Kadang menyampaikan informasinya saja sudah terasa alami."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G053-Q4",
+            "heading": "Tunjukkan pilihan udon"
+          },
+          {
+            "questionId": "G053-Q5",
+            "heading": "Bandingkan tujuan Ani"
+          },
+          {
+            "questionId": "G053-Q6",
+            "heading": "Pindahkan よ ke akhir"
+          },
+          {
+            "questionId": "G053-Q7",
+            "heading": "Pahami koreksi menu"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "お茶[ちゃ]",
+            "translation": "teh"
+          },
+          {
+            "ja": "も",
+            "translation": "juga"
+          },
+          {
+            "ja": "あります",
+            "translation": "ada"
+          }
+        ],
+        "rubric": [
+          "Informasi yang disampaikan adalah bahwa teh juga tersedia.",
+          "よ berada setelah predikat sopan yang sudah lengkap.",
+          "Ucapan menyoroti pilihan yang belum temanmu baca.",
+          "Tulisan kana diterima untuk kanji yang belum dipelajari."
+        ],
+        "writingHint": "Sampaikan dulu pilihan tambahan yang tersedia, lalu tambahkan よ."
+      }
+    }
+  }
 };

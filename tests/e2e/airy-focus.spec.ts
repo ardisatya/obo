@@ -41,7 +41,7 @@ test('Airy Focus remains readable across learning, settings, dark and compact la
   await page.evaluate(async () => { await document.fonts.load('500 14px "Plus Jakarta Sans"'); });
   expect(await page.evaluate(() => document.fonts.check('500 14px "Plus Jakarta Sans"'))).toBe(true);
   const frame = page.frameLocator('iframe');
-  await page.getByRole('button', { name: 'Buka panel belajar', exact: true }).click();
+  await page.getByRole('button', { name: 'Buka panel penjelasan AI', exact: true }).click();
   // Replace only the external AI service. IPC validation, source selection and persistence are real.
   await app.evaluate(() => {
     globalThis.fetch = async () => new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: '## Terjemahan\nKarena hujan sudah reda, ia mulai berjalan perlahan.\n\n## Struktur kalimat\n**雨がやんだので** — Karena hujan sudah reda.\n\n**歩き始めた** — Mulai berjalan.\n\n## Pola tata bahasa\n**〜ので** menyatakan alasan atau sebab.\n\n## Nuansa\nゆっくりと menekankan gerakan yang perlahan.' } }] }), { headers: { 'Content-Type': 'application/json' } });
@@ -87,7 +87,7 @@ test('Airy Focus remains readable across learning, settings, dark and compact la
   await expect(page.getByRole('heading', { name: 'Terjemahan', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.screenshot({ animations: 'disabled', path: '.impeccable/review/compact.png' });
-  await page.getByRole('button', { name: 'Tutup panel belajar', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Tutup panel penjelasan AI', exact: true }).first().click();
   await expect(frame.locator('h1')).toBeVisible();
   await nativeWindow.evaluate(win => win.setContentSize(1586, 992));
   await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();

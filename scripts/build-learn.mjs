@@ -1,10 +1,11 @@
 import { readFile,writeFile,mkdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import path from 'node:path';
 import { readInventory } from './read-learn-inventory.mjs';
 import { compileCourse,LEARN_CONTENT_VERSION } from './learn-content.mjs';
 import {loadAuthoredLessons,authoredFiles,lessonRanges} from './learn-sources.mjs';
-import {loadGrammarLessons,grammarSourceIdentity,GRAMMAR_CONTENT_VERSION} from './grammar-v2.mjs';
-import {verifyGrammarPublication} from './grammar-v2-publication.mjs';
+import {compileFullGrammarV2,loadGrammarLessons,grammarSourceIdentity,GRAMMAR_CONTENT_VERSION} from './grammar-v2.mjs';
+import {verifyGrammarPublication,verifyOwnerGrammarPublication} from './grammar-v2-publication.mjs';
 const inventory=await readInventory('resources/syllabus/JLPT_N5_Canonical_Content_Inventory_v1_0.xlsx');
 const bytes=await Promise.all(authoredFiles.map(file=>readFile(file)));
 const sha256=createHash('sha256');bytes.forEach(b=>sha256.update(b));const contentHash=sha256.digest('hex');
@@ -16,15 +17,24 @@ for(const report of review.reports){if(!/^review-u\d{2}-u\d{2}\.md$/.test(report
 // reviewed legacy source gate above applies to both paths; v2 is explicit.
 let lessons=await loadAuthoredLessons(),version=LEARN_CONTENT_VERSION;
 let editorial={method:'Tinjauan editorial agen independen; belum ditinjau penutur asli manusia.',nativeHumanReviewed:false,contentSha256:contentHash,reviewedAt:review.reviewedAt};
+let course;
 if(process.argv.includes('--grammar-v2')){
  const identity=await grammarSourceIdentity();
  let revisionReview;
  try{revisionReview=JSON.parse(await readFile('content/learn/grammar-v2/editorial-review.json','utf8'));}
  catch(error){if(error.code==='ENOENT')throw Error('Independent editorial review is required before publishing Grammar v2.');throw error;}
- await verifyGrammarPublication(identity,revisionReview,inventory.source.sha256);
  lessons=await loadGrammarLessons();version=GRAMMAR_CONTENT_VERSION;
  editorial={...editorial,contentSha256:identity.contentSha256,baseContentSha256:contentHash,reviewedAt:revisionReview.reviewedAt};
+ if(revisionReview.reviewerType==='project-owner'){
+  editorial={...editorial,status:'approved',method:'Persetujuan materi oleh pemilik proyek'};
+  course=await compileFullGrammarV2(inventory,lessons,editorial);
+  await verifyOwnerGrammarPublication(identity,revisionReview,inventory.source.sha256,course);
+ }else{
+  await verifyGrammarPublication(identity,revisionReview,inventory.source.sha256);
+ }
 }
-const course=compileCourse(inventory,lessons,editorial,{version});
-await mkdir('resources/learn',{recursive:true});await writeFile('resources/learn/n5.json',JSON.stringify(course));
+course??=compileCourse(inventory,lessons,editorial,{version});
+const outputRoot=process.argv.find(argument=>argument.startsWith('--output='))?.slice(9)||'resources';
+const outputDirectory=path.join(outputRoot,'learn');
+await mkdir(outputDirectory,{recursive:true});await writeFile(path.join(outputDirectory,'n5.json'),JSON.stringify(course));
 console.log(`Learn N5: ${course.units.length} units, ${course.objectives.length} lessons, ${course.objectives.flatMap(o=>o.questions).length} questions, ${course.reviews.length} reviews. Source ${inventory.source.sha256}`);

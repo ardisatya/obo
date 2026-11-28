@@ -1,18 +1,26 @@
 # Obo
 
-Cangkang Grammar untuk enam kelompok tersedia pada preview lokal: Demonstratives, Particles, Adjectives, Verb forms/syntax, Sentence patterns, serta Time & counters. Masing-masing memakai satu materi percontohan dan tujuh bagian bersama; seluruh132 materi tidak ditulis ulang. Jalankan `npm start` untuk melihatnya. Peta cangkang dan kontrak pengisian: [docs/grammar-shells.md](docs/grammar-shells.md). `npm run build` tetap memakai materi dasar yang sudah disetujui; penerbitan draft v2 dipisahkan ke `npm run learn:publish:grammar` dan tetap memerlukan review independen yang cocok dengan sumber.
+## Pratinjau English, Furigana, dan N4
 
-Aplikasi desktop Windows untuk membaca EPUB bahasa Jepang, mempelajari grammar N5, mencari kosakata secara offline, menghafalnya dengan flashcard FSRS, dan meminta penjelasan berbahasa Indonesia melalui OpenRouter.
+Jalankan `npm run build:local`, lalu `npm start` untuk membuka pratinjau. Pilih **Bahasa Indonesia** atau **English** di Pengaturan. Learn membuka N4 Unit 01 **生活の変化** dalam kedua bahasa, dengan enam materi Grammar, 35 kosakata, dan delapan kanji. Sakelar **Furigana** berlaku di ketiga jalur. Pada soal bacaan, anotasi muncul setelah jawaban disimpan.
+
+`npm run learn:release:check` memverifikasi persetujuan materi N5 v2 dan N4 dalam bahasa Indonesia dan Inggris. Build reguler memakai sumber N5 lama untuk pengujian kompatibilitas. `npm run dist` mengemas rilis bilingual tanpa fitur Percakapan.
+
+Peta cangkang dan kontrak pengisian Grammar v2 tersedia di [docs/grammar-shells.md](docs/grammar-shells.md). `npm run learn:publish:grammar` memverifikasi bukti editorial untuk materi N5 v2, termasuk persetujuan pemilik proyek atas hasil kompilasi yang tepat.
+
+Aplikasi desktop Windows untuk membaca EPUB bahasa Jepang, mempelajari Grammar N5 dan N4, mencari kosakata secara offline, menghafalnya dengan flashcard FSRS, dan meminta penjelasan melalui OpenRouter.
 
 ## Memulai
 
 Obo menggunakan ikon **Page Loop** yang dipilih: simbol “o” mint dengan lipatan halaman putih pada bidang charcoal. Ikon diterapkan pada aplikasi Windows, taskbar/jendela, shortcut dan installer. Sumber serta ukuran ekspornya tersedia di `assets/branding/`; jalankan `npm run icon:export` untuk mengekspor ulang dari mockup yang disetujui.
 
-1. Jalankan installer `release/Obo Setup 1.4.0.exe`, lalu buka Obo.
+1. Jalankan installer `release/1.7.1/Obo Setup 1.7.1.exe`, lalu buka Obo. Lihat [catatan rilis 1.7.1](docs/releases/1.7.1.md) untuk perubahan dan checksum.
 2. Pilih **Pilih file EPUB** atau tarik file `.epub` ke jendela. Atur **Nama tampilan**, lalu pilih **Simpan & buka**. **Coba dengan bacaan pendek** langsung membuka buku contoh.
 3. Klik karakter Jepang untuk membuka kamus. Blok teks untuk meminta penjelasan AI.
 
-Posisi baca, pengaturan, dan riwayat penjelasan disimpan secara lokal. Folder datanya ditampilkan di **Pengaturan → Penyimpanan & atribusi**. Obo menyimpan salinan EPUB di folder ini; file asli tetap utuh. Menghapus buku dari perpustakaan juga menghapus salinan lokal dan riwayatnya.
+Di Windows, Obo menyimpan progres, salinan EPUB, Hafalan, pengaturan, dan penjelasan AI di folder `OboData` di samping `Obo.exe`. Lokasinya ditampilkan di **Pengaturan → Penyimpanan & atribusi**. Pilih folder instalasi yang dapat ditulis oleh akun Windows kamu. Menghapus buku dari Perpustakaan menghapus salinan lokal dan riwayatnya, sementara file aslinya tetap ada.
+
+Tutup Obo sebelum memasang ulang. Installer menyimpan profil sebelumnya di folder `Obo-data-backup-1`, `Obo-data-backup-2`, dan seterusnya di sebelah folder instalasi. Obo membuat profil kosong saat dibuka. Profil dari Obo 1.6.0 dan versi sebelumnya tersedia di `%APPDATA%\Obo`.
 
 Layar awal mengikuti **Focus Switch**, dengan area buka EPUB di tengah dan tab **Perpustakaan–Learn–Hafalan** pada toolbar. Klik **Perpustakaan** untuk langsung membuka halaman utama Reading/daftar buku. **Pilih file EPUB** atau **Buka EPUB** tersedia di halaman tersebut; toolbar tidak lagi memakai dropdown perpustakaan. Hafalan tetap bisa dibuka sebelum ada EPUB. Nama tampilan buku tersimpan secara lokal, maksimal 200 karakter; impor ulang file yang sama membuka buku yang sudah ada tanpa mengganti nama atau posisi bacanya. Membatalkan dialog tidak menambahkan buku.
 
@@ -66,17 +74,17 @@ Untuk melihat hasil edit konten dari project, tutup aplikasi lokal lalu jalankan
 
 Seluruh132 materi N5 memakai tujuh halaman **Guided Lesson**: Makna, Pola, Contoh, Penggunaan, Perbandingan, Latihan, dan Ringkasan. Pilih melalui **Isi materi** atau tombol kembali/lanjut di bawah isi. Contoh memakai label mint, dengan kalimat Jepang dan terjemahan berdampingan tanpa latar sorotan; pada jendela kecil keduanya tersusun ke bawah. Pilih Kanji atau Kana melalui toggle Kana pada materi atau Pengaturan / Materi grammar. Kana mengganti kanji dengan bacaannya, sementara katakana tetap. Pilihan tersimpan setelah restart; lesson tidak memakai romaji.
 
-Pilih **Latihan** pada Isi materi, lalu **Mulai latihan** untuk membuka latihan bentuk/makna/penerapan satu soal setiap kali. Setelah menjawab, pembahasan pilihanmu muncul di dekat soal; gunakan **Soal sebelumnya** untuk melihat kembali atau lanjut ke soal berikutnya, lalu **Ringkasan**. Pilihan yang sudah dijawab tidak dapat diubah; **Ulangi latihan** membuat percobaan baru. Ringkasan memuat tiga poin, contoh pengingat, nilai terakhir/terbaik dan progres materi. Bagian **Kalimatmu** merupakan latihan mandiri tanpa penilaian otomatis. Mulai atau melanjutkan latihan mencatat materi sebagai dipelajari; ketiga soal tetap harus dijawab untuk menyelesaikannya. Draf hanya bertahan selama materi terbuka, termasuk saat membuka Pengaturan; menutup atau mengganti materi menghapus draf. Membaca bagian, mengganti mode Kanji/Kana, atau memilih **Materi berikutnya** tidak menandai materi selesai. Alur review kumulatif tetap seperti sebelumnya.
+Pilih **Latihan** pada Isi materi, lalu **Mulai latihan** untuk membuka latihan bentuk/makna/penerapan satu soal setiap kali. Setelah menjawab, pembahasan pilihanmu muncul di dekat soal; gunakan **Soal sebelumnya** untuk melihat kembali atau lanjut ke soal berikutnya, lalu **Ringkasan**. Pilihan yang sudah dijawab tidak dapat diubah; **Ulangi latihan** membuat percobaan baru. Ringkasan memuat tiga poin, contoh pengingat, nilai terakhir/terbaik dan progres materi. Bagian **Kalimatmu** merupakan latihan mandiri tanpa penilaian otomatis. Mulai atau melanjutkan latihan mencatat materi sebagai dipelajari; semua soal tetap harus dijawab untuk menyelesaikannya. Draf hanya bertahan selama materi terbuka, termasuk saat membuka Pengaturan; menutup atau mengganti materi menghapus draf. Membaca bagian, mengganti mode Kanji/Kana, atau memilih **Materi berikutnya** tidak menandai materi selesai. Alur review kumulatif tetap seperti sebelumnya.
 
 Halaman unit Grammar memakai **Unit Workspace**: daftar materi di kiri dan pratinjau pola, bentuk, contoh dalam mode Kanji/Kana serta terjemahan di kanan. Pilih grammar, lalu **Buka materi** untuk masuk ke pelajaran. Memilih baris pratinjau tidak mengubah posisi pelajaran yang dijeda. Gunakan tab **Kosakata** atau **Kanji** di navigasi Learn untuk berpindah jalur, lalu pilih unitnya. Metadata N5/nomor unit/jumlah materi dan baris pintasan/keterangan tambahan di halaman unit Grammar sudah dihapus. Arrow/Home/End membantu memilih grammar; panah kiri/kanan memilih tab jalur Learn. Status Jembatan dan progres yang sebenarnya tetap ditampilkan.
 
 Homepage Learn memakai **Curriculum Index**: pilih unit pada daftar kiri untuk melihat pola, contoh, dan materi yang dapat dilanjutkan di kanan. **Mulai materi / Lanjutkan materi / Baca kembali** membuka pelajaran yang dipratinjau; **Lihat materi** membuka daftar lengkap dalam unit. Review kumulatif mengikuti kelompok unit yang dipilih, sedangkan review yang sedang dijeda punya tautan lanjutkan tersendiri. Memilih baris pratinjau tidak mengganti posisi terakhir. Semua20unit dapat dibuka, dan **Kenali kana** tetap tersedia di bawah daftar.
 
-Tab **Learn** dapat dipakai tanpa mengunggah EPUB dan tanpa API. Pilih N5, buka salah satu dari 20 unit, lalu baca penjelasan, pola, contoh dalam mode Kanji/Kana, dan catatan penggunaan. Mulai atau lanjutkan latihan, lalu jawab ketiga soal untuk menyelesaikan sebuah materi. Jawaban yang keliru tetap dihitung sebagai usaha selesai; nilai terakhir dan terbaik dicatat terpisah. Kamu dapat mengulang latihan kapan saja.
+Tab **Learn** dapat dipakai tanpa mengunggah EPUB dan tanpa API. Pilih N5 atau N4, buka salah satu dari 20 unit, lalu baca penjelasan, pola, contoh, dan catatan penggunaan. Mulai atau lanjutkan latihan, lalu jawab semua soal untuk menyelesaikan sebuah materi. Jawaban yang keliru tetap dihitung sebagai usaha selesai. Nilai terakhir dan terbaik dicatat terpisah.
 
-Kurikulum N5 memuat 132 materi (125 inti dan 7 berlabel **Jembatan**), 396 soal empat opsi, serta empat review kumulatif masing-masing 20 soal setelah Unit 05, 10, 15, dan 20. Semua unit terbuka; prasyarat hanya saran. Untuk menyelesaikan kursus, selesaikan seluruh materi dan keempat review dalam sesi masing-masing. Progres, jawaban, dan posisi terakhir tersimpan lokal dan dapat dilanjutkan setelah restart. Grammar memakai latihan pemahaman; jadwal FSRS tetap digunakan untuk kosakata di Hafalan.
+Grammar N5 v2 memuat 132 materi, 528 soal pelajaran, 20 mini-review, dan empat review kumulatif masing-masing 25 soal. Grammar N4 memuat 140 materi, 560 soal pelajaran, 20 mini-review, dan empat review kumulatif. Pilih **Bahasa Indonesia** atau **English** di Pengaturan untuk mengganti bahasa Grammar, Kosakata, dan Kanji pada kedua level.
 
-**Kenali kana** menyediakan persiapan U00 opsional di luar hitungan progres. Semua unit mempunyai inventaris kosakata dan kanji dari workbook; Unit 01 memiliki materi Indonesia, sedangkan glos referensi Unit 02–20 tetap berbahasa Inggris dan dilabeli demikian. N4–N1 belum tersedia. Kurikulum ini merupakan susunan editorial berdasarkan workbook yang disediakan, bukan daftar grammar resmi JLPT. Isi telah ditinjau agen independen, belum disertifikasi penutur asli manusia.
+**Kenali kana** menyediakan persiapan U00 opsional di luar hitungan progres. Level N3–N1 ditandai belum tersedia. Kurikulum disusun dari workbook yang digunakan proyek. Rincian lingkup audit dan persetujuan materi ada pada [catatan rilis 1.7.1](docs/releases/1.7.1.md).
 
 Sumber authoring ada di `content/learn/n5/`, provenance editorial di `editorial-review.json` dan laporan per rentang unit. `npm run learn:check` memvalidasi struktur/ruby; `npm run learn:build` juga memeriksa hash sumber serta persetujuan editorial sebelum menghasilkan JSON offline. Workbook di `resources/syllabus/` tidak diubah dan tidak dikemas ke installer. Koreksi materi tidak menghapus progres; sesi latihan yang sudah dibuat mempertahankan snapshot soal/kuncinya.
 
@@ -144,6 +152,7 @@ Pemeriksaan dan pembuatan installer:
 ```powershell
 npm test
 npm run test:e2e
+npm run learn:release:check
 npm run dist
 ```
 
@@ -155,4 +164,4 @@ npm run test:e2e -- --grep 'library,|live OpenRouter'
 Remove-Item Env:OBO_LIVE_AI
 ```
 
-Installer dihasilkan di `release/`. Build menggunakan modul SQLite native untuk versi Electron proyek.
+Installer dihasilkan di `release/<versi>/`. Build menggunakan modul SQLite native untuk versi Electron proyek.

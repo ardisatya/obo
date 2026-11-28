@@ -1,121 +1,560 @@
 export default {
-  id: 'G080',
-  title: 'Sambil melakukan: Vながら',
-  heading: 'Vながら — “sambil...”.',
-  definition: 'Bahasa Indonesia menaruh “sambil” di depan kegiatan latar: “Sambil mendengarkan musik, saya belajar.” Bahasa Jepang menempelkan ながら pada masu stem kegiatan latar: 聞[き]きながら. Dua kegiatan terjadi bersamaan, dilakukan oleh orang yang sama — dan kegiatan utama adalah yang kedua.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'V masu stem', label: 'KEGIATAN LATAR', note: 'Buang ます: 聞[き]きます → 聞[き]き' },
-      { form: 'ながら', label: 'SAMBIL', note: 'Menempel pada masu stem' },
-      { form: 'Vます', label: 'KEGIATAN UTAMA', note: 'Kegiatan kedua adalah yang utama' }
-    ],
-    caption: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します — “Sambil mendengarkan musik, saya belajar.”',
-    example: { ja: '歩[ある]きながら、友達[ともだち]と話[はな]します。', translation: 'Sambil berjalan, saya berbincang dengan teman.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Masu stem + ながら, lalu kegiatan utama.', pattern: 'V-masu stem ＋ ながら ＋ Vます',
-      groups: [
-        { group: 'V1', verb: '聞[き]きます', stem: '聞[き]き', result: '聞[き]きながら' },
-        { group: 'V2', verb: '食[た]べます', stem: '食[た]べ', result: '食[た]べながら' },
-        { group: 'V3', verb: 'します', stem: 'し', result: 'しながら' }
-      ],
-      variants: [
-        { use: 'Belajar', ja: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', translation: 'Sambil mendengarkan musik, saya belajar.' },
-        { use: 'Makan', ja: 'ご飯[はん]を食[た]べながら、テレビを見[み]ます。', translation: 'Sambil makan, saya menonton TV.' },
-        { use: 'Berjalan', ja: '歩[ある]きながら、友達[ともだち]と話[はな]します。', translation: 'Sambil berjalan, saya berbincang dengan teman.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai bentuk kamus atau bentuk te sebelum ながら (× 聞[き]くながら, × 聞[き]いてながら). Kedua kegiatan dilakukan oleh subjek yang sama; kegiatan utama adalah kegiatan kedua, bukan yang pertama.'
-    },
-    examples: {
-      heading: 'Tiga situasi “sambil”.',
-      sentence: { label: '1 · Kalimat tunggal — belajar', ja: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', translation: 'Sambil mendengarkan musik, saya belajar.' },
-      dialogue: {
-        label: '2 · Dialog — menanyakan kebiasaan',
-        turns: [
-          { ja: 'A：ご飯[はん]を食[た]べながら、テレビを見[み]ますか。', translation: 'Apakah kamu menonton TV sambil makan?' },
-          { ja: 'B：はい、見[み]ます。', translation: 'Ya, saya menonton.' }
-        ],
-        note: 'Pertanyaan memakai ながら untuk kegiatan yang bersamaan; jawabannya menegaskan kegiatan utama.'
+  "id": "G080",
+  "title": "Menceritakan dua kegiatan yang bertumpang tindih Vながら",
+  "heading": "Berjalan sambil mengobrol",
+  "definition": "Seorang teman bertanya apa yang kamu lakukan di taman kemarin. Kamu berjalan bersama seorang teman dan tetap mengobrol dengannya selama berjalan.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "昨日[きのう]",
+        "label": "Waktu · kemarin"
       },
-      reading: { label: '3 · Bacaan singkat — sore hari', ja: '歩[ある]きながら、友達[ともだち]と話[はな]します。音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', translation: 'Sambil berjalan, saya berbincang dengan teman. Sambil mendengarkan musik, saya belajar.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan dua kegiatan yang terjadi bersamaan dan siapa pelakunya.',
-        'Tentukan mana kegiatan latar dan mana kegiatan utama (yang utama ditulis kedua).',
-        'Ubah kegiatan latar ke masu stem, lalu tempelkan ながら.',
-        'Tulis kegiatan utama dengan ます. Periksa: subjek keduanya sama.'
-      ],
-      borderlineTitle: 'Kasus batas: mana kegiatan utamanya?',
-      borderline: 'Dalam kalimat 音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します, kegiatan utamanya adalah belajar — musik hanya latar. Kalau yang utama justru mendengarkan musik, susunannya dibalik: 勉強[べんきょう]しながら、音楽[おんがく]を聞[き]きます. Posisi menentukan mana yang utama: kegiatan kedua selalu yang utama.'
-    },
-    comparison: {
-      heading: 'Vながら vs Vて、Vます — bersamaan vs berurutan.', leftLabel: 'Vながら (G080)', rightLabel: 'Vて、Vます (G076)',
-      rows: [
-        { aspect: 'Waktu kegiatan', left: 'Bersamaan — terjadi pada saat yang sama', right: 'Berurutan — satu selesai, baru yang lain' },
-        { aspect: 'Kegiatan utama', left: 'Kegiatan kedua', right: 'Keduanya setara dalam rangkaian' },
-        { aspect: 'Contoh', left: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', right: '音楽[おんがく]を聞[き]いて、勉強[べんきょう]します。' }
-      ],
-      note: 'Dua kalimat contoh memakai kata kerja yang sama — bedanya hanya waktu: bersamaan atau berurutan.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '音楽[おんがく]を聞[き]くながら、勉強[べんきょう]します。', right: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', reason: 'ながら menempel pada masu stem (聞[き]き), bukan bentuk kamus.' },
-        { wrong: '音楽[おんがく]を聞[き]いてながら、勉強[べんきょう]します。', right: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', reason: 'ながら tidak menempel pada bentuk te.' },
-        { wrong: '音楽[おんがく]を聞[き]きながら、友達[ともだち]が勉強[べんきょう]します。', right: '音楽[おんがく]を聞[き]きながら、私[わたし]は勉強[べんきょう]します。', reason: 'Kedua kegiatan harus dilakukan oleh subjek yang sama.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vながら = sambil: masu stem + ながら, lalu kegiatan utama.',
-        'Dua kegiatan bersamaan, satu subjek; kegiatan kedua adalah yang utama.',
-        'Berbeda dengan Vて、Vます (G076) yang merangkai kegiatan berurutan.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan: sambil mendengarkan musik, kamu belajar; sambil berjalan, kamu berbincang dengan teman.' }
+      {
+        "form": "友達[ともだち]と話[はな]しながら",
+        "label": "Kegiatan yang menyertai · mengobrol dengan teman"
+      },
+      {
+        "form": "公園[こうえん]を歩[ある]きました",
+        "label": "Kegiatan utama · berjalan di taman"
+      }
+    ],
+    "caption": "Waktu · Kegiatan yang menyertai · Kegiatan utama",
+    "example": {
+      "ja": "昨日[きのう]、友達[ともだち]と話[はな]しながら、公園[こうえん]を歩[ある]きました。",
+      "translation": "Kemarin aku berjalan di taman sambil mengobrol dengan temanku."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menaruh “sambil” di awal dan tidak mengubah kata kerja. Bahasa Jepang mengubah kegiatan latar menjadi masu stem lalu menempelkan ながら: 聞[き]きながら. Dan “sambil” di sini hanya untuk dua kegiatan oleh orang yang sama — bukan untuk dua orang yang kebetulan bersamaan.',
-  meaning: 'Vながら menyatakan dua kegiatan yang terjadi pada saat yang sama. Polanya: masu stem kegiatan latar, lalu ながら, lalu kegiatan utama — 音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します. Pembentukannya memakai masu stem yang sudah kamu kenal sejak bentuk ます: buang ます, tempelkan ながら.\n\nDua aturan menentukan benar tidaknya kalimat ながら. Pertama, subjek keduanya harus sama: orang yang mendengarkan musik adalah orang yang belajar. Kedua, kegiatan utama adalah kegiatan kedua — yang ditulis sesudah ながら. Kalau kamu membalik susunannya, kegiatan utamanya ikut berbalik.\n\nKarena itu ながら berbeda dengan Vて、Vます (G076) yang merangkai kegiatan berurutan, dan berbeda dengan 〜とき (G079) yang menandai “pada waktu” suatu kegiatan. ながら khusus untuk dua kegiatan yang benar-benar tumpang tindih waktunya.',
-  visual: { kind: 'formation', caption: 'Kegiatan latar dalam masu stem + ながら, lalu kegiatan utama.', items: [
-    { label: 'Kegiatan latar', form: '聞[き]きながら', description: 'Mendengarkan — masu stem + ながら.' },
-    { label: 'Kegiatan utama', form: '勉強[べんきょう]します', description: 'Belajar — yang utama, ditulis kedua.' },
-    { label: 'Subjek', form: '私[わたし]は', description: 'Satu orang melakukan keduanya.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah dua kegiatan terjadi bersamaan.',
-    'Tentukan mana kegiatan latar dan mana kegiatan utama.',
-    'Ubah kegiatan latar ke masu stem, lalu tempelkan ながら.',
-    'Tulis kegiatan utama dan periksa subjeknya sama.'
-  ], borderline: { situation: 'Kamu belajar sambil mendengarkan musik. Temanmu bertanya mana yang lebih penting bagimu — belajar atau musik?', choice: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', reason: 'Kegiatan kedua adalah kegiatan utama: belajar. Musik hanya latar. Kalau musik yang utama, susunannya harus dibalik.' } },
-  comparison: { title: 'Sambil atau lalu', leftLabel: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', rightLabel: '音楽[おんがく]を聞[き]いて、勉強[べんきょう]します。', rows: [
-    { aspect: 'Waktu kegiatan', left: 'Bersamaan — musik dan belajar sekaligus.', right: 'Berurutan — musik dulu, lalu belajar.' },
-    { aspect: 'Bentuk kegiatan pertama', left: 'Masu stem + ながら.', right: 'Bentuk te.' },
-    { aspect: 'Kegiatan utama', left: 'Belajar (kegiatan kedua).', right: 'Keduanya dalam satu rangkaian.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan cara belajarmu kepada teman.', ja: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', translation: 'Sambil mendengarkan musik, saya belajar.', note: '聞[き]きながら memakai masu stem 聞[き]き; kegiatan utama adalah 勉強[べんきょう]します.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apakah kamu menonton TV sambil makan.', ja: 'A：ご飯[はん]を食[た]べながら、テレビを見[み]ますか。\nB：はい、見[み]ます。', translation: 'A: Apakah kamu menonton TV sambil makan?\nB: Ya, saya menonton.', note: '食[た]べながら adalah kegiatan latar; 見[み]ます adalah kegiatan utama.' },
-    { kind: 'reading', context: 'Kamu menulis dua kebiasaan “sambil” di sore hari.', ja: '歩[ある]きながら、友達[ともだち]と話[はな]します。音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', translation: 'Sambil berjalan, saya berbincang dengan teman. Sambil mendengarkan musik, saya belajar.', note: 'Dua pola ながら: 歩[ある]きながら dan 聞[き]きながら.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Lepas ます, lalu tambahkan ながら",
+      "pattern": "V1 bentuk ます tanpa ます + ながら、V2",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "話[はな]します",
+          "stem": "話[はな]し",
+          "result": "話[はな]しながら"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "聞[き]きます",
+          "stem": "聞[き]き",
+          "result": "聞[き]きながら"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "見[み]ます",
+          "stem": "見[み]",
+          "result": "見[み]ながら"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べます",
+          "stem": "食[た]べ",
+          "result": "食[た]べながら"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "勉強[べんきょう]します",
+          "stem": "勉強[べんきょう]し",
+          "result": "勉強[べんきょう]しながら"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Kebiasaan saat membaca",
+          "ja": "よく音楽[おんがく]を聞[き]きながら、本[ほん]を読[よ]みます。",
+          "translation": "Aku sering membaca buku sambil mendengarkan musik."
+        },
+        {
+          "use": "Kejadian kemarin",
+          "ja": "昨日[きのう]、音楽[おんがく]を聞[き]きながら、本[ほん]を読[よ]みました。",
+          "translation": "Kemarin aku membaca buku sambil mendengarkan musik."
+        }
+      ],
+      "note": "Kedua kalimat memakai 聞[き]きながら. Pada contoh dengan 読[よ]みます, よく membantu mengenali kebiasaan. Pada cerita kemarin, 昨日[きのう] dan 読[よ]みました memberi petunjuk bahwa kegiatan sudah berlangsung. Waktu dan bentuk sopan terlihat dari konteks dan akhir V2."
+    },
+    "examples": {
+      "heading": "Kenali kegiatan utama",
+      "sentence": {
+        "label": "Cara belajar di rumah",
+        "ja": "音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。",
+        "translation": "Aku belajar sambil mendengarkan musik."
+      },
+      "dialogue": {
+        "label": "Obrolan sambil minum kopi",
+        "turns": [
+          {
+            "ja": "A: 昨日[きのう]、たくさん話[はな]しましたか。",
+            "translation": "Kemarin kalian banyak mengobrol?"
+          },
+          {
+            "ja": "B: はい。コーヒーを飲[の]みながら、話[はな]しました。",
+            "translation": "Ya. Kami mengobrol sambil minum kopi."
+          }
+        ],
+        "note": "B menjadikan obrolan sebagai kegiatan utama dengan 話[はな]しました. 飲[の]みながら menunjukkan bahwa peserta obrolan itu juga minum kopi ketika mengobrol."
+      },
+      "reading": {
+        "label": "Sarapan kemarin di rumah",
+        "ja": "昨日[きのう]の朝[あさ]は、テレビを見[み]ながら、朝[あさ]ご飯[はん]を食[た]べました。\nコーヒーも飲[の]みました。",
+        "translation": "Kemarin pagi aku sarapan sambil menonton TV. Aku juga minum kopi."
+      }
+    },
+    "usage": {
+      "heading": "Periksa siapa melakukan apa dan kapan",
+      "steps": [
+        "Untuk makna “sambil” di sini, cari pelaku yang sama. Dalam cerita taman, penutur berjalan dan ikut mengobrol.",
+        "Cari bagian waktu ketika kedua kegiatan sama-sama berlangsung. Salah satu kegiatan bisa dimulai lebih dulu.",
+        "Lihat V2 untuk menemukan pokok kalimat. Bagian dengan ながら menyebut kegiatan yang menyertainya.",
+        "Periksa pangkal sebelum ながら. Untuk bentuk sopan pada V2, gunakan ます bagi kebiasaan atau rencana dan ました bagi cerita lampau seperti contoh kemarin."
+      ],
+      "borderlineTitle": "Jika musik dimulai lebih dulu",
+      "borderline": "Kamu menyalakan musik lalu mulai belajar. Musiknya masih terdengar dan kamu tetap mendengarkannya selama belajar.\n\n音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。 — Aku belajar sambil mendengarkan musik.\n\nMendengarkan musik dan belajar sempat bertumpang tindih, jadi ながら wajar. Jika musik sudah berhenti saat belajar dimulai, kamu bisa menceritakannya sebagai urutan dengan てから."
+    },
+    "comparison": {
+      "heading": "Masih minum kopi atau sudah selesai?",
+      "leftLabel": "Vながら",
+      "rightLabel": "Vてから",
+      "rows": [
+        {
+          "aspect": "Hubungan waktu",
+          "left": "Minum kopi masih berlangsung selama sebagian waktu membaca.",
+          "right": "Membaca dimulai sesudah minum kopi selesai."
+        },
+        {
+          "aspect": "Bentuk kegiatan pertama",
+          "left": "飲[の]み + ながら",
+          "right": "飲[の]んで + から"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "コーヒーを飲[の]みながら、本[ほん]を読[よ]みました。",
+          "right": "コーヒーを飲[の]んでから、本[ほん]を読[よ]みました。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Aku membaca buku sambil minum kopi.",
+          "right": "Setelah selesai minum kopi, aku membaca buku."
+        }
+      ],
+      "note": "Kedua kalimat gramatikal. 飲[の]みながら menyertai membaca dengan kegiatan minum. 飲[の]んでから menempatkan selesai minum sebelum mulai membaca.",
+      "mistakesHeading": "Periksa bentuk dan hubungan waktunya",
+      "mistakes": [
+        {
+          "wrong": "聞[き]きますながら",
+          "right": "聞[き]きながら",
+          "reason": "Dalam pola “sambil”, ながら mengikuti pangkal 聞[き]き. Lepas ます seluruhnya dari 聞[き]きます sebelum menambahkan ながら."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "コーヒーを飲[の]みながら、本[ほん]を読[よ]みました。",
+          "right": "コーヒーを飲[の]んでから、本[ほん]を読[よ]みました。",
+          "reason": "Kalimat dengan 飲[の]みながら tepat saat minum dan membaca bertumpang tindih. Jika kopi sudah habis sebelum membaca dimulai, 飲[の]んでから sesuai dengan urutan itu."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya bersama kalimat. Perhatikan pelaku, kegiatan utama, dan hubungan waktu kedua kegiatan."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Untuk makna “sambil”, ながら menghubungkan dua kegiatan yang dilakukan pelaku yang sama dan waktunya bertumpang tindih.",
+        "Lepas ます dari bentuk ます kegiatan yang menyertai, lalu tambahkan ながら. Letakkan kegiatan utama di bagian akhir dan sesuaikan ます atau ました dengan konteks waktu.",
+        "Kedua kegiatan bisa mulai dan selesai pada waktu berbeda. Yang penting, sebagian waktunya bertumpang tindih.\n\nコーヒーを飲[の]みながら、音楽[おんがく]を聞[き]きます。 — Aku mendengarkan musik sambil minum kopi."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat dengan bantuan potongan di bawah. Kalimat pertama tentang rencanamu besok untuk belajar sambil mendengarkan musik. Jadikan belajar kegiatan utama. Kalimat kedua tentang pengalamanmu kemarin saat sarapan sambil menonton TV. Jadikan sarapan kegiatan utama."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "友達[ともだち]と話[はな]しながら menyebut kegiatan yang menyertai. 公園[こうえん]を歩[ある]きました menyatakan kegiatan utama, yaitu berjalan. Di sini, を menandai taman sebagai tempat yang dilalui.",
+        "conclusion": "Kamu melakukan kedua kegiatan itu. 友達[ともだち]と menyebut teman sebagai lawan bicaramu. 昨日[きのう] dan akhiran ました menempatkan cerita pada waktu lampau.",
+        "note": {
+          "heading": "Kedua kegiatan bertumpang tindih",
+          "body": "昨日[きのう] berarti “kemarin”, 友達[ともだち] “teman”, 公園[こうえん] “taman”, 話[はな]す “mengobrol”, dan 歩[ある]く “berjalan”.\n\nSaat kamu masih berjalan, kamu juga mengobrol. Dengan ながら, **waktu kedua kegiatan bertumpang tindih**. Waktu mulai dan selesainya bisa berbeda."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk ます kata kerja kegiatan yang menyertai, yaitu V1. Bagian yang tersisa setelah seluruh akhiran ます dilepas disebut pangkal bentuk ます. Tambahkan ながら pada pangkal itu, lalu nyatakan kegiatan utama dengan V2.\n\n聞[き]く berarti “mendengarkan” dalam contoh musik, 見[み]る “menonton” dalam contoh TV, 食[た]べる “makan”, dan 勉強[べんきょう]する “belajar”.\n\n音楽[おんがく] berarti “musik”, 本[ほん] “buku”, 読[よ]む “membaca”, dan よく “sering” dalam contoh kebiasaan.",
+        "worked": [
+          {
+            "form": "話[はな]し",
+            "label": "Pangkal setelah ます dilepas"
+          },
+          {
+            "form": "話[はな]しながら",
+            "label": "Kegiatan yang menyertai"
+          },
+          {
+            "form": "昨日[きのう]、友達[ともだち]と話[はな]しながら、公園[こうえん]を歩[ある]きました。",
+            "label": "Kalimat lengkap tentang kegiatan kemarin"
+          }
+        ],
+        "translation": "Kemarin aku berjalan di taman sambil mengobrol dengan temanku.",
+        "rowsHeading": "Kelompok · Bentuk ます · Pangkal bentuk ます · Bentuk + ながら",
+        "rows": [
+          {
+            "verb": "話[はな]します",
+            "stem": "話[はな]し",
+            "result": "話[はな]しながら"
+          },
+          {
+            "verb": "聞[き]きます",
+            "stem": "聞[き]き",
+            "result": "聞[き]きながら"
+          },
+          {
+            "verb": "見[み]ます",
+            "stem": "見[み]",
+            "result": "見[み]ながら"
+          },
+          {
+            "verb": "食[た]べます",
+            "stem": "食[た]べ",
+            "result": "食[た]べながら"
+          },
+          {
+            "verb": "勉強[べんきょう]します",
+            "stem": "勉強[べんきょう]し",
+            "result": "勉強[べんきょう]しながら"
+          }
+        ],
+        "variantsHeading": "Kebiasaan dan kejadian kemarin",
+        "noteHeading": "Baca waktunya dari kegiatan utama"
+      },
+      "examples": {
+        "intro": "Temukan kegiatan utama di akhir kalimat, lalu baca kegiatan apa yang menyertainya.",
+        "sentenceNote": "勉強[べんきょう]します menyebut kegiatan utama. 聞[き]きながら menambahkan kegiatan mendengarkan musik yang dilakukan orang yang sama selama belajar.",
+        "readingNote": "Pada kalimat pertama, 朝[あさ]ご飯[はん]を食[た]べました menyebut kegiatan utama. Menonton TV menyertai sarapan. Kalimat kedua menambahkan informasi bahwa penutur juga minum kopi. Hubungan waktu antara minum kopi dan sarapan masih terbuka.",
+        "sentenceContext": "Seorang teman bertanya bagaimana kamu biasa belajar di rumah. Kamu menceritakan kebiasaanmu mendengarkan musik saat belajar.",
+        "dialogueContext": "A bertanya tentang pertemuan B dengan seorang teman kemarin. B dan temannya sama-sama minum kopi dan mengobrol. コーヒー berarti “kopi”, 飲[の]む “minum”, dan たくさん berarti “banyak”.",
+        "readingContext": "Kamu menceritakan kegiatan pagi kemarin di rumah. 朝[あさ] berarti “pagi”, テレビ “televisi”, dan 朝[あさ]ご飯[はん] “sarapan”."
+      },
+      "usage": {
+        "intro": "Saat membaca kalimat dengan ながら, cari pelakunya dan lihat kegiatan mana yang jadi pokok cerita.",
+        "titles": [
+          "Siapa yang melakukan kedua kegiatan?",
+          "Apakah waktunya bertumpang tindih?",
+          "Mana yang menjadi kegiatan utama?",
+          "Sudah sesuai bentuk kedua verbanya?"
+        ],
+        "examplesHeading": "Kegiatan di rumah",
+        "examples": [
+          {
+            "label": "Menceritakan kebiasaan membaca — Kamu menjelaskan bahwa kamu sering mendengarkan musik ketika membaca buku.",
+            "ja": "よく音楽[おんがく]を聞[き]きながら、本[ほん]を読[よ]みます。",
+            "translation": "Aku sering membaca buku sambil mendengarkan musik."
+          },
+          {
+            "label": "Menceritakan apa yang ditonton kemarin — Kamu bercerita tentang menonton TV kemarin. Saat menonton, kamu juga minum teh. お茶[ちゃ] berarti “teh”.",
+            "ja": "昨日[きのう]、お茶[ちゃ]を飲[の]みながら、テレビを見[み]ました。",
+            "translation": "Kemarin aku menonton TV sambil minum teh."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan dua orang yang sama-sama membaca buku dan minum kopi. Yang satu masih minum ketika mulai membaca. Yang lain baru mulai membaca setelah selesai minum.",
+        "closing": "Dalam kedua kalimat, 読[よ]みました melaporkan kegiatan membaca pada waktu lampau."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G080-Q4",
+            "heading": "Cerita dari rumah"
+          },
+          {
+            "questionId": "G080-Q5",
+            "heading": "Dua kegiatan dalam satu kalimat"
+          },
+          {
+            "questionId": "G080-Q6",
+            "heading": "Menyunting catatan"
+          },
+          {
+            "questionId": "G080-Q7",
+            "heading": "Cerita tentang Rina"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "音楽[おんがく]を聞[き]きます",
+            "translation": "mendengarkan musik"
+          },
+          {
+            "ja": "勉強[べんきょう]します",
+            "translation": "belajar"
+          },
+          {
+            "ja": "昨日[きのう]",
+            "translation": "kemarin"
+          },
+          {
+            "ja": "テレビを見[み]ます",
+            "translation": "menonton TV"
+          },
+          {
+            "ja": "朝[あさ]ご飯[はん]を食[た]べました",
+            "translation": "sarapan (lampau)"
+          }
+        ],
+        "rubric": [
+          "Dalam setiap kalimat, kedua kegiatan dilakukan oleh orang yang sama dan waktunya bertumpang tindih.",
+          "Kegiatan yang menyertai memakai pangkal bentuk ます + ながら.",
+          "Kalimat tentang besok berakhir dengan 勉強[べんきょう]します. Kalimat tentang kemarin berakhir dengan 食[た]べました sebagai kegiatan utama."
+        ],
+        "writingHint": "Susun penanda hari, kegiatan yang menyertai dengan ながら, lalu kegiatan utama."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam kalimat Indonesia, kegiatan utama bisa disebut di awal seperti “berjalan sambil mengobrol”. Pada pola Jepang ini, bagian yang bermakna “sambil mengobrol” memakai ながら dan muncul sebelum kegiatan utama.",
+  "meaning": "Seorang teman bertanya apa yang kamu lakukan di taman kemarin. Kamu berjalan bersama seorang teman dan tetap mengobrol dengannya selama berjalan.\n\n昨日[きのう]、友達[ともだち]と話[はな]しながら、公園[こうえん]を歩[ある]きました。 — Kemarin aku berjalan di taman sambil mengobrol dengan temanku.\n\n昨日[きのう] berarti “kemarin”, 友達[ともだち] “teman”, 公園[こうえん] “taman”, 話[はな]す “mengobrol”, dan 歩[ある]く “berjalan”.\n\n友達[ともだち]と話[はな]しながら menyebut kegiatan yang menyertai. 公園[こうえん]を歩[ある]きました menyatakan kegiatan utama, yaitu berjalan. Di sini, を menandai taman sebagai tempat yang dilalui.\n\nKamu melakukan kedua kegiatan itu. 友達[ともだち]と menyebut teman sebagai lawan bicaramu. 昨日[きのう] dan akhiran ました menempatkan cerita pada waktu lampau.\n\nSaat kamu masih berjalan, kamu juga mengobrol. Dengan ながら, **waktu kedua kegiatan bertumpang tindih**. Waktu mulai dan selesainya bisa berbeda.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Lepas ます, lalu tambahkan ながら",
+    "items": [
+      {
+        "label": "Bentuk ます untuk mengobrol",
+        "form": "話[はな]します",
+        "description": "Mulai dari kata kerja “mengobrol” dalam bentuk sopan."
+      },
+      {
+        "label": "Pangkal setelah ます dilepas",
+        "form": "話[はな]し",
+        "description": "Lepas seluruh akhiran ます."
+      },
+      {
+        "label": "Kegiatan yang menyertai",
+        "form": "話[はな]しながら",
+        "description": "Tambahkan ながら tepat sesudah 話[はな]し."
+      },
+      {
+        "label": "Kalimat lengkap tentang kegiatan kemarin",
+        "form": "昨日[きのう]、友達[ともだち]と話[はな]しながら、公園[こうえん]を歩[ある]きました。",
+        "description": "Tempatkan kegiatan yang menyertai di depan kegiatan utama, 公園[こうえん]を歩[ある]きました. Tambahkan 昨日[きのう] untuk menyebut waktu."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Siapa yang melakukan kedua kegiatan? Untuk makna “sambil” di sini, cari pelaku yang sama. Dalam cerita taman, penutur berjalan dan ikut mengobrol.",
+      "Apakah waktunya bertumpang tindih? Cari bagian waktu ketika kedua kegiatan sama-sama berlangsung. Salah satu kegiatan bisa dimulai lebih dulu.",
+      "Mana yang menjadi kegiatan utama? Lihat V2 untuk menemukan pokok kalimat. Bagian dengan ながら menyebut kegiatan yang menyertainya.",
+      "Sudah sesuai bentuk kedua verbanya? Periksa pangkal sebelum ながら. Untuk bentuk sopan pada V2, gunakan ます bagi kebiasaan atau rencana dan ました bagi cerita lampau seperti contoh kemarin."
+    ],
+    "borderline": {
+      "situation": "Kamu menyalakan musik lalu mulai belajar. Musiknya masih terdengar dan kamu tetap mendengarkannya selama belajar.",
+      "choice": "音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。",
+      "reason": "Mendengarkan musik dan belajar sempat bertumpang tindih, jadi ながら wajar. Jika musik sudah berhenti saat belajar dimulai, kamu bisa menceritakannya sebagai urutan dengan てから."
+    }
+  },
+  "comparison": {
+    "title": "Masih minum kopi atau sudah selesai?",
+    "leftLabel": "Vながら",
+    "rightLabel": "Vてから",
+    "rows": [
+      {
+        "aspect": "Hubungan waktu",
+        "left": "Minum kopi masih berlangsung selama sebagian waktu membaca.",
+        "right": "Membaca dimulai sesudah minum kopi selesai."
+      },
+      {
+        "aspect": "Bentuk kegiatan pertama",
+        "left": "飲[の]み + ながら",
+        "right": "飲[の]んで + から"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "コーヒーを飲[の]みながら、本[ほん]を読[よ]みました。",
+        "right": "コーヒーを飲[の]んでから、本[ほん]を読[よ]みました。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Aku membaca buku sambil minum kopi.",
+        "right": "Setelah selesai minum kopi, aku membaca buku."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman bertanya bagaimana kamu biasa belajar di rumah. Kamu menceritakan kebiasaanmu mendengarkan musik saat belajar.",
+      "ja": "音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。",
+      "translation": "Aku belajar sambil mendengarkan musik.",
+      "note": "勉強[べんきょう]します menyebut kegiatan utama. 聞[き]きながら menambahkan kegiatan mendengarkan musik yang dilakukan orang yang sama selama belajar."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A bertanya tentang pertemuan B dengan seorang teman kemarin. B dan temannya sama-sama minum kopi dan mengobrol. コーヒー berarti “kopi”, 飲[の]む “minum”, dan たくさん berarti “banyak”.",
+      "ja": "A: 昨日[きのう]、たくさん話[はな]しましたか。\nB: はい。コーヒーを飲[の]みながら、話[はな]しました。",
+      "translation": "A: Kemarin kalian banyak mengobrol?\nB: Ya. Kami mengobrol sambil minum kopi.",
+      "note": "B menjadikan obrolan sebagai kegiatan utama dengan 話[はな]しました. 飲[の]みながら menunjukkan bahwa peserta obrolan itu juga minum kopi ketika mengobrol."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu menceritakan kegiatan pagi kemarin di rumah. 朝[あさ] berarti “pagi”, テレビ “televisi”, dan 朝[あさ]ご飯[はん] “sarapan”.",
+      "ja": "昨日[きのう]の朝[あさ]は、テレビを見[み]ながら、朝[あさ]ご飯[はん]を食[た]べました。\nコーヒーも飲[の]みました。",
+      "translation": "Kemarin pagi aku sarapan sambil menonton TV. Aku juga minum kopi.",
+      "note": "Pada kalimat pertama, 朝[あさ]ご飯[はん]を食[た]べました menyebut kegiatan utama. Menonton TV menyertai sarapan. Kalimat kedua menambahkan informasi bahwa penutur juga minum kopi. Hubungan waktu antara minum kopi dan sarapan masih terbuka."
+    }
   ],
-  production: { prompt: 'Katakan: sambil mendengarkan musik, kamu belajar; sambil berjalan, kamu berbincang dengan teman.', given: ['音楽[おんがく]を聞[き]きます — mendengarkan musik', '勉強[べんきょう]します — belajar', '歩[ある]きます — berjalan', '友達[ともだち]と話[はな]します — berbincang dengan teman'], rubric: ['Kedua kegiatan latar memakai masu stem + ながら.', '聞[き]きます menjadi 聞[き]きながら dan 歩[ある]きます menjadi 歩[ある]きながら.', 'Kegiatan utama ditulis sesudah ながら.'], sample: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。歩[ある]きながら、友達[ともだち]と話[はな]します。', translation: 'Sambil mendengarkan musik, saya belajar. Sambil berjalan, saya berbincang dengan teman.', note: 'Periksa: kegiatan utama (belajar, berbincang) ditulis kedua.' },
-  questions: [
-    { prompt: 'Kamu belajar sambil mendengarkan musik. Lengkapi kalimatmu.', stem: '音楽[おんがく]を聞[き]き＿＿、勉強[べんきょう]します。', options: ['ながら', 'ときに', 'から', '前[まえ]に'], answer: 0, feedback: ['Tepat. 聞[き]きながら berarti “sambil mendengarkan”.', 'ときに berarti “ketika” — bukan “sambil”.', 'から sesudah bentuk te berarti “sesudah”.', '前[まえ]に berarti “sebelum”.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: 'ご飯[はん]を食[た]べながら、テレビを見[み]ます。', options: ['Pembicara makan dulu, lalu menonton TV.', 'Pembicara makan dan menonton TV pada saat yang sama.', 'Pembicara hanya makan, tidak menonton TV.', 'Pembicara meminta pendengar makan.'], answer: 1, feedback: ['Itu makna pola て, bukan ながら.', 'Tepat. ながら menandai dua kegiatan yang bersamaan.', 'Ada dua kegiatan dalam kalimat ini.', 'Kalimat menyatakan kegiatan pembicara, bukan permintaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '音楽[おんがく]を聞[き]くながら、勉強[べんきょう]します。', options: ['音楽[おんがく]を聞[き]いてながら、勉強[べんきょう]します。', '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', '音楽[おんがく]を聞[き]きますながら、勉強[べんきょう]します。', '音楽[おんがく]を聞[き]かないながら、勉強[べんきょう]します。'], answer: 1, feedback: ['ながら tidak menempel pada bentuk te.', 'Tepat. ながら menempel pada masu stem: 聞[き]きながら.', 'ながら tidak menempel pada bentuk ます.', 'Artinya berubah menjadi “sambil tidak mendengarkan”.'] },
-    { prompt: 'Lengkapi kalimat tentang kebiasaan sore hari.', stem: '歩[ある]き＿＿、友達[ともだち]と話[はな]します。', options: ['ながら', 'てから', 'ときに', 'たり'], answer: 0, feedback: ['Tepat. 歩[ある]きながら berarti “sambil berjalan”.', 'てから berarti “sesudah” — kegiatannya berurutan, bukan bersamaan.', 'ときに berarti “ketika” — bukan “sambil”.', 'たり menandai contoh kegiatan, bukan kegiatan yang bersamaan.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat dengan bantuan potongan di bawah. Kalimat pertama tentang rencanamu besok untuk belajar sambil mendengarkan musik. Jadikan belajar kegiatan utama. Kalimat kedua tentang pengalamanmu kemarin saat sarapan sambil menonton TV. Jadikan sarapan kegiatan utama.",
+    "given": [
+      "明日[あした] — besok",
+      "音楽[おんがく]を聞[き]きます — mendengarkan musik",
+      "勉強[べんきょう]します — belajar",
+      "昨日[きのう] — kemarin",
+      "テレビを見[み]ます — menonton TV",
+      "朝[あさ]ご飯[はん]を食[た]べました — sarapan (lampau)"
+    ],
+    "rubric": [
+      "Dalam setiap kalimat, kedua kegiatan dilakukan oleh orang yang sama dan waktunya bertumpang tindih.",
+      "Kegiatan yang menyertai memakai pangkal bentuk ます + ながら.",
+      "Kalimat tentang besok berakhir dengan 勉強[べんきょう]します. Kalimat tentang kemarin berakhir dengan 食[た]べました sebagai kegiatan utama."
+    ],
+    "sample": "明日[あした]、音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。\n昨日[きのう]、テレビを見[み]ながら、朝[あさ]ご飯[はん]を食[た]べました。",
+    "translation": "Besok aku akan belajar sambil mendengarkan musik.\nKemarin aku sarapan sambil menonton TV.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kemarin kamu mulai membaca buku saat masih minum teh. Pilih kalimat yang menjadikan membaca sebagai kegiatan utama.",
+      "stem": "",
+      "options": [
+        "お茶[ちゃ]を飲[の]んでから、本[ほん]を読[よ]みました。",
+        "本[ほん]を読[よ]みながら、お茶[ちゃ]を飲[の]みました。",
+        "お茶[ちゃ]を飲[の]みながら、本[ほん]を読[よ]みました。",
+        "お茶[ちゃ]を飲[の]みながら、本[ほん]を読[よ]みます。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "飲[の]んでから menyatakan bahwa kamu selesai minum sebelum mulai membaca. Dalam cerita ini, kamu masih minum saat membaca dimulai.",
+        "Kedua kegiatan bertumpang tindih. Namun, 飲[の]みました menjadikan minum teh sebagai kegiatan utama. Soal meminta membaca sebagai pokok kalimat.",
+        "飲[の]みながら menyebut kegiatan minum yang menyertai. 読[よ]みました menjadikan membaca sebagai kegiatan utama dalam cerita kemarin.",
+        "Hubungan kedua kegiatan dan kegiatan utamanya tepat. Untuk laporan kemarin, pakai 読[よ]みました di akhir."
+      ]
+    },
+    {
+      "prompt": "Apa kegiatan utama dan kegiatan yang menyertainya dalam kalimat berikut?",
+      "stem": "テレビを見[み]ながら、お茶[ちゃ]を飲[の]みました。",
+      "options": [
+        "Utamanya menonton TV, sambil minum teh.",
+        "Utamanya minum teh, sambil menonton TV.",
+        "Utamanya minum teh, setelah selesai menonton TV.",
+        "Utamanya menonton TV, setelah selesai minum teh."
+      ],
+      "answer": 1,
+      "feedback": [
+        "見[み]ながら menandai menonton TV sebagai kegiatan yang menyertai. 飲[の]みました menunjukkan kegiatan utama.",
+        "お茶[ちゃ]を飲[の]みました menyebut minum teh sebagai kegiatan utama. テレビを見[み]ながら menunjukkan bahwa penutur juga menonton TV.",
+        "Minum teh memang kegiatan utama. 見[み]ながら menunjukkan bahwa kegiatan menonton berlangsung selama penutur minum teh.",
+        "Menonton TV muncul pada bagian ながら. Dalam kalimat ini, menonton menyertai minum teh dan waktunya bertumpang tindih."
+      ]
+    },
+    {
+      "prompt": "Catatan ini bermaksud mengatakan bahwa kamu membaca sambil mendengarkan musik. Pilih pengganti yang tepat untuk 聞[き]きますながら.",
+      "stem": "音楽[おんがく]を聞[き]きますながら、本[ほん]を読[よ]みました。",
+      "options": [
+        "聞[き]きながら",
+        "聞[き]きますながら",
+        "聞[き]くながら",
+        "聞[き]いてから"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Lepas ます dari 聞[き]きます untuk mendapat 聞[き]き. Setelah ditambah ながら, mendengarkan musik menjadi kegiatan yang menyertai membaca.",
+        "Bentuk ini masih memuat ます sebelum ながら. Lepas akhiran ます seluruhnya.",
+        "聞[き]く adalah bentuk kamus. Untuk menyatakan “sambil mendengarkan”, gunakan pangkal 聞[き]き sebelum ながら.",
+        "聞[き]いてから gramatikal untuk menyampaikan urutan setelah mendengarkan. Catatan ini perlu menyatakan bahwa membaca dan mendengarkan berlangsung bersamaan."
+      ]
+    },
+    {
+      "prompt": "Berdasarkan kalimat ini, siapa yang belajar dan siapa yang minum teh?",
+      "stem": "リナさんはお茶[ちゃ]を飲[の]みながら、勉強[べんきょう]しました。",
+      "options": [
+        "Rina belajar. Temannya minum teh.",
+        "Teman Rina belajar. Rina minum teh.",
+        "Rina dan temannya belajar dan minum teh bersama.",
+        "Rina belajar dan juga minum teh."
+      ],
+      "answer": 3,
+      "feedback": [
+        "Rina memang belajar. 飲[の]みながら menunjukkan bahwa Rina juga minum teh ketika belajar.",
+        "Rina memang minum teh. 勉強[べんきょう]しました menyebut kegiatan utama yang juga dilakukan Rina.",
+        "Kalimat hanya menyebut リナさん sebagai pelaku kedua kegiatan.",
+        "リナさん adalah pelaku kedua kegiatan. Ia belajar sambil minum teh."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '聞[き]きます', to: '聞[き]き → 聞[き]きながら。', note: 'Buang ます, tempel ながら pada masu stem.' }], rows: [
-    { base: '聞[き]きます', formed: '聞[き]きながら、勉強[べんきょう]します。', note: 'V1: masu stem + ながら.' },
-    { base: '食[た]べます', formed: '食[た]べながら、見[み]ます。', note: 'V2: masu stem + ながら.' },
-    { base: '歩[ある]きます', formed: '歩[ある]きながら、話[はな]します。', note: 'V1: masu stem + ながら.' },
-    { base: 'します', formed: 'しながら、見[み]ます。', note: 'V3: し + ながら.' }
-  ], note: 'ながら menempel pada masu stem, bukan bentuk kamus atau bentuk te. Subjek kedua kegiatan harus sama.' },
-  mistakes: [
-    { wrong: '音楽[おんがく]を聞[き]くながら、勉強[べんきょう]します。', right: '音楽[おんがく]を聞[き]きながら、勉強[べんきょう]します。', reason: 'ながら menempel pada masu stem, bukan bentuk kamus.' },
-    { wrong: '音楽[おんがく]を聞[き]きながら、友達[ともだち]が勉強[べんきょう]します。', right: '音楽[おんがく]を聞[き]きながら、私[わたし]は勉強[べんきょう]します。', reason: 'Kedua kegiatan harus dilakukan oleh subjek yang sama.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "話[はな]します",
+        "to": "話[はな]し",
+        "note": "Lepas seluruh akhiran ます."
+      },
+      {
+        "from": "話[はな]し",
+        "to": "話[はな]しながら",
+        "note": "Tambahkan ながら tepat sesudah 話[はな]し."
+      },
+      {
+        "from": "話[はな]しながら",
+        "to": "昨日[きのう]、友達[ともだち]と話[はな]しながら、公園[こうえん]を歩[ある]きました。",
+        "note": "Tempatkan kegiatan yang menyertai di depan kegiatan utama, 公園[こうえん]を歩[ある]きました. Tambahkan 昨日[きのう] untuk menyebut waktu."
+      }
+    ],
+    "rows": [
+      {
+        "base": "話[はな]します",
+        "formed": "話[はな]しながら",
+        "note": "Lepas ます dan tambahkan ながら pada 話[はな]し."
+      },
+      {
+        "base": "聞[き]きます",
+        "formed": "聞[き]きながら",
+        "note": "Lepas ます dan tambahkan ながら pada 聞[き]き."
+      },
+      {
+        "base": "見[み]ます",
+        "formed": "見[み]ながら",
+        "note": "Lepas ます dan tambahkan ながら pada 見[み]."
+      },
+      {
+        "base": "食[た]べます",
+        "formed": "食[た]べながら",
+        "note": "Lepas ます dan tambahkan ながら pada 食[た]べ."
+      },
+      {
+        "base": "勉強[べんきょう]します",
+        "formed": "勉強[べんきょう]しながら",
+        "note": "Lepas ます dan tambahkan ながら pada 勉強[べんきょう]し."
+      }
+    ],
+    "note": "Kedua kalimat memakai 聞[き]きながら. Pada contoh dengan 読[よ]みます, よく membantu mengenali kebiasaan. Pada cerita kemarin, 昨日[きのう] dan 読[よ]みました memberi petunjuk bahwa kegiatan sudah berlangsung. Waktu dan bentuk sopan terlihat dari konteks dan akhir V2."
+  },
+  "mistakes": [
+    {
+      "wrong": "聞[き]きますながら",
+      "right": "聞[き]きながら",
+      "reason": "Dalam pola “sambil”, ながら mengikuti pangkal 聞[き]き. Lepas ます seluruhnya dari 聞[き]きます sebelum menambahkan ながら."
+    },
+    {
+      "wrong": "コーヒーを飲[の]みながら、本[ほん]を読[よ]みました。",
+      "right": "コーヒーを飲[の]んでから、本[ほん]を読[よ]みました。",
+      "reason": "Kalimat dengan 飲[の]みながら tepat saat minum dan membaca bertumpang tindih. Jika kopi sudah habis sebelum membaca dimulai, 飲[の]んでから sesuai dengan urutan itu."
+    }
   ]
 };

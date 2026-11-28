@@ -1,124 +1,661 @@
 export default {
-  id: 'G075',
-  title: 'Bentuk te kata kerja: Vて',
-  heading: 'Vて — bentuk te, penyambung segala pola.',
-  definition: 'Bahasa Indonesia menyambung dua kegiatan dengan “lalu” atau “dan”. Bahasa Jepang sering menyambungnya lewat bentuk te (Vて): kata kerja pertama diubah ke bentuk te, lalu kegiatan kedua menyusul. Bentuk ini adalah prasyarat bagi Vて、Vます (G076), Vてから (G077), dan banyak pola lain — kuasai perubahan bunyinya di sini.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '書[か]く → 書[か]いて', label: 'V1 · BUNYI BERUBAH + て', note: 'く → いて; tiap akhiran punya pasangannya' },
-      { form: '食[た]べる → 食[た]べて', label: 'V2 · る → て', note: 'Buang る, tambah て' },
-      { form: 'して / 来[き]て', label: 'V3 · TIDAK BERATURAN', note: 'する → して, 来[く]る → 来[き]て' }
-    ],
-    caption: '書[か]いて — bentuk te dari “menulis”. Bentuk ini tidak berdiri sendiri sebagai kalimat; ia menunggu kegiatan berikutnya.',
-    example: { ja: '朝[あさ]起[お]きて、顔[かお]を洗[あら]います。', translation: 'Bangun pagi, lalu mencuci muka. (bentuk te menyambung ke kegiatan kedua)' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Dari bentuk kamus ke bentuk te — hafalkan lima pasangan bunyi V1.', pattern: 'V1: akhiran kamus berubah bunyi ＋ て / で · V2: buang る ＋ て · V3: して / 来[き]て',
-      groups: [
-        { group: 'V1 (godan)', verb: '書[か]きます', stem: '書[か]く', result: '書[か]いて' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べる', result: '食[た]べて' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'する / 来[く]る', result: 'して / 来[き]て' }
-      ],
-      variants: [
-        { use: 'V1: く → いて', ja: '書[か]く → 書[か]いて。聞[き]く → 聞[き]いて。', translation: 'Menulis, mendengarkan.' },
-        { use: 'V1: つ・う・る → って', ja: '立[た]つ → 立[た]って。会[あ]う → 会[あ]って。取[と]る → 取[と]って。', translation: 'Berdiri, bertemu, mengambil.' },
-        { use: 'V1: ぬ・ぶ・む → んで', ja: '読[よ]む → 読[よ]んで。遊[あそ]ぶ → 遊[あそ]んで。死[し]ぬ → 死[し]んで。', translation: 'Membaca, bermain, meninggal.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menempelkan て pada bentuk kamus tanpa mengubah bunyinya (× 書[か]くて) dan jangan memakai bentuk te sendirian sebagai kalimat lengkap — bentuk te selalu menunggu kelanjutan (G076, G077). Perubahan bunyi ini sama polanya dengan Vた (G073); bedanya hanya ujung て/で vs た/だ. Pasangan lain yang tetap berlaku: ぐ → いで (泳[およ]ぐ → 泳[およ]いで, “berenang”), す → して (話[はな]す → 話[はな]して, “berbicara”), dan pengecualian 行[い]く → 行[い]って (“pergi”, bukan 行[い]いて — hafalkan!).'
-    },
-    examples: {
-      heading: 'Tiga situasi bentuk te.',
-      sentence: { label: '1 · Kalimat tunggal — urutan dua kegiatan', ja: '朝[あさ]起[お]きて、顔[かお]を洗[あら]います。', translation: 'Bangun pagi, lalu mencuci muka.' },
-      dialogue: {
-        label: '2 · Dialog — menanyakan urutan',
-        turns: [
-          { ja: 'A：ご飯[はん]を食[た]べて、学校[がっこう]へ行[い]きますか。', translation: 'Apakah kamu makan dulu, lalu pergi ke sekolah?' },
-          { ja: 'B：はい、食[た]べて、行[い]きます。', translation: 'Ya, saya makan dulu, lalu pergi.' }
-        ],
-        note: 'Bentuk te menyambung dua kegiatan dalam satu kalimat. Jawaban singkat boleh mengulang pola yang sama.'
+  "id": "G075",
+  "title": "Membentuk kata kerja bentuk て",
+  "heading": "Mengenali bentuk て dalam sebuah rencana",
+  "definition": "Kamu dan seorang teman akan bertemu di 駅[えき] (stasiun). Temanmu ingin tahu rencanamu sebelum kalian bertemu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "朝[あさ]ご飯[はん]を食[た]べて",
+        "label": "Bagian dengan bentuk て"
       },
-      reading: { label: '3 · Bacaan singkat — pagi hari', ja: '朝[あさ]起[お]きて、顔[かお]を洗[あら]います。ご飯[はん]を食[た]べて、学校[がっこう]へ行[い]きます。', translation: 'Bangun pagi, lalu mencuci muka. Makan, lalu pergi ke sekolah.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kata kerjanya dan kelompoknya: V1, V2, atau V3.',
-        'V1: ubah akhiran kamus sesuai pasangannya (く → いて, む → んで, る → って).',
-        'V2: buang る, tambah て. V3: hafalkan して dan 来[き]て.',
-        'Periksa: bentuk te tidak mengakhiri kalimat — selalu ada kegiatan atau pola yang menyusul.'
-      ],
-      borderlineTitle: 'Kasus batas: 行[い]く yang tidak mengikuti pola',
-      borderline: '行[い]く berakhiran く, jadi menurut pola seharusnya menjadi 行[い]いて — tetapi bentuk yang benar adalah 行[い]って. Ini satu-satunya pengecualian く di N5, sama seperti pada Vた (G073: 行[い]った). Kalau kamu hafal 行[い]って, kamu hafal juga pasangannya 行[い]った.'
-    },
-    comparison: {
-      heading: 'Vて vs Vます — penyambung vs penutup kalimat.', leftLabel: 'Vて (bentuk te)', rightLabel: 'Vます (bentuk sopan)',
-      rows: [
-        { aspect: 'Bisa mengakhiri kalimat?', left: 'Tidak — selalu menunggu kelanjutan', right: 'Ya — menutup kalimat dengan sopan' },
-        { aspect: 'Fungsi', left: 'Menyambung ke kegiatan atau pola berikutnya', right: 'Menyatakan kegiatan itu sendiri' },
-        { aspect: 'Contoh', left: 'ご飯[はん]を食[た]べて、学校[がっこう]へ行[い]きます。', right: 'ご飯[はん]を食[た]べます。' }
-      ],
-      note: 'Bentuk te adalah “koma” dalam bentuk kata kerja: ia menghubungkan, bukan mengakhiri.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '書[か]くて', right: '書[か]いて', reason: 'V1 mengubah bunyi akhiran: く → いて, bukan sekadar tambah て.' },
-        { wrong: '行[い]く → 行[い]いて', right: '行[い]く → 行[い]って', reason: '行[い]く adalah pengecualian: く → って, bukan いて.' },
-        { wrong: '食[た]べる → 食[た]べるて', right: '食[た]べる → 食[た]べて', reason: 'V2 membuang る dulu, baru tambah て.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vて = bentuk te: V1 ubah bunyi + て/で, V2 buang る + て, V3 hafalkan して / 来[き]て.',
-        'Bentuk te tidak mengakhiri kalimat — ia menyambung ke pola berikutnya (G076, G077).',
-        'Hafalkan pasangan bunyi V1 dan pengecualian 行[い]く → 行[い]って; pola bunyinya sama dengan Vた (G073).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan: bangun pagi, lalu mencuci muka, lalu makan.' }
+      {
+        "form": "駅[えき]へ行[い]きます",
+        "label": "Bagian akhir kalimat"
+      }
+    ],
+    "caption": "Kata kerja bentuk て · Bagian akhir kalimat",
+    "example": {
+      "ja": "朝[あさ]ご飯[はん]を食[た]べて、駅[えき]へ行[い]きます。",
+      "translation": "Saya sarapan, lalu pergi ke stasiun."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menyambung kegiatan dengan kata “lalu” atau “dan” tanpa mengubah kata kerja. Bahasa Jepang mengubah kata kerja pertama menjadi bentuk te: 起[お]きて、洗[あら]います. Perubahan bunyi V1 — く menjadi いて, む menjadi んで — tidak ada padanannya dalam bahasa Indonesia, jadi hafalkan per pasangan akhiran.',
-  meaning: 'Bentuk te adalah bentuk penyambung. Kata kerja pertama diubah ke bentuk te, lalu kegiatan kedua menyusul: 朝[あさ]起[お]きて、顔[かお]を洗[あら]います. Tanpa kegiatan kedua, kalimat terasa menggantung — bentuk te tidak pernah mengakhiri kalimat sendiri.\n\nPembentukannya berangkat dari bentuk kamus (G068). V2 paling mudah — buang る, tambah て (食[た]べる → 食[た]べて). V3 dihafalkan (する → して, 来[く]る → 来[き]て). Bagian tersulit adalah V1, yang mengubah bunyi akhirannya menjadi lima pasangan: く → いて, ぐ → いで, す → して, つ・う・る → って, dan ぬ・ぶ・む → んで.\n\nPerhatikan dua hal. Pertama, pasangan ぐ, ぬ, ぶ, む memakai で, bukan て: 泳[およ]いで, 読[よ]んで, 遊[あそ]んで. Kedua, 行[い]く adalah pengecualian: 行[い]って, bukan 行[い]いて. Kabar baiknya: pola bunyi ini sama persis dengan Vた (G073) — kalau kamu hafal Vた, kamu tinggal mengganti ujung た/だ menjadi て/で.\n\nBentuk te adalah prasyarat hampir semua pola U12: urutan kegiatan (G076), sesudah (G077), dan banyak pola di luar bab ini. Karena itu file ini adalah file paling penting di batch ini: kuasai tabel bunyinya sebelum lanjut.',
-  visual: { kind: 'formation', caption: 'Dari bentuk kamus ke bentuk te: ubah bunyinya, lalu tambah て atau で.', items: [
-    { label: 'Bentuk kamus', form: '書[か]く', description: 'Menulis (G068).' },
-    { label: 'Bunyi berubah', form: '書[か]い', description: 'く → い (pasangan いて).' },
-    { label: 'Bentuk te', form: '書[か]いて', description: 'Menunggu kegiatan berikutnya.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kata kerja ini perlu disambung ke kegiatan atau pola lain.',
-    'Tentukan kelompok kata kerjanya dan bentuk kamusnya (G068).',
-    'Ubah bunyi akhiran sesuai pasangannya (V1) atau buang る (V2), lalu tambah て atau で.',
-    'Periksa: ada kelanjutan sesudah bentuk te — bentuk te tidak berdiri sendiri.'
-  ], borderline: { situation: 'Kamu ingin bilang “pergi” sebagai kata kerja pertama dalam urutan dua kegiatan. Menurut pola く → いて, bentuknya 行[い]いて.', choice: '学校[がっこう]へ行[い]って、勉強[べんきょう]します。', reason: '行[い]く adalah pengecualian: bentuk te-nya 行[い]って, bukan 行[い]いて. Pola umum kalah oleh satu kata yang wajib dihafal.' } },
-  comparison: { title: 'Bentuk te dan bentuk lampau plain', leftLabel: '本[ほん]を読[よ]んで、学校[がっこう]へ行[い]きます。', rightLabel: '本[ほん]を読[よ]んだ。', rows: [
-    { aspect: 'Bentuk kata kerja pertama', left: '読[よ]んで (bentuk te).', right: '読[よ]んだ (bentuk た).' },
-    { aspect: 'Perubahan bunyi', left: 'む → んで.', right: 'む → んだ — pola yang sama.' },
-    { aspect: 'Fungsi', left: 'Menyambung ke kegiatan berikutnya.', right: 'Menutup kalimat lampau.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan rutinitas pagimu kepada teman.', ja: '朝[あさ]起[お]きて、顔[かお]を洗[あら]います。', translation: 'Bangun pagi, lalu mencuci muka.', note: '起[お]きる → 起[お]きて (V2). Bentuk te menyambung ke 洗[あら]います.' },
-    { kind: 'dialogue', context: 'Teman menanyakan urutan kegiatan pagimu.', ja: 'A：ご飯[はん]を食[た]べて、学校[がっこう]へ行[い]きますか。\nB：はい、食[た]べて、行[い]きます。', translation: 'A: Apakah kamu makan dulu, lalu pergi ke sekolah?\nB: Ya, saya makan dulu, lalu pergi.', note: 'Dua bentuk te dalam satu percakapan: 食[た]べて dan 行[い]って (pengecualian).' },
-    { kind: 'reading', context: 'Kamu menulis rutinitas pagimu dalam tiga langkah.', ja: '朝[あさ]起[お]きて、顔[かお]を洗[あら]います。ご飯[はん]を食[た]べて、学校[がっこう]へ行[い]きます。', translation: 'Bangun pagi, lalu mencuci muka. Makan, lalu pergi ke sekolah.', note: 'Tiap kalimat memakai satu bentuk te sebagai penyambung: 起[お]きて, 食[た]べて.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Bentuk て dari bentuk kamus",
+      "pattern": "Vて（て形[けい]） · Bentuk kamus → ubah akhir sesuai kelompok → bentuk て",
+      "groups": [
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "買[か]う",
+          "stem": "う → って",
+          "result": "買[か]って"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "待[ま]つ",
+          "stem": "つ → って",
+          "result": "待[ま]って"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "帰[かえ]る",
+          "stem": "る → って",
+          "result": "帰[かえ]って"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "読[よ]む",
+          "stem": "む → んで",
+          "result": "読[よ]んで"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "遊[あそ]ぶ",
+          "stem": "ぶ → んで",
+          "result": "遊[あそ]んで"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "書[か]く",
+          "stem": "く → いて",
+          "result": "書[か]いて"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "行[い]く",
+          "stem": "く → って (pengecualian)",
+          "result": "行[い]って"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "泳[およ]ぐ",
+          "stem": "ぐ → いで",
+          "result": "泳[およ]いで"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "話[はな]す",
+          "stem": "す → して",
+          "result": "話[はな]して"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "食[た]べる",
+          "stem": "る → て",
+          "result": "食[た]べて"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "見[み]る",
+          "stem": "る → て",
+          "result": "見[み]て"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "する",
+          "stem": "する → して",
+          "result": "して"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "来[く]る",
+          "stem": "くる → きて",
+          "result": "来[き]て"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Hasil berakhiran て",
+          "ja": "本[ほん]を買[か]って、帰[かえ]ります。",
+          "translation": "Saya akan membeli buku, lalu pulang."
+        },
+        {
+          "use": "Hasil berakhiran で",
+          "ja": "本[ほん]を読[よ]んで、メッセージを送[おく]ります。",
+          "translation": "Saya akan membaca buku, lalu mengirim pesan."
+        }
+      ],
+      "note": "Ingat pasangan khusus 行[い]く → 行[い]って. 書[か]く mengikuti aturan く → いて dan menjadi 書[か]いて. Periksa juga っ kecil pada って serta ん pada んで sebelum menuliskan hasilnya."
+    },
+    "examples": {
+      "heading": "Temukan bentuk て di tiga situasi",
+      "sentence": {
+        "label": "Rutinitas malam",
+        "ja": "本[ほん]を読[よ]んで、寝[ね]ます。",
+        "translation": "Saya membaca buku, lalu tidur."
+      },
+      "dialogue": {
+        "label": "Rencana membeli tiket",
+        "turns": [
+          {
+            "ja": "A: 駅[えき]へ行[い]きますか。",
+            "translation": "Apakah Anda akan pergi ke stasiun?"
+          },
+          {
+            "ja": "B: はい。駅[えき]へ行[い]って、切符[きっぷ]を買[か]います。",
+            "translation": "Ya. Saya akan pergi ke stasiun, lalu membeli tiket."
+          }
+        ],
+        "note": "B memakai 行[い]って untuk menyambungkan kegiatan pergi ke stasiun ke rencana membeli tiket. 行[い]く memakai perubahan khusus く → って. 買[か]います menutup jawaban dengan ragam sopan."
+      },
+      "reading": {
+        "label": "Janji bertemu teman",
+        "ja": "駅[えき]へ行[い]きます。\n駅[えき]で友達[ともだち]と会[あ]って、いっしょに出[で]かけます。",
+        "translation": "Saya akan pergi ke stasiun. Di stasiun saya akan bertemu teman, lalu kami pergi bersama."
+      }
+    },
+    "usage": {
+      "heading": "Empat pertanyaan untuk mengecek bentuk て",
+      "steps": [
+        "Mulai dari kata kerja yang menyebut tindakan yang kamu maksud. Untuk “membeli”, bentuk kamusnya 買[か]う.",
+        "Cek kelompoknya, terutama jika bentuk kamusnya berakhir dengan る. Gunakan daftar kata kerja jika kelompoknya belum kamu ketahui.",
+        "Cocokkan akhiran dengan aturan kelompoknya. Pada 読[よ]む, perubahan む → んで menghasilkan 読[よ]んで.",
+        "Ingat 行[い]く → 行[い]って, lalu periksa pasangan tak beraturan する → して dan 来[く]る → 来[き]て jika kata itu yang digunakan."
+      ],
+      "borderlineTitle": "Saat bentuknya muncul tanpa kalimat",
+      "borderline": "Dalam latihan konjugasi, kamu diminta mengubah 読[よ]む menjadi bentuk て.\n\n読[よ]んで — “Membaca” dalam bentuk て.\n\n読[よ]んで sudah cukup sebagai jawaban untuk latihan bentuk. Dalam pemakaian sehari-hari, lihat kalimat utuh atau percakapannya untuk memahami maksud yang lebih spesifik, termasuk waktu jika itu penting."
+    },
+    "comparison": {
+      "heading": "Perubahan yang mirip pada bentuk た dan て",
+      "leftLabel": "Bentuk た",
+      "rightLabel": "Bentuk て",
+      "rows": [
+        {
+          "aspect": "買[か]う (membeli)",
+          "left": "買[か]った",
+          "right": "買[か]って"
+        },
+        {
+          "aspect": "読[よ]む (membaca)",
+          "left": "読[よ]んだ",
+          "right": "読[よ]んで"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "本[ほん]を読[よ]んだ。",
+          "right": "本[ほん]を読[よ]んで、寝[ね]ます。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Aku membaca buku.",
+          "right": "Saya membaca buku, lalu tidur."
+        },
+        {
+          "aspect": "Peran dalam contoh",
+          "left": "Melaporkan tindakan lampau dalam kalimat mandiri",
+          "right": "Menghubungkan kegiatan membaca dengan bagian berikutnya"
+        }
+      ],
+      "note": "Pada 買[か]った dan 買[か]って, っ kecil tetap ada dan kana terakhirnya berbeda, た ↔ て. Pada 読[よ]んだ dan 読[よ]んで, ん tetap ada dan kana terakhirnya berubah, だ ↔ で.",
+      "mistakesHeading": "Periksa pengecualian dan akhiran で",
+      "mistakes": [
+        {
+          "wrong": "行[い]いて",
+          "right": "行[い]って",
+          "reason": "行[い]いて mengikuti perubahan く → いて, sehingga keliru sebagai bentuk て dari 行[い]く. Kata kerja ini punya bentuk khusus dengan っ kecil."
+        },
+        {
+          "wrong": "読[よ]んて",
+          "right": "読[よ]んで",
+          "reason": "読[よ]んて keliru sebagai bentuk て dari 読[よ]む. Pada kata kerja ini, ubah む menjadi んで. Perhatikan で setelah ん."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Pilih jawaban yang tepat untuk bentuk kata kerjanya. Jika ada kalimat, gunakan kerangka yang sudah disediakan."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Bentuk て adalah bentuk kata kerja yang dapat disambung dengan kata atau bagian kalimat lain.",
+        "Mulai dari bentuk kamus dan ikuti perubahan sesuai kelompoknya. Sebutan “bentuk て” mencakup hasil berakhiran で.",
+        "Baca kalimat dan konteksnya untuk mengetahui waktu, ragam, dan hubungan antarkegiatan.\n\nKamu menjelaskan rencana pagimu kepada seorang teman.\n朝[あさ]ご飯[はん]を食[た]べて、出[で]かけます。 — Saya sarapan, lalu berangkat."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Kamu sedang menyiapkan dua pesan singkat kepada teman. Isi bagian kosong pada masing-masing kalimat dengan bentuk て dari kata kerja yang diberikan.\n\n1. Membeli tiket, lalu menunggu di stasiun.\n切符[きっぷ]を（　）、駅[えき]で待[ま]ちます。\n\n2. Minum air, lalu berangkat.\n水[みず]を（　）、出[で]かけます。"
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "食[た]べて adalah bentuk て dari 食[た]べる. Bentuk ini menyambungkan kegiatan sarapan ke bagian berikutnya, 駅[えき]へ行[い]きます. Dalam rencana ini, “lalu” menggambarkan urutan yang dimaksud.",
+        "conclusion": "Akhiran ます pada 行[い]きます memberi kalimat ini ragam sopan. Rencana pertemuan memberi konteks waktu bagi kedua kegiatan.",
+        "note": {
+          "heading": "Baca bentuk て dalam kalimat utuh",
+          "body": "Bentuk て dapat disambung dengan kata atau bagian kalimat lain. Bentuk ini sendiri belum menentukan waktu, ragam, atau arti “lalu”. Untuk memahaminya, baca susunan kalimat dan konteksnya."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk kamus dan kenali kelompok kata kerjanya. Pada 食[た]べる, pertahankan 食[た]べ dan ganti る dengan て.\n\nKolom “Perubahan akhir” menunjukkan kana yang diganti. 待[ま]つ berarti “menunggu”, dan 帰[かえ]る berarti “pulang”.\n\nGrup 1. Ganti う・つ・る dengan って yang memakai っ kecil. Ganti む・ぶ・ぬ dengan んで. Akhiran く biasanya menjadi いて, dengan pengecualian 行[い]く → 行[い]って. Akhiran ぐ menjadi いで dan す menjadi して. Hasil んで dan いで juga disebut bentuk て.\n\nGrup 2. Ganti る dengan て. 食[た]べる menjadi 食[た]べて. 帰[かえ]る sama-sama berakhir dengan る, tetapi termasuk Grup 1 dan menjadi 帰[かえ]って.\n\nGrup 3. Pasangkan する dengan して dan 来[く]る dengan 来[き]て. Perhatikan perubahan bacaan kanji dari く menjadi き.",
+        "worked": [
+          {
+            "form": "食[た]べる",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "食[た]べ + て",
+            "label": "Bagian yang dipertahankan dan akhir yang baru"
+          },
+          {
+            "form": "食[た]べて",
+            "label": "Bentuk て utuh"
+          }
+        ],
+        "translation": "“Makan” dalam bentuk て.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Perubahan akhir · Bentuk て",
+        "rows": [
+          {
+            "verb": "買[か]う",
+            "stem": "う → って",
+            "result": "買[か]って"
+          },
+          {
+            "verb": "待[ま]つ",
+            "stem": "つ → って",
+            "result": "待[ま]って"
+          },
+          {
+            "verb": "帰[かえ]る",
+            "stem": "る → って",
+            "result": "帰[かえ]って"
+          },
+          {
+            "verb": "読[よ]む",
+            "stem": "む → んで",
+            "result": "読[よ]んで"
+          },
+          {
+            "verb": "遊[あそ]ぶ",
+            "stem": "ぶ → んで",
+            "result": "遊[あそ]んで"
+          },
+          {
+            "verb": "書[か]く",
+            "stem": "く → いて",
+            "result": "書[か]いて"
+          },
+          {
+            "verb": "行[い]く",
+            "stem": "く → って (pengecualian)",
+            "result": "行[い]って"
+          },
+          {
+            "verb": "泳[およ]ぐ",
+            "stem": "ぐ → いで",
+            "result": "泳[およ]いで"
+          },
+          {
+            "verb": "話[はな]す",
+            "stem": "す → して",
+            "result": "話[はな]して"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "る → て",
+            "result": "食[た]べて"
+          },
+          {
+            "verb": "見[み]る",
+            "stem": "る → て",
+            "result": "見[み]て"
+          },
+          {
+            "verb": "する",
+            "stem": "する → して",
+            "result": "して"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "くる → きて",
+            "result": "来[き]て"
+          }
+        ],
+        "variantsHeading": "Akhiran て dan で dalam kalimat",
+        "noteHeading": "Periksa bentuk khusus dan kana akhir"
+      },
+      "examples": {
+        "intro": "Cari kata kerja yang berubah menjadi bentuk て pada setiap contoh.",
+        "sentenceNote": "読[よ]む termasuk Grup 1. Akhiran む berubah menjadi んで, sehingga hasilnya 読[よ]んで. Obrolan tentang kebiasaan membuat kedua kegiatan dipahami sebagai rutinitas. 寝[ね]ます menutup kalimat dengan ragam sopan.",
+        "readingNote": "会[あ]う (bertemu) termasuk Grup 1 dan berubah menjadi 会[あ]って. Pada kalimat kedua, bentuk itu menghubungkan kegiatan bertemu teman dengan rencana pergi bersama. 出[で]かけます menutup kalimat dengan bentuk sopan.",
+        "sentenceContext": "Seorang teman bertanya tentang kebiasaanmu sebelum tidur. Kamu bercerita tentang rutinitas membacamu.",
+        "dialogueContext": "Dua rekan membicarakan persiapan perjalanan. A menanyakan rencana B untuk pergi ke stasiun. 切符[きっぷ] berarti “tiket”.",
+        "readingContext": "Kamu memberi tahu seseorang tentang rencanamu bertemu teman di stasiun. 友達[ともだち] berarti “teman” dan 出[で]かける berarti “pergi keluar” atau “berangkat”."
+      },
+      "usage": {
+        "intro": "Saat perlu membentuk kata kerja, lihat dulu bentuk kamus dan kelompoknya. Setelah menulis hasilnya, cocokkan dengan kata kerja yang dimaksud.",
+        "titles": [
+          "Apa bentuk kamus kata kerjanya?",
+          "Kata kerja itu termasuk kelompok mana?",
+          "Kana akhir mana yang berubah?",
+          "Adakah bentuk khusus yang perlu dicek?"
+        ],
+        "examplesHeading": "Dua contoh perubahan akhir",
+        "examples": [
+          {
+            "label": "Hasil berakhiran て — Temanmu bertanya apakah kamu akan mampir membeli buku dalam perjalanan pulang.",
+            "ja": "本[ほん]を買[か]って、帰[かえ]ります。",
+            "translation": "Saya akan membeli buku, lalu pulang."
+          },
+          {
+            "label": "Hasil berakhiran で — Kamu dan seorang teman membaca buku yang sama. Kamu menjelaskan rencanamu untuk membaca dan mengirim pesan. メッセージを送[おく]る berarti “mengirim pesan”.",
+            "ja": "本[ほん]を読[よ]んで、メッセージを送[おく]ります。",
+            "translation": "Saya akan membaca buku, lalu mengirim pesan."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Pasangkan kata kerja yang sama dalam dua bentuk. Perhatikan bagian bunyi yang tetap dan kana terakhir yang berubah.",
+        "closing": "Kemiripan itu membantu mengingat pasangan yang sudah kamu kenal. Untuk membentuk kata kerja baru, mulai dari bentuk kamus dan cek kelompoknya."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G075-Q4",
+            "heading": "Rencana di kolam renang"
+          },
+          {
+            "questionId": "G075-Q5",
+            "heading": "Mengenali kata kerja dalam kalimat"
+          },
+          {
+            "questionId": "G075-Q6",
+            "heading": "Memeriksa catatan"
+          },
+          {
+            "questionId": "G075-Q7",
+            "heading": "Pesan sebelum berangkat"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "買[か]う",
+            "translation": "membeli (Grup 1)"
+          },
+          {
+            "ja": "飲[の]む",
+            "translation": "minum (Grup 1)"
+          }
+        ],
+        "rubric": [
+          "Isian pertama berasal dari 買[か]う dan memakai akhir って dengan っ kecil.",
+          "Isian kedua berasal dari 飲[の]む dan memakai akhir んで dengan ん dan で."
+        ],
+        "writingHint": "Isi kedua bagian kosong dengan bentuk て."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam contoh terjemahan Indonesia, “lalu” menghubungkan sarapan dan pergi ke stasiun. Pada contoh Jepang, 食[た]べて menghubungkan bagian pertama ke bagian berikutnya. Arti “lalu” muncul dari hubungan kedua kegiatan dalam konteks rencana ini.",
+  "meaning": "Kamu dan seorang teman akan bertemu di 駅[えき] (stasiun). Temanmu ingin tahu rencanamu sebelum kalian bertemu.\n\n朝[あさ]ご飯[はん]を食[た]べて、駅[えき]へ行[い]きます。 — Saya sarapan, lalu pergi ke stasiun.\n\n食[た]べて adalah bentuk て dari 食[た]べる. Bentuk ini menyambungkan kegiatan sarapan ke bagian berikutnya, 駅[えき]へ行[い]きます. Dalam rencana ini, “lalu” menggambarkan urutan yang dimaksud.\n\nAkhiran ます pada 行[い]きます memberi kalimat ini ragam sopan. Rencana pertemuan memberi konteks waktu bagi kedua kegiatan.\n\nBentuk て dapat disambung dengan kata atau bagian kalimat lain. Bentuk ini sendiri belum menentukan waktu, ragam, atau arti “lalu”. Untuk memahaminya, baca susunan kalimat dan konteksnya.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Bentuk て dari bentuk kamus",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "食[た]べる",
+        "description": "Mulai dari bentuk kamus untuk “makan”."
+      },
+      {
+        "label": "Bagian yang dipertahankan dan akhir yang baru",
+        "form": "食[た]べ + て",
+        "description": "Lepaskan る dari 食[た]べる dan tambahkan て."
+      },
+      {
+        "label": "Bentuk て utuh",
+        "form": "食[た]べて",
+        "description": "Hasilnya adalah 食[た]べて."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa bentuk kamus kata kerjanya? Mulai dari kata kerja yang menyebut tindakan yang kamu maksud. Untuk “membeli”, bentuk kamusnya 買[か]う.",
+      "Kata kerja itu termasuk kelompok mana? Cek kelompoknya, terutama jika bentuk kamusnya berakhir dengan る. Gunakan daftar kata kerja jika kelompoknya belum kamu ketahui.",
+      "Kana akhir mana yang berubah? Cocokkan akhiran dengan aturan kelompoknya. Pada 読[よ]む, perubahan む → んで menghasilkan 読[よ]んで.",
+      "Adakah bentuk khusus yang perlu dicek? Ingat 行[い]く → 行[い]って, lalu periksa pasangan tak beraturan する → して dan 来[く]る → 来[き]て jika kata itu yang digunakan."
+    ],
+    "borderline": {
+      "situation": "Dalam latihan konjugasi, kamu diminta mengubah 読[よ]む menjadi bentuk て.",
+      "choice": "読[よ]んで",
+      "reason": "読[よ]んで sudah cukup sebagai jawaban untuk latihan bentuk. Dalam pemakaian sehari-hari, lihat kalimat utuh atau percakapannya untuk memahami maksud yang lebih spesifik, termasuk waktu jika itu penting."
+    }
+  },
+  "comparison": {
+    "title": "Perubahan yang mirip pada bentuk た dan て",
+    "leftLabel": "Bentuk た",
+    "rightLabel": "Bentuk て",
+    "rows": [
+      {
+        "aspect": "買[か]う (membeli)",
+        "left": "買[か]った",
+        "right": "買[か]って"
+      },
+      {
+        "aspect": "読[よ]む (membaca)",
+        "left": "読[よ]んだ",
+        "right": "読[よ]んで"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "本[ほん]を読[よ]んだ。",
+        "right": "本[ほん]を読[よ]んで、寝[ね]ます。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Aku membaca buku.",
+        "right": "Saya membaca buku, lalu tidur."
+      },
+      {
+        "aspect": "Peran dalam contoh",
+        "left": "Melaporkan tindakan lampau dalam kalimat mandiri",
+        "right": "Menghubungkan kegiatan membaca dengan bagian berikutnya"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman bertanya tentang kebiasaanmu sebelum tidur. Kamu bercerita tentang rutinitas membacamu.",
+      "ja": "本[ほん]を読[よ]んで、寝[ね]ます。",
+      "translation": "Saya membaca buku, lalu tidur.",
+      "note": "読[よ]む termasuk Grup 1. Akhiran む berubah menjadi んで, sehingga hasilnya 読[よ]んで. Obrolan tentang kebiasaan membuat kedua kegiatan dipahami sebagai rutinitas. 寝[ね]ます menutup kalimat dengan ragam sopan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua rekan membicarakan persiapan perjalanan. A menanyakan rencana B untuk pergi ke stasiun. 切符[きっぷ] berarti “tiket”.",
+      "ja": "A: 駅[えき]へ行[い]きますか。\nB: はい。駅[えき]へ行[い]って、切符[きっぷ]を買[か]います。",
+      "translation": "A: Apakah Anda akan pergi ke stasiun?\nB: Ya. Saya akan pergi ke stasiun, lalu membeli tiket.",
+      "note": "B memakai 行[い]って untuk menyambungkan kegiatan pergi ke stasiun ke rencana membeli tiket. 行[い]く memakai perubahan khusus く → って. 買[か]います menutup jawaban dengan ragam sopan."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu memberi tahu seseorang tentang rencanamu bertemu teman di stasiun. 友達[ともだち] berarti “teman” dan 出[で]かける berarti “pergi keluar” atau “berangkat”.",
+      "ja": "駅[えき]へ行[い]きます。\n駅[えき]で友達[ともだち]と会[あ]って、いっしょに出[で]かけます。",
+      "translation": "Saya akan pergi ke stasiun. Di stasiun saya akan bertemu teman, lalu kami pergi bersama.",
+      "note": "会[あ]う (bertemu) termasuk Grup 1 dan berubah menjadi 会[あ]って. Pada kalimat kedua, bentuk itu menghubungkan kegiatan bertemu teman dengan rencana pergi bersama. 出[で]かけます menutup kalimat dengan bentuk sopan."
+    }
   ],
-  production: { prompt: 'Katakan: bangun pagi, lalu mencuci muka, lalu makan.', given: ['朝[あさ]起[お]きます — bangun pagi', '顔[かお]を洗[あら]います — mencuci muka', 'ご飯[はん]を食[た]べます — makan'], rubric: ['Dua kata kerja pertama memakai bentuk te.', '起[お]きます menjadi 起[お]きて dan 洗[あら]います menjadi 洗[あら]って (る → って).', 'Kata kerja terakhir memakai ます sebagai penutup.'], sample: '朝[あさ]起[お]きて、顔[かお]を洗[あら]って、ご飯[はん]を食[た]べます。', translation: 'Bangun pagi, lalu mencuci muka, lalu makan.', note: 'Bentuk te boleh dipakai dua kali berturut-turut; hanya kata kerja terakhir yang menutup kalimat.' },
-  questions: [
-    { prompt: 'Kamu makan dulu, lalu pergi ke sekolah. Lengkapi kalimatmu.', stem: 'ご飯[はん]を食[た]べて、学校[がっこう]へ＿＿。', options: ['行[い]って', '行[い]きます', '行[い]く', '行[い]った'], answer: 1, feedback: ['Bentuk te tidak menutup kalimat; kegiatan kedua memakai ます.', 'Tepat. 食[た]べて menyambung, dan 行[い]きます menutup kalimat.', 'Bentuk kamus menutup kalimat dengan gaya kasual; kalimat ini memakai gaya sopan.', 'Bentuk lampau; kegiatan kedua ini belum terjadi.'] },
-    { prompt: 'Apa peran 食[た]べて dalam kalimat berikut?', stem: 'ご飯[はん]を食[た]べて、学校[がっこう]へ行[い]きます。', options: ['Menutup kalimat.', 'Menyambung kegiatan makan ke kegiatan pergi.', 'Menyatakan makan sudah selesai kemarin.', 'Meminta pendengar makan.'], answer: 1, feedback: ['Bentuk te tidak pernah menutup kalimat.', 'Tepat. 食[た]べて menghubungkan makan dengan pergi.', 'Bentuk te tidak menandai lampau; urutan waktunya dibaca dari susunan kalimat.', 'Tidak ada unsur permintaan pada kalimat ini.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '朝[あさ]起[お]きて、学校[がっこう]へ行[い]いて、勉強[べんきょう]します。', options: ['朝[あさ]起[お]きて、学校[がっこう]へ行[い]って、勉強[べんきょう]します。', '朝[あさ]起[お]きて、学校[がっこう]へ行[い]きます、勉強[べんきょう]します。', '朝[あさ]起[お]きて、学校[がっこう]へ行[い]きました、勉強[べんきょう]します。', '朝[あさ]起[お]きて、学校[がっこう]へ行[い]かない、勉強[べんきょう]します。'], answer: 0, feedback: ['Tepat. 行[い]く adalah pengecualian: bentuk te-nya 行[い]って.', '行[い]きます menutup kalimat; kegiatan belajar sesudahnya jadi terpisah.', '行[い]きました menutup kalimat lampau; urutan kegiatan jadi terputus.', '行[い]かない menyangkal pergi; maknanya berubah.'] },
-    { prompt: 'Lengkapi urutan kegiatan berikut.', stem: '本[ほん]を＿＿、学校[がっこう]へ行[い]きます。', options: ['読[よ]みます', '読[よ]む', '読[よ]んで', '読[よ]んだ'], answer: 2, feedback: ['Bentuk ます menutup kalimat; di sini dibutuhkan penyambung.', 'Bentuk kamus tidak menyambung ke kegiatan berikutnya.', 'Tepat. 読[よ]む → 読[よ]んで (む → んで).', 'Bentuk た menutup kalimat lampau; di sini dibutuhkan bentuk te.'] }
+  "production": {
+    "prompt": "Kamu sedang menyiapkan dua pesan singkat kepada teman. Isi bagian kosong pada masing-masing kalimat dengan bentuk て dari kata kerja yang diberikan.\n\n1. Membeli tiket, lalu menunggu di stasiun.\n切符[きっぷ]を（　）、駅[えき]で待[ま]ちます。\n\n2. Minum air, lalu berangkat.\n水[みず]を（　）、出[で]かけます。",
+    "given": [
+      "買[か]う — membeli (Grup 1)",
+      "飲[の]む — minum (Grup 1)"
+    ],
+    "rubric": [
+      "Isian pertama berasal dari 買[か]う dan memakai akhir って dengan っ kecil.",
+      "Isian kedua berasal dari 飲[の]む dan memakai akhir んで dengan ん dan で."
+    ],
+    "sample": "切符[きっぷ]を買[か]って、駅[えき]で待[ま]ちます。\n水[みず]を飲[の]んで、出[で]かけます。",
+    "translation": "Saya membeli tiket, lalu menunggu di stasiun.\nSaya minum air, lalu berangkat.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kamu akan berenang, lalu minum air. Gunakan 泳[およ]ぐ (berenang) untuk mengisi bagian kosong dengan bentuk て. プール berarti “kolam renang”, dan 水[みず] berarti “air”.",
+      "stem": "プールで（　）、水[みず]を飲[の]みます。",
+      "options": [
+        "泳[およ]いて",
+        "泳[およ]いだ",
+        "泳[およ]いで",
+        "泳[およ]んで"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Akhiran いて dipakai untuk banyak kata kerja Grup 1 yang berakhir dengan く. 泳[およ]ぐ berakhir dengan ぐ, sehingga hasilnya いで.",
+        "泳[およ]いだ adalah bentuk た yang benar. Bagian kosong meminta bentuk て dari kata kerja ini.",
+        "Ganti ぐ pada 泳[およ]ぐ dengan いで. 泳[およ]いで mengisi bagian kosong dengan bentuk て yang tepat.",
+        "Akhiran んで dipakai untuk む・ぶ・ぬ pada Grup 1. 泳[およ]ぐ memakai perubahan ぐ → いで."
+      ]
+    },
+    {
+      "prompt": "Baca kalimat tentang melihat foto dan berbicara dengan teman. Kata kerja mana yang tampil dalam bentuk て?",
+      "stem": "写真[しゃしん]を見[み]て、友達[ともだち]と話[はな]します。",
+      "options": [
+        "見[み]た",
+        "見[み]て",
+        "話[はな]して",
+        "話[はな]します"
+      ],
+      "answer": 1,
+      "feedback": [
+        "見[み]た adalah bentuk た dari 見[み]る. Kata kerja melihat pada kalimat ini memakai て.",
+        "見[み]て tampil dalam kalimat dan terbentuk dengan mengganti る pada 見[み]る dengan て.",
+        "話[はな]して adalah bentuk て yang sah dari 話[はな]す. Dalam kalimat ini, kata kerja berbicara muncul sebagai 話[はな]します.",
+        "話[はな]します memang tampil di akhir kalimat. Akhirannya ます menunjukkan bentuk sopan."
+      ]
+    },
+    {
+      "prompt": "Catatan berikut bermaksud menyebut pergi ke stasiun dan menunggu di sana. Perbaiki bagian yang menggunakan bentuk て dari 行[い]く.",
+      "stem": "駅[えき]へ行[い]いて、待[ま]ちます。",
+      "options": [
+        "行[い]って",
+        "行[い]んで",
+        "行[い]きて",
+        "行[い]った"
+      ],
+      "answer": 0,
+      "feedback": [
+        "行[い]く mempunyai perubahan khusus く → って. Ganti bagian yang keliru dengan 行[い]って.",
+        "行[い]んで menerapkan perubahan untuk む・ぶ・ぬ. 行[い]く memiliki akhiran く dan bentuk khusus 行[い]って.",
+        "行[い]きて tidak tepat dalam konjugasi yang sedang dipelajari. Dari bentuk kamus 行[い]く, gunakan pasangan khusus 行[い]って.",
+        "行[い]った adalah bentuk た yang benar. Untuk mengisi bagian penghubung ini, gunakan bentuk て."
+      ]
+    },
+    {
+      "prompt": "Kamu akan mengirim pesan, lalu berangkat. Lengkapi kalimat dengan bentuk て dari 送[おく]る (mengirim, Grup 1).",
+      "stem": "メッセージを（　）、出[で]かけます。",
+      "options": [
+        "送[おく]るて",
+        "送[おく]て",
+        "送[おく]った",
+        "送[おく]って"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Untuk 送[おく]る, ubah kana terakhirnya. Menambahkan て langsung setelah bentuk kamus menghasilkan bentuk yang keliru.",
+        "Perubahan る → て berlaku pada kata kerja Grup 2. 送[おく]る termasuk Grup 1 dan memakai っ kecil sebelum て.",
+        "送[おく]った adalah bentuk た yang benar. Kalimat ini meminta bentuk て dari 送[おく]る.",
+        "Ganti る dengan って pada kata kerja Grup 1 ini. Hasilnya 送[おく]って."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '書[か]く', to: '書[か]い → 書[か]いて。', note: 'Ubah bunyi く menjadi い, lalu tambah て.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]いて。', note: 'V1: く → いて.' },
-    { base: '泳[およ]ぎます', formed: '泳[およ]いで。', note: 'V1: ぐ → いで.' },
-    { base: '話[はな]します', formed: '話[はな]して。', note: 'V1: す → して.' },
-    { base: '立[た]ちます', formed: '立[た]って。', note: 'V1: つ → って.' },
-    { base: '読[よ]みます', formed: '読[よ]んで。', note: 'V1: む → んで.' },
-    { base: '食[た]べます', formed: '食[た]べて。', note: 'V2: buang る + て.' }
-  ], note: 'Lima pasangan bunyi V1: く → いて, ぐ → いで, す → して, つ・う・る → って, ぬ・ぶ・む → んで. Pengecualian: 行[い]く → 行[い]って. V3: する → して, 来[く]る → 来[き]て.' },
-  mistakes: [
-    { wrong: '書[か]くて', right: '書[か]いて', reason: 'V1 mengubah bunyi akhiran: く → いて, bukan sekadar tambah て.' },
-    { wrong: '行[い]く → 行[い]いて', right: '行[い]く → 行[い]って', reason: '行[い]く adalah pengecualian: く → って, bukan いて.' },
-    { wrong: '食[た]べる → 食[た]べるて', right: '食[た]べる → 食[た]べて', reason: 'V2 membuang る dulu, baru tambah て.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "食[た]べる",
+        "to": "食[た]べ + て",
+        "note": "Lepaskan る dari 食[た]べる dan tambahkan て."
+      },
+      {
+        "from": "食[た]べ + て",
+        "to": "食[た]べて",
+        "note": "Hasilnya adalah 食[た]べて."
+      }
+    ],
+    "rows": [
+      {
+        "base": "買[か]う",
+        "formed": "買[か]って",
+        "note": "う → って."
+      },
+      {
+        "base": "待[ま]つ",
+        "formed": "待[ま]って",
+        "note": "つ → って."
+      },
+      {
+        "base": "帰[かえ]る",
+        "formed": "帰[かえ]って",
+        "note": "る → って."
+      },
+      {
+        "base": "読[よ]む",
+        "formed": "読[よ]んで",
+        "note": "む → んで."
+      },
+      {
+        "base": "遊[あそ]ぶ",
+        "formed": "遊[あそ]んで",
+        "note": "ぶ → んで."
+      },
+      {
+        "base": "書[か]く",
+        "formed": "書[か]いて",
+        "note": "く → いて."
+      },
+      {
+        "base": "行[い]く",
+        "formed": "行[い]って",
+        "note": "く → って (pengecualian)."
+      },
+      {
+        "base": "泳[およ]ぐ",
+        "formed": "泳[およ]いで",
+        "note": "ぐ → いで."
+      },
+      {
+        "base": "話[はな]す",
+        "formed": "話[はな]して",
+        "note": "す → して."
+      },
+      {
+        "base": "食[た]べる",
+        "formed": "食[た]べて",
+        "note": "る → て."
+      },
+      {
+        "base": "見[み]る",
+        "formed": "見[み]て",
+        "note": "る → て."
+      },
+      {
+        "base": "する",
+        "formed": "して",
+        "note": "する → して."
+      },
+      {
+        "base": "来[く]る",
+        "formed": "来[き]て",
+        "note": "くる → きて."
+      }
+    ],
+    "note": "Ingat pasangan khusus 行[い]く → 行[い]って. 書[か]く mengikuti aturan く → いて dan menjadi 書[か]いて. Periksa juga っ kecil pada って serta ん pada んで sebelum menuliskan hasilnya."
+  },
+  "mistakes": [
+    {
+      "wrong": "行[い]いて",
+      "right": "行[い]って",
+      "reason": "行[い]いて mengikuti perubahan く → いて, sehingga keliru sebagai bentuk て dari 行[い]く. Kata kerja ini punya bentuk khusus dengan っ kecil."
+    },
+    {
+      "wrong": "読[よ]んて",
+      "right": "読[よ]んで",
+      "reason": "読[よ]んて keliru sebagai bentuk て dari 読[よ]む. Pada kata kerja ini, ubah む menjadi んで. Perhatikan で setelah ん."
+    }
   ]
 };

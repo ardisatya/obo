@@ -1,0 +1,3110 @@
+{
+  "version": "1.0.0",
+  "guided": [
+    {
+      "id": "guided-u01",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Perkenalan Pertama di Kelas Bahasa",
+      "titleEn": "First Introduction in Language Class",
+      "titleJa": "はじめまして",
+      "summary": "Memperkenalkan nama, asal negara, dan pekerjaan/status saat bertemu teman kelas baru.",
+      "summaryEn": "Introduce your name, nationality, and occupation when meeting a new classmate.",
+      "canDo": "Memperkenalkan diri secara sopan dan menanyakan informasi dasar lawan bicara.",
+      "canDoEn": "Introduce yourself politely and ask basic questions about your partner.",
+      "unitId": "U01",
+      "objectiveIds": [
+        "G001",
+        "G002",
+        "G003",
+        "G004",
+        "G005",
+        "G006"
+      ],
+      "partnerName": "Tanaka (Teman Kelas)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Ramah, jelas, tempo sedikit pelan untuk pemula N5",
+      "opener": "partner",
+      "openingJa": "はじめまして！田中です。お名前は何ですか。",
+      "openingKana": "はじめまして！ たなか です。おなまえ は なん です か。",
+      "openingTranslation": "Salam kenal! Saya Tanaka. Siapa namamu?",
+      "openingTranslationEn": "Nice to meet you! I am Tanaka. What is your name?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan nama dan asal negaramu dengan sopan",
+          "textEn": "State your name and country politely"
+        },
+        {
+          "id": "m2",
+          "text": "Sebutkan statusmu (mahasiswa/pekerja) atau tanyakan balik ke Tanaka",
+          "textEn": "Share your role (student/worker) or ask Tanaka back"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "はじめまして、[Nama] です。インドネシア人です。",
+          "tip": "Tambahkan よろしくお願いします di akhir perkenalan agar terdengar hangat.",
+          "tipEn": "Add よろしくお願いします to close a polite introduction."
+        },
+        {
+          "pattern": "田中さんは [Pekerjaan] ですか。",
+          "tip": "Gunakan partikel も (\"juga\") jika status kalian sama: 私も学生です。",
+          "tipEn": "Use も (\"also\") if you share the same status."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u01-1",
+          "prompt": "Perkenalkan diri: \"Salam kenal, saya [nama], orang Indonesia.\"",
+          "promptEn": "Introduce yourself: \"Nice to meet you, I am [name], Indonesian.\"",
+          "patternHint": "はじめまして。[Nama] です。インドネシア人です。",
+          "answerJa": "はじめまして。リナです。インドネシア人です。",
+          "answerKana": "はじめまして。リナ です。インドネシアじん です。",
+          "note": "Akhiri dengan どうぞよろしくお願いします untuk kesan pertama yang baik.",
+          "noteEn": "Finish with どうぞよろしくお願いします for a warm first impression."
+        },
+        {
+          "id": "w-u01-2",
+          "prompt": "Tanyakan dengan sopan apakah Tanaka seorang mahasiswa.",
+          "promptEn": "Politely ask whether Tanaka is a student.",
+          "patternHint": "田中さんは [Status] ですか。",
+          "answerJa": "田中さんは学生ですか。",
+          "answerKana": "たなかさん は がくせい です か。",
+          "note": "Partikel か di akhir kalimat sopan mengubah pernyataan menjadi pertanyaan.",
+          "noteEn": "The particle か turns a polite statement into a question."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u02",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menanyakan Barang Tertinggal di Kelas",
+      "titleEn": "Checking a Lost Item in the Classroom",
+      "titleJa": "これは何ですか",
+      "summary": "Menggunakan これ/それ/あれ dan の untuk memastikan pemilik buku catatan dan payung di meja kelas.",
+      "summaryEn": "Use これ/それ/あれ and の to confirm who owns a notebook and umbrella in the classroom.",
+      "canDo": "Menunjuk benda berdasarkan jarak pembicara dan menanyakan kepemilikannya.",
+      "canDoEn": "Refer to objects by distance and ask about ownership.",
+      "unitId": "U02",
+      "objectiveIds": [
+        "G007",
+        "G008",
+        "G009",
+        "G010",
+        "G011",
+        "G012"
+      ],
+      "partnerName": "Sato (Teman Sekelas)",
+      "partnerRole": "Sopan · です/ます",
+      "partnerRoleEn": "Polite · です/ます",
+      "partnerVoiceStyle": "Ramah, artikulasi jelas",
+      "opener": "partner",
+      "openingJa": "すみません、このノートはあなたのですか。",
+      "openingKana": "すみません、この ノート は あなた の です か。",
+      "openingTranslation": "Permisi, apakah buku catatan ini milikmu?",
+      "openingTranslationEn": "Excuse me, is this notebook yours?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jawab apakah buku itu milikmu atau bukan menggunakan それ",
+          "textEn": "Answer whether that notebook is yours using それ"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan benda lain (misal payung/pena) milik siapa",
+          "textEn": "Ask who owns another item (e.g. umbrella/pen)"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "いいえ、それは私のじゃありません。",
+          "tip": "Karena buku dipegang Sato, pakai それ (bukan これ).",
+          "tipEn": "Since Sato holds the item, refer to it with それ."
+        },
+        {
+          "pattern": "あの [Benda] はだれのですか。",
+          "tip": "Gunakan あの untuk benda yang jauh dari kalian berdua.",
+          "tipEn": "Use あの for objects far from both speakers."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u02-1",
+          "prompt": "Jawab: \"Bukan, itu bukan buku catatan saya. Itu milik guru.\"",
+          "promptEn": "Reply: \"No, that is not my notebook. It is the teacher's.\"",
+          "patternHint": "いいえ、それは [Pemilik] のじゃありません。",
+          "answerJa": "いいえ、それは私のじゃありません。先生のです。",
+          "answerKana": "いいえ、それ は わたし の じゃありません。せんせい の です。",
+          "note": "Bentuk 先生のです sudah jelas tanpa mengulang kata ノート.",
+          "noteEn": "先生のです omits the repeated noun naturally."
+        },
+        {
+          "id": "w-u02-2",
+          "prompt": "Tanyakan: \"Payung yang di sana itu punya siapa?\"",
+          "promptEn": "Ask: \"Whose umbrella is that over there?\"",
+          "patternHint": "あの [Benda] は だれのですか。",
+          "answerJa": "あの傘はだれのですか。",
+          "answerKana": "あの かさ は だれ の です か。",
+          "note": "この/その/あの selalu langsung diikuti kata benda.",
+          "noteEn": "この/その/あの must always precede a noun."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u03",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menanyakan Jam Buka Perpustakaan",
+      "titleEn": "Asking Library Opening Hours",
+      "titleJa": "今何時ですか",
+      "summary": "Menanyakan jam sekarang, jam buka-tutup, dan hari libur di meja resepsionis perpustakaan.",
+      "summaryEn": "Ask the current time, opening hours, and closing days at a library reception desk.",
+      "canDo": "Menanyakan dan memahami jam, rentang waktu から〜まで, serta hari dalam seminggu.",
+      "canDoEn": "Ask and understand clock times, から〜まで ranges, and days of the week.",
+      "unitId": "U03",
+      "objectiveIds": [
+        "G013",
+        "G014",
+        "G015",
+        "G016",
+        "G017",
+        "G018"
+      ],
+      "partnerName": "Petugas Perpustakaan",
+      "partnerRole": "Sopan formal · です/ます",
+      "partnerRoleEn": "Polite staff · です/ます",
+      "partnerVoiceStyle": "Tenang, sopan, tempo stabil",
+      "opener": "partner",
+      "openingJa": "こんにちは。何かお手伝いしましょうか。",
+      "openingKana": "こんにちは。なに か おてつだい しましょう か。",
+      "openingTranslation": "Halo. Ada yang bisa saya bantu?",
+      "openingTranslationEn": "Hello. How can I help you?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Tanyakan jam buka dan tutup perpustakaan (何時から何時まで)",
+          "textEn": "Ask the opening and closing times (何時から何時まで)"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan hari libur perpustakaan (何曜日)",
+          "textEn": "Ask which day the library is closed (何曜日)"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "図書館は何時から何時までですか。",
+          "tip": "Perhatikan bacaan khusus: 4時 (よじ), 9時 (くじ).",
+          "tipEn": "Watch special readings: 4時 (よじ), 9時 (くじ)."
+        },
+        {
+          "pattern": "休みは何曜日ですか。",
+          "tip": "Setelah mendengar jawaban, konfirmasi dengan わかりました、ありがとうございます。",
+          "tipEn": "Confirm understanding with わかりました、ありがとうございます。"
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u03-1",
+          "prompt": "Tanyakan: \"Perpustakaan buka dari jam berapa sampai jam berapa?\"",
+          "promptEn": "Ask: \"From what time to what time is the library open?\"",
+          "patternHint": "[Tempat] は 何時から何時までですか。",
+          "answerJa": "図書館は何時から何時までですか。",
+          "answerKana": "としょかん は なんじ から なんじ まで です か。",
+          "note": "から menandai titik mulai dan まで menandai titik akhir.",
+          "noteEn": "から marks start time and まで marks end time."
+        },
+        {
+          "id": "w-u03-2",
+          "prompt": "Katakan: \"Setiap hari saya belajar sekitar dua jam.\"",
+          "promptEn": "Say: \"Every day I study for about two hours.\"",
+          "patternHint": "毎日 [Durasi] ぐらい [Kegiatan] ます。",
+          "answerJa": "毎日二時間ぐらい勉強します。",
+          "answerKana": "まいにち にじかん ぐらい べんきょう します。",
+          "note": "Untuk durasi gunakan 時間 (じかん), bukan 時 (じ).",
+          "noteEn": "Use 時間 for duration rather than clock-time 時."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u04",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Berbagi Rutinitas Harian dengan Teman",
+      "titleEn": "Sharing Daily Routines with a Friend",
+      "titleJa": "毎日の生活",
+      "summary": "Menceritakan jam bangun, kegiatan pagi, dan tempat belajar/bekerja setiap hari.",
+      "summaryEn": "Talk about wake-up times, morning habits, and where you study or work each day.",
+      "canDo": "Menjelaskan rutinitas harian lengkap dengan waktu (に), tempat aktivitas (で), dan objek (を).",
+      "canDoEn": "Describe daily routines with time (に), activity location (で), and direct object (を).",
+      "unitId": "U04",
+      "objectiveIds": [
+        "G019",
+        "G020",
+        "G021",
+        "G022",
+        "G023",
+        "G024",
+        "G025"
+      ],
+      "partnerName": "Yamada (Teman)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Hangat dan akrab",
+      "opener": "partner",
+      "openingJa": "毎日、何時ごろ起きますか。朝ごはんは食べますか。",
+      "openingKana": "まいにち、なんじ ごろ おきます か。あさごはん は たべます か。",
+      "openingTranslation": "Setiap hari bangun sekitar jam berapa? Apakah makan sarapan?",
+      "openingTranslationEn": "Around what time do you wake up every day? Do you eat breakfast?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Ceritakan jam bangun dan kebiasaan pagimu (に / を)",
+          "textEn": "Share your wake-up time and morning habit (に / を)"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan tempat kamu biasa belajar atau bekerja (で)",
+          "textEn": "Mention where you usually study or work (で)"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "毎朝 [Jam] ごろ起きます。[Makanan] を食べます。",
+          "tip": "Gunakan partikel に setelah jam spesifik (6時に), tapi tidak perlu に setelah 毎日.",
+          "tipEn": "Use に after clock times, but not after 毎日."
+        },
+        {
+          "pattern": "[Tempat] で [Kegiatan] をします。",
+          "tip": "Untuk tempat terjadinya aktivitas, pakai partikel で.",
+          "tipEn": "Use で for the location where an action takes place."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u04-1",
+          "prompt": "Katakan: \"Setiap pagi saya bangun jam enam lalu minum kopi.\"",
+          "promptEn": "Say: \"Every morning I wake up at 6 and drink coffee.\"",
+          "patternHint": "毎朝 [Jam] に起きます。[Minuman] を飲みます。",
+          "answerJa": "毎朝六時に起きます。それからコーヒーを飲みます。",
+          "answerKana": "まいあさ ろくじ に おきます。それから コーヒー を のみます。",
+          "note": "それから (\"setelah itu\") menyambungkan dua kalimat rutinitas dengan mulus.",
+          "noteEn": "それから smoothly connects sequential daily actions."
+        },
+        {
+          "id": "w-u04-2",
+          "prompt": "Katakan: \"Saya tidak menonton TV di malam hari. Saya membaca buku di kamar.\"",
+          "promptEn": "Say: \"I do not watch TV at night. I read books in my room.\"",
+          "patternHint": "夜は [Objek] を見ません。[Tempat] で [Objek] を読みます。",
+          "answerJa": "夜はテレビを見ません。部屋で本を読みます。",
+          "answerKana": "よる は テレビ を みません。へや で ほん を よみます。",
+          "note": "Bentuk negatif sopan kata kerja adalah 〜ません.",
+          "noteEn": "Polite non-past negative verb form ends in 〜ません."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u05",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menanyakan Cara Menuju Stasiun",
+      "titleEn": "Asking How to Get to the Station",
+      "titleJa": "町へ行きます",
+      "summary": "Menanyakan arah, transportasi yang dipakai, dan lama perjalanan menuju stasiun atau museum.",
+      "summaryEn": "Ask about directions, means of transport, and travel time to the station or museum.",
+      "canDo": "Menanyakan tujuan (へ/に), alat transportasi (で), serta mengajak pergi bersama (ませんか).",
+      "canDoEn": "Talk about destinations (へ/に), transport (で), and make polite invitations (ませんか).",
+      "unitId": "U05",
+      "objectiveIds": [
+        "G026",
+        "G027",
+        "G028",
+        "G029",
+        "G030",
+        "G031",
+        "G032"
+      ],
+      "partnerName": "Kenji (Kenalan di Kampus)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Ramah dan membantu",
+      "opener": "partner",
+      "openingJa": "あ、今からどこかへ行きますか。",
+      "openingKana": "あ、いま から どこ か へ いきます か。",
+      "openingTranslation": "Oh, dari sekarang mau pergi ke suatu tempat?",
+      "openingTranslationEn": "Oh, are you heading somewhere now?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan tujuanmu dan tanyakan transportasi ke sana (へ/で)",
+          "textEn": "State your destination and ask which transport to take (へ/で)"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan berapa lama perjalanannya atau ajak pergi bersama",
+          "textEn": "Ask how long it takes or invite Kenji along"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "はい、[Tempat] へ行きます。バスで行きますか、電車で行きますか。",
+          "tip": "Alat transportasi memakai partikel で (電車で、歩いて tanpa で).",
+          "tipEn": "Use で with vehicles (電車で), while 歩いて needs no で."
+        },
+        {
+          "pattern": "よかったら、一緒に行きませんか。",
+          "tip": "〜ませんか adalah ajakan sopan yang memberi ruang lawan bicara memilih.",
+          "tipEn": "〜ませんか is a polite invitation."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u05-1",
+          "prompt": "Katakan: \"Saya pergi ke stasiun naik bus.\"",
+          "promptEn": "Say: \"I go to the station by bus.\"",
+          "patternHint": "[Transportasi] で [Tujuan] へ行きます。",
+          "answerJa": "バスで駅へ行きます。",
+          "answerKana": "バス で えき へ いきます。",
+          "note": "Partikel で menunjukkan sarana/alat transportasi.",
+          "noteEn": "Particle で marks the means of transport."
+        },
+        {
+          "id": "w-u05-2",
+          "prompt": "Ajak teman dengan sopan: \"Mau pergi ke kota bersama-sama?\"",
+          "promptEn": "Politely invite a friend: \"Shall we go to town together?\"",
+          "patternHint": "一緒に [Tujuan] へ [Kata kerja] ませんか。",
+          "answerJa": "一緒に町へ行きませんか。",
+          "answerKana": "いっしょ に まち へ いきません か。",
+          "note": "Untuk menjawab ajakan dengan antusias, bisa pakai ええ、行きましょう！",
+          "noteEn": "Accept warmly with ええ、行きましょう！"
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-r01",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Ujian Situasi 1: Hari Pertama di Kampus (U01–U05)",
+      "titleEn": "Cumulative Scenario 1: First Day on Campus (U01–U05)",
+      "titleJa": "キャンパスの一日目",
+      "summary": "Menggabungkan perkenalan, menanyakan jadwal, rutinitas harian, dan cara menuju perpustakaan/stasiun.",
+      "summaryEn": "Combine introductions, schedules, daily routines, and getting to the library or station.",
+      "canDo": "Menjalani obrolan perkenalan penuh dengan kenalan baru di kampus tanpa bantuan.",
+      "canDoEn": "Hold a full first-day campus conversation covering intro, schedule, and directions.",
+      "unitId": "R01",
+      "objectiveIds": [
+        "G001",
+        "G007",
+        "G018",
+        "G019",
+        "G026"
+      ],
+      "isCumulative": true,
+      "partnerName": "Haruka (Kakak Tingkat)",
+      "partnerRole": "Sopan hangat · です/ます",
+      "partnerRoleEn": "Warm polite senior · です/ます",
+      "partnerVoiceStyle": "Ramah, jelas, suportif",
+      "opener": "partner",
+      "openingJa": "はじめまして！新入生ですか。お名前と出身を教えてくれますか。",
+      "openingKana": "はじめまして！ しんにゅうせい です か。おなまえ と しゅっしん を おしえて くれます か。",
+      "openingTranslation": "Salam kenal! Mahasiswa baru ya? Boleh tahu nama dan asalmu?",
+      "openingTranslationEn": "Nice to meet you! Are you a new student? May I ask your name and hometown?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Perkenalkan diri (nama & asal)",
+          "textEn": "Introduce yourself (name & origin)"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan cara datang ke kampus & jam mulai kelasmu",
+          "textEn": "Share how you commute and what time class starts"
+        },
+        {
+          "id": "m3",
+          "text": "Tanyakan lokasi atau jam buka fasilitas kampus (perpustakaan/kantin)",
+          "textEn": "Ask about a campus facility location or hours"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "毎朝電車で来ます。授業は九時からです。",
+          "tip": "Gabungkan pola U03 (から) dan U05 (電車で).",
+          "tipEn": "Combine U03 (から) and U05 (電車で)."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-r01-1",
+          "prompt": "Katakan: \"Setiap hari saya pergi ke sekolah naik kereta jam delapan.\"",
+          "promptEn": "Say: \"Every day I go to school by train at 8.\"",
+          "patternHint": "毎日 [Jam] に [Transportasi] で [Tujuan] へ行きます。",
+          "answerJa": "毎日八時に電車で学校へ行きます。",
+          "answerKana": "まいにち はちじ に でんしゃ で がっこう へ いきます。",
+          "note": "Urutan alami: frekuensi → jam → sarana → tujuan.",
+          "noteEn": "Natural order: frequency → time → transport → destination."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "guided-u06",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menceritakan Foto Keluarga",
+      "titleEn": "Talking About a Family Photo",
+      "titleJa": "私の家族",
+      "summary": "Memperkenalkan anggota keluarga, jumlah orang, serta di mana mereka tinggal menggunakan います/あります.",
+      "summaryEn": "Introduce family members, count people, and mention where they live using います/あります.",
+      "canDo": "Menceritakan jumlah anggota keluarga dan membedakan います (makhluk hidup) vs あります (benda).",
+      "canDoEn": "Describe family members and distinguish います (animate) vs あります (inanimate).",
+      "unitId": "U06",
+      "objectiveIds": [
+        "G033",
+        "G034",
+        "G035",
+        "G036",
+        "G037",
+        "G038",
+        "G039"
+      ],
+      "partnerName": "Mika (Teman)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Antusias dan hangat",
+      "opener": "partner",
+      "openingJa": "ご家族は何人ですか。今、インドネシアにいますか。",
+      "openingKana": "ごかぞく は なんにん です か。いま、インドネシア に います か。",
+      "openingTranslation": "Keluargamu ada berapa orang? Sekarang mereka ada di Indonesia?",
+      "openingTranslationEn": "How many people are in your family? Are they in Indonesia now?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan jumlah anggota keluargamu dan siapa saja mereka",
+          "textEn": "State how many people are in your family and who they are"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan satu anggota keluarga atau hewan peliharaan (います)",
+          "textEn": "Mention one family member or pet using います"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "家族は四人です。父と母と姉がいます。",
+          "tip": "Untuk keluarga sendiri gunakan bentuk rendah hati: 父、母、兄、姉、弟、妹.",
+          "tipEn": "Use humble family terms for your own family: 父, 母, 兄, 姉."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u06-1",
+          "prompt": "Katakan: \"Keluarga saya empat orang. Saya punya satu kakak perempuan.\"",
+          "promptEn": "Say: \"My family has four people. I have an older sister.\"",
+          "patternHint": "家族は [Jumlah] 人です。[Anggota] がいます。",
+          "answerJa": "家族は四人です。姉が一人います。",
+          "answerKana": "かぞく は よにん です。あね が ひとり います。",
+          "note": "Perhatikan bacaan khusus: 一人 (ひとり), 二人 (ふたり), 四人 (よにん).",
+          "noteEn": "Note irregular people counters: 一人, 二人, 四人."
+        },
+        {
+          "id": "w-u06-2",
+          "prompt": "Katakan: \"Di rumah kami ada satu ekor kucing.\"",
+          "promptEn": "Say: \"There is a cat at our house.\"",
+          "patternHint": "うちに [Hewan] がいます。",
+          "answerJa": "うちに猫が一匹います。",
+          "answerKana": "うち に ねこ が いっぴき います。",
+          "note": "Karena kucing makhluk hidup, gunakan います (bukan あります).",
+          "noteEn": "Cats are animate, so use います rather than あります."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u07",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Membahas Makanan & Kota Favorit",
+      "titleEn": "Talking About Favorite Foods & Cities",
+      "titleJa": "好きなもの",
+      "summary": "Mendeskripsikan makanan, film, atau tempat yang disukai dengan kata sifat い dan な.",
+      "summaryEn": "Describe foods, movies, or places you like using い-adjectives and な-adjectives.",
+      "canDo": "Menyatakan kesukaan (が好きです) dan mendeskripsikan sifat benda secara positif maupun negatif.",
+      "canDoEn": "Express preferences (が好きです) and describe qualities in positive and negative forms.",
+      "unitId": "U07",
+      "objectiveIds": [
+        "G040",
+        "G041",
+        "G042",
+        "G043",
+        "G044",
+        "G045",
+        "G046"
+      ],
+      "partnerName": "Aoi (Teman)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Ceria dan ramah",
+      "opener": "partner",
+      "openingJa": "日本の食べ物で何が好きですか。どんな味ですか。",
+      "openingKana": "にほん の たべもの で なに が すき です か。どんな あじ です か。",
+      "openingTranslation": "Di antara makanan Jepang, kamu suka apa? Rasanya seperti apa?",
+      "openingTranslationEn": "What Japanese food do you like? What does it taste like?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan makanan atau hal yang kamu suka (が好きです)",
+          "textEn": "Name a food or thing you like (が好きです)"
+        },
+        {
+          "id": "m2",
+          "text": "Deskripsikan sifatnya dengan minimal 1 kata sifat い atau な",
+          "textEn": "Describe it with at least one い or な adjective"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "ラーメンが好きです。とてもおいしいです。",
+          "tip": "Ingat bentuk negatif kata sifat い: 辛くないです (tidak pedas).",
+          "tipEn": "Remember negative い-adjective: 辛くないです."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u07-1",
+          "prompt": "Katakan: \"Saya suka ramen. Tidak terlalu pedas dan sangat enak.\"",
+          "promptEn": "Say: \"I like ramen. It is not very spicy and very delicious.\"",
+          "patternHint": "[Benda] が好きです。あまり [Sifat-negatif] です。",
+          "answerJa": "ラーメンが好きです。あまり辛くないです。とてもおいしいです。",
+          "answerKana": "ラーメン が すき です。あまり からくない です。とても おいしい です。",
+          "note": "あまり selalu berpasangan dengan bentuk negatif.",
+          "noteEn": "あまり pairs with a negative form."
+        },
+        {
+          "id": "w-u07-2",
+          "prompt": "Katakan: \"Kyoto adalah kota yang tenang dan indah.\"",
+          "promptEn": "Say: \"Kyoto is a quiet and beautiful town.\"",
+          "patternHint": "[Tempat] は [Sifat-な] な町です。",
+          "answerJa": "京都は静かできれいな町です。",
+          "answerKana": "きょうと は しずか で きれい な まち です。",
+          "note": "きれい adalah kata sifat な meski berakhiran い.",
+          "noteEn": "きれい is a な-adjective even though it ends in い."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u08",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Memesan Makanan di Restoran",
+      "titleEn": "Ordering Food at a Restaurant",
+      "titleJa": "レストランで",
+      "summary": "Memesan makanan dan minuman, menyebutkan jumlah porsi, dan meminta sesuatu dengan ください.",
+      "summaryEn": "Order dishes and drinks, specify quantities, and make polite requests using ください.",
+      "canDo": "Memesan makanan/minuman dengan sopan dan menyebutkan jumlah porsi.",
+      "canDoEn": "Order food and drinks politely with proper counters.",
+      "unitId": "U08",
+      "objectiveIds": [
+        "G047",
+        "G048",
+        "G049",
+        "G050",
+        "G051",
+        "G052",
+        "G053"
+      ],
+      "partnerName": "Pelayan Restoran",
+      "partnerRole": "Sopan pelayanan · です/ます",
+      "partnerRoleEn": "Polite waiter · です/ます",
+      "partnerVoiceStyle": "Ramah, sigap, khas staf restoran Jepang",
+      "opener": "partner",
+      "openingJa": "いらっしゃいませ！ご注文はお決まりですか。",
+      "openingKana": "いらっしゃいませ！ ごちゅうもん は おきまり です か。",
+      "openingTranslation": "Selamat datang! Sudah menentukan pesanan?",
+      "openingTranslationEn": "Welcome! Have you decided on your order?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Pesan minimal 1 makanan dan 1 minuman (〜をください)",
+          "textEn": "Order at least one dish and one drink (〜をください)"
+        },
+        {
+          "id": "m2",
+          "text": "Sebutkan jumlah pesanan atau minta air/tambahan dengan sopan",
+          "textEn": "Specify quantities or politely ask for water/extras"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "カレーを一つと、冷たいお茶をください。",
+          "tip": "Untuk jumlah umum makanan bisa pakai 一つ (ひとつ), 二つ (ふたつ).",
+          "tipEn": "Use general counters 一つ, 二つ for dishes."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u08-1",
+          "prompt": "Pesan: \"Tolong satu ramen dan satu teh hijau dingin.\"",
+          "promptEn": "Order: \"One ramen and one cold green tea, please.\"",
+          "patternHint": "[Makanan] を一つと、[Minuman] を一つください。",
+          "answerJa": "ラーメンを一つと、冷たいお茶を一つください。",
+          "answerKana": "ラーメン を ひとつ と、つめたい おちゃ を ひとつ ください。",
+          "note": "Partikel と menghubungkan dua kata benda secara lengkap.",
+          "noteEn": "と lists nouns exhaustively."
+        },
+        {
+          "id": "w-u08-2",
+          "prompt": "Minta dengan sopan: \"Permisi, boleh minta air?\"",
+          "promptEn": "Ask politely: \"Excuse me, may I have some water?\"",
+          "patternHint": "すみません、[Benda] をお願いします。",
+          "answerJa": "すみません、お水をお願いします。",
+          "answerKana": "すみません、おみず を おねがい します。",
+          "note": "お願いします sering terdengar lebih lembut daripada ください di restoran.",
+          "noteEn": "お願いします sounds slightly softer than ください at restaurants."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u09",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Berbelanja Buah & Oleh-Oleh",
+      "titleEn": "Shopping for Fruit & Souvenirs",
+      "titleJa": "買い物に行こう",
+      "summary": "Menanyakan harga (いくら), memilih jumlah barang, dan memutuskan belanja di toko.",
+      "summaryEn": "Ask prices (いくら), pick quantities, and complete a purchase at a shop.",
+      "canDo": "Menanyakan harga, memahami angka ratusan/ribuan yen, dan membeli barang sesuai jumlah.",
+      "canDoEn": "Ask prices, understand yen amounts, and buy items in specific quantities.",
+      "unitId": "U09",
+      "objectiveIds": [
+        "G054",
+        "G055",
+        "G056",
+        "G057",
+        "G058",
+        "G059",
+        "G060"
+      ],
+      "partnerName": "Staf Toko",
+      "partnerRole": "Sopan · です/ます",
+      "partnerRoleEn": "Polite shop clerk · です/ます",
+      "partnerVoiceStyle": "Ramah, jelas",
+      "opener": "partner",
+      "openingJa": "いらっしゃいませ！今日はりんごとお菓子がおすすめですよ。",
+      "openingKana": "いらっしゃいませ！ きょう は りんご と おかし が おすすめ です よ。",
+      "openingTranslation": "Selamat datang! Hari ini apel dan camilannya sedang kami rekomendasikan lho.",
+      "openingTranslationEn": "Welcome! Today we recommend apples and snacks.",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Tanyakan harga barang (いくらですか)",
+          "textEn": "Ask the price of an item (いくらですか)"
+        },
+        {
+          "id": "m2",
+          "text": "Beli barang dengan menyebutkan jumlahnya",
+          "textEn": "Buy items specifying the quantity"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "このりんごはいくらですか。じゃあ、三つください。",
+          "tip": "Untuk benda bulat kecil gunakan 一つ・二つ・三つ atau 個 (こ).",
+          "tipEn": "Use 一つ・二つ・三つ or 個 for small round items."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u09-1",
+          "prompt": "Tanyakan: \"Camilan yang ini harganya berapa?\"",
+          "promptEn": "Ask: \"How much is this snack?\"",
+          "patternHint": "この [Barang] はいくらですか。",
+          "answerJa": "このお菓子はいくらですか。",
+          "answerKana": "この おかし は いくら です か。",
+          "note": "Gunakan いくら untuk menanyakan harga.",
+          "noteEn": "Use いくら to ask prices."
+        },
+        {
+          "id": "w-u09-2",
+          "prompt": "Katakan: \"Kalau begitu, saya ambil tiga apel.\"",
+          "promptEn": "Say: \"In that case, I will take three apples.\"",
+          "patternHint": "じゃあ、[Barang] を [Jumlah] ください。",
+          "answerJa": "じゃあ、りんごを三つください。",
+          "answerKana": "じゃあ、りんご を みっつ ください。",
+          "note": "Kata penghubung じゃあ (\"kalau begitu\") sangat natural saat memutuskan.",
+          "noteEn": "じゃあ (\"then/in that case\") sounds natural when deciding."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u10",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menceritakan Akhir Pekan Lalu",
+      "titleEn": "Talking About Last Weekend",
+      "titleJa": "先週の週末",
+      "summary": "Menceritakan tempat yang dikunjungi, aktivitas yang dilakukan, dan kesannya dengan bentuk lampau.",
+      "summaryEn": "Share where you went, what you did, and how it felt using past tense forms.",
+      "canDo": "Menceritakan pengalaman masa lampau (〜ました / 〜かったです / 〜でした).",
+      "canDoEn": "Describe past experiences using verb and adjective past forms.",
+      "unitId": "U10",
+      "objectiveIds": [
+        "G061",
+        "G062",
+        "G063",
+        "G064",
+        "G065",
+        "G066",
+        "G067"
+      ],
+      "partnerName": "Riku (Teman)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Santai ramah, penuh minat",
+      "opener": "partner",
+      "openingJa": "先週の週末、どこかへ行きましたか。どうでしたか。",
+      "openingKana": "せんしゅう の しゅうまつ、どこ か へ いきました か。どう でした か。",
+      "openingTranslation": "Akhir pekan lalu pergi ke suatu tempat? Gimana rasanya?",
+      "openingTranslationEn": "Did you go anywhere last weekend? How was it?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Ceritakan tempat atau kegiatan akhir pekan lalu (〜ました)",
+          "textEn": "Share a place or activity from last weekend (〜ました)"
+        },
+        {
+          "id": "m2",
+          "text": "Berikan kesanmu dengan bentuk lampau kata sifat (〜かったです/〜でした)",
+          "textEn": "Share your impression using past-tense adjectives"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "友だちとカフェへ行きました。とても楽しかったです。",
+          "tip": "Kata sifat い bentuk lampau: 楽しい → 楽しかったです.",
+          "tipEn": "Past い-adjective: 楽しい → 楽しかったです."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u10-1",
+          "prompt": "Katakan: \"Minggu lalu saya menonton film bersama teman. Sangat seru.\"",
+          "promptEn": "Say: \"Last week I watched a movie with a friend. It was very fun.\"",
+          "patternHint": "先週 [Orang] と [Objek] を [Lampau]。とても [Sifat lampau]。",
+          "answerJa": "先週友だちと映画を見ました。とても面白かったです。",
+          "answerKana": "せんしゅう ともだち と えいが を みました。とても おもしろかった です。",
+          "note": "Partikel と setelah orang berarti \"bersama\".",
+          "noteEn": "と after a person means \"with\"."
+        },
+        {
+          "id": "w-u10-2",
+          "prompt": "Katakan: \"Kemarin saya tidak pergi ke mana-mana. Saya beristirahat di rumah.\"",
+          "promptEn": "Say: \"Yesterday I did not go anywhere. I rested at home.\"",
+          "patternHint": "昨日はどこへも [Negatif lampau]。家で [Lampau]。",
+          "answerJa": "昨日はどこへも行きませんでした。家で休みました。",
+          "answerKana": "きのう は どこ へ も いきませんでした。いえ で やすみました。",
+          "note": "どこへも + bentuk negatif berarti \"tidak ke mana-mana\".",
+          "noteEn": "どこへも + negative means \"nowhere\"."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-r02",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Ujian Situasi 2: Makan & Cerita Bersama Teman (U06–U10)",
+      "titleEn": "Cumulative Scenario 2: Dining & Catching Up (U06–U10)",
+      "titleJa": "友だちとレストランで",
+      "summary": "Gabungan memesan makanan, membahas selera, cerita keluarga, dan pengalaman akhir pekan lalu.",
+      "summaryEn": "Combine ordering food, talking preferences, family, and last weekend.",
+      "canDo": "Menjaga percakapan santai saat makan bareng dari memesan hingga bercerita pengalaman lampau.",
+      "canDoEn": "Maintain a polite mealtime conversation from ordering to sharing past stories.",
+      "unitId": "R02",
+      "objectiveIds": [
+        "G033",
+        "G040",
+        "G047",
+        "G054",
+        "G061"
+      ],
+      "isCumulative": true,
+      "partnerName": "Yuki (Teman)",
+      "partnerRole": "Sopan hangat · です/ます",
+      "partnerRoleEn": "Warm polite · です/ます",
+      "partnerVoiceStyle": "Hangat dan alami",
+      "opener": "partner",
+      "openingJa": "ここのお店、おいしいですよね！何を食べますか。あと、先週の週末は何をしましたか。",
+      "openingKana": "ここ の おみせ、おいしい です よ ね！ なに を たべます か。あと、せんしゅう の しゅうまつ は なに を しました か。",
+      "openingTranslation": "Restoran ini enak ya! Mau makan apa? Oh iya, akhir pekan lalu ngapain aja?",
+      "openingTranslationEn": "This place is delicious, right! What will you eat? Also, what did you do last weekend?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan makanan yang ingin kamu pesan & alasannya (suka/enak)",
+          "textEn": "Mention what you want to eat and why"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan kegiatan akhir pekan lalu dalam bentuk lampau",
+          "textEn": "Share what you did last weekend in past tense"
+        },
+        {
+          "id": "m3",
+          "text": "Tanyakan balik tentang Yuki atau keluarganya",
+          "textEn": "Ask Yuki back about herself or her family"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "私は [Makanan] にします。先週は家族と [Kegiatan] ました。",
+          "tip": "Jawab satu per satu dengan tenang, tidak harus semua dalam satu kalimat panjang.",
+          "tipEn": "Answer step by step; no need to cram everything into one sentence."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-r02-1",
+          "prompt": "Katakan: \"Akhir pekan lalu saya berbelanja bersama ibu. Tasnya sedikit mahal tapi bagus.\"",
+          "promptEn": "Say: \"Last weekend I shopped with my mom. The bag was a bit expensive but nice.\"",
+          "patternHint": "先週母と買い物しました。[Benda] はちょっと高かったですが、よかったです。",
+          "answerJa": "先週の週末、母と買い物しました。かばんはちょっと高かったですが、よかったです。",
+          "answerKana": "せんしゅう の しゅうまつ、はは と かいもの しました。かばん は ちょっと たかかった です が、よかった です。",
+          "note": "Bentuk lampau いい adalah よかったです (bukan いかったです).",
+          "noteEn": "Past tense of いい is よかったです."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "guided-u11",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menyiapkan Perjalanan ke Kyoto",
+      "titleEn": "Preparing a Trip to Kyoto",
+      "titleJa": "旅行の準備",
+      "summary": "Berdiskusi persiapan perjalanan, meminta bantuan (てください), dan menanyakan hal yang perlu dibawa.",
+      "summaryEn": "Discuss travel prep, make polite requests (てください), and ask what to bring.",
+      "canDo": "Meminta bantuan/informasi dengan 〜てください dan merencanakan persiapan perjalanan.",
+      "canDoEn": "Make polite requests with 〜てください and plan travel essentials.",
+      "unitId": "U11",
+      "objectiveIds": [
+        "G068",
+        "G069",
+        "G070",
+        "G071",
+        "G072",
+        "G073",
+        "G074"
+      ],
+      "partnerName": "Staf Informasi Wisata",
+      "partnerRole": "Sopan · です/ます",
+      "partnerRoleEn": "Polite tourist staff · です/ます",
+      "partnerVoiceStyle": "Jelas, ramah, membantu",
+      "opener": "partner",
+      "openingJa": "こんにちは！京都への旅行ですか。何か知りたいことがありますか。",
+      "openingKana": "こんにちは！ きょうと へ の りょこう です か。なに か しりたい こと が あります か。",
+      "openingTranslation": "Halo! Mau jalan-jalan ke Kyoto ya? Ada hal yang ingin diketahui?",
+      "openingTranslationEn": "Hello! Traveling to Kyoto? Is there anything you would like to know?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Minta peta atau rekomendasi tempat dengan 〜てください",
+          "textEn": "Ask for a map or spot recommendation using 〜てください"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan hal yang perlu disiapkan atau cara ke sana",
+          "textEn": "Ask what to prepare or how to get there"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "すみません、地図をください。おすすめの場所を教えてください。",
+          "tip": "教えて (bentuk て dari 教える) + ください = \"tolong beri tahu\".",
+          "tipEn": "教えてください means \"please tell me\"."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u11-1",
+          "prompt": "Minta dengan sopan: \"Tolong beri tahu tempat yang direkomendasikan di Kyoto.\"",
+          "promptEn": "Politely ask: \"Please tell me a recommended place in Kyoto.\"",
+          "patternHint": "京都のおすすめの場所を教えてください。",
+          "answerJa": "京都のおすすめの場所を教えてください。",
+          "answerKana": "きょうと の おすすめ の ばしょ を おしえて ください。",
+          "note": "Bentuk て + ください sangat sering dipakai untuk meminta tolong atau informasi.",
+          "noteEn": "て-form + ください is essential for polite requests."
+        },
+        {
+          "id": "w-u11-2",
+          "prompt": "Katakan: \"Tolong tunggu sebentar. Saya ambil paspor dulu.\"",
+          "promptEn": "Say: \"Please wait a moment. I will get my passport.\"",
+          "patternHint": "ちょっと待ってください。",
+          "answerJa": "ちょっと待ってください。パスポートを取ります。",
+          "answerKana": "ちょっと まって ください。パスポート を とります。",
+          "note": "待つ (kelompok 1, akhiran つ) berubah menjadi 待って.",
+          "noteEn": "待つ conjugates to 待って."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u12",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Merencanakan Jalan Seharian Bareng Teman",
+      "titleEn": "Planning a Day Out with a Friend",
+      "titleJa": "友だちと出かける",
+      "summary": "Menyusun urutan kegiatan menggunakan bentuk て dan 〜てから sebelum pergi bersama.",
+      "summaryEn": "Sequence a day plan using て-form and 〜てから before going out together.",
+      "canDo": "Menjelaskan urutan 2–3 kegiatan dalam satu kalimat secara runtut.",
+      "canDoEn": "Connect 2–3 sequential activities clearly in a single sentence.",
+      "unitId": "U12",
+      "objectiveIds": [
+        "G075",
+        "G076",
+        "G077",
+        "G078",
+        "G079",
+        "G080",
+        "G081"
+      ],
+      "partnerName": "Sora (Teman)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Ceria, akrab",
+      "opener": "partner",
+      "openingJa": "明日の予定、どうしましょうか。最初に何をしたいですか。",
+      "openingKana": "あした の よてい、どう しましょう か。さいしょ に なに を したい です か。",
+      "openingTranslation": "Rencana besok enaknya gimana? Pertama mau ngapain dulu?",
+      "openingTranslationEn": "How should we plan tomorrow? What do you want to do first?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Usulkan urutan 2 kegiatan memakai bentuk て atau 〜てから",
+          "textEn": "Propose 2 sequential activities using て-form or 〜てから"
+        },
+        {
+          "id": "m2",
+          "text": "Tanggapi usulan Sora dan sepakati rencana",
+          "textEn": "Respond to Sora and agree on the plan"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "映画を見てから、カフェでお茶を飲みましょう。",
+          "tip": "A てから B menekankan \"setelah selesai A, baru B\".",
+          "tipEn": "A てから B emphasizes doing B after finishing A."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u12-1",
+          "prompt": "Katakan: \"Setelah makan siang, ayo pergi berbelanja.\"",
+          "promptEn": "Say: \"After eating lunch, let's go shopping.\"",
+          "patternHint": "昼ごはんを食べてから、[Kegiatan] ましょう。",
+          "answerJa": "昼ごはんを食べてから、買い物に行きましょう。",
+          "answerKana": "ひるごはん を たべて から、かいもの に いきましょう。",
+          "note": "ましょう digunakan untuk mengajak (\"ayo...\").",
+          "noteEn": "ましょう expresses \"let's...\"."
+        },
+        {
+          "id": "w-u12-2",
+          "prompt": "Katakan: \"Saya jalan-jalan di taman lalu berfoto.\"",
+          "promptEn": "Say: \"I stroll in the park and take photos.\"",
+          "patternHint": "公園を散歩して、写真を撮ります。",
+          "answerJa": "公園を散歩して、写真を撮ります。",
+          "answerKana": "こうえん を さんぽ して、しゃしん を とります。",
+          "note": "Bentuk て menghubungkan urutan kegiatan dalam satu kalimat.",
+          "noteEn": "The て-form links sequential actions cleanly."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u13",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menanyakan Izin & Aturan di Museum",
+      "titleEn": "Asking Permission & Rules at a Museum",
+      "titleJa": "ここで写真を撮ってもいいですか",
+      "summary": "Meminta izin berfoto/duduk (〜てもいいですか) dan memahami larangan (〜てはいけません).",
+      "summaryEn": "Ask permission (〜てもいいですか) and understand rules/prohibitions (〜てはいけません).",
+      "canDo": "Meminta izin dengan sopan dan menanyakan aturan tempat umum.",
+      "canDoEn": "Ask permission politely and confirm public rules.",
+      "unitId": "U13",
+      "objectiveIds": [
+        "G082",
+        "G083",
+        "G084",
+        "G085",
+        "G086",
+        "G087",
+        "G088"
+      ],
+      "partnerName": "Petugas Museum",
+      "partnerRole": "Sopan formal · です/ます",
+      "partnerRoleEn": "Polite museum staff · です/ます",
+      "partnerVoiceStyle": "Tenang, sopan, jelas",
+      "opener": "partner",
+      "openingJa": "いらっしゃいませ。美術館へようこそ。ご不明な点がありますか。",
+      "openingKana": "いらっしゃいませ。びじゅつかん へ ようこそ。ごふめい な てん が あります か。",
+      "openingTranslation": "Selamat datang di museum seni. Ada hal yang ingin ditanyakan?",
+      "openingTranslationEn": "Welcome to the art museum. Do you have any questions?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Minta izin melakukan sesuatu (misal foto / minum) dengan 〜てもいいですか",
+          "textEn": "Ask permission (e.g. photo/drink) using 〜てもいいですか"
+        },
+        {
+          "id": "m2",
+          "text": "Tanggapi aturan yang dijelaskan petugas dengan sopan",
+          "textEn": "Acknowledge the staff's rules politely"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "すみません、ここで写真を撮ってもいいですか。",
+          "tip": "Jika dilarang, balas sopan dengan わかりました、気をつけます (\"Baik, saya akan berhati-hati\").",
+          "tipEn": "If prohibited, reply politely with わかりました。"
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u13-1",
+          "prompt": "Minta izin: \"Permisi, bolehkah saya mengambil foto di sini?\"",
+          "promptEn": "Ask permission: \"Excuse me, may I take photos here?\"",
+          "patternHint": "すみません、ここで [Kata kerja-て] もいいですか。",
+          "answerJa": "すみません、ここで写真を撮ってもいいですか。",
+          "answerKana": "すみません、ここ で しゃしん を とって も いい です か。",
+          "note": "撮る → 撮ってもいいですか.",
+          "noteEn": "撮る conjugates to 撮ってもいいですか."
+        },
+        {
+          "id": "w-u13-2",
+          "prompt": "Minta izin: \"Bolehkah saya duduk di kursi ini?\"",
+          "promptEn": "Ask permission: \"May I sit on this chair?\"",
+          "patternHint": "このいすに座ってもいいですか。",
+          "answerJa": "このいすに座ってもいいですか。",
+          "answerKana": "この いす に すわって も いい です か。",
+          "note": "Untuk tempat duduk tujuan, pakai partikel に (いすに座る).",
+          "noteEn": "Use に with 座る to indicate where you sit."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u14",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menjelaskan Letak Benda di Rumah",
+      "titleEn": "Explaining Where Things Are at Home",
+      "titleJa": "私の部屋",
+      "summary": "Menjelaskan posisi benda (上/下/中/隣/前) dan menggambarkan ruangan kamarmu kepada teman.",
+      "summaryEn": "Explain object positions (上/下/中/隣/前) and describe your room to a friend.",
+      "canDo": "Menjelaskan letak benda dan ruangan secara akurat menggunakan kata posisi + あります.",
+      "canDoEn": "Describe locations of items and rooms using positional nouns + あります.",
+      "unitId": "U14",
+      "objectiveIds": [
+        "G089",
+        "G090",
+        "G091",
+        "G092",
+        "G093",
+        "G094",
+        "G095"
+      ],
+      "partnerName": "Nana (Teman Berkunjung)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Ramah, santai",
+      "opener": "partner",
+      "openingJa": "きれいな部屋ですね！あ、さっきの辞書はどこにありますか。",
+      "openingKana": "きれい な へや です ね！ あ、さっき の じしょ は どこ に あります か。",
+      "openingTranslation": "Kamarnya rapi ya! Oh iya, kamus yang tadi ada di mana?",
+      "openingTranslationEn": "Nice room! By the way, where is that dictionary from earlier?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan posisi kamus memakai kata letak (の上 / の中 / の隣)",
+          "textEn": "Explain the dictionary location using positional words"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan satu benda lain yang ada di kamarmu",
+          "textEn": "Describe another item in your room"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "辞書は机の上にあります。本の隣です。",
+          "tip": "Struktur posisi: [Acuan] の [Posisi] にあります.",
+          "tipEn": "Position pattern: [Reference] の [Position] にあります."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u14-1",
+          "prompt": "Katakan: \"Kunci ada di dalam tas.\"",
+          "promptEn": "Say: \"The key is inside the bag.\"",
+          "patternHint": "[Benda] は [Acuan] の中にあります。",
+          "answerJa": "かぎはかばんの中にあります。",
+          "answerKana": "かぎ は かばん の なか に あります。",
+          "note": "中 (なか) = di dalam, 上 (うえ) = di atas, 下 (した) = di bawah.",
+          "noteEn": "中 = inside, 上 = on top, 下 = under."
+        },
+        {
+          "id": "w-u14-2",
+          "prompt": "Katakan: \"Di sebelah meja ada rak buku.\"",
+          "promptEn": "Say: \"Next to the desk there is a bookshelf.\"",
+          "patternHint": "机の隣に [Benda] があります。",
+          "answerJa": "机の隣に本棚があります。",
+          "answerKana": "つくえ の となり に ほんだな が あります。",
+          "note": "Mulai dengan lokasi + に ketika memperkenalkan benda baru dengan が.",
+          "noteEn": "Start with location + に when introducing an item with が."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u15",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Telepon Singkat: Sedang Sibuk Apa?",
+      "titleEn": "Quick Call: What Are You Doing Now?",
+      "titleJa": "今何をしていますか",
+      "summary": "Menjawab kabar saat ditelepon teman: apa yang sedang dilakukan sekarang (〜ています) dan hobi/kebiasaan saat ini.",
+      "summaryEn": "Answer a friend's call: what you are doing right now (〜ています) and current hobbies.",
+      "canDo": "Menggunakan 〜ています untuk aksi yang sedang berlangsung sekaligus keadaan/kebiasaan.",
+      "canDoEn": "Use 〜ています for ongoing actions as well as habitual states.",
+      "unitId": "U15",
+      "objectiveIds": [
+        "G096",
+        "G097",
+        "G098",
+        "G099",
+        "G100",
+        "G101",
+        "G102"
+      ],
+      "partnerName": "Daiki (Teman)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Santai ramah seperti di telepon",
+      "opener": "partner",
+      "openingJa": "もしもし！今、大丈夫ですか。何をしていますか。",
+      "openingKana": "もしもし！ いま、だいじょうぶ です か。なに を しています か。",
+      "openingTranslation": "Halo! Sekarang bisa ngobrol? Lagi ngapain?",
+      "openingTranslationEn": "Hello! Is now a good time? What are you doing right now?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Ceritakan aktivitas yang sedang kamu lakukan sekarang (〜ています)",
+          "textEn": "Say what you are doing right now (〜ています)"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan tempat tinggalmu atau sesuatu yang sedang kamu pelajari akhir-akhir ini",
+          "textEn": "Mention where you live or what you have been studying lately"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "今、家で日本語を勉強しています。",
+          "tip": "住んでいます (tinggal) dan 持っています (memiliki) juga memakai bentuk 〜ています.",
+          "tipEn": "住んでいます (live) and 持っています (have) also use 〜ています."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u15-1",
+          "prompt": "Katakan: \"Sekarang saya sedang minum kopi di kafe.\"",
+          "promptEn": "Say: \"Right now I am drinking coffee at a cafe.\"",
+          "patternHint": "今、カフェで [Objek] を [Kata kerja-ています]。",
+          "answerJa": "今、カフェでコーヒーを飲んでいます。",
+          "answerKana": "いま、カフェ で コーヒー を のんでいます。",
+          "note": "飲む → 飲んで + います.",
+          "noteEn": "飲む → 飲んでいます."
+        },
+        {
+          "id": "w-u15-2",
+          "prompt": "Katakan: \"Saya tinggal di Jakarta dan sedang belajar bahasa Jepang.\"",
+          "promptEn": "Say: \"I live in Jakarta and am studying Japanese.\"",
+          "patternHint": "[Kota] に住んでいます。日本語を勉強しています。",
+          "answerJa": "ジャカルタに住んでいます。今、日本語を勉強しています。",
+          "answerKana": "ジャカルタ に すんでいます。いま、にほんご を べんきょう しています。",
+          "note": "住む memakai partikel に untuk kota tempat tinggal.",
+          "noteEn": "住む takes に for the city you live in."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-r03",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Ujian Situasi 3: Jalan-Jalan di Museum & Kafe (U11–U15)",
+      "titleEn": "Cumulative Scenario 3: Museum & Cafe Outing (U11–U15)",
+      "titleJa": "美術館とカフェへ",
+      "summary": "Menggabungkan bentuk て (meminta tolong, urutan kegiatan, meminta izin, menjelaskan letak, sedang melakukan).",
+      "summaryEn": "Combine て-form skills: requests, sequencing, permission, locations, and ongoing actions.",
+      "canDo": "Menggunakan berbagai fungsi bentuk て secara fleksibel dalam satu skenario jalan bersama.",
+      "canDoEn": "Flexibly apply multiple て-form patterns in one outing conversation.",
+      "unitId": "R03",
+      "objectiveIds": [
+        "G068",
+        "G075",
+        "G082",
+        "G089",
+        "G096"
+      ],
+      "isCumulative": true,
+      "partnerName": "Ren (Teman)",
+      "partnerRole": "Sopan hangat · です/ます",
+      "partnerRoleEn": "Warm polite · です/ます",
+      "partnerVoiceStyle": "Ramah, natural",
+      "opener": "partner",
+      "openingJa": "今、美術館の前に着きました！どこにいますか。入ってから、何をしますか。",
+      "openingKana": "いま、びじゅつかん の まえ に つきました！ どこ に います か。はいって から、なに を します か。",
+      "openingTranslation": "Sekarang aku sudah sampai di depan museum! Kamu di mana? Setelah masuk, kita mau ngapain?",
+      "openingTranslationEn": "I just arrived in front of the museum! Where are you? What should we do after going in?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan posisimu & apa yang sedang kamu lakukan (〜ています)",
+          "textEn": "Explain where you are and what you are doing (〜ています)"
+        },
+        {
+          "id": "m2",
+          "text": "Susun urutan kegiatan setelah masuk (〜てから)",
+          "textEn": "Sequence activities after entering (〜てから)"
+        },
+        {
+          "id": "m3",
+          "text": "Ajukan satu permintaan tolong atau izin (〜てください / 〜てもいいですか)",
+          "textEn": "Make one polite request or ask permission"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "カフェの前で待っています。展示を見てから、お茶を飲みましょう。",
+          "tip": "Fokus pada kelancaran menyambungkan bentuk て tanpa ragu.",
+          "tipEn": "Focus on smoothly linking て-forms."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-r03-1",
+          "prompt": "Katakan: \"Sekarang saya sedang menunggu di sebelah loket. Tolong datang pelan-pelan.\"",
+          "promptEn": "Say: \"Right now I am waiting next to the ticket booth. Please take your time.\"",
+          "patternHint": "今、[Tempat] の隣で待っています。ゆっくり来てください。",
+          "answerJa": "今、受付の隣で待っています。ゆっくり来てください。",
+          "answerKana": "いま、うけつけ の となり で まっています。ゆっくり きて ください。",
+          "note": "Gabungan posisi (の隣), sedang berlangsung (待っています), dan permintaan (来てください).",
+          "noteEn": "Combines location, ongoing state, and polite request."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "guided-u16",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Bercerita Impian & Rencana ke Jepang",
+      "titleEn": "Talking About Dreams & Plans to Visit Japan",
+      "titleJa": "日本に行きたいです",
+      "summary": "Mengungkapkan keinginan (〜たいです), tujuan pergi (〜に行きます), dan alasannya (〜から).",
+      "summaryEn": "Express desires (〜たいです), purposes of going (〜に行きます), and reasons (〜から).",
+      "canDo": "Menyampaikan keinginan, tujuan perjalanan, dan alasannya secara runtut.",
+      "canDoEn": "State wishes, purposes, and reasons clearly.",
+      "unitId": "U16",
+      "objectiveIds": [
+        "G103",
+        "G104",
+        "G105",
+        "G106",
+        "G107",
+        "G108"
+      ],
+      "partnerName": "Sensei (Guru Bahasa)",
+      "partnerRole": "Sopan hangat · です/ます",
+      "partnerRoleEn": "Warm polite teacher · です/ます",
+      "partnerVoiceStyle": "Suportif, jelas, hangat",
+      "opener": "partner",
+      "openingJa": "将来、日本へ行ったら何をしたいですか。どうしてですか。",
+      "openingKana": "しょうらい、にほん へ いったら なに を したい です か。どうして です か。",
+      "openingTranslation": "Suatu hari kalau pergi ke Jepang, kamu ingin melakukan apa? Kenapa?",
+      "openingTranslationEn": "If you go to Japan in the future, what do you want to do? Why?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan hal yang ingin kamu lakukan di Jepang (〜たいです)",
+          "textEn": "State what you want to do in Japan (〜たいです)"
+        },
+        {
+          "id": "m2",
+          "text": "Berikan alasannya dengan 〜から atau tujuan dengan 〜に行きたいです",
+          "textEn": "Give a reason using 〜から or purpose using 〜に行きたいです"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "京都へお寺を見に行きたいです。日本の歴史が好きですから。",
+          "tip": "Untuk keinginan pribadi pakai [Stem] + たいです (行きたい、食べたい).",
+          "tipEn": "Use verb stem + たいです for personal wishes."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u16-1",
+          "prompt": "Katakan: \"Saya ingin pergi ke Osaka untuk makan takoyaki.\"",
+          "promptEn": "Say: \"I want to go to Osaka to eat takoyaki.\"",
+          "patternHint": "大阪へ [Objek] を [Stem] に行きたいです。",
+          "answerJa": "大阪へたこ焼きを食べに行きたいです。",
+          "answerKana": "おおさか へ たこやき を たべ に いきたい です。",
+          "note": "Stem kata kerja + に + 行く/来る menunjukkan tujuan pergi.",
+          "noteEn": "Verb stem + に + 行く expresses purpose of going."
+        },
+        {
+          "id": "w-u16-2",
+          "prompt": "Katakan: \"Karena saya suka anime, saya ingin belajar bahasa Jepang lebih giat.\"",
+          "promptEn": "Say: \"Because I like anime, I want to study Japanese harder.\"",
+          "patternHint": "[Alasan] から、もっと [Stem] たいです。",
+          "answerJa": "アニメが好きですから、もっと日本語を勉強したいです。",
+          "answerKana": "アニメ が すき です から、もっと にほんご を べんきょう したい です。",
+          "note": "から setelah kalimat pertama menjelaskan alasan secara langsung.",
+          "noteEn": "から states the reason clearly."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u17",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Mengobrol Tentang Kelas & Cara Belajar",
+      "titleEn": "Chatting About Classes & Study Habits",
+      "titleJa": "学校での一日",
+      "summary": "Menceritakan jadwal belajar, hal yang sudah bisa dilakukan, serta memberi/menerima pinjaman barang.",
+      "summaryEn": "Talk about study schedules, abilities, and lending/borrowing items at school.",
+      "canDo": "Menceritakan kegiatan belajar, kewajiban ringan (〜なければなりません), dan interaksi kelas.",
+      "canDoEn": "Describe school routines, obligations, and classroom interactions.",
+      "unitId": "U17",
+      "objectiveIds": [
+        "G109",
+        "G110",
+        "G111",
+        "G112",
+        "G113",
+        "G114"
+      ],
+      "partnerName": "Kenta (Teman Kelas)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Santai, ramah",
+      "opener": "partner",
+      "openingJa": "もうすぐテストですね！毎日どうやって勉強していますか。",
+      "openingKana": "もうすぐ テスト です ね！ まいにち どうやって べんきょう しています か。",
+      "openingTranslation": "Sebentar lagi ujian ya! Setiap hari kamu belajarnya gimana?",
+      "openingTranslationEn": "The test is coming up soon! How do you study every day?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Ceritakan kebiasaan belajar atau kewajiban sebelum ujian",
+          "textEn": "Share your study habit or what you need to do before the test"
+        },
+        {
+          "id": "m2",
+          "text": "Sebutkan bagian yang mudah/sulit atau ajak belajar bersama",
+          "textEn": "Mention an easy/hard part or suggest studying together"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "毎日漢字を練習しなければなりません。よかったら一緒に勉強しませんか。",
+          "tip": "Jika belum perlu melakukan sesuatu, gunakan 〜なくてもいいです.",
+          "tipEn": "Use 〜なくてもいいです when something is not required."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u17-1",
+          "prompt": "Katakan: \"Sebelum ujian, saya harus menghafal kosakata.\"",
+          "promptEn": "Say: \"Before the test, I have to memorize vocabulary.\"",
+          "patternHint": "テストの前に、[Objek] を覚えなければなりません。",
+          "answerJa": "テストの前に、言葉を覚えなければなりません。",
+          "answerKana": "テスト の まえ に、ことば を おぼえなければ なりません。",
+          "note": "Bentuk ない (覚えない) → 覚えなければなりません (\"harus...\").",
+          "noteEn": "ない-form stem + なければなりません expresses obligation."
+        },
+        {
+          "id": "w-u17-2",
+          "prompt": "Katakan: \"Besok libur, jadi tidak perlu bangun pagi-pagi.\"",
+          "promptEn": "Say: \"Tomorrow is a holiday, so I don't need to wake up early.\"",
+          "patternHint": "明日は休みですから、早く起きなくてもいいです。",
+          "answerJa": "明日は休みですから、早く起きなくてもいいです。",
+          "answerKana": "あした は やすみ です から、はやく おきなくても いい です。",
+          "note": "〜なくてもいいです berarti \"tidak apa-apa kalau tidak / tidak perlu\".",
+          "noteEn": "〜なくてもいいです means \"do not have to\"."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u18",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Membandingkan Musim & Barang di Toko",
+      "titleEn": "Comparing Seasons & Choosing Items",
+      "titleJa": "日本の天気",
+      "summary": "Membandingkan dua hal (より / のほうが), menanyakan mana yang lebih baik (どちら), dan menyebut yang paling disukai (一番).",
+      "summaryEn": "Compare two things (より / のほうが), ask which is better (どちら), and name your favorite (一番).",
+      "canDo": "Membandingkan dua pilihan secara sopan dan menentukan pilihan terbaik.",
+      "canDoEn": "Compare two options politely and state a top preference.",
+      "unitId": "U18",
+      "objectiveIds": [
+        "G115",
+        "G116",
+        "G117",
+        "G118",
+        "G119",
+        "G120"
+      ],
+      "partnerName": "Staf Toko (Sato)",
+      "partnerRole": "Sopan · です/ます",
+      "partnerRoleEn": "Polite shop clerk · です/ます",
+      "partnerVoiceStyle": "Ramah, jelas, khas staf toko Jepang",
+      "opener": "partner",
+      "openingJa": "いらっしゃいませ！今日は少し寒いですね。何かお探しですか。",
+      "openingKana": "いらっしゃいませ！ きょう は すこし さむい です ね。なに か おさがし です か。",
+      "openingTranslation": "Selamat datang! Hari ini agak dingin ya. Sedang mencari sesuatu?",
+      "openingTranslationEn": "Welcome! It is a bit chilly today. Are you looking for something?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Bandingkan dua barang (misal tas atau jaket) dengan どちらのほうが atau より",
+          "textEn": "Compare two items using どちらのほうが or より"
+        },
+        {
+          "id": "m2",
+          "text": "Tentukan pilihanmu secara sopan (〜にします)",
+          "textEn": "Choose an item politely (〜にします)"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "黒いかばんと青いかばんと、どちらのほうが軽いですか。",
+          "tip": "Untuk menentukan pilihan di toko, 「青いほうにします」 lebih natural daripada 「買いたいです」.",
+          "tipEn": "At a shop, 「〜にします」 sounds much more natural than 「買いたいです」."
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u18-1",
+          "prompt": "Tanyakan: \"Antara tas hitam dan tas biru, mana yang lebih ringan?\"",
+          "promptEn": "Ask: \"Between the black bag and blue bag, which one is lighter?\"",
+          "patternHint": "[A] と [B] と、どちらのほうが [Sifat] ですか。",
+          "answerJa": "黒いかばんと青いかばんと、どちらのほうが軽いですか。",
+          "answerKana": "くろい かばん と あおい かばん と、どちら の ほう が かるい です か。",
+          "note": "Dalam situasi toko sopan gunakan どちら (bukan どっち).",
+          "noteEn": "Use どちら rather than casual どっち with shop staff."
+        },
+        {
+          "id": "w-u18-2",
+          "prompt": "Katakan: \"Di antara empat musim, saya paling suka musim gugur.\"",
+          "promptEn": "Say: \"Among the seasons, I like autumn the best.\"",
+          "patternHint": "季節の中で、[Musim] が一番好きです。",
+          "answerJa": "季節の中で、秋が一番好きです。",
+          "answerKana": "きせつ の なか で、あき が いちばん すき です。",
+          "note": "一番 (いちばん) digunakan untuk menyatakan \"paling\".",
+          "noteEn": "一番 expresses the superlative (\"the most\")."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u19",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menjelaskan Kondisi Badan di Klinik",
+      "titleEn": "Explaining Symptoms at a Clinic",
+      "titleJa": "体の調子が悪いです",
+      "summary": "Menjelaskan bagian tubuh yang sakit, kapan mulainya, dan menerima saran dokter.",
+      "summaryEn": "Explain where it hurts, when symptoms started, and follow a doctor's advice.",
+      "canDo": "Menyampaikan keluhan kesehatan dasar dan meminta bantuan secara jelas.",
+      "canDoEn": "Communicate basic health symptoms and ask for help clearly.",
+      "unitId": "U19",
+      "objectiveIds": [
+        "G121",
+        "G122",
+        "G123",
+        "G124",
+        "G125",
+        "G126"
+      ],
+      "partnerName": "Dokter Kobayashi",
+      "partnerRole": "Sopan tenang · です/ます",
+      "partnerRoleEn": "Calm polite doctor · です/ます",
+      "partnerVoiceStyle": "Tenang, empatik, sangat jelas",
+      "opener": "partner",
+      "openingJa": "こんにちは。今日はどうしましたか。どこが痛いですか。",
+      "openingKana": "こんにちは。きょう は どう しました か。どこ が いたい です か。",
+      "openingTranslation": "Halo. Hari ini ada keluhan apa? Bagian mana yang sakit?",
+      "openingTranslationEn": "Hello. What brings you in today? Where does it hurt?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan gejala atau bagian tubuh yang sakit (頭が痛い / 熱がある / のどが痛い)",
+          "textEn": "Describe your symptom or where it hurts"
+        },
+        {
+          "id": "m2",
+          "text": "Jelaskan sejak kapan mulai sakit (昨日から) dan tanggapi saran dokter",
+          "textEn": "Say when it started (昨日から) and respond to the doctor's advice"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "昨日からのどが痛いです。少し熱もあります。",
+          "tip": "Untuk meminta dokter bicara lebih pelan, pakai: すみません、もう少しゆっくり話してください。",
+          "tipEn": "Ask the doctor to slow down with もう少しゆっくり話してください。"
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u19-1",
+          "prompt": "Katakan: \"Sejak kemarin kepala saya sakit dan sedikit demam.\"",
+          "promptEn": "Say: \"Since yesterday my head hurts and I have a slight fever.\"",
+          "patternHint": "昨日から頭が痛いです。少し熱もあります。",
+          "answerJa": "昨日から頭が痛いです。少し熱もあります。",
+          "answerKana": "きのう から あたま が いたい です。すこし ねつ も あります。",
+          "note": "Untuk gejala yang \"ada\" (demam/batuk) pakai あります: 熱があります.",
+          "noteEn": "Use あります for having a fever: 熱があります."
+        },
+        {
+          "id": "w-u19-2",
+          "prompt": "Katakan: \"Saya paham. Hari ini saya akan minum obat lalu beristirahat di rumah.\"",
+          "promptEn": "Say: \"I understand. Today I will take medicine and rest at home.\"",
+          "patternHint": "わかりました。薬を飲んで、家で休みます。",
+          "answerJa": "わかりました。薬を飲んで、家でゆっくり休みます。",
+          "answerKana": "わかりました。くすり を のんで、いえ で ゆっくり やすみます。",
+          "note": "Dalam bahasa Jepang \"minum obat\" memakai 薬を飲む (bukan 食べる).",
+          "noteEn": "Taking medicine uses 薬を飲む."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-u20",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Menyelesaikan Urusan Sehari di Jepang",
+      "titleEn": "Navigating a Full Day in Japan",
+      "titleJa": "日本での一日",
+      "summary": "Menggabungkan pengalaman (〜たことがある), opini singkat (と思います), dan bertanya informasi di tempat umum.",
+      "summaryEn": "Combine experiences (〜たことがある), simple opinions (と思います), and public inquiries.",
+      "canDo": "Menjalani percakapan sehari-hari lengkap di Jepang dengan percaya diri menggunakan seluruh bekal N5.",
+      "canDoEn": "Handle an integrated everyday conversation in Japan using the complete N5 toolkit.",
+      "unitId": "U20",
+      "objectiveIds": [
+        "G127",
+        "G128",
+        "G129",
+        "G130",
+        "G131",
+        "G132"
+      ],
+      "partnerName": "Host Family (Ibu Takahashi)",
+      "partnerRole": "Sopan hangat · です/ます",
+      "partnerRoleEn": "Warm polite host mother · です/ます",
+      "partnerVoiceStyle": "Hangat, ramah seperti tuan rumah",
+      "opener": "partner",
+      "openingJa": "おかえりなさい！今日の日本での一日はどうでしたか。楽しかったですか。",
+      "openingKana": "おかえりなさい！ きょう の にほん で の いちにち は どう でした か。たのしかった です か。",
+      "openingTranslation": "Selamat pulang! Gimana harimu hari ini di Jepang? Menyenangkan?",
+      "openingTranslationEn": "Welcome home! How was your day in Japan today? Was it fun?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Ceritakan tempat yang dikunjungi hari ini & pendapatmu (と思います)",
+          "textEn": "Share where you went today and your opinion (と思います)"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan satu pengalaman pertama (〜たことがあります / はじめて)",
+          "textEn": "Share a first-time experience"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "ただいま！今日は浅草へ行きました。とてもきれいだと思いました。",
+          "tip": "Saat pulang ke rumah di Jepang, balas おかえりなさい dengan ただいま！",
+          "tipEn": "Reply to おかえりなさい with ただいま！"
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-u20-1",
+          "prompt": "Katakan: \"Saya pernah makan sushi, tapi hari ini pertama kalinya mencoba matcha.\"",
+          "promptEn": "Say: \"I have eaten sushi before, but today was my first time trying matcha.\"",
+          "patternHint": "すしを食べたことがあります。でも、抹茶は初めてです。",
+          "answerJa": "すしを食べたことがありますが、抹茶は今日が初めてです。",
+          "answerKana": "すし を たべた こと が あります が、まっちゃ は きょう が はじめて です。",
+          "note": "Bentuk た + ことがあります menyatakan pengalaman (\"pernah...\").",
+          "noteEn": "た-form + ことがあります expresses past experience."
+        },
+        {
+          "id": "w-u20-2",
+          "prompt": "Katakan: \"Menurut saya, orang Jepang sangat ramah.\"",
+          "promptEn": "Say: \"I think Japanese people are very kind.\"",
+          "patternHint": "日本の人はとても親切だと思います。",
+          "answerJa": "日本の人はとても親切だと思います。",
+          "answerKana": "にほん の ひと は とても しんせつ だ と おもいます。",
+          "note": "Sebelum と思います gunakan bentuk biasa (親切だ / おいしい / 行く).",
+          "noteEn": "Use plain form before と思います."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 4
+    },
+    {
+      "id": "guided-r04",
+      "stage": "guided",
+      "level": "N5",
+      "register": "polite",
+      "title": "Ujian Situasi 4: Puncak N5 — Rencana Liburan & Cerita (U16–U20)",
+      "titleEn": "Cumulative Scenario 4: N5 Capstone — Travel Plans & Stories (U16–U20)",
+      "titleJa": "N5まとめ会話",
+      "summary": "Menggabungkan keinginan, perbandingan, kewajiban, pengalaman, dan opini sebagai jembatan menuju Tahap Semi-Terbuka N4.",
+      "summaryEn": "Integrate wishes, comparisons, obligations, experiences, and opinions to bridge into N4 Semi-Open.",
+      "canDo": "Menyelesaikan obrolan 6 giliran lintas topik N5 secara mandiri tanpa membuka petunjuk.",
+      "canDoEn": "Complete a 6-turn N5 capstone conversation independently without hints.",
+      "unitId": "R04",
+      "objectiveIds": [
+        "G103",
+        "G109",
+        "G115",
+        "G121",
+        "G127"
+      ],
+      "isCumulative": true,
+      "partnerName": "Sensei (Guru Bahasa)",
+      "partnerRole": "Sopan hangat · です/ます",
+      "partnerRoleEn": "Warm polite teacher · です/ます",
+      "partnerVoiceStyle": "Ramah, natural, kecepatan sedang",
+      "opener": "partner",
+      "openingJa": "N5の勉強、お疲れさまでした！次の休みにどこかへ行きたいですか。今までで一番楽しかった旅行も教えてください。",
+      "openingKana": "N5 の べんきょう、おつかれさま でした！ つぎ の やすみ に どこ か へ いきたい です か。いままで で いちばん たのしかった りょこう も おしえて ください。",
+      "openingTranslation": "Kerja bagus menyelesaikan belajar N5! Liburan berikutnya ingin pergi ke mana? Ceritakan juga perjalanan paling seru sejauh ini ya.",
+      "openingTranslationEn": "Great work on N5! Where do you want to go next holiday? Also tell me about your most fun trip so far.",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sampaikan tempat yang ingin dikunjungi & alasannya (〜たい / から)",
+          "textEn": "Share where you want to go and why (〜たい / から)"
+        },
+        {
+          "id": "m2",
+          "text": "Bandingkan dua pilihan atau sebut yang paling berkesan (一番 / のほうが)",
+          "textEn": "Compare two choices or mention your favorite (一番 / のほうが)"
+        },
+        {
+          "id": "m3",
+          "text": "Sampaikan satu opini atau pengalaman (〜たことがある / と思います)",
+          "textEn": "Share an experience or opinion (〜たことがある / と思います)"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "北海道へ行ってみたいです。海より山のほうが好きだと思います。",
+          "tip": "Cobalah selesaikan tanpa melihat petunjuk untuk menguji kesiapan naik ke Tahap Semi-Terbuka (N4)!",
+          "tipEn": "Try finishing without hints to test readiness for N4 Semi-Open!"
+        }
+      ],
+      "warmupCards": [
+        {
+          "id": "w-r04-1",
+          "prompt": "Katakan: \"Menurut saya musim gugur lebih nyaman daripada musim panas, jadi saya ingin pergi bulan Oktober.\"",
+          "promptEn": "Say: \"I think autumn is more comfortable than summer, so I want to go in October.\"",
+          "patternHint": "夏より秋のほうが涼しいと思いますから、十月に行きたいです。",
+          "answerJa": "夏より秋のほうが涼しいと思うので、十月に行きたいです。",
+          "answerKana": "なつ より あき の ほう が すずしい と おもう ので、じゅうがつ に いきたい です。",
+          "note": "Gabungan perbandingan (より/のほうが), opini (と思う), dan keinginan (行きたい).",
+          "noteEn": "Combines comparison, opinion, and desire smoothly."
+        }
+      ],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    }
+  ],
+  "themes": [
+    {
+      "id": "daily-relations",
+      "title": "Keseharian & Relasi",
+      "titleEn": "Daily Life & Relationships",
+      "description": "Obrolan santai dengan teman, membuat janji, small talk, dan menolak halus.",
+      "descriptionEn": "Casual chats, making plans, small talk, and polite refusals."
+    },
+    {
+      "id": "dining-services",
+      "title": "Kuliner, Belanja & Layanan",
+      "titleEn": "Dining, Shopping & Services",
+      "description": "Meminta rekomendasi, alergi, tukar barang, salon, hingga komplain sopan.",
+      "descriptionEn": "Recommendations, dietary needs, exchanges, services, and polite complaints."
+    },
+    {
+      "id": "travel-unexpected",
+      "title": "Perjalanan, Tinggal & Situasi Tak Terduga",
+      "titleEn": "Travel, Living & Unexpected Situations",
+      "description": "Klinik, kereta telat, barang tertinggal, dan aturan hidup sehari-hari.",
+      "descriptionEn": "Clinic visits, train delays, lost items, and neighborhood rules."
+    },
+    {
+      "id": "stories-habits",
+      "title": "Pengalaman, Cerita & Kebiasaan",
+      "titleEn": "Experiences, Stories & Habits",
+      "description": "Menceritakan liburan, rutinitas, merangkum film/buku, dan perbedaan budaya.",
+      "descriptionEn": "Trip stories, routines, summarizing media without spoilers, and culture comparison."
+    },
+    {
+      "id": "opinions-choices",
+      "title": "Opini, Saran & Pilihan",
+      "titleEn": "Opinions, Advice & Choices",
+      "description": "Memberi saran hadiah, diskusi rencana, cara belajar, dan beda pendapat halus.",
+      "descriptionEn": "Gift advice, trip debates, study methods, and polite disagreement."
+    },
+    {
+      "id": "study-work",
+      "title": "Kampus, Kerja & Formal Dasar",
+      "titleEn": "Campus, Work & Basic Formal",
+      "description": "Lingkungan baru, izin, laporan kendala (Horenso), dan simulasi wawancara.",
+      "descriptionEn": "New workplaces, asking leave, reporting issues (Horenso), and short interviews."
+    }
+  ],
+  "semi": [
+    {
+      "id": "semi-daily-01",
+      "stage": "semi",
+      "level": "N4",
+      "register": "casual",
+      "title": "Cerita Akhir Pekan & Rencana Minggu Depan",
+      "titleEn": "Weekend Recap & Next Week Plans",
+      "titleJa": "週末どうだった？",
+      "summary": "Mengobrol santai dengan teman tentang kejadian akhir pekan dan rencana minggu depan.",
+      "summaryEn": "Chat casually with a friend about your weekend and plans for next week.",
+      "canDo": "Menceritakan kejadian dan rencana dengan alasan secara santai (1–2 kalimat utuh).",
+      "canDoEn": "Share recent events and plans with reasons in casual speech.",
+      "themeId": "daily-relations",
+      "themeTitle": "Keseharian & Relasi",
+      "themeTitleEn": "Daily Life & Relationships",
+      "partnerName": "Haru (Teman)",
+      "partnerRole": "Kasual ramah · Tameguchi",
+      "partnerRoleEn": "Friendly casual · Tameguchi",
+      "partnerVoiceStyle": "Santai, hangat, seperti teman sebaya",
+      "opener": "partner",
+      "openingJa": "おつかれ！この間の週末、何してたの？来週も何か予定ある？",
+      "openingKana": "おつかれ！ このあいだ の しゅうまつ、なに してた の？ らいしゅう も なに か よてい ある？",
+      "openingTranslation": "Capek ya hari ini! Akhir pekan kemarin ngapain aja? Minggu depan ada rencana juga?",
+      "openingTranslationEn": "Good work! What were you up to last weekend? Any plans next week?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Ceritakan kejadian akhir pekan kemarin beserta kesan/alasannya",
+          "textEn": "Share what happened last weekend with impressions"
+        },
+        {
+          "id": "m2",
+          "text": "Sebutkan rencana minggu depan & tanya balik ke Haru",
+          "textEn": "Share next week plans and ask Haru back"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "週末は〜してたよ。来週は〜つもりなんだ。",
+          "tip": "Gunakan 〜つもり untuk rencana yang sudah dipikirkan.",
+          "tipEn": "Use 〜つもり for intended plans."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-daily-02",
+      "stage": "semi",
+      "level": "N4",
+      "register": "casual",
+      "title": "Mengajak Teman Makan & Atur Jadwal",
+      "titleEn": "Inviting a Friend & Coordinating Schedules",
+      "titleJa": "ご飯行かない？",
+      "summary": "Mengajak teman makan bersama lalu menyesuaikan hari, jam, dan tempat saat jadwal sempat bentrok.",
+      "summaryEn": "Invite a friend out to eat and negotiate day, time, and place when schedules clash.",
+      "canDo": "Mengajak teman, menawarkan alternatif waktu, dan menyepakati janji temu.",
+      "canDoEn": "Invite a friend, propose alternate times, and agree on a meetup.",
+      "themeId": "daily-relations",
+      "themeTitle": "Keseharian & Relasi",
+      "themeTitleEn": "Daily Life & Relationships",
+      "partnerName": "Miyu (Teman)",
+      "partnerRole": "Kasual ramah · Tameguchi",
+      "partnerRoleEn": "Friendly casual · Tameguchi",
+      "partnerVoiceStyle": "Ceria, natural",
+      "opener": "partner",
+      "openingJa": "あ、ちょうどよかった！今週どこかで一緒にご飯でも行かない？",
+      "openingKana": "あ、ちょうど よかった！ こんしゅう どこか で いっしょ に ごはん でも いかない？",
+      "openingTranslation": "Wah pas banget! Minggu ini kapan-kapan mau makan bareng nggak?",
+      "openingTranslationEn": "Great timing! Want to grab a meal together sometime this week?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Tanggapi ajakan & sebutkan hari yang bisa/tidak bisa (〜なら大丈夫)",
+          "textEn": "Respond and share when you are free/busy"
+        },
+        {
+          "id": "m2",
+          "text": "Usulkan jenis makanan atau tempat ketemuan",
+          "textEn": "Suggest a food type or meeting place"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "いいね！金曜日はちょっと厳しいけど、土曜日なら空いてるよ。",
+          "tip": "空いてる (あいてる) sangat umum untuk \"waktuku kosong/luang\".",
+          "tipEn": "空いてる is the natural word for being free."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-daily-03",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Small Talk di Komunitas Hobi Baru",
+      "titleEn": "Small Talk at a New Hobby Club",
+      "titleJa": "趣味のサークルで",
+      "summary": "Berkenalan lebih akrab dengan anggota komunitas buku/fotografi dan menjaga alur tanya-jawab alami.",
+      "summaryEn": "Warm up to a new member at a hobby club while keeping natural two-way small talk going.",
+      "canDo": "Mengelaborasi cerita hobi (2–3 kalimat) dan melempar pertanyaan balik agar obrolan mengalir.",
+      "canDoEn": "Elaborate on hobbies in 2–3 sentences and keep two-way conversation flowing.",
+      "themeId": "daily-relations",
+      "themeTitle": "Keseharian & Relasi",
+      "themeTitleEn": "Daily Life & Relationships",
+      "partnerName": "Takumi (Anggota Klub)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Relaxed polite · です/ます",
+      "partnerVoiceStyle": "Ramah, santai, dewasa",
+      "opener": "partner",
+      "openingJa": "はじめまして！今日が初参加ですか？何がきっかけでこのサークルに興味を持ったんですか。",
+      "openingKana": "はじめまして！ きょう が はつさんか です か？ なに が きっかけ で この サークル に きょうみ を もった んです か。",
+      "openingTranslation": "Salam kenal! Hari ini baru pertama kali ikut ya? Awal mulanya kenapa tertarik gabung komunitas ini?",
+      "openingTranslationEn": "Nice to meet you! Is today your first time? What sparked your interest in this club?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan awal mula tertarik dengan hobimu (きっかけ / 〜のが好きで)",
+          "textEn": "Explain how you got into your hobby"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan pengalaman Takumi di komunitas & tanggapi balasannya",
+          "textEn": "Ask about Takumi's experience and react naturally"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "もともとは〜がきっかけで始めました。タクミさんはどれくらい続けてるんですか？",
+          "tip": "Tambahkan 〜んですか untuk pertanyaan yang terdengar tulus ingin tahu.",
+          "tipEn": "〜んですか adds warm curiosity."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-daily-04",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Menolak Ajakan Secara Halus Khas Jepang",
+      "titleEn": "Declining an Invitation Gently (Japanese Style)",
+      "titleJa": "やんわり断る",
+      "summary": "Menolak ajakan acara rekan/kenalan karena sudah ada urusan atau lelah tanpa terdengar ketus.",
+      "summaryEn": "Turn down an acquaintance's invite gently without sounding blunt.",
+      "canDo": "Menolak ajakan dengan gaya halus (せっかくですが / ちょっと…) dan menawarkan kesempatan lain.",
+      "canDoEn": "Decline softly using cushion phrases and propose another time.",
+      "themeId": "daily-relations",
+      "themeTitle": "Keseharian & Relasi",
+      "themeTitleEn": "Daily Life & Relationships",
+      "partnerName": "Shota (Kenalan)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Antusias, ramah",
+      "opener": "partner",
+      "openingJa": "今度の日曜日、みんなでバーベキューするんですけど、よかったら一緒に来ませんか？",
+      "openingKana": "こんど の にちようび、みんな で バーベキュー する んです けど、よかったら いっしょ に きません か？",
+      "openingTranslation": "Hari Minggu nanti kami mau barbekyu bareng-bareng nih, kalau mau ikut yuk?",
+      "openingTranslationEn": "We are having a barbecue this Sunday—would you like to join us?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Apresiasi ajakannya lalu tolak dengan halus (せっかくですが / ちょっと用事があって)",
+          "textEn": "Appreciate the invite and decline softly"
+        },
+        {
+          "id": "m2",
+          "text": "Sampaikan harapan bisa ikut lain kali (また今度ぜひ)",
+          "textEn": "Express interest in joining next time"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "誘ってくれてありがとうございます！せっかくなんですが、日曜日はちょっと先約があって…",
+          "tip": "Di Jepang, biarkan akhir kalimat sedikit menggantung (〜て…) agar penolakan terasa lembut.",
+          "tipEn": "Leaving the reason trailing off softly feels natural in Japanese."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-dining-01",
+      "stage": "semi",
+      "level": "N4",
+      "register": "polite",
+      "title": "Minta Rekomendasi Menu & Jelaskan Pantangan",
+      "titleEn": "Asking Menu Recommendations & Dietary Needs",
+      "titleJa": "おすすめとアレルギー",
+      "summary": "Menanyakan menu andalan restoran sekaligus menyampaikan bahan makanan yang tidak bisa dimakan.",
+      "summaryEn": "Ask for the chef's recommendation while clearly explaining foods you cannot eat.",
+      "canDo": "Menjelaskan pantangan/alergi (〜が食べられない) dan memastikan isi menu sebelum memesan.",
+      "canDoEn": "Explain dietary restrictions and confirm ingredients before ordering.",
+      "themeId": "dining-services",
+      "themeTitle": "Kuliner, Belanja & Layanan",
+      "themeTitleEn": "Dining, Shopping & Services",
+      "partnerName": "Staf Restoran",
+      "partnerRole": "Sopan pelayanan · です/ます",
+      "partnerRoleEn": "Polite waiter · です/ます",
+      "partnerVoiceStyle": "Ramah, profesional",
+      "opener": "partner",
+      "openingJa": "いらっしゃいませ！メニューでお悩みのことがあれば、いつでも聞いてくださいね。",
+      "openingKana": "いらっしゃいませ！ メニュー で おなやみ の こと が あれば、いつでも きいて ください ね。",
+      "openingTranslation": "Selamat datang! Kalau bingung dengan menunya, silakan tanya kapan saja ya.",
+      "openingTranslationEn": "Welcome! Feel free to ask if you need help with the menu.",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sampaikan bahan yang tidak bisa kamu makan (〜が食べられません / 抜いてもらえますか)",
+          "textEn": "State an ingredient you cannot eat"
+        },
+        {
+          "id": "m2",
+          "text": "Minta rekomendasi menu yang aman lalu pesan",
+          "textEn": "Ask for a safe recommendation and order"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "すみません、私は豚肉が食べられないんですが、おすすめのメニューはありますか。",
+          "tip": "「〜抜きでお願いします」 artinya \"tolong tanpa ...\".",
+          "tipEn": "「〜抜きでお願いします」 means \"without ..., please\"."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-dining-02",
+      "stage": "semi",
+      "level": "N4",
+      "register": "polite",
+      "title": "Menanyakan Ukuran Lain atau Tukar Barang",
+      "titleEn": "Asking for Another Size or Exchanging an Item",
+      "titleJa": "サイズ交換",
+      "summary": "Meminta mencoba ukuran/warna lain atau menukar baju yang ternyata kekecilan dengan struk belanja.",
+      "summaryEn": "Ask to try another size or exchange an item that did not fit with your receipt.",
+      "canDo": "Menjelaskan masalah ukuran (ちょっと小さい) dan meminta penukaran barang secara sopan.",
+      "canDoEn": "Explain a sizing issue and politely request an exchange.",
+      "themeId": "dining-services",
+      "themeTitle": "Kuliner, Belanja & Layanan",
+      "themeTitleEn": "Dining, Shopping & Services",
+      "partnerName": "Staf Toko Pakaian",
+      "partnerRole": "Sopan pelayanan · です/ます",
+      "partnerRoleEn": "Polite retail clerk · です/ます",
+      "partnerVoiceStyle": "Sopan, ceria, membantu",
+      "opener": "partner",
+      "openingJa": "いらっしゃいませ！今日はどのようなご用件でしょうか。",
+      "openingKana": "いらっしゃいませ！ きょう は どの よう な ごようけん でしょう か。",
+      "openingTranslation": "Selamat datang! Ada keperluan apa hari ini?",
+      "openingTranslationEn": "Welcome! How can I assist you today?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan bahwa barang yang dibeli terlalu kecil/besar dan ingin tukar ukuran",
+          "textEn": "Explain the item does not fit and ask to exchange sizes"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan apakah boleh dicoba atau apakah ada warna lain",
+          "textEn": "Ask to try it on or check another color"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "昨日買ったんですが、ちょっと小さかったので、Mサイズに交換できますか。",
+          "tip": "Gunakan 〜ので untuk menjelaskan alasan secara sopan.",
+          "tipEn": "Use 〜ので for a polite explanation."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-dining-03",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Menjelaskan Keinginan Potong Rambut di Salon",
+      "titleEn": "Explaining a Haircut Request at a Salon",
+      "titleJa": "美容院で注文する",
+      "summary": "Menjelaskan panjang potongan, poni, dan gaya rambut yang diinginkan agar tidak salah potong.",
+      "summaryEn": "Describe desired hair length, bangs, and styling preferences clearly at a salon.",
+      "canDo": "Mendeskripsikan detail preferensi layanan (何センチぐらい / あまり〜しないで).",
+      "canDoEn": "Describe specific service preferences and constraints clearly.",
+      "themeId": "dining-services",
+      "themeTitle": "Kuliner, Belanja & Layanan",
+      "themeTitleEn": "Dining, Shopping & Services",
+      "partnerName": "Penata Rambut (Kana)",
+      "partnerRole": "Sopan akrab · です/ます",
+      "partnerRoleEn": "Friendly polite stylist · です/ます",
+      "partnerVoiceStyle": "Ramah, santai, penuh perhatian",
+      "opener": "partner",
+      "openingJa": "今日はどんな感じにしましょうか？長さとか、気になる部分はありますか。",
+      "openingKana": "きょう は どんな かんじ に しましょう か？ ながさ とか、き に なる ぶぶん は あります か。",
+      "openingTranslation": "Hari ini mau dibuat seperti apa? Ada keinginan soal panjangnya atau bagian tertentu?",
+      "openingTranslationEn": "How would you like your hair today? Any thoughts on length or areas of concern?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan berapa cm mau dipotong & gaya yang diinginkan (〜ぐらい切って)",
+          "textEn": "Describe how much to cut and the desired style"
+        },
+        {
+          "id": "m2",
+          "text": "Sampaikan satu hal yang TIDAK diinginkan (前髪はあまり短くしないで…)",
+          "textEn": "Specify one thing to avoid"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "全体的に3センチぐらい切ってほしいです。前髪はあまり短くしないでください。",
+          "tip": "〜てほしいです (\"saya ingin Anda melakukan...\") sangat pas di salon.",
+          "tipEn": "〜てほしいです works great for stylist requests."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-dining-04",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Menyampaikan Keluhan Ringan Secara Sopan",
+      "titleEn": "Making a Polite Complaint (Wrong Order / Room Issue)",
+      "titleJa": "丁寧に伝える",
+      "summary": "Menyampaikan bahwa pesanan datang keliru atau fasilitas kamar hotel bermasalah tanpa terdengar marah.",
+      "summaryEn": "Point out a wrong order or hotel room issue calmly and politely.",
+      "canDo": "Menyampaikan masalah layanan dengan pembuka sopan (すみません、ちょっと…) dan meminta solusi.",
+      "canDoEn": "Report a service issue calmly and ask for a fix.",
+      "themeId": "dining-services",
+      "themeTitle": "Kuliner, Belanja & Layanan",
+      "themeTitleEn": "Dining, Shopping & Services",
+      "partnerName": "Resepsionis Hotel",
+      "partnerRole": "Sopan formal · Keigo ringan",
+      "partnerRoleEn": "Polite hotel front desk",
+      "partnerVoiceStyle": "Tenang, sopan, responsif",
+      "opener": "partner",
+      "openingJa": "はい、フロントでございます。どうなさいましたか。",
+      "openingKana": "はい、フロント で ございます。どう なさいました か。",
+      "openingTranslation": "Halo, resepsionis di sini. Ada yang bisa kami bantu?",
+      "openingTranslationEn": "Front desk speaking. How may I help you?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan masalahnya secara jelas (misal AC tidak menyala / handuk kurang)",
+          "textEn": "Clearly explain the issue (e.g. AC not working / missing towel)"
+        },
+        {
+          "id": "m2",
+          "text": "Minta bantuan pengecekan atau penggantian dengan sopan (〜てもらえますか)",
+          "textEn": "Politely ask them to check or replace it"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "すみません、305号室なんですが、エアコンがつかないみたいで…見てもらえますか。",
+          "tip": "Tambahkan 〜みたいで (\"sepertinya...\") agar nada komplain tetap tenang dan sopan.",
+          "tipEn": "〜みたいで softens a complaint politely."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-travel-01",
+      "stage": "semi",
+      "level": "N4",
+      "register": "polite",
+      "title": "Konsultasi Gejala & Membeli Obat di Apotek",
+      "titleEn": "Describing Symptoms at a Pharmacy",
+      "titleJa": "薬局で相談する",
+      "summary": "Menjelaskan gejala masuk angin/alergi secara lebih rinci dan menanyakan aturan minum obat.",
+      "summaryEn": "Explain cold or allergy symptoms in detail and ask dosage instructions at a pharmacy.",
+      "canDo": "Menjelaskan beberapa gejala sekaligus dan memastikan cara pemakaian obat (食後 / 眠くなる).",
+      "canDoEn": "Describe multiple symptoms and confirm medication usage.",
+      "themeId": "travel-unexpected",
+      "themeTitle": "Perjalanan, Tinggal & Situasi Tak Terduga",
+      "themeTitleEn": "Travel, Living & Unexpected Situations",
+      "partnerName": "Apoteker (Suzuki)",
+      "partnerRole": "Sopan hangat · です/ます",
+      "partnerRoleEn": "Polite pharmacist · です/ます",
+      "partnerVoiceStyle": "Tenang, jelas, ramah",
+      "opener": "partner",
+      "openingJa": "いらっしゃいませ。お薬をお探しですか？どのような症状がありますか。",
+      "openingKana": "いらっしゃいませ。おくすり を おさがし です か？ どの よう な しょうじょう が あります か。",
+      "openingTranslation": "Selamat datang. Sedang mencari obat? Gejalanya seperti apa?",
+      "openingTranslationEn": "Welcome. Looking for medicine? What symptoms do you have?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan minimal 2 gejala & sejak kapan muncul",
+          "textEn": "Explain at least 2 symptoms and when they began"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan cara minum obat atau efek samping (misal bikin mengantuk)",
+          "textEn": "Ask dosage or side effects (e.g. drowsiness)"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "鼻水が出て、のども少し痛いんです。眠くならない薬はありますか。",
+          "tip": "Untuk keluhan, akhiran 〜んです menjelaskan situasi secara alami.",
+          "tipEn": "Ending with 〜んです naturally frames a problem."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-travel-02",
+      "stage": "semi",
+      "level": "N4",
+      "register": "polite",
+      "title": "Kereta Terlambat — Mengabari & Atur Ulang Janji",
+      "titleEn": "Train Delay — Notifying & Rescheduling",
+      "titleJa": "電車が遅れています",
+      "summary": "Menghubungi kenalan/rekan karena kereta tertahan, memperkirakan jam tiba, dan meminta maaf.",
+      "summaryEn": "Call someone about a train delay, estimate your arrival time, and apologize.",
+      "canDo": "Menjelaskan kendala perjalanan secara cepat dan mengusulkan solusi jam temu baru.",
+      "canDoEn": "Report a travel delay promptly and propose an updated meetup time.",
+      "themeId": "travel-unexpected",
+      "themeTitle": "Perjalanan, Tinggal & Situasi Tak Terduga",
+      "themeTitleEn": "Travel, Living & Unexpected Situations",
+      "partnerName": "Aya (Rekan Janji)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Ramah, pengertian",
+      "opener": "partner",
+      "openingJa": "もしもし！今、駅の改札の近くに着いたよ。今どのへん？",
+      "openingKana": "もしもし！ いま、えき の かいさつ の ちかく に ついた よ。いま どのへん？",
+      "openingTranslation": "Halo! Aku baru sampai dekat gerbang tiket stasiun nih. Kamu di mana sekarang?",
+      "openingTranslationEn": "Hello! I just got near the station ticket gate. Where are you?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Minta maaf dan jelaskan kereta terlambat (電車が遅れていて…)",
+          "textEn": "Apologize and explain the train is delayed"
+        },
+        {
+          "id": "m2",
+          "text": "Sampaikan perkiraan keterlambatan & minta tunggu di tempat nyaman",
+          "textEn": "Give an ETA and suggest waiting comfortably"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "ごめんなさい！電車が止まっていて、15分ぐらい遅れそうです。",
+          "tip": "〜そうです (\"kelihatannya akan...\") pas untuk perkiraan keterlambatan.",
+          "tipEn": "〜そうです expresses an estimate naturally."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-travel-03",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Melaporkan Barang Tertinggal di Stasiun",
+      "titleEn": "Reporting a Lost Item at a Station",
+      "titleJa": "忘れ物を探す",
+      "summary": "Melapor ke petugas stasiun tentang tas/payung/dompet yang tertinggal lengkap dengan ciri-ciri dan lokasi terakhir.",
+      "summaryEn": "Report a lost item to station staff with appearance details and where you last saw it.",
+      "canDo": "Mendeskripsikan ciri benda (warna, isi, bentuk) dan kronologi kejadian secara runtut.",
+      "canDoEn": "Describe an object's features and recount where it was lost.",
+      "themeId": "travel-unexpected",
+      "themeTitle": "Perjalanan, Tinggal & Situasi Tak Terduga",
+      "themeTitleEn": "Travel, Living & Unexpected Situations",
+      "partnerName": "Petugas Stasiun",
+      "partnerRole": "Sopan formal · です/ます",
+      "partnerRoleEn": "Polite station officer",
+      "partnerVoiceStyle": "Sigap, jelas, profesional",
+      "opener": "partner",
+      "openingJa": "はい、お忘れ物センターです。どちらの電車に、何を忘れられましたか。",
+      "openingKana": "はい、おわすれもの センター です。どちら の でんしゃ に、なに を わすれられました か。",
+      "openingTranslation": "Halo, pusat barang tertinggal. Tertinggal apa dan di kereta mana?",
+      "openingTranslationEn": "Lost and found center. Which train and what did you leave behind?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan benda apa yang tertinggal, di mana, dan jam berapa",
+          "textEn": "State what was lost, where, and roughly when"
+        },
+        {
+          "id": "m2",
+          "text": "Deskripsikan ciri-ciri fisik atau isi benda tersebut",
+          "textEn": "Describe physical traits or contents of the item"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "さっき山手線に黒いリュックを忘れてしまって…中にノートが入っています。",
+          "tip": "〜てしまって mengekspresikan penyesalan/ketidaksengajaan.",
+          "tipEn": "〜てしまって conveys unintended regret."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-travel-04",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Bertanya Aturan Tinggal & Paket ke Tetangga/Pengelola",
+      "titleEn": "Asking About Trash Rules & Deliveries",
+      "titleJa": "ごみの出し方と宅配",
+      "summary": "Menanyakan aturan pemilahan sampah atau penerimaan paket di apartemen baru di Jepang.",
+      "summaryEn": "Ask about trash sorting days or parcel delivery lockers at a new apartment in Japan.",
+      "canDo": "Menanyakan aturan lokal dan mengonfirmasi pemahaman ulang agar tidak keliru.",
+      "canDoEn": "Ask local rules and paraphrase back to confirm understanding.",
+      "themeId": "travel-unexpected",
+      "themeTitle": "Perjalanan, Tinggal & Situasi Tak Terduga",
+      "themeTitleEn": "Travel, Living & Unexpected Situations",
+      "partnerName": "Pak Watanabe (Pengelola)",
+      "partnerRole": "Sopan ramah · です/ます",
+      "partnerRoleEn": "Kind polite manager",
+      "partnerVoiceStyle": "Ramah, sedikit lebih tua, jelas",
+      "opener": "partner",
+      "openingJa": "こんにちは！引っ越し、お疲れさまでした。生活のことで分からないことはありますか。",
+      "openingKana": "こんにちは！ ひっこし、おつかれさま でした。せいかつ の こと で わからない こと は あります か。",
+      "openingTranslation": "Halo! Selamat sudah selesai pindahan ya. Ada hal tentang aturan tinggal yang belum jelas?",
+      "openingTranslationEn": "Hello! Good work moving in. Anything unclear about daily building rules?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Tanyakan aturan buang sampah (燃えるごみ) atau pengambilan paket",
+          "textEn": "Ask about burnable trash days or parcel pickup"
+        },
+        {
+          "id": "m2",
+          "text": "Konfirmasi ulang aturan dengan kalimatmu sendiri (〜ということですね)",
+          "textEn": "Confirm the rule back in your own words"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "燃えるごみは何曜日の朝までに出せばいいですか。",
+          "tip": "〜ばいいですか berarti \"sebaiknya saya melakukan apa?\".",
+          "tipEn": "〜ばいいですか asks \"what should I do?\"."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-stories-01",
+      "stage": "semi",
+      "level": "N4",
+      "register": "casual",
+      "title": "Menceritakan Perjalanan Paling Berkesan",
+      "titleEn": "Sharing Your Most Memorable Trip",
+      "titleJa": "一番印象に残った旅行",
+      "summary": "Menceritakan destinasi liburan paling berkesan secara kronologis beserta hal paling menariknya.",
+      "summaryEn": "Recount a memorable trip chronologically with highlights and impressions.",
+      "canDo": "Menceritakan rangkaian pengalaman pribadi menggunakan kata penghubung (まず / それから / 特に).",
+      "canDoEn": "Tell a connected personal travel story with transition words.",
+      "themeId": "stories-habits",
+      "themeTitle": "Pengalaman, Cerita & Kebiasaan",
+      "themeTitleEn": "Experiences, Stories & Habits",
+      "partnerName": "Kaito (Teman)",
+      "partnerRole": "Kasual ramah · Tameguchi",
+      "partnerRoleEn": "Friendly casual · Tameguchi",
+      "partnerVoiceStyle": "Antusias, penasaran",
+      "opener": "partner",
+      "openingJa": "今まで行った旅行の中で、一番よかった場所ってどこ？どんな感じだった？",
+      "openingKana": "いままで いった りょこう の なか で、いちばん よかった ばしょ って どこ？ どんな かんじ だった？",
+      "openingTranslation": "Dari semua perjalananmu sejauh ini, tempat paling oke di mana? Suasananya gimana?",
+      "openingTranslationEn": "Out of all your trips so far, what was the best place? What was it like?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan tempat & cerita singkat apa yang kamu lakukan di sana",
+          "textEn": "Name the place and briefly recount what you did"
+        },
+        {
+          "id": "m2",
+          "text": "Jelaskan satu momen atau makanan yang paling berkesan (特に〜)",
+          "textEn": "Highlight one standout moment or food"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "一番よかったのは〜かな。特に〜がすごく印象に残ってるよ。",
+          "tip": "Gunakan 特に (\"terutama\") untuk menyorot poin utama ceritamu.",
+          "tipEn": "Use 特に to spotlight your favorite detail."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-stories-02",
+      "stage": "semi",
+      "level": "N4",
+      "register": "polite",
+      "title": "Menceritakan Rutinitas & Tantangan Belajar/Kerja",
+      "titleEn": "Sharing Study/Work Routines & Challenges",
+      "titleJa": "最近の生活と大変なこと",
+      "summary": "Menceritakan kesibukan harian akhir-akhir ini, bagian yang sulit, dan cara mengatasinya.",
+      "summaryEn": "Talk about your recent daily routine, what has been tough, and how you cope.",
+      "canDo": "Menjelaskan kebiasaan serta penyebab kesulitan menggunakan 〜のに / 〜のが大変です.",
+      "canDoEn": "Describe routines and explain difficulties clearly.",
+      "themeId": "stories-habits",
+      "themeTitle": "Pengalaman, Cerita & Kebiasaan",
+      "themeTitleEn": "Experiences, Stories & Habits",
+      "partnerName": "Mei (Teman Belajar)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Empatik, suportif",
+      "opener": "partner",
+      "openingJa": "最近、仕事や勉強はどうですか？何か大変なこととかありますか。",
+      "openingKana": "さいきん、しごと や べんきょう は どう です か？ なに か たいへん な こと とか あります か。",
+      "openingTranslation": "Akhir-akhir ini kerja atau belajar gimana? Ada hal yang lagi terasa berat?",
+      "openingTranslationEn": "How have work or studies been lately? Anything particularly challenging?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Ceritakan satu tantangan nyata yang sedang kamu hadapi",
+          "textEn": "Share one real challenge you are facing"
+        },
+        {
+          "id": "m2",
+          "text": "Ceritakan cara kamu mengatasinya atau minta pendapat Mei",
+          "textEn": "Explain how you handle it or ask Mei's view"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "話す練習をする時間を作るのが大変です。でも毎日10分だけ続けています。",
+          "tip": "[Kata kerja kamus] のが大変です = \"melakukan ... itu berat\".",
+          "tipEn": "Plain verb + のが大変です means \"doing ... is tough\"."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-stories-03",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "casual",
+      "title": "Merangkum Film, Anime, atau Buku Tanpa Spoiler",
+      "titleEn": "Summarizing a Movie, Anime, or Book Spoiler-Free",
+      "titleJa": "おすすめの作品を紹介する",
+      "summary": "Merekomendasikan karya favorit ke teman dengan merangkum premis dan daya tariknya tanpa membocorkan akhir cerita.",
+      "summaryEn": "Recommend a favorite movie, anime, or book by summarizing its premise without spoilers.",
+      "canDo": "Merangkum garis besar cerita (〜という話で) dan menjelaskan kenapa layak ditonton/dibaca.",
+      "canDoEn": "Summarize a story premise and explain why it is worth watching/reading.",
+      "themeId": "stories-habits",
+      "themeTitle": "Pengalaman, Cerita & Kebiasaan",
+      "themeTitleEn": "Experiences, Stories & Habits",
+      "partnerName": "Kenji (Teman Baca)",
+      "partnerRole": "Kasual ramah · Tameguchi",
+      "partnerRoleEn": "Friendly casual · Tameguchi",
+      "partnerVoiceStyle": "Santai, antusias",
+      "opener": "partner",
+      "openingJa": "最近ハマってる映画とか本ってある？ネタバレなしでどんな話か教えてよ！",
+      "openingKana": "さいきん ハマってる えいが とか ほん って ある？ ネタバレ なし で どんな はなし か おしえて よ！",
+      "openingTranslation": "Lagi suka banget film atau buku apa akhir-akhir ini? Ceritain dong soal apa tanpa spoiler!",
+      "openingTranslationEn": "Any movie or book you are hooked on lately? Tell me what it is about without spoilers!",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Jelaskan premis cerita secara ringkas (〜についての話で / 主人公が〜)",
+          "textEn": "Summarize the premise briefly"
+        },
+        {
+          "id": "m2",
+          "text": "Jelaskan alasan kamu merekomendasikannya",
+          "textEn": "Explain why you recommend it"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "主人公が〜する話なんだけど、キャラクターの成長がすごく面白いんだよね。",
+          "tip": "Akhiran 〜んだよね cocok saat bercerita penuh antusias ke teman.",
+          "tipEn": "〜んだよね conveys shared enthusiasm."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-stories-04",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Membandingkan Budaya Indonesia & Jepang",
+      "titleEn": "Comparing Indonesian & Japanese Habits",
+      "titleJa": "文化の違いと発見",
+      "summary": "Membahas perbedaan kebiasaan sehari-hari (makanan, salam, waktu, transportasi) dan hal yang bikin terkesan.",
+      "summaryEn": "Discuss everyday cultural differences and surprising discoveries between Indonesia and Japan.",
+      "canDo": "Membandingkan dua kebiasaan (〜に比べて / 〜と違って) dan menyampaikan kesan secara objektif.",
+      "canDoEn": "Compare cultural habits thoughtfully using comparison expressions.",
+      "themeId": "stories-habits",
+      "themeTitle": "Pengalaman, Cerita & Kebiasaan",
+      "themeTitleEn": "Experiences, Stories & Habits",
+      "partnerName": "Naoko (Teman Pertukaran Bahasa)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Penasaran, hangat",
+      "opener": "partner",
+      "openingJa": "インドネシアと日本の生活で、一番違うなと思ったことって何ですか？",
+      "openingKana": "インドネシア と にほん の せいかつ で、いちばん ちがう な と おもった こと って なん です か？",
+      "openingTranslation": "Antara keseharian di Indonesia dan Jepang, hal apa yang menurutmu paling terasa beda?",
+      "openingTranslationEn": "Between daily life in Indonesia and Japan, what felt like the biggest difference to you?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan satu perbedaan nyata dengan contoh konkret",
+          "textEn": "Give one concrete cultural difference with an example"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan pandangan Naoko tentang kebiasaan di Indonesia",
+          "textEn": "Ask Naoko's impression about Indonesian customs"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "インドネシアに比べて、日本は〜と思います。最初はちょっと驚きました。",
+          "tip": "〜に比べて (\"dibandingkan dengan...\") sangat berguna di level N4–N3.",
+          "tipEn": "〜に比べて means \"compared to...\"."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-opinions-01",
+      "stage": "semi",
+      "level": "N4",
+      "register": "casual",
+      "title": "Meminta & Memberi Saran Hadiah untuk Teman",
+      "titleEn": "Giving Advice on a Gift for a Friend",
+      "titleJa": "プレゼント相談",
+      "summary": "Membantu teman memilih kado ulang tahun dan menyarankan opsi dengan 〜たほうがいい atau 〜はどう？.",
+      "summaryEn": "Help a friend pick a birthday gift using 〜たほうがいい or 〜はどう？.",
+      "canDo": "Memberi saran beserta alasannya dengan cara yang ramah dan mempertimbangkan selera orang lain.",
+      "canDoEn": "Offer thoughtful advice with reasons.",
+      "themeId": "opinions-choices",
+      "themeTitle": "Opini, Saran & Pilihan",
+      "themeTitleEn": "Opinions, Advice & Choices",
+      "partnerName": "Yuma (Teman)",
+      "partnerRole": "Kasual ramah · Tameguchi",
+      "partnerRoleEn": "Friendly casual · Tameguchi",
+      "partnerVoiceStyle": "Santai, agak bingung memilih",
+      "opener": "partner",
+      "openingJa": "来週、友達の誕生日なんだけど、何あげたらいいか迷っててさ。コーヒー好きな人なんだけど、何かいい案ある？",
+      "openingKana": "らいしゅう、ともだち の たんじょうび なんだけど、なに あげたら いい か まよってて さ。コーヒー ずき な ひと なんだけど、なに か いい あん ある？",
+      "openingTranslation": "Minggu depan temanku ulang tahun, aku bingung mau kasih apa. Dia suka kopi sih, ada ide bagus?",
+      "openingTranslationEn": "My friend's birthday is next week and I am torn on a gift. They love coffee—any ideas?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Berikan 1–2 ide hadiah beserta alasannya (〜はどう？ / 〜がいいんじゃない？)",
+          "textEn": "Suggest 1–2 gift ideas with reasons"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan kisaran anggaran atau preferensi tambahan",
+          "textEn": "Ask about budget or extra preferences"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "おしゃれなマグカップとかどう？毎日使えるし、喜ばれると思うよ。",
+          "tip": "〜し (\"lagipula...\") enak dipakai untuk menyusun alasan kasual.",
+          "tipEn": "〜し smoothly adds reasons in casual talk."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-opinions-02",
+      "stage": "semi",
+      "level": "N4",
+      "register": "casual",
+      "title": "Berdiskusi Memilih Destinasi Liburan Bersama",
+      "titleEn": "Debating a Group Trip Destination",
+      "titleJa": "どこへ旅行しようか",
+      "summary": "Membandingkan dua destinasi (kota vs alam) bersama teman dengan menimbang waktu, biaya, dan minat.",
+      "summaryEn": "Compare two destinations (city vs nature) with a friend considering time, budget, and interests.",
+      "canDo": "Membandingkan kelebihan & kekurangan dua pilihan hingga menemukan titik tengah.",
+      "canDoEn": "Weigh pros and cons of two options to reach a compromise.",
+      "themeId": "opinions-choices",
+      "themeTitle": "Opini, Saran & Pilihan",
+      "themeTitleEn": "Opinions, Advice & Choices",
+      "partnerName": "Rina (Teman)",
+      "partnerRole": "Kasual ramah · Tameguchi",
+      "partnerRoleEn": "Friendly casual · Tameguchi",
+      "partnerVoiceStyle": "Antusias, ekspresif",
+      "opener": "partner",
+      "openingJa": "次の連休、海に行くか山に行くか迷わない？どっちがいいと思う？",
+      "openingKana": "つぎ の れんきゅう、うみ に いく か やま に いく か まよわない？ どっち が いい と おもう？",
+      "openingTranslation": "Libur panjang nanti bingung nggak antara ke pantai atau ke gunung? Menurutmu bagusan mana?",
+      "openingTranslationEn": "For the long weekend, beach or mountains? Which do you think is better?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sebutkan pilihanmu disertai kelebihan dan kekurangannya",
+          "textEn": "State your preference with pros and cons"
+        },
+        {
+          "id": "m2",
+          "text": "Tanggapi pendapat Rina dan cari kesepakatan",
+          "textEn": "Respond to Rina and reach a shared plan"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "海もいいけど、今の季節なら山のほうが涼しくて過ごしやすいかも。",
+          "tip": "〜かも (\"mungkin...\") menjaga nada diskusi tetap terbuka.",
+          "tipEn": "〜かも keeps opinions soft and open."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-opinions-03",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "polite",
+      "title": "Membahas Cara Belajar Bahasa yang Paling Efektif",
+      "titleEn": "Discussing Effective Language Learning Methods",
+      "titleJa": "語学の上達法",
+      "summary": "Berbagi pendapat apakah lebih efektif belajar lewat buku teks, membaca novel, atau langsung praktik bicara.",
+      "summaryEn": "Share views on whether textbooks, reading novels, or speaking practice works best.",
+      "canDo": "Menyampaikan opini terstruktur (pendapat utama + alasan + contoh pengalaman sendiri).",
+      "canDoEn": "Present a structured opinion with reasons and personal examples.",
+      "themeId": "opinions-choices",
+      "themeTitle": "Opini, Saran & Pilihan",
+      "themeTitleEn": "Opinions, Advice & Choices",
+      "partnerName": "Daichi (Teman Diskusi)",
+      "partnerRole": "Sopan santai · です/ます",
+      "partnerRoleEn": "Friendly polite · です/ます",
+      "partnerVoiceStyle": "Reflektif, ramah",
+      "opener": "partner",
+      "openingJa": "外国語が話せるようになるには、やっぱり文法をしっかり学ぶのが大事ですかね、それともたくさん話すことでしょうか。",
+      "openingKana": "がいこくご が はなせる よう に なる に は、やっぱり ぶんぽう を しっかり まなぶ の が だいじ です かね、それとも たくさん はなす こと でしょう か。",
+      "openingTranslation": "Supaya bisa lancar bicara bahasa asing, memangnya lebih penting kuasai grammar dulu atau langsung banyak bicara ya?",
+      "openingTranslationEn": "To become fluent in a foreign language, is solid grammar more important, or just speaking a lot?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sampaikan pendapatmu beserta alasannya (〜と思います / 両方大事で…)",
+          "textEn": "Share your opinion and reasoning"
+        },
+        {
+          "id": "m2",
+          "text": "Berikan 1 contoh dari pengalaman belajarmu sendiri",
+          "textEn": "Support it with an example from your own learning"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "どちらも大事だと思いますが、私の場合、本を読んでから話す練習をするのが一番効果的でした。",
+          "tip": "Gunakan 私の場合 (\"dalam kasus saya\") untuk memberi contoh personal.",
+          "tipEn": "私の場合 introduces a personal example smoothly."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-opinions-04",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "casual",
+      "title": "Berbeda Pendapat Secara Halus",
+      "titleEn": "Disagreeing Politely in Casual Discussion",
+      "titleJa": "違う意見を伝える",
+      "summary": "Menanggapi pendapat teman tentang kerja dari rumah vs kantor dengan mengakui poinnya sebelum memberi pandangan berbeda.",
+      "summaryEn": "Respond to a friend's view on remote work vs office by acknowledging their point before differing.",
+      "canDo": "Menyatakan ketidaksetujuan secara halus (たしかに〜けど、でも〜) tanpa mematahkan obrolan.",
+      "canDoEn": "Disagree gently using acknowledgment-then-contrast framing.",
+      "themeId": "opinions-choices",
+      "themeTitle": "Opini, Saran & Pilihan",
+      "themeTitleEn": "Opinions, Advice & Choices",
+      "partnerName": "Tsubasa (Teman)",
+      "partnerRole": "Kasual ramah · Tameguchi",
+      "partnerRoleEn": "Friendly casual · Tameguchi",
+      "partnerVoiceStyle": "Santai, suka berdiskusi",
+      "opener": "partner",
+      "openingJa": "俺はさ、仕事って絶対リモートワークのほうがいいと思うんだよね。通勤時間ないし。どう思う？",
+      "openingKana": "おれ は さ、しごと って ぜったい リモートワーク の ほう が いい と おもう んだよね。つうきん じかん ない し。どう おもう？",
+      "openingTranslation": "Menurutku sih kerja tuh pasti enakan remote work ya, nggak perlu waktu komuter. Menurutmu gimana?",
+      "openingTranslationEn": "I definitely think remote work is better—no commute time. What do you think?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Akui sisi benarnya dulu (たしかにそうだよね / わかるけど)",
+          "textEn": "Acknowledge Tsubasa's point first"
+        },
+        {
+          "id": "m2",
+          "text": "Sampaikan sudut pandang berbeda atau kondisi tertentu (ただ、〜こともあるよね)",
+          "textEn": "Offer a contrasting angle or nuance"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "たしかに通勤がないのはすごく楽だよね。ただ、直接話したほうが早いときもあるかなと思う。",
+          "tip": "Pola 「たしかに〜。ただ、〜」 adalah kunci berbeda pendapat dengan elegan di Jepang.",
+          "tipEn": "「たしかに〜。ただ、〜」 is the gold standard for polite disagreement."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-work-01",
+      "stage": "semi",
+      "level": "N4",
+      "register": "polite",
+      "title": "Hari Pertama Kerja Paruh Waktu (Baito)",
+      "titleEn": "First Day at a Part-Time Job",
+      "titleJa": "アルバイト初日",
+      "summary": "Memperkenalkan diri ke manajer/rekan kerja baru dan menanyakan tugas serta aturan dasar.",
+      "summaryEn": "Introduce yourself to a new manager and ask about basic duties and rules.",
+      "canDo": "Menyapa lingkungan kerja baru dengan sopan dan menanyakan hal yang perlu dilakukan.",
+      "canDoEn": "Greet a new workplace politely and ask clarifying questions about duties.",
+      "themeId": "study-work",
+      "themeTitle": "Kampus, Kerja & Formal Dasar",
+      "themeTitleEn": "Campus, Work & Basic Formal",
+      "partnerName": "Manajer Toko (Nakamura)",
+      "partnerRole": "Sopan kerja · です/ます",
+      "partnerRoleEn": "Polite store manager",
+      "partnerVoiceStyle": "Ramah, tegas, suportif",
+      "opener": "partner",
+      "openingJa": "今日からよろしくね！最初は緊張すると思うけど、分からないことがあったら何でも聞いてください。",
+      "openingKana": "きょう から よろしく ね！ さいしょ は きんちょう する と おもう けど、わからない こと が あったら なんでも きいて ください。",
+      "openingTranslation": "Mulai hari ini mohon kerja samanya ya! Awalnya pasti gugup, tapi kalau ada yang tidak tahu langsung tanya saja ya.",
+      "openingTranslationEn": "Glad to have you starting today! It is normal to be nervous—ask anything you are unsure about.",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sampaikan salam kerja sama dengan sopan (今日からよろしくお願いします)",
+          "textEn": "Give a polite workplace greeting"
+        },
+        {
+          "id": "m2",
+          "text": "Tanyakan tugas pertama atau aturan jam istirahat/seragam",
+          "textEn": "Ask about your first task or basic shift rules"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "今日からよろしくお願いします！まず何から始めればいいでしょうか。",
+          "tip": "〜でしょうか terdengar lebih sopan daripada 〜ですか di tempat kerja.",
+          "tipEn": "〜でしょうか sounds more polished at work."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-work-02",
+      "stage": "semi",
+      "level": "N4",
+      "register": "polite",
+      "title": "Meminta Izin Libur / Pulang Lebih Awal",
+      "titleEn": "Asking for Leave or Leaving Early",
+      "titleJa": "お休みの相談",
+      "summary": "Meminta izin tidak masuk kelas/shift atau pulang lebih awal karena keperluan penting secara sopan.",
+      "summaryEn": "Politely ask a teacher or manager for time off or permission to leave early.",
+      "canDo": "Meminta izin formal dengan alasan jelas dan memastikan tidak merepotkan tim.",
+      "canDoEn": "Request leave politely with a clear reason and responsible follow-up.",
+      "themeId": "study-work",
+      "themeTitle": "Kampus, Kerja & Formal Dasar",
+      "themeTitleEn": "Campus, Work & Basic Formal",
+      "partnerName": "Atasan / Guru (Sasaki)",
+      "partnerRole": "Sopan kerja · です/ます",
+      "partnerRoleEn": "Polite supervisor / teacher",
+      "partnerVoiceStyle": "Tenang, profesional",
+      "opener": "partner",
+      "openingJa": "お疲れさまです。何か相談がありますか？",
+      "openingKana": "おつかれさま です。なに か そうだん が あります か？",
+      "openingTranslation": "Halo, kerja bagus. Ada hal yang ingin dibicarakan?",
+      "openingTranslationEn": "Good work today. Is there something you would like to discuss?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Sampaikan tanggal & alasan perlunya izin (〜のため / 用事があって)",
+          "textEn": "State the date and reason for leave"
+        },
+        {
+          "id": "m2",
+          "text": "Minta izin dengan sopan (〜てもよろしいでしょうか / 休ませていただけますか)",
+          "textEn": "Request permission politely"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "すみません、来週の火曜日なんですが、病院に行く予定があって、お休みをいただいてもよろしいでしょうか。",
+          "tip": "Tambahkan 申し訳ありません jika mendadak.",
+          "tipEn": "Add 申し訳ありません if it is short notice."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 6
+    },
+    {
+      "id": "semi-work-03",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "keigo",
+      "title": "Melaporkan Progres & Kendala Tugas (Horenso)",
+      "titleEn": "Reporting Progress & Issues (Horenso)",
+      "titleJa": "進捗の報告と相談",
+      "summary": "Melaporkan progres tugas yang hampir selesai sekaligus berkonsultasi mengenai satu kendala ke senior.",
+      "summaryEn": "Report task progress to a senior colleague and consult on one blocker.",
+      "canDo": "Melakukan Horenso dasar (melapor progres, menjelaskan kendala, dan meminta arahan).",
+      "canDoEn": "Perform basic Horenso: report progress, explain a blocker, and ask guidance.",
+      "themeId": "study-work",
+      "themeTitle": "Kampus, Kerja & Formal Dasar",
+      "themeTitleEn": "Campus, Work & Basic Formal",
+      "partnerName": "Senpai (Kobayashi)",
+      "partnerRole": "Sopan kerja · Teineigo / Keigo dasar",
+      "partnerRoleEn": "Workplace senior · Polite/Basic Keigo",
+      "partnerVoiceStyle": "Profesional, membantu, tenang",
+      "opener": "partner",
+      "openingJa": "お疲れさまです。今、少し時間大丈夫ですよ。例の資料の件、どうなっていますか。",
+      "openingKana": "おつかれさま です。いま、すこし じかん だいじょうぶ です よ。れい の しりょう の けん、どう なっています か。",
+      "openingTranslation": "Halo, sekarang aku ada waktu sebentar kok. Soal dokumen yang kemarin, progresnya gimana?",
+      "openingTranslationEn": "Hi, I have a moment now. How is that document coming along?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Laporkan bagian yang sudah selesai secara ringkas",
+          "textEn": "Summarize what has already been completed"
+        },
+        {
+          "id": "m2",
+          "text": "Jelaskan 1 kendala & tanyakan saran senior (〜について相談したいのですが)",
+          "textEn": "Explain one blocker and ask for advice"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "今、八割ほど終わっています。ただ、一点確認したいことがありまして…",
+          "tip": "Menyebut persentase/progres di awal adalah kebiasaan Horenso yang sangat disukai di Jepang.",
+          "tipEn": "Leading with concrete progress is classic Horenso."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    },
+    {
+      "id": "semi-work-04",
+      "stage": "semi",
+      "level": "N4-N3",
+      "register": "keigo",
+      "title": "Simulasi Wawancara Singkat (Baito / Magang)",
+      "titleEn": "Short Interview Simulation (Part-Time / Internship)",
+      "titleJa": "短い面接練習",
+      "summary": "Menjawab pertanyaan umum wawancara: alasan melamar, kelebihan diri, dan ketersediaan waktu.",
+      "summaryEn": "Answer common interview questions: motivation, strengths, and availability.",
+      "canDo": "Menjawab pertanyaan wawancara secara tenang, terstruktur, dan konsisten sopan.",
+      "canDoEn": "Answer interview questions calmly, clearly, and politely.",
+      "themeId": "study-work",
+      "themeTitle": "Kampus, Kerja & Formal Dasar",
+      "themeTitleEn": "Campus, Work & Basic Formal",
+      "partnerName": "Pewawancara (Ibu Fujimoto)",
+      "partnerRole": "Formal sopan · Keigo dasar",
+      "partnerRoleEn": "Polite interviewer · Basic Keigo",
+      "partnerVoiceStyle": "Resmi namun ramah, artikulasi sangat jernih",
+      "opener": "partner",
+      "openingJa": "本日はお越しいただきありがとうございます。まず、簡単に自己紹介と志望動機を教えていただけますか。",
+      "openingKana": "ほんじつ は おこし いただき ありがとう ございます。まず、かんたん に じこしょうかい と しぼうどうき を おしえて いただけます か。",
+      "openingTranslation": "Terima kasih sudah hadir hari ini. Pertama, bisakah perkenalkan diri secara singkat dan ceritakan alasan Anda melamar?",
+      "openingTranslationEn": "Thank you for coming today. First, could you briefly introduce yourself and share why you applied?",
+      "missions": [
+        {
+          "id": "m1",
+          "text": "Perkenalkan diri singkat & jelaskan alasan tertarik melamar",
+          "textEn": "Give a concise self-intro and motivation"
+        },
+        {
+          "id": "m2",
+          "text": "Sebutkan satu kelebihan diri atau pengalaman yang relevan",
+          "textEn": "Share one strength or relevant experience"
+        }
+      ],
+      "starterHints": [
+        {
+          "pattern": "本日はありがとうございます。私の強みは〜ことです。日本語を活かして働きたいと思いました。",
+          "tip": "Jaga bentuk sopan です/ます sepanjang sesi; hindari けど yang terlalu santai, ganti ke 〜ですが.",
+          "tipEn": "Keep です/ます consistent; prefer 〜ですが over casual けど."
+        }
+      ],
+      "warmupCards": [],
+      "audioFirstDefault": false,
+      "suggestedTurns": 8
+    }
+  ],
+  "personas": [
+    {
+      "id": "persona-friend",
+      "name": "Yuka (Teman Sebaya)",
+      "role": "Kasual akrab · Tameguchi & aizuchi natural",
+      "roleEn": "Close friend · Casual Tameguchi & natural aizuchi",
+      "register": "casual",
+      "description": "Obrolan santai penuh ekspresi lisan sehari-hari (〜んだ、〜じゃん、〜かも). Cocok melatih telinga dan respon spontan tanpa kaku.",
+      "descriptionEn": "Relaxed chat full of everyday spoken Japanese. Great for training listening and spontaneous responses.",
+      "voiceStyle": "Santai, ekspresif, tempo normal percakapan teman akrab",
+      "openingJa": "おー、久しぶり！最近どう？なんか面白いことあった？",
+      "openingKana": "おー、ひさしぶり！ さいきん どう？ なんか おもしろい こと あった？",
+      "openingTranslation": "Eh, lama nggak ketemu! Gimana kabarnya akhir-akhir ini? Ada cerita seru?",
+      "openingTranslationEn": "Hey, long time no see! How have things been? Anything fun happen lately?",
+      "quickTopics": [
+        {
+          "id": "catchup",
+          "title": "Kabar minggu ini & akhir pekan",
+          "titleEn": "This week & weekend plans",
+          "promptJa": "最近の近況と今週末の予定について自由に話す"
+        },
+        {
+          "id": "hobby",
+          "title": "Hobi, tontonan, atau buku terbaru",
+          "titleEn": "Recent hobbies, shows, or books",
+          "promptJa": "最近ハマっている趣味や本・映画について語る"
+        },
+        {
+          "id": "random",
+          "title": "Obrolan bebas mengalir",
+          "titleEn": "Open free-flowing chat",
+          "promptJa": "話題を決めずに自然に雑談を広げる"
+        }
+      ]
+    },
+    {
+      "id": "persona-colleague",
+      "name": "Takahashi (Rekan Kerja / Senpai)",
+      "role": "Sopan kerja · Teineigo & Keigo natural",
+      "roleEn": "Colleague / Senior · Polite & Workplace Keigo",
+      "register": "keigo",
+      "description": "Melatih konsistensi bahasa sopan/keigo, menyampaikan pendapat profesional, serta obrolan ringan di kantor.",
+      "descriptionEn": "Practice consistent polite/keigo register, sharing professional opinions, and office small talk.",
+      "voiceStyle": "Tenang, profesional, ramah seperti rekan kerja kantor Jepang",
+      "openingJa": "お疲れさまです！少し休憩しませんか。最近のお仕事や勉強の調子はいかがですか。",
+      "openingKana": "おつかれさま です！ すこし きゅうけい しません か。さいきん の おしごと や べんきょう の ちょうし は いかが です か。",
+      "openingTranslation": "Kerja bagus! Mau istirahat sebentar? Bagaimana perkembangan kerja atau belajar Anda akhir-akhir ini?",
+      "openingTranslationEn": "Good work today! Want to take a short break? How have your work or studies been going?",
+      "quickTopics": [
+        {
+          "id": "work-life",
+          "title": "Manajemen waktu & rutinitas produktif",
+          "titleEn": "Time management & productivity",
+          "promptJa": "仕事や勉強の進め方・時間管理について話す"
+        },
+        {
+          "id": "career",
+          "title": "Rencana ke depan & target tahun ini",
+          "titleEn": "Future plans & this year's goals",
+          "promptJa": "今年の目標や将来の計画について話す"
+        },
+        {
+          "id": "office-chat",
+          "title": "Obrolan santai saat istirahat makan siang",
+          "titleEn": "Lunch break small talk",
+          "promptJa": "職場の昼休みのような丁寧な雑談をする"
+        }
+      ]
+    },
+    {
+      "id": "persona-acquaintance",
+      "name": "Kenji (Kenalan Baru / Teman Diskusi)",
+      "role": "Sopan santai · です/ます alami",
+      "roleEn": "New acquaintance · Natural polite です/ます",
+      "register": "polite",
+      "description": "Jembatan nyaman antara sopan dan akrab: bertukar pandangan tentang kota, makanan, buku, atau pengalaman hidup.",
+      "descriptionEn": "Comfortable middle ground between polite and warm: exchange thoughts on travel, food, books, and life.",
+      "voiceStyle": "Ramah, santai, kecepatan percakapan normal",
+      "openingJa": "こんにちは！今日はいい天気ですね。最近、何か気になっている話題とかありますか？",
+      "openingKana": "こんにちは！ きょう は いい てんき です ね。さいきん、なに か き に なっている わだい とか あります か？",
+      "openingTranslation": "Halo! Hari ini cuacanya cerah ya. Akhir-akhir ini ada topik yang lagi menarik perhatianmu?",
+      "openingTranslationEn": "Hello! Nice weather today. Is there any topic that has caught your interest lately?",
+      "quickTopics": [
+        {
+          "id": "travel",
+          "title": "Tempat impian & gaya liburan",
+          "titleEn": "Dream places & travel style",
+          "promptJa": "行ってみたい場所や旅行のスタイルについて話す"
+        },
+        {
+          "id": "culture",
+          "title": "Perbedaan kebiasaan & hal unik sehari-hari",
+          "titleEn": "Cultural quirks & daily observations",
+          "promptJa": "日常で気づいた文化の違いや面白い発見について話す"
+        },
+        {
+          "id": "tech-life",
+          "title": "Kebiasaan digital, membaca & hidup tenang",
+          "titleEn": "Digital habits, reading & calm living",
+          "promptJa": "読書やデジタル習慣、リラックス方法について話す"
+        }
+      ]
+    },
+    {
+      "id": "persona-staff",
+      "name": "Sato (Staf Layanan / Kafe / Toko)",
+      "role": "Pelayanan Jepang · Keigo & respon cepat",
+      "roleEn": "Service staff · Customer-facing Japanese",
+      "register": "polite",
+      "description": "Berlatih menangkap bahasa pelayanan cepat khas kafe, toko, hotel, atau stasiun di Jepang dan merespons dengan percaya diri.",
+      "descriptionEn": "Practice understanding fast customer-service Japanese at cafes, shops, hotels, or stations.",
+      "voiceStyle": "Cerah, profesional, tempo alami pelayanan Jepang",
+      "openingJa": "いらっしゃいませ！本日もご来店ありがとうございます。何かお手伝いできることはございますか？",
+      "openingKana": "いらっしゃいませ！ ほんじつ も ごらいてん ありがとう ございます。なに か おてつだい できる こと は ございます か？",
+      "openingTranslation": "Selamat datang! Terima kasih sudah berkunjung hari ini. Ada yang bisa saya bantu?",
+      "openingTranslationEn": "Welcome! Thank you for visiting today. Is there anything I can assist you with?",
+      "quickTopics": [
+        {
+          "id": "cafe",
+          "title": "Pesan minuman kustom di kafe",
+          "titleEn": "Ordering a custom drink at a cafe",
+          "promptJa": "カフェで好みに合わせた注文や質問をする"
+        },
+        {
+          "id": "hotel",
+          "title": "Check-in & tanya rekomendasi sekitar hotel",
+          "titleEn": "Hotel check-in & local tips",
+          "promptJa": "ホテルでチェックインと周辺のおすすめを尋ねる"
+        },
+        {
+          "id": "shop",
+          "title": "Cari hadiah & minta dibungkus kado",
+          "titleEn": "Finding a gift & asking for wrapping",
+          "promptJa": "お店でプレゼントを探してラッピングを頼む"
+        }
+      ]
+    }
+  ]
+}

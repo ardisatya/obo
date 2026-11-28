@@ -1,16 +1,445 @@
 export default {
- id:'G004',heading:'Meminta konfirmasi tanpa membalik urutan kata',definition:'か di akhir predikat sopan mengubah pernyataan menjadi pertanyaan tentang benar tidaknya isi kalimat.',
- indonesianContrast:'Bahasa Indonesia bisa menambah “apakah” di awal. Dalam pola Jepang ini, topik dan keterangannya tetap pada urutan semula; か ditambahkan setelah です, bukan sebelum nama pekerjaan.',
- meaning:'学生[がくせい]です memberi informasi bahwa seseorang pelajar. 学生[がくせい]ですか meminta lawan bicara mengonfirmasi informasi itu. Pertanyaan positif ini dapat dijawab dengan はい jika benar atau いいえ jika tidak benar, kemudian keterangan yang sesuai.\n\nTopik boleh tidak disebut ketika jelas bahwa Anda bertanya kepada orang di depan Anda. Jawaban tidak mempertahankan か karena fungsinya kini memberi informasi. Latihan ini berfokus pada pertanyaan positif sederhana; kebiasaan menjawab pertanyaan negatif tidak perlu disamakan dengannya.',
- visual:{kind:'formation',caption:'Seluruh pernyataan tetap, kemudian tambahkan penanda pertanyaan.',items:[{label:'Informasi',form:'先生[せんせい]です。',description:'Menyatakan identitas guru.'},{label:'Konfirmasi',form:'先生[せんせい]ですか。',description:'Meminta kepastian apakah identitas guru benar.'}]},
- decisions:{steps:['Tentukan dugaan yang ingin dipastikan, misalnya pekerjaan guru.','Susun pernyataan sopannya dahulu, lalu tambahkan か setelah です.','Saat menjawab, tentukan apakah isi pertanyaan benar. Berikan はい atau いいえ dan pernyataan yang cocok.'],borderline:{situation:'Anda sudah tahu Ani seorang guru dan sedang memperkenalkannya kepada teman. Anda tidak meminta kepastian pekerjaan Ani.',choice:'アニさんは先生[せんせい]です。',reason:'Gunakan pernyataan untuk informasi yang Anda berikan. Menambah か akan mengubah tujuan menjadi menanyakan apakah Ani guru.'}},
- comparison:{title:'Memberi informasi atau meminta konfirmasi',leftLabel:'会社員[かいしゃいん]です。',rightLabel:'会社員[かいしゃいん]ですか。',rows:[{aspect:'Tujuan',left:'Memberi identitas pegawai perusahaan.',right:'Memastikan identitas pegawai perusahaan.'},{aspect:'Urutan',left:'Kata benda lalu です.',right:'Urutan sama, dengan か di akhir.'},{aspect:'Giliran berikutnya',left:'Pendengar menerima informasi.',right:'Pendengar diharapkan membenarkan atau menyangkal.'}]},
- examples:[{kind:'sentence',context:'Anda ingin memastikan apakah peserta baru seorang mahasiswa.',ja:'大学生[だいがくせい]ですか。',translation:'Apakah Anda mahasiswa?',note:'Orang yang ditanya sudah jelas; cukup pertanyakan identitasnya dengan ですか.'},{kind:'dialogue',context:'Petugas memastikan pekerjaan Anda; Anda memang insinyur.',ja:'A: エンジニアですか。\nB: はい、エンジニアです。',translation:'A: Apakah Anda insinyur?\nB: Ya, saya insinyur.',note:'Jawaban menyatakan informasi dengan です, tanpa か.'},{kind:'reading',context:'Dua kalimat pesan: Anda meminta konfirmasi status Rina lalu menyebut status sendiri.',ja:'リナさんは学生[がくせい]ですか。私[わたし]は会社員[かいしゃいん]です。',translation:'Apakah Rina pelajar? Saya pegawai perusahaan.',note:'Hanya kalimat pertama meminta jawaban. Kalimat kedua memberi informasi tentang topik yang berbeda.'}],
- production:{prompt:'Tanyakan apakah orang di depan Anda dokter. Lalu tulis jawaban positif dari orang tersebut.',given:['医者[いしゃ] — dokter','はい — ya'],rubric:['Pertanyaan berakhir dengan ですか.','Jawaban membenarkan dengan はい dan pernyataan tanpa か.'],sample:'医者[いしゃ]ですか。はい、医者[いしゃ]です。',translation:'Apakah Anda dokter? Ya, saya dokter.',note:'Periksa fungsi masing-masing kalimat: meminta informasi lalu memberikannya.'},
- questions:[
- {prompt:'Anda belum tahu apakah Rina guru. Pilih pertanyaan sopan yang meminta kepastian itu.',stem:'',options:['リナさんは先生[せんせい]です。','リナさんは先生[せんせい]ですか。','リナさんは先生[せんせい]かです。','リナさんは学生[がくせい]ですか。'],answer:1,feedback:['Tanpa か, ini menyatakan bahwa Rina guru.','ですか menanyakan apakah keterangan guru tentang Rina benar.','か ditempatkan setelah です, bukan di antara kata benda dan penutupnya.','Pertanyaan ini tentang status pelajar, bukan guru.']},
- {prompt:'Apa tujuan orang yang mengucapkan kalimat ini?',stem:'日本人[にほんじん]ですか。',options:['Menyangkal bahwa ia orang Jepang.','Memperkenalkan dirinya sebagai orang Jepang.','Memastikan apakah orang yang ditanya orang Jepang.','Meminta nama orang yang ditanya.'],answer:2,feedback:['Tidak ada bentuk negatif; か meminta konfirmasi.','Kalimat ini pertanyaan, bukan pernyataan identitas diri.','ですか mempertanyakan kebangsaan Jepang yang disebut sebelumnya.','日本人[にほんじん] menyebut kebangsaan, bukan nama.']},
- {prompt:'Penulis ingin bertanya “Apakah Anda pelajar?” Pilih perbaikan susunannya.',stem:'学生[がくせい]かです。',options:['学生[がくせい]ですか。','学生[がくせい]です。','か学生[がくせい]です。','学生[がくせい]ではありません。'],answer:0,feedback:['か mengikuti predikat sopan lengkap, yaitu 学生[がくせい]です.','Ini pernyataan positif; fungsi bertanyanya hilang.','か tidak dipindahkan ke awal seperti “apakah” dalam bahasa Indonesia.','Ini penyangkalan identitas pelajar, bukan pertanyaan positif.']},
- {prompt:'Anda memang pegawai perusahaan. Pilih jawaban yang membenarkan pertanyaan berikut.',stem:'会社員[かいしゃいん]ですか。',options:['いいえ、会社員[かいしゃいん]です。','はい、会社員[かいしゃいん]ではありません。','はい、会社員[かいしゃいん]ですか。','はい、会社員[かいしゃいん]です。'],answer:3,feedback:['いいえ menyangkal, tetapi keterangan sesudahnya justru membenarkan identitas itu.','はい membenarkan, tetapi penutup negatif menyangkal identitas yang benar.','Jawaban ini masih berupa pertanyaan karena mempertahankan か.','はい dan pernyataan positif bersama-sama membenarkan identitas yang ditanyakan.']}
- ]
+  "id": "G004",
+  "title": "Memastikan informasi dengan か",
+  "heading": "Pastikan informasi dengan pertanyaan sopan.",
+  "definition": "Di meja pendaftaran kelas bahasa Jepang, petugas perlu mencatat status Saki. Ia belum yakin apakah Saki seorang pelajar, jadi ia menanyakannya langsung kepada Saki.",
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "学生[がくせい]ですか。",
+      "translation": "Apakah Anda pelajar?"
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Pertahankan Nです, lalu tambahkan か.",
+      "pattern": "Nです + か",
+      "rows": [
+        {
+          "use": "Status pelajar",
+          "ja": "学生[がくせい]ですか。",
+          "translation": "Apakah Anda pelajar?"
+        },
+        {
+          "use": "Nama yang diduga",
+          "ja": "リナさんですか。",
+          "translation": "Apakah Anda Rina?"
+        },
+        {
+          "use": "Pekerjaan",
+          "ja": "会社員[かいしゃいん]ですか。",
+          "translation": "Apakah Anda pegawai perusahaan?"
+        }
+      ],
+      "note": "Letakkan か tepat sesudah です dan sebelum tanda akhir kalimat. Dalam jawaban Saki, はい membenarkan status pelajar dan 学生[がくせい]です。 menyatakan statusnya."
+    },
+    "examples": {
+      "heading": "Perhatikan apa yang ingin dipastikan.",
+      "sentence": {
+        "label": "Memastikan pekerjaan Yuna",
+        "ja": "医者[いしゃ]ですか。",
+        "translation": "Apakah Yuna dokter?"
+      },
+      "dialogue": {
+        "label": "Mengoreksi dugaan nama",
+        "turns": [
+          {
+            "ja": "A: リナさんですか。",
+            "translation": "A: Apakah Anda Rina?"
+          },
+          {
+            "ja": "B: いいえ、アニです。",
+            "translation": "B: Bukan, saya Ani."
+          }
+        ],
+        "note": "Ani memakai いいえ karena dugaan nama Rina keliru. Lalu ia menyebut nama yang benar dengan アニです。 Saat menyebut namanya sendiri, Ani memakai アニ tanpa さん."
+      },
+      "reading": {
+        "label": "Memastikan penerima pesan",
+        "ja": "こんにちは。ユイさんですか。",
+        "translation": "Halo. Apakah Anda Yui?"
+      }
+    },
+    "usage": {
+      "heading": "Periksa dugaan, orangnya, dan situasinya.",
+      "steps": [
+        "Tentukan informasi yang ingin kamu cek. Jika kamu menduga seseorang bernama Rina, nama Rina menjadi isi pertanyaan yang bisa dibenarkan atau dikoreksi.",
+        "Perjelas siapa yang dimaksud. Orang yang sedang kamu hadapi atau yang baru saja dibicarakan biasanya sudah jelas dari situasi.",
+        "Gunakan Nですか saat perlu bertanya dengan sopan, misalnya di meja pendaftaran. Pertahankan informasi yang akan dicek dan letakkan か sesudah です."
+      ],
+      "borderlineTitle": "Kalau belum punya dugaan",
+      "borderline": "Di pintu masuk, petugas melihat seorang tamu. Jika ia menduga tamunya Rina, リナさんですか。 cocok untuk memeriksa dugaan itu. Jika ia belum punya dugaan sama sekali, ia perlu meminta nama tamu sebagai informasi baru."
+    },
+    "comparison": {
+      "heading": "Menyebut status atau memastikannya",
+      "leftLabel": "Nです",
+      "rightLabel": "Nですか",
+      "rows": [
+        {
+          "aspect": "Ucapan",
+          "left": "学生[がくせい]です。",
+          "right": "学生[がくせい]ですか。"
+        },
+        {
+          "aspect": "Tujuan",
+          "left": "Peserta menyampaikan statusnya sebagai pelajar.",
+          "right": "Petugas ingin memastikan status peserta."
+        },
+        {
+          "aspect": "Arti dalam situasi",
+          "left": "Saya pelajar.",
+          "right": "Apakah Anda pelajar?"
+        },
+        {
+          "aspect": "Respons yang diharapkan",
+          "left": "Lawan bicara menerima informasi.",
+          "right": "Lawan bicara membenarkan atau mengoreksi dugaan."
+        }
+      ],
+      "mistakesHeading": "Saat tujuan ucapan berubah",
+      "mistakes": [
+        {
+          "wrong": "学生[がくせい]です。",
+          "right": "学生[がくせい]ですか。",
+          "reason": "Bentuk awal wajar ketika peserta menyampaikan statusnya. Ketika petugas ingin memastikan status yang sama, ia menambahkan か sesudah です.",
+          "label": "Dari menyampaikan ke memastikan",
+          "context": "Peserta dapat menyebut statusnya sendiri. Petugas yang belum tahu status tersebut perlu memastikannya.",
+          "kind": "alternative"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Dengarkan maksud pertanyaannya.",
+      "intro": "Baca tiap situasi, lalu pilih jawaban yang paling sesuai. Periksa informasi yang ditanyakan, siapa yang dimaksud, dan bentuk akhir ucapannya."
+    },
+    "summary": {
+      "heading": "Ingat informasi dan bentuk akhirnya.",
+      "points": [
+        "Nです menyampaikan informasi. Nですか meminta konfirmasi atas informasi itu.",
+        "Pertahankan nomina dan です, lalu letakkan か sebelum tanda akhir kalimat.",
+        "Pada pertanyaan afirmatif ini, はい membenarkan dugaan dan いいえ menolaknya. Tambahkan keterangan bila perlu."
+      ],
+      "production": {
+        "heading": "Tulis satu pertanyaan sopan.",
+        "prompt": "Kamu bertugas di meja registrasi seminar. Kamu menduga pengunjung yang berdiri di depanmu seorang dokter. Tulis satu pertanyaan sopan untuk memastikan pekerjaan pengunjung itu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "Petugas ingin mengecek status Saki. **学生[がくせい]です** memuat informasi yang ingin ia pastikan, yaitu status pelajar. **か** sesudah です menjadikannya pertanyaan yang bisa dijawab dengan ya atau tidak.",
+        "conclusion": "“Apakah Anda pelajar?” juga bisa diucapkan sebagai “Anda pelajar?” dengan nada bertanya dalam bahasa Indonesia. Pada pola Jepang ini, か menandai pertanyaannya.",
+        "note": {
+          "heading": "Siapa yang ditanya?",
+          "body": "Petugas menghadap Saki sehingga “Anda” dipahami dari situasinya. Saki dapat membenarkan dugaan dengan はい jika ia memang pelajar, atau menolaknya dengan いいえ jika tidak."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari Nです yang dipelajari di G001. N berarti nomina atau kata benda. Pertahankan nomina dan です, lalu tambahkan か. Pada tanya–jawab di bawah, petugas menanyakan status Saki. Saki memang seorang pelajar.",
+        "parts": [
+          {
+            "form": "Nです",
+            "label": "Informasi yang dikonfirmasi"
+          },
+          {
+            "form": "か",
+            "label": "Penanda pertanyaan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "会社員[かいしゃいん]です",
+            "か。"
+          ],
+          "translation": "Apakah Anda pegawai perusahaan?"
+        },
+        "rowsHeading": "Pastikan nama, status, atau pekerjaan.",
+        "typeNote": "Nomina menentukan isi pertanyaan. Dalam tabel ini, 会社員[かいしゃいん] menyebut pekerjaan yang diduga dan リナさん menyebut nama yang diduga.",
+        "questionHeading": "Saat peserta membenarkan dugaan",
+        "turns": [
+          {
+            "label": "Petugas",
+            "ja": "A: 学生[がくせい]ですか。",
+            "translation": "A: Apakah Anda pelajar?"
+          },
+          {
+            "label": "Saki",
+            "ja": "B: はい、学生[がくせい]です。",
+            "translation": "B: Ya, saya pelajar."
+          }
+        ],
+        "noteHeading": "Periksa posisi か."
+      },
+      "examples": {
+        "intro": "Cari informasi yang sedang dicek dan petunjuk yang menunjukkan siapa orangnya.",
+        "sentenceContext": "Mira dan rekannya sedang memeriksa daftar pembicara. Mereka membicarakan Yuna, yang akan mengisi sesi kesehatan. Mira bertanya kepada rekannya tentang pekerjaan Yuna.",
+        "dialogueContext": "Di pintu ruang kelas, petugas mengira peserta yang datang adalah Rina. Peserta itu sebenarnya bernama Ani.",
+        "readingContext": "Nami mendapat nomor yang diduga milik Yui, anggota baru klub. Sebelum mengirim jadwal pertemuan, Nami mengirim pesan singkat untuk memastikan siapa penerimanya.",
+        "sentenceNote": "医者[いしゃ] adalah pekerjaan yang ingin dipastikan. Dari pembicaraan sebelumnya, rekan Mira tahu bahwa pertanyaan itu tentang Yuna.",
+        "readingNote": "こんにちは membuka pesan dengan sapaan. か pada kalimat kedua menandai bahwa Nami meminta penerima memastikan dugaan nama Yui."
+      },
+      "usage": {
+        "intro": "Sebelum memilih bentuk, pikirkan apakah kamu sudah punya dugaan yang ingin dicek dan siapa yang akan menjawabnya.",
+        "titles": [
+          "Tentukan dugaan yang ingin dicek.",
+          "Pastikan siapa yang dimaksud.",
+          "Pilih bentuk sopan."
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Memastikan status",
+            "ja": "ミナさんは会社員[かいしゃいん]ですか。",
+            "translation": "Apakah Mina pegawai perusahaan?"
+          },
+          {
+            "label": "Memastikan pekerjaan",
+            "ja": "ミラさんは先生[せんせい]ですか。",
+            "translation": "Apakah Mira seorang guru?"
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Di meja pendaftaran, peserta bisa menyampaikan statusnya. Petugas bisa meminta konfirmasi atas status yang sama."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G004-Q4",
+            "heading": "Wawancara peserta"
+          },
+          {
+            "questionId": "G004-Q5",
+            "heading": "Mencocokkan nama"
+          },
+          {
+            "questionId": "G004-Q6",
+            "heading": "Menyusun pesan kepada tamu"
+          },
+          {
+            "questionId": "G004-Q7",
+            "heading": "Nama pada paket"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "医者[いしゃ]",
+            "translation": "dokter"
+          }
+        ],
+        "rubric": [
+          "Apakah nomina yang kamu pakai berarti “dokter”? Penulisan kana いしゃ juga diterima.",
+          "Apakah か muncul tepat sesudah です dan sebelum tanda akhir kalimat?"
+        ],
+        "writingHint": "Tulis satu pertanyaan lengkap dengan kata bantu yang tersedia."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “Apakah Anda pelajar?” atau “Anda pelajar?” dengan nada bertanya dapat mengungkapkan maksud petugas. Pada pola Jepang yang dilatih, か diletakkan sesudah です untuk menandai pertanyaan tentang status pelajar.",
+  "meaning": "Petugas pendaftaran berkata 学生[がくせい]ですか。 kepada Saki untuk memastikan statusnya. 学生[がくせい]です memuat informasi yang ingin dicek. Dengan menaruh か sesudah です, petugas meminta Saki membenarkan atau mengoreksi dugaan itu.\n\nOrang yang ditanya jelas karena petugas berbicara langsung kepada Saki. Jika ia memang pelajar, はい dapat diikuti pernyataan tentang statusnya. Jika dugaan tidak sesuai, いいえ dapat diikuti keterangan yang membantu petugas.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Informasi yang ingin dipastikan diikuti penanda pertanyaan.",
+    "items": [
+      {
+        "label": "Informasi yang dicek",
+        "form": "学生[がくせい]です",
+        "description": "Bagian ini memuat dugaan bahwa peserta seorang pelajar."
+      },
+      {
+        "label": "Penanda pertanyaan",
+        "form": "か",
+        "description": "Partikel di akhir ini mengubah pernyataan menjadi pertanyaan yang meminta konfirmasi."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan informasi yang ingin kamu cek. Jika kamu menduga seseorang bernama Rina, nama Rina menjadi isi pertanyaan yang bisa dibenarkan atau dikoreksi.",
+      "Perjelas siapa yang dimaksud. Orang yang sedang kamu hadapi atau yang baru saja dibicarakan biasanya sudah jelas dari situasi.",
+      "Gunakan Nですか saat perlu bertanya dengan sopan, misalnya di meja pendaftaran. Pertahankan informasi yang akan dicek dan letakkan か sesudah です."
+    ],
+    "borderline": {
+      "situation": "Petugas perlu mencocokkan seorang tamu dengan nama pada daftar.",
+      "choice": "Jika ia menduga tamunya Rina, tanyakan リナさんですか。 Jika ia belum punya dugaan nama, mintalah nama tamu.",
+      "reason": "Konfirmasi memeriksa dugaan yang sudah ada. Meminta nama mencari informasi baru."
+    }
+  },
+  "comparison": {
+    "title": "Menyebut status atau memastikannya",
+    "leftLabel": "Nです",
+    "rightLabel": "Nですか",
+    "rows": [
+      {
+        "aspect": "Ucapan",
+        "left": "学生[がくせい]です。",
+        "right": "学生[がくせい]ですか。"
+      },
+      {
+        "aspect": "Tujuan",
+        "left": "Peserta menyampaikan statusnya sebagai pelajar.",
+        "right": "Petugas ingin memastikan status peserta."
+      },
+      {
+        "aspect": "Arti dalam situasi",
+        "left": "Saya pelajar.",
+        "right": "Apakah Anda pelajar?"
+      },
+      {
+        "aspect": "Respons yang diharapkan",
+        "left": "Lawan bicara menerima informasi.",
+        "right": "Lawan bicara membenarkan atau mengoreksi dugaan."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Mira dan rekannya sedang memeriksa daftar pembicara. Mereka membicarakan Yuna, yang akan mengisi sesi kesehatan. Mira bertanya kepada rekannya tentang pekerjaan Yuna.",
+      "ja": "医者[いしゃ]ですか。",
+      "translation": "Apakah Yuna dokter?",
+      "note": "医者[いしゃ] adalah pekerjaan yang ingin dipastikan. Dari pembicaraan sebelumnya, rekan Mira tahu bahwa pertanyaan itu tentang Yuna."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Di pintu ruang kelas, petugas mengira peserta yang datang adalah Rina. Peserta itu sebenarnya bernama Ani.",
+      "ja": "A: リナさんですか。\nB: いいえ、アニです。",
+      "translation": "A: Apakah Anda Rina?\nB: Bukan, saya Ani.",
+      "note": "Ani memakai いいえ karena dugaan nama Rina keliru. Lalu ia menyebut nama yang benar dengan アニです。 Saat menyebut namanya sendiri, Ani memakai アニ tanpa さん."
+    },
+    {
+      "kind": "reading",
+      "context": "Nami mendapat nomor yang diduga milik Yui, anggota baru klub. Sebelum mengirim jadwal pertemuan, Nami mengirim pesan singkat untuk memastikan siapa penerimanya.",
+      "ja": "こんにちは。ユイさんですか。",
+      "translation": "Halo. Apakah Anda Yui?",
+      "note": "こんにちは membuka pesan dengan sapaan. か pada kalimat kedua menandai bahwa Nami meminta penerima memastikan dugaan nama Yui."
+    }
+  ],
+  "production": {
+    "prompt": "Kamu bertugas di meja registrasi seminar. Kamu menduga pengunjung yang berdiri di depanmu seorang dokter. Tulis satu pertanyaan sopan untuk memastikan pekerjaan pengunjung itu.",
+    "given": [
+      "医者[いしゃ] — dokter"
+    ],
+    "rubric": [
+      "Apakah nomina yang kamu pakai berarti “dokter”? Penulisan kana いしゃ juga diterima.",
+      "Apakah か muncul tepat sesudah です dan sebelum tanda akhir kalimat?"
+    ],
+    "sample": "医者[いしゃ]ですか。",
+    "translation": "Apakah Anda dokter?",
+    "note": "医者[いしゃ] menyebut pekerjaan yang diduga. か sesudah です meminta pengunjung mengonfirmasi dugaan itu. Siapa yang ditanya sudah jelas karena petugas berbicara langsung kepadanya."
+  },
+  "questions": [
+    {
+      "prompt": "Pewawancara menduga calon peserta program belajar malam bekerja sebagai pegawai perusahaan. Ia ingin memastikan pekerjaan itu langsung kepada calon peserta dengan pertanyaan sopan. Ucapan mana yang sesuai?",
+      "stem": "",
+      "options": [
+        "会社員[かいしゃいん]です。",
+        "会社員[かいしゃいん]ですか。",
+        "学生[がくせい]ですか。",
+        "はい、会社員[かいしゃいん]です。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Ucapan ini menyatakan pekerjaan sebagai pegawai perusahaan. Tambahkan か untuk meminta konfirmasi.",
+        "Tepat. 会社員[かいしゃいん] menyebut pekerjaan yang ingin dipastikan, dan か di akhir membentuk pertanyaan.",
+        "Bentuk pertanyaannya sesuai. Namun, 学生[がくせい] menanyakan status pelajar, sedangkan pewawancara ingin mengecek pekerjaan.",
+        "はい membenarkan dugaan tentang pekerjaan. Pewawancara sedang meminta konfirmasi dari calon peserta."
+      ]
+    },
+    {
+      "prompt": "Petugas mencari peserta bernama Emi. Ia mengucapkan pertanyaan berikut kepada orang yang berdiri di depannya. Orang itu memang bernama Emi. Pilih jawaban yang membenarkan dugaan dan menyebut nama penjawab.",
+      "stem": "エミさんですか。",
+      "options": [
+        "いいえ、ミオです。",
+        "はい、ミオです。",
+        "はい、エミです。",
+        "エミですか。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "いいえ menolak dugaan dan ミオ menyebut nama lain. Faktanya, nama orang yang ditanya adalah Emi.",
+        "はい membenarkan dugaan Emi, tetapi ミオです。 menyebut Mio. Nama dalam jawaban harus sesuai dengan fakta.",
+        "Tepat. はい membenarkan dugaan petugas, lalu エミです。 menyebut nama penjawab.",
+        "か pada akhir ucapan membuatnya menjadi pertanyaan. Emi perlu memberi jawaban yang membenarkan dugaan petugas."
+      ]
+    },
+    {
+      "prompt": "Mao menulis dugaan tentang pekerjaan tamunya sebagai guru. Sekarang ia ingin memastikan informasi itu lewat pesan langsung ke tamu. Ubah catatan berikut menjadi pertanyaan sopan tertulis dengan pola pelajaran dan pertahankan pekerjaan yang disebut.",
+      "stem": "先生[せんせい]です。",
+      "options": [
+        "先生[せんせい]ですか。",
+        "先生[せんせい]です。",
+        "先生[せんせい]かです。",
+        "医者[いしゃ]ですか。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 先生[せんせい] tetap menyebut pekerjaan guru. Tambahan か sesudah です meminta konfirmasi.",
+        "Ucapan awal sudah membentuk pernyataan sopan. Tugas ini meminta pertanyaan tertulis dengan か sesudah です.",
+        "Nomina yang dipilih sudah sesuai. Letakkan か setelah です agar bagian akhirnya berbentuk ですか.",
+        "Susunan pertanyaannya tepat. Nomina 医者[いしゃ] mengubah informasi yang dicek menjadi pekerjaan dokter."
+      ]
+    },
+    {
+      "prompt": "Kurir melihat nama Ken pada paket. Ia ingin bertanya langsung kepada penerima, “Apakah Anda Ken?” Pilih isian untuk menyelesaikan pertanyaan sopannya.",
+      "stem": "ケンさんです＿＿。",
+      "options": [
+        "です",
+        "はい",
+        "いいえ",
+        "か"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Bagian sebelum isian sudah berakhir dengan です. Gunakan か untuk melengkapi pertanyaan.",
+        "はい digunakan untuk membenarkan dugaan saat menjawab. Kurir perlu meminta konfirmasi terlebih dahulu.",
+        "いいえ digunakan untuk menolak dugaan saat menjawab. Di sini kurir sedang memeriksa nama penerima.",
+        "Tepat. か melengkapi です menjadi ですか dan pertanyaannya meminta konfirmasi nama Ken."
+      ]
+    }
+  ],
+  "goal": "Membentuk dan memahami pertanyaan ya atau tidak tentang identitas dengan menambahkan か setelah Nです.",
+  "situation": "Di meja pendaftaran kelas bahasa Jepang, petugas perlu mencatat status Saki. Ia belum yakin apakah Saki seorang pelajar, jadi ia menanyakannya langsung kepada Saki.",
+  "formationPattern": "Nです + か",
+  "formation": {
+    "steps": [
+      {
+        "from": "会社員[かいしゃいん]です。",
+        "to": "会社員[かいしゃいん]ですか。",
+        "note": "Pertahankan 会社員[かいしゃいん] dan です. Tempatkan か sebelum tanda akhir kalimat."
+      }
+    ],
+    "rows": [
+      {
+        "base": "学生[がくせい]です。",
+        "formed": "学生[がくせい]ですか。",
+        "note": "Memastikan status pelajar."
+      },
+      {
+        "base": "リナさんです。",
+        "formed": "リナさんですか。",
+        "note": "Memastikan dugaan nama Rina."
+      },
+      {
+        "base": "会社員[かいしゃいん]です。",
+        "formed": "会社員[かいしゃいん]ですか。",
+        "note": "Memastikan pekerjaan sebagai pegawai perusahaan."
+      }
+    ],
+    "note": "Letakkan か tepat sesudah です dan sebelum tanda akhir kalimat. Dalam jawaban Saki, はい membenarkan status pelajar dan 学生[がくせい]です。 menyatakan statusnya."
+  },
+  "mistakes": [
+    {
+      "wrong": "会社員[かいしゃいん]かです。",
+      "right": "会社員[かいしゃいん]ですか。",
+      "reason": "Letakkan か setelah です. Informasi pekerjaan tetap sama.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Nです menyampaikan informasi. Nですか meminta konfirmasi atas informasi itu.",
+    "Pertahankan nomina dan です, lalu letakkan か sebelum tanda akhir kalimat.",
+    "Pada pertanyaan afirmatif ini, はい membenarkan dugaan dan いいえ menolaknya. Tambahkan keterangan bila perlu."
+  ]
 };

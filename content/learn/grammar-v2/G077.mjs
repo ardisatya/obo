@@ -1,121 +1,570 @@
 export default {
-  id: 'G077',
-  title: 'Sesudah melakukan: Vてから',
-  heading: 'Vてから — “sesudah...”.',
-  definition: 'Bahasa Indonesia menaruh “sesudah” di depan kegiatan pertama: “Sesudah makan, saya mengerjakan PR.” Bahasa Jepang menempelkan から pada bentuk te kegiatan pertama: 食[た]べてから. Pola ini menekankan bahwa kegiatan kedua baru terjadi sesudah kegiatan pertama selesai.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'Vて', label: 'BENTUK TE', note: 'Kegiatan pertama, sudah selesai (G075)' },
-      { form: 'から', label: 'SESUDAH', note: 'Menempel pada bentuk te' },
-      { form: 'Vます', label: 'KEGIATAN KEDUA', note: 'Terjadi sesudah kegiatan pertama' }
-    ],
-    caption: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします — “Sesudah makan, saya mengerjakan PR.”',
-    example: { ja: '仕事[しごと]が終[お]わってから、家[いえ]へ帰[かえ]ります。', translation: 'Sesudah pekerjaan selesai, saya pulang ke rumah.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk te + から, lalu kegiatan kedua.', pattern: 'Vて ＋ から ＋ Vます',
-      groups: [
-        { group: 'V1', verb: '食[た]べます', stem: '食[た]べて', result: '食[た]べてから' },
-        { group: 'V2', verb: '起[お]きます', stem: '起[お]きて', result: '起[お]きてから' },
-        { group: 'V3', verb: 'します', stem: 'して', result: 'してから' }
-      ],
-      variants: [
-        { use: 'Kegiatan kedua lampau', ja: 'ご飯[はん]を食[た]べてから、寝[ね]ました。', translation: 'Sesudah makan, saya tidur. (keduanya sudah terjadi)' },
-        { use: 'Dengan keterangan waktu', ja: '仕事[しごと]が終[お]わってから、家[いえ]へ帰[かえ]ります。', translation: 'Sesudah pekerjaan selesai, saya pulang.' },
-        { use: 'Rencana', ja: '宿題[しゅくだい]をしてから、テレビを見[み]ます。', translation: 'Sesudah mengerjakan PR, saya menonton TV.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai bentuk kamus atau bentuk ます sebelum から di pola ini (× 食[た]べるから = alasan “karena makan”, bukan “sesudah makan”; × 食[た]べますから). から di sini menempel pada bentuk te, bukan pada kalimat lengkap.'
-    },
-    examples: {
-      heading: 'Tiga situasi “sesudah”.',
-      sentence: { label: '1 · Kalimat tunggal — sesudah makan', ja: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', translation: 'Sesudah makan, saya mengerjakan PR.' },
-      dialogue: {
-        label: '2 · Dialog — menanyakan urutan',
-        turns: [
-          { ja: 'A：ご飯[はん]を食[た]べてから、何[なに]をしますか。', translation: 'Sesudah makan, kamu melakukan apa?' },
-          { ja: 'B：宿題[しゅくだい]をします。', translation: 'Saya mengerjakan PR.' }
-        ],
-        note: 'Pertanyaan memakai Vてから; jawabannya kegiatan kedua.'
+  "id": "G077",
+  "title": "Setelah melakukan sesuatu dengan Vてから",
+  "heading": "Berangkat setelah sarapan",
+  "definition": "Seorang teman bertanya kapan kamu akan berangkat ke 駅[えき] (stasiun). Kamu ingin menjelaskan apa yang akan kamu lakukan sebelum berangkat.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "朝[あさ]ご飯[はん]を食[た]べて",
+        "label": "Kegiatan pertama"
       },
-      reading: { label: '3 · Bacaan singkat — sore hari', ja: '仕事[しごと]が終[お]わってから、家[いえ]へ帰[かえ]ります。ご飯[はん]を食[た]べてから、テレビを見[み]ます。', translation: 'Sesudah pekerjaan selesai, saya pulang ke rumah. Sesudah makan, saya menonton TV.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan dua kegiatan: mana yang selesai lebih dulu?',
-        'Ubah kegiatan pertama ke bentuk te (G075).',
-        'Tempelkan から pada bentuk te itu.',
-        'Tulis kegiatan kedua — boleh bentuk sekarang atau lampau.'
-      ],
-      borderlineTitle: 'Kasus batas: Vてから vs Vて、Vます',
-      borderline: 'Kalimat ご飯[はん]を食[た]べて、学校[がっこう]へ行[い]きます (G076) dan ご飯[はん]を食[た]べてから、学校[がっこう]へ行[い]きます sama-sama benar untuk urutan makan lalu pergi. Bedanya hanya penekanan: Vてから menegaskan kegiatan kedua terjadi sesudah yang pertama selesai — cocok kalau ada jeda, syarat, atau penantian di antaranya. Kalau hanya merangkai urutan biasa, Vて、Vます sudah cukup.'
-    },
-    comparison: {
-      heading: 'Vてから vs Vる前[まえ]に — sesudah vs sebelum.', leftLabel: 'Vてから (G077)', rightLabel: 'Vる前[まえ]に (G071)',
-      rows: [
-        { aspect: 'Posisi waktu', left: 'Kegiatan pertama sudah selesai', right: 'Kegiatan pertama belum terjadi' },
-        { aspect: 'Bentuk sebelum', left: 'Bentuk te (Vて)', right: 'Bentuk kamus (Vる)' },
-        { aspect: 'Contoh', left: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', right: 'ご飯[はん]を食[た]べる前[まえ]に、手[て]を洗[あら]います。' }
-      ],
-      note: 'Keduanya menyusun dua kegiatan berurutan — dari sisi yang berlawanan. Pasangan “sesudah” lain yang memakai bentuk lampau adalah Vた後[あと]で (G123, U19).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: 'ご飯[はん]を食[た]べるから、宿題[しゅくだい]をします。', right: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', reason: 'Vるから berarti alasan (“karena makan”), bukan “sesudah makan”. Pola sesudah memakai bentuk te + から.' },
-        { wrong: 'ご飯[はん]を食[た]べますから、宿題[しゅくだい]をします。', right: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', reason: 'Sebelum から di pola ini hanya boleh bentuk te, bukan bentuk ます.' },
-        { wrong: '食[た]べてからご飯[はん]を、宿題[しゅくだい]をします。', right: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', reason: 'から menempel langsung pada bentuk te; objek dan partikelnya tetap sebelum kata kerja.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vてから = sesudah melakukan: bentuk te + から.',
-        'Jangan tertukar dengan Vるから (alasan “karena”) — beda bentuk, beda makna.',
-        'Kebalikannya adalah Vる前[まえ]に (G071); versi urutan biasa adalah Vて、Vます (G076).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan: sesudah makan, kamu mengerjakan PR, lalu menonton TV.' }
+      {
+        "form": "から",
+        "label": "Menempel pada bentuk て"
+      },
+      {
+        "form": "駅[えき]へ行[い]きます",
+        "label": "Kegiatan berikutnya"
+      }
+    ],
+    "caption": "Kegiatan pertama · Acuan waktu · Kegiatan berikutnya",
+    "example": {
+      "ja": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+      "translation": "Setelah sarapan, aku akan pergi ke stasiun."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menaruh “sesudah” di awal: “Sesudah makan, saya mengerjakan PR.” Bahasa Jepang menaruh penandanya sesudah kegiatan pertama: 食[た]べてから. Dan “sesudah” di sini bukan kata bebas — ia menempel pada bentuk te, sehingga bentuk te-nya harus benar dulu (G075).',
-  meaning: 'Vてから menyatakan bahwa kegiatan kedua terjadi sesudah kegiatan pertama selesai. Polanya: bentuk te, lalu から, lalu kegiatan kedua — ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします. Kegiatan kedua boleh bentuk sekarang (rencana) atau lampau (cerita): ご飯[はん]を食[た]べてから、寝[ね]ました.\n\nPerangkap terbesar pola ini adalah から yang lain. Vるから berarti alasan — “karena”: 日本語[にほんご]を勉強[べんきょう]するから、学校[がっこう]へ行[い]きます (“Karena belajar bahasa Jepang, saya pergi ke sekolah”). Bentuknya membedakan makna: bentuk te + から = sesudah, bentuk kamus + から = karena. Satu huruf て mengubah “sesudah makan” menjadi “karena makan”.\n\nDibandingkan dengan Vて、Vます (G076), Vてから lebih menegaskan penyelesaian: kegiatan kedua baru dimulai sesudah yang pertama benar-benar selesai. Karena itu pola ini cocok untuk urutan dengan jeda atau syarat — sesudah pekerjaan selesai, sesudah PR selesai — sementara urutan biasa cukup memakai Vて、Vます.',
-  visual: { kind: 'formation', caption: 'Kegiatan pertama dalam bentuk te, lalu から — kegiatan kedua menunggu sampai yang pertama selesai.', items: [
-    { label: 'Kegiatan pertama', form: '食[た]べて', description: 'Makan — bentuk te (G075).' },
-    { label: 'Penanda “sesudah”', form: 'から', description: 'Menempel pada bentuk te.' },
-    { label: 'Kegiatan kedua', form: '宿題[しゅくだい]をします', description: 'Mengerjakan PR — sesudah makan.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan dua kegiatan dan mana yang selesai lebih dulu.',
-    'Ubah kegiatan pertama ke bentuk te.',
-    'Tempelkan から pada bentuk te itu.',
-    'Tulis kegiatan kedua — sekarang atau lampau, sesuai waktunya.'
-  ], borderline: { situation: 'Kamu ingin bilang “sesudah makan, saya mengerjakan PR”, tetapi menulis bentuk kamus sebelum から.', choice: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', reason: 'Bentuk kamus + から berarti alasan (“karena makan”), bukan “sesudah makan”. Pola sesudah wajib memakai bentuk te: 食[た]べてから.' } },
-  comparison: { title: 'Sesudah atau sebelum', leftLabel: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', rightLabel: 'ご飯[はん]を食[た]べる前[まえ]に、手[て]を洗[あら]います。', rows: [
-    { aspect: 'Yang ditandai', left: 'Kegiatan sesudah makan.', right: 'Kegiatan sebelum makan.' },
-    { aspect: 'Bentuk kegiatan pertama', left: 'Bentuk te: 食[た]べて.', right: 'Bentuk kamus: 食[た]べる.' },
-    { aspect: 'Urutan kejadian', left: 'Makan dulu, lalu mengerjakan PR.', right: 'Cuci tangan dulu, lalu makan.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan kegiatanmu sesudah makan.', ja: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', translation: 'Sesudah makan, saya mengerjakan PR.', note: '食[た]べてから menandai makan sudah selesai sebelum PR dimulai.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apa yang kamu lakukan sesudah makan.', ja: 'A：ご飯[はん]を食[た]べてから、何[なに]をしますか。\nB：宿題[しゅくだい]をします。', translation: 'A: Sesudah makan, kamu melakukan apa?\nB: Saya mengerjakan PR.', note: 'Pertanyaan memakai Vてから; jawabannya kegiatan kedua.' },
-    { kind: 'reading', context: 'Kamu menulis kegiatan sore harimu dalam dua rangkaian sesudah.', ja: '仕事[しごと]が終[お]わってから、家[いえ]へ帰[かえ]ります。ご飯[はん]を食[た]べてから、テレビを見[み]ます。', translation: 'Sesudah pekerjaan selesai, saya pulang ke rumah. Sesudah makan, saya menonton TV.', note: 'Dua pola Vてから: 終[お]わってから dan 食[た]べてから.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan から sesudah bentuk て",
+      "pattern": "V1 bentuk て + から、V2ます",
+      "groups": [
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "買[か]う",
+          "stem": "買[か]って",
+          "result": "買[か]ってから"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "読[よ]む",
+          "stem": "読[よ]んで",
+          "result": "読[よ]んでから"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "食[た]べる",
+          "stem": "食[た]べて",
+          "result": "食[た]べてから"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "準備[じゅんび]する",
+          "stem": "準備[じゅんび]して",
+          "result": "準備[じゅんび]してから"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "来[く]る",
+          "stem": "来[き]て",
+          "result": "来[き]てから"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Rencana besok",
+          "ja": "明日[あした]、朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+          "translation": "Besok, setelah sarapan, aku akan pergi ke stasiun."
+        },
+        {
+          "use": "Laporan kemarin",
+          "ja": "昨日[きのう]、朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きました。",
+          "translation": "Kemarin, setelah sarapan, aku pergi ke stasiun."
+        }
+      ],
+      "note": "Perhatikan bahwa 食[た]べてから tetap sama pada kedua kalimat. Keterangan waktu dan akhir V2, 行[い]きます atau 行[い]きました, membantu menempatkan rangkaian pada waktunya."
+    },
+    "examples": {
+      "heading": "Acuan waktu dalam tiga situasi",
+      "sentence": {
+        "label": "Rencana membeli hadiah",
+        "ja": "プレゼントを買[か]ってから、友達[ともだち]に会[あ]います。",
+        "translation": "Setelah membeli hadiah, aku akan bertemu teman."
+      },
+      "dialogue": {
+        "label": "Balasan untuk sebuah pesan",
+        "turns": [
+          {
+            "ja": "A: 今日[きょう]、返事[へんじ]を送[おく]りますか。",
+            "translation": "Hari ini kamu akan mengirim balasan?"
+          },
+          {
+            "ja": "B: はい。メッセージを読[よ]んでから、返事[へんじ]を送[おく]ります。",
+            "translation": "Ya. Setelah membaca pesannya, aku akan mengirim balasan."
+          }
+        ],
+        "note": "B akan membaca pesan lebih dulu. 読[よ]んでから menjadikan kegiatan membaca sebagai acuan bagi 返事[へんじ]を送[おく]ります, yaitu mengirim balasan. Waktu “hari ini” sudah disebut A."
+      },
+      "reading": {
+        "label": "Cerita tentang kemarin",
+        "ja": "昨日[きのう]、駅[えき]へ行[い]きました。\n友達[ともだち]に会[あ]ってから、一緒[いっしょ]に映画[えいが]を見[み]ました。",
+        "translation": "Kemarin aku pergi ke stasiun. Setelah bertemu teman, kami menonton film bersama."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan kegiatan yang menjadi acuan",
+      "steps": [
+        "Jadikan kegiatan itu V1. Jika membaca pesan dilakukan dulu, pilih 読[よ]む sebagai kata kerja awal.",
+        "Jadikan kegiatan itu V2. Dalam contoh membalas pesan, mengirim balasan dilakukan setelah pesan dibaca.",
+        "Jika kamu ingin menyebut bahwa V2 berlangsung sesudah V1 terjadi atau selesai, gunakan bentuk て + から pada kegiatan pertama.",
+        "Periksa bahwa から langsung mengikuti bentuk て atau で. Gunakan ます untuk kebiasaan atau rencana, dan ました untuk laporan lampau seperti pada contoh ini."
+      ],
+      "borderlineTitle": "Kalau kedua kegiatan berjarak dua jam",
+      "borderline": "Kamu berencana selesai sarapan pukul tujuh dan berangkat ke stasiun pukul sembilan. Seorang teman bertanya tentang urutan kegiatan itu.\n\n朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。 — Setelah sarapan, aku akan pergi ke stasiun.\n\nPola ini tetap wajar karena berangkat dilakukan setelah sarapan selesai. Kalimatnya hanya menyatakan hubungan waktu. Jika temanmu perlu tahu bahwa ada jeda dua jam atau bahwa kamu harus menunggu, sampaikan informasi itu secara tersendiri."
+    },
+    "comparison": {
+      "heading": "Merangkai urutan dan menyebut acuannya",
+      "leftLabel": "V1て、V2ます",
+      "rightLabel": "V1てから、V2ます",
+      "rows": [
+        {
+          "aspect": "Cara menyatakan urutan",
+          "left": "Merangkai dua kegiatan yang berurutan.",
+          "right": "Menyebut secara eksplisit bahwa kegiatan berikutnya berlangsung setelah kegiatan pertama."
+        },
+        {
+          "aspect": "Akhir bagian pertama",
+          "left": "食[た]べて",
+          "right": "食[た]べてから"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "朝[あさ]ご飯[はん]を食[た]べて、駅[えき]へ行[い]きます。",
+          "right": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Aku akan sarapan, lalu pergi ke stasiun.",
+          "right": "Setelah sarapan, aku akan pergi ke stasiun."
+        }
+      ],
+      "note": "食[た]べて merangkai dua kegiatan dalam rencana pagi. 食[た]べてから menyatakan lebih jelas bahwa selesai sarapan menjadi acuan waktu keberangkatan. Keduanya wajar untuk urutan ini.",
+      "mistakesHeading": "Periksa bentuk dan arah urutannya",
+      "mistakes": [
+        {
+          "kind": "alternative",
+          "wrong": "食[た]べますから",
+          "right": "食[た]べてから",
+          "reason": "食[た]べますから dapat menyatakan alasan dalam kalimat yang sesuai. Untuk makna waktu “setelah makan”, tambahkan から pada 食[た]べて."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "駅[えき]へ行[い]ってから、朝[あさ]ご飯[はん]を食[た]べます。",
+          "right": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+          "reason": "Kalimat dengan 行[い]ってから di awal gramatikal dan menempatkan pergi ke stasiun lebih dulu. Jika rencananya sarapan lebih dulu, tempatkan 食[た]べてから di bagian awal."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan pilih jawaban yang paling sesuai. Perhatikan kegiatan yang menjadi acuan, kegiatan berikutnya, dan waktu yang diminta."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan V1てから、V2 untuk menyatakan dengan jelas bahwa kegiatan berikutnya berlangsung sesudah kegiatan pertama terjadi atau selesai.",
+        "Tambahkan から pada bentuk て kegiatan pertama, termasuk bentuk yang berakhir dengan で. Pilih akhir V2 sesuai konteks waktu.",
+        "Pola ini memberi acuan urutan. Jeda waktu atau keharusan menunggu perlu dijelaskan jika informasi itu penting.\n\nKamu ingin mengatakan bahwa kamu akan pergi ke stasiun setelah selesai bersiap.\n準備[じゅんび]してから、駅[えき]へ行[い]きます。 — Setelah bersiap, aku akan pergi ke stasiun."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat sopan untuk menceritakan rencana menyiapkan hadiah kepada seorang teman. Pada kalimat pertama, sampaikan bahwa kamu akan pergi ke stasiun setelah membeli hadiah. Pada kalimat kedua, sampaikan bahwa kamu akan menyerahkan hadiah setelah bertemu temanmu di stasiun. Sebutkan acuan waktu secara eksplisit pada setiap kalimat."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "朝[あさ]ご飯[はん]を食[た]べてから berarti “setelah sarapan”. Selesai sarapan menjadi acuan waktu bagi 駅[えき]へ行[い]きます. Jadi, **pergi ke stasiun dilakukan sesudah sarapan selesai**.",
+        "conclusion": "Kegiatan pertama, sarapan, disebut V1. Kegiatan berikutnya, pergi ke stasiun, disebut V2. Kata “akan” pada terjemahan sesuai dengan obrolan tentang rencana.",
+        "note": {
+          "heading": "Baca waktunya dari konteks",
+          "body": "Saat mengucapkan kalimat ini, kamu masih membicarakan rencana pagi. Sarapan menjadi acuan untuk keberangkatan meski kedua kegiatan itu masih akan dilakukan."
+        }
+      },
+      "formation": {
+        "intro": "Ubah kata kerja kegiatan pertama ke bentuk て yang sudah kamu pelajari. Tambahkan から tepat sesudahnya. Bagian V1てから kini memberi acuan waktu, lalu V2 menyebut kegiatan berikutnya.\n\n買[か]う berarti “membeli”, 読[よ]む berarti “membaca”, 準備[じゅんび]する berarti “bersiap”, dan 来[く]る berarti “datang”. Kolom “Bentuk て” menunjukkan kata kerja yang siap diikuti から.\n\nKetiga kelompok menambahkan から dengan cara yang sama. Pada 読[よ]む, bentuk て berakhir dengan で. Pertahankan 読[よ]んで secara utuh dan tambahkan から menjadi 読[よ]んでから.\n\n明日[あした] berarti “besok” dan 昨日[きのう] berarti “kemarin”.",
+        "worked": [
+          {
+            "form": "朝[あさ]ご飯[はん]を食[た]べる",
+            "label": "Kegiatan pertama dengan bentuk kamus"
+          },
+          {
+            "form": "朝[あさ]ご飯[はん]を食[た]べて",
+            "label": "Kegiatan pertama dengan bentuk て"
+          },
+          {
+            "form": "朝[あさ]ご飯[はん]を食[た]べてから",
+            "label": "Acuan waktu setelah から ditambahkan"
+          },
+          {
+            "form": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Setelah sarapan, aku akan pergi ke stasiun.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk て · Bentuk て + から",
+        "rows": [
+          {
+            "verb": "買[か]う",
+            "stem": "買[か]って",
+            "result": "買[か]ってから"
+          },
+          {
+            "verb": "読[よ]む",
+            "stem": "読[よ]んで",
+            "result": "読[よ]んでから"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べて",
+            "result": "食[た]べてから"
+          },
+          {
+            "verb": "準備[じゅんび]する",
+            "stem": "準備[じゅんび]して",
+            "result": "準備[じゅんび]してから"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]て",
+            "result": "来[き]てから"
+          }
+        ],
+        "variantsHeading": "Rencana besok dan laporan kemarin",
+        "noteHeading": "Bentuk awal tetap sama"
+      },
+      "examples": {
+        "intro": "Pada setiap contoh, cari kegiatan yang menjadi acuan dan kegiatan yang menyusul.",
+        "sentenceNote": "買[か]ってから menjadikan pembelian hadiah sebagai acuan waktu. 会[あ]います (bertemu) menyebut kegiatan berikutnya. Konteksnya adalah rencana, sehingga pembelian hadiah masih akan dilakukan.",
+        "readingNote": "昨日[きのう] menetapkan waktu cerita. Pada kalimat kedua, 会[あ]ってから menjadikan pertemuan dengan teman sebagai acuan. 見[み]ました (menonton) melaporkan kegiatan yang berlangsung sesudahnya.",
+        "sentenceContext": "Kamu akan menemui seorang teman. Sebelum bertemu, kamu berencana membeli プレゼント (hadiah). 友達[ともだち] berarti “teman”.",
+        "dialogueContext": "A ingin tahu kapan B akan membalas pesan. 今日[きょう] berarti “hari ini”, 返事[へんじ] berarti “balasan”, メッセージ berarti “pesan”, dan 送[おく]る berarti “mengirim”.",
+        "readingContext": "Kamu menceritakan kegiatan kemarin bersama teman. 一緒[いっしょ]に berarti “bersama” dan 映画[えいが] berarti “film”."
+      },
+      "usage": {
+        "intro": "Pakai pola ini saat kamu ingin menyebut dengan jelas sesudah kegiatan apa tindakan berikutnya berlangsung.",
+        "titles": [
+          "Kegiatan apa yang terjadi lebih dulu?",
+          "Kegiatan apa yang menyusul?",
+          "Perlukah hubungan “sesudah” disebut secara langsung?",
+          "Sudah tepatkah bentuk V1 dan akhir V2?"
+        ],
+        "examplesHeading": "Rutinitas dan laporan lampau",
+        "examples": [
+          {
+            "label": "Rutinitas — Kamu menjelaskan kebiasaanmu pada pagi hari. 出[で]かける berarti “keluar” atau “berangkat”.",
+            "ja": "朝[あさ]ご飯[はん]を食[た]べてから、出[で]かけます。",
+            "translation": "Setelah sarapan, aku berangkat."
+          },
+          {
+            "label": "Laporan lampau — Kamu bercerita tentang kegiatan kemarin sebelum pergi ke stasiun.",
+            "ja": "昨日[きのう]、朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きました。",
+            "translation": "Kemarin, setelah sarapan, aku pergi ke stasiun."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kedua kalimat ini menyampaikan rencana yang sama. Sarapan dilakukan lebih dulu, lalu penutur pergi ke stasiun.",
+        "closing": "Acuan kegiatan ini bisa menjawab “Kapan kamu berangkat?” meski jam keberangkatannya belum ditentukan."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G077-Q4",
+            "heading": "Rencana sebelum keluar"
+          },
+          {
+            "questionId": "G077-Q5",
+            "heading": "Cerita tentang hadiah"
+          },
+          {
+            "questionId": "G077-Q6",
+            "heading": "Memeriksa catatan"
+          },
+          {
+            "questionId": "G077-Q7",
+            "heading": "Rencana malam hari"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "プレゼント",
+            "translation": "hadiah"
+          },
+          {
+            "ja": "駅[えき]",
+            "translation": "stasiun"
+          },
+          {
+            "ja": "友達[ともだち]",
+            "translation": "teman"
+          },
+          {
+            "ja": "買[か]う",
+            "translation": "membeli"
+          },
+          {
+            "ja": "行[い]く",
+            "translation": "pergi"
+          },
+          {
+            "ja": "会[あ]う",
+            "translation": "bertemu"
+          },
+          {
+            "ja": "渡[わた]す",
+            "translation": "menyerahkan"
+          }
+        ],
+        "rubric": [
+          "Pada kalimat pertama, membeli hadiah dilakukan sebelum pergi ke stasiun. Pada kalimat kedua, bertemu teman di stasiun dilakukan sebelum menyerahkan hadiah.",
+          "Pada kedua kalimat, kegiatan pertama memakai bentuk て yang langsung diikuti から.",
+          "Kata kerja akhir pada kedua kalimat memakai bentuk sopan ます untuk menyampaikan rencana."
+        ],
+        "writingHint": "Gunakan てから untuk menyatakan acuan waktu pada kedua kalimat."
+      }
+    }
+  },
+  "indonesianContrast": "Kata “setelah” biasanya disebut di awal frasa dalam bahasa Indonesia. Dalam pola Jepang ini, から muncul tepat sesudah kata kerja kegiatan pertama dalam bentuk て. Bagian itu memberi acuan waktu bagi kegiatan yang menyusul.",
+  "meaning": "Seorang teman bertanya kapan kamu akan berangkat ke 駅[えき] (stasiun). Kamu ingin menjelaskan apa yang akan kamu lakukan sebelum berangkat.\n\n朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。 — Setelah sarapan, aku akan pergi ke stasiun.\n\n朝[あさ]ご飯[はん]を食[た]べてから berarti “setelah sarapan”. Selesai sarapan menjadi acuan waktu bagi 駅[えき]へ行[い]きます. Jadi, **pergi ke stasiun dilakukan sesudah sarapan selesai**.\n\nKegiatan pertama, sarapan, disebut V1. Kegiatan berikutnya, pergi ke stasiun, disebut V2. Kata “akan” pada terjemahan sesuai dengan obrolan tentang rencana.\n\nSaat mengucapkan kalimat ini, kamu masih membicarakan rencana pagi. Sarapan menjadi acuan untuk keberangkatan meski kedua kegiatan itu masih akan dilakukan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan から sesudah bentuk て",
+    "items": [
+      {
+        "label": "Kegiatan pertama dengan bentuk kamus",
+        "form": "朝[あさ]ご飯[はん]を食[た]べる",
+        "description": "Mulai dari kegiatan sarapan."
+      },
+      {
+        "label": "Kegiatan pertama dengan bentuk て",
+        "form": "朝[あさ]ご飯[はん]を食[た]べて",
+        "description": "Gunakan 食[た]べて, bentuk て dari 食[た]べる."
+      },
+      {
+        "label": "Acuan waktu setelah から ditambahkan",
+        "form": "朝[あさ]ご飯[はん]を食[た]べてから",
+        "description": "Tambahkan から untuk menyatakan “setelah sarapan”."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+        "description": "Tambahkan 駅[えき]へ行[い]きます sebagai kegiatan berikutnya."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Kegiatan apa yang terjadi lebih dulu? Jadikan kegiatan itu V1. Jika membaca pesan dilakukan dulu, pilih 読[よ]む sebagai kata kerja awal.",
+      "Kegiatan apa yang menyusul? Jadikan kegiatan itu V2. Dalam contoh membalas pesan, mengirim balasan dilakukan setelah pesan dibaca.",
+      "Perlukah hubungan “sesudah” disebut secara langsung? Jika kamu ingin menyebut bahwa V2 berlangsung sesudah V1 terjadi atau selesai, gunakan bentuk て + から pada kegiatan pertama.",
+      "Sudah tepatkah bentuk V1 dan akhir V2? Periksa bahwa から langsung mengikuti bentuk て atau で. Gunakan ます untuk kebiasaan atau rencana, dan ました untuk laporan lampau seperti pada contoh ini."
+    ],
+    "borderline": {
+      "situation": "Kamu berencana selesai sarapan pukul tujuh dan berangkat ke stasiun pukul sembilan. Seorang teman bertanya tentang urutan kegiatan itu.",
+      "choice": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+      "reason": "Pola ini tetap wajar karena berangkat dilakukan setelah sarapan selesai. Kalimatnya hanya menyatakan hubungan waktu. Jika temanmu perlu tahu bahwa ada jeda dua jam atau bahwa kamu harus menunggu, sampaikan informasi itu secara tersendiri."
+    }
+  },
+  "comparison": {
+    "title": "Merangkai urutan dan menyebut acuannya",
+    "leftLabel": "V1て、V2ます",
+    "rightLabel": "V1てから、V2ます",
+    "rows": [
+      {
+        "aspect": "Cara menyatakan urutan",
+        "left": "Merangkai dua kegiatan yang berurutan.",
+        "right": "Menyebut secara eksplisit bahwa kegiatan berikutnya berlangsung setelah kegiatan pertama."
+      },
+      {
+        "aspect": "Akhir bagian pertama",
+        "left": "食[た]べて",
+        "right": "食[た]べてから"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "朝[あさ]ご飯[はん]を食[た]べて、駅[えき]へ行[い]きます。",
+        "right": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Aku akan sarapan, lalu pergi ke stasiun.",
+        "right": "Setelah sarapan, aku akan pergi ke stasiun."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu akan menemui seorang teman. Sebelum bertemu, kamu berencana membeli プレゼント (hadiah). 友達[ともだち] berarti “teman”.",
+      "ja": "プレゼントを買[か]ってから、友達[ともだち]に会[あ]います。",
+      "translation": "Setelah membeli hadiah, aku akan bertemu teman.",
+      "note": "買[か]ってから menjadikan pembelian hadiah sebagai acuan waktu. 会[あ]います (bertemu) menyebut kegiatan berikutnya. Konteksnya adalah rencana, sehingga pembelian hadiah masih akan dilakukan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A ingin tahu kapan B akan membalas pesan. 今日[きょう] berarti “hari ini”, 返事[へんじ] berarti “balasan”, メッセージ berarti “pesan”, dan 送[おく]る berarti “mengirim”.",
+      "ja": "A: 今日[きょう]、返事[へんじ]を送[おく]りますか。\nB: はい。メッセージを読[よ]んでから、返事[へんじ]を送[おく]ります。",
+      "translation": "A: Hari ini kamu akan mengirim balasan?\nB: Ya. Setelah membaca pesannya, aku akan mengirim balasan.",
+      "note": "B akan membaca pesan lebih dulu. 読[よ]んでから menjadikan kegiatan membaca sebagai acuan bagi 返事[へんじ]を送[おく]ります, yaitu mengirim balasan. Waktu “hari ini” sudah disebut A."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu menceritakan kegiatan kemarin bersama teman. 一緒[いっしょ]に berarti “bersama” dan 映画[えいが] berarti “film”.",
+      "ja": "昨日[きのう]、駅[えき]へ行[い]きました。\n友達[ともだち]に会[あ]ってから、一緒[いっしょ]に映画[えいが]を見[み]ました。",
+      "translation": "Kemarin aku pergi ke stasiun. Setelah bertemu teman, kami menonton film bersama.",
+      "note": "昨日[きのう] menetapkan waktu cerita. Pada kalimat kedua, 会[あ]ってから menjadikan pertemuan dengan teman sebagai acuan. 見[み]ました (menonton) melaporkan kegiatan yang berlangsung sesudahnya."
+    }
   ],
-  production: { prompt: 'Katakan: sesudah makan, kamu mengerjakan PR, lalu menonton TV.', given: ['ご飯[はん]を食[た]べます — makan', '宿題[しゅくだい]をします — mengerjakan PR', 'テレビを見[み]ます — menonton TV'], rubric: ['Kegiatan pertama memakai bentuk te + から.', 'Kegiatan kedua dan ketiga dirangkai dengan benar.', 'Objek PR dan TV memakai を.'], sample: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をして、テレビを見[み]ます。', translation: 'Sesudah makan, saya mengerjakan PR, lalu menonton TV.', note: 'Sesudah から, rangkaian berlanjut dengan bentuk te biasa (G076): して, lalu 見[み]ます.' },
-  questions: [
-    { prompt: 'Kamu mengerjakan PR sesudah makan. Lengkapi kalimatmu.', stem: 'ご飯[はん]を食[た]べて＿＿、宿題[しゅくだい]をします。', options: ['前[まえ]に', 'から', 'ときに', 'ながら'], answer: 1, feedback: ['前[まえ]に berarti “sebelum” — urutannya terbalik.', 'Tepat. 食[た]べてから berarti “sesudah makan”.', 'ときに berarti “ketika” — bukan “sesudah”.', 'ながら berarti “sambil” — kedua kegiatan bersamaan, bukan berurutan.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: '仕事[しごと]が終[お]わってから、家[いえ]へ帰[かえ]ります。', options: ['Pembicara pulang sebelum pekerjaan selesai.', 'Pembicara pulang sesudah pekerjaan selesai.', 'Pembicara tidak bekerja hari ini.', 'Pembicara meminta pendengar pulang.'], answer: 1, feedback: ['Urutan itu justru terbalik: から menandai kegiatan pertama selesai dulu.', 'Tepat. 終[お]わってから = sesudah selesai.', 'Kalimat menyatakan pekerjaan selesai, bukan tidak bekerja.', 'Kalimat menyatakan kegiatan pembicara, bukan permintaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: 'ご飯[はん]を食[た]べるから、宿題[しゅくだい]をします。', options: ['ご飯[はん]を食[た]べますから、宿題[しゅくだい]をします。', 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', 'ご飯[はん]を食[た]べないから、宿題[しゅくだい]をします。', 'ご飯[はん]を食[た]べたから、宿題[しゅくだい]をします。'], answer: 1, feedback: ['Bentuk ます + から juga bukan pola sesudah.', 'Tepat. Pola sesudah memakai bentuk te + から: 食[た]べてから.', 'Artinya berubah menjadi alasan “karena tidak makan”.', 'Bentuk た + から juga berarti alasan (“karena sudah makan”), bukan “sesudah makan”.'] },
-    { prompt: 'Lengkapi kalimat tentang kegiatan sesudah pekerjaan selesai.', stem: '仕事[しごと]が終[お]わってから、家[いえ]へ＿＿。', options: ['帰[かえ]ります', '帰[かえ]って', '帰[かえ]る', '帰[かえ]った'], answer: 0, feedback: ['Tepat. Kegiatan kedua menutup kalimat dengan ます.', 'Bentuk te tidak menutup kalimat; dibutuhkan ます.', 'Bentuk kamus menutup kalimat dengan gaya kasual; kalimat ini memakai gaya sopan.', 'Bentuk lampau; konteks ini rencana sesudah bekerja.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat sopan untuk menceritakan rencana menyiapkan hadiah kepada seorang teman. Pada kalimat pertama, sampaikan bahwa kamu akan pergi ke stasiun setelah membeli hadiah. Pada kalimat kedua, sampaikan bahwa kamu akan menyerahkan hadiah setelah bertemu temanmu di stasiun. Sebutkan acuan waktu secara eksplisit pada setiap kalimat.",
+    "given": [
+      "プレゼント — hadiah",
+      "駅[えき] — stasiun",
+      "友達[ともだち] — teman",
+      "買[か]う — membeli",
+      "行[い]く — pergi",
+      "会[あ]う — bertemu",
+      "渡[わた]す — menyerahkan"
+    ],
+    "rubric": [
+      "Pada kalimat pertama, membeli hadiah dilakukan sebelum pergi ke stasiun. Pada kalimat kedua, bertemu teman di stasiun dilakukan sebelum menyerahkan hadiah.",
+      "Pada kedua kalimat, kegiatan pertama memakai bentuk て yang langsung diikuti から.",
+      "Kata kerja akhir pada kedua kalimat memakai bentuk sopan ます untuk menyampaikan rencana."
+    ],
+    "sample": "プレゼントを買[か]ってから、駅[えき]へ行[い]きます。\n駅[えき]で友達[ともだち]に会[あ]ってから、プレゼントを渡[わた]します。",
+    "translation": "Setelah membeli hadiah, aku akan pergi ke stasiun.\nSetelah bertemu teman di stasiun, aku akan menyerahkan hadiah.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Besok kamu akan bersiap, lalu berangkat. Pilih kalimat yang menyebut secara eksplisit bahwa keberangkatan dilakukan setelah persiapan selesai.",
+      "stem": "",
+      "options": [
+        "明日[あした]、準備[じゅんび]して、出[で]かけます。",
+        "明日[あした]、出[で]かけてから、準備[じゅんび]します。",
+        "明日[あした]、準備[じゅんび]してから、出[で]かけます。",
+        "昨日[きのう]、準備[じゅんび]してから、出[で]かけました。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat ini gramatikal dan merangkai dua kegiatan dalam urutan yang tepat. Tugasnya meminta selesai bersiap disebut secara eksplisit sebagai acuan keberangkatan.",
+        "Kalimat ini gramatikal, tetapi 出[で]かけてから menjadikan keberangkatan sebagai kegiatan yang lebih dulu. Rencanamu menempatkan bersiap lebih dulu.",
+        "準備[じゅんび]してから menandai selesai bersiap sebagai acuan. 明日[あした] dan 出[で]かけます sesuai dengan rencana untuk besok.",
+        "Urutannya sesuai. 昨日[きのう] dan 出[で]かけました menempatkan kedua kegiatan pada waktu lampau, sedangkan rencanamu untuk besok."
+      ]
+    },
+    {
+      "prompt": "Seorang teman menceritakan apa yang ia lakukan kemarin. 渡[わた]す berarti “menyerahkan”. Apa yang dapat kamu simpulkan dari kalimatnya?",
+      "stem": "昨日[きのう]、ユキさんに会[あ]ってから、プレゼントを渡[わた]しました。",
+      "options": [
+        "Ia menyerahkan hadiah setelah bertemu Yuki.",
+        "Ia menyerahkan hadiah sebelum bertemu Yuki.",
+        "Ia menyerahkan hadiah tepat saat bertemu Yuki.",
+        "Ia akan menyerahkan hadiah setelah bertemu Yuki."
+      ],
+      "answer": 0,
+      "feedback": [
+        "会[あ]ってから menempatkan pertemuan lebih dulu. 渡[わた]しました (menyerahkan) menyebut kegiatan yang menyusul.",
+        "Kalimat ini menempatkan pertemuan sebagai acuan untuk penyerahan hadiah. Jadi, pertemuan terjadi lebih dulu.",
+        "Kalimatnya menyatakan bahwa penyerahan hadiah terjadi setelah pertemuan. Selang waktu antara kedua kegiatan belum disebut.",
+        "昨日[きのう] dan 渡[わた]しました menempatkan cerita pada waktu lampau. Temanmu melaporkan kegiatan yang sudah terjadi."
+      ]
+    },
+    {
+      "prompt": "Catatanmu harus menyatakan “Kemarin, setelah membeli hadiah, aku bertemu teman.” Pilih perbaikan yang menyatakan hubungan itu secara eksplisit.",
+      "stem": "昨日[きのう]、プレゼントを買[か]いますてから、友達[ともだち]に会[あ]いました。",
+      "options": [
+        "昨日[きのう]、プレゼントを買[か]いてから、友達[ともだち]に会[あ]いました。",
+        "昨日[きのう]、プレゼントを買[か]ってから、友達[ともだち]に会[あ]いました。",
+        "昨日[きのう]、プレゼントを買[か]って、友達[ともだち]に会[あ]いました。",
+        "昨日[きのう]、友達[ともだち]に会[あ]ってから、プレゼントを買[か]いました。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Akhiran いて dipakai pada banyak kata kerja berakhiran く. 買[か]う berakhir dengan う, sehingga bentuk yang dipakai di sini adalah 買[か]って sebelum から.",
+        "買[か]ってから menjadikan pembelian hadiah sebagai acuan waktu. 会[あ]いました mempertahankan bentuk akhir untuk laporan kemarin.",
+        "Kalimat ini gramatikal sebagai rangkaian dua kegiatan. Tugasnya meminta pembelian hadiah menjadi acuan waktu yang disebut secara eksplisit.",
+        "Kalimat ini gramatikal, tetapi 会[あ]ってから menempatkan pertemuan lebih dulu. Catatanmu perlu menempatkan pembelian hadiah lebih dulu."
+      ]
+    },
+    {
+      "prompt": "Sebelum tidur, kamu berencana membaca buku. Lengkapi bagian kosong untuk menyatakan secara eksplisit “setelah membaca”. 本[ほん] berarti “buku” dan 寝[ね]る berarti “tidur” atau “beranjak tidur”.",
+      "stem": "本[ほん]を（　）、寝[ね]ます。",
+      "options": [
+        "読[よ]んてから",
+        "読[よ]んで",
+        "読[よ]むてから",
+        "読[よ]んでから"
+      ],
+      "answer": 3,
+      "feedback": [
+        "読[よ]む memakai bentuk て berakhiran んで. Gunakan で sebelum から pada kata kerja ini.",
+        "読[よ]んで dapat merangkai kegiatan membaca dan tidur. Tugasnya meminta kegiatan membaca dinyatakan secara eksplisit sebagai acuan waktu tidur.",
+        "読[よ]む perlu diubah ke bentuk て. Gunakan 読[よ]んで, lalu tambahkan から.",
+        "読[よ]んで adalah bentuk て dari 読[よ]む. Tambahkan から untuk menyatakan bahwa tidur direncanakan sesudah membaca."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '食[た]べます', to: '食[た]べて → 食[た]べてから。', note: 'Ubah ke bentuk te dulu, baru tempel から.' }], rows: [
-    { base: '食[た]べます', formed: '食[た]べてから。', note: 'V2: る → て + から.' },
-    { base: '終[お]わります', formed: '終[お]わってから。', note: 'V1: る → って + から.' },
-    { base: '起[お]きます', formed: '起[お]きてから。', note: 'V2: る → て + から.' },
-    { base: 'します', formed: 'してから。', note: 'V3: して + から.' }
-  ], note: 'Kegiatan pertama selalu bentuk te (G075). Jangan tertukar dengan Vるから yang berarti alasan.' },
-  mistakes: [
-    { wrong: 'ご飯[はん]を食[た]べるから、宿題[しゅくだい]をします。', right: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', reason: 'Vるから berarti alasan (“karena makan”), bukan “sesudah makan”.' },
-    { wrong: 'ご飯[はん]を食[た]べますから、宿題[しゅくだい]をします。', right: 'ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。', reason: 'Sebelum から di pola ini hanya boleh bentuk te, bukan bentuk ます.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "朝[あさ]ご飯[はん]を食[た]べる",
+        "to": "朝[あさ]ご飯[はん]を食[た]べて",
+        "note": "Gunakan 食[た]べて, bentuk て dari 食[た]べる."
+      },
+      {
+        "from": "朝[あさ]ご飯[はん]を食[た]べて",
+        "to": "朝[あさ]ご飯[はん]を食[た]べてから",
+        "note": "Tambahkan から untuk menyatakan “setelah sarapan”."
+      },
+      {
+        "from": "朝[あさ]ご飯[はん]を食[た]べてから",
+        "to": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+        "note": "Tambahkan 駅[えき]へ行[い]きます sebagai kegiatan berikutnya."
+      }
+    ],
+    "rows": [
+      {
+        "base": "買[か]って",
+        "formed": "買[か]ってから",
+        "note": "Tambahkan から tepat setelah 買[か]って."
+      },
+      {
+        "base": "読[よ]んで",
+        "formed": "読[よ]んでから",
+        "note": "Tambahkan から tepat setelah 読[よ]んで."
+      },
+      {
+        "base": "食[た]べて",
+        "formed": "食[た]べてから",
+        "note": "Tambahkan から tepat setelah 食[た]べて."
+      },
+      {
+        "base": "準備[じゅんび]して",
+        "formed": "準備[じゅんび]してから",
+        "note": "Tambahkan から tepat setelah 準備[じゅんび]して."
+      },
+      {
+        "base": "来[き]て",
+        "formed": "来[き]てから",
+        "note": "Tambahkan から tepat setelah 来[き]て."
+      }
+    ],
+    "note": "Perhatikan bahwa 食[た]べてから tetap sama pada kedua kalimat. Keterangan waktu dan akhir V2, 行[い]きます atau 行[い]きました, membantu menempatkan rangkaian pada waktunya."
+  },
+  "mistakes": [
+    {
+      "wrong": "食[た]べますから",
+      "right": "食[た]べてから",
+      "reason": "食[た]べますから dapat menyatakan alasan dalam kalimat yang sesuai. Untuk makna waktu “setelah makan”, tambahkan から pada 食[た]べて."
+    },
+    {
+      "wrong": "駅[えき]へ行[い]ってから、朝[あさ]ご飯[はん]を食[た]べます。",
+      "right": "朝[あさ]ご飯[はん]を食[た]べてから、駅[えき]へ行[い]きます。",
+      "reason": "Kalimat dengan 行[い]ってから di awal gramatikal dan menempatkan pergi ke stasiun lebih dulu. Jika rencananya sarapan lebih dulu, tempatkan 食[た]べてから di bagian awal."
+    }
   ]
 };

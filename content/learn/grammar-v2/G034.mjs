@@ -1,122 +1,502 @@
 export default {
-  id: 'G034',
-  title: 'Menyatakan keberadaan makhluk hidup dengan Nがいます',
-  heading: '“Ada (orang / hewan)...” — keberadaan makhluk hidup.',
-  definition: 'Bahasa Indonesia memakai satu kata “ada” untuk semua: “Ada kucing” dan “Ada buku.” Bahasa Jepang membedakannya: makhluk hidup yang bisa bergerak sendiri — orang dan hewan — memakai います, sedangkan benda memakai あります (G035).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '犬[いぬ]', label: 'KATA BENDA HIDUP', note: 'Orang atau hewan yang keberadaannya dinyatakan.' },
-      { form: 'が', label: 'PENANDA SUBJEK', note: 'が menandai siapa yang ada (G033).' },
-      { form: 'います', label: 'ADA — MAKHLUK HIDUP', note: 'Kata kerja keberadaan khusus untuk orang dan hewan.' }
-    ],
-    caption: '犬[いぬ]がいます。— “Ada anjing.” Kalau yang ada bisa bergerak sendiri, pakai います.',
-    example: { ja: '先生[せんせい]がいます。', translation: 'Ada guru. Keberadaan orang, tanpa menyebut tempat.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Kata benda hidup ＋ が ＋ います.', pattern: 'N ＋ が ＋ います',
-      groups: [
-        { group: 'Orang', verb: '先生[せんせい]', stem: '先生[せんせい]が', result: '先生[せんせい]がいます' },
-        { group: 'Keluarga', verb: '妹[いもうと]', stem: '妹[いもうと]が', result: '妹[いもうと]がいます' },
-        { group: 'Hewan', verb: '犬[いぬ]', stem: '犬[いぬ]が', result: '犬[いぬ]がいます' }
-      ],
-      variants: [
-        { use: 'Pernyataan', ja: '友達[ともだち]がいます。', translation: 'Ada teman. / Saya punya teman.' },
-        { use: 'Pertanyaan', ja: '兄弟[きょうだい]がいますか。', translation: 'Apakah kamu punya saudara?' },
-        { use: 'Negatif', ja: '犬[いぬ]がいません。', translation: 'Tidak ada anjing.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai います untuk benda — 本[ほん]がいます salah, yang benar 本[ほん]があります (G035). Jangan juga menghilangkan が: 犬[いぬ]います tidak lengkap.'
-    },
-    examples: {
-      heading: 'Tiga situasi keberadaan.',
-      sentence: { label: '1 · Kalimat tunggal — hewan peliharaan', ja: '私[わたし]は犬[いぬ]がいます。', translation: 'Saya punya anjing. (Secara harfiah: anjing ada [pada saya].)' },
-      dialogue: {
-        label: '2 · Dialog — bertanya tentang keluarga',
-        turns: [
-          { ja: 'A：兄弟[きょうだい]がいますか。', translation: 'Apakah kamu punya saudara?' },
-          { ja: 'B：はい、妹[いもうと]がいます。', translation: 'Ya, saya punya adik perempuan.' }
-        ],
-        note: 'Pertanyaan “punya...?” dalam bahasa Jepang memakai pola keberadaan: ～がいますか.'
+  "id": "G034",
+  "title": "Menyatakan keberadaan dengan Nがいます",
+  "heading": "Memberi tahu siapa yang ada",
+  "definition": "Kamu dan seorang teman baru sedang bercerita tentang saudara. Temanmu belum tahu siapa saja saudaramu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "兄[あに]",
+        "label": "Orang yang disebut"
       },
-      reading: { label: '3 · Bacaan singkat — keluarga saya', ja: '私[わたし]の家族[かぞく]は4人[にん]です。父[ちち]と母[はは]と妹[いもうと]がいます。犬[いぬ]もいます。', translation: 'Keluarga saya 4 orang. Ada ayah, ibu, dan adik perempuan. Ada juga anjing.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan siapa atau apa yang ada — orang atau hewan?',
-        'Kalau orang atau hewan, pilih います (bukan あります).',
-        'Tandai dengan が: N ＋ が ＋ います.',
-        'Untuk meniadakan, pakai いません: N ＋ が ＋ いません.'
-      ],
-      borderlineTitle: 'Kasus batas: ikan — hidup atau makanan?',
-      borderline: 'Ikan yang berenang di akuarium adalah makhluk hidup: 水族館[すいぞくかん]に魚[さかな]がいます. Tetapi ikan yang sudah menjadi hidangan di atas meja adalah benda: 魚[さかな]があります. Bukan jenis bendanya yang menentukan, melainkan keadaannya — masih hidup dan bergerak, atau sudah menjadi barang.'
-    },
-    comparison: {
-      heading: 'います vs あります — hidup vs benda.', leftLabel: '～がいます', rightLabel: '～があります (G035)',
-      rows: [
-        { aspect: 'Untuk', left: 'Orang dan hewan', right: 'Benda dan tumbuhan' },
-        { aspect: 'Contoh', left: '犬[いぬ]がいます。', right: '本[ほん]があります。' },
-        { aspect: 'Makna “punya”', left: '私[わたし]は友達[ともだち]がいます。', right: '私[わたし]は車[くるま]があります。' }
-      ],
-      note: 'Keduanya sama-sama berarti “ada” dan sama-sama bisa berarti “punya”. Bedanya hanya pada jenis yang ada. Kalau tempatnya disebut, polanya menjadi NにNがいます (G036) dan NにNがあります (G037).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '本[ほん]がいます。', right: '本[ほん]があります。', reason: 'Buku adalah benda — keberadaannya memakai あります, bukan います.' },
-        { wrong: '犬[いぬ]います。', right: '犬[いぬ]がいます。', reason: 'Yang ada harus ditandai が. Tanpa が, kalimatnya tidak lengkap.' },
-        { wrong: '私[わたし]は犬[いぬ]です。', right: '私[わたし]は犬[いぬ]がいます。', reason: '“Saya anjing” dan “saya punya anjing” berbeda. Keberadaan memakai がいます, bukan です.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'います hanya untuk orang dan hewan: N ＋ が ＋ います.',
-        'Benda memakai あります (G035) — jangan tertukar.',
-        'います juga berarti “punya” untuk orang dan hewan.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa kamu punya adik perempuan dan seekor kucing.' }
+      {
+        "form": "が",
+        "label": "Penanda siapa yang ada"
+      },
+      {
+        "form": "います",
+        "label": "Keberadaan, disampaikan dengan sopan"
+      }
+    ],
+    "caption": "Orang atau hewan + penanda が + います",
+    "example": {
+      "ja": "兄[あに]がいます。",
+      "translation": "Saya punya kakak laki-laki."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “ada” dan “punya” untuk semua hal: “Ada kucing”, “Ada buku”, “Saya punya teman”, “Saya punya mobil.” Bahasa Jepang memisahkan berdasarkan jenisnya: yang hidup memakai います, yang benda memakai あります. Jadi sebelum memilih kata, tanyakan dulu: yang ada ini makhluk hidup atau benda?',
-  meaning: 'います menyatakan keberadaan makhluk hidup — orang dan hewan yang bisa bergerak sendiri. 犬[いぬ]がいます berarti ada anjing; 友達[ともだち]がいます berarti ada teman. Polanya selalu kata benda ＋ が ＋ います, dan が menandai siapa yang ada.\n\nPola yang sama juga dipakai untuk menyatakan kepemilikan atas makhluk hidup. 私[わたし]は犬[いぬ]がいます secara harfiah berarti “anjing ada (pada saya)”, tetapi diterjemahkan “Saya punya anjing.” Begitu pula 兄弟[きょうだい]がいますか menanyakan “Apakah kamu punya saudara?” — pertanyaan tentang kepemilikan yang memakai mesin keberadaan.\n\nBatasnya jelas: います tidak pernah dipakai untuk benda. Buku, mobil, meja, dan rumah memakai あります (G035). Pengecualian yang perlu diingat adalah keadaan, bukan jenisnya: ikan hidup di akuarium memakai います, tetapi ikan sebagai hidangan memakai あります. Kalau ragu, tanyakan apakah hal itu masih hidup dan bisa bergerak sendiri.',
-  visual: { kind: 'formation', caption: 'Yang ada bisa bergerak sendiri? Pakai います — bukan あります.', items: [
-    { label: 'Yang ada', form: '犬[いぬ]', description: 'Orang atau hewan — makhluk hidup.' },
-    { label: 'Penanda', form: 'が', description: 'Menandai siapa yang ada.' },
-    { label: 'Keberadaan', form: 'います', description: '“Ada” khusus makhluk hidup.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan siapa atau apa yang ada — orang atau hewan?',
-    'Kalau orang atau hewan, pilih います (bukan あります).',
-    'Tandai dengan が: N ＋ が ＋ います.',
-    'Untuk meniadakan, pakai いません.'
-  ], borderline: { situation: 'Kamu melihat ikan berenang di akuarium dan ikan bakar di atas meja makan.', choice: '水族館[すいぞくかん]に魚[さかな]がいます。魚[さかな]があります。', reason: 'Ikan di akuarium masih hidup dan bergerak — pakai います. Ikan di atas meja sudah menjadi hidangan, yaitu benda — pakai あります. Jenisnya sama, keadaannya yang berbeda.' } },
-  comparison: { title: 'Ada yang hidup atau ada benda', leftLabel: '犬[いぬ]がいます。', rightLabel: '本[ほん]があります。', rows: [
-    { aspect: 'Yang ada', left: 'Anjing — makhluk hidup.', right: 'Buku — benda.' },
-    { aspect: 'Kata kerja', left: 'います.', right: 'あります.' },
-    { aspect: 'Arti “punya”', left: '私[わたし]は犬[いぬ]がいます。', right: '私[わたし]は本[ほん]があります。' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan hewan peliharaanmu kepada teman.', ja: '私[わたし]は犬[いぬ]がいます。', translation: 'Saya punya anjing.', note: 'が menandai anjing sebagai yang ada; います menunjukkan ia makhluk hidup.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apakah kamu punya saudara.', ja: 'A：兄弟[きょうだい]がいますか。\nB：はい、妹[いもうと]がいます。', translation: 'A: Apakah kamu punya saudara?\nB: Ya, saya punya adik perempuan.', note: 'Pertanyaan “punya...?” memakai pola keberadaan ～がいますか.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang keluargamu.', ja: '私[わたし]の家族[かぞく]は4人[にん]です。父[ちち]と母[はは]と妹[いもうと]がいます。犬[いぬ]もいます。', translation: 'Keluarga saya 4 orang. Ada ayah, ibu, dan adik perempuan. Ada juga anjing.', note: 'Semua yang disebut adalah makhluk hidup — semuanya memakai います.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Sebut orangnya, lalu tambahkan がいます",
+      "pattern": "N + が + います",
+      "groups": [
+        {
+          "group": "Keluarga",
+          "verb": "妹[いもうと]",
+          "stem": "妹[いもうと]が",
+          "result": "妹[いもうと]がいます。"
+        },
+        {
+          "group": "Orang",
+          "verb": "先生[せんせい]",
+          "stem": "先生[せんせい]が",
+          "result": "先生[せんせい]がいます。"
+        },
+        {
+          "group": "Orang",
+          "verb": "子供[こども]",
+          "stem": "子供[こども]が",
+          "result": "子供[こども]がいます。"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Melaporkan kehadiran",
+          "ja": "今[いま]、先生[せんせい]がいます。",
+          "translation": "Sekarang ada guru."
+        },
+        {
+          "use": "Menceritakan keluarga",
+          "ja": "妹[いもうと]がいます。",
+          "translation": "Saya punya adik perempuan."
+        }
+      ],
+      "note": "Letakkan が tepat setelah nomina. Pada contoh adik perempuan, yang ditandai oleh が adalah 妹[いもうと]. Akhiri susunannya dengan います, yang sudah berbentuk sopan."
+    },
+    "examples": {
+      "heading": "Kehadiran dan hubungan keluarga",
+      "sentence": {
+        "label": "Di ruang tunggu",
+        "ja": "赤[あか]ちゃんがいます。",
+        "translation": "Ada bayi."
+      },
+      "dialogue": {
+        "label": "Mengobrol tentang saudara",
+        "turns": [
+          {
+            "ja": "A: お兄[にい]さんがいますか。",
+            "translation": "Kamu punya kakak laki-laki?"
+          },
+          {
+            "ja": "B: はい、兄[あに]がいます。",
+            "translation": "Ya, saya punya kakak laki-laki."
+          }
+        ],
+        "note": "A memakai お兄[にい]さん untuk kakak laki-laki lawan bicaranya. B memakai 兄[あに] ketika berbicara tentang kakaknya sendiri. か menandai pertanyaan A, lalu B menjawab dengan はい dan menyebutkan hubungan keluarganya."
+      },
+      "reading": {
+        "label": "Catatan tentang keluarga",
+        "ja": "妹[いもうと]がいます。\n妹[いもうと]は学生[がくせい]です。",
+        "translation": "Saya punya adik perempuan. Adik perempuan saya seorang pelajar."
+      }
+    },
+    "usage": {
+      "heading": "Membaca maksud dari situasinya",
+      "steps": [
+        "Tentukan apakah kamu sedang melaporkan siapa yang hadir atau menceritakan anggota keluarga.",
+        "Pilih kata benda yang sesuai. Misalnya, pakai 先生[せんせい] untuk guru yang bisa ditemui atau 妹[いもうと] untuk adik perempuanmu.",
+        "Letakkan が setelah kata benda yang menyebutnya, lalu gunakan います untuk menyampaikan keberadaannya dengan sopan.",
+        "Perhatikan percakapan sebelumnya. Saat orang membahas siapa yang hadir, “ada” biasanya lebih alami. Saat membicarakan saudara sendiri, “punya” sering lebih alami."
+      ],
+      "borderlineTitle": "Hubungan keluarga dan lokasi",
+      "borderline": "Dalam obrolan keluarga, kamu menyebut kakak laki-lakimu. Temanmu lalu ingin tahu di mana kakakmu berada.\n\n兄[あに]がいます。\n\nDalam obrolan itu, kalimat tadi menyampaikan bahwa kamu punya kakak laki-laki. Lokasi kakakmu masih belum diketahui. Jika perlu memperjelas bahwa kamu sedang membicarakan keluargamu sendiri, kamu juga bisa mengatakan 私[わたし]は兄[あに]がいます。 Versi ini tetap memerlukan informasi tambahan untuk menjawab tentang lokasi."
+    },
+    "comparison": {
+      "heading": "Orang yang ada dan benda yang ada",
+      "leftLabel": "Nがいます",
+      "rightLabel": "Nがあります",
+      "rows": [
+        {
+          "aspect": "Yang disebut",
+          "left": "Orang atau hewan",
+          "right": "Benda, seperti buku"
+        },
+        {
+          "aspect": "Kata kerja pada contoh",
+          "left": "います",
+          "right": "あります"
+        },
+        {
+          "aspect": "Makna pada contoh",
+          "left": "Ada",
+          "right": "Ada"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "子供[こども]がいます。",
+          "right": "本[ほん]があります。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Ada anak.",
+          "right": "Ada buku."
+        }
+      ],
+      "note": "Pada contoh ini, 子供[こども] menyebut anak, jadi dipakai います. 本[ほん] menyebut buku dan contoh bendanya memakai あります.",
+      "mistakesHeading": "Dua bagian yang perlu diperiksa",
+      "mistakes": [
+        {
+          "wrong": "先生[せんせい]をいます",
+          "right": "先生[せんせい]がいます",
+          "reason": "Dalam pola ini, guru adalah orang yang keberadaannya disebut. Gunakan が setelah 先生[せんせい] agar susunannya gramatikal."
+        },
+        {
+          "wrong": "兄[あに]がいますです",
+          "right": "兄[あに]がいます",
+          "reason": "います sudah merupakan kata kerja dalam bentuk sopan. Menambahkan です sesudahnya membuat penutup kalimat tidak gramatikal."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya, lalu pilih satu jawaban yang paling sesuai. Periksa siapa yang disebut dan informasi apa yang ingin disampaikan."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan Nがいます untuk menyatakan keberadaan orang atau hewan dengan sopan.",
+        "Sebut orang atau hewannya, tambahkan が, lalu akhiri dengan います.",
+        "Percakapan membantu menentukan terjemahannya. Dalam obrolan keluarga, “punya” sering lebih alami, dan lokasi anggota keluarga itu masih perlu diketahui dari informasi lain.\n\nSaat kamu memberi tahu teman bahwa guru bisa ditemui, kamu bisa mengatakan kalimat ini.\n今[いま]、先生[せんせい]がいます。 — Sekarang ada guru."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat sopan. Saat mengobrol tentang keluarga, beri tahu bahwa kamu punya adik perempuan. Dalam situasi terpisah, beri tahu teman bahwa ada guru di tempat yang sedang kalian bicarakan."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "兄[あに] menyebut kakak laki-lakimu. が menandai siapa yang ada, dan います menyampaikan **keberadaan** itu dengan sopan. Karena kalian membicarakan saudara, “Saya punya kakak laki-laki” terdengar alami dalam bahasa Indonesia.",
+        "conclusion": "Temanmu jadi tahu bahwa kamu punya kakak. Dari kalimat itu saja, dia masih belum tahu apakah kakakmu sedang bersamamu.",
+        "note": {
+          "heading": "Pola ini juga untuk hewan",
+          "body": "Di taman, kamu melihat anjing dan ingin memberi tahu teman. 犬[いぬ] berarti “anjing”. Kamu bisa mengatakan 犬[いぬ]がいます。 Artinya, “Ada anjing.”"
+        }
+      },
+      "formation": {
+        "intro": "N berarti **nomina**, yaitu kata benda. Pilih kata benda yang menyebut orang atau hewan. Letakkan が setelahnya untuk menandai siapa yang ada, lalu tutup dengan います, bentuk sopan dari いる.",
+        "worked": [
+          {
+            "form": "妹[いもうと]",
+            "label": "Nomina"
+          },
+          {
+            "form": "妹[いもうと]が",
+            "label": "Nomina + が"
+          },
+          {
+            "form": "妹[いもうと]がいます。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Saya punya adik perempuan.",
+        "rowsHeading": "Nomina · Nomina + が · Kalimat lengkap",
+        "rows": [
+          {
+            "verb": "妹[いもうと]",
+            "stem": "妹[いもうと]が",
+            "result": "妹[いもうと]がいます。"
+          },
+          {
+            "verb": "先生[せんせい]",
+            "stem": "先生[せんせい]が",
+            "result": "先生[せんせい]がいます。"
+          },
+          {
+            "verb": "子供[こども]",
+            "stem": "子供[こども]が",
+            "result": "子供[こども]がいます。"
+          }
+        ],
+        "variantsHeading": "Kehadiran dan hubungan keluarga",
+        "noteHeading": "Periksa letak が"
+      },
+      "examples": {
+        "intro": "Perhatikan petunjuk di setiap situasi. Di ruang tunggu, yang dibicarakan adalah siapa yang hadir. Dalam percakapan dan catatan keluarga, yang dibicarakan adalah siapa saja anggota keluarga penutur.",
+        "sentenceNote": "赤[あか]ちゃん adalah orang yang keberadaannya kamu laporkan. Karena kalian sedang melihat keadaan ruang tunggu, terjemahan “ada bayi” sesuai dengan maksudmu.",
+        "readingNote": "Kalimat pertama memperkenalkan adik perempuan sebagai anggota keluarga penutur. Kalimat kedua memakai 妹[いもうと]は untuk menjadikannya topik, lalu 学生[がくせい]です memberi informasi bahwa dia pelajar.",
+        "sentenceContext": "Kamu dan teman masuk ke ruang tunggu. Temanmu mendengar tangisan, lalu kamu melihat ada bayi di sana. 赤[あか]ちゃん berarti “bayi”.",
+        "dialogueContext": "A dan B sedang membicarakan keluarga. A menanyakan apakah B punya kakak laki-laki.",
+        "readingContext": "Untuk perkenalan di kelas, kamu menulis dua kalimat tentang adik perempuanmu. 学生[がくせい] berarti “pelajar” atau “mahasiswa”."
+      },
+      "usage": {
+        "intro": "Sebelum menyusun kalimat, pikirkan apa yang perlu diketahui pendengar. Kamu bisa melaporkan kehadiran seseorang atau menyebut anggota keluarga dengan bentuk yang sama.",
+        "titles": [
+          "Apa yang ingin kamu sampaikan?",
+          "Siapa atau hewan apa yang ingin kamu sebut?",
+          "Bagaimana susunan pernyataan dasarnya?",
+          "Petunjuk apa yang memberi makna?"
+        ],
+        "examplesHeading": "Kehadiran saat ini dan hubungan keluarga",
+        "examples": [
+          {
+            "label": "Melaporkan kehadiran — Teman ingin menemui guru. Kalian sudah tahu ruang yang dimaksud dan kamu melihat guru di sana.",
+            "ja": "今[いま]、先生[せんせい]がいます。",
+            "translation": "Sekarang ada guru."
+          },
+          {
+            "label": "Menceritakan keluarga — Seorang teman bertanya tentang saudaramu.",
+            "ja": "妹[いもうと]がいます。",
+            "translation": "Saya punya adik perempuan."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan dua laporan singkat dari tempat yang sudah dipahami bersama. Keduanya menyampaikan makna “ada”.",
+        "closing": "Saat menyebut kehadiran orang atau hewan dalam situasi sehari-hari, pakai います."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G034-Q4",
+            "heading": "Mencari guru"
+          },
+          {
+            "questionId": "G034-Q5",
+            "heading": "Percakapan keluarga"
+          },
+          {
+            "questionId": "G034-Q6",
+            "heading": "Memeriksa catatan perkenalan"
+          },
+          {
+            "questionId": "G034-Q7",
+            "heading": "Laporan dari ruang bermain"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "妹[いもうと]",
+            "translation": "adik perempuan sendiri"
+          },
+          {
+            "ja": "先生[せんせい]",
+            "translation": "guru"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama menyebut 妹[いもうと] dan kalimat kedua menyebut 先生[せんせい].",
+          "Kedua kata benda diikuti が dan kedua kalimat diakhiri dengan います.",
+          "Kalimat pertama sesuai untuk menyebut anggota keluarga. Kalimat kedua sesuai untuk melaporkan kehadiran guru."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “ada” cocok untuk melaporkan kehadiran. Dalam obrolan keluarga, “saya punya” sering lebih alami. Contoh Jepang memakai susunan がいます untuk kedua maksud itu.",
+  "meaning": "Kamu dan seorang teman baru sedang bercerita tentang saudara. Temanmu belum tahu siapa saja saudaramu.\n\n兄[あに]がいます。 — Saya punya kakak laki-laki.\n\n兄[あに] menyebut kakak laki-lakimu. が menandai siapa yang ada, dan います menyampaikan **keberadaan** itu dengan sopan. Karena kalian membicarakan saudara, “Saya punya kakak laki-laki” terdengar alami dalam bahasa Indonesia.\n\nTemanmu jadi tahu bahwa kamu punya kakak. Dari kalimat itu saja, dia masih belum tahu apakah kakakmu sedang bersamamu.\n\nDi taman, kamu melihat anjing dan ingin memberi tahu teman. 犬[いぬ] berarti “anjing”. Kamu bisa mengatakan 犬[いぬ]がいます。 Artinya, “Ada anjing.”",
+  "visual": {
+    "kind": "formation",
+    "caption": "Sebut orangnya, lalu tambahkan がいます",
+    "items": [
+      {
+        "label": "Nomina",
+        "form": "妹[いもうと]",
+        "description": "Pilih kata benda yang menyebut adik perempuan sendiri."
+      },
+      {
+        "label": "Nomina + が",
+        "form": "妹[いもうと]が",
+        "description": "Tambahkan が untuk menandai siapa yang ada."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "妹[いもうと]がいます。",
+        "description": "Tambahkan います untuk menyampaikan keberadaan dengan sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa yang ingin kamu sampaikan? Tentukan apakah kamu sedang melaporkan siapa yang hadir atau menceritakan anggota keluarga.",
+      "Siapa atau hewan apa yang ingin kamu sebut? Pilih kata benda yang sesuai. Misalnya, pakai 先生[せんせい] untuk guru yang bisa ditemui atau 妹[いもうと] untuk adik perempuanmu.",
+      "Bagaimana susunan pernyataan dasarnya? Letakkan が setelah kata benda yang menyebutnya, lalu gunakan います untuk menyampaikan keberadaannya dengan sopan.",
+      "Petunjuk apa yang memberi makna? Perhatikan percakapan sebelumnya. Saat orang membahas siapa yang hadir, “ada” biasanya lebih alami. Saat membicarakan saudara sendiri, “punya” sering lebih alami."
+    ],
+    "borderline": {
+      "situation": "Dalam obrolan keluarga, kamu menyebut kakak laki-lakimu. Temanmu lalu ingin tahu di mana kakakmu berada.",
+      "choice": "兄[あに]がいます。",
+      "reason": "Dalam obrolan itu, kalimat tadi menyampaikan bahwa kamu punya kakak laki-laki. Lokasi kakakmu masih belum diketahui. Jika perlu memperjelas bahwa kamu sedang membicarakan keluargamu sendiri, kamu juga bisa mengatakan 私[わたし]は兄[あに]がいます。 Versi ini tetap memerlukan informasi tambahan untuk menjawab tentang lokasi."
+    }
+  },
+  "comparison": {
+    "title": "Orang yang ada dan benda yang ada",
+    "leftLabel": "Nがいます",
+    "rightLabel": "Nがあります",
+    "rows": [
+      {
+        "aspect": "Yang disebut",
+        "left": "Orang atau hewan",
+        "right": "Benda, seperti buku"
+      },
+      {
+        "aspect": "Kata kerja pada contoh",
+        "left": "います",
+        "right": "あります"
+      },
+      {
+        "aspect": "Makna pada contoh",
+        "left": "Ada",
+        "right": "Ada"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "子供[こども]がいます。",
+        "right": "本[ほん]があります。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Ada anak.",
+        "right": "Ada buku."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu dan teman masuk ke ruang tunggu. Temanmu mendengar tangisan, lalu kamu melihat ada bayi di sana. 赤[あか]ちゃん berarti “bayi”.",
+      "ja": "赤[あか]ちゃんがいます。",
+      "translation": "Ada bayi.",
+      "note": "赤[あか]ちゃん adalah orang yang keberadaannya kamu laporkan. Karena kalian sedang melihat keadaan ruang tunggu, terjemahan “ada bayi” sesuai dengan maksudmu."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B sedang membicarakan keluarga. A menanyakan apakah B punya kakak laki-laki.",
+      "ja": "A: お兄[にい]さんがいますか。\nB: はい、兄[あに]がいます。",
+      "translation": "A: Kamu punya kakak laki-laki?\nB: Ya, saya punya kakak laki-laki.",
+      "note": "A memakai お兄[にい]さん untuk kakak laki-laki lawan bicaranya. B memakai 兄[あに] ketika berbicara tentang kakaknya sendiri. か menandai pertanyaan A, lalu B menjawab dengan はい dan menyebutkan hubungan keluarganya."
+    },
+    {
+      "kind": "reading",
+      "context": "Untuk perkenalan di kelas, kamu menulis dua kalimat tentang adik perempuanmu. 学生[がくせい] berarti “pelajar” atau “mahasiswa”.",
+      "ja": "妹[いもうと]がいます。\n妹[いもうと]は学生[がくせい]です。",
+      "translation": "Saya punya adik perempuan. Adik perempuan saya seorang pelajar.",
+      "note": "Kalimat pertama memperkenalkan adik perempuan sebagai anggota keluarga penutur. Kalimat kedua memakai 妹[いもうと]は untuk menjadikannya topik, lalu 学生[がくせい]です memberi informasi bahwa dia pelajar."
+    }
   ],
-  production: { prompt: 'Katakan bahwa kamu punya adik perempuan dan seekor kucing.', given: ['妹[いもうと] — adik perempuan', '猫[ねこ] — kucing', 'います — ada (makhluk hidup)'], rubric: ['Kedua makhluk hidup memakai います.', 'Masing-masing ditandai が.', 'Tidak ada あります untuk orang atau hewan.'], sample: '妹[いもうと]がいます。猫[ねこ]もいます。', translation: 'Saya punya adik perempuan. Ada juga kucing.', note: 'も pada kalimat kedua berarti “juga” — kucing ditambahkan ke daftar yang ada.' },
-  questions: [
-    { prompt: 'Kamu punya seekor anjing. Lengkapi kalimatmu.', stem: '私[わたし]は犬[いぬ]＿＿。', options: ['がいます', 'があります', 'です', 'がありません'], answer: 0, feedback: ['Tepat. Anjing makhluk hidup — keberadaannya memakai がいます.', 'あります untuk benda; anjing bukan benda.', 'です menyatakan identitas (“saya anjing”), bukan kepemilikan.', 'Kalimat ini menyatakan tidak ada anjing — berlawanan dengan konteks.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '友達[ともだち]がいます。', options: ['Ada teman. / Pembicara punya teman.', 'Ada buku di atas meja.', 'Pembicara adalah teman seseorang.', 'Pembicara sedang bersama teman di taman.'], answer: 0, feedback: ['Tepat. 友達[ともだち]がいます menyatakan ada teman, bisa berarti “punya teman”.', 'Buku adalah benda dan memakai あります; kalimat ini tentang teman.', 'です yang menyatakan identitas tidak ada pada kalimat ini.', 'Tidak ada keterangan tempat pada kalimat ini; hanya keberadaan teman yang dinyatakan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '本[ほん]がいます。', options: ['本[ほん]があります。', '本[ほん]がいます。', '本[ほん]です。', '本[ほん]がいません。'], answer: 0, feedback: ['Tepat. Buku adalah benda — keberadaannya memakai あります.', 'Kalimat ini salah: います hanya untuk makhluk hidup.', 'Kalimat ini menyatakan “(ini) buku”, bukan “ada buku”.', 'Kalimat ini menyatakan tidak ada buku — maknanya berlawanan dan kata kerjanya tetap salah untuk benda.'] },
-    { prompt: 'Lihat gambar: Ani punya seekor kucing. Pilih kalimat yang sesuai.', stem: '', options: ['アニさんは猫[ねこ]があります。', 'アニさんは猫[ねこ]がいます。', 'アニさんは猫[ねこ]です。', 'アニさんは猫[ねこ]がいません。'], answer: 1, feedback: ['あります untuk benda; kucing adalah makhluk hidup.', 'Tepat. Kucing adalah makhluk hidup — keberadaannya memakai がいます.', 'です menyatakan identitas, bukan keberadaan.', 'Kalimat ini menyatakan tidak ada kucing — berlawanan dengan gambar.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat sopan. Saat mengobrol tentang keluarga, beri tahu bahwa kamu punya adik perempuan. Dalam situasi terpisah, beri tahu teman bahwa ada guru di tempat yang sedang kalian bicarakan.",
+    "given": [
+      "妹[いもうと] — adik perempuan sendiri",
+      "先生[せんせい] — guru"
+    ],
+    "rubric": [
+      "Kalimat pertama menyebut 妹[いもうと] dan kalimat kedua menyebut 先生[せんせい].",
+      "Kedua kata benda diikuti が dan kedua kalimat diakhiri dengan います.",
+      "Kalimat pertama sesuai untuk menyebut anggota keluarga. Kalimat kedua sesuai untuk melaporkan kehadiran guru."
+    ],
+    "sample": "妹[いもうと]がいます。\n先生[せんせい]がいます。",
+    "translation": "Saya punya adik perempuan.\nAda guru.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Temanmu ingin bertemu guru. Kamu melihat guru di ruang yang sudah kalian bicarakan. Pilih ucapan sopan yang memberi tahu teman bahwa sekarang ada guru.",
+      "stem": "",
+      "options": [
+        "今[いま]、子供[こども]がいます。",
+        "今[いま]、先生[せんせい]がいます。",
+        "今[いま]、先生[せんせい]がいますか。",
+        "今[いま]、先生[せんせい]をいます。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Kalimat ini gramatikal dan melaporkan bahwa sekarang ada anak. Orang yang dicari temanmu adalah guru.",
+        "今[いま] menunjukkan waktu sekarang. 先生[せんせい]がいます menyatakan bahwa ada guru.",
+        "Kalimat ini gramatikal. か membuatnya menjadi pertanyaan tentang kehadiran guru, sedangkan temanmu membutuhkan laporan.",
+        "先生[せんせい] sudah menyebut orang yang tepat. Dalam pola ini, pakai が untuk menandai orang yang keberadaannya dilaporkan."
+      ]
+    },
+    {
+      "prompt": "Lawan bicaramu sedang menceritakan keluarganya. Apa yang dia sampaikan lewat kalimat berikut?",
+      "stem": "兄[あに]がいます。",
+      "options": [
+        "Dia sedang bersama kakak laki-lakinya.",
+        "Dia punya adik perempuan.",
+        "Dia punya kakak laki-laki.",
+        "Dia adalah kakak laki-laki."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat ini menyebut hubungan keluarga. Keberadaan kakaknya di tempat yang sama belum diketahui.",
+        "兄[あに] menyebut kakak laki-laki sendiri. Adik perempuan sendiri disebut 妹[いもうと].",
+        "Dalam obrolan tentang keluarganya, 兄[あに]がいます menyampaikan bahwa dia punya kakak laki-laki.",
+        "兄[あに] adalah anggota keluarga yang keberadaannya disebut. Kalimat ini tidak menyatakan peran penutur sebagai kakak."
+      ]
+    },
+    {
+      "prompt": "Seseorang ingin menulis “Saya punya adik perempuan”. Pilih perbaikan kalimat yang tetap menyampaikan maksud itu.",
+      "stem": "妹[いもうと]がいますです。",
+      "options": [
+        "妹[いもうと]です。",
+        "兄[あに]がいます。",
+        "妹[いもうと]いますです。",
+        "妹[いもうと]がいます。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Kalimat ini gramatikal untuk mengidentifikasi seseorang sebagai adik perempuan. Untuk menyebut bahwa penutur punya adik perempuan, gunakan 妹[いもうと]がいます。",
+        "Kalimat ini gramatikal untuk mengatakan bahwa penutur punya kakak laki-laki. Orang yang ingin disebut adalah adik perempuan.",
+        "Akhiran いますです masih tidak gramatikal. Dalam susunan dasar, gunakan が setelah 妹[いもうと] dan akhiri dengan います.",
+        "妹[いもうと] dan が sudah tepat. Hapus です karena います sudah merupakan bentuk sopan."
+      ]
+    },
+    {
+      "prompt": "Temanmu mengira ruang bermain kosong. Kamu melihat anak usia sekolah sedang bermain. Pilih kata untuk melaporkan siapa yang ada di sana.",
+      "stem": "＿＿がいます。",
+      "options": [
+        "子供[こども]",
+        "赤[あか]ちゃん",
+        "先生[せんせい]",
+        "妹[いもうと]"
+      ],
+      "answer": 0,
+      "feedback": [
+        "子供[こども] berarti “anak”. Dengan がいます, kalimatnya menyampaikan keberadaan anak yang kamu lihat.",
+        "赤[あか]ちゃんがいます gramatikal dan melaporkan kehadiran bayi. Orang yang kamu lihat adalah anak usia sekolah.",
+        "先生[せんせい]がいます gramatikal untuk melaporkan bahwa ada guru. Situasinya meminta laporan tentang anak yang terlihat.",
+        "妹[いもうと]がいます gramatikal, tetapi 妹[いもうと] menyebut adik perempuan sendiri. Situasi ini hanya menyebut anak yang sedang bermain."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '犬[いぬ]', to: '犬[いぬ] → 犬[いぬ]がいます。', note: 'Tambahkan が setelah kata benda hidup, lalu tutup dengan います.' }], rows: [
-    { base: '友達[ともだち]', formed: '友達[ともだち]がいます。', note: 'Ada teman.' },
-    { base: '猫[ねこ]', formed: '猫[ねこ]がいます。', note: 'Ada kucing.' },
-    { base: '先生[せんせい]', formed: '先生[せんせい]がいます。', note: 'Ada guru.' },
-    { base: '子[こ]ども', formed: '子[こ]どもがいます。', note: 'Ada anak.' }
-  ], note: 'います hanya untuk orang dan hewan. Benda memakai あります (G035).' },
-  mistakes: [
-    { wrong: '本[ほん]がいます。', right: '本[ほん]があります。', reason: 'Buku adalah benda — keberadaannya memakai あります, bukan います.' },
-    { wrong: '犬[いぬ]います。', right: '犬[いぬ]がいます。', reason: 'Yang ada harus ditandai が; tanpa が kalimatnya tidak lengkap.' },
-    { wrong: '私[わたし]は犬[いぬ]です。', right: '私[わたし]は犬[いぬ]がいます。', reason: '“Saya anjing” dan “saya punya anjing” berbeda. Keberadaan memakai がいます.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "妹[いもうと]",
+        "to": "妹[いもうと]がいます。",
+        "note": "Letakkan が setelah 妹[いもうと], lalu akhiri dengan います."
+      }
+    ],
+    "rows": [
+      {
+        "base": "妹[いもうと]",
+        "formed": "妹[いもうと]がいます。",
+        "note": "妹[いもうと] berarti “adik perempuan sendiri”. Letakkan が setelah nomina ini, lalu gunakan います."
+      },
+      {
+        "base": "先生[せんせい]",
+        "formed": "先生[せんせい]がいます。",
+        "note": "先生[せんせい] berarti “guru”. Letakkan が setelah nomina ini, lalu gunakan います."
+      },
+      {
+        "base": "子供[こども]",
+        "formed": "子供[こども]がいます。",
+        "note": "子供[こども] berarti “anak”. Letakkan が setelah nomina ini, lalu gunakan います."
+      }
+    ],
+    "note": "Letakkan が tepat setelah nomina. Pada contoh adik perempuan, yang ditandai oleh が adalah 妹[いもうと]. Akhiri susunannya dengan います, yang sudah berbentuk sopan."
+  },
+  "mistakes": [
+    {
+      "wrong": "先生[せんせい]をいます",
+      "right": "先生[せんせい]がいます",
+      "reason": "Dalam pola ini, guru adalah orang yang keberadaannya disebut. Gunakan が setelah 先生[せんせい] agar susunannya gramatikal."
+    },
+    {
+      "wrong": "兄[あに]がいますです",
+      "right": "兄[あに]がいます",
+      "reason": "います sudah merupakan kata kerja dalam bentuk sopan. Menambahkan です sesudahnya membuat penutup kalimat tidak gramatikal."
+    }
   ]
 };

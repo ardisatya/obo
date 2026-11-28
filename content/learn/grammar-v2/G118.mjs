@@ -1,10 +1,446 @@
 export default {
- id:'G118',heading:'Perubahan sifat, bukan sekadar deskripsi',definition:'Sifat い berubah い menjadi く sebelum なる untuk menyatakan menjadi suatu keadaan.',indonesianContrast:'“Kamar terang” hanya menyebut keadaan. “Kamar menjadi terang” menyoroti perubahan; bahasa Jepang menyatakannya dengan 明[あか]るくなります.',
- meaning:'寒[さむ]くなりました menyatakan perubahan menjadi dingin. い pada 寒[さむ]い berubah menjadi く, lalu waktu dan kesopanan dibawa oleh なりました. Jangan menggunakan いになりました.\n\nDeskripsi 寒[さむ]いです tidak dengan sendirinya mengabarkan perubahan. Ingat bentuk khusus いい: menjadi よくなる, bukan いくなる. Pilih bentuk なります atau なりました sesuai perubahan yang belum atau sudah terjadi.',
- visual:{kind:'formation',caption:'Sifat menunjukkan hasil, なる membawa perubahan dan waktunya.',items:[{label:'Sifat dasar',form:'明[あか]るい',description:'Keadaan terang.'},{label:'Bentuk sebelum perubahan',form:'明[あか]るく',description:'い terakhir diganti く.'},{label:'Perubahan sudah terjadi',form:'明[あか]るくなりました。',description:'Menjadi lebih terang.'}]},
- decisions:{steps:['Tentukan apakah kamu menyebut keadaan atau perubahannya.','Untuk perubahan sifat い, ganti い terakhir dengan く.','Tambahkan bentuk なる sesuai waktu; ingat いい menjadi よく.'],borderline:{situation:'Ruangan memang terang sejak tadi dan kamu tidak melihat perubahan pencahayaan.',choice:'部屋[へや]は明[あか]るいです。',reason:'Deskripsi keadaan sudah cukup. 明[あか]るくなりました gramatikal, tetapi menambahkan klaim perubahan dari sebelumnya.'}},
- comparison:{title:'Keadaan dan perubahan',leftLabel:'寒[さむ]いです。',rightLabel:'寒[さむ]くなりました。',rows:[{aspect:'Informasi utama',left:'Keadaannya dingin.',right:'Terjadi perubahan menjadi dingin.'},{aspect:'Bentuk akhir',left:'Sifat lengkap dengan です.',right:'Sifat menjadi く lalu verba perubahan.'}]},
- examples:[{kind:'sentence',context:'Setelah matahari terbenam, kamu merasakan suhu menurun.',ja:'寒[さむ]くなりました。',translation:'Cuacanya menjadi dingin.',note:'Perubahan suhu yang dirasakan menjadi fokus.'},{kind:'dialogue',context:'Kamu bertemu teman setelah beberapa tahun dan melihat anaknya bertambah besar.',ja:'A：子[こ]どもは大[おお]きくなりましたね。\nB：はい、もう中学生[ちゅうがくせい]です。',translation:'A: Anaknya sudah bertambah besar, ya.\nB: Ya, sekarang sudah pelajar SMP.',note:'大[おお]きくなりました membandingkan keadaan sekarang dengan sebelumnya.'},{kind:'reading',context:'Kamu menyalakan lampu saat masuk kamar yang gelap.',ja:'電気[でんき]をつけました。部屋[へや]が明[あか]るくなりました。',translation:'Saya menyalakan lampu. Kamar menjadi terang.',note:'Kalimat kedua menyatakan perubahan yang terjadi setelah tindakan pertama.'}],
- production:{prompt:'Katakan bahwa cuaca menjadi baik setelah sebelumnya buruk.',given:['天気[てんき]','いい','なりました'],rubric:['いい memakai dasar よく sebelum なる.','なりました menunjukkan perubahan yang sudah terjadi.'],sample:'天気[てんき]がよくなりました。',translation:'Cuacanya menjadi baik.',note:'Bentuk khusus ini tidak mengikuti penggantian mekanis menjadi いく.'},
- questions:[{prompt:'Setelah lampu dinyalakan, kamar yang tadinya gelap menjadi terang. Pilih laporan perubahannya.',stem:'',options:['部屋[へや]が明[あか]るくなりました。','部屋[へや]が明[あか]るいになりました。','部屋[へや]が明[あか]るなりました。','部屋[へや]が明[あか]るいでした。'],answer:0,feedback:['Tepat. 明[あか]るい berubah menjadi 明[あか]るく sebelum なりました.','Sifat い tidak memakai いに sebelum なる.','く diperlukan pada 明[あか]るく.','Ini bukan bentuk perubahan, dan いでした juga bukan bentuk lampau sifat い yang benar.']},{prompt:'Apa tambahan makna dibanding 寒[さむ]いです?',stem:'寒[さむ]くなりました。',options:['Meminta orang membuat udara dingin.','Menunjukkan perubahan dari keadaan sebelumnya.','Menjamin suhu sama dengan kemarin.','Menanyakan waktu mulai musim panas.'],answer:1,feedback:['Kalimat ini melaporkan perubahan, bukan meminta tindakan.','Tepat. なる menyoroti perubahan menjadi dingin.','Perubahan justru membedakan keadaan dengan sebelumnya.','Tidak ada pertanyaan atau penyebutan musim panas.']},{prompt:'Perbaiki bentuk khusus untuk “menjadi baik”.',stem:'いくなりました。',options:['いいになりました。','いいくなりました。','よくなりました。','いいですなりました。'],answer:2,feedback:['いい tidak memakai に pada pola perubahan ini.','いい tidak cukup ditambah く; dasarnya よい.','Tepat. Bentuk khusus いい memakai よく sebelum なる.','です tidak disisipkan sebelum verba perubahan.']},{prompt:'Lengkapi perubahan tinggi badan yang sudah terjadi.',stem:'背[せ]が高[たか]＿＿なりました。',options:['い','に','な','く'],answer:3,feedback:['い harus berubah sebelum なる.','に bukan penghubung perubahan sifat い ini.','な tidak menghubungkan 高[たか]い dengan なる.','Tepat. 高[たか]くなりました menyatakan bertambah tinggi.']}]
+  "id": "G118",
+  "heading": "Ceritakan bagaimana keadaan berubah.",
+  "definition": "Pagi tadi, udara masih sejuk ketika kamu keluar rumah. Saat siang, udara terasa panas. Ketika temanmu bertanya tentang cuaca hari ini, kamu menceritakan perubahan itu.",
+  "meaningPage": {
+    "layout": "adjectives",
+    "example": {
+      "ja": "昼[ひる]は暑[あつ]くなりました。",
+      "translation": "Saat siang, cuacanya jadi panas."
+    }
+  },
+  "adjectivePages": {
+    "formation": {
+      "heading": "Ubah い menjadi く, lalu gunakan なる.",
+      "pattern": "Kata sifat い dalam bentuk ～く + なる",
+      "rows": [
+        {
+          "use": "暑[あつ]い → 暑[あつ]く",
+          "ja": "昼[ひる]は暑[あつ]くなりました。",
+          "translation": "Saat siang, cuacanya jadi panas."
+        },
+        {
+          "use": "涼[すず]しい → 涼[すず]しく",
+          "ja": "秋[あき]は涼[すず]しくなります。",
+          "translation": "Saat musim gugur, cuacanya jadi sejuk."
+        },
+        {
+          "use": "いい → よく",
+          "ja": "天気[てんき]がよくなりました。",
+          "translation": "Cuacanya membaik."
+        }
+      ],
+      "note": "Untuk menyatakan bahwa cuaca berubah menjadi sejuk, perbaiki 涼[すず]しいなります menjadi 涼[すず]しくなります. Ganti い terakhir dengan く sebelum なる, dan ingat bentuk khusus いい menjadi よくなります.",
+      "explanation": "暑[あつ]い → 暑[あつ]く → 暑[あつ]くなる. Perubahan い → く sama seperti pada tahap awal pembentukan 暑[あつ]くないです. Pada pola ini, gabungkan bentuk ～く dengan なる. Bentuk ～く menunjukkan sifat hasil. Bentuk verba なる membawa informasi waktu dan ragam. Pada pola negatif yang sudah kamu kenal, ない membawa makna negasi.\n\nなる adalah bentuk kamus. Pilih なります untuk perubahan yang biasa atau akan terjadi, dan なりました untuk perubahan yang sudah terjadi.\n\nUntuk いい, gunakan pangkal よ dari よい. Bentuknya いい → よく → よくなる. Saat awan berkurang dan cuaca membaik, kamu bisa mengatakan 天気[てんき]がよくなりました。 Di sini よく adalah bentuk dari いい yang menunjukkan bahwa cuacanya menjadi lebih baik."
+    },
+    "examples": {
+      "heading": "Perhatikan keadaan sebelum dan sesudahnya.",
+      "sentence": {
+        "label": "Angin bertambah kuat",
+        "ja": "夜[よる]、風[かぜ]が強[つよ]くなりました。",
+        "translation": "Pada malam hari, anginnya menguat."
+      },
+      "dialogue": {
+        "label": "Membicarakan perkiraan cuaca",
+        "turns": [
+          {
+            "ja": "A: 明日[あした]の天気[てんき]はどうですか。",
+            "translation": "Bagaimana cuaca besok?"
+          },
+          {
+            "ja": "B: 明日[あした]は暖[あたた]かくなります。",
+            "translation": "Besok cuacanya akan jadi lebih hangat."
+          }
+        ],
+        "note": "明日[あした] menunjukkan bahwa perubahan diperkirakan terjadi besok. Karena hari ini sudah agak hangat, “jadi lebih hangat” sesuai dengan prakiraan tersebut."
+      },
+      "reading": {
+        "label": "Menceritakan perubahan cahaya",
+        "ja": "朝[あさ]は外[そと]が明[あか]るかったです。でも、昼[ひる]は暗[くら]くなりました。",
+        "translation": "Pagi hari, di luar terang. Namun, saat siang suasananya jadi gelap."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan hasil dan waktu perubahannya.",
+      "steps": [
+        "Ingat keadaan awalnya, lalu tentukan apa yang berubah. Misalnya, udara yang awalnya sejuk kemudian terasa panas.",
+        "Pilih kata sifat untuk keadaan setelah perubahan. Untuk panasnya udara, pakai 暑[あつ]い dan ubah menjadi 暑[あつ]く.",
+        "Periksa waktunya. Pakai なります untuk perubahan yang biasa atau akan terjadi, dan なりました untuk perubahan yang sudah terjadi."
+      ],
+      "borderlineTitle": "Ketika udara sudah panas sejak pagi",
+      "borderline": "Pagi tadi udara sudah panas. Saat siang, suhu naik lagi dan panasnya makin terasa. 昼[ひる]は暑[あつ]くなりました。 Dalam situasi ini, terjemahannya “Saat siang, cuacanya jadi lebih panas.” Dari konteks, lawan bicara tahu bahwa tingkat panasnya bertambah."
+    },
+    "comparison": {
+      "heading": "Menyatakan keadaan atau perubahannya",
+      "leftLabel": "Keadaan",
+      "rightLabel": "Perubahan",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "昼[ひる]は暑[あつ]いです。",
+          "right": "昼[ひる]は暑[あつ]くなります。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Saat siang, cuacanya panas.",
+          "right": "Saat siang, cuacanya jadi panas."
+        },
+        {
+          "aspect": "Informasi yang disampaikan",
+          "left": "Keadaan cuaca pada siang hari.",
+          "right": "Perubahan cuaca menjadi panas saat memasuki siang."
+        },
+        {
+          "aspect": "Susunan",
+          "left": "暑[あつ]い + です",
+          "right": "暑[あつ]く + なります"
+        }
+      ],
+      "note": "暑[あつ]いです menjelaskan kondisi siang. 暑[あつ]くなります menyampaikan bahwa udara yang sejuk pada pagi hari jadi panas saat memasuki siang. Pada contoh ini, なります menggambarkan pola harian.",
+      "mistakesHeading": "Periksa makna yang ingin disampaikan.",
+      "mistakes": [
+        {
+          "label": "Memakai になる untuk kata sifat い",
+          "kind": "form",
+          "wrong": "今日[きょう]は暑[あつ]いになりました。",
+          "right": "今日[きょう]は暑[あつ]くなりました。",
+          "reason": "Kata sifat い reguler mengubah akhiran い menjadi く sebelum なる. Gunakan 暑[あつ]くなりました, bukan 暑[あつ]いになりました."
+        },
+        {
+          "label": "Perubahan pangkal いい keliru",
+          "kind": "form",
+          "wrong": "天気[てんき]がいくなりました。",
+          "right": "天気[てんき]がよくなりました。",
+          "reason": "Kata sifat いい memakai pangkal よ saat berubah bentuk, sehingga “menjadi lebih baik” harus ditulis よくなりました."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek bentuk kata sifat dan waktu perubahannya.",
+      "intro": "Baca petunjuk keadaan awal dan hasilnya, lalu pilih satu jawaban untuk setiap soal."
+    },
+    "summary": {
+      "heading": "Ingat bentuk sebelum なる.",
+      "points": [
+        "Pada kata sifat い reguler, ganti い terakhir dengan く sebelum なる. Bentuk khusus いい menjadi よく.",
+        "Gunakan なります untuk perubahan yang biasa atau akan terjadi, dan なりました untuk perubahan yang sudah terjadi.",
+        "Bedakan kalimat keadaan dengan です dari kalimat perubahan dengan くなる agar pendengar tahu bahwa sifatnya baru saja atau sedang berubah."
+      ],
+      "production": {
+        "heading": "Ceritakan perubahan angin.",
+        "prompt": "Sekarang sudah malam. Sore tadi, anginnya semula lemah lalu menguat. Tulis satu kalimat Jepang dalam ragam sopan untuk menceritakan bahwa anginnya menguat sore tadi."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "昼[ひる]は暑[あつ]くなりました。",
+          "translation": "Saat siang, cuacanya jadi panas."
+        },
+        "explanation": "暑[あつ]くなりました membandingkan udara sejuk pada pagi hari dengan suhu panas yang mulai terasa saat siang. Perubahan い → く di depan なります/なりました menunjukkan pergeseran keadaan, bukan sekadar kondisi statis.",
+        "conclusion": "Saat menyebut 暑[あつ]く, penutur memberi tahu bagaimana rasanya setelah perubahan.",
+        "note": {
+          "heading": "Ceritakan perubahan yang kamu rasakan.",
+          "body": "Ucapan ini cukup untuk menceritakan perubahan dari pagi ke siang. Kalau ingin menjelaskan apakah perubahan itu terjadi cepat atau perlahan, tambahkan keterangan yang sesuai."
+        },
+        "contrast": {
+          "heading": "Cara menyatakan “jadi panas”",
+          "body": "Dalam bahasa Indonesia, “panas” tetap utuh setelah kata “jadi”. Dalam pola Jepang ini, 暑[あつ]い berubah menjadi 暑[あつ]く di depan なる."
+        }
+      },
+      "formation": {
+        "intro": "昼[ひる]は memberi konteks waktu pada contoh ini. Bagian yang menyatakan perubahan adalah kata sifat dalam bentuk ～く dan verba なる.",
+        "parts": [
+          {
+            "form": "Keterangan waktu + は",
+            "label": "Waktu yang dibicarakan"
+          },
+          {
+            "form": "Kata sifat dalam bentuk ～く",
+            "label": "Keadaan hasil"
+          },
+          {
+            "form": "なりました",
+            "label": "Verba perubahan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "昼[ひる]は",
+            "暑[あつ]く",
+            "なりました。"
+          ],
+          "translation": "Saat siang, cuacanya jadi panas."
+        },
+        "rowsHeading": "Bentuk ～く dalam kalimat",
+        "headers": {
+          "type": "Bentuk dasar → bentuk ～く",
+          "example": "Contoh kalimat",
+          "translation": "Terjemahan"
+        },
+        "questionHeading": "Tanyakan perubahan saat musim berganti.",
+        "questionContext": "A bertanya tentang cuaca musim gugur di tempat tinggal B. B menjelaskan apa yang biasanya terjadi setelah musim panas.",
+        "turns": [
+          {
+            "label": "A",
+            "ja": "秋[あき]の天気[てんき]はどうですか。",
+            "translation": "Bagaimana cuaca pada musim gugur?"
+          },
+          {
+            "label": "B",
+            "ja": "涼[すず]しくなります。",
+            "translation": "Cuacanya jadi sejuk."
+          }
+        ],
+        "answerNote": "涼[すず]しく menjelaskan keadaan hasil, yaitu sejuk. B memakai なります karena menceritakan perubahan yang biasa terjadi saat musim berganti.",
+        "noteHeading": "Gunakan bentuk ～く sebelum verba."
+      },
+      "examples": {
+        "intro": "Temukan kata yang menunjukkan hasil perubahan, lalu periksa kapan perubahan itu terjadi.",
+        "sentenceContext": "Semalam, tirai awalnya hampir tidak bergerak. Menjelang tengah malam, embusan angin membuatnya berkibar. Kamu menceritakan apa yang terjadi.",
+        "sentenceNote": "強[つよ]く menunjukkan bahwa embusan angin menjadi lebih kuat. なりました menunjukkan bahwa perubahan itu sudah terjadi.",
+        "dialogueContext": "A dan B berencana keluar rumah besok. Hari ini udaranya agak hangat, dan prakiraan cuaca menunjukkan suhu yang lebih tinggi besok.",
+        "readingContext": "Kamu menulis dua kalimat tentang perubahan cahaya di luar kemarin saat awan tebal bergerak menutupi matahari.",
+        "readingNote": "明[あか]るかったです menunjukkan kondisi awal. 暗[くら]くなりました menyampaikan perubahan menuju keadaan gelap."
+      },
+      "usage": {
+        "intro": "Mulai dari perubahan yang kamu amati atau perkirakan.",
+        "titles": [
+          "Kenali keadaan awal.",
+          "Pilih kata sifat hasilnya.",
+          "Pilih bentuk verba sesuai waktu."
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Perubahan suhu ruangan",
+            "ja": "夕方[ゆうがた]から少[すこ]し涼[すず]しくなりました。",
+            "translation": "Sejak sore hari udara menjadi agak sejuk."
+          },
+          {
+            "label": "Perubahan bentuk khusus いい",
+            "ja": "薬[くすり]を飲[の]んで、体[からだ]の調子[ちょうし]がよくなりました。",
+            "translation": "Setelah minum obat, kondisi badan saya membaik."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bandingkan informasi yang diberikan oleh setiap kalimat.",
+        "context": "Saat membahas cuaca setempat, seseorang bisa menyebut suhu yang terasa pada siang hari atau menjelaskan bagaimana suhu biasanya berubah dari pagi ke siang."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G118-Q4",
+            "heading": "Ceritakan perubahan suhu."
+          },
+          {
+            "questionId": "G118-Q5",
+            "heading": "Tafsirkan perubahan cuaca."
+          },
+          {
+            "questionId": "G118-Q6",
+            "heading": "Perbaiki kalimat tentang musim."
+          },
+          {
+            "questionId": "G118-Q7",
+            "heading": "Ceritakan perubahan cuaca setelah hujan."
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "風[かぜ]",
+            "translation": "angin"
+          },
+          {
+            "ja": "強[つよ]い",
+            "translation": "kuat"
+          },
+          {
+            "ja": "今日[きょう]の夕方[ゆうがた]",
+            "translation": "sore tadi (jika sedang berbicara setelah sore)"
+          }
+        ],
+        "rubric": [
+          "Kalimat menyatakan bahwa angin menguat sore tadi.",
+          "強[つよ]い berubah ke bentuk ～く.",
+          "Kalimat memakai なりました untuk perubahan yang sudah terjadi."
+        ],
+        "writingHint": "Tulis satu kalimat dan periksa bagaimana kamu menandai waktu perubahannya."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “panas” tetap utuh setelah kata “jadi”. Dalam pola Jepang ini, 暑[あつ]い berubah menjadi 暑[あつ]く di depan なる.",
+  "meaning": "昼[ひる]は暑[あつ]くなりました。 menceritakan perubahan cuaca yang dirasakan penutur. Pagi tadi udara masih sejuk. Saat siang, udara sudah terasa panas.\n\n暑[あつ]く menunjukkan keadaan setelah perubahan. なりました menunjukkan bahwa perubahan itu sudah terjadi dan disampaikan dengan sopan.",
+  "visual": {
+    "kind": "anatomy",
+    "caption": "Tiga bagian dalam cerita tentang perubahan cuaca.",
+    "items": [
+      {
+        "label": "Waktu yang dibicarakan",
+        "form": "昼[ひる]は",
+        "description": "Menunjukkan bahwa yang dibicarakan adalah keadaan saat siang."
+      },
+      {
+        "label": "Keadaan hasil",
+        "form": "暑[あつ]く",
+        "description": "Menunjukkan keadaan setelah perubahan, yaitu panas."
+      },
+      {
+        "label": "Verba perubahan",
+        "form": "なりました。",
+        "description": "Menunjukkan bahwa perubahan sudah terjadi dan disampaikan dengan sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Ingat keadaan awalnya, lalu tentukan apa yang berubah. Misalnya, udara yang awalnya sejuk kemudian terasa panas.",
+      "Pilih kata sifat untuk keadaan setelah perubahan. Untuk panasnya udara, pakai 暑[あつ]い dan ubah menjadi 暑[あつ]く.",
+      "Periksa waktunya. Pakai なります untuk perubahan yang biasa atau akan terjadi, dan なりました untuk perubahan yang sudah terjadi."
+    ],
+    "borderline": {
+      "situation": "Pagi tadi udara sudah panas. Saat siang, suhu naik lagi dan panasnya makin terasa.",
+      "choice": "昼[ひる]は暑[あつ]くなりました。",
+      "reason": "Dalam situasi ini, terjemahannya “Saat siang, cuacanya jadi lebih panas.” Dari konteks, lawan bicara tahu bahwa tingkat panasnya bertambah."
+    }
+  },
+  "comparison": {
+    "title": "Menyatakan keadaan atau perubahannya",
+    "leftLabel": "Keadaan",
+    "rightLabel": "Perubahan",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "昼[ひる]は暑[あつ]いです。",
+        "right": "昼[ひる]は暑[あつ]くなります。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Saat siang, cuacanya panas.",
+        "right": "Saat siang, cuacanya jadi panas."
+      },
+      {
+        "aspect": "Informasi yang disampaikan",
+        "left": "Keadaan cuaca pada siang hari.",
+        "right": "Perubahan cuaca menjadi panas saat memasuki siang."
+      },
+      {
+        "aspect": "Susunan",
+        "left": "暑[あつ]い + です",
+        "right": "暑[あつ]く + なります"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Semalam, tirai awalnya hampir tidak bergerak. Menjelang tengah malam, embusan angin membuatnya berkibar. Kamu menceritakan apa yang terjadi.",
+      "ja": "夜[よる]、風[かぜ]が強[つよ]くなりました。",
+      "translation": "Pada malam hari, anginnya menguat.",
+      "note": "強[つよ]く menunjukkan bahwa embusan angin menjadi lebih kuat. なりました menunjukkan bahwa perubahan itu sudah terjadi."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B berencana keluar rumah besok. Hari ini udaranya agak hangat, dan prakiraan cuaca menunjukkan suhu yang lebih tinggi besok.",
+      "ja": "A: 明日[あした]の天気[てんき]はどうですか。\nB: 明日[あした]は暖[あたた]かくなります。",
+      "translation": "A: Bagaimana cuaca besok?\nB: Besok cuacanya akan jadi lebih hangat.",
+      "note": "明日[あした] menunjukkan bahwa perubahan diperkirakan terjadi besok. Karena hari ini sudah agak hangat, “jadi lebih hangat” sesuai dengan prakiraan tersebut."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu menulis dua kalimat tentang perubahan cahaya di luar kemarin saat awan tebal bergerak menutupi matahari.",
+      "ja": "朝[あさ]は外[そと]が明[あか]るかったです。でも、昼[ひる]は暗[くら]くなりました。",
+      "translation": "Pagi hari, di luar terang. Namun, saat siang suasananya jadi gelap.",
+      "note": "明[あか]るかったです menunjukkan kondisi awal. 暗[くら]くなりました menyampaikan perubahan menuju keadaan gelap."
+    }
+  ],
+  "production": {
+    "prompt": "Sekarang sudah malam. Sore tadi, anginnya semula lemah lalu menguat. Tulis satu kalimat Jepang dalam ragam sopan untuk menceritakan bahwa anginnya menguat sore tadi.",
+    "given": [
+      "風[かぜ] — angin",
+      "強[つよ]い — kuat",
+      "今日[きょう]の夕方[ゆうがた] — sore tadi (jika sedang berbicara setelah sore)"
+    ],
+    "rubric": [
+      "Kalimat menyatakan bahwa angin menguat sore tadi.",
+      "強[つよ]い berubah ke bentuk ～く.",
+      "Kalimat memakai なりました untuk perubahan yang sudah terjadi."
+    ],
+    "sample": "今日[きょう]の夕方[ゆうがた]、風[かぜ]が強[つよ]くなりました。",
+    "translation": "Sore tadi, anginnya menguat.",
+    "note": "強[つよ]く berasal dari 強[つよ]い dan menunjukkan hasil perubahan. なりました sesuai karena perubahannya sudah terjadi."
+  },
+  "questions": [
+    {
+      "prompt": "Kemarin pagi udara masih sejuk. Saat siang, udara jadi panas. Pilih kalimat sopan yang menyatakan perubahan yang sudah terjadi kemarin siang.",
+      "stem": "",
+      "options": [
+        "昨日[きのう]の昼[ひる]は暑[あつ]かったです。",
+        "昨日[きのう]の昼[ひる]は暑[あつ]くなりました。",
+        "昨日[きのう]の昼[ひる]は涼[すず]しくなりました。",
+        "明日[あした]の昼[ひる]は暑[あつ]くなります。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "暑[あつ]かったです menggambarkan keadaan panas yang sudah lewat. Soal meminta informasi tentang perubahan dari sejuk menjadi panas.",
+        "暑[あつ]く menunjukkan hasilnya, yaitu panas. なりました menyatakan bahwa perubahan itu sudah terjadi.",
+        "涼[すず]しくなりました berarti “jadi sejuk”. Dalam situasi soal, keadaan akhirnya panas.",
+        "明日[あした] dan なります di sini menempatkan perubahan pada besok. Soal meminta perubahan yang sudah terjadi kemarin."
+      ]
+    },
+    {
+      "prompt": "Sejak pagi udara sudah panas. Saat siang, suhu naik lagi. Bagaimana makna paling tepat dari kalimat berikut dalam situasi itu?",
+      "stem": "昼[ひる]は暑[あつ]くなりました。",
+      "options": [
+        "Saat siang, cuacanya tetap sama panasnya seperti pagi.",
+        "Saat siang, cuacanya jadi sejuk.",
+        "Saat siang, cuacanya jadi lebih panas.",
+        "Besok siang, cuacanya akan jadi panas."
+      ],
+      "answer": 2,
+      "feedback": [
+        "なりました menyampaikan bahwa terjadi perubahan. Situasinya menyebut suhu naik dibandingkan pagi hari.",
+        "暑[あつ]く menunjukkan panas sebagai hasil perubahan. Sejuk diungkapkan dengan 涼[すず]しい.",
+        "Karena pagi hari sudah panas, kenaikan suhu membuat terjemahan “jadi lebih panas” sesuai dengan konteks.",
+        "なりました menyatakan perubahan yang sudah terjadi. Konteks soal menempatkan perubahan pada siang hari yang sedang diceritakan."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin mengatakan bahwa ketika musim dingin tiba, cuaca biasanya jadi dingin. Perbaiki bentuk 寒[さむ]い sebelum なります. Pertahankan makna dan bentuk verba itu.",
+      "stem": "冬[ふゆ]は寒[さむ]いなります。",
+      "options": [
+        "冬[ふゆ]は寒[さむ]くなります。",
+        "冬[ふゆ]は寒[さむ]いくなります。",
+        "冬[ふゆ]は寒[さむ]なります。",
+        "冬[ふゆ]は寒[さむ]くてなります。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Ganti い terakhir pada 寒[さむ]い dengan く. なります menyatakan perubahan yang biasa terjadi saat musim dingin.",
+        "Akhiran く menggantikan い terakhir. Bentuk yang dibutuhkan sebelum なります adalah 寒[さむ]く.",
+        "Pangkal 寒[さむ] perlu diikuti く agar dapat menyatakan keadaan hasil bersama なります.",
+        "寒[さむ]くて adalah bentuk yang bisa menghubungkan keterangan. Pada pola perubahan ini, gunakan 寒[さむ]く langsung sebelum なります."
+      ]
+    },
+    {
+      "prompt": "Tadi pagi hujan. Sekarang hujannya sudah berhenti dan langit sudah cerah. Lengkapi kalimat sopan yang menyatakan bahwa cuaca sudah membaik. Gunakan bentuk perubahan dari いい.",
+      "stem": "天気[てんき]が＿＿。",
+      "options": [
+        "よくなります",
+        "いいです",
+        "いくなりました",
+        "よくなりました"
+      ],
+      "answer": 3,
+      "feedback": [
+        "よくなります sesuai untuk perubahan yang biasa atau akan terjadi. Pada soal, cuaca sudah membaik.",
+        "いいです menyatakan bahwa cuacanya bagus. Soal meminta perubahan dari hujan menjadi cerah.",
+        "いい memakai bentuk khusus よく sebelum なる. Gunakan よく sebelum なりました.",
+        "よく adalah bentuk khusus いい sebelum なる. なりました menandai bahwa perubahan itu sudah terjadi."
+      ]
+    }
+  ]
 };

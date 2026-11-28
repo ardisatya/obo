@@ -1,0 +1,101 @@
+.learn-shell.lesson-shell:has(.guided-lesson[data-strand-lesson='politeness']) {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.lesson-shell:has(.guided-lesson[data-strand-lesson='politeness']) .learn-breadcrumb {
+  margin-bottom: var(--space-2);
+}
+
+.guided-lesson[data-strand-lesson='politeness'] { display: flex; flex: 1; flex-direction: column; }
+.guided-lesson[data-strand-lesson='politeness'] .guided-layout { flex: 1; }
+.guided-lesson[data-strand-lesson='politeness'] .lesson-index { position: sticky; top: var(--space-3); }
+
+.guided-lesson[data-strand-lesson='politeness'] [data-tone='neutral'] { background: var(--surface-subtle); color: var(--ink); }
+.guided-lesson[data-strand-lesson='politeness'] [data-tone='sky'] { background: var(--sky); color: var(--ink); }
+.guided-lesson[data-strand-lesson='politeness'] [data-tone='mint'] { background: var(--mint); color: var(--mint-ink); }
+.guided-lesson[data-strand-lesson='politeness'] .politeness-quote { background: var(--surface); border: 1px solid var(--border); }
+.guided-lesson[data-strand-lesson='politeness'] .politeness-quote .lesson-ja { font-size: calc(var(--text-lg) + var(--space-1)); line-height: 1.75; }
+
+.politeness-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-3);
+}
+
+.politeness-cards[data-two-tones] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.politeness-cards article {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  gap: 0;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.politeness-cards header, .politeness-card-body { padding: var(--space-3); }
+.politeness-cards header h3 { margin: 0 0 var(--space-1); }
+.politeness-cards header p, .politeness-function { font-size: var(--text-base); }
+.politeness-card-body { color: var(--ink); background: var(--surface); }
+.guided-lesson[data-strand-lesson='politeness'] .politeness-card-body .politeness-quote { padding: 0; border: 0; }
+.politeness-card-body .politeness-function { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--border); }
+
+.politeness-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--text-base); }
+.politeness-table thead { background: var(--surface-subtle); }
+.politeness-table :is(th, td) { text-align: start; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.politeness-table td > .learn-japanese { font-size: var(--text-lg); }
+.politeness-table small { display: block; color: var(--muted); font-size: var(--text-base); }
+.politeness-form-table thead th:first-child { width: 21%; }
+.politeness-form-table thead th:last-child { width: 35%; }
+.politeness-form-table .lesson-context-label { font-size: var(--text-xs); }
+.politeness-matrix thead th:first-child { width: 16%; }
+.politeness-matrix thead th:last-child { width: 32%; }
+.politeness-formation-sequence { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.politeness-formation-gloss { margin-inline-start: var(--space-3); }
+
+.politeness-context-rows { display: grid; gap: var(--space-2); }
+.politeness-context-rows article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.politeness-context-rows h3 { margin: 0 0 var(--space-1); }
+.politeness-context-rows header p { color: var(--muted); font-size: var(--text-base); }
+.politeness-context-rows[data-banded] article { padding: var(--space-2); border: 0; border-radius: var(--radius-control); }
+.politeness-context-rows[data-banded] header p { color: inherit; }
+
+.politeness-practice .strand-answer-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.politeness-practice .strand-practice-intro { margin: var(--space-2) 0 var(--space-1); font-size: var(--text-sm); }
+.politeness-practice .lesson-practice .learn-options { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.politeness-practice .lesson-practice .learn-options button { padding-block: var(--space-2); }
+.guided-lesson[data-strand-lesson='politeness'] .politeness-answer .strand-note:first-of-type { background: var(--sky); }
+.politeness-practice .learn-feedback:is(.correct, .incorrect) { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-control); }
+.politeness-practice .learn-feedback.correct { color: var(--mint-ink); background: var(--mint); }
+.politeness-practice .learn-feedback.incorrect { color: var(--ink); background: var(--danger-soft); }
+.politeness-summary { align-items: start; }
+.politeness-summary dl { margin: 0; }
+.politeness-summary dl > div { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.politeness-summary dt { font-weight: 700; }
+.politeness-summary dd { margin: 0; color: var(--muted); font-size: var(--text-base); }
+
+@media (max-width: 1040px) {
+  .politeness-practice .strand-answer-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 850px) {
+  .guided-lesson[data-strand-lesson='politeness'] .guided-layout { grid-template-columns: 122px minmax(0, 1fr); gap: var(--space-3); }
+  .guided-lesson[data-strand-lesson='politeness'] .lesson-index { border-right: 1px solid var(--border); border-bottom: 0; padding: 0 var(--space-2) 0 0; }
+  .guided-lesson[data-strand-lesson='politeness'] .lesson-index nav { flex-direction: column; flex-wrap: nowrap; }
+  .guided-lesson[data-strand-lesson='politeness'] .lesson-index button { width: 100%; min-height: 40px; padding: var(--space-1) var(--space-2); font-size: var(--text-sm); }
+  .politeness-cards, .politeness-cards[data-two-tones], .politeness-summary, .politeness-context-rows article { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .politeness-cards article { grid-row: auto; grid-template-rows: auto auto; }
+  .politeness-table :is(th, td) { padding-inline: var(--space-2); }
+}

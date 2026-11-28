@@ -1,3 +1,455 @@
 export default {
- id:'G063',heading:'Identitas atau status pada masa lalu',definition:'Kata benda + でした menyatakan predikat nominal lampau yang sopan.',indonesianContrast:'“Dulu guru” tidak mengubah kata guru dalam bahasa Indonesia. Jepang juga mempertahankan nominanya, tetapi mengganti です menjadi でした.',meaning:'先生[せんせい]でした menempatkan status guru pada masa lalu. Kata benda 先生[せんせい] tetap utuh; yang berubah adalah kopulanya. Status sekarang tidak otomatis diketahui dari satu laporan lampau ini.\n\nBedakan 休[やす]みでした, “hari libur”, dari 休[やす]みました, “beristirahat”. Yang kedua adalah verba valid dengan arti berbeda, bukan bentuk lampau nominal 休[やす]み. Pilih berdasarkan apakah Anda melaporkan status atau tindakan.',visual:{kind:'anatomy',caption:'Kata benda tetap; waktu berada pada kopula.',items:[{label:'Status',form:'学生[がくせい]',description:'Identitas yang diterangkan.'},{label:'Lampau sopan',form:'でした',description:'Status berlaku pada waktu yang dibahas.'}]},decisions:{steps:['Pastikan predikatnya kata benda, misalnya profesi atau nama hari.','Ganti です dengan でした.','Periksa bahwa makna tidak berubah menjadi tindakan dengan ました.'],borderline:{situation:'Anda ingin mengatakan kemarin beristirahat, bukan bahwa kemarin hari libur.',choice:'昨日[きのう]、休[やす]みました。',reason:'Ini verba “beristirahat”. Jika yang dimaksud status hari libur, gunakan 昨日[きのう]は休[やす]みでした.'}},comparison:{title:'Hari libur dan beristirahat',leftLabel:'休[やす]みでした',rightLabel:'休[やす]みました',rows:[{aspect:'Jenis predikat',left:'Kata benda dengan kopula lampau.',right:'Verba lampau sopan.'},{aspect:'Informasi',left:'Hari itu berstatus libur.',right:'Seseorang melakukan tindakan beristirahat.'}]},examples:[{kind:'sentence',context:'Anda menerangkan profesi ibu beberapa tahun lalu.',ja:'母[はは]は先生[せんせい]でした。',translation:'Ibu saya dahulu seorang guru.',note:'Kalimat tidak menetapkan pekerjaan ibu sekarang.'},{kind:'dialogue',context:'Dua orang mengingat status pada tahun lalu.',ja:'A: 去年[きょねん]は学生[がくせい]でしたか。\nB: はい、学生[がくせい]でした。',translation:'A: Tahun lalu mahasiswa?\nB: Ya, saat itu mahasiswa.',note:'Waktu lampau sama pada pertanyaan dan jawaban.'},{kind:'reading',context:'Anda menjelaskan kalender kemarin.',ja:'昨日[きのう]は日曜日[にちようび]でした。学校[がっこう]は休[やす]みでした。',translation:'Kemarin hari Minggu. Sekolah libur.',note:'Nama hari dan status libur sama-sama predikat nominal.'}],production:{prompt:'Sebutkan bahwa ayah dahulu pegawai perusahaan.',given:['父[ちち] — ayah saya','会社員[かいしゃいん] — pegawai perusahaan','昔[むかし] — dahulu'],rubric:['Profesi tetap berupa kata benda.','Kopula berbentuk でした.'],sample:'父[ちち]は昔[むかし]、会社員[かいしゃいん]でした。',translation:'Ayah saya dahulu pegawai perusahaan.',note:'Tidak perlu menambahkan klaim tentang pekerjaan sekarang.'},questions:[{prompt:'Kalender menunjukkan kemarin hari libur. Pilih laporan statusnya.',stem:'昨日[きのう]は休[やす]み＿＿。',options:['ました','ます','ですでした','でした'],answer:3,feedback:['ました membuat rangkaian berbeda, bukan kopula nominal ini.','ます bukan kopula setelah kata benda.','です harus diganti, bukan ditumpuk.','でした menyatakan status libur pada masa lalu.']},{prompt:'Apa yang tidak otomatis dijelaskan?',stem:'父[ちち]は先生[せんせい]でした。',options:['Pekerjaan ayah sekarang.','Status guru pada masa lalu.','Bentuk kalimat sopan.','Predikat profesi berupa kata benda.'],answer:0,feedback:['Laporan lampau saja tidak menetapkan profesi sekarang.','Itulah status lampau yang dinyatakan.','でした adalah kopula sopan lampau.','先生[せんせい] memang kata benda profesi.']},{prompt:'Perbaiki predikat nominal “dahulu mahasiswa”.',stem:'昔[むかし]は学生[がくせい]ました。',options:['昔[むかし]は学生[がくせい]ます。','昔[むかし]は学生[がくせい]でした。','昔[むかし]は学生[がくせい]します。','昔[むかし]は学生[がくせい]ですでした。'],answer:1,feedback:['ます tidak langsung melekat pada nomina.','でした adalah kopula lampau setelah 学生[がくせい].','します membuat tindakan, bukan status nominal.','Kopula sekarang dan lampau tidak ditumpuk.']},{prompt:'Kalimat mana melaporkan tindakan beristirahat, bukan status hari libur?',stem:'',options:['休[やす]みでした。','日曜日[にちようび]でした。','休[やす]みました。','学生[がくせい]でした。'],answer:2,feedback:['Ini predikat nominal status libur.','Ini menyebut nama hari pada masa lalu.','休[やす]みました adalah verba lampau beristirahat.','Ini menyebut status mahasiswa lampau.']}]
+  "id": "G063",
+  "heading": "Menyatakan keadaan lampau dengan でした",
+  "definition": "Gunakan N + でした untuk menyampaikan identitas atau keadaan pada masa lalu dengan predikat nomina dalam bentuk sopan afirmatif.",
+  "indonesianContrast": "Dalam “Kemarin saya libur”, kata “kemarin” menunjukkan waktu. Dalam kalimat Jepang Ani, 昨日[きのう] menyebut harinya dan でした menandai bahwa status libur itu berlaku pada masa lampau.",
+  "meaning": "Ani dan Rin sedang membicarakan kemarin. 昨日[きのう]は menjadikan hari itu topik. 休[やす]み adalah nomina yang menyatakan status hari itu sebagai hari libur, dan でした menempatkan status itu di masa lampau dengan sopan.\n\nKata “saya” pada terjemahan dipahami dari situasi: Ani menjawab pertanyaan Rin tentang jadwal Ani sendiri. Ucapan itu menetapkan keadaan kemarin. Untuk mengetahui jadwal hari ini, kita perlu informasi tambahan.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Baca jawaban Ani dari hari yang dibicarakan sampai bentuk lampau.",
+    "items": [
+      {
+        "label": "Waktu yang dibicarakan",
+        "form": "昨日[きのう]は",
+        "description": "昨日[きのう]は menunjuk kemarin sebagai topik."
+      },
+      {
+        "label": "Status sebagai nomina",
+        "form": "休[やす]み",
+        "description": "休[やす]み menyebut status hari itu sebagai hari libur."
+      },
+      {
+        "label": "Bentuk sopan lampau",
+        "form": "でした。",
+        "description": "でした menempatkan status tersebut pada masa lalu."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan informasi yang ingin kamu sampaikan. Gunakan nomina untuk menyebut status seperti 休[やす]み atau identitas seperti 学生[がくせい].",
+      "Tentukan kapan informasi itu berlaku. Sebut waktunya jika perlu, misalnya 昨日[きのう]は atau 去年[きょねん]は. Jika lawan bicara sudah tahu waktunya, kamu bisa langsung menyebut statusnya.",
+      "Letakkan でした tepat setelah nomina untuk menyatakan keadaan itu pada masa lampau. Pertahankan nominanya."
+    ],
+    "borderline": {
+      "situation": "Menurut jadwal Ani, ia libur hari Minggu dan Senin. Saat bercakap pada Senin, ia bisa membicarakan salah satu dari dua hari itu.",
+      "choice": "Tentang kemarin, Ani berkata 昨日[きのう]は休[やす]みでした。 Tentang hari ini, ia berkata 今日[きょう]は休[やす]みです。",
+      "reason": "でした tetap tepat meski Ani masih libur hari ini. Bentuknya mengikuti waktu yang sedang dibicarakan, dan status libur pada kedua hari itu diketahui dari jadwal."
+    }
+  },
+  "comparison": {
+    "title": "Status yang sama pada dua waktu",
+    "leftLabel": "Jadwal hari ini",
+    "rightLabel": "Jadwal kemarin",
+    "rows": [
+      {
+        "aspect": "Ucapan Ani",
+        "left": "今日[きょう]は休[やす]みです。",
+        "right": "昨日[きのう]は休[やす]みでした。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Hari ini saya libur.",
+        "right": "Kemarin saya libur."
+      },
+      {
+        "aspect": "Kapan statusnya berlaku?",
+        "left": "Ani membicarakan Senin yang sedang berlangsung.",
+        "right": "Ani menceritakan hari Minggu yang sudah lewat."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Nao membuka jadwal kerjanya untuk menceritakan akhir pekan kepada Hana. Jadwal itu menunjukkan bahwa Sabtu minggu lalu ia libur.",
+      "ja": "先週[せんしゅう]の土曜日[どようび]は休[やす]みでした。",
+      "translation": "Sabtu minggu lalu saya libur.",
+      "note": "先週[せんしゅう]の土曜日[どようび]は menetapkan Sabtu minggu lalu sebagai topik. 休[やす]みでした memberi tahu status Nao pada hari itu."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Kemarin Ken (A) melewati sebuah toko dan melihat pintunya tertutup. Ia bertanya kepada Mei (B), yang sudah membaca jadwal toko dan tahu bahwa toko itu libur kemarin.",
+      "ja": "A: 昨日[きのう]、店[みせ]は休[やす]みでしたか。\nB: はい、休[やす]みでした。",
+      "translation": "A: Kemarin tokonya tutup?\nB: Iya, tokonya tutup.",
+      "note": "店[みせ]は menunjukkan bahwa Ken membicarakan toko. Dalam jawaban Mei, toko dan hari sudah jelas dari pertanyaan. 休[やす]みでした mengonfirmasi bahwa toko itu libur kemarin."
+    },
+    {
+      "kind": "reading",
+      "context": "Mio menunjukkan foto kelas yang diambil tahun lalu. Ia menceritakan statusnya dan status Yui saat itu. Ia belum membahas apa yang mereka lakukan sekarang.",
+      "ja": "去年[きょねん]は学生[がくせい]でした。ユイさんも学生[がくせい]でした。",
+      "translation": "Tahun lalu saya seorang pelajar. Yui juga pelajar saat itu.",
+      "note": "学生[がくせい] adalah nomina yang menyebut status Mio dan Yui. 去年[きょねん] pada kalimat pertama memberi kerangka waktu bagi dua kalimat itu. Status mereka sekarang belum diketahui."
+    }
+  ],
+  "production": {
+    "prompt": "Tahun lalu Yui bekerja sebagai pegawai toko. Tulis satu kalimat sopan dalam bahasa Jepang yang menyebut Yui dan menyatakan statusnya pada tahun lalu dengan predikat nomina.",
+    "given": [
+      "ユイさん — Yui",
+      "去年[きょねん] — tahun lalu",
+      "店員[てんいん] — pegawai toko"
+    ],
+    "rubric": [
+      "Kalimat menyebut Yui dan menetapkan tahun lalu sebagai waktunya.",
+      "Statusnya disebut dengan nomina 店員[てんいん].",
+      "でした muncul langsung setelah nomina dalam pernyataan sopan afirmatif.",
+      "Tulisan kana diterima untuk kanji yang belum dipelajari."
+    ],
+    "sample": "ユイさんは去年[きょねん]、店員[てんいん]でした。",
+    "translation": "Tahun lalu Yui adalah pegawai toko.",
+    "note": "ユイさんは menetapkan Yui sebagai topik. 去年[きょねん] menyebut waktunya, 店員[てんいん] menyebut statusnya, dan でした membuat predikatnya sopan dan lampau."
+  },
+  "questions": [
+    {
+      "prompt": "Hana sedang menceritakan statusnya sendiri. Tahun lalu ia adalah karyawan perusahaan. Pilih ucapan sopan Hana yang menyatakan statusnya pada waktu itu.",
+      "stem": "",
+      "options": [
+        "今[いま]は会社員[かいしゃいん]です。",
+        "去年[きょねん]は会社員[かいしゃいん]でした。",
+        "去年[きょねん]は学生[がくせい]でした。",
+        "去年[きょねん]は会社員[かいしゃいん]でしたか。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "会社員[かいしゃいん] sudah tepat, tetapi 今[いま]は mengarahkan kalimat ke status sekarang. Tugas meminta status tahun lalu.",
+        "Tepat. 去年[きょねん] menetapkan waktunya. 会社員[かいしゃいん]でした menyatakan status Hana pada waktu itu.",
+        "去年[きょねん] dan でした sudah menunjukkan masa lampau. Nomina 学生[がくせい] menyatakan status pelajar, sedangkan Hana adalah karyawan perusahaan.",
+        "か mengubah ucapan menjadi pertanyaan. Tugas meminta pernyataan sopan tentang status yang sudah diketahui."
+      ]
+    },
+    {
+      "prompt": "Sora menceritakan statusnya sendiri kepada Nao. Ia hanya mengucapkan kalimat di bawah. Apa yang bisa disimpulkan?",
+      "stem": "去年[きょねん]は学生[がくせい]でした。",
+      "options": [
+        "Sora sudah pasti bukan pelajar sekarang.",
+        "Sora sudah pasti masih pelajar sekarang.",
+        "Sora pelajar tahun lalu. Statusnya sekarang belum diketahui.",
+        "Nao pelajar tahun lalu. Status Sora belum diketahui."
+      ],
+      "answer": 2,
+      "feedback": [
+        "でした menyatakan keadaan pada masa lampau. Kalimat Sora belum memberi bukti bahwa statusnya berubah.",
+        "Kalimat ini menetapkan status Sora tahun lalu. Untuk mengetahui apakah ia masih pelajar, kita memerlukan informasi tentang sekarang.",
+        "Tepat. 去年[きょねん] membatasi fakta itu pada tahun lalu. Ucapan Sora belum menyebut statusnya sekarang.",
+        "Sora menceritakan statusnya sendiri. Nao hanya mendengarkan."
+      ]
+    },
+    {
+      "prompt": "Kemarin Yui libur. Ia ingin mencatat status itu dalam satu pernyataan sopan. Ganti bagian akhir yang keliru pada kalimat berikut sambil mempertahankan waktu dan nomina.",
+      "stem": "昨日[きのう]は休[やす]みです。",
+      "options": [
+        "昨日[きのう]は休[やす]みです。",
+        "今日[きょう]は休[やす]みです。",
+        "昨日[きのう]は休[やす]みでしたか。",
+        "昨日[きのう]は休[やす]みでした。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Hari dan nominanya sudah sesuai. Ganti です dengan でした untuk menyatakan status kemarin.",
+        "Kalimat ini wajar untuk jadwal hari ini. Yui sedang mencatat liburnya kemarin.",
+        "でした sudah menunjukkan waktu lampau. Hilangkan か agar hasilnya menjadi pernyataan yang diminta.",
+        "Tepat. 休[やす]み tetap sama dan でした menempatkan status libur pada kemarin."
+      ]
+    },
+    {
+      "prompt": "Mio (A) sedang mencocokkan jadwal kerja dengan Ken (B). Ia menanyakan jadwal Ken kemarin. Baca percakapan mereka. Fakta apa yang dikonfirmasi Ken?",
+      "stem": "A: 昨日[きのう]は仕事[しごと]でしたか。\nB: はい、仕事[しごと]でした。",
+      "options": [
+        "Kemarin adalah hari kerja Ken.",
+        "Kemarin Mio masuk kerja.",
+        "Hari ini Ken masuk kerja.",
+        "Kemarin Ken libur."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 仕事[しごと]でした mengonfirmasi bahwa kemarin adalah hari kerja Ken.",
+        "Mio yang bertanya. Jadwal yang sedang diperiksa adalah jadwal Ken.",
+        "Waktunya sudah disebut pada pertanyaan: 昨日[きのう] berarti kemarin. Jadwal hari ini belum dibahas.",
+        "仕事[しごと] menyebut jadwal kerja. Ken mengonfirmasi bahwa kemarin adalah hari kerjanya."
+      ]
+    }
+  ],
+  "goal": "Menyatakan identitas atau status pada waktu lampau dengan predikat nomina afirmatif sopan.",
+  "situation": "Pada Senin pagi, Ani dan Rin membicarakan akhir pekan. Mereka sedang membahas hari Minggu, yaitu kemarin. Rin ingin memastikan apakah kemarin Ani libur.",
+  "formationPattern": "waktu + は + N + でした",
+  "formation": {
+    "steps": [
+      {
+        "from": "休[やす]みです",
+        "to": "休[やす]みでした。",
+        "note": "Pertahankan 休[やす]み dan ganti です dengan でした."
+      }
+    ],
+    "rows": [
+      {
+        "base": "休[やす]みです",
+        "formed": "休[やす]みでした。",
+        "note": "Nomina 休[やす]み menyebut status libur."
+      },
+      {
+        "base": "学生[がくせい]です",
+        "formed": "学生[がくせい]でした。",
+        "note": "Nomina 学生[がくせい] menyebut status pelajar."
+      }
+    ],
+    "note": "Untuk bertanya, letakkan か setelah predikat lengkap 休[やす]みでした. Dalam jawaban, Ani cukup mengatakan はい、休[やす]みでした。 karena Rin sudah menyebut 昨日[きのう] dalam pertanyaannya."
+  },
+  "mistakes": [
+    {
+      "wrong": "昨日[きのう]は休[やす]みです。",
+      "right": "昨日[きのう]は休[やす]みでした。",
+      "reason": "Ani sedang menceritakan hari liburnya yang sudah lewat. Pertahankan 昨日[きのう]は dan 休[やす]み, lalu ganti です dengan でした.",
+      "kind": "context"
+    }
+  ],
+  "summary": [
+    "Untuk predikat nomina afirmatif sopan, ganti です dengan でした saat menyatakan keadaan lampau.",
+    "Pertahankan nomina yang menyebut status atau identitas. Sebut waktunya jika konteks belum jelas.",
+    "Bentuk lampau menyatakan fakta pada waktu yang dibicarakan. Status sekarang perlu diketahui dari konteks atau informasi tambahan."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "昨日[きのう]は休[やす]みでした。",
+      "translation": "Kemarin saya libur."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Dari です ke でした",
+      "pattern": "waktu + は + N + でした",
+      "rows": [
+        {
+          "use": "Nonlampau. Ani menyebut jadwal hari ini.",
+          "ja": "今日[きょう]は休[やす]みです。",
+          "translation": "Hari ini saya libur."
+        },
+        {
+          "use": "Lampau. Ani menceritakan jadwal kemarin.",
+          "ja": "昨日[きのう]は休[やす]みでした。",
+          "translation": "Kemarin saya libur."
+        }
+      ],
+      "note": "Untuk bertanya, letakkan か setelah predikat lengkap 休[やす]みでした. Dalam jawaban, Ani cukup mengatakan はい、休[やす]みでした。 karena Rin sudah menyebut 昨日[きのう] dalam pertanyaannya."
+    },
+    "examples": {
+      "heading": "Status pada waktu lampau",
+      "sentence": {
+        "label": "Jadwal Sabtu minggu lalu",
+        "ja": "先週[せんしゅう]の土曜日[どようび]は休[やす]みでした。",
+        "translation": "Sabtu minggu lalu saya libur."
+      },
+      "dialogue": {
+        "label": "Mengonfirmasi jadwal toko",
+        "turns": [
+          {
+            "ja": "A: 昨日[きのう]、店[みせ]は休[やす]みでしたか。",
+            "translation": "A: Kemarin tokonya tutup?"
+          },
+          {
+            "ja": "B: はい、休[やす]みでした。",
+            "translation": "B: Iya, tokonya tutup."
+          }
+        ],
+        "note": "店[みせ]は menunjukkan bahwa Ken membicarakan toko. Dalam jawaban Mei, toko dan hari sudah jelas dari pertanyaan. 休[やす]みでした mengonfirmasi bahwa toko itu libur kemarin."
+      },
+      "reading": {
+        "label": "Foto kelas dari tahun lalu",
+        "ja": "去年[きょねん]は学生[がくせい]でした。ユイさんも学生[がくせい]でした。",
+        "translation": "Tahun lalu saya seorang pelajar. Yui juga pelajar saat itu."
+      }
+    },
+    "usage": {
+      "heading": "Pilih bentuk sesuai waktunya",
+      "steps": [
+        "Tentukan informasi yang ingin kamu sampaikan. Gunakan nomina untuk menyebut status seperti 休[やす]み atau identitas seperti 学生[がくせい].",
+        "Tentukan kapan informasi itu berlaku. Sebut waktunya jika perlu, misalnya 昨日[きのう]は atau 去年[きょねん]は. Jika lawan bicara sudah tahu waktunya, kamu bisa langsung menyebut statusnya.",
+        "Letakkan でした tepat setelah nomina untuk menyatakan keadaan itu pada masa lampau. Pertahankan nominanya."
+      ],
+      "borderlineTitle": "Saat statusnya tetap sama hari ini",
+      "borderline": "Menurut jadwal Ani, ia libur hari Minggu dan Senin. Saat bercakap pada Senin, ia bisa membicarakan salah satu dari dua hari itu. Tentang kemarin, Ani berkata 昨日[きのう]は休[やす]みでした。 Tentang hari ini, ia berkata 今日[きょう]は休[やす]みです。 でした tetap tepat meski Ani masih libur hari ini. Bentuknya mengikuti waktu yang sedang dibicarakan, dan status libur pada kedua hari itu diketahui dari jadwal."
+    },
+    "comparison": {
+      "heading": "Status yang sama pada dua waktu",
+      "leftLabel": "Jadwal hari ini",
+      "rightLabel": "Jadwal kemarin",
+      "rows": [
+        {
+          "aspect": "Ucapan Ani",
+          "left": "今日[きょう]は休[やす]みです。",
+          "right": "昨日[きのう]は休[やす]みでした。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Hari ini saya libur.",
+          "right": "Kemarin saya libur."
+        },
+        {
+          "aspect": "Kapan statusnya berlaku?",
+          "left": "Ani membicarakan Senin yang sedang berlangsung.",
+          "right": "Ani menceritakan hari Minggu yang sudah lewat."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan bentuk dengan waktu",
+      "mistakes": [
+        {
+          "wrong": "今日[きょう]は休[やす]みです。",
+          "right": "昨日[きのう]は休[やす]みでした。",
+          "reason": "Kalimat pertama sesuai untuk jadwal hari ini. Ketika waktu yang dimaksud beralih ke kemarin, sebut 昨日[きのう]は dan gunakan でした setelah 休[やす]み.",
+          "label": "Alihkan waktu yang dibicarakan",
+          "context": "Rin awalnya menanyakan jadwal hari ini. Setelah itu, ia ingin tahu tentang kemarin.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "昨日[きのう]は休[やす]みです。",
+          "right": "昨日[きのう]は休[やす]みでした。",
+          "reason": "Ani sedang menceritakan hari liburnya yang sudah lewat. Pertahankan 昨日[きのう]は dan 休[やす]み, lalu ganti です dengan でした.",
+          "label": "Cocokkan bentuk dengan waktu lampau",
+          "kind": "context"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Perhatikan siapa yang dibicarakan, kapan keadaannya berlaku, dan nomina yang menyebut keadaan itu."
+    },
+    "summary": {
+      "heading": "Sampaikan status lampau dengan sopan",
+      "points": [
+        "Untuk predikat nomina afirmatif sopan, ganti です dengan でした saat menyatakan keadaan lampau.",
+        "Pertahankan nomina yang menyebut status atau identitas. Sebut waktunya jika konteks belum jelas.",
+        "Bentuk lampau menyatakan fakta pada waktu yang dibicarakan. Status sekarang perlu diketahui dari konteks atau informasi tambahan."
+      ],
+      "production": {
+        "heading": "Tulis status Yui tahun lalu",
+        "prompt": "Tahun lalu Yui bekerja sebagai pegawai toko. Tulis satu kalimat sopan dalam bahasa Jepang yang menyebut Yui dan menyatakan statusnya pada tahun lalu dengan predikat nomina."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**昨日[きのう]は** menjadikan kemarin hari yang dibicarakan. **休[やす]み** adalah nomina yang menyatakan status hari itu sebagai hari libur. **でした** menempatkan status tersebut pada masa lampau dalam ragam sopan.",
+        "conclusion": "Ani sedang menjawab pertanyaan tentang jadwalnya sendiri, jadi “Kemarin saya libur” adalah terjemahan yang alami.",
+        "note": {
+          "heading": "Waktu dan status dalam satu ucapan",
+          "body": "昨日[きのう] menetapkan hari yang dimaksud. 休[やす]みでした menyatakan bahwa Ani libur pada hari itu."
+        }
+      },
+      "formation": {
+        "intro": "N adalah nomina. Pada contoh Ani, N diisi 休[やす]み. Jadwal Ani menunjukkan ia libur kemarin dan hari ini. Pada dialog di bawah, Rin hanya memastikan jadwal kemarin.",
+        "parts": [
+          {
+            "form": "waktu + は",
+            "label": "Hari yang dibicarakan"
+          },
+          {
+            "form": "N",
+            "label": "Status sebagai nomina"
+          },
+          {
+            "form": "でした",
+            "label": "Penutup sopan lampau"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "昨日[きのう]は",
+            "休[やす]み",
+            "でした。"
+          ],
+          "translation": "Kemarin saya libur."
+        },
+        "rowsHeading": "Nomina yang sama pada dua waktu",
+        "typeNote": "Untuk menyatakan keadaan lampau dengan predikat nomina, ganti です menjadi でした. Nomina 休[やす]み tetap sama. でした menunjukkan bahwa status libur itu berlaku pada waktu lampau yang sedang dibicarakan.",
+        "questionHeading": "Rin memastikan jadwal kemarin",
+        "turns": [
+          {
+            "label": "Rin",
+            "ja": "A: 昨日[きのう]は休[やす]みでしたか。",
+            "translation": "A: Kemarin kamu libur?"
+          },
+          {
+            "label": "Ani",
+            "ja": "B: はい、休[やす]みでした。",
+            "translation": "B: Iya, saya libur."
+          }
+        ],
+        "noteHeading": "Letak か dan waktu yang sudah jelas"
+      },
+      "examples": {
+        "intro": "Tentukan waktu dan siapa atau apa yang sedang dibicarakan.",
+        "sentenceContext": "Nao membuka jadwal kerjanya untuk menceritakan akhir pekan kepada Hana. Jadwal itu menunjukkan bahwa Sabtu minggu lalu ia libur.",
+        "dialogueContext": "Kemarin Ken (A) melewati sebuah toko dan melihat pintunya tertutup. Ia bertanya kepada Mei (B), yang sudah membaca jadwal toko dan tahu bahwa toko itu libur kemarin.",
+        "readingContext": "Mio menunjukkan foto kelas yang diambil tahun lalu. Ia menceritakan statusnya dan status Yui saat itu. Ia belum membahas apa yang mereka lakukan sekarang.",
+        "sentenceNote": "先週[せんしゅう]の土曜日[どようび]は menetapkan Sabtu minggu lalu sebagai topik. 休[やす]みでした memberi tahu status Nao pada hari itu.",
+        "readingNote": "学生[がくせい] adalah nomina yang menyebut status Mio dan Yui. 去年[きょねん] pada kalimat pertama memberi kerangka waktu bagi dua kalimat itu. Status mereka sekarang belum diketahui."
+      },
+      "usage": {
+        "intro": "Lihat waktu yang ingin diceritakan dalam ucapan itu.",
+        "titles": [
+          "Pilih nomina yang sesuai",
+          "Tentukan waktunya",
+          "Gunakan bentuk lampau sopan"
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Cuaca kemarin",
+            "ja": "昨日[きのう]は雨[あめ]でした。",
+            "translation": "Kemarin hujan."
+          },
+          {
+            "label": "Hari acara minggu lalu",
+            "ja": "会議[かいぎ]は先週[せんしゅう]の水曜日[すいようび]でした。",
+            "translation": "Rapatnya hari Rabu minggu lalu."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Ani memang libur pada kedua hari. Nomina 休[やす]み tetap sama. Yang berubah adalah hari yang dibicarakan dan bentuk setelah nomina."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G063-Q4",
+            "heading": "Sebut status tahun lalu"
+          },
+          {
+            "questionId": "G063-Q5",
+            "heading": "Apa yang diketahui tentang sekarang?"
+          },
+          {
+            "questionId": "G063-Q6",
+            "heading": "Perbaiki bentuk setelah nomina"
+          },
+          {
+            "questionId": "G063-Q7",
+            "heading": "Pahami jawaban tentang jadwal"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "ユイさん",
+            "translation": "Yui"
+          },
+          {
+            "ja": "去年[きょねん]",
+            "translation": "tahun lalu"
+          },
+          {
+            "ja": "店員[てんいん]",
+            "translation": "pegawai toko"
+          }
+        ],
+        "rubric": [
+          "Kalimat menyebut Yui dan menetapkan tahun lalu sebagai waktunya.",
+          "Statusnya disebut dengan nomina 店員[てんいん].",
+          "でした muncul langsung setelah nomina dalam pernyataan sopan afirmatif.",
+          "Tulisan kana diterima untuk kanji yang belum dipelajari."
+        ],
+        "writingHint": "Gunakan nama tokoh dan waktu dari situasi. Akhiri predikat nomina dengan bentuk sopan lampau."
+      }
+    }
+  }
 };

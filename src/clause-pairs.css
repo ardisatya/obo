@@ -1,0 +1,72 @@
+.guided-lesson[data-strand-lesson='clause-pairs'] .lesson-index {
+  position: sticky;
+  top: var(--space-3);
+}
+
+.clause-pair-blocks {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.clause-pair-blocks > div { min-width: 0; padding: var(--space-3); border-radius: var(--radius-control); background: var(--sky); }
+.clause-pair-blocks > div + div { background: var(--mint); color: var(--mint-ink); }
+.clause-pair-blocks dt { margin-bottom: var(--space-1); font-size: var(--text-xs); font-weight: 700; }
+.clause-pair-blocks dd { margin: 0; font-size: var(--text-title); line-height: 1.65; overflow-wrap: anywhere; }
+.clause-translation { margin: var(--space-1) 0 0; color: var(--muted); font-size: var(--text-base); line-height: 1.65; }
+
+.clause-formation-table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+.clause-formation-table th, .clause-formation-table td { padding: var(--space-2); border-bottom: 1px solid var(--border); text-align: start; overflow-wrap: anywhere; }
+.clause-formation-table thead { background: var(--surface-subtle); }
+.clause-formation-table .learn-japanese { font-size: var(--text-lg); }
+.clause-formation-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clause-formation-steps li { position: relative; padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--surface-subtle); }
+.clause-formation-steps li:nth-child(2) { background: var(--sky); }
+.clause-formation-steps li:nth-child(3) { background: var(--mint); color: var(--mint-ink); }
+.clause-formation-steps .learn-japanese { display: block; font-size: var(--text-title); }
+.clause-formation-steps strong { display: block; font-size: var(--text-sm); }
+.clause-formation-steps svg { position: absolute; right: calc(-1 * var(--space-4)); top: 50%; transform: translateY(-50%); color: var(--muted); }
+
+.clause-pair-list article { display: grid; grid-template-columns: minmax(135px, 1fr) minmax(0, 4fr); align-items: start; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.clause-pair-list article:first-child { padding-top: 0; }
+.clause-pair-list h3 { padding-top: var(--space-2); font-size: var(--text-base); }
+.clause-pair-list .clause-pair-blocks > div { padding: var(--space-2) var(--space-3); }
+.clause-pair-list .clause-pair-blocks dd { font-size: calc(var(--text-lg) + var(--space-1)); }
+.clause-example-note { margin-top: var(--space-3); color: var(--muted); font-size: var(--text-base); }
+.clause-comparison { display: grid; gap: var(--space-3); }
+.clause-comparison .clause-pair-blocks dd { font-size: calc(var(--text-lg) + var(--space-1)); }
+.guided-lesson[data-strand-lesson='clause-pairs'] .strand-note ins { text-decoration: none; }
+
+.clause-pairs-practice .strand-answer-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.clause-pairs-practice .strand-practice-intro { margin: var(--space-2) 0 var(--space-1); font-size: var(--text-sm); }
+.clause-pairs-practice .lesson-practice .learn-options { grid-template-columns: minmax(0, 1fr); }
+.clause-answer-detail .clause-pair-blocks dd { font-size: var(--text-lg); }
+.clause-pairs-practice .learn-feedback.correct, .clause-pairs-practice .learn-feedback.incorrect { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-control); }
+.clause-pairs-practice .learn-feedback.correct { color: var(--mint-ink); background: var(--mint); }
+.clause-pairs-practice .learn-feedback.incorrect { color: var(--ink); background: var(--danger-soft); }
+.clause-summary ul { padding-inline-start: var(--space-5); }
+.clause-summary li + li { margin-top: var(--space-2); }
+
+@media (max-width: 1080px) {
+  .guided-lesson[data-strand-lesson='clause-pairs'] .clause-formation-display,
+  .clause-pairs-practice .strand-answer-layout { grid-template-columns: minmax(0, 1fr); }
+  .clause-pair-blocks dd { font-size: var(--text-lg); }
+}
+
+@media (max-width: 850px) {
+  .guided-lesson[data-strand-lesson='clause-pairs'] .guided-layout { grid-template-columns: 122px minmax(0, 1fr); gap: var(--space-3); }
+  .guided-lesson[data-strand-lesson='clause-pairs'] .lesson-index { border-right: 1px solid var(--border); border-bottom: 0; padding: 0 var(--space-2) 0 0; }
+  .guided-lesson[data-strand-lesson='clause-pairs'] .lesson-index nav { flex-direction: column; flex-wrap: nowrap; }
+  .guided-lesson[data-strand-lesson='clause-pairs'] .lesson-index button { min-height: 34px; padding: var(--space-1) var(--space-2); font-size: var(--text-sm); }
+  .clause-pair-list article { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .clause-pair-list h3 { margin: 0; padding-top: 0; }
+}

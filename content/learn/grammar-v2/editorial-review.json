@@ -1,0 +1,13 @@
+{
+  "status": "approved",
+  "reviewerType": "project-owner",
+  "reviewedAt": "2026-11-25",
+  "nativeHumanReviewed": false,
+  "contentVersion": "1.2.0",
+  "sourceSha256": "969d2f7fa73f6744c4f08f89199682a4f764a76b4a55329157aec97cc8a089a1",
+  "baseContentSha256": "36d737a6ecffa88dac7df61ee165ac5d6c32c2a843ff1470d587758e2d5e8c61",
+  "contentSha256": "db828738354af6b0d121e6fe98fc67bec67823afbb67367ce2c1d1cc26d1bfb8",
+  "courseSha256": "f9bb3017888c626954ea846397c40c14223b50b4789de5d72cf45c199f9ab66a",
+  "reportFile": "review-owner-1-7-0.md",
+  "reportSha256": "1f680d08d8274d14b2976a6dabf63803ba709e3b311706d38accc59df5f1080f"
+}

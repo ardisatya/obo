@@ -1,122 +1,512 @@
 export default {
-  id: 'G037',
-  title: 'Menyatakan keberadaan benda di suatu tempat dengan NにNがあります',
-  heading: '“Di (tempat) ada (benda)...” — benda di suatu tempat.',
-  definition: 'Bahasa Indonesia menyebut tempat dengan “di”: “Di atas meja ada buku.” Bahasa Jepang menaruh tempat di depan dengan に, lalu menyatakan keberadaannya: 机[つくえ]の上[うえ]に本[ほん]があります. Tempat dulu, baru yang ada — dan yang ada harus benda.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '机[つくえ]の上[うえ]に', label: 'TEMPAT ＋ に', note: 'Tempat keberadaan ditandai に; 上[うえ] berarti “di atas”.' },
-      { form: '本[ほん]が', label: 'YANG ADA ＋ が', note: 'Benda yang ada di tempat itu.' },
-      { form: 'あります', label: 'ADA — BENDA', note: 'Keberadaan khusus benda (G035).' }
-    ],
-    caption: '机[つくえ]の上[うえ]に本[ほん]があります。— “Di atas meja ada buku.” Tempat dengan に, bendanya dengan あります.',
-    example: { ja: '部屋[へや]にテレビがあります。', translation: 'Di kamar ada televisi. Tempat dulu, baru bendanya.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Tempat ＋ に, lalu N ＋ が ＋ あります.', pattern: 'Tempat ＋ に ＋ N ＋ が ＋ あります',
-      groups: [
-        { group: 'Benda di atas meja', verb: '本[ほん]', stem: '机[つくえ]の上[うえ]に本[ほん]が', result: '机[つくえ]の上[うえ]に本[ほん]があります' },
-        { group: 'Benda di kamar', verb: 'テレビ', stem: '部屋[へや]にテレビが', result: '部屋[へや]にテレビがあります' },
-        { group: 'Fasilitas di sekolah', verb: '図書館[としょかん]', stem: '学校[がっこう]に図書館[としょかん]が', result: '学校[がっこう]に図書館[としょかん]があります' }
-      ],
-      variants: [
-        { use: 'Pernyataan', ja: '学校[がっこう]に図書館[としょかん]があります。', translation: 'Di sekolah ada perpustakaan.' },
-        { use: 'Pertanyaan', ja: '部屋[へや]にテレビがありますか。', translation: 'Apakah di kamar ada televisi?' },
-        { use: 'Negatif', ja: '机[つくえ]の上[うえ]に本[ほん]がありません。', translation: 'Di atas meja tidak ada buku.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai で untuk tempat keberadaan — 部屋[へや]でテレビがあります salah, yang benar memakai に. で dipakai untuk tempat kegiatan (G022), sedangkan に dipakai untuk tempat sesuatu berada. Jangan juga memakai います untuk benda (G036 untuk makhluk hidup).'
-    },
-    examples: {
-      heading: 'Tiga situasi keberadaan di tempat.',
-      sentence: { label: '1 · Kalimat tunggal — di atas meja', ja: '机[つくえ]の上[うえ]に本[ほん]があります。', translation: 'Di atas meja ada buku.' },
-      dialogue: {
-        label: '2 · Dialog — mencari buku',
-        turns: [
-          { ja: 'A：本[ほん]はどこにありますか。', translation: 'Buku ada di mana?' },
-          { ja: 'B：机[つくえ]の上[うえ]にあります。', translation: '(Buku itu) ada di atas meja.' }
-        ],
-        note: 'Bertanya tempat keberadaan benda memakai どこにありますか — どこ (di mana) ikut ditandai に.'
+  "id": "G037",
+  "title": "Menyebut lokasi benda dengan NにNがあります",
+  "heading": "Beri tahu benda apa yang ada dan di mana",
+  "definition": "Kamu dan teman sedang menyiapkan sesi belajar. Temanmu membutuhkan kamus. Saat mengecek ruang kelas, kamu melihat kamus dan memberi tahu temanmu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "教室[きょうしつ]に",
+        "label": "Tempat + に"
       },
-      reading: { label: '3 · Bacaan singkat — kamar saya', ja: '私[わたし]の部屋[へや]に机[つくえ]があります。机[つくえ]の上[うえ]に本[ほん]があります。部屋[へや]にテレビもあります。', translation: 'Di kamar saya ada meja. Di atas meja ada buku. Di kamar ada juga televisi.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan tempatnya — di mana sesuatu berada?',
-        'Tandai tempat itu dengan に; tambah kata posisi bila perlu (上[うえ] / 下[した] / 中[なか]).',
-        'Tentukan yang ada — benda atau hal tak hidup? Kalau ya, pilih あります.',
-        'Tandai yang ada dengan が: Tempat ＋ に ＋ N ＋ が ＋ あります.'
-      ],
-      borderlineTitle: 'Kasus batas: berada di tempat vs berkegiatan di tempat',
-      borderline: '部屋[へや]に本[ほん]があります berarti buku berada di kamar — hanya keberadaannya yang dinyatakan. Kalau kamu membaca buku di kamar, tempat kegiatannya memakai で (G022): 部屋[へや]で本[ほん]を読[よ]みます. Uji cepatnya: hanya “ada” → に; ada kegiatan → で.'
-    },
-    comparison: {
-      heading: 'NにNがあります vs NにNがいます — benda vs hidup di tempat.', leftLabel: '～に～があります', rightLabel: '～に～がいます (G036)',
-      rows: [
-        { aspect: 'Yang ada', left: 'Benda dan hal tak hidup', right: 'Orang dan hewan' },
-        { aspect: 'Contoh', left: '公園[こうえん]に車[くるま]があります。', right: '公園[こうえん]に犬[いぬ]がいます。' },
-        { aspect: 'Tanpa tempat', left: '車[くるま]があります。(G035)', right: '犬[いぬ]がいます。(G034)' }
-      ],
-      note: 'Tempatnya sama-sama memakai に; yang membedakan hanya kata kerja keberadaannya. Tanpa tempat, polanya kembali ke G035 (あります) dan G034 (います).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '部屋[へや]でテレビがあります。', right: '部屋[へや]にテレビがあります。', reason: 'Tempat keberadaan memakai に. で dipakai untuk tempat kegiatan (G022), bukan tempat berada.' },
-        { wrong: '部屋[へや]に犬[いぬ]があります。', right: '部屋[へや]に犬[いぬ]がいます。', reason: 'Anjing adalah makhluk hidup — di tempat mana pun, ia memakai います (G036).' },
-        { wrong: '机[つくえ]の上[うえ]本[ほん]があります。', right: '机[つくえ]の上[うえ]に本[ほん]があります。', reason: 'Tempat harus ditandai に. Tanpa に, hubungan meja dan buku tidak ditandai.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Tempat keberadaan memakai に: Tempat ＋ に ＋ N ＋ が ＋ あります.',
-        'Yang ada benda → あります; makhluk hidup → います (G036).',
-        'Hanya “ada” → に; ada kegiatan → で (G022).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa di atas meja ada buku dan di kamar ada televisi.' }
+      {
+        "form": "辞書[じしょ]が",
+        "label": "Benda + が"
+      },
+      {
+        "form": "あります",
+        "label": "Keberadaan, disampaikan dengan sopan"
+      }
+    ],
+    "caption": "Tempat + に · Benda + が · あります",
+    "example": {
+      "ja": "教室[きょうしつ]に辞書[じしょ]があります。",
+      "translation": "Ada kamus di ruang kelas."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “di” untuk tempat berada dan tempat berkegiatan: “Ada buku di kamar” dan “Saya membaca di kamar.” Bahasa Jepang membedakannya: tempat sesuatu berada memakai に, sedangkan tempat melakukan kegiatan memakai で (G022). Jadi sebelum memilih, tanyakan: di tempat itu sesuatu hanya berada, atau ada kegiatan?',
-  meaning: 'Pola ini menambahkan tempat pada keberadaan benda. 机[つくえ]の上[うえ]に本[ほん]があります berarti di atas meja ada buku — meja ditandai の上[うえ]に, buku ditandai が, dan あります menyatakan ia benda. Urutannya tetap: tempat dulu, baru yang ada.\n\nTempatnya bisa diperjelas dengan kata posisi: 上[うえ] (di atas), 下[した] (di bawah), 前[まえ] (di depan), 後[うし]ろ (di belakang), 中[なか] (di dalam), 外[そと] (di luar), 近[ちか]く (di dekat), 隣[となり] (di sebelah). Kata-kata ini menempel pada tempat dengan の, lalu seluruhnya ditandai に: 机[つくえ]の上[うえ]に, 学校[がっこう]の近[ちか]くに, 部屋[へや]の中[なか]に.\n\nJangan tertukar dengan で. 部屋[へや]に本[ほん]があります hanya menyatakan buku berada di kamar, sedangkan 部屋[へや]で本[ほん]を読[よ]みます menyatakan kegiatan membaca di kamar. Kalau kalimatnya tidak punya kata kerja kegiatan, hanya keberadaan — pakai に.',
-  visual: { kind: 'formation', caption: 'Tempat dulu dengan に, baru bendanya dengan あります.', items: [
-    { label: 'Tempat', form: '机[つくえ]の上[うえ]に', description: 'Di mana — ditandai に.' },
-    { label: 'Yang ada', form: '本[ほん]が', description: 'Benda — ditandai が.' },
-    { label: 'Keberadaan', form: 'あります', description: '“Ada” khusus benda.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan tempatnya — di mana sesuatu berada?',
-    'Tandai tempat itu dengan に; tambah kata posisi bila perlu (上[うえ] / 下[した] / 中[なか]).',
-    'Tentukan yang ada — benda atau hal tak hidup? Kalau ya, pilih あります.',
-    'Tandai yang ada dengan が.'
-  ], borderline: { situation: 'Buku berada di kamarmu, dan kamu sedang membacanya di kamar. Kamu ingin mengatakan buku itu berada di kamar.', choice: '部屋[へや]に本[ほん]があります。', reason: 'Kalimat ini hanya menyatakan keberadaan buku di kamar, jadi tempatnya memakai に. Kalau kamu ingin menekankan kegiatannya membaca, kalimatnya berubah menjadi 部屋[へや]で本[ほん]を読[よ]みます dengan で (G022).' } },
-  comparison: { title: 'Di tempat itu ada benda atau ada yang hidup', leftLabel: '公園[こうえん]に車[くるま]があります。', rightLabel: '公園[こうえん]に犬[いぬ]がいます。', rows: [
-    { aspect: 'Yang ada', left: 'Mobil — benda.', right: 'Anjing — makhluk hidup.' },
-    { aspect: 'Kata kerja', left: 'あります.', right: 'います.' },
-    { aspect: 'Tempat', left: '公園[こうえん]に — sama.', right: '公園[こうえん]に — sama.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu memberi tahu teman bahwa di atas meja ada buku.', ja: '机[つくえ]の上[うえ]に本[ほん]があります。', translation: 'Di atas meja ada buku.', note: '机[つくえ]の上[うえ]に menandai tempat; 本[ほん]が menandai yang ada.' },
-    { kind: 'dialogue', context: 'Kamu menanyakan di mana buku berada.', ja: 'A：本[ほん]はどこにありますか。\nB：机[つくえ]の上[うえ]にあります。', translation: 'A: Buku ada di mana?\nB: (Buku itu) ada di atas meja.', note: 'どこにありますか menanyakan tempat keberadaan benda; jawabannya mengganti どこ dengan 机[つくえ]の上[うえ].' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang kamarmu.', ja: '私[わたし]の部屋[へや]に机[つくえ]があります。机[つくえ]の上[うえ]に本[ほん]があります。部屋[へや]にテレビもあります。', translation: 'Di kamar saya ada meja. Di atas meja ada buku. Di kamar ada juga televisi.', note: 'Tiga tempat, tiga benda — semuanya memakai に dan あります.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan tempat pada pernyataan keberadaan",
+      "pattern": "N1 (tempat) + に + N2 (benda) + が + あります",
+      "groups": [
+        {
+          "group": "Ruang kelas",
+          "verb": "教室[きょうしつ]に",
+          "stem": "辞書[じしょ]が",
+          "result": "教室[きょうしつ]に辞書[じしょ]があります。"
+        },
+        {
+          "group": "Kamar",
+          "verb": "部屋[へや]に",
+          "stem": "机[つくえ]が",
+          "result": "部屋[へや]に机[つくえ]があります。"
+        },
+        {
+          "group": "Rumah",
+          "verb": "家[いえ]に",
+          "stem": "地図[ちず]が",
+          "result": "家[いえ]に地図[ちず]があります。"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Mendata isi kamar",
+          "ja": "部屋[へや]に机[つくえ]があります。",
+          "translation": "Ada meja di kamar."
+        },
+        {
+          "use": "Mengarahkan teman ke perlengkapan belajar",
+          "ja": "教室[きょうしつ]にノートがあります。",
+          "translation": "Ada buku catatan di ruang kelas."
+        }
+      ],
+      "note": "に menandai tempat keberadaan, seperti pada pelajaran sebelumnya tentang orang atau hewan di suatu tempat. Di sini, 部屋[へや] diikuti に dan 机[つくえ], benda yang ada di kamar, diikuti が."
+    },
+    "examples": {
+      "heading": "Melaporkan isi kamar dan perlengkapan kelas",
+      "sentence": {
+        "label": "Melihat isi kamar",
+        "ja": "部屋[へや]に椅子[いす]があります。",
+        "translation": "Ada kursi di kamar."
+      },
+      "dialogue": {
+        "label": "Memastikan perlengkapan sebelum belajar",
+        "turns": [
+          {
+            "ja": "A: 教室[きょうしつ]に地図[ちず]がありますか。",
+            "translation": "Apakah ada peta di ruang kelas?"
+          },
+          {
+            "ja": "B: はい、あります。",
+            "translation": "Ya, ada."
+          }
+        ],
+        "note": "A menyebut ruang kelas dengan 教室[きょうしつ]に dan peta dengan 地図[ちず]が. か membuatnya menjadi pertanyaan ya atau tidak. Jawaban はい、あります。 cukup karena A sudah menyebut tempat dan bendanya."
+      },
+      "reading": {
+        "label": "Catatan untuk peserta baru",
+        "ja": "ここは教室[きょうしつ]です。\n教室[きょうしつ]に本[ほん]があります。\n教室[きょうしつ]にノートがあります。",
+        "translation": "Ini ruang kelas. Ada buku di ruang kelas. Ada buku catatan di ruang kelas."
+      }
+    },
+    "usage": {
+      "heading": "Memilih tempat dan benda yang perlu disebut",
+      "steps": [
+        "Pakai pola ini saat kamu ingin memberi tahu bahwa sebuah benda ada di tempat tertentu.",
+        "Pilih tempat yang perlu diketahui pendengar. Setelah kata tempat itu, tambahkan に.",
+        "Pilih nama benda yang kamu lihat atau ketahui ada di tempat itu, lalu tambahkan が.",
+        "Akhiri dengan あります untuk melaporkan keberadaan benda dengan sopan."
+      ],
+      "borderlineTitle": "Jika tempatnya sudah dipahami bersama",
+      "borderline": "Kamu dan teman sudah membicarakan ruang kelas yang sama. Ia hanya ingin tahu apakah kamus tersedia untuk sesi belajar.\n\n辞書[じしょ]があります。\n\nJawaban pendek cukup karena ruang kelas sudah diketahui. Jika tempatnya masih perlu disebut, tambahkan 教室[きょうしつ]に seperti pada 教室[きょうしつ]に辞書[じしょ]があります。 Kalimat lengkap menyebut ruang kelas. Untuk mengetahui apakah kamusnya di rak atau di tempat lain dalam ruangan itu, temanmu masih perlu informasi tambahan."
+    },
+    "comparison": {
+      "heading": "Kapan lokasi perlu disebut?",
+      "leftLabel": "Nがあります",
+      "rightLabel": "NにNがあります",
+      "rows": [
+        {
+          "aspect": "Pola inti",
+          "left": "辞書[じしょ]が + あります",
+          "right": "辞書[じしょ]が + あります"
+        },
+        {
+          "aspect": "Informasi tempat",
+          "left": "Konteks dapat menunjukkan tempatnya",
+          "right": "教室[きょうしつ]に menyebut ruang kelas"
+        },
+        {
+          "aspect": "Kapan dipakai",
+          "left": "Saat tempat sudah jelas atau cukup dipahami dari situasi",
+          "right": "Saat nama tempat perlu disampaikan"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "辞書[じしょ]があります。",
+          "right": "教室[きょうしつ]に辞書[じしょ]があります。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Ada kamus.",
+          "right": "Ada kamus di ruang kelas."
+        }
+      ],
+      "note": "Pada kedua contoh, 辞書[じしょ]があります menyatakan keberadaan kamus. Frasa 教室[きょうしつ]に pada kalimat kedua menambahkan informasi tempat.",
+      "mistakesHeading": "Periksa partikel tempat dan benda",
+      "mistakes": [
+        {
+          "wrong": "教室[きょうしつ]で辞書[じしょ]があります。",
+          "right": "教室[きょうしつ]に辞書[じしょ]があります。",
+          "reason": "Pada pola yang sudah kamu pelajari, で menandai tempat suatu kegiatan berlangsung. Pada laporan keberadaan kamus ini, で tidak tepat. Gunakan 教室[きょうしつ]に untuk menandai ruang kelas sebagai tempat kamus berada."
+        },
+        {
+          "wrong": "部屋[へや]に机[つくえ]をあります。",
+          "right": "部屋[へや]に机[つくえ]があります。",
+          "reason": "部屋[へや]に sudah menandai tempat dengan tepat. 机[つくえ] adalah benda yang dinyatakan ada dan dalam pola ini harus diikuti が. Karena itu, 机[つくえ]をあります tidak gramatikal untuk maksud tersebut."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan pilih satu jawaban yang paling sesuai. Periksa benda yang disebut dan apakah lokasi perlu tertulis dalam jawaban."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan NにNがあります untuk menyebut benda yang ada di tempat tertentu.",
+        "Letakkan に setelah tempat dan が setelah benda. Akhiri dengan あります.",
+        "Sebut tempat jika pendengar membutuhkannya. Saat tempat sudah dipahami bersama, Nがあります bisa cukup.\n\nSaat teman perlu peta dan kamu tahu peta tersedia di rumah, kamu bisa memberi tahu dia dengan kalimat ini.\n家[いえ]に地図[ちず]があります。 — Ada peta di rumah."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Temanmu sedang mencatat perlengkapan belajar dan belum tahu lokasinya. Tulis dua kalimat sopan. Pertama, beri tahu bahwa ada kamus di ruang kelas. Kedua, beri tahu bahwa ada meja di kamar."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "教室[きょうしつ]に memberi tahu tempatnya, yaitu ruang kelas. 辞書[じしょ]が menunjukkan benda yang ada, yaitu kamus. あります menyampaikan keberadaan kamus dengan sopan.",
+        "conclusion": "Temanmu sekarang tahu ruang mana yang bisa ia tuju untuk mencari kamus.",
+        "note": {
+          "heading": "Informasi yang bisa diambil",
+          "body": "Ucapan itu memberi tahu **benda dan tempatnya**. Jumlah kamus dan siapa pemiliknya masih perlu diketahui dari informasi lain."
+        }
+      },
+      "formation": {
+        "intro": "N berarti **nomina**, yaitu kata benda. N1 menyebut tempat, dan N2 menyebut benda yang ada di sana. Mulai dari 辞書[じしょ]があります。 Tambahkan 教室[きょうしつ]に di awal, dengan が dan あります tetap mengikuti bagian tentang kamus.\n\n部屋[へや] berarti “kamar”, 机[つくえ] berarti “meja”, 家[いえ] berarti “rumah”, dan 地図[ちず] berarti “peta”.\n\nKolom pertama menunjukkan tempat + に. Kolom kedua menunjukkan benda + が. Kolom ketiga menampilkan kalimat lengkap.",
+        "worked": [
+          {
+            "form": "辞書[じしょ]があります。",
+            "label": "Pernyataan keberadaan"
+          },
+          {
+            "form": "教室[きょうしつ]に",
+            "label": "Frasa tempat yang ditambahkan di awal"
+          },
+          {
+            "form": "教室[きょうしつ]に辞書[じしょ]があります。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Ada kamus di ruang kelas.",
+        "rowsHeading": "Tempat + に · Benda + が · Kalimat lengkap",
+        "rows": [
+          {
+            "verb": "教室[きょうしつ]に",
+            "stem": "辞書[じしょ]が",
+            "result": "教室[きょうしつ]に辞書[じしょ]があります。"
+          },
+          {
+            "verb": "部屋[へや]に",
+            "stem": "机[つくえ]が",
+            "result": "部屋[へや]に机[つくえ]があります。"
+          },
+          {
+            "verb": "家[いえ]に",
+            "stem": "地図[ちず]が",
+            "result": "家[いえ]に地図[ちず]があります。"
+          }
+        ],
+        "variantsHeading": "Isi kamar dan perlengkapan belajar",
+        "noteHeading": "Periksa kata yang diikuti に dan が"
+      },
+      "examples": {
+        "intro": "Perhatikan apa yang sudah diketahui pendengar. Dalam percakapan, jawaban bisa lebih pendek jika tempat dan bendanya sudah disebut.",
+        "sentenceNote": "部屋[へや]に memberi tahu kamar yang sedang didata. 椅子[いす]が menunjukkan bahwa kursilah benda yang kamu laporkan. Kalimat ini cukup untuk menambahkan kursi ke daftar isi kamar.",
+        "readingNote": "Kalimat pertama memperkenalkan ruangan dengan 教室[きょうしつ]です. Dua kalimat berikutnya memakai 教室[きょうしつ]に untuk tempat yang sama. Bagian setelahnya berganti dari 本[ほん]が ke ノートが sehingga pembaca tahu dua jenis perlengkapan yang tersedia.",
+        "sentenceContext": "Saat melihat kamar yang baru disiapkan, kamu menemukan kursi. Temanmu sedang mencatat isi tiap kamar, jadi kamu menyebut benda itu beserta tempatnya. 椅子[いす] berarti “kursi”.",
+        "dialogueContext": "A dan B perlu peta untuk sesi belajar. A menanyakan apakah peta tersedia di ruang kelas yang akan mereka pakai. B sudah mengecek ruangan itu.",
+        "readingContext": "Seorang pendamping menunjukkan ruang kelas kepada peserta baru dan menyebut bahan yang tersedia untuk sesi belajar. 本[ほん] berarti “buku” dan ノート berarti “buku catatan”."
+      },
+      "usage": {
+        "intro": "Mulailah dari informasi yang dibutuhkan temanmu. Saat ia perlu tahu benda apa yang ada sekaligus tempatnya, sebutkan keduanya dalam satu kalimat.",
+        "titles": [
+          "Apa yang ingin kamu laporkan?",
+          "Tempat mana yang perlu disebut?",
+          "Benda apa yang ada di sana?",
+          "Kata kerja apa yang sesuai?"
+        ],
+        "examplesHeading": "Isi kamar dan perlengkapan belajar",
+        "examples": [
+          {
+            "label": "Mendata isi kamar — Kamu mengecek perabot untuk sesi belajar dan perlu memberi tahu teman bahwa ada meja di kamar yang sedang diperiksa.",
+            "ja": "部屋[へや]に机[つくえ]があります。",
+            "translation": "Ada meja di kamar."
+          },
+          {
+            "label": "Mengarahkan teman ke perlengkapan belajar — Temanmu membutuhkan buku catatan untuk belajar. Kamu memberi tahu bahwa perlengkapan itu ada di ruang kelas.",
+            "ja": "教室[きょうしつ]にノートがあります。",
+            "translation": "Ada buku catatan di ruang kelas."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bandingkan dua ucapan yang membicarakan kamus yang sama. Pilih bentuk sesuai informasi yang sudah diketahui pendengar.",
+        "closing": "Pilih frasa tempat yang membantu pendengar mengetahui lokasi benda. Jika tempat sudah jelas, bentuk pendek bisa cukup."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G037-Q4",
+            "heading": "Kabar sebelum kelas"
+          },
+          {
+            "questionId": "G037-Q5",
+            "heading": "Pesan tentang isi kamar"
+          },
+          {
+            "questionId": "G037-Q6",
+            "heading": "Memeriksa catatan perlengkapan"
+          },
+          {
+            "questionId": "G037-Q7",
+            "heading": "Kabar dari rumah"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "教室[きょうしつ]",
+            "translation": "ruang kelas"
+          },
+          {
+            "ja": "辞書[じしょ]",
+            "translation": "kamus"
+          },
+          {
+            "ja": "部屋[へや]",
+            "translation": "kamar"
+          },
+          {
+            "ja": "机[つくえ]",
+            "translation": "meja"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama memasangkan ruang kelas dengan kamus. Kalimat kedua memasangkan kamar dengan meja.",
+          "Pada kedua kalimat, に mengikuti kata tempat dan が mengikuti kata benda yang ada.",
+          "Kedua kalimat diakhiri dengan あります untuk menyatakan keberadaan benda secara sopan."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “di ruang kelas” bisa disebut sesudah “ada kamus”. Pada pola Jepang ini, 教室[きょうしつ]に diletakkan di awal, lalu diikuti benda yang ada dan あります.",
+  "meaning": "Kamu dan teman sedang menyiapkan sesi belajar. Temanmu membutuhkan kamus. Saat mengecek ruang kelas, kamu melihat kamus dan memberi tahu temanmu.\n\n教室[きょうしつ]に辞書[じしょ]があります。 — Ada kamus di ruang kelas.\n\n教室[きょうしつ]に memberi tahu tempatnya, yaitu ruang kelas. 辞書[じしょ]が menunjukkan benda yang ada, yaitu kamus. あります menyampaikan keberadaan kamus dengan sopan.\n\nTemanmu sekarang tahu ruang mana yang bisa ia tuju untuk mencari kamus.\n\nUcapan itu memberi tahu **benda dan tempatnya**. Jumlah kamus dan siapa pemiliknya masih perlu diketahui dari informasi lain.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan tempat pada pernyataan keberadaan",
+    "items": [
+      {
+        "label": "Pernyataan keberadaan",
+        "form": "辞書[じしょ]があります。",
+        "description": "Kalimat awal menyampaikan bahwa ada kamus."
+      },
+      {
+        "label": "Frasa tempat yang ditambahkan di awal",
+        "form": "教室[きょうしつ]に",
+        "description": "Frasa ini ditambahkan di awal untuk menyebut ruang kelas."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "教室[きょうしつ]に辞書[じしょ]があります。",
+        "description": "Gabungkan keduanya agar benda dan tempatnya disebut dalam satu kalimat."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa yang ingin kamu laporkan? Pakai pola ini saat kamu ingin memberi tahu bahwa sebuah benda ada di tempat tertentu.",
+      "Tempat mana yang perlu disebut? Pilih tempat yang perlu diketahui pendengar. Setelah kata tempat itu, tambahkan に.",
+      "Benda apa yang ada di sana? Pilih nama benda yang kamu lihat atau ketahui ada di tempat itu, lalu tambahkan が.",
+      "Kata kerja apa yang sesuai? Akhiri dengan あります untuk melaporkan keberadaan benda dengan sopan."
+    ],
+    "borderline": {
+      "situation": "Kamu dan teman sudah membicarakan ruang kelas yang sama. Ia hanya ingin tahu apakah kamus tersedia untuk sesi belajar.",
+      "choice": "辞書[じしょ]があります。",
+      "reason": "Jawaban pendek cukup karena ruang kelas sudah diketahui. Jika tempatnya masih perlu disebut, tambahkan 教室[きょうしつ]に seperti pada 教室[きょうしつ]に辞書[じしょ]があります。 Kalimat lengkap menyebut ruang kelas. Untuk mengetahui apakah kamusnya di rak atau di tempat lain dalam ruangan itu, temanmu masih perlu informasi tambahan."
+    }
+  },
+  "comparison": {
+    "title": "Kapan lokasi perlu disebut?",
+    "leftLabel": "Nがあります",
+    "rightLabel": "NにNがあります",
+    "rows": [
+      {
+        "aspect": "Pola inti",
+        "left": "辞書[じしょ]が + あります",
+        "right": "辞書[じしょ]が + あります"
+      },
+      {
+        "aspect": "Informasi tempat",
+        "left": "Konteks dapat menunjukkan tempatnya",
+        "right": "教室[きょうしつ]に menyebut ruang kelas"
+      },
+      {
+        "aspect": "Kapan dipakai",
+        "left": "Saat tempat sudah jelas atau cukup dipahami dari situasi",
+        "right": "Saat nama tempat perlu disampaikan"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "辞書[じしょ]があります。",
+        "right": "教室[きょうしつ]に辞書[じしょ]があります。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Ada kamus.",
+        "right": "Ada kamus di ruang kelas."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Saat melihat kamar yang baru disiapkan, kamu menemukan kursi. Temanmu sedang mencatat isi tiap kamar, jadi kamu menyebut benda itu beserta tempatnya. 椅子[いす] berarti “kursi”.",
+      "ja": "部屋[へや]に椅子[いす]があります。",
+      "translation": "Ada kursi di kamar.",
+      "note": "部屋[へや]に memberi tahu kamar yang sedang didata. 椅子[いす]が menunjukkan bahwa kursilah benda yang kamu laporkan. Kalimat ini cukup untuk menambahkan kursi ke daftar isi kamar."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B perlu peta untuk sesi belajar. A menanyakan apakah peta tersedia di ruang kelas yang akan mereka pakai. B sudah mengecek ruangan itu.",
+      "ja": "A: 教室[きょうしつ]に地図[ちず]がありますか。\nB: はい、あります。",
+      "translation": "A: Apakah ada peta di ruang kelas?\nB: Ya, ada.",
+      "note": "A menyebut ruang kelas dengan 教室[きょうしつ]に dan peta dengan 地図[ちず]が. か membuatnya menjadi pertanyaan ya atau tidak. Jawaban はい、あります。 cukup karena A sudah menyebut tempat dan bendanya."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang pendamping menunjukkan ruang kelas kepada peserta baru dan menyebut bahan yang tersedia untuk sesi belajar. 本[ほん] berarti “buku” dan ノート berarti “buku catatan”.",
+      "ja": "ここは教室[きょうしつ]です。\n教室[きょうしつ]に本[ほん]があります。\n教室[きょうしつ]にノートがあります。",
+      "translation": "Ini ruang kelas. Ada buku di ruang kelas. Ada buku catatan di ruang kelas.",
+      "note": "Kalimat pertama memperkenalkan ruangan dengan 教室[きょうしつ]です. Dua kalimat berikutnya memakai 教室[きょうしつ]に untuk tempat yang sama. Bagian setelahnya berganti dari 本[ほん]が ke ノートが sehingga pembaca tahu dua jenis perlengkapan yang tersedia."
+    }
   ],
-  production: { prompt: 'Katakan bahwa di atas meja ada buku dan di kamar ada televisi.', given: ['机[つくえ]の上[うえ] — di atas meja', '本[ほん] — buku', '部屋[へや] — kamar', 'テレビ — televisi'], rubric: ['Kedua tempat ditandai に.', 'Buku dan televisi memakai あります.', 'Masing-masing ditandai が.'], sample: '机[つくえ]の上[うえ]に本[ほん]があります。部屋[へや]にテレビがあります。', translation: 'Di atas meja ada buku. Di kamar ada televisi.', note: 'Dua tempat, dua kalimat — jangan menggabungkannya menjadi satu kalimat dengan dua に.' },
-  questions: [
-    { prompt: 'Di atas meja ada sebuah buku. Lengkapi kalimatmu.', stem: '机[つくえ]の上[うえ]＿＿本[ほん]があります。', options: ['に', 'で', 'へ', 'を'], answer: 0, feedback: ['Tepat. Tempat keberadaan memakai に.', 'で dipakai untuk tempat kegiatan (G022), bukan tempat berada.', 'へ menandai arah perpindahan; buku di sini hanya berada, bukan pergi ke meja.', 'を menandai objek; meja bukan objek dari あります.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '部屋[へや]にテレビがあります。', options: ['Di kamar ada televisi.', 'Seseorang sedang menonton televisi di kamar.', 'Televisi dipindahkan ke kamar.', 'Di kamar ada seekor kucing.'], answer: 0, feedback: ['Tepat. Kalimat ini hanya menyatakan keberadaan televisi di kamar.', 'Tidak ada kata kerja menonton pada kalimat ini — hanya keberadaan yang dinyatakan.', 'Tidak ada kata kerja memindahkan pada kalimat ini.', 'Kucing adalah makhluk hidup dan memakai います (G036); kalimat ini tentang televisi.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '部屋[へや]でテレビがあります。', options: ['部屋[へや]にテレビがあります。', '部屋[へや]でテレビがいます。', '部屋[へや]にテレビがいます。', '部屋[へや]テレビがあります。'], answer: 0, feedback: ['Tepat. Tempat keberadaan memakai に, dan televisi memakai あります.', 'Kalimat ini masih salah dua hal: で untuk tempat berada dan います untuk benda.', 'Tempatnya sudah benar, tetapi televisi adalah benda — pakai あります, bukan います.', 'Tempat tanpa に tidak ditandai; kalimatnya tidak lengkap.'] },
-    { prompt: 'Lihat gambar: Di atas meja ada sebuah buku. Pilih kalimat yang sesuai.', stem: '', options: ['机[つくえ]の上[うえ]に本[ほん]がいます。', '机[つくえ]で本[ほん]があります。', '机[つくえ]の上[うえ]に本[ほん]があります。', '机[つくえ]の上[うえ]に本[ほん]がありません。'], answer: 2, feedback: ['います untuk makhluk hidup; buku adalah benda.', 'で dipakai untuk tempat kegiatan; keberadaan memakai に.', 'Tepat. Buku di atas meja: tempat dengan に, buku dengan があります.', 'Kalimat ini menyatakan tidak ada buku — berlawanan dengan gambar.'] }
+  "production": {
+    "prompt": "Temanmu sedang mencatat perlengkapan belajar dan belum tahu lokasinya. Tulis dua kalimat sopan. Pertama, beri tahu bahwa ada kamus di ruang kelas. Kedua, beri tahu bahwa ada meja di kamar.",
+    "given": [
+      "教室[きょうしつ] — ruang kelas",
+      "辞書[じしょ] — kamus",
+      "部屋[へや] — kamar",
+      "机[つくえ] — meja"
+    ],
+    "rubric": [
+      "Kalimat pertama memasangkan ruang kelas dengan kamus. Kalimat kedua memasangkan kamar dengan meja.",
+      "Pada kedua kalimat, に mengikuti kata tempat dan が mengikuti kata benda yang ada.",
+      "Kedua kalimat diakhiri dengan あります untuk menyatakan keberadaan benda secara sopan."
+    ],
+    "sample": "教室[きょうしつ]に辞書[じしょ]があります。\n部屋[へや]に机[つくえ]があります。",
+    "translation": "Ada kamus di ruang kelas.\nAda meja di kamar.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Temanmu membutuhkan buku catatan dan belum tahu harus mencari di mana. Kamu melihat buku catatan di ruang kelas. Pilih pesan yang menyebut benda itu sekaligus tempatnya.",
+      "stem": "",
+      "options": [
+        "教室[きょうしつ]に本[ほん]があります。",
+        "ノートがあります。",
+        "教室[きょうしつ]にノートがあります。",
+        "家[いえ]にノートがあります。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat ini gramatikal dan menyebut ruang kelas. 本[ほん] berarti “buku”, sementara temanmu mencari buku catatan.",
+        "Kalimat ini gramatikal dan mengonfirmasi bahwa ada buku catatan. Temanmu masih perlu tahu tempatnya, jadi ruang kelas perlu disebut.",
+        "教室[きょうしつ]に menyebut ruang kelas, dan ノートがあります menyampaikan bahwa ada buku catatan. Pesan ini memberi kedua informasi yang dibutuhkan.",
+        "Kalimat ini gramatikal dan menyebut buku catatan. 家[いえ]に berarti “di rumah”, sedangkan buku catatan itu ada di ruang kelas."
+      ]
+    },
+    {
+      "prompt": "Temanmu mengirim laporan tentang isi kamar. Informasi apa yang dinyatakan oleh pesannya?",
+      "stem": "部屋[へや]に椅子[いす]があります。",
+      "options": [
+        "Ada kursi di kamar.",
+        "Ada dua kursi di kamar.",
+        "Kursi di kamar itu milik temanmu.",
+        "Ada kursi di ruang kelas."
+      ],
+      "answer": 0,
+      "feedback": [
+        "部屋[へや]に menunjukkan kamar sebagai tempatnya dan 椅子[いす]があります menyatakan bahwa ada kursi.",
+        "Kamar dan kursinya tepat. Kalimat itu belum menyebut jumlah kursi.",
+        "Ucapan itu memberi tahu bahwa ada kursi di kamar. Pemilik kursi perlu diketahui dari informasi lain.",
+        "Bendanya memang kursi. Tempat yang disebut adalah 部屋[へや], yaitu kamar."
+      ]
+    },
+    {
+      "prompt": "Catatan perlengkapan ini dimaksudkan untuk menyampaikan “Ada buku di ruang kelas”. Pilih perbaikan yang tetap menyebut bendanya sekaligus tempatnya.",
+      "stem": "教室[きょうしつ]で本[ほん]があります。",
+      "options": [
+        "本[ほん]があります。",
+        "教室[きょうしつ]に本[ほん]があります。",
+        "教室[きょうしつ]が本[ほん]にあります。",
+        "家[いえ]に本[ほん]があります。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "本[ほん]があります gramatikal dan menyebut bukunya. Catatan yang diminta juga harus menyebut ruang kelas.",
+        "教室[きょうしつ]に menandai tempat keberadaan buku. 本[ほん]が menunjukkan benda yang ada. Kedua informasi tetap tersampaikan.",
+        "Susunan ini menukar peran ruang kelas dan buku. に perlu mengikuti ruang kelas sebagai tempat, dan が perlu mengikuti buku sebagai benda yang ada.",
+        "Kalimat ini gramatikal untuk menyebut buku di rumah. Lokasi yang diminta adalah ruang kelas."
+      ]
+    },
+    {
+      "prompt": "Kamu baru memastikan ada peta di rumah. Temanmu belum tahu tempatnya. Lengkapi kabar yang akan kamu kirim agar ia tahu benda dan lokasinya.",
+      "stem": "家[いえ]＿＿地図[ちず]＿＿あります。",
+      "options": [
+        "が ／ に",
+        "で ／ が",
+        "に ／ を",
+        "に ／ が"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Urutan ini menukar fungsi kedua partikel. 家[いえ] perlu diikuti に sebagai tempat, lalu 地図[ちず] diikuti が sebagai benda yang ada.",
+        "が sudah tepat untuk peta. Pakai に setelah 家[いえ] untuk menyatakan tempat peta berada dalam pola ini.",
+        "に sudah tepat untuk rumah. Dalam pola keberadaan, peta diikuti が karena peta adalah benda yang dinyatakan ada.",
+        "家[いえ]に menyebut rumah sebagai tempat dan 地図[ちず]が menyebut peta. あります melengkapi laporan bahwa ada peta di rumah."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '本[ほん]があります。', to: '机[つくえ]の上[うえ]に → 机[つくえ]の上[うえ]に本[ほん]があります。', note: 'Tambahkan tempat dengan に di depan pola keberadaan G035.' }], rows: [
-    { base: 'テレビがあります。', formed: '部屋[へや]にテレビがあります。', note: 'Di kamar ada televisi.' },
-    { base: '本[ほん]があります。', formed: '机[つくえ]の上[うえ]に本[ほん]があります。', note: 'Di atas meja ada buku.' },
-    { base: '図書館[としょかん]があります。', formed: '学校[がっこう]に図書館[としょかん]があります。', note: 'Di sekolah ada perpustakaan.' },
-    { base: '車[くるま]があります。', formed: '公園[こうえん]に車[くるま]があります。', note: 'Di taman ada mobil.' }
-  ], note: 'Tempat keberadaan memakai に, bukan で. Yang ada harus benda — makhluk hidup memakai G036.' },
-  mistakes: [
-    { wrong: '部屋[へや]でテレビがあります。', right: '部屋[へや]にテレビがあります。', reason: 'Tempat keberadaan memakai に. で dipakai untuk tempat kegiatan (G022).' },
-    { wrong: '部屋[へや]に犬[いぬ]があります。', right: '部屋[へや]に犬[いぬ]がいます。', reason: 'Anjing adalah makhluk hidup — di tempat mana pun, ia memakai います (G036).' },
-    { wrong: '机[つくえ]の上[うえ]本[ほん]があります。', right: '机[つくえ]の上[うえ]に本[ほん]があります。', reason: 'Tempat harus ditandai に; tanpa に kalimatnya tidak lengkap.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "辞書[じしょ]があります。",
+        "to": "教室[きょうしつ]に辞書[じしょ]があります。",
+        "note": "Tambahkan 教室[きょうしつ]に di awal 辞書[じしょ]があります。"
+      }
+    ],
+    "rows": [
+      {
+        "base": "辞書[じしょ]があります。",
+        "formed": "教室[きょうしつ]に辞書[じしょ]があります。",
+        "note": "Menyebut ruang kelas sebagai tempat kamus berada. Tambahkan 教室[きょうしつ]に di awal."
+      },
+      {
+        "base": "机[つくえ]があります。",
+        "formed": "部屋[へや]に机[つくえ]があります。",
+        "note": "Menyebut kamar sebagai tempat meja berada. Tambahkan 部屋[へや]に di awal."
+      },
+      {
+        "base": "地図[ちず]があります。",
+        "formed": "家[いえ]に地図[ちず]があります。",
+        "note": "Menyebut rumah sebagai tempat peta berada. Tambahkan 家[いえ]に di awal."
+      }
+    ],
+    "note": "に menandai tempat keberadaan, seperti pada pelajaran sebelumnya tentang orang atau hewan di suatu tempat. Di sini, 部屋[へや] diikuti に dan 机[つくえ], benda yang ada di kamar, diikuti が."
+  },
+  "mistakes": [
+    {
+      "wrong": "教室[きょうしつ]で辞書[じしょ]があります。",
+      "right": "教室[きょうしつ]に辞書[じしょ]があります。",
+      "reason": "Pada pola yang sudah kamu pelajari, で menandai tempat suatu kegiatan berlangsung. Pada laporan keberadaan kamus ini, で tidak tepat. Gunakan 教室[きょうしつ]に untuk menandai ruang kelas sebagai tempat kamus berada."
+    },
+    {
+      "wrong": "部屋[へや]に机[つくえ]をあります。",
+      "right": "部屋[へや]に机[つくえ]があります。",
+      "reason": "部屋[へや]に sudah menandai tempat dengan tepat. 机[つくえ] adalah benda yang dinyatakan ada dan dalam pola ini harus diikuti が. Karena itu, 机[つくえ]をあります tidak gramatikal untuk maksud tersebut."
+    }
   ]
 };

@@ -1,102 +1,455 @@
 export default {
-  id: 'G115',
-  title: 'Membandingkan dengan AはBより～',
-  heading: 'Satu kalimat utuh untuk “A lebih ... daripada B”.',
-  definition: 'Ini bukan bentuk kata dan bukan partikel tunggal — ini pola kalimat utuh (Sentence patterns). Bahasa Indonesia menaruh “lebih” sebelum sifat dan “daripada” sebelum pembandingnya. Bahasa Jepang membaliknya: pembandingnya datang duluan ditandai より, sifatnya — tanpa kata “lebih” — menutup kalimat.',
-  meaningPage: { layout: 'sentence-patterns', example: { ja: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです。', translation: 'Tokyo lebih panas daripada Hokkaido.' } },
-  sentencePages: {
-    formation: {
-      heading: 'Tiga slot, urutannya tidak bisa ditukar.', pattern: 'A は B より ＋ い形容詞[けいようし] / な形容詞[けいようし] ＋ です',
-      rows: [
-        { use: 'Sifat-i', ja: 'この本[ほん]はあの本[ほん]よりおもしろいです。', translation: 'Buku ini lebih menarik daripada buku itu.' },
-        { use: 'Sifat-na', ja: '電車[でんしゃ]はバスより便利[べんり]です。', translation: 'Kereta lebih praktis daripada bus.' },
-        { use: 'Pertanyaan', ja: 'AとBと、どちらが大[おお]きいですか。', translation: 'Antara A dan B, mana yang lebih besar?' }
-      ],
-      explanation: 'Variasi tanya yang wajib: untuk bertanya “mana yang lebih...”, B tidak ditandai より melainkan pola AとBとどちらが～ですか, dan jawabannya memakai ～のほうが～ (pola pasangannya).',
-      note: 'Yang tidak boleh dilakukan: jangan menambahkan kata “lebih” terpisah. より lebih 暑[あつ]い tidak ada — makna “lebih” sudah terkandung dalam konstruksi より ＋ sifat positif biasa.'
-    },
-    examples: {
-      heading: 'Tiga situasi perbandingan.',
-      sentence: { label: '1 · Kalimat tunggal — harga', ja: 'このかばんはあのかばんより安[やす]いです。', translation: 'Tas ini lebih murah daripada tas itu.' },
-      dialogue: {
-        label: '2 · Dialog — bertanya dan menjawab “mana yang lebih”',
-        turns: [
-          { ja: 'A：飛行機[ひこうき]と電車[でんしゃ]と、どちらが速[はや]いですか。', translation: 'Antara pesawat dan kereta, mana yang lebih cepat?' },
-          { ja: 'B：飛行機[ひこうき]のほうが速[はや]いです。', translation: 'Pesawat yang lebih cepat.' }
-        ],
-        note: 'Perhatikan pasangan polanya: pertanyaan memakai どちらが, jawaban memakai のほうが — bukan mengulang より. Itulah sebabnya Perbandingan bab ini memasangkan より dengan ほうが.'
+  "id": "G115",
+  "heading": "Membandingkan dua hal dengan より",
+  "definition": "Gunakan A + は + B + より + predikat sifat untuk membandingkan A dengan B. B menjadi patokan, dan predikat menunjukkan sifat yang dibandingkan.",
+  "indonesianContrast": "Bahasa Indonesia mengatakan “lebih panas daripada kemarin”. Pada ucapan Ani, 昨日[きのう]より menyebut patokan sebelum 暑[あつ]いです. Makna “lebih” muncul ketika sifat itu dibandingkan dengan patokannya.",
+  "meaning": "今日[きょう]は menetapkan hari ini sebagai topik. 昨日[きのう]より menjadikan kemarin sebagai patokan pembanding. 暑[あつ]いです menunjukkan bahwa dibandingkan dengan patokan itu, hari ini lebih panas.\n\nCatatan menunjukkan hasil pengukuran 30 °C pada hari ini dan 24 °C pada kemarin. Ucapan Ani menyampaikan arah perbandingan. Jumlah selisih dan keadaan sepanjang hari memerlukan informasi tambahan.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Baca ucapan Ani dari topik ke patokan, lalu ke sifat.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "今日[きょう]は",
+        "description": "A adalah hari ini. Suhu siangnya 30 °C."
       },
-      reading: { label: '3 · Bacaan singkat — musim', ja: '今年[ことし]の夏[なつ]は去年[きょねん]より暑[あつ]いです。毎日[まいにち]とても暑[あつ]いです。', translation: 'Musim panas tahun ini lebih panas daripada tahun lalu. Setiap hari sangat panas. Pembandingnya (去年[きょねん]) cukup disebut sekali.' }
-    },
-    usage: {
-      heading: 'Cara menyusunnya dalam 4 langkah.',
-      steps: [
-        'Tentukan A — hal yang akan dinyatakan “lebih”. Taruh di awal ＋ は.',
-        'Tentukan B — patokannya. Langsung ikuti dengan より.',
-        'Tutup dengan sifatnya dalam bentuk positif biasa ＋ です — tanpa penanda “lebih” tambahan.',
-        'Kalau bentuknya pertanyaan “mana yang lebih”, ganti mesinnya: AとBとどちらが～ですか → jawaban ～のほうが～.'
-      ],
-      borderlineTitle: 'Kasus batas: arah timbangan terbalik',
-      borderline: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです dan 北海道[ほっかいどう]は東京[とうきょう]より寒[さむ]いです mengatakan hal yang sejalan dari dua arah. Yang berubah bukan fakta — melainkan A-nya dan sifatnya. Kesalahan arah paling sering bukan di sifatnya, tapi di siapa yang dipasangi より: yang dipasangi より selalu yang kalah / jadi patokan.'
-    },
-    comparison: {
-      heading: 'より vs ほうが — dua sisi pola yang sama.', leftLabel: 'B より ～', rightLabel: 'A のほうが ～',
-      rows: [
-        { aspect: 'Menempel ke', left: 'Pembanding (yang kalah)', right: 'Pemenang perbandingannya' },
-        { aspect: 'Posisi khas', left: 'Di tengah kalimat pernyataan', right: 'Di jawaban atas pertanyaan どちら' },
-        { aspect: 'Contoh', left: '電車[でんしゃ]はバスより速[はや]いです。', right: '電車[でんしゃ]のほうが速[はや]いです。' }
-      ],
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '北海道[ほっかいどう]は東京[とうきょう]より暑[あつ]いです。（maksud: Tokyo lebih panas）', right: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです。', reason: 'Slot tertukar: yang diikuti より adalah patokannya. Periksa selalu “siapa yang kalah?” sebelum menaruh より.' },
-        { wrong: 'どちらが速[はや]いですか — dijawab: 電車[でんしゃ]より速[はや]いです。', right: '電車[でんしゃ]のほうが速[はや]いです。', reason: 'Jawaban “yang ini” memakai のほうが, bukan より — より sendirian tidak menunjuk pemenangnya.' },
-        { wrong: '東京[とうきょう]は北海道[ほっかいどう]よりいちばん暑[あつ]いです。', right: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです。', reason: 'いちばん (“paling”) untuk perbandingan tiga hal atau lebih (superlatif) — pola lain. Untuk dua hal, より ＋ sifat biasa saja.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'A は B より ＋ sifat = “A lebih ... daripada B” — tiga slot, urutan tetap.',
-        'Yang diikuti より selalu patokan yang kalah; sifatnya bentuk positif biasa.',
-        'Ditanya どちらが～? Jawab dengan ～のほうが～.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Bandingkan dua alat transport yang kamu kenal: katakan kereta lebih cepat daripada bus, dalam satu kalimat.' }
+      {
+        "label": "Patokan",
+        "form": "昨日[きのう]より",
+        "description": "B adalah kemarin. Suhu siangnya 24 °C."
+      },
+      {
+        "label": "Sifat yang dibandingkan",
+        "form": "暑[あつ]いです。",
+        "description": "暑[あつ]いです membandingkan seberapa panas kedua hari pada waktu pengukuran."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Pilih hal yang sedang kamu bicarakan dan letakkan sebelum は. Jika kamu membahas perubahan suhu hari ini, jadikan hari ini topiknya.",
+      "Pilih patokan yang relevan dan letakkan sebelum より. Untuk membandingkan suhu siang hari ini dengan kemarin, gunakan bacaan dari tempat dan jam yang sama.",
+      "Tentukan sifat yang bisa dibandingkan pada keduanya. Pilih predikat yang sesuai dengan data dan periksa lagi arah perbandingannya."
+    ],
+    "borderline": {
+      "situation": "Besok, Ani kembali membandingkan catatan suhu. Dua bacaan pukul dua belas siang dari tempat yang sama sama-sama menunjukkan 27 °C.",
+      "choice": "Untuk dua pengukuran itu, Ani dapat mengatakan bahwa suhunya sama.",
+      "reason": "Data yang sama tinggi belum mendukung klaim bahwa salah satu hari lebih panas. Kesimpulan hanya berlaku pada waktu pengukuran yang dicatat."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menempatkan “lebih” sebelum sifat dan “daripada” sebelum pembanding. Dalam pola Jepang ini, Bより berada sebelum sifat. Jangan menganggap benda yang dekat dengan sifat otomatis yang lebih besar, dingin, atau mahal; telusuri peran は dan より.',
-  meaning: 'Pada 今日[きょう]は昨日[きのう]より寒[さむ]いです, yang dinilai ialah hari ini. Kemarin menjadi patokan karena diikuti より, dan 寒[さむ]い adalah ukuran yang dibandingkan. Jadi hari ini lebih dingin daripada kemarin. Tidak perlu menambahkan kata tersendiri untuk “lebih” sebelum kata sifat.\n\nPerbandingan hanya berlaku pada sifat yang disebut. Lebih dingin tidak berarti lebih baik atau lebih buruk secara keseluruhan. Bila A dan B dibalik tetapi sifatnya tetap, arah makna ikut terbalik. Untuk menggambarkan hubungan yang sama dari sisi lain, balik juga sifatnya, misalnya berat menjadi ringan.',
-  visual: { kind: 'frame', caption: 'Baca より sebagai garis timbangan: apa yang di sebelah kirinya (B) adalah patokan, dan A dinyatakan melampauinya pada sifat di akhir kalimat.', items: [
-    { label: 'A ＋ は', form: '東京[とうきょう]は', description: 'yang dinilai / dimenangkan' },
-    { label: 'B ＋ より', form: '北海道[ほっかいどう]より', description: 'pembanding: “daripada B”' },
-    { label: 'SIFAT', form: '暑[あつ]いです', description: 'tanpa “lebih”; より sudah membawanya' }
-  ] },
-  decisions: { steps: [
-    'Tentukan dua hal yang dibandingkan dan satu sifat yang benar-benar sedang dinilai.',
-    'Pilih hal yang ingin dinilai sebagai A, lalu beri は.',
-    'Letakkan patokan B sebelum より, kemudian tambahkan sifat dan です.',
-    'Periksa terhadap data: jika A dan B tertukar, apakah sifat juga perlu dibalik?'
-  ], borderline: { situation: 'Dua ruangan sama-sama terasa hangat, tetapi termometer menunjukkan ruangan ini 24°C dan ruangan itu 28°C.', choice: 'この部屋[へや]はあの部屋[へや]より涼[すず]しいです。', reason: 'Ruangan ini lebih sejuk relatif terhadap ruangan itu. Kalimat tidak mengharuskan ruangan ini dingin secara mutlak; yang dinyatakan adalah hubungan pada ukuran suhu.' } },
-  comparison: { title: 'Dua arah yang menggambarkan hubungan sama', leftLabel: 'このかばんはあのかばんより重[おも]いです。', rightLabel: 'あのかばんはこのかばんより軽[かる]いです。', rows: [
-    { aspect: 'Yang dinilai', left: 'Tas ini.', right: 'Tas itu.' },
-    { aspect: 'Patokan', left: 'Tas itu.', right: 'Tas ini.' },
-    { aspect: 'Ukuran dan arah', left: 'Tas ini lebih berat.', right: 'Tas itu lebih ringan; hubungan beratnya sama.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu memeriksa suhu pagi sebelum memilih pakaian: hari ini 10°C dan kemarin 16°C.', ja: '今日[きょう]は昨日[きのう]より寒[さむ]いです。', translation: 'Hari ini lebih dingin daripada kemarin.', note: '今日[きょう] yang dinilai; 昨日[きのう] menjadi patokan. Kalimat sesuai dengan suhu hari ini yang lebih rendah.' },
-    { kind: 'dialogue', context: 'Dua tas ditimbang di toko: tas ini 2 kg dan tas itu 1 kg. Teman memastikan hasilnya.', ja: 'A：このかばんはあのかばんより重[おも]いですか。\nB：はい、重[おも]いです。', translation: 'A: Apakah tas ini lebih berat daripada tas itu?\nB: Ya, lebih berat.', note: 'Jawaban singkat tetap memakai patokan dari pertanyaan. “Berat” di sini berarti lebih berat dibanding tas itu.' },
-    { kind: 'reading', context: 'Kamu mencatat hasil pengamatan dua kamar penginapan sebelum memilih.', ja: 'この部屋[へや]はあの部屋[へや]より大[おお]きいです。窓[まど]も大[おお]きいです。でも、あの部屋[へや]はこの部屋[へや]より安[やす]いです。', translation: 'Kamar ini lebih besar daripada kamar itu. Jendelanya juga besar. Namun, kamar itu lebih murah daripada kamar ini.', note: 'Ukuran dan harga memakai perbandingan tersendiri. Kamar yang lebih besar belum tentu lebih murah.' }
+  "comparison": {
+    "title": "Arah sama, fokus berbeda",
+    "leftLabel": "A + は + B + より",
+    "rightLabel": "B + より + A + のほうが",
+    "rows": [
+      {
+        "aspect": "Ucapan Ani",
+        "left": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+        "right": "昨日[きのう]より今日[きょう]のほうが暑[あつ]いです。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Hari ini lebih panas daripada kemarin.",
+        "right": "Hari ini lebih panas daripada kemarin."
+      },
+      {
+        "aspect": "Cara menyajikan perbandingan",
+        "left": "今日[きょう]は membuka kalimat dengan hari ini sebagai topik.",
+        "right": "昨日[きのう]より menyebut patokan lebih dulu. 今日[きょう]のほうが menonjolkan hari ini sebagai sisi yang lebih panas."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Dalam laporan cuaca sekolah, Mei mencatat suhu pukul tujuh pagi pada dua hari. Pagi ini suhunya 16 °C. Kemarin pagi suhunya 21 °C pada jam dan tempat yang sama.",
+      "ja": "今朝[けさ]は昨日[きのう]の朝[あさ]より寒[さむ]いです。",
+      "translation": "Pagi ini lebih dingin daripada kemarin pagi.",
+      "note": "今朝[けさ]は adalah topik. Patokannya seluruh frasa 昨日[きのう]の朝[あさ] sebelum より. 寒[さむ]いです sesuai dengan hasil pengukuran pagi ini yang lebih rendah."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Ken (A) dan Hana (B) memilih ruang belajar. Cahaya dari jendela besar menerangi ruangan tempat mereka berdiri. Ruangan yang mereka tunjuk di seberang lorong tampak lebih redup pada saat yang sama.",
+      "ja": "A: この部屋[へや]はあの部屋[へや]より明[あか]るいですか。\nB: はい、明[あか]るいです。",
+      "translation": "A: Apakah ruangan ini lebih terang daripada ruangan itu?\nB: Ya, ruangan ini lebih terang.",
+      "note": "この部屋[へや] adalah ruangan tempat mereka berdiri. あの部屋[へや] menjadi patokannya. Hana cukup menjawab dengan sifat 明[あか]るいです karena kedua ruangan sudah disebut dalam pertanyaan."
+    },
+    {
+      "kind": "reading",
+      "context": "Sora membuat catatan untuk teman yang sedang mencari tempat membaca. Ia mendengar murid-murid berbicara di lorong, sementara di kelas orang-orang membaca dalam diam.",
+      "ja": "教室[きょうしつ]は廊下[ろうか]より静[しず]かです。今[いま]、みんな本[ほん]を読[よ]んでいます。",
+      "translation": "Ruang kelas lebih tenang daripada lorong. Sekarang semua orang di kelas sedang membaca buku.",
+      "note": "廊下[ろうか] berarti “lorong” dan menjadi patokan. 静[しず]かです membandingkan ketenangan pada saat Sora mengamati kedua tempat. Kalimat berikutnya menjelaskan kegiatan orang-orang di kelas."
+    }
   ],
-  production: { prompt: 'Dua tas yang sama-sama akan dibawa ditimbang: tas ini 3 kg, tas itu 1 kg. Tulis perbandingan dari sisi tas ini, lalu dari sisi tas itu.', given: ['このかばん — tas ini: 3 kg', 'あのかばん — tas itu: 1 kg', '重[おも]い — berat; 軽[かる]い — ringan'], rubric: ['Tas ini dinyatakan lebih berat dan tas itu lebih ringan.', 'Setiap patokan pembanding berada tepat sebelum より.', 'Saat kedua tas bertukar peran, sifat juga berubah agar hubungan tetap sesuai data.'], sample: 'このかばんはあのかばんより重[おも]いです。あのかばんはこのかばんより軽[かる]いです。', translation: 'Tas ini lebih berat daripada tas itu. Tas itu lebih ringan daripada tas ini.', note: 'Nilai arah maknanya, bukan hanya keberadaan より. Kedua kalimat harus cocok dengan angka yang sama.' },
-  questions: [
-    { prompt: 'Termometer menunjukkan hari ini 30°C dan kemarin 24°C. Pilih perbandingan suhu yang sesuai.', stem: '', options: ['今日[きょう]は昨日[きのう]より寒[さむ]いです。', '昨日[きのう]は今日[きょう]より暑[あつ]いです。', '今日[きょう]は昨日[きのう]より暑[あつ]いです。', '今日[きょう]も昨日[きのう]も寒[さむ]いです。'], answer: 2, feedback: ['Bentuknya gramatikal, tetapi arah suhu terbalik: hari ini lebih panas, bukan lebih dingin.', 'Bentuknya gramatikal, tetapi kemarin 24°C tidak lebih panas daripada hari ini 30°C.', 'Tepat. Hari ini menjadi yang dinilai, kemarin patokan, dan 暑[あつ]い sesuai suhu yang lebih tinggi.', 'Ini pernyataan tentang kedua hari, bukan perbandingan yang diminta; juga tidak menyampaikan selisih arah suhu.'] },
-    { prompt: 'Apa yang dapat disimpulkan tanpa menambah informasi lain?', stem: 'この部屋[へや]はあの部屋[へや]より明[あか]るいです。', options: ['Kamar ini lebih terang daripada kamar itu.', 'Kamar itu lebih terang daripada kamar ini.', 'Kamar ini lebih baik dalam segala hal.', 'Kamar itu pasti gelap sepanjang hari.'], answer: 0, feedback: ['Tepat. この部屋[へや] adalah yang dinilai lebih terang; あの部屋[へや] adalah patokannya.', 'Ini membalik peran topik dan patokan sehingga membalik informasi kalimat.', 'Kalimat hanya membandingkan terang, bukan mutu kamar secara keseluruhan.', 'Lebih terang adalah perbandingan relatif. Kedua kamar bisa sama-sama terang; tidak ada keterangan sepanjang hari.'] },
-    { prompt: 'Tas ini 4 kg dan tas itu 2 kg. Kalimat berikut gramatikal, tetapi tidak sesuai data. Pilih perbaikan yang mempertahankan tas ini sebagai topik.', stem: 'このかばんはあのかばんより軽[かる]いです。', options: ['あのかばんはこのかばんより重[おも]いです。', 'このかばんはあのかばんより重[おも]いです。', 'このかばんはあのかばんより軽[かる]いですか。', 'このかばんはあのかばんより安[やす]いです。'], answer: 1, feedback: ['Kalimat ini gramatikal, tetapi tetap membalik hubungan berat dan juga mengganti topik.', 'Tepat. Tas ini 4 kg lebih berat daripada patokan tas itu 2 kg; topiknya tetap tas ini.', 'Menambahkan か mengubahnya menjadi pertanyaan, bukan memperbaiki pernyataan agar sesuai data.', 'Kalimat ini gramatikal, tetapi membandingkan harga yang tidak diberikan. Itu bukan perbaikan hubungan berat.'] },
-    { prompt: 'Lengkapi pernyataan “Musim panas lebih panas daripada musim semi”.', stem: '夏[なつ]は春[はる]＿＿暑[あつ]いです。', options: ['まで', 'だけ', 'から', 'より'], answer: 3, feedback: ['まで menunjukkan batas; tidak menandai musim semi sebagai patokan perbandingan suhu di sini.', 'だけ membatasi unsur, bukan membentuk hubungan “lebih panas daripada musim semi”.', 'から dapat menunjukkan asal atau awal, tetapi tidak membentuk perbandingan sifat pada kalimat ini.', 'Tepat. 春[はる]より menjadikan musim semi patokan bagi suhu musim panas.'] }
+  "production": {
+    "prompt": "Kamu mencatat luas dua ruang di sekolah. Ruang kelas luasnya 48 meter persegi dan perpustakaan kecil luasnya 32 meter persegi. Tulis satu kalimat sopan yang menjadikan ruang kelas topik dan membandingkan luasnya dengan perpustakaan.",
+    "given": [
+      "教室[きょうしつ] — ruang kelas",
+      "図書館[としょかん] — perpustakaan",
+      "広[ひろ]い — luas"
+    ],
+    "rubric": [
+      "Ruang kelas menjadi topik yang diikuti は.",
+      "Perpustakaan berada tepat sebelum より sebagai patokan.",
+      "Predikat menyatakan bahwa ruang kelas lebih luas, sesuai dengan data.",
+      "広[ひろ]い diikuti です. Kana diterima untuk kanji yang belum dipelajari."
+    ],
+    "sample": "教室[きょうしつ]は図書館[としょかん]より広[ひろ]いです。",
+    "translation": "Ruang kelas lebih luas daripada perpustakaan.",
+    "note": "教室[きょうしつ]は menetapkan ruang kelas sebagai topik. 図書館[としょかん]より menyebut patokan. 広[ひろ]いです sesuai dengan luas 48 meter persegi dibandingkan 32 meter persegi."
+  },
+  "questions": [
+    {
+      "prompt": "Di toko, buku catatan harganya 300 yen dan pena 150 yen. Pilih kalimat yang menyebut buku catatan sebagai topik dan membandingkan harganya dengan pena.",
+      "stem": "",
+      "options": [
+        "ノートはペンより安[やす]いです。",
+        "ノートはペンより高[たか]いです。",
+        "ペンはノートより高[たか]いです。",
+        "ノートはペンより重[おも]いです。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "安[やす]いです berarti lebih murah dalam pola ini. Buku catatan berharga 300 yen, lebih tinggi daripada harga pena.",
+        "Tepat. ノートは menyebut buku catatan sebagai topik, ペンより memberi patokan, dan 高[たか]いです menyatakan harga lebih tinggi.",
+        "Kalimat ini menjadikan pena topik dan menyatakan bahwa pena lebih mahal. Data menunjukkan buku catatan lebih mahal.",
+        "重[おも]いです membandingkan berat. Data di toko hanya menyebut harga kedua barang."
+      ]
+    },
+    {
+      "prompt": "Hana mencatat kalimat berikut setelah membandingkan dua tas. Berdasarkan kalimat itu saja, kesimpulan mana yang tepat?",
+      "stem": "このかばんはあのかばんより軽[かる]いです。",
+      "options": [
+        "Tas yang itu lebih ringan daripada tas ini.",
+        "Tas ini dan tas itu sama ringan.",
+        "Tas ini lebih ringan daripada tas yang itu.",
+        "Tas ini lebih murah daripada tas yang itu."
+      ],
+      "answer": 2,
+      "feedback": [
+        "あのかばん sebelum より menjadi patokan. Tas yang dinyatakan lebih ringan adalah このかばん.",
+        "軽[かる]いです bersama より menunjukkan bahwa tas ini lebih ringan daripada patokannya. Kalimat menyatakan perbedaan.",
+        "Tepat. このかばん adalah topik, あのかばん adalah patokan, dan 軽[かる]いです menyebut perbandingan berat.",
+        "軽[かる]いです berarti ringan. Kalimat memberi informasi tentang berat kedua tas."
+      ]
+    },
+    {
+      "prompt": "Di ruang penyimpanan, sebuah kotak berbobot 4 kg dan sebuah tas berbobot 2 kg. Perbaiki kalimat berikut. Jadikan kotak topik dan pertahankan predikat 重[おも]いです.",
+      "stem": "かばんは箱[はこ]より重[おも]いです。",
+      "options": [
+        "かばんは箱[はこ]より重[おも]いです。",
+        "箱[はこ]はかばんに重[おも]いです。",
+        "箱[はこ]はかばんより軽[かる]いです。",
+        "箱[はこ]はかばんより重[おも]いです。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Susunannya gramatikal, tetapi kalimatnya menyebut tas lebih berat. Kotak berbobot 4 kg dan tas berbobot 2 kg.",
+        "箱[はこ]は sudah menyebut topik yang benar. Untuk menandai tas sebagai patokan, gunakan より setelah かばん.",
+        "Topik dan patokannya sudah tepat. 軽[かる]いです menyatakan kotak lebih ringan, padahal kotak lebih berat.",
+        "Tepat. 箱[はこ]は menjadi topik dan かばんより menjadi patokan. 重[おも]いです sesuai dengan data berat."
+      ]
+    },
+    {
+      "prompt": "Nao dan Mei mencatat jarak dari sekolah ke dua tempat. Baca catatan mereka, lalu pilih kesimpulan yang menjadikan perpustakaan topik dan membandingkan jaraknya dengan taman.",
+      "stem": "学校[がっこう]から図書館[としょかん]まで200メートルです。学校[がっこう]から公園[こうえん]まで500メートルです。",
+      "options": [
+        "図書館[としょかん]は公園[こうえん]より近[ちか]いです。",
+        "図書館[としょかん]は公園[こうえん]より遠[とお]いです。",
+        "公園[こうえん]は図書館[としょかん]より近[ちか]いです。",
+        "公園[こうえん]は図書館[としょかん]より遠[とお]いです。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 図書館[としょかん]は menjadi topik. Jarak 200 meter lebih pendek dari 500 meter, sehingga perpustakaan lebih dekat.",
+        "Topik dan patokan sudah tepat. 遠[とお]いです menyatakan bahwa perpustakaan lebih jauh, padahal jaraknya lebih pendek.",
+        "公園[こうえん]は menjadikan taman topik. Kalimat menyatakan taman lebih dekat, padahal taman berjarak 500 meter.",
+        "Arah perbandingannya sesuai dengan data, tetapi topiknya taman. Tugas meminta perpustakaan sebagai topik."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '今日[きょう]・昨日[きのう]・寒[さむ]い', to: '今日[きょう]は昨日[きのう]より寒[さむ]いです。', note: 'Tetapkan yang dinilai dengan は, patokan dengan より, lalu sifat yang diukur.' }], rows: [
-    { base: 'このかばん・あのかばん・重[おも]い', formed: 'このかばんはあのかばんより重[おも]いです。', note: 'Tas ini yang lebih berat; tas itu patokan.' },
-    { base: 'あのかばん・このかばん・軽[かる]い', formed: 'あのかばんはこのかばんより軽[かる]いです。', note: 'Hubungan yang sama dari sisi tas yang lebih ringan.' }
-  ], note: 'Lebih tinggi tingkat sifatnya tidak berarti lebih baik. Sifatlah yang menentukan ukuran perbandingan.' },
-  mistakes: [{ wrong: 'このかばんはあのかばんより軽[かる]いです。', right: 'このかばんはあのかばんより重[おも]いです。', reason: 'Jika tas ini 4 kg dan tas itu 2 kg, kalimat pertama gramatikal tetapi bertentangan dengan data. Ganti sifat menjadi 重[おも]い agar arah perbandingannya tepat.' }]
+  "goal": "Membandingkan dua hal dengan menetapkan topik, patokan dengan より, dan predikat sifat yang sesuai dengan fakta.",
+  "situation": "Ani dan Rina melihat catatan suhu siang dari alat ukur di tempat yang sama. Suhu hari ini tercatat 30 °C. Kemarin, pada jam pengukuran yang sama, suhunya 24 °C. Ani menyampaikan hasil perbandingannya kepada Rina.",
+  "formationPattern": "A + は + B + より + predikat sifat sopan",
+  "formation": {
+    "steps": [
+      {
+        "from": "昨日[きのう]",
+        "to": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+        "note": "Beri より setelah patokan. Sebut topik dengan は dan akhiri dengan predikat sifat sopan."
+      }
+    ],
+    "rows": [
+      {
+        "base": "暑[あつ]い",
+        "formed": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+        "note": "Pertahankan い sebelum です."
+      },
+      {
+        "base": "静[しず]か",
+        "formed": "図書館[としょかん]は教室[きょうしつ]より静[しず]かです。",
+        "note": "Tambahkan です langsung setelah 静[しず]か."
+      }
+    ],
+    "note": "Rina menambahkan か setelah predikat sopan untuk memastikan hasil perbandingan. Ani membenarkan arah perbandingannya berdasarkan dua bacaan suhu siang."
+  },
+  "mistakes": [
+    {
+      "wrong": "昨日[きのう]は今日[きょう]より暑[あつ]いです。",
+      "right": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+      "reason": "Susunan kalimat pertama gramatikal, tetapi maknanya “Kemarin lebih panas daripada hari ini.” Untuk data 30 °C hari ini dan 24 °C kemarin, gunakan 今日[きょう]は sebagai topik dan 昨日[きのう]より sebagai patokan.",
+      "kind": "context"
+    }
+  ],
+  "summary": [
+    "A sebelum は menjadi topik. B sebelum より menjadi patokan pembanding.",
+    "Predikat menunjukkan aspek yang dibandingkan. Untuk bentuk sopan, sertakan い pada kata sifat い sebelum です. Pada kata sifat な, tambahkan です langsung setelah bentuk dasarnya.",
+    "Cocokkan arah perbandingan dengan data yang tersedia. Kalimat membandingkan sifat terhadap patokan yang ditandai より."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+      "translation": "Hari ini lebih panas daripada kemarin."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Susun perbandingan",
+      "pattern": "A + は + B + より + predikat sifat sopan",
+      "rows": [
+        {
+          "use": "Kata sifat い. Siang ini 30 °C, kemarin 24 °C.",
+          "ja": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+          "translation": "Hari ini lebih panas daripada kemarin."
+        },
+        {
+          "use": "Kata sifat な. Ruang baca lengang, kelas sebelah sedang ramai.",
+          "ja": "図書館[としょかん]は教室[きょうしつ]より静[しず]かです。",
+          "translation": "Perpustakaan lebih tenang daripada ruang kelas."
+        }
+      ],
+      "note": "Rina menambahkan か setelah predikat sopan untuk memastikan hasil perbandingan. Ani membenarkan arah perbandingannya berdasarkan dua bacaan suhu siang."
+    },
+    "examples": {
+      "heading": "Perbandingan dalam tiga situasi",
+      "sentence": {
+        "label": "Melaporkan suhu pagi",
+        "ja": "今朝[けさ]は昨日[きのう]の朝[あさ]より寒[さむ]いです。",
+        "translation": "Pagi ini lebih dingin daripada kemarin pagi."
+      },
+      "dialogue": {
+        "label": "Memastikan ruang yang lebih terang",
+        "turns": [
+          {
+            "ja": "A: この部屋[へや]はあの部屋[へや]より明[あか]るいですか。",
+            "translation": "A: Apakah ruangan ini lebih terang daripada ruangan itu?"
+          },
+          {
+            "ja": "B: はい、明[あか]るいです。",
+            "translation": "B: Ya, ruangan ini lebih terang."
+          }
+        ],
+        "note": "この部屋[へや] adalah ruangan tempat mereka berdiri. あの部屋[へや] menjadi patokannya. Hana cukup menjawab dengan sifat 明[あか]るいです karena kedua ruangan sudah disebut dalam pertanyaan."
+      },
+      "reading": {
+        "label": "Membaca catatan tentang ruang kelas",
+        "ja": "教室[きょうしつ]は廊下[ろうか]より静[しず]かです。今[いま]、みんな本[ほん]を読[よ]んでいます。",
+        "translation": "Ruang kelas lebih tenang daripada lorong. Sekarang semua orang di kelas sedang membaca buku."
+      }
+    },
+    "usage": {
+      "heading": "Cocokkan kalimat dengan data",
+      "steps": [
+        "Pilih hal yang sedang kamu bicarakan dan letakkan sebelum は. Jika kamu membahas perubahan suhu hari ini, jadikan hari ini topiknya.",
+        "Pilih patokan yang relevan dan letakkan sebelum より. Untuk membandingkan suhu siang hari ini dengan kemarin, gunakan bacaan dari tempat dan jam yang sama.",
+        "Tentukan sifat yang bisa dibandingkan pada keduanya. Pilih predikat yang sesuai dengan data dan periksa lagi arah perbandingannya."
+      ],
+      "borderlineTitle": "Jika hasil pengukurannya sama",
+      "borderline": "Besok, Ani kembali membandingkan catatan suhu. Dua bacaan pukul dua belas siang dari tempat yang sama sama-sama menunjukkan 27 °C. Untuk dua pengukuran itu, Ani dapat mengatakan bahwa suhunya sama. Data yang sama tinggi belum mendukung klaim bahwa salah satu hari lebih panas. Kesimpulan hanya berlaku pada waktu pengukuran yang dicatat."
+    },
+    "comparison": {
+      "heading": "Arah sama, fokus berbeda",
+      "leftLabel": "A + は + B + より",
+      "rightLabel": "B + より + A + のほうが",
+      "rows": [
+        {
+          "aspect": "Ucapan Ani",
+          "left": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+          "right": "昨日[きのう]より今日[きょう]のほうが暑[あつ]いです。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Hari ini lebih panas daripada kemarin.",
+          "right": "Hari ini lebih panas daripada kemarin."
+        },
+        {
+          "aspect": "Cara menyajikan perbandingan",
+          "left": "今日[きょう]は membuka kalimat dengan hari ini sebagai topik.",
+          "right": "昨日[きのう]より menyebut patokan lebih dulu. 今日[きょう]のほうが menonjolkan hari ini sebagai sisi yang lebih panas."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan fokus dan periksa arah",
+      "mistakes": [
+        {
+          "wrong": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+          "right": "昨日[きのう]より今日[きょう]のほうが暑[あつ]いです。",
+          "reason": "Kalimat pertama wajar ketika Ani membahas hari ini sebagai topik. Bentuk dengan のほうが sesuai ketika ia ingin menonjolkan hari ini dari dua hari yang dibandingkan.",
+          "label": "Menonjolkan sisi yang lebih panas",
+          "context": "Ani menyajikan kembali hasil pengukuran yang sama, kali ini dengan fokus pada sisi yang lebih panas.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "昨日[きのう]は今日[きょう]より暑[あつ]いです。",
+          "right": "今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+          "reason": "Susunan kalimat pertama gramatikal, tetapi maknanya “Kemarin lebih panas daripada hari ini.” Untuk data 30 °C hari ini dan 24 °C kemarin, gunakan 今日[きょう]は sebagai topik dan 昨日[きのう]より sebagai patokan.",
+          "label": "Periksa arah terhadap data",
+          "kind": "context"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Tentukan topik, patokan, dan aspek sebelum memeriksa apakah kalimat sesuai dengan data."
+    },
+    "summary": {
+      "heading": "Bandingkan dua hal dengan tepat",
+      "points": [
+        "A sebelum は menjadi topik. B sebelum より menjadi patokan pembanding.",
+        "Predikat menunjukkan aspek yang dibandingkan. Untuk bentuk sopan, sertakan い pada kata sifat い sebelum です. Pada kata sifat な, tambahkan です langsung setelah bentuk dasarnya.",
+        "Cocokkan arah perbandingan dengan data yang tersedia. Kalimat membandingkan sifat terhadap patokan yang ditandai より."
+      ],
+      "production": {
+        "heading": "Bandingkan luas dua ruang",
+        "prompt": "Kamu mencatat luas dua ruang di sekolah. Ruang kelas luasnya 48 meter persegi dan perpustakaan kecil luasnya 32 meter persegi. Tulis satu kalimat sopan yang menjadikan ruang kelas topik dan membandingkan luasnya dengan perpustakaan."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**今日[きょう]は** menunjukkan topik yang dibahas, hari ini. **昨日[きのう]より** menjadikan kemarin sebagai patokan. **暑[あつ]いです** menyebut aspek panas yang dibandingkan.",
+        "conclusion": "Suhu siang hari ini 30 °C dan kemarin 24 °C. Karena bacaan hari ini lebih tinggi, Ani mengatakan bahwa hari ini lebih panas daripada kemarin.",
+        "note": {
+          "heading": "Apa yang dinyatakan kalimatnya?",
+          "body": "Kalimat Jepang menunjukkan arah perbandingan. Angka 30 °C dan 24 °C berasal dari catatan suhu. Untuk mengetahui keadaan sepanjang hari, Ani memerlukan pengukuran lain."
+        }
+      },
+      "formation": {
+        "intro": "Pada dialog di bawah, Rina ingin memastikan apa yang ditunjukkan dua bacaan suhu. Ani membahas hari ini dan memakai kemarin sebagai patokan.",
+        "parts": [
+          {
+            "form": "A + は",
+            "label": "Hal yang dibicarakan"
+          },
+          {
+            "form": "B + より",
+            "label": "Patokan pembanding"
+          },
+          {
+            "form": "predikat sifat sopan",
+            "label": "Aspek perbandingan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "今日[きょう]は",
+            "昨日[きのう]より",
+            "暑[あつ]いです。"
+          ],
+          "translation": "Hari ini lebih panas daripada kemarin."
+        },
+        "rowsHeading": "Pakai kata sifat い atau な",
+        "typeNote": "Letakkan より tepat setelah B, yaitu 昨日[きのう]. Pada predikat sopan, kata sifat い seperti 暑[あつ]い mempertahankan い sebelum です. Kata sifat な seperti 静[しず]か langsung diikuti です, sehingga bentuknya 静[しず]かです.",
+        "questionHeading": "Rina memastikan arah perbandingan",
+        "turns": [
+          {
+            "label": "Rina",
+            "ja": "A: 今日[きょう]は昨日[きのう]より暑[あつ]いですか。",
+            "translation": "A: Apakah hari ini lebih panas daripada kemarin?"
+          },
+          {
+            "label": "Ani",
+            "ja": "B: はい。今日[きょう]は昨日[きのう]より暑[あつ]いです。",
+            "translation": "B: Ya. Hari ini lebih panas daripada kemarin."
+          }
+        ],
+        "noteHeading": "Mengubah pernyataan menjadi pertanyaan"
+      },
+      "examples": {
+        "intro": "Temukan topik, patokan, dan fakta yang mendukung arah perbandingan di tiap situasi.",
+        "sentenceContext": "Dalam laporan cuaca sekolah, Mei mencatat suhu pukul tujuh pagi pada dua hari. Pagi ini suhunya 16 °C. Kemarin pagi suhunya 21 °C pada jam dan tempat yang sama.",
+        "dialogueContext": "Ken (A) dan Hana (B) memilih ruang belajar. Cahaya dari jendela besar menerangi ruangan tempat mereka berdiri. Ruangan yang mereka tunjuk di seberang lorong tampak lebih redup pada saat yang sama.",
+        "readingContext": "Sora membuat catatan untuk teman yang sedang mencari tempat membaca. Ia mendengar murid-murid berbicara di lorong, sementara di kelas orang-orang membaca dalam diam.",
+        "sentenceNote": "今朝[けさ]は adalah topik. Patokannya seluruh frasa 昨日[きのう]の朝[あさ] sebelum より. 寒[さむ]いです sesuai dengan hasil pengukuran pagi ini yang lebih rendah.",
+        "readingNote": "廊下[ろうか] berarti “lorong” dan menjadi patokan. 静[しず]かです membandingkan ketenangan pada saat Sora mengamati kedua tempat. Kalimat berikutnya menjelaskan kegiatan orang-orang di kelas."
+      },
+      "usage": {
+        "intro": "Pikirkan hal yang ingin kamu laporkan dan patokan yang cocok untuk membandingkannya.",
+        "titles": [
+          "Tentukan topik A",
+          "Tentukan patokan B",
+          "Cocokkan sifat dengan data"
+        ],
+        "examplesHeading": "Topik dan patokan",
+        "examples": [
+          {
+            "label": "Membandingkan kecepatan transportasi",
+            "ja": "電車[でんしゃ]はバスより速[はや]いです。",
+            "translation": "Kereta lebih cepat daripada bus."
+          },
+          {
+            "label": "Membandingkan jarak lokasi",
+            "ja": "図書館[としょかん]は郵便局[ゆうびんきょく]より近[ちか]いです。",
+            "translation": "Perpustakaan lebih dekat daripada kantor pos."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Data tetap sama. Siang hari ini 30 °C dan kemarin 24 °C. Kedua ucapan menyampaikan arah perbandingan yang sama dalam ragam sopan."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G115-Q4",
+            "heading": "Bandingkan dua harga"
+          },
+          {
+            "questionId": "G115-Q5",
+            "heading": "Kenali patokan dan arah"
+          },
+          {
+            "questionId": "G115-Q6",
+            "heading": "Luruskan arah perbandingan"
+          },
+          {
+            "questionId": "G115-Q7",
+            "heading": "Baca catatan jarak"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "教室[きょうしつ]",
+            "translation": "ruang kelas"
+          },
+          {
+            "ja": "図書館[としょかん]",
+            "translation": "perpustakaan"
+          },
+          {
+            "ja": "広[ひろ]い",
+            "translation": "luas"
+          }
+        ],
+        "rubric": [
+          "Ruang kelas menjadi topik yang diikuti は.",
+          "Perpustakaan berada tepat sebelum より sebagai patokan.",
+          "Predikat menyatakan bahwa ruang kelas lebih luas, sesuai dengan data.",
+          "広[ひろ]い diikuti です. Kana diterima untuk kanji yang belum dipelajari."
+        ],
+        "writingHint": "Gunakan nama ruang yang diminta sebagai topik. Cocokkan sifat dan arah dengan kedua angka."
+      }
+    }
+  }
 };

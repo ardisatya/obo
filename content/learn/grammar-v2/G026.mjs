@@ -1,80 +1,561 @@
 export default {
-  id: 'G026',
-  title: 'Menandai arah dengan ～へ',
-  heading: 'へ menunjuk arah: “ke sana.”',
-  definition: 'Bahasa Indonesia memakai “ke” untuk arah perpindahan. Bahasa Jepang memakai へ — dibaca “e” meski ditulis へ — untuk menandai arah tujuan perpindahan. へ menekankan arahnya, bukan titik tibanya; itulah bedanya dengan に tujuan (G027).',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'へ (arah)', description: 'Arah perpindahan.', ja: '学校[がっこう]へ行[い]きます。', translation: 'Saya pergi ke sekolah. (Arahnya ke sekolah.)' },
-    { label: 'に (tujuan)', description: 'Titik tiba.', ja: '学校[がっこう]に行[い]きます。', translation: 'Saya pergi ke sekolah. (Tibanya di sekolah.) (G027)' }
-  ], note: 'Dua kalimat itu sering bisa saling menggantikan — bedanya hanya nuansa: へ menekankan arah, に menekankan titik tiba. Di ujian N5, keduanya diterima untuk 行[い]く・来[き]る・帰[かえ]る.' },
-  particlePages: {
-    formation: { heading: 'Tempat tujuan, lalu へ.', pattern: 'N (tempat) ＋ へ ＋ 行[い]く / 来[き]る / 帰[かえ]る', rows: [
-      { use: 'Pergi', ja: '学校[がっこう]へ行[い]きます。', translation: 'Pergi ke sekolah.' },
-      { use: 'Datang', ja: '日本[にほん]へ来[き]ます。', translation: 'Datang ke Jepang.' },
-      { use: 'Pulang', ja: '家[いえ]へ帰[かえ]ります。', translation: 'Pulang ke rumah.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan memakai へ dengan kata kerja selain perpindahan. 学校[がっこう]へ勉強[べんきょう]します salah — belajar bukan perpindahan. へ hanya untuk 行[い]く・来[き]る・帰[かえ]る dan kata kerja arah sejenis.', note: 'へ dibaca “e”. Jangan tertukar dengan え (huruf e biasa) — fungsinya sebagai penanda arah.' },
-    examples: { heading: 'Tiga situasi arah.',
-      sentence: { label: '1 · Kalimat tunggal — pergi ke sekolah', ja: '毎日[まいにち]、学校[がっこう]へ行[い]きます。', translation: 'Setiap hari, saya pergi ke sekolah.' },
-      dialogue: { label: '2 · Dialog — bertanya arah', turns: [
-        { ja: 'A：明日[あした]、どこへ行[い]きますか。', translation: 'Besok, kamu pergi ke mana?' },
-        { ja: 'B：京都[きょうと]へ行[い]きます。', translation: 'Saya pergi ke Kyoto.' }
-      ], note: 'Bertanya arah memakai どこへ — kata tanyanya ikut membawa へ, dan jawabannya mengulang pola yang sama.' },
-      reading: { label: '3 · Bacaan singkat — tiga arah', ja: '朝[あさ]、学校[がっこう]へ行[い]きます。午後[ごご]、家[いえ]へ帰[かえ]ります。来年[らいねん]、日本[にほん]へ来[き]ます。', translation: 'Pagi hari, saya pergi ke sekolah. Sore hari, saya pulang ke rumah. Tahun depan, saya datang ke Jepang. Tiga arah yang berbeda, semuanya memakai へ.' }
-    },
-    usage: { heading: 'Cara memilih dalam 4 langkah.', steps: [
-      'Tanyakan: apakah kata kerjanya perpindahan (pergi / datang / pulang)?',
-      'Kalau ya, tanyakan “ke mana arahnya?” — tempat itu memakai へ atau に.',
-      'Kalau yang ditekankan arahnya, pakai へ.',
-      'Kalau yang ditekankan titik tibanya, pakai に (G027).'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '学校[がっこう]へ行[い]きます。', description: 'Arahnya ke sekolah — pakai へ.' },
-      { ja: '学校[がっこう]に行[い]きます。', description: 'Tibanya di sekolah — pakai に (G027). Di N5, keduanya benar untuk kalimat ini.' }
-    ], note: 'Jangan menghabiskan waktu memilih antara へ dan に untuk 行[い]く・来[き]る・帰[かえ]る — di level ini, keduanya benar. Yang salah adalah memakai へ untuk kata kerja bukan perpindahan.' },
-    comparison: { heading: 'へ vs に — arah vs titik tiba.', leftLabel: 'へ', rightLabel: 'に', rows: [
-      { aspect: 'Menekankan', left: 'Arah perpindahan', right: 'Titik tiba' },
-      { aspect: 'Kata kerja', left: '行[い]く・来[き]る・帰[かえ]る', right: '行[い]く・来[き]る・帰[かえ]る (dan lainnya)' },
-      { aspect: 'Contoh', left: '学校[がっこう]へ行[い]きます。', right: '学校[がっこう]に行[い]きます。' },
-      { aspect: 'Pertanyaan', left: 'どこへ～？', right: 'どこに～？' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '学校[がっこう]へ勉強[べんきょう]します。', right: '学校[がっこう]で勉強[べんきょう]します。', reason: 'へ hanya untuk perpindahan. Belajar adalah kegiatan di tempat — pakai で (G022).' },
-      { wrong: 'どこにいきますか — untuk maksud “ke mana arahnya?”', right: 'どこへ行[い]きますか。', reason: 'Bertanya arah memakai どこへ. どこに menanyakan titik tiba atau keberadaan.' },
-      { wrong: '家[いえ]へいます。', right: '家[いえ]にいます。', reason: 'います menyatakan keberadaan, bukan perpindahan — tempatnya に (U06), bukan へ.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'へ menandai arah perpindahan — dibaca “e”.',
-      'へ hanya untuk 行[い]く・来[き]る・帰[かえ]る dan kata kerja arah sejenis.',
-      'に tujuan (G027) menekankan titik tiba; untuk kalimat ini keduanya benar.'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan kamu pergi ke sekolah setiap hari.' } }
+  "id": "G026",
+  "title": "Menyebut tujuan perjalanan dengan ～へ",
+  "heading": "へ menandai tempat yang dituju saat seseorang bergerak.",
+  "definition": "Kamu sedang bersiap berangkat dari rumah. Seorang teman bertanya ke mana kamu akan pergi. Tujuanmu adalah stasiun, jadi kamu memberi tahu rencanamu.",
+  "meaningPage": {
+    "layout": "particles",
+    "examples": [
+      {
+        "label": "Menyampaikan tujuan sebelum berangkat",
+        "description": "Kamu memberi tahu teman bahwa stasiun adalah tujuanmu.",
+        "ja": "駅[えき]へ行[い]きます。",
+        "translation": "Saya akan pergi ke stasiun."
+      }
+    ],
+    "note": "Sebagai partikel, へ ditulis へ dan dibaca え."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai satu kata “ke” untuk arah dan titik tiba. Bahasa Jepang memisahkan nuansanya: へ untuk arah, に untuk titik tiba — tetapi untuk pergi, datang, dan pulang, keduanya bisa dipakai. Pemula Indonesia sering mengira harus memilih satu yang “benar”; di N5, yang penting adalah tidak memakai へ untuk kata kerja bukan perpindahan.',
-  meaning: 'Bayangkan sebuah panah di peta. へ adalah panah itu: ia menunjuk arah ke suatu tempat, tanpa menekankan titik ujungnya. 学校[がっこう]へ行[い]きます — panahnya mengarah ke sekolah.\n\nに tujuan (G027) adalah titik ujung panah itu: 学校[がっこう]に行[い]きます — tibanya di sekolah. Untuk 行[い]く・来[き]る・帰[かえ]る, panah dan titik ujungnya menggambarkan perjalanan yang sama, sehingga keduanya benar.\n\nYang tidak bisa dilakukan へ adalah menandai tempat kegiatan atau keberadaan. 学校[がっこう]へ勉強[べんきょう]します salah karena belajar bukan perpindahan — tempat kegiatan memakai で (G022). 家[いえ]へいます salah karena います bukan perpindahan — keberadaan memakai に (U06).',
-  visual: { kind: 'focus', caption: 'へ adalah panah arah: ia menunjuk ke mana, bukan di mana tibanya.', items: [
-    { label: 'PANAH ARAH', form: '学校[がっこう]へ', description: 'arah perpindahan — “ke sekolah”' },
-    { label: 'TITIK TIBA', form: '学校[がっこう]に', description: 'tibanya di sekolah (G027)' }
-  ] },
-  decisions: { steps: [
-    'Periksa kata kerjanya: apakah perpindahan?',
-    'Kalau bukan perpindahan, jangan pakai へ.',
-    'Kalau perpindahan, tanyakan “ke mana?” — tempat itu memakai へ atau に.',
-    'Tekankan arah → へ. Tekankan titik tiba → に (G027).'
-  ], borderline: { situation: 'Kamu pergi ke Kyoto tahun depan dan ingin menekankan perjalanannya, bukan sekadar tibanya.', choice: '京都[きょうと]へ行[い]きます。', reason: 'へ menekankan arah perjalanan. に juga gramatikal di sini, tetapi nuansanya titik tiba. Pilih へ kalau arahnya yang ingin ditekankan.' } },
-  comparison: { title: 'Arah atau titik tiba', leftLabel: '学校[がっこう]へ行[い]きます。', rightLabel: '学校[がっこう]に行[い]きます。', rows: [
-    { aspect: 'Yang ditekankan', left: 'Arah perjalanannya.', right: 'Titik tibanya.' },
-    { aspect: 'Kata kerja', left: '行[い]く・来[き]る・帰[かえ]る.', right: '行[い]く・来[き]る・帰[かえ]る.' },
-    { aspect: 'Di N5', left: 'Benar.', right: 'Benar — keduanya diterima.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan rutinitas pagimu.', ja: '毎日[まいにち]、学校[がっこう]へ行[い]きます。', translation: 'Setiap hari, saya pergi ke sekolah.', note: '学校[がっこう]へ menandai arah pergi.' },
-    { kind: 'dialogue', context: 'Teman menanyakan rencana liburanmu.', ja: 'A：来年[らいねん]、どこへ行[い]きますか。\nB：日本[にほん]へ行[い]きます。', translation: 'A: Tahun depan, kamu pergi ke mana?\nB: Saya pergi ke Jepang.', note: 'どこへ menanyakan arah; jawabannya mengulang へ.' },
-    { kind: 'reading', context: 'Kamu menulis tiga perjalanan dalam sehari dan setahun.', ja: '朝[あさ]、学校[がっこう]へ行[い]きます。午後[ごご]、家[いえ]へ帰[かえ]ります。来年[らいねん]、日本[にほん]へ来[き]ます。', translation: 'Pagi hari, saya pergi ke sekolah. Sore hari, saya pulang ke rumah. Tahun depan, saya datang ke Jepang.', note: 'Tiga kata kerja perpindahan, tiga arah — semuanya memakai へ.' }
+  "particlePages": {
+    "formation": {
+      "heading": "Letakkan へ setelah seluruh frasa tempat tujuan.",
+      "pattern": "[tempat tujuan] ＋ へ ＋ [verba pergerakan]",
+      "rows": [
+        {
+          "use": "Pergi menuju stasiun",
+          "ja": "駅[えき]へ行[い]きます。",
+          "translation": "Saya akan pergi ke stasiun."
+        },
+        {
+          "use": "Datang ke sekolah tempat murid menunggu",
+          "ja": "先生[せんせい]は学校[がっこう]へ来[き]ます。",
+          "translation": "Guru akan datang ke sekolah."
+        },
+        {
+          "use": "Pulang ke rumah setelah belajar",
+          "ja": "家[いえ]へ帰[かえ]ります。",
+          "translation": "Saya akan pulang ke rumah."
+        }
+      ],
+      "explanation": "Sebagai partikel, へ ditulis へ dan dibaca え. Pada contoh 駅[えき]へ行[い]きます, へ mengikuti 駅[えき] karena stasiun adalah tempat yang dituju.",
+      "note": "Tujuan bisa berubah, tetapi へ tetap mengikuti frasa tempat. Pilih verbanya menurut situasi. Pada contoh datang, penutur sedang berada di sekolah dan guru bergerak ke tempat penutur berada. Pada contoh pulang, rumah adalah tempat penutur kembali setelah selesai belajar."
+    },
+    "examples": {
+      "heading": "Cari tujuan dalam setiap rencana perjalanan.",
+      "sentence": {
+        "label": "Menyebut tujuan jalan-jalan",
+        "ja": "公園[こうえん]へ行[い]きます。",
+        "translation": "Saya akan pergi ke taman."
+      },
+      "dialogue": {
+        "label": "Menanyakan tujuan teman",
+        "turns": [
+          {
+            "ja": "A: どこへ行[い]きますか。",
+            "translation": "A: Kamu akan pergi ke mana?"
+          },
+          {
+            "ja": "B: 図書館[としょかん]へ行[い]きます。",
+            "translation": "B: Saya akan pergi ke perpustakaan."
+          }
+        ],
+        "note": "A menanyakan tujuan dengan どこへ. B mengisi bagian tempat dengan 図書館[としょかん]へ dan tetap memakai 行[い]きます untuk menyebut rencana pergi."
+      },
+      "reading": {
+        "label": "Membaca dua rencana setelah kelas",
+        "ja": "ナオさんは町[まち]へ行[い]きます。エミさんは家[いえ]へ帰[かえ]ります。",
+        "translation": "Nao akan pergi ke kota. Emi akan pulang ke rumah."
+      }
+    },
+    "usage": {
+      "heading": "Cari tujuan dari verba pergerakannya.",
+      "steps": [
+        "Cari verba pergerakannya, lalu tanyakan “Ke mana?”. Dalam contoh pergi ke stasiun, jawabannya adalah 駅[えき].",
+        "Letakkan へ setelah seluruh frasa tujuan. Jika yang dimaksud sebuah stasiun di kota, 町[まち]の駅[えき]へ menempatkan へ setelah frasa lengkap “stasiun di kota”."
+      ],
+      "borderlineTitle": "Satu tujuan dapat disebut dengan へ atau に.",
+      "cases": [
+        {
+          "ja": "駅[えき]へ行[い]きます。",
+          "description": "Stasiun disebut sebagai arah yang dituju."
+        },
+        {
+          "ja": "駅[えき]に行[い]きます。",
+          "description": "Stasiun disebut sebagai tujuan perjalanan."
+        }
+      ],
+      "note": "へ menandai stasiun sebagai arah yang dituju. に juga lazim pada kalimat kedua, dengan stasiun sebagai tujuan perjalanan. Dalam konteks ini, kedua jawaban menyampaikan rencana yang sama."
+    },
+    "comparison": {
+      "heading": "Perpustakaan sebagai tujuan dan sebagai tempat belajar.",
+      "leftLabel": "へ untuk tujuan perjalanan",
+      "rightLabel": "で untuk tempat kegiatan",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "図書館[としょかん]へ行[い]きます。",
+          "right": "図書館[としょかん]で勉強[べんきょう]します。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Saya pergi ke perpustakaan.",
+          "right": "Saya belajar di perpustakaan."
+        },
+        {
+          "aspect": "Pertanyaan yang dijawab",
+          "left": "Ke mana kamu pergi?",
+          "right": "Di mana kamu belajar?"
+        },
+        {
+          "aspect": "Peran tempat",
+          "left": "Perpustakaan adalah tujuan dari 行[い]きます.",
+          "right": "Perpustakaan adalah tempat berlangsungnya 勉強[べんきょう]します, “belajar”."
+        }
+      ],
+      "mistakesHeading": "Periksa posisi へ.",
+      "mistakes": [
+        {
+          "label": "Perbaikan bentuk",
+          "kind": "form",
+          "context": "Kamu ingin memberi tahu teman bahwa kamu akan pergi ke taman.",
+          "wrong": "へ公園[こうえん]行[い]きます。",
+          "right": "公園[こうえん]へ行[い]きます。",
+          "reason": "公園[こうえん] menyebut tujuan. Dalam pola ini, へ ditaruh setelah 公園[こうえん] untuk menghubungkannya dengan 行[い]きます."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu.",
+      "intro": "Baca situasinya, lalu periksa siapa yang bergerak, ke mana tujuannya, dan verba apa yang dipakai."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat.",
+      "points": [
+        "Letakkan へ setelah seluruh frasa tujuan. Sebagai partikel, へ dibaca え.",
+        "Baca frasa berpartikel へ bersama verbanya untuk memahami ke mana seseorang pergi, datang, atau kembali.",
+        "Partikel へ menyorot arah pergerakan menuju tujuan. Dalam fungsi ini, へ dibaca え."
+      ],
+      "production": {
+        "heading": "Sampaikan tujuan perjalanan Mina.",
+        "prompt": "Temanmu bertanya ke mana Mina akan pergi. Mina akan pergi ke rumah sakit. Tulis satu kalimat sopan yang menyebut Mina, tujuannya dengan へ, dan tindakan pergi."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "駅[えき]へ行[い]きます。",
+          "translation": "Saya akan pergi ke stasiun."
+        },
+        "explanation": "駅[えき] berarti “stasiun”. へ menandai stasiun sebagai tempat yang dituju, dan 行[い]きます berarti “pergi” dalam bentuk sopan.",
+        "conclusion": "Karena kamu sedang menyampaikan rencanamu sendiri, terjemahannya memakai “saya akan pergi”.",
+        "note": {
+          "heading": "Mulai dari pertanyaan “Ke mana?”",
+          "body": "Jika temanmu mendengar 行[い]きます, ia tahu kamu akan pergi. 駅[えき]へ memberi informasi yang ia perlukan untuk mengetahui tujuanmu."
+        },
+        "contrast": {
+          "heading": "Tujuan perjalanan dan tempat kegiatan",
+          "body": "Saat kamu pergi ke perpustakaan, 図書館[としょかん]へ menyebut tujuanmu. Saat kamu belajar di sana, 図書館[としょかん]で menyebut tempat belajarnya."
+        }
+      },
+      "formation": {
+        "intro": "Saat menyebut tujuan, sebut tempatnya, tambahkan へ, lalu nyatakan pergerakannya.",
+        "parts": [
+          {
+            "form": "Tempat tujuan",
+            "label": "Tempat yang dituju"
+          },
+          {
+            "form": "へ",
+            "label": "Penanda arah perjalanan"
+          },
+          {
+            "form": "Verba pergerakan",
+            "label": "Tindakan dalam bentuk sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "駅[えき]",
+            "へ",
+            "行[い]きます。"
+          ],
+          "translation": "Saya akan pergi ke stasiun."
+        },
+        "rowsHeading": "Pergi, datang, dan pulang.",
+        "headers": {
+          "type": "Situasi",
+          "example": "Kalimat",
+          "translation": "Arti"
+        },
+        "typeNote": "行[い]きます berarti “pergi”, 来[き]ます berarti “datang”, dan 帰[かえ]ります berarti “pulang” atau “kembali”.",
+        "questionHeading": "Menjawab pertanyaan tentang tujuan.",
+        "questionContext": "Seorang teman melihat kamu bersiap keluar. Ia bertanya ke mana kamu akan pergi.",
+        "turns": [
+          {
+            "label": "Pertanyaan",
+            "ja": "どこへ行[い]きますか。",
+            "translation": "Kamu akan pergi ke mana?"
+          },
+          {
+            "label": "Jawaban",
+            "ja": "駅[えき]へ行[い]きます。",
+            "translation": "Saya akan pergi ke stasiun."
+          }
+        ],
+        "answerNote": "どこへ meminta tujuan perjalanan. Ganti どこ dengan 駅[えき] untuk menyebut stasiun.",
+        "noteHeading": "Pilih verba sesuai situasi."
+      },
+      "examples": {
+        "intro": "Perhatikan cara tujuan disebut dalam sebuah kalimat, jawaban, dan catatan dua perjalanan.",
+        "sentenceContext": "Saat membicarakan rencana jalan-jalan sore, kamu memberi tahu teman bahwa kamu akan pergi ke taman. 公園[こうえん] berarti “taman”.",
+        "dialogueContext": "Dua teman sedang berada di sekolah. A melihat B bersiap pergi dan menanyakan tujuannya. 図書館[としょかん] berarti “perpustakaan”.",
+        "readingContext": "Setelah kelas, seorang murid mencatat rencana dua temannya. Nao akan pergi ke kota untuk satu urusan. Emi sudah selesai beraktivitas dan akan pulang. 町[まち] berarti “kota”.",
+        "sentenceNote": "公園[こうえん]へ menyebut taman sebagai tujuan dari 行[い]きます. Kalimat ini cukup untuk memberi tahu ke mana kamu akan pergi.",
+        "readingNote": "Pada kalimat pertama, 町[まち]へ adalah tujuan Nao dan 行[い]きます menyatakan pergi. Pada kalimat kedua, 家[いえ]へ adalah tujuan Emi dan 帰[かえ]ります menyatakan bahwa Emi kembali ke rumah."
+      },
+      "usage": {
+        "intro": "Saat membaca atau membuat kalimat perjalanan, hubungkan tempat tujuan dengan verba yang menyebut pergerakannya.",
+        "titles": [
+          "Ke mana orang itu bergerak?",
+          "Di mana へ diletakkan?"
+        ],
+        "examplesHeading": "Dua cara menyebut tujuan yang sama.",
+        "context": "Temanmu bertanya ke mana kamu akan pergi. Kamu akan pergi ke stasiun yang kalian berdua kenal.",
+        "examples": [
+          {
+            "label": "Tujuan dengan へ",
+            "ja": "駅[えき]へ行[い]きます。",
+            "translation": "Saya akan pergi ke stasiun."
+          },
+          {
+            "label": "Tujuan dengan に",
+            "ja": "駅[えき]に行[い]きます。",
+            "translation": "Saya akan pergi ke stasiun."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan kamu menceritakan rencana pergi ke perpustakaan dan kegiatan setelah tiba. Kedua kalimat menyebut tempat yang sama. Untuk memilih partikelnya, periksa apakah pertanyaannya tentang tujuan pergi atau tempat belajar."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G026-Q4",
+            "heading": "Membedakan tujuan perjalanan dan tempat kegiatan"
+          },
+          {
+            "questionId": "G026-Q5",
+            "heading": "Memilih verba gerak sesuai sudut pandang penutur"
+          },
+          {
+            "questionId": "G026-Q6",
+            "heading": "Susun kalimat perjalanan dengan ★"
+          },
+          {
+            "questionId": "G026-Q7",
+            "heading": "Tulis rencana perjalanan sore ini"
+          },
+          {
+            "questionId": "G026-Q8",
+            "heading": "Jawab pertanyaan tentang tujuan pulang"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "駅[えき]へ行[い]きます。",
+          "translation": "Saya akan pergi ke stasiun."
+        },
+        "given": [
+          {
+            "ja": "ミナさん",
+            "translation": "Mina"
+          },
+          {
+            "ja": "病院[びょういん]",
+            "translation": "rumah sakit"
+          },
+          {
+            "ja": "行[い]きます",
+            "translation": "pergi"
+          }
+        ],
+        "rubric": [
+          "Kalimat menyebut Mina sebagai orang yang akan pergi.",
+          "へ mengikuti seluruh frasa 病院[びょういん] yang menyebut tujuan perjalanan.",
+          "行[い]きます menyatakan tindakan pergi dalam bentuk sopan."
+        ],
+        "writingHint": "Tulis satu kalimat tentang tujuan perjalanan."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “ke” muncul sebelum tempat dalam “ke stasiun”. Dalam pola Jepang ini, へ mengikuti tempat, seperti pada 駅[えき]へ.",
+  "meaning": "Kamu sedang bersiap berangkat dari rumah. Seorang teman bertanya ke mana kamu akan pergi. Tujuanmu adalah stasiun, jadi kamu memberi tahu rencanamu.\n\n駅[えき] berarti “stasiun”. へ menandai stasiun sebagai tempat yang dituju, dan 行[い]きます berarti “pergi” dalam bentuk sopan. Karena kamu sedang menyampaikan rencanamu sendiri, terjemahannya memakai “saya akan pergi”.",
+  "visual": {
+    "kind": "focus",
+    "caption": "Tujuan perjalanan diikuti oleh へ dan verba pergerakan.",
+    "items": [
+      {
+        "label": "Tempat tujuan",
+        "form": "駅[えき]",
+        "description": "Stasiun, tempat yang akan kamu tuju."
+      },
+      {
+        "label": "Penanda arah",
+        "form": "へ",
+        "description": "Menandai arah pergerakan menuju stasiun."
+      },
+      {
+        "label": "Verba pergerakan",
+        "form": "行[い]きます。",
+        "description": "Pergi, dalam bentuk sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Cari verba pergerakannya, lalu tanyakan “Ke mana?”. Dalam contoh pergi ke stasiun, jawabannya adalah 駅[えき].",
+      "Letakkan へ setelah seluruh frasa tujuan. Jika yang dimaksud sebuah stasiun di kota, 町[まち]の駅[えき]へ menempatkan へ setelah frasa lengkap “stasiun di kota”."
+    ],
+    "borderline": {
+      "situation": "Temanmu bertanya ke mana kamu akan pergi. Kamu akan pergi ke stasiun yang kalian berdua kenal.",
+      "choice": "駅[えき]へ行[い]きます。",
+      "reason": "へ menandai stasiun sebagai arah yang dituju. に juga lazim pada kalimat kedua, dengan stasiun sebagai tujuan perjalanan. Dalam konteks ini, kedua jawaban menyampaikan rencana yang sama."
+    }
+  },
+  "comparison": {
+    "title": "Perpustakaan sebagai tujuan dan sebagai tempat belajar.",
+    "leftLabel": "へ untuk tujuan perjalanan",
+    "rightLabel": "で untuk tempat kegiatan",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "図書館[としょかん]へ行[い]きます。",
+        "right": "図書館[としょかん]で勉強[べんきょう]します。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Saya pergi ke perpustakaan.",
+        "right": "Saya belajar di perpustakaan."
+      },
+      {
+        "aspect": "Pertanyaan yang dijawab",
+        "left": "Ke mana kamu pergi?",
+        "right": "Di mana kamu belajar?"
+      },
+      {
+        "aspect": "Peran tempat",
+        "left": "Perpustakaan adalah tujuan dari 行[い]きます.",
+        "right": "Perpustakaan adalah tempat berlangsungnya 勉強[べんきょう]します, “belajar”."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Saat membicarakan rencana jalan-jalan sore, kamu memberi tahu teman bahwa kamu akan pergi ke taman. 公園[こうえん] berarti “taman”.",
+      "ja": "公園[こうえん]へ行[い]きます。",
+      "translation": "Saya akan pergi ke taman.",
+      "note": "公園[こうえん]へ menyebut taman sebagai tujuan dari 行[い]きます. Kalimat ini cukup untuk memberi tahu ke mana kamu akan pergi."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua teman sedang berada di sekolah. A melihat B bersiap pergi dan menanyakan tujuannya. 図書館[としょかん] berarti “perpustakaan”.",
+      "ja": "A: どこへ行[い]きますか。\nB: 図書館[としょかん]へ行[い]きます。",
+      "translation": "A: Kamu akan pergi ke mana?\nB: Saya akan pergi ke perpustakaan.",
+      "note": "A menanyakan tujuan dengan どこへ. B mengisi bagian tempat dengan 図書館[としょかん]へ dan tetap memakai 行[い]きます untuk menyebut rencana pergi."
+    },
+    {
+      "kind": "reading",
+      "context": "Setelah kelas, seorang murid mencatat rencana dua temannya. Nao akan pergi ke kota untuk satu urusan. Emi sudah selesai beraktivitas dan akan pulang. 町[まち] berarti “kota”.",
+      "ja": "ナオさんは町[まち]へ行[い]きます。エミさんは家[いえ]へ帰[かえ]ります。",
+      "translation": "Nao akan pergi ke kota. Emi akan pulang ke rumah.",
+      "note": "Pada kalimat pertama, 町[まち]へ adalah tujuan Nao dan 行[い]きます menyatakan pergi. Pada kalimat kedua, 家[いえ]へ adalah tujuan Emi dan 帰[かえ]ります menyatakan bahwa Emi kembali ke rumah."
+    }
   ],
-  production: { prompt: 'Katakan kamu pergi ke sekolah setiap hari.', given: ['毎日[まいにち] — setiap hari', '学校[がっこう] — sekolah', '行[い]きます — pergi'], rubric: ['Tempat tujuan memakai へ.', '毎日[まいにち] berada di awal sebagai keterangan waktu.', 'Kalimat memakai ます sebagai penutup.'], sample: '毎日[まいにち]、学校[がっこう]へ行[い]きます。', translation: 'Setiap hari, saya pergi ke sekolah.', note: 'に juga benar di kalimat ini — tetapi produksi ini meminta へ, jadi pakai へ.' },
-  questions: [
-    { prompt: 'Kamu pergi ke sekolah setiap hari. Lengkapi kalimatmu dengan penanda arah.', stem: '毎日[まいにち]、学校[がっこう]＿＿行[い]きます。', options: ['で', 'を', 'に', 'へ'], answer: 3, feedback: ['で menandai tempat kegiatan, bukan arah perpindahan.', 'を menandai objek; tempat bukan objek.', 'に benar sebagai titik tiba — tetapi soal meminta penanda arah.', 'Tepat. へ menandai arah pergi ke sekolah.'] },
-    { prompt: 'Apa yang ditekankan へ dalam kalimat berikut?', stem: '日本[にほん]へ来[き]ます。', options: ['Titik tibanya di Jepang.', 'Arah perjalanannya ke Jepang.', 'Tempat kegiatan di Jepang.', 'Waktu kedatangannya.'], answer: 1, feedback: ['Titik tiba ditekankan oleh に (G027).', 'Tepat. へ menekankan arah perpindahan ke Jepang.', 'Tempat kegiatan memakai で (G022).', 'Waktu memakai に (G014) atau tanpa partikel.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '学校[がっこう]へ勉強[べんきょう]します。', options: ['学校[がっこう]で勉強[べんきょう]します。', '学校[がっこう]へ行[い]きます。', '学校[がっこう]に勉強[べんきょう]します。', '学校[がっこう]を勉強[べんきょう]します。'], answer: 0, feedback: ['Tepat. Belajar adalah kegiatan di tempat — pakai で.', 'Kalimat ini gramatikal, tetapi mengubah “belajar” menjadi “pergi”.', 'に tidak menandai tempat kegiatan.', 'を menandai objek; sekolah bukan objek belajar di sini.'] },
-    { prompt: 'Lihat gambar: Ani pulang ke rumah sore ini. Pilih kalimat yang sesuai.', stem: '', options: ['アニさんは家[いえ]で帰[かえ]ります。', 'アニさんは家[いえ]に帰[かえ]ります。', 'アニさんは家[いえ]へ帰[かえ]ります。', 'アニさんは家[いえ]を帰[かえ]ります。'], answer: 2, feedback: ['で menandai tempat kegiatan, bukan arah pulang.', 'に benar sebagai titik tiba — tetapi gambar menekankan arah pulang.', 'Tepat. へ menandai arah pulang ke rumah.', 'を menandai objek; rumah bukan objek.'] }
+  "production": {
+    "prompt": "Temanmu bertanya ke mana Mina akan pergi. Mina akan pergi ke rumah sakit. Tulis satu kalimat sopan yang menyebut Mina, tujuannya dengan へ, dan tindakan pergi.",
+    "given": [
+      "ミナさん — Mina",
+      "病院[びょういん] — rumah sakit",
+      "行[い]きます — pergi"
+    ],
+    "rubric": [
+      "Kalimat menyebut Mina sebagai orang yang akan pergi.",
+      "へ mengikuti seluruh frasa 病院[びょういん] yang menyebut tujuan perjalanan.",
+      "行[い]きます menyatakan tindakan pergi dalam bentuk sopan."
+    ],
+    "sample": "ミナさんは病院[びょういん]へ行[い]きます。",
+    "translation": "Mina akan pergi ke rumah sakit.",
+    "note": "ミナさんは menyebut orang yang bepergian. 病院[びょういん]へ menetapkan rumah sakit sebagai tujuan, lalu 行[い]きます menyatakan tindakan pergi."
+  },
+  "questions": [
+    {
+      "skill": "context",
+      "prompt": "Baca percakapan di depan kelas berikut, lalu pilih jawaban yang paling alami.",
+      "stem": "A：リナさん、これからどこへ行[い]きますか。\nB：＿＿。",
+      "options": [
+        "図書館[としょかん]で勉強[べんきょう]します。",
+        "図書館[としょかん]へ行[い]きます。",
+        "図書館[としょかん]から来[き]ました。",
+        "図書館[としょかん]にあります。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "図書館[としょかん]で勉強[べんきょう]します menyebut kegiatan di tempat itu, bukan arah tujuan yang ditanyakan どこへ行[い]きますか.",
+        "Tepat. 図書館[としょかん]へ行[い]きます langsung menjawab tujuan perjalanan dengan partikel へ.",
+        "図書館[としょかん]から来[き]ました menyebut asal kedatangan sebelumnya, bukan tujuan yang akan dituju これから.",
+        "あります dipakai untuk keberadaan benda, bukan rencana pergi seseorang."
+      ]
+    },
+    {
+      "skill": "nuance",
+      "prompt": "Kamu sedang menunggu teman di taman. Pilih kalimat yang tepat untuk menceritakan rencana kedatangannya ke tempatmu.",
+      "stem": "ユキさんは三時[さんじ]にこの公園[こうえん]＿＿。",
+      "options": [
+        "で行[い]きます",
+        "へ来[き]ます",
+        "から帰[かえ]ります",
+        "を来[き]ます"
+      ],
+      "answer": 1,
+      "feedback": [
+        "で tidak menandai tujuan gerak, dan 行[い]きます dipakai untuk bergerak menjauh dari posisi penutur.",
+        "Tepat. へ来[き]ます menandai arah menuju taman tempat kamu sedang berada.",
+        "から帰[かえ]ります berarti pulang meninggalkan taman, bukan datang menemuimu di sana.",
+        "来[き]ます tidak memakai を untuk menandai tempat tujuan."
+      ]
+    },
+    {
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat rencana perjalanan yang alami.",
+      "stem": "",
+      "starOrder": {
+        "before": "あした、",
+        "after": "行[い]きます。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "options": [
+        "友[とも]だちと",
+        "わたしは",
+        "海[うみ]へ",
+        "朝[あさ]"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. Urutannya あした、わたしは朝[あさ]友[とも]だちと海[うみ]へ行[い]きます。",
+        "わたしは adalah topik kalimat dan menempati slot pertama setelah あした、.",
+        "海[うみ]へ menandai arah tujuan tepat sebelum 行[い]きます.",
+        "朝[あさ] menyebut waktu di slot kedua setelah わたしは."
+      ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat rencana sore ini sesuai situasi yang diberikan.",
+      "stem": "",
+      "explanation": "Susun tujuan + へ + verba sopan: スーパーへ行[い]きます (“pergi ke supermarket”).",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夕方[ゆうがた]、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pergi ke supermarket (スーパー)"
+        ],
+        "accepted": [
+          [
+            "スーパーへ行[い]きます"
+          ],
+          [
+            "スーパーに行[い]きます"
+          ]
+        ],
+        "sample": "夕方[ゆうがた]、スーパーへ行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "スーパーで行[い]きます"
+            ],
+            "feedback": "で menandai tempat kegiatan atau kendaraan, bukan tujuan dari 行[い]きます. Gunakan スーパーへ行[い]きます."
+          },
+          {
+            "patterns": [
+              "へスーパー行[い]きます"
+            ],
+            "feedback": "Partikel selalu diletakkan sesudah kata tempat, bukan sebelumnya: スーパーへ行[い]きます."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu di halte bus berdasarkan rencanamu.",
+      "stem": "",
+      "explanation": "Untuk menyatakan pulang ke rumah, gabungkan 家[いえ] (atau うち) + へ + 帰[かえ]ります: 家[いえ]へ帰[かえ]ります.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "これからどこへ行[い]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pulang ke rumah (家[いえ])"
+        ],
+        "accepted": [
+          [
+            "家[いえ]へ帰[かえ]ります"
+          ],
+          [
+            "うちへ帰[かえ]ります"
+          ],
+          [
+            "家[いえ]に帰[かえ]ります"
+          ],
+          [
+            "うちに帰[かえ]ります"
+          ]
+        ],
+        "sample": "家[いえ]へ帰[かえ]ります。",
+        "traps": [
+          {
+            "patterns": [
+              "家[いえ]で帰[かえ]ります",
+              "うちで帰[かえ]ります"
+            ],
+            "feedback": "で tidak menandai tujuan pulang; gunakan へ setelah 家[いえ]: 家[いえ]へ帰[かえ]ります."
+          },
+          {
+            "patterns": [
+              "家[いえ]へ行[い]きます",
+              "うちへ行[い]きます"
+            ],
+            "feedback": "Untuk pulang ke rumah sendiri, gunakan verba 帰[かえ]ります bukan 行[い]きます: 家[いえ]へ帰[かえ]ります."
+          }
+        ]
+      }
+    }
   ],
-  summary: ['へ menandai arah perpindahan — dibaca “e”.', 'へ hanya untuk 行[い]く・来[き]る・帰[かえ]る dan kata kerja arah sejenis.', 'に tujuan (G027) menekankan titik tiba; untuk kalimat ini keduanya benar.']
+  "summary": [
+    "Letakkan へ setelah seluruh frasa tujuan. Sebagai partikel, へ dibaca え.",
+    "Baca frasa berpartikel へ bersama verbanya untuk memahami ke mana seseorang pergi, datang, atau kembali."
+  ]
 };

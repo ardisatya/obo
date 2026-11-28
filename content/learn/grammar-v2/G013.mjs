@@ -1,16 +1,465 @@
 export default {
- id:'G013',heading:'Baca angka sebagai jam, lalu tambahkan menit',definition:'Angka + 時 menyebut pukul pada jam; angka + 分 menambahkan menit. 半 setelah jam menyatakan lewat tiga puluh menit.',
- indonesianContrast:'“Setengah delapan” berarti 7.30 dalam bahasa Indonesia. Bahasa Jepang menyebut jam yang sudah lewat: 七時[しちじ]半[はん], yaitu pukul tujuh lewat setengah jam. Jangan memilih 八時[はちじ] hanya karena terjemahannya memuat “delapan”.',
- meaning:'Untuk 9.10, sebut 九時[くじ] lalu 十分[じゅっぷん]. 時[じ] memberi satuan jam dan 分[ふん] memberi menit, tetapi bacaan gabungannya perlu diperhatikan: empat pada jam menjadi 四時[よじ], sembilan menjadi 九時[くじ], dan satu menit menjadi 一分[いっぷん].\n\nGunakan 午前[ごぜん] sebelum jam untuk waktu sebelum tengah hari dan 午後[ごご] untuk sesudahnya jika perlu membedakan pagi dan sore. 半[はん] menggantikan penyebutan tiga puluh menit sesudah jam; itu bukan setengah dari angka jamnya.',
- visual:{kind:'anatomy',caption:'Baca dari bagian hari ke jam, kemudian menit.',items:[{label:'Bagian hari',form:'午前[ごぜん]',description:'Sebelum tengah hari.'},{label:'Jam',form:'九時[くじ]',description:'Pukul sembilan dengan bacaan khusus くじ.'},{label:'Menit',form:'十分[じゅっぷん]',description:'Sepuluh menit sesudah pukul sembilan.'}]},
- decisions:{steps:['Lihat angka jam yang sudah lewat pada tampilan waktu.','Baca angka + 時[じ], termasuk bacaan khusus よじ・しちじ・くじ.','Tambahkan menit dengan bacaan gabungannya, atau 半[はん] untuk lewat tiga puluh menit.','Tambahkan 午前[ごぜん] atau 午後[ごご] jika bagian harinya belum jelas.'],borderline:{situation:'Undangan Indonesia menulis “setengah lima sore”. Anda harus menuliskan waktu yang sama dalam bahasa Jepang.',choice:'午後[ごご]四時[よじ]半[はん]',reason:'Setengah lima adalah 16.30. Bahasa Jepang menyebut pukul empat yang sudah lewat, kemudian 半[はん]; bukan 五時[ごじ]半[はん] yang berarti 17.30.'}},
- comparison:{title:'Lewat setengah jam dan lewat sepuluh menit',leftLabel:'七時[しちじ]半[はん]',rightLabel:'七時[しちじ]十分[じゅっぷん]',rows:[{aspect:'Jam yang sama',left:'Sudah lewat pukul tujuh.',right:'Sudah lewat pukul tujuh.'},{aspect:'Menit',left:'Tiga puluh menit: 7.30.',right:'Sepuluh menit: 7.10.'},{aspect:'Terjemahan alami',left:'Setengah delapan.',right:'Tujuh lewat sepuluh.'}]},
- examples:[{kind:'sentence',context:'Anda melihat jam pada pukul 16.01.',ja:'午後[ごご]四時[よじ]一分[いっぷん]です。',translation:'Pukul empat sore lewat satu menit.',note:'Baca 四時[よじ] dan 一分[いっぷん] sebagai gabungan yang benar, bukan angka lepas.'},{kind:'dialogue',context:'A menanyakan jam pada pagi hari; tampilan menunjukkan 7.30.',ja:'A: 今[いま]、何時[なんじ]ですか。\nB: 午前[ごぜん]七時[しちじ]半[はん]です。',translation:'A: Sekarang pukul berapa?\nB: Pukul setengah delapan pagi.',note:'七時[しちじ]半[はん] menunjuk 7.30, bukan 8.30.'},{kind:'reading',context:'Anda menulis waktu sekarang dan waktu kelas pada kartu pengingat pagi.',ja:'今[いま]、午前[ごぜん]八時[はちじ]です。クラスは九時[くじ]十分[じゅっぷん]です。',translation:'Sekarang pukul delapan pagi. Kelas pukul sembilan lewat sepuluh.',note:'Kalimat kedua menambahkan menit setelah jam; bagian pagi sudah jelas dari konteks.'}],
- production:{prompt:'Tulis 9.30 pagi dan 4.10 sore sebagai dua keterangan waktu sopan.',given:['9.30 sebelum tengah hari','16.10 sesudah tengah hari'],rubric:['Waktu pertama memakai 午前[ごぜん]九時[くじ]半[はん].','Waktu kedua memakai 午後[ごご]四時[よじ]十分[じゅっぷん].'],sample:'午前[ごぜん]九時[くじ]半[はん]です。午後[ごご]四時[よじ]十分[じゅっぷん]です。',translation:'Pukul setengah sepuluh pagi. Pukul empat sore lewat sepuluh.',note:'Bandingkan kembali angka jam dan menit dengan tampilan yang diberikan.'},
- questions:[
- {prompt:'Kartu kelas menulis 07.30. Pilih ungkapan waktu yang sama.',stem:'',options:['午前[ごぜん]八時[はちじ]半[はん]','午前[ごぜん]七時[しちじ]半[はん]','午後[ごご]七時[しちじ]半[はん]','午前[ごぜん]七時[しちじ]十分[じゅっぷん]'],answer:1,feedback:['八時[はちじ]半[はん] adalah 8.30, satu jam lebih lambat.','七時[しちじ]半[はん] adalah 7.30; 午前[ごぜん] menandai pagi.','午後[ごご] mengubah waktu menjadi 19.30.','十分[じゅっぷん] memberi 7.10, bukan lewat setengah jam.']},
- {prompt:'Waktu berapakah yang dimaksud?',stem:'午後[ごご]四時[よじ]半[はん]です。',options:['04.30 pagi.','16.00 sore.','16.30 sore.','17.30 sore.'],answer:2,feedback:['午後[ごご] menunjuk sesudah tengah hari, bukan 04.30.','半[はん] menambahkan tiga puluh menit; bukan tepat 16.00.','四時[よじ]半[はん] sesudah tengah hari sama dengan 16.30.','半[はん] mengikuti pukul empat, sehingga bukan pukul lima lewat tiga puluh.']},
- {prompt:'Penulis menambahkan bacaan yang keliru untuk pukul empat. Pilih bacaan yang benar.',stem:'四時[よんじ]',options:['よじ','しじ','よんぷん','よじかん'],answer:0,feedback:['四時[よじ] memakai よ, bukan よん.','しじ bukan bacaan standar pukul empat dalam pola ini.','よんぷん menyebut menit dan tidak membaca 四時[よじ].','よじかん menyebut durasi empat jam, bukan bacaan jam yang diminta.']},
- {prompt:'Jam menunjukkan 09.01 pagi. Pilih ungkapan yang tepat beserta bacaannya.',stem:'',options:['午前[ごぜん]九時[きゅうじ]一分[いちふん]','午後[ごご]九時[くじ]一分[いっぷん]','午前[ごぜん]九時[くじ]十分[じゅっぷん]','午前[ごぜん]九時[くじ]一分[いっぷん]'],answer:3,feedback:['Pukul sembilan dibaca くじ dan satu menit いっぷん; kedua bacaan di pilihan ini keliru.','Bacaannya sesuai, tetapi 午後[ごご] mengubah pagi menjadi malam.','十分[じゅっぷん] mengubah satu menit menjadi sepuluh menit.','午前[ごぜん] memberi pagi, 九時[くじ] pukul sembilan, dan 一分[いっぷん] satu menit.']}
- ]
+  "id": "G013",
+  "heading": "Menyebut waktu yang ditunjukkan jam",
+  "definition": "Kelas dimulai pukul 09.30. Saat temanmu bertanya jam sekarang, kamu melihat ponsel. Layarnya menunjukkan pukul 09.15.",
+  "meaningPage": {
+    "layout": "time-counters",
+    "example": {
+      "ja": "午前[ごぜん]九時[くじ]十五分[じゅうごふん]です。",
+      "translation": "Pukul 09.15."
+    }
+  },
+  "timeCounterPages": {
+    "formation": {
+      "heading": "Susun bagian hari, jam, dan menit",
+      "pattern": "(bagian hari, bila perlu) + (angka jam) + 時[じ] + (angka menit) + 分[ふん]",
+      "rows": [
+        {
+          "use": "Jam 4",
+          "ja": "四時[よじ]",
+          "translation": "Bacaan angka lepas 四[よん]"
+        },
+        {
+          "use": "Jam 7",
+          "ja": "七時[しちじ]",
+          "translation": "Bacaan angka lepas 七[なな]"
+        },
+        {
+          "use": "Jam 9",
+          "ja": "九時[くじ]",
+          "translation": "Bacaan angka lepas 九[きゅう]"
+        },
+        {
+          "use": "Menit 1",
+          "ja": "一分[いっぷん]",
+          "translation": "1 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 2",
+          "ja": "二分[にふん]",
+          "translation": "2 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 3",
+          "ja": "三分[さんぷん]",
+          "translation": "3 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 4",
+          "ja": "四分[よんぷん]",
+          "translation": "4 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 5",
+          "ja": "五分[ごふん]",
+          "translation": "5 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 6",
+          "ja": "六分[ろっぷん]",
+          "translation": "6 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 7",
+          "ja": "七分[ななふん]",
+          "translation": "7 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 8",
+          "ja": "八分[はっぷん]",
+          "translation": "8 menit lewat dari angka jam"
+        },
+        {
+          "use": "Menit 10",
+          "ja": "十分[じゅっぷん]",
+          "translation": "10 menit lewat dari angka jam"
+        }
+      ],
+      "note": "Jika perlu, letakkan 午前[ごぜん] untuk waktu sebelum tengah hari atau 午後[ごご] untuk waktu mulai tengah hari di depan angka jam. Bacaan 分[ふん] berubah mengikuti angkanya. Perhatikan bunyi ふん, ぷん, dan ぷん setelah っ kecil. Bacaan 八分[はちふん] dan 十分[じっぷん] juga sah."
+    },
+    "examples": {
+      "heading": "Jam pada percakapan dan jadwal",
+      "sentence": {
+        "label": "Saat waktu pagi sudah jelas",
+        "ja": "八時[はちじ]です。",
+        "translation": "Pukul delapan pagi."
+      },
+      "dialogue": {
+        "label": "Melihat jam untuk teman",
+        "turns": [
+          {
+            "ja": "A: 今[いま]、何時[なんじ]ですか？",
+            "translation": "Sekarang pukul berapa?"
+          },
+          {
+            "ja": "B: 午後[ごご]二時[にじ]六分[ろっぷん]です。",
+            "translation": "Pukul 14.06."
+          }
+        ],
+        "note": "今[いま] berarti “sekarang” dan 何時[なんじ] menanyakan waktu pada jam. Jawabannya boleh menyertakan menit. Di sini, angka 6 pada bagian menit dibaca 六分[ろっぷん]."
+      },
+      "reading": {
+        "label": "Dua waktu pada jadwal perjalanan",
+        "ja": "朝[あさ]ごはんは午前[ごぜん]七時[しちじ]半[はん]です。\nバスは午前[ごぜん]八時[はちじ]五分[ごふん]です。",
+        "translation": "Sarapan pukul 07.30.\nBusnya berangkat pukul 08.05."
+      }
+    },
+    "usage": {
+      "heading": "Putuskan detail waktunya",
+      "steps": [
+        "Sebutkan 午前[ごぜん] atau 午後[ごご] jika pendengar perlu membedakan dua waktu dengan angka jam yang sama, misalnya saat menerima jadwal.",
+        "Untuk 00, cukup sebut jamnya. Untuk 30, kamu bisa memakai 半[はん] atau 三十分[さんじゅっぷん]. Untuk menit lain, sebut angka menit dengan bacaan gabungannya."
+      ],
+      "borderlineTitle": "Setengah delapan pagi",
+      "borderline": "Keduanya berarti “pukul 07.30” atau “setengah delapan pagi”. Dalam bahasa Indonesia, “setengah delapan” menyebut jam berikutnya. Dalam bahasa Jepang, kamu menyebut pukul tujuh lalu menambahkan 30 menit."
+    },
+    "comparison": {
+      "heading": "Bunyi angka dan makna waktu",
+      "leftLabel": "Bagian jam",
+      "rightLabel": "Menit atau durasi",
+      "rows": [
+        {
+          "aspect": "Angka 7 pada pukul 07.07",
+          "left": "七時[しちじ]",
+          "right": "七分[ななふん]"
+        },
+        {
+          "aspect": "Pukul dan lama waktu",
+          "left": "四時[よじ] — pukul empat",
+          "right": "四時間[よじかん] — empat jam"
+        }
+      ],
+      "mistakesHeading": "Perbaiki bacaan sambil mempertahankan waktunya",
+      "mistakes": [
+        {
+          "label": "Perbaiki bunyi angka jam",
+          "kind": "form",
+          "context": "Penutur bermaksud menyebut pukul 04.02 pagi.",
+          "wrong": "ごぜんよんじにふんです。",
+          "right": "ごぜんよじにふんです。",
+          "reason": "Untuk pukul empat, gunakan 四時[よじ]. Bagian 二分[にふん] sudah sesuai dan waktu yang dimaksud tetap pukul 04.02."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Cocokkan angka jam, menit, dan bagian hari dengan konteks soal."
+    },
+    "summary": {
+      "heading": "Ringkasan",
+      "points": [
+        "Mulai dari bagian hari jika perlu, lalu sebut jamnya. Tambahkan menit jika perlu disampaikan.",
+        "Ingat jam dan menit sebagai gabungan bunyi. Misalnya, 四時[よじ] dan 四分[よんぷん] memakai bacaan angka 4 yang berbeda.",
+        "Pakai 午前[ごぜん] atau 午後[ごご] di depan jam saat konteks pagi/sore bisa ambigu, dan ingat 半[はん] berarti lewat 30 menit dari jam yang disebut."
+      ],
+      "production": {
+        "heading": "Balas pesan teman",
+        "prompt": "Temanmu bertanya jam sekarang. Layar ponselmu menunjukkan pukul 16.06 dalam format 24 jam. Tulis satu kalimat bahasa Jepang dengan です untuk menjawabnya. Sebutkan bagian hari, jam, dan menit."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "午前[ごぜん]九時[くじ]十五分[じゅうごふん]です。",
+          "translation": "Pukul 09.15."
+        },
+        "explanation": "Kamu menyebut waktunya supaya temanmu tahu masih ada waktu sebelum kelas. 午前[ごぜん] menandai waktu sebelum tengah hari. 九時[くじ] menyebut pukul sembilan, lalu 十五分[じゅうごふん] menambahkan lima belas menit.",
+        "conclusion": "Pukul 09.15 menunjukkan waktu sekarang. Lima belas menit sampai kelas dimulai menunjukkan lama waktu yang tersisa.",
+        "timeline": {
+          "start": {
+            "ja": "午前[ごぜん]九時[くじ]十五分[じゅうごふん]",
+            "translation": "Jam sekarang, 09.15"
+          },
+          "duration": {
+            "ja": "十五分[じゅうごふん]",
+            "translation": "Lima belas menit sampai kelas dimulai"
+          },
+          "end": {
+            "ja": "午前[ごぜん]九時[くじ]半[はん]",
+            "translation": "Kelas dimulai pukul 09.30"
+          }
+        },
+        "note": {
+          "heading": "Baca angka bersama satuannya",
+          "body": "九時[くじ] menyebut angka jam dan 十五分[じゅうごふん] menyebut angka menitnya."
+        },
+        "contrast": {
+          "heading": "Jika menitnya 00",
+          "body": "Untuk pukul tepat, cukup sebut bagian jamnya."
+        }
+      },
+      "formation": {
+        "intro": "Baca angka dan satuannya sebagai satu gabungan. Tambahkan です untuk menjawab dengan sopan.",
+        "frames": [
+          {
+            "heading": "Jam tepat",
+            "base": "(bagian hari, bila perlu) + (angka jam)",
+            "marker": "時[じ]",
+            "example": {
+              "base": "八[はち]",
+              "marker": "時[じ]"
+            },
+            "translation": "Pukul delapan pagi jika konteksnya kelas pagi"
+          },
+          {
+            "heading": "Jam dan menit",
+            "base": "(bagian hari, bila perlu) + (angka jam) + 時[じ]",
+            "marker": "(angka menit) + 分[ふん]",
+            "example": {
+              "base": "午後[ごご]四時[よじ]",
+              "marker": "二十分[にじゅっぷん]"
+            },
+            "translation": "Pukul 16.20"
+          },
+          {
+            "heading": "Lewat 30 menit",
+            "base": "(bagian hari, bila perlu) + (angka jam) + 時[じ]",
+            "marker": "半[はん]",
+            "example": {
+              "base": "午前[ごぜん]七時[しちじ]",
+              "marker": "半[はん]"
+            },
+            "translation": "Pukul 07.30"
+          }
+        ],
+        "rowsHeading": "Bacaan jam dan menit",
+        "headers": {
+          "type": "Angka",
+          "example": "Gabungan",
+          "translation": "Keterangan"
+        },
+        "noteHeading": "Dari angka di layar ke ucapan",
+        "closing": "Untuk pukul 16.20, kurangi angka jamnya dengan 12 untuk mendapatkan 4. Sebut 午後[ごご] terlebih dahulu, lalu 四時[よじ]. Tambahkan 二十分[にじゅっぷん] untuk bagian menitnya. Hasilnya 午後[ごご]四時[よじ]二十分[にじゅっぷん]です。"
+      },
+      "examples": {
+        "intro": "Perhatikan bagian waktu yang sudah diketahui dari situasi.",
+        "sentenceContext": "Kamu dan temanmu sedang membicarakan kelas pagi. Jadwalnya menunjukkan pukul 08.00. Temanmu ingin tahu jam kelasnya.",
+        "sentenceNote": "Karena kalian sudah membicarakan kelas pagi, 八時[はちじ] cukup untuk menyebut pukul 08.00. Untuk jam tepat, bagian menit bisa dihilangkan.",
+        "dialogueContext": "Seorang teman bertanya jam sekarang. Kamu melihat layar ponsel yang menunjukkan pukul 14.06.",
+        "readingContext": "Sebelum berangkat bersama, kamu membaca jadwal sarapan dan keberangkatan bus.",
+        "readingNote": "朝[あさ]ごはん berarti “sarapan”, dan バス berarti “bus”. Jadwal sarapan memakai 半[はん] untuk 30 menit lewat pukul tujuh. Di baris berikutnya, 五分[ごふん] menunjukkan bahwa bus berangkat lima menit setelah pukul delapan."
+      },
+      "usage": {
+        "intro": "Bayangkan jam digital yang ingin kamu sampaikan. Tentukan bagian harinya, lalu lihat angka menitnya.",
+        "titles": [
+          "Tentukan apakah bagian hari perlu disebut",
+          "Pilih bentuk sesuai angka menit"
+        ],
+        "examplesHeading": "Pukul 07.30 dengan dua bentuk",
+        "examples": [
+          {
+            "label": "Dengan 半[はん]",
+            "ja": "午前[ごぜん]七時[しちじ]半[はん]です。",
+            "translation": "Setengah delapan pagi."
+          },
+          {
+            "label": "Dengan menit",
+            "ja": "午前[ごぜん]七時[しちじ]三十分[さんじゅっぷん]です。",
+            "translation": "Setengah delapan pagi."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Pada pukul 07.07, bagian jam dibaca 七時[しちじ] dan bagian menit dibaca 七分[ななふん]. Satuan yang mengikuti angka 7 menentukan bacaan yang kamu pakai.\n\n分[ふん] bisa mengisi bagian menit pada jam atau menyatakan lama waktu. Dalam 八時[はちじ]五分[ごふん], 五分[ごふん] menunjukkan posisi menit pada jam. Dalam konteks lama menunggu, 五分[ごふん] berarti “lima menit”."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G013-Q4",
+            "heading": "Jadwal di lobi"
+          },
+          {
+            "questionId": "G013-Q5",
+            "heading": "Waktu pada undangan"
+          },
+          {
+            "questionId": "G013-Q6",
+            "heading": "Perbaiki cara membacanya"
+          },
+          {
+            "questionId": "G013-Q7",
+            "heading": "Baca jam digital"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "午後[ごご]三時[さんじ]半[はん]です。",
+          "translation": "Pukul 15.30."
+        },
+        "given": [
+          {
+            "ja": "です",
+            "translation": "Penutup jawaban sopan"
+          }
+        ],
+        "writingHint": "Periksa bagian hari, lalu baca jam dan menit sebagai dua gabungan.",
+        "rubric": [
+          "Apakah bagian hari, jam, dan menitnya cocok dengan angka di layar?",
+          "Jika kamu membacanya keras-keras, apakah jam dan menitnya memakai bacaan gabungan yang sesuai?"
+        ]
+      }
+    }
+  },
+  "indonesianContrast": "Keduanya berarti “pukul 07.30” atau “setengah delapan pagi”. Dalam bahasa Indonesia, “setengah delapan” menyebut jam berikutnya. Dalam bahasa Jepang, kamu menyebut pukul tujuh lalu menambahkan 30 menit.",
+  "meaning": "Kelas dimulai pukul 09.30. Saat temanmu bertanya jam sekarang, kamu melihat ponsel. Layarnya menunjukkan pukul 09.15. 午前[ごぜん]九時[くじ]十五分[じゅうごふん]です。 Pukul 09.15. Kamu menyebut waktunya supaya temanmu tahu masih ada waktu sebelum kelas. 午前[ごぜん] menandai waktu sebelum tengah hari. 九時[くじ] menyebut pukul sembilan, lalu 十五分[じゅうごふん] menambahkan lima belas menit.",
+  "visual": {
+    "kind": "timeline",
+    "caption": "Dari waktu yang ditunjukkan jam hingga kelas dimulai.",
+    "items": [
+      {
+        "label": "Waktu sekarang",
+        "form": "午前[ごぜん]九時[くじ]十五分[じゅうごふん]",
+        "description": "Jam menunjukkan pukul 09.15."
+      },
+      {
+        "label": "Sisa waktu",
+        "form": "十五分[じゅうごふん]",
+        "description": "Ada lima belas menit sebelum kelas dimulai."
+      },
+      {
+        "label": "Waktu kelas",
+        "form": "午前[ごぜん]九時[くじ]半[はん]",
+        "description": "Kelas dimulai pukul 09.30."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Sebutkan 午前[ごぜん] atau 午後[ごご] jika pendengar perlu membedakan dua waktu dengan angka jam yang sama, misalnya saat menerima jadwal.",
+      "Untuk 00, cukup sebut jamnya. Untuk 30, kamu bisa memakai 半[はん] atau 三十分[さんじゅっぷん]. Untuk menit lain, sebut angka menit dengan bacaan gabungannya."
+    ],
+    "borderline": {
+      "situation": "Jadwal pagi mencantumkan pukul 07.30.",
+      "choice": "午前[ごぜん]七時[しちじ]半[はん]です。\n午前[ごぜん]七時[しちじ]三十分[さんじゅっぷん]です。",
+      "reason": "Keduanya berarti “pukul 07.30” atau “setengah delapan pagi”. Dalam bahasa Indonesia, “setengah delapan” menyebut jam berikutnya. Dalam bahasa Jepang, kamu menyebut pukul tujuh lalu menambahkan 30 menit."
+    }
+  },
+  "comparison": {
+    "title": "Bunyi angka dan makna waktu",
+    "leftLabel": "Bagian jam",
+    "rightLabel": "Menit atau durasi",
+    "rows": [
+      {
+        "aspect": "Angka 7 pada pukul 07.07",
+        "left": "七時[しちじ]",
+        "right": "七分[ななふん]"
+      },
+      {
+        "aspect": "Pukul dan lama waktu",
+        "left": "四時[よじ] — pukul empat",
+        "right": "四時間[よじかん] — empat jam"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu dan temanmu sedang membicarakan kelas pagi. Jadwalnya menunjukkan pukul 08.00. Temanmu ingin tahu jam kelasnya.",
+      "ja": "八時[はちじ]です。",
+      "translation": "Pukul delapan pagi.",
+      "note": "Karena kalian sudah membicarakan kelas pagi, 八時[はちじ] cukup untuk menyebut pukul 08.00. Untuk jam tepat, bagian menit bisa dihilangkan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Seorang teman bertanya jam sekarang. Kamu melihat layar ponsel yang menunjukkan pukul 14.06.",
+      "ja": "A: 今[いま]、何時[なんじ]ですか？\nB: 午後[ごご]二時[にじ]六分[ろっぷん]です。",
+      "translation": "A: Sekarang pukul berapa?\nB: Pukul 14.06.",
+      "note": "今[いま] berarti “sekarang” dan 何時[なんじ] menanyakan waktu pada jam. Jawabannya boleh menyertakan menit. Di sini, angka 6 pada bagian menit dibaca 六分[ろっぷん]."
+    },
+    {
+      "kind": "reading",
+      "context": "Sebelum berangkat bersama, kamu membaca jadwal sarapan dan keberangkatan bus.",
+      "ja": "朝[あさ]ごはんは午前[ごぜん]七時[しちじ]半[はん]です。\nバスは午前[ごぜん]八時[はちじ]五分[ごふん]です。",
+      "translation": "Sarapan pukul 07.30.\nBusnya berangkat pukul 08.05.",
+      "note": "朝[あさ]ごはん berarti “sarapan”, dan バス berarti “bus”. Jadwal sarapan memakai 半[はん] untuk 30 menit lewat pukul tujuh. Di baris berikutnya, 五分[ごふん] menunjukkan bahwa bus berangkat lima menit setelah pukul delapan."
+    }
+  ],
+  "production": {
+    "prompt": "Temanmu bertanya jam sekarang. Layar ponselmu menunjukkan pukul 16.06 dalam format 24 jam. Tulis satu kalimat bahasa Jepang dengan です untuk menjawabnya. Sebutkan bagian hari, jam, dan menit.",
+    "given": [
+      "です — penutup jawaban sopan"
+    ],
+    "rubric": [
+      "Apakah bagian hari, jam, dan menitnya cocok dengan angka di layar?",
+      "Jika kamu membacanya keras-keras, apakah jam dan menitnya memakai bacaan gabungan yang sesuai?"
+    ],
+    "sample": "午後[ごご]四時[よじ]六分[ろっぷん]です。",
+    "translation": "Pukul 16.06.",
+    "note": "Periksa jawabanmu sendiri setelah menulis."
+  },
+  "questions": [
+    {
+      "prompt": "Kamu membacakan jadwal pembukaan pameran kepada teman. Di papan tertulis pukul 11.00 dalam format 24 jam. Pilih ucapan yang menyampaikan jam pembukaan.",
+      "stem": "",
+      "options": [
+        "午前[ごぜん]十時[じゅうじ]です。",
+        "午前[ごぜん]十一時[じゅういちじ]です。",
+        "午後[ごご]十一時[じゅういちじ]です。",
+        "午前[ごぜん]十一時[じゅういちじ]五分[ごふん]です。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "十時[じゅうじ] menyebut pukul sepuluh. Dengan 午前[ごぜん], waktunya pukul 10.00.",
+        "十一時[じゅういちじ] menyebut pukul sebelas. 午前[ごぜん] menetapkan bagian hari, dan pukul tepat cukup diucapkan tanpa menit.",
+        "午後[ごご] bersama 十一時[じゅういちじ] menyebut pukul 23.00.",
+        "五分[ごふん] menambahkan lima menit. Waktunya menjadi pukul 11.05."
+      ]
+    },
+    {
+      "prompt": "Baca keterangan waktunya. Pilih jam digital dalam format 24 jam yang sesuai dengan undangan.",
+      "stem": "午後[ごご]六時[ろくじ]半[はん]です。",
+      "options": [
+        "06.30",
+        "17.30",
+        "18.00",
+        "18.30"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Ini pukul enam lewat tiga puluh menit pagi. Undangan memakai 午後[ごご].",
+        "Ini pukul lima lewat tiga puluh menit sore. 六時[ろくじ] menyebut pukul enam.",
+        "Bagian jamnya sudah cocok, tetapi 半[はん] menambahkan 30 menit.",
+        "午後[ごご]六時[ろくじ] berarti pukul 18.00. 半[はん] menambahkan 30 menit, sehingga waktunya pukul 18.30."
+      ]
+    },
+    {
+      "prompt": "Penutur ingin menyampaikan pukul 09.03 pagi. Pilih bacaan yang memperbaiki ucapannya dan mempertahankan waktu yang sama.",
+      "stem": "Bacaan awal yang keliru — ごぜんきゅうじさんふんです。",
+      "options": [
+        "ごぜんくじさんぷんです。",
+        "ごぜんきゅうじさんぷんです。",
+        "ごぜんくじさんふんです。",
+        "ごぜんくじごふんです。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "九時[くじ] dibaca くじ dan 三分[さんぷん] dibaca さんぷん. Ucapan ini tetap menyebut pukul 09.03 pagi.",
+        "さんぷん sudah tepat untuk menit ke-3. Untuk pukul sembilan, bacaan acuannya くじ.",
+        "くじ sudah tepat untuk pukul sembilan. Untuk menit ke-3, gabungannya dibaca さんぷん.",
+        "Kedua bacaan angka ini sah. ごふん berarti lima menit, sehingga ucapan ini menyebut pukul 09.05."
+      ]
+    },
+    {
+      "prompt": "Layar menunjukkan pukul 17.04 dalam format 24 jam. Pilih ungkapan bahasa Jepang yang menyebut waktu itu dengan bacaan yang tepat.",
+      "stem": "",
+      "options": [
+        "午前[ごぜん]五時[ごじ]四分[よんぷん]です。",
+        "午後[ごご]五時[ごじ]七分[ななふん]です。",
+        "午後[ごご]五時[ごじ]四分[よんぷん]です。",
+        "午後[ごご]四時[よじ]四分[よんぷん]です。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "午前[ごぜん] berarti sebelum tengah hari. Ungkapan ini menyebut pukul 05.04.",
+        "七分[ななふん] menunjukkan menit ke-7. Ungkapan ini menyebut pukul 17.07.",
+        "午後[ごご]五時[ごじ] menunjukkan pukul 17.00. Empat menit ditambahkan dengan 四分[よんぷん], sehingga waktunya pukul 17.04.",
+        "午後[ごご]四時[よじ] menunjukkan pukul 16.00. Dengan empat menit tambahan, waktunya menjadi pukul 16.04."
+      ]
+    }
+  ],
+  "summary": [
+    "Mulai dari bagian hari jika perlu, lalu sebut jamnya. Tambahkan menit jika perlu disampaikan.",
+    "Ingat jam dan menit sebagai gabungan bunyi. Misalnya, 四時[よじ] dan 四分[よんぷん] memakai bacaan angka 4 yang berbeda."
+  ]
 };

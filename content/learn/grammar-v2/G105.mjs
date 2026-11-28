@@ -1,10 +1,459 @@
 export default {
- id:'G105',heading:'Benda yang ingin diperoleh',definition:'Nがほしいです menyatakan ingin memiliki atau memperoleh sesuatu yang disebut dengan kata benda.',indonesianContrast:'“Ingin sepeda” dan “ingin membeli sepeda” berbeda fokus. ほしい menilai benda; たい menempel pada kata kerja tindakan.',
- meaning:'自転車[じてんしゃ]がほしいです menyatakan keinginan memiliki sepeda. Sepeda ditandai が dalam pola dasar ini. Kalimat tidak menentukan apakah sepeda akan dibeli, dipinjamkan, atau diberikan sebagai hadiah.\n\nYang diinginkan tidak harus benda fisik: 時間[じかん]がほしいです dapat menyatakan ingin waktu tambahan. Seperti ungkapan keinginan tindakan, pernyataan dasar ini terutama menyebut keinginan pembicara sendiri.',
- visual:{kind:'focus',caption:'Yang dipusatkan ialah hal yang diinginkan.',items:[{label:'Hal yang diinginkan',form:'自転車[じてんしゃ]が',description:'Sepeda sebagai sasaran keinginan.'},{label:'Keinginan memiliki',form:'ほしいです。',description:'Tidak menentukan cara mendapatkannya.'}]},
- decisions:{steps:['Tentukan apakah keinginanmu menyasar benda atau tindakan.','Jika benda, sebutkan kata bendanya lalu が.','Tambahkan ほしいです; jangan menganggapnya sebagai bukti sudah memiliki.'],borderline:{situation:'Kamu membutuhkan sepeda, tetapi berharap menerimanya sebagai hadiah dan tidak berencana membeli sendiri.',choice:'自転車[じてんしゃ]がほしいです。',reason:'Ini menyatakan benda yang diinginkan tanpa menetapkan tindakan membeli. 買[か]いたいです gramatikal, tetapi menambahkan keinginan melakukan pembelian.'}},
- comparison:{title:'Benda dan cara mendapatkannya',leftLabel:'本[ほん]がほしいです。',rightLabel:'本[ほん]を買[か]いたいです。',rows:[{aspect:'Fokus',left:'Ingin buku.',right:'Ingin melakukan pembelian buku.'},{aspect:'Partikel dasar',left:'Benda diikuti が.',right:'Objek pembelian dapat memakai を.'}]},
- examples:[{kind:'sentence',context:'Kamu menyebut kebutuhan untuk mengganti tas yang rusak.',ja:'新[あたら]しいかばんがほしいです。',translation:'Saya ingin tas baru.',note:'Kalimat belum mengonfirmasi pembelian atau kepemilikan.'},{kind:'dialogue',context:'Keluarga menanyakan hadiah ulang tahun yang kamu inginkan.',ja:'A：何[なに]がほしいですか。\nB：時計[とけい]がほしいです。',translation:'A: Ingin apa?\nB: Saya ingin jam.',note:'何[なに] diganti dengan nama benda yang diinginkan.'},{kind:'reading',context:'Kamu mencatat kebutuhan saat mengerjakan tugas dengan tenggat dekat.',ja:'今[いま]、時間[じかん]がほしいです。レポートはまだ終[お]わっていません。',translation:'Sekarang saya ingin waktu tambahan. Laporannya belum selesai.',note:'時間[じかん] menunjukkan bahwa ほしい juga dapat menilai kebutuhan yang bukan barang fisik.'}],
- production:{prompt:'Sebutkan dua hal yang kamu inginkan untuk belajar: kamus dan waktu tambahan.',given:['辞書[じしょ]','時間[じかん]'],rubric:['Kedua kata benda diikuti がほしいです.','Kalimat tidak menyatakan barang itu sudah dimiliki.'],sample:'辞書[じしょ]がほしいです。時間[じかん]もほしいです。',translation:'Saya ingin kamus. Saya juga ingin waktu tambahan.',note:'も pada kalimat kedua boleh menggantikan が untuk menambah hal lain yang diinginkan.'},
- questions:[{prompt:'Keluarga menawarkan hadiah. Kamu ingin sepeda, tanpa menyatakan cara mendapatkannya. Pilih jawabannya.',stem:'',options:['自転車[じてんしゃ]がほしいです。','自転車[じてんしゃ]を買[か]いました。','自転車[じてんしゃ]があります。','自転車[じてんしゃ]に乗[の]っています。'],answer:0,feedback:['Tepat. Ini menyebut sepeda sebagai benda yang diinginkan.','Ini menyatakan sudah membeli sepeda, bukan menginginkannya.','Ini menyatakan keberadaan atau kepemilikan sepeda.','Ini menyatakan sedang mengendarai atau kegiatan berkelanjutan, bukan keinginan memperoleh.']},{prompt:'Apa yang belum diketahui dari kalimat ini?',stem:'パソコンがほしいです。',options:['Benda yang diinginkan ialah komputer.','Cara pembicara akan memperoleh komputer.','Pembicara menginginkan sesuatu.','Keinginan itu menyasar komputer.'],answer:1,feedback:['Benda yang diinginkan justru disebut jelas.','Tepat. Keinginan memiliki tidak menentukan cara mendapatkannya.','ほしいです secara langsung menyatakan keinginan.','パソコン menamai sasaran keinginan, sehingga informasi itu diketahui.']},{prompt:'Perbaiki partikel dalam pola dasar keinginan benda.',stem:'辞書[じしょ]をほしいです。',options:['辞書[じしょ]にほしいです。','辞書[じしょ]でほしいです。','辞書[じしょ]がほしいです。','辞書[じしょ]を買[か]いました。'],answer:2,feedback:['に tidak menandai benda yang diinginkan pada pola dasar ini.','で tidak menandai benda yang diinginkan pada pola dasar ini.','Tepat. Gunakan が sebelum ほしいです.','Ini gramatikal, tetapi menyatakan pembelian lampau dan mengubah maksud.']},{prompt:'Lengkapi pertanyaan hadiah yang diinginkan.',stem:'誕生日[たんじょうび]に何[なに]＿＿ほしいですか。',options:['を','で','に','が'],answer:3,feedback:['を tidak digunakan sebagai penanda dasar objek ほしい di sini.','で dapat menyatakan sarana atau tempat, bukan sasaran keinginan ini.','に setelah 何[なに] tidak membentuk pertanyaan benda yang diinginkan.','Tepat. 何[なに]がほしいですか menanyakan benda yang diinginkan.']}]
+  "id": "G105",
+  "heading": "Menyebut barang yang diinginkan dengan がほしいです",
+  "definition": "Gunakan N + が + ほしいです untuk menyatakan bahwa kamu ingin punya atau mendapatkan sesuatu. N dapat berupa nomina atau frasa nomina.",
+  "indonesianContrast": "Bahasa Indonesia lazim mengatakan “Saya ingin punya kamera”. Pada カメラがほしいです。, frasa カメラが muncul sebelum predikat ほしいです. Siapa yang ingin punya kamera dipahami dari konteks.",
+  "meaning": "Ani menyebut kamera sebagai barang yang ia inginkan. が menandai kamera, dan ほしいです menyatakan keinginan itu secara sopan. Dari giliran bicara dan daftar yang ditunjuk, Rin tahu bahwa Ani sedang membicarakan keinginannya sendiri.\n\nUcapannya menyampaikan barang yang diinginkan. Bagaimana kamera itu akan didapatkan masih terbuka. Membeli, meminjam, atau menerima kamera dari orang lain adalah kemungkinan yang dapat dijelaskan kemudian.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Baca ucapan Ani dari barang yang diinginkan sampai predikat.",
+    "items": [
+      {
+        "label": "Barang yang diinginkan",
+        "form": "カメラが",
+        "description": "が muncul setelah カメラ dan menandainya sebagai barang yang diinginkan Ani."
+      },
+      {
+        "label": "Keinginan dalam ragam sopan",
+        "form": "ほしいです。",
+        "description": "です mengikuti kata sifat い ほしい untuk membentuk predikat afirmatif sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Perhatikan siapa yang sedang berbicara atau ditanya. Ani boleh langsung menyebut kamera karena Rin sudah tahu siapa yang menginginkannya. Saat perlu memperjelas topik, Ani dapat memakai 私[わたし]は.",
+      "Sebut barang yang diinginkan, lalu tambahkan が setelah nama atau seluruh frasa barang itu. Dengan begitu, lawan bicara tahu keinginanmu merujuk pada barang yang mana.",
+      "Tentukan apa yang ingin kamu sampaikan. Pakai ほしいです untuk menyebut keinginanmu. Di kasir, jika tujuanmu meminta penjual memberikan barang tertentu, pola 〜をください bisa menyampaikan permintaan itu secara langsung."
+    ],
+    "borderline": {
+      "situation": "Ani berkata カメラがほしいです。 saat membicarakan daftar liburannya. Rin ingin tahu apakah Ani berencana membeli kamera.",
+      "choice": "Dari ucapan itu, Rin bisa tahu bahwa Ani ingin punya kamera. Jika cara mendapatkannya penting, Rin perlu menanyakannya.",
+      "reason": "Keinginan terhadap barang dan rencana untuk mendapatkannya adalah dua informasi berbeda. Rencana membeli baru dapat diketahui dari informasi tambahan."
+    }
+  },
+  "comparison": {
+    "title": "Ingin punya kamera atau ingin membelinya",
+    "leftLabel": "Keinginan terhadap barang",
+    "rightLabel": "Keinginan melakukan tindakan",
+    "rows": [
+      {
+        "aspect": "Ucapan Ani",
+        "left": "カメラがほしいです。",
+        "right": "カメラを買[か]いたいです。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Saya ingin punya kamera.",
+        "right": "Saya ingin membeli kamera."
+      },
+      {
+        "aspect": "Apa yang disampaikan?",
+        "left": "Ani ingin punya kamera. Cara mendapatkannya masih terbuka.",
+        "right": "Ani ingin melakukan tindakan membeli kamera."
+      },
+      {
+        "aspect": "Peran partikel",
+        "left": "が menandai kamera sebagai barang yang diinginkan.",
+        "right": "を menandai kamera sebagai objek dari tindakan 買[か]う dalam kalimat ini."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Mei dan Nao membicarakan barang untuk perjalanan. Setelah mendengar pilihan Nao, Mei menyebut barang yang ia inginkan untuk dirinya sendiri.",
+      "ja": "私[わたし]は青[あお]いかばんがほしいです。",
+      "translation": "Saya ingin punya tas biru.",
+      "note": "私[わたし]は menetapkan Mei sebagai topik pada gilirannya. が muncul setelah seluruh 青[あお]いかばん, yaitu tas dengan warna yang diinginkan Mei."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Hana (A) membantu Ken (B) memilih hadiah. Ken menunjuk salah satu buku di meja.",
+      "ja": "A: 何[なに]がほしいですか。\nB: この本[ほん]がほしいです。",
+      "translation": "A: Kamu ingin apa?\nB: Saya ingin punya buku ini.",
+      "note": "Pertanyaan Hana ditujukan kepada Ken. この本[ほん] pada jawaban Ken menunjuk buku tertentu yang sedang ia tunjuk."
+    },
+    {
+      "kind": "reading",
+      "context": "Dalam catatan pribadinya, Yui menuliskan satu keinginan dan menjelaskan kondisi barang yang sudah ia punya.",
+      "ja": "新[あたら]しい靴[くつ]がほしいです。今[いま]の靴[くつ]は小[ちい]さいです。",
+      "translation": "Saya ingin punya sepatu baru. Sepatu saya yang sekarang kekecilan.",
+      "note": "Kalimat pertama menyebut sepatu baru yang Yui inginkan. Kalimat kedua menjelaskan mengapa Yui ingin sepatu baru. Isi catatan merujuk pada Yui karena ia menulis tentang kebutuhannya sendiri."
+    }
+  ],
+  "production": {
+    "prompt": "Seorang teman menanyakan barang yang kamu inginkan untuk kamar. Kamu ingin punya jam baru. Tulis satu kalimat sopan yang menjawab pertanyaan temanmu.",
+    "given": [
+      "新[あたら]しい — baru",
+      "時計[とけい] — jam"
+    ],
+    "rubric": [
+      "Kalimat menyebut jam baru sebagai barang yang diinginkan.",
+      "が muncul setelah seluruh frasa yang menyebut jam baru.",
+      "Kalimat berakhir dengan ほしいです。",
+      "Temanmu dapat memahami bahwa kamu sedang menyampaikan keinginanmu sendiri. Jika perlu, sebutkan topiknya.",
+      "Kana diterima untuk kanji yang belum kamu pelajari."
+    ],
+    "sample": "新[あたら]しい時計[とけい]がほしいです。",
+    "translation": "Saya ingin punya jam baru.",
+    "note": "新[あたら]しい時計[とけい] menyebut barang beserta cirinya. が menandai seluruh frasa itu. Karena temanmu bertanya langsung kepadamu, “saya” sudah dipahami dari giliran bicara."
+  },
+  "questions": [
+    {
+      "prompt": "Nao dan Mei sedang membicarakan barang untuk musim hujan. Nao ingin punya payung. Ia hanya ingin menyebut barang yang diinginkan. Pilih ucapan Nao.",
+      "stem": "",
+      "options": [
+        "傘[かさ]を買[か]いたいです。",
+        "傘[かさ]がほしいです。",
+        "かばんがほしいです。",
+        "傘[かさ]をください。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "買[か]いたいです menyebut keinginan untuk membeli. Nao hanya ingin memberi tahu Mei barang yang ia inginkan.",
+        "Tepat. 傘[かさ]が menandai payung sebagai barang yang Nao ingin punya.",
+        "Pola ほしいです sudah tepat. かばん berarti tas, sedangkan Nao ingin punya payung.",
+        "〜をください meminta lawan bicara menyerahkan barang. Di sini, Nao sedang berbagi keinginannya dengan Mei."
+      ]
+    },
+    {
+      "prompt": "Ken menunjukkan daftar barang yang ia inginkan dan berkata seperti di bawah. Informasi apa yang bisa dipahami dari ucapannya saja?",
+      "stem": "自転車[じてんしゃ]がほしいです。",
+      "options": [
+        "Ken ingin membeli sepeda.",
+        "Ken ingin meminjam sepeda.",
+        "Ken ingin punya sepeda. Cara mendapatkannya belum disebut.",
+        "Ken sudah punya sepeda dan ingin menjualnya."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat Ken tidak menyebut tindakan membeli. Untuk menyatakan keinginan itu, ia bisa memakai 買[か]いたいです.",
+        "Meminjam mungkin menjadi salah satu cara untuk menggunakan sepeda. Ucapan Ken belum menyebut cara apa pun.",
+        "Tepat. 自転車[じてんしゃ]が menyebut sepeda sebagai barang yang diinginkan, dan ほしいです menyatakan keinginan itu.",
+        "Ucapan Ken menyatakan keinginan punya sepeda. Ucapan itu tidak memberi informasi tentang sepeda yang sudah ia miliki atau niat untuk menjualnya."
+      ]
+    },
+    {
+      "prompt": "Sora menunjuk satu tas pada katalog dan ingin menyatakan bahwa ia ingin punya tas itu. Perbaiki partikel di kalimat berikut dengan mempertahankan barang dan maksud Sora.",
+      "stem": "このかばんをほしいです。",
+      "options": [
+        "このかばんをほしいです。",
+        "このかばんにほしいです。",
+        "このかばんを買[か]いたいです。",
+        "このかばんがほしいです。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Kalimat ini masih memakai を. Dalam pola dasar yang sedang dilatih, letakkan が setelah このかばん.",
+        "に tidak menandai barang yang diinginkan pada pola dasar ini. Gunakan が setelah nama tas yang dimaksud.",
+        "Kalimat ini wajar untuk menyatakan keinginan membeli tas. Tugas meminta pernyataan ingin punya tas itu.",
+        "Tepat. が muncul setelah seluruh このかばん dan ほしいです menyatakan keinginan punya tas itu."
+      ]
+    },
+    {
+      "prompt": "Mio (A) ingin memberi satu hadiah kepada Yui (B) dan bertanya langsung kepadanya. Baca jawaban Yui. Barang apa yang Yui inginkan sebagai hadiah?",
+      "stem": "A: 何[なに]がほしいですか。\nB: 辞書[じしょ]がほしいです。",
+      "options": [
+        "Kamus.",
+        "Kamera.",
+        "Buku tulis.",
+        "Jam tangan."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 辞書[じしょ]が menyebut kamus sebagai barang yang Yui inginkan.",
+        "Kamera disebut カメラ. Yui mengisi slot barang dengan 辞書[じしょ].",
+        "Buku tulis bisa disebut ノート. Yui menyebut 辞書[じしょ], yaitu kamus.",
+        "Jam tangan adalah barang yang berbeda. 辞書[じしょ] menyebut kamus sebagai pilihan Yui."
+      ]
+    }
+  ],
+  "goal": "Menyatakan keinginan punya barang dan menanyakan barang yang diinginkan lawan bicara dengan pola ほしいです.",
+  "situation": "Menjelang liburan, Ani membuat daftar barang yang ia inginkan. Saat menunjukkan daftar itu kepada Rin, Ani menunjuk satu baris dan menyebut barang yang ingin ia punya.",
+  "formationPattern": "N + が + ほしいです",
+  "formation": {
+    "steps": [
+      {
+        "from": "カメラ",
+        "to": "カメラがほしいです。",
+        "note": "Letakkan が setelah nama barang, lalu tambahkan ほしいです."
+      }
+    ],
+    "rows": [
+      {
+        "base": "本[ほん]",
+        "formed": "本[ほん]がほしいです。",
+        "note": "本[ほん] adalah barang yang diinginkan."
+      },
+      {
+        "base": "青[あお]いかばん",
+        "formed": "青[あお]いかばんがほしいです。",
+        "note": "Letakkan が setelah seluruh frasa 青[あお]いかばん."
+      }
+    ],
+    "note": "Pada pertanyaan Rin, 何[なに] menempati slot barang. か di akhir menjadikannya pertanyaan. Saat menjawab, Ani mengisi slot itu dengan カメラ dan menghilangkan か karena ia sedang menyatakan keinginannya."
+  },
+  "mistakes": [
+    {
+      "wrong": "カメラをほしいです。",
+      "right": "カメラがほしいです。",
+      "reason": "Dalam pola dasar pelajaran ini, が menandai barang yang diinginkan. Pertahankan カメラ dan ほしいです, lalu gunakan が setelah カメラ.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Gunakan N + が + ほしいです untuk menyebut barang yang ingin kamu punya atau dapatkan.",
+    "Letakkan が setelah seluruh frasa barang. Tambahkan です langsung setelah kata sifat い ほしい.",
+    "Sebut topik jika orang yang menginginkan belum jelas. Jika ingin menyampaikan tindakan tertentu, gunakan bentuk たい dengan verba yang menyatakan tindakan itu."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "カメラがほしいです。",
+      "translation": "Saya ingin punya kamera."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Susun kalimat keinginan",
+      "pattern": "N + が + ほしいです",
+      "rows": [
+        {
+          "use": "Barang untuk liburan",
+          "ja": "カメラがほしいです。",
+          "translation": "Saya ingin punya kamera."
+        },
+        {
+          "use": "Buku untuk dibaca",
+          "ja": "本[ほん]がほしいです。",
+          "translation": "Saya ingin punya buku."
+        },
+        {
+          "use": "Barang dengan ciri tertentu",
+          "ja": "青[あお]いかばんがほしいです。",
+          "translation": "Saya ingin punya tas biru."
+        }
+      ],
+      "note": "Pada pertanyaan Rin, 何[なに] menempati slot barang. か di akhir menjadikannya pertanyaan. Saat menjawab, Ani mengisi slot itu dengan カメラ dan menghilangkan か karena ia sedang menyatakan keinginannya."
+    },
+    "examples": {
+      "heading": "Keinginan dalam tiga situasi",
+      "sentence": {
+        "label": "Mei menyebut pilihannya",
+        "ja": "私[わたし]は青[あお]いかばんがほしいです。",
+        "translation": "Saya ingin punya tas biru."
+      },
+      "dialogue": {
+        "label": "Memilih hadiah untuk Ken",
+        "turns": [
+          {
+            "ja": "A: 何[なに]がほしいですか。",
+            "translation": "A: Kamu ingin apa?"
+          },
+          {
+            "ja": "B: この本[ほん]がほしいです。",
+            "translation": "B: Saya ingin punya buku ini."
+          }
+        ],
+        "note": "Pertanyaan Hana ditujukan kepada Ken. この本[ほん] pada jawaban Ken menunjuk buku tertentu yang sedang ia tunjuk."
+      },
+      "reading": {
+        "label": "Catatan Yui tentang sepatu",
+        "ja": "新[あたら]しい靴[くつ]がほしいです。今[いま]の靴[くつ]は小[ちい]さいです。",
+        "translation": "Saya ingin punya sepatu baru. Sepatu saya yang sekarang kekecilan."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan maksud ucapanmu",
+      "steps": [
+        "Perhatikan siapa yang sedang berbicara atau ditanya. Ani boleh langsung menyebut kamera karena Rin sudah tahu siapa yang menginginkannya. Saat perlu memperjelas topik, Ani dapat memakai 私[わたし]は.",
+        "Sebut barang yang diinginkan, lalu tambahkan が setelah nama atau seluruh frasa barang itu. Dengan begitu, lawan bicara tahu keinginanmu merujuk pada barang yang mana.",
+        "Tentukan apa yang ingin kamu sampaikan. Pakai ほしいです untuk menyebut keinginanmu. Di kasir, jika tujuanmu meminta penjual memberikan barang tertentu, pola 〜をください bisa menyampaikan permintaan itu secara langsung."
+      ],
+      "borderlineTitle": "Ingin punya kamera, bagaimana mendapatkannya?",
+      "borderline": "Ani berkata カメラがほしいです。 saat membicarakan daftar liburannya. Rin ingin tahu apakah Ani berencana membeli kamera. Dari ucapan itu, Rin bisa tahu bahwa Ani ingin punya kamera. Jika cara mendapatkannya penting, Rin perlu menanyakannya. Keinginan terhadap barang dan rencana untuk mendapatkannya adalah dua informasi berbeda. Rencana membeli baru dapat diketahui dari informasi tambahan."
+    },
+    "comparison": {
+      "heading": "Ingin punya kamera atau ingin membelinya",
+      "leftLabel": "Keinginan terhadap barang",
+      "rightLabel": "Keinginan melakukan tindakan",
+      "rows": [
+        {
+          "aspect": "Ucapan Ani",
+          "left": "カメラがほしいです。",
+          "right": "カメラを買[か]いたいです。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Saya ingin punya kamera.",
+          "right": "Saya ingin membeli kamera."
+        },
+        {
+          "aspect": "Apa yang disampaikan?",
+          "left": "Ani ingin punya kamera. Cara mendapatkannya masih terbuka.",
+          "right": "Ani ingin melakukan tindakan membeli kamera."
+        },
+        {
+          "aspect": "Peran partikel",
+          "left": "が menandai kamera sebagai barang yang diinginkan.",
+          "right": "を menandai kamera sebagai objek dari tindakan 買[か]う dalam kalimat ini."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan kalimat dengan maksudmu",
+      "mistakes": [
+        {
+          "wrong": "カメラをほしいです。",
+          "right": "カメラがほしいです。",
+          "reason": "Dalam pola dasar pelajaran ini, が menandai barang yang diinginkan. Pertahankan カメラ dan ほしいです, lalu gunakan が setelah カメラ.",
+          "label": "Tandai barang yang diinginkan",
+          "kind": "form"
+        },
+        {
+          "wrong": "カメラがほしいです。",
+          "right": "このカメラをください。",
+          "reason": "Kalimat pertama wajar untuk menyatakan keinginan. Penjual juga bisa memahami maksudnya dari konteks. Ketika Ani sudah menunjuk kamera tertentu dan ingin meminta penjual menyerahkannya, このカメラをください。 berarti “Tolong berikan kamera ini.”",
+          "label": "Saat Ani sudah memilih kamera di toko",
+          "context": "Ani menunjuk satu kamera di etalase dan ingin meminta penjual menyerahkan kamera itu.",
+          "kind": "alternative"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Perhatikan siapa yang menginginkan barang dan apakah kalimat menyebut barang, tindakan, atau permintaan kepada lawan bicara."
+    },
+    "summary": {
+      "heading": "Sebut barang yang kamu inginkan",
+      "points": [
+        "Gunakan N + が + ほしいです untuk menyebut barang yang ingin kamu punya atau dapatkan.",
+        "Letakkan が setelah seluruh frasa barang. Tambahkan です langsung setelah kata sifat い ほしい.",
+        "Sebut topik jika orang yang menginginkan belum jelas. Jika ingin menyampaikan tindakan tertentu, gunakan bentuk たい dengan verba yang menyatakan tindakan itu."
+      ],
+      "production": {
+        "heading": "Jawab pertanyaan temanmu",
+        "prompt": "Seorang teman menanyakan barang yang kamu inginkan untuk kamar. Kamu ingin punya jam baru. Tulis satu kalimat sopan yang menjawab pertanyaan temanmu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**カメラが** menunjukkan barang yang diinginkan. **ほしいです** menyatakan keinginan itu secara sopan.",
+        "conclusion": "Rin tahu bahwa “saya” merujuk pada Ani karena Ani sendiri yang sedang menjelaskan daftar keinginannya.",
+        "note": {
+          "heading": "Barangnya sudah jelas",
+          "body": "Ucapan Ani menyebut kamera. Apakah ia akan membeli, meminjam, atau menerimanya sebagai hadiah baru bisa diketahui dari percakapan selanjutnya."
+        }
+      },
+      "formation": {
+        "intro": "N dapat berupa nama barang atau frasa yang menjelaskan barang itu. Pada dialog, Rin membantu memilih hadiah dan bertanya langsung kepada Ani.",
+        "parts": [
+          {
+            "form": "N + が",
+            "label": "Barang yang diinginkan"
+          },
+          {
+            "form": "ほしいです",
+            "label": "Predikat sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "カメラが",
+            "ほしいです。"
+          ],
+          "translation": "Saya ingin punya kamera."
+        },
+        "rowsHeading": "Isi slot N dengan barang yang diinginkan",
+        "typeNote": "Letakkan が setelah seluruh nomina atau frasa nomina yang menyebut barang. ほしい termasuk kata sifat い. Pertahankan い, lalu tambahkan です langsung setelahnya untuk membentuk ほしいです.",
+        "questionHeading": "Rin membantu memilih hadiah",
+        "turns": [
+          {
+            "label": "Rin",
+            "ja": "A: 何[なに]がほしいですか。",
+            "translation": "A: Kamu ingin apa?"
+          },
+          {
+            "label": "Ani",
+            "ja": "B: カメラがほしいです。",
+            "translation": "B: Saya ingin punya kamera."
+          }
+        ],
+        "noteHeading": "Dari pertanyaan ke jawaban"
+      },
+      "examples": {
+        "intro": "Perhatikan siapa yang sedang dibicarakan dan barang apa yang diinginkan.",
+        "sentenceContext": "Mei dan Nao membicarakan barang untuk perjalanan. Setelah mendengar pilihan Nao, Mei menyebut barang yang ia inginkan untuk dirinya sendiri.",
+        "dialogueContext": "Hana (A) membantu Ken (B) memilih hadiah. Ken menunjuk salah satu buku di meja.",
+        "readingContext": "Dalam catatan pribadinya, Yui menuliskan satu keinginan dan menjelaskan kondisi barang yang sudah ia punya.",
+        "sentenceNote": "私[わたし]は menetapkan Mei sebagai topik pada gilirannya. が muncul setelah seluruh 青[あお]いかばん, yaitu tas dengan warna yang diinginkan Mei.",
+        "readingNote": "Kalimat pertama menyebut sepatu baru yang Yui inginkan. Kalimat kedua menjelaskan mengapa Yui ingin sepatu baru. Isi catatan merujuk pada Yui karena ia menulis tentang kebutuhannya sendiri."
+      },
+      "usage": {
+        "intro": "Mulai dari situasi percakapan. Tentukan informasi yang dibutuhkan lawan bicara.",
+        "titles": [
+          "Tentukan siapa yang menginginkan",
+          "Tandai barang yang diinginkan",
+          "Sesuaikan ucapan dengan tujuan"
+        ],
+        "examplesHeading": "Saat topik perlu disebut",
+        "context": "私[わたし]は menandai topik. が tetap melekat pada カメラ sebagai barang yang Ani inginkan.",
+        "examples": [
+          {
+            "label": "Ani menyebut dirinya sendiri",
+            "ja": "私[わたし]はカメラがほしいです。",
+            "translation": "Saya ingin punya kamera."
+          },
+          {
+            "label": "Menyebut barang untuk belajar",
+            "ja": "新[あたら]しい辞書[じしょ]がほしいです。",
+            "translation": "Saya ingin kamus baru."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Ani bisa punya kedua keinginan itu sekaligus. Saat membicarakan daftar barang, ia dapat menyoroti kameranya. Saat membicarakan apa yang ingin dilakukan, ia dapat menyoroti kegiatan membelinya.",
+        "closing": "Pada contoh kanan, を menandai objek dari 買[か]う. Pemilihan partikel pada bentuk たい mengikuti verba dan penggunaannya dalam kalimat."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G105-Q4",
+            "heading": "Sebut barang yang diinginkan"
+          },
+          {
+            "questionId": "G105-Q5",
+            "heading": "Barang atau cara mendapatkannya?"
+          },
+          {
+            "questionId": "G105-Q6",
+            "heading": "Perbaiki partikel setelah barang"
+          },
+          {
+            "questionId": "G105-Q7",
+            "heading": "Pilih hadiah dari jawaban teman"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "新[あたら]しい",
+            "translation": "baru"
+          },
+          {
+            "ja": "時計[とけい]",
+            "translation": "jam"
+          }
+        ],
+        "rubric": [
+          "Kalimat menyebut jam baru sebagai barang yang diinginkan.",
+          "が muncul setelah seluruh frasa yang menyebut jam baru.",
+          "Kalimat berakhir dengan ほしいです。",
+          "Temanmu dapat memahami bahwa kamu sedang menyampaikan keinginanmu sendiri. Jika perlu, sebutkan topiknya.",
+          "Kana diterima untuk kanji yang belum kamu pelajari."
+        ],
+        "writingHint": "Rangkai kata untuk “baru” dan “jam”, lalu tandai barang tersebut sebelum menyatakan keinginanmu."
+      }
+    }
+  }
 };

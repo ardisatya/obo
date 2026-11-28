@@ -1,10 +1,462 @@
 export default {
- id:'G052',heading:'Mengajak pendengar berbagi penilaian',definition:'ね di akhir pernyataan mencari keselarasan atau mengonfirmasi hal yang diperkirakan diketahui bersama.',indonesianContrast:'“Ya” dapat menjadi jawaban setuju atau tambahan akhir kalimat Indonesia. ね di sini adalah tambahan yang mengundang tanggapan, bukan jawaban “ya”.',
- meaning:'Saat Anda dan teman mencicipi kue yang sama, おいしいですね membagikan penilaian dan memberi ruang bagi teman menyetujuinya. ね ditambahkan setelah predikat lengkap; kata sifatnya tidak berubah.\n\nPendengar tidak wajib memiliki penilaian yang sama. ね menunjukkan harapan atau usaha mencari keselarasan, bukan bukti persetujuan sudah ada. Bentuk ini juga dapat memeriksa informasi yang diperkirakan bersama. Bedakan dari pertanyaan informasi baru dengan か dan pemberitahuan dengan よ; nada tetap penting.',
- visual:{kind:'focus',caption:'Keadaan yang sama menjadi bahan komentar bersama.',items:[{label:'Penilaian',form:'おいしいです',description:'Pembicara menilai rasanya enak.'},{label:'Ruang tanggapan',form:'ね',description:'Pendengar diajak berbagi penilaian itu.'}]},
- decisions:{steps:['Periksa apakah pendengar juga mengalami atau mungkin mengenal hal itu.','Buat pernyataan lengkap terlebih dahulu.','Tambahkan ね untuk mencari keselarasan, tanpa menganggap jawaban pasti setuju.'],borderline:{situation:'Anda melihat jam rapat pada jadwal dan ingin memastikan teman mengingat pukul tiga.',choice:'会議[かいぎ]は三時[さんじ]ですね。',reason:'ね dapat mengonfirmasi informasi yang diperkirakan bersama, bukan hanya menyatakan kesan cuaca.'}},
- comparison:{title:'Berbagi kesan dan meminta fakta',leftLabel:'寒[さむ]いですね',rightLabel:'寒[さむ]いですか',rows:[{aspect:'Posisi pembicara',left:'Sudah menyatakan penilaian dingin.',right:'Menanyakan apakah dingin.'},{aspect:'Harapan terhadap pendengar',left:'Berbagi atau mengonfirmasi penilaian.',right:'Memberi informasi yang ditanyakan.'}]},
- examples:[{kind:'sentence',context:'Dua teman duduk menikmati taman yang sama.',ja:'ここは静[しず]かですね。',translation:'Di sini tenang, ya.',note:'Keduanya dapat mendengar keadaan tempat itu.'},{kind:'dialogue',context:'Kedua orang baru mencicipi sup.',ja:'A: このスープはおいしいですね。\nB: そうですね。',translation:'A: Sup ini enak, ya.\nB: Ya, benar.',note:'B menanggapi usaha berbagi penilaian.'},{kind:'reading',context:'Anda berjalan bersama teman pada pagi yang dingin.',ja:'今日[きょう]は寒[さむ]いですね。このカフェで休[やす]みましょう。',translation:'Hari ini dingin, ya. Mari beristirahat di kafe ini.',note:'Komentar bersama diikuti usulan kegiatan.'}],
- production:{prompt:'Bagikan kesan bahwa pemandangan gunung yang sama-sama dilihat itu indah.',given:['山[やま] — gunung','きれいです — indah'],rubric:['Saya menyatakan penilaian pemandangan.','ね berada sesudah predikat lengkap.'],sample:'山[やま]がきれいですね。',translation:'Gunungnya indah, ya.',note:'Periksa apakah konteks memberi kesempatan pendengar berbagi kesan.'},
- questions:[{prompt:'Anda dan teman sama-sama makan kue. Ajak berbagi penilaian enak.',stem:'おいしいです＿＿。',options:['を','に','ね','と'],answer:2,feedback:['を bukan partikel akhir pencari keselarasan.','に tidak mengundang persetujuan setelah です.','ね membagikan kesan rasa kepada teman.','と tidak menutup komentar ini dengan arti ya.']},{prompt:'Apa yang ditunjukkan ね, tanpa memastikan isi jawaban teman?',stem:'この店[みせ]は静[しず]かですね。',options:['Teman pasti sudah menyatakan setuju.','Pembicara tidak tahu tempat itu tenang atau tidak.','Pembicara memesan barang.','Pembicara mengajak teman berbagi penilaian tenang.'],answer:3,feedback:['Persetujuan belum dijamin oleh ね.','Pembicara sudah mengutarakan penilaian tenang.','Tidak ada permintaan barang.','ね mencari keselarasan atas penilaian yang dinyatakan.']},{prompt:'Dalam adegan berbagi kesan langsung, penulis ingin mengatakan “panas, ya”, bukan bertanya “apakah panas?”. Pilih revisi.',stem:'暑[あつ]いですか。',options:['暑[あつ]いですね。','暑[あつ]いを。','暑[あつ]いにです。','暑[あつ]いとです。'],answer:0,feedback:['ね mengganti fungsi pertanyaan menjadi komentar bersama.','を tidak membentuk predikat sopan komentar.','に tidak ditempatkan di antara sifat dan です seperti ini.','と tidak menjadi pengganti ね dalam komentar ini.']},{prompt:'Lengkapi komentar setelah menyaksikan film menyenangkan bersama.',stem:'楽[たの]しいです＿＿。',options:['を','ね','で','に'],answer:1,feedback:['を bukan akhir komentar bersama.','ね mengajak berbagi kesan menyenangkan.','で tidak menambahkan fungsi persetujuan di sini.','に tidak menutup predikat ini sebagai komentar bersama.']}]
+  "id": "G052",
+  "heading": "Berbagi kesan dan mengecek informasi dengan ね",
+  "definition": "Tambahkan ね di akhir pernyataan sopan untuk mengajak lawan bicara berbagi kesan atau memastikan informasi bersama.",
+  "indonesianContrast": "Dalam adegan ini, “ya” pada “Supnya enak, ya” membantu menyampaikan ajakan Ani untuk berbagi kesan. Terjemahan ね menyesuaikan nada percakapan dan kadang cukup tersirat.",
+  "meaning": "Ani dan Rin sama-sama sudah mencicipi supnya. Ani menjadikan sup itu topik dengan このスープは, lalu menyampaikan penilaian 美味[おい]しいです. Dengan ね, Ani mengajak Rin menanggapi kesan itu.\n\nRin menjawab はい、本当[ほんとう]に美味[おい]しいです。 Jawaban itulah yang menunjukkan bahwa Rin setuju. Partikel ね menyampaikan ajakan untuk berbagi kesan, sementara tanggapan Rin bisa saja berbeda.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Ikuti ucapan Ani dari hal yang dinilai sampai ajakan berbagi kesan.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "このスープは",
+        "description": "Ani membicarakan sup yang sudah mereka cicipi."
+      },
+      {
+        "label": "Predikat sopan",
+        "form": "美味[おい]しいです",
+        "description": "Ani menilai bahwa supnya enak."
+      },
+      {
+        "label": "Ajakan berbagi kesan",
+        "form": "ね。",
+        "description": "ね mengajak Rin menanggapi penilaian Ani."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Lihat apa yang bisa diketahui kedua orang. Mereka mungkin sudah mencoba hidangan yang sama atau sedang membaca catatan reservasi yang sama.",
+      "Tentukan tujuanmu. Untuk berbagi kesan, sebut penilaianmu. Untuk mengecek informasi bersama, sebut fakta yang ingin dipastikan, misalnya jam reservasi.",
+      "Gunakan predikat sopan, lalu tambahkan ね. Perhatikan tanggapan teman untuk tahu apakah ia setuju, mengonfirmasi, atau punya penilaian berbeda."
+    ],
+    "borderline": {
+      "situation": "Ani sudah mencicipi sup, tetapi Rin belum. Ketika Ani menyebut rasanya, Rin belum bisa menilai sup dari pengalamannya sendiri.",
+      "choice": "Ani bisa menyampaikan kesannya dengan このスープは美味[おい]しいです。 Jika ia memakai bentuk dengan ね, kalimatnya tetap gramatikal.",
+      "reason": "Dalam situasi itu, Rin belum bisa menyetujui penilaian berdasarkan rasa yang ia alami sendiri. Setelah mencicipinya, Rin punya dasar untuk menanggapi kesan Ani."
+    }
+  },
+  "comparison": {
+    "title": "Penilaian yang sama, tujuan yang berbeda",
+    "leftLabel": "Menyampaikan penilaian",
+    "rightLabel": "Mengajak berbagi kesan",
+    "rows": [
+      {
+        "aspect": "Ucapan Ani",
+        "left": "このスープは美味[おい]しいです。",
+        "right": "このスープは美味[おい]しいですね。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Supnya enak.",
+        "right": "Supnya enak, ya."
+      },
+      {
+        "aspect": "Tujuan Ani",
+        "left": "Mengatakan bahwa ia merasa supnya enak.",
+        "right": "Mengatakan bahwa supnya enak sambil mengajak Rin menanggapi kesan itu."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Mio dan Sora baru selesai mencicipi ramen di kedai yang sama. Mio menyukai rasanya dan menyampaikan kesannya kepada Sora.",
+      "ja": "ここのラーメンは美味[おい]しいですね。",
+      "translation": "Ramen di sini enak, ya.",
+      "note": "ここのラーメン menunjuk ramen di kedai itu. Mio menambahkan ね karena Sora juga sudah mencicipinya dan bisa memberi tanggapan sendiri."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Yui (A) dan Nao (B) duduk di restoran yang sama. Suasananya tenang. Yui mengomentari suasananya, lalu Nao menanggapi.",
+      "ja": "A: このレストランは静[しず]かですね。\nB: そうですね。",
+      "translation": "A: Restoran ini tenang, ya.\nB: Iya, betul.",
+      "note": "ね pada 静[しず]かですね mengajak Nao berbagi kesan tentang suasananya. Pada giliran Nao, そう merujuk pada kesan Yui. そうですね。 menjadi tanggapan setuju dalam percakapan ini."
+    },
+    {
+      "kind": "reading",
+      "context": "Ken dan Mei membaca konfirmasi reservasi restoran yang sama. Di lembar konfirmasi, tertulis bahwa reservasi mereka untuk besok pukul tujuh. Ken membacakan harinya lalu mengecek jamnya bersama Mei.",
+      "ja": "予約[よやく]は明日[あした]です。七時[しちじ]ですね。",
+      "translation": "Reservasinya besok. Pukul tujuh, ya.",
+      "note": "Ken menyebut hari reservasi pada kalimat pertama. Pada 七時[しちじ]ですね, ia memakai ね untuk memastikan jam reservasi yang sama-sama bisa mereka baca."
+    }
+  ],
+  "production": {
+    "prompt": "Kamu dan Mei sudah mencicipi roti yang sama. Menurutmu rotinya enak. Tulis satu ucapan sopan dalam bahasa Jepang untuk mengajak Mei berbagi kesan itu.",
+    "given": [
+      "パン — roti",
+      "美味[おい]しい — enak"
+    ],
+    "rubric": [
+      "Penilaian tentang roti memakai predikat sopan yang menyatakan “enak”.",
+      "ね ditulis setelah predikat yang sudah lengkap.",
+      "Ucapan sesuai dengan situasi ketika kamu dan Mei sudah sama-sama mencicipi roti.",
+      "Tulisan kana diterima untuk kanji yang belum dipelajari."
+    ],
+    "sample": "このパンは美味[おい]しいですね。",
+    "translation": "Roti ini enak, ya.",
+    "note": "このパンは menunjukkan roti yang sama-sama dicicipi. 美味[おい]しいです menyatakan penilaian dengan sopan. ね mengajak Mei menanggapi kesan itu."
+  },
+  "questions": [
+    {
+      "prompt": "Hana dan Nao baru mencicipi kari yang sama. Hana merasa karinya enak. Ia ingin secara jelas mengajak Nao berbagi kesan dengan satu ucapan sopan. Kalimat mana yang sesuai?",
+      "stem": "",
+      "options": [
+        "このカレーは美味[おい]しいです。",
+        "このカレーは美味[おい]しいですね。",
+        "このカレーは美味[おい]しいですか。",
+        "このスープは美味[おい]しいですね。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Kalimat ini wajar untuk menyampaikan penilaian Hana. Tujuan tugasnya juga mengajak Nao berbagi kesan, yang ditunjukkan dengan ね.",
+        "Tepat. 美味[おい]しいです menyatakan karinya enak. ね mengajak Nao ikut menanggapi kesan Hana.",
+        "ですか membentuk pertanyaan langsung tentang rasa kari. Hana sudah punya penilaian dan ingin membagikannya.",
+        "ね sudah menunjukkan ajakan berbagi kesan. Namun, このスープ berarti sup ini, sedangkan Hana membicarakan kari."
+      ]
+    },
+    {
+      "prompt": "Nao dan Aya sudah mencicipi salad. Nao mengatakan kalimat berikut. Aya belum menanggapi. Apa yang dapat dipahami dari ね?",
+      "stem": "このサラダは美味[おい]しいですね。",
+      "options": [
+        "Aya sudah menyatakan bahwa saladnya enak.",
+        "Nao belum menilai rasa salad.",
+        "Nao mengajak Aya berbagi kesan tentang rasa salad.",
+        "Aya wajib menjawab dengan “ya” atau “tidak”."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Aya belum menjawab. Persetujuannya baru bisa diketahui dari tanggapannya.",
+        "Nao sudah memberi penilaian dengan 美味[おい]しいです. ね mengarahkan penilaian itu kepada Aya.",
+        "Tepat. Nao mengajak Aya menanggapi kesannya karena Aya juga sudah mencicipi salad.",
+        "ね membuka ruang bagi tanggapan. Aya bisa menyampaikan kesannya sendiri tanpa harus memilih jawaban “ya” atau “tidak”."
+      ]
+    },
+    {
+      "prompt": "Mio dan Ken sudah mencoba kue yang sama. Mio merasa kuenya enak dan ingin mengajak Ken menyetujui kesannya. Perbaiki urutan kalimat berikut sambil mempertahankan topik, penilaian, dan bentuk sopan.",
+      "stem": "このケーキは美味[おい]しいねです。",
+      "options": [
+        "このケーキは美味[おい]しいです。",
+        "このケーキは美味[おい]しいですか。",
+        "このケーキは美味[おい]しいねです。",
+        "このケーキは美味[おい]しいですね。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Predikat sopannya sudah lengkap. Tambahkan ね untuk menyampaikan ajakan berbagi kesan yang diminta.",
+        "ですか membentuk pertanyaan langsung. Mio ingin menyampaikan penilaian sambil mengajak Ken berbagi kesan, jadi gunakan ですね.",
+        "Posisi ね belum diperbaiki. Susun 美味[おい]しいです terlebih dahulu, lalu tempatkan ね di akhir.",
+        "Tepat. 美味[おい]しいです mempertahankan penilaian dan ragam sopan, kemudian ね mengajak Ken menanggapi."
+      ]
+    },
+    {
+      "prompt": "Ketika memesan kue, Yui dan Rin sama-sama membaca catatan “ambil pukul delapan” di layar. Yui mengatakan kalimat berikut. Apa maksudnya?",
+      "stem": "八時[はちじ]ですね。",
+      "options": [
+        "Yui mengecek bahwa kuenya diambil pukul delapan.",
+        "Yui mengecek bahwa kuenya diambil pukul tujuh.",
+        "Yui memberi tahu bahwa sekarang sudah pukul delapan.",
+        "Yui mengajak Rin menyetujui bahwa kuenya enak."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 八時[はちじ] merujuk pada waktu pengambilan yang tercantum di layar. Yui memastikan informasi itu bersama Rin.",
+        "八時[はちじ] berarti pukul delapan. Pukul tujuh adalah 七時[しちじ].",
+        "Catatan yang mereka baca berisi waktu pengambilan kue. Waktu saat ini tidak disebut dalam percakapan.",
+        "Yui menyebut jam pengambilan. Ucapannya memakai 八時[はちじ] sebagai keterangan waktu dan belum menilai rasa kue."
+      ]
+    }
+  ],
+  "goal": "Memakai ね setelah predikat sopan untuk berbagi kesan atau mengecek informasi bersama.",
+  "situation": "Ani dan Rin makan di restoran. Mereka sudah mencicipi sup yang mereka pesan. Ani merasa supnya enak dan ingin mendengar apakah Rin merasakan hal yang sama.",
+  "formationPattern": "topik + は + predikat sopan + ね",
+  "formation": {
+    "steps": [
+      {
+        "from": "このスープは美味[おい]しいです",
+        "to": "このスープは美味[おい]しいですね。",
+        "note": "Pertahankan kata sifat dan です. Tambahkan ね setelah です untuk mengajak Rin berbagi kesan."
+      }
+    ],
+    "rows": [
+      {
+        "base": "美味[おい]しいです",
+        "formed": "美味[おい]しいですね。",
+        "note": "ね mengajak berbagi kesan tentang rasa."
+      },
+      {
+        "base": "静[しず]かです",
+        "formed": "静[しず]かですね。",
+        "note": "ね mengajak berbagi kesan tentang suasana."
+      },
+      {
+        "base": "七時[しちじ]です",
+        "formed": "七時[しちじ]ですね。",
+        "note": "ね mengajak memastikan waktu dari catatan yang sama."
+      }
+    ],
+    "note": "Letakkan ね langsung setelah predikat yang sudah lengkap, sebelum tanda akhir kalimat. Pertahankan です pada bentuk sopan yang sedang dilatih."
+  },
+  "mistakes": [
+    {
+      "wrong": "このスープは美味[おい]しいねです。",
+      "right": "このスープは美味[おい]しいですね。",
+      "reason": "Ani tetap ingin mengatakan bahwa supnya enak sambil mengajak Rin berbagi kesan. Lengkapi dulu 美味[おい]しいです, lalu letakkan ね di akhir.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Tambahkan ね setelah predikat sopan yang sudah lengkap.",
+    "Gunakan ね untuk mengajak lawan bicara berbagi kesan atau untuk memastikan informasi yang sama-sama bisa diketahui.",
+    "Perhatikan tanggapan lawan bicara untuk tahu apakah ia benar-benar setuju."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "このスープは美味[おい]しいですね。",
+      "translation": "Supnya enak, ya."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Tambahkan ね setelah predikat sopan",
+      "pattern": "topik + は + predikat sopan + ね",
+      "rows": [
+        {
+          "use": "い-adjektiva + ですね · berbagi kesan tentang rasa sup",
+          "ja": "このスープは美味[おい]しいですね。",
+          "translation": "Supnya enak, ya."
+        },
+        {
+          "use": "な-adjektiva + ですね · berbagi kesan tentang suasana restoran",
+          "ja": "このレストランは静[しず]かですね。",
+          "translation": "Restoran ini tenang, ya."
+        },
+        {
+          "use": "Nomina + ですね · memastikan jam reservasi",
+          "ja": "七時[しちじ]ですね。",
+          "translation": "Pukul tujuh, ya."
+        }
+      ],
+      "note": "Letakkan ね langsung setelah predikat yang sudah lengkap, sebelum tanda akhir kalimat. Pertahankan です pada bentuk sopan yang sedang dilatih."
+    },
+    "examples": {
+      "heading": "Kesan dan informasi bersama",
+      "sentence": {
+        "label": "Kesan tentang ramen",
+        "ja": "ここのラーメンは美味[おい]しいですね。",
+        "translation": "Ramen di sini enak, ya."
+      },
+      "dialogue": {
+        "label": "Tanggapan tentang suasana",
+        "turns": [
+          {
+            "ja": "A: このレストランは静[しず]かですね。",
+            "translation": "A: Restoran ini tenang, ya."
+          },
+          {
+            "ja": "B: そうですね。",
+            "translation": "B: Iya, betul."
+          }
+        ],
+        "note": "ね pada 静[しず]かですね mengajak Nao berbagi kesan tentang suasananya. Pada giliran Nao, そう merujuk pada kesan Yui. そうですね。 menjadi tanggapan setuju dalam percakapan ini."
+      },
+      "reading": {
+        "label": "Cek catatan reservasi",
+        "ja": "予約[よやく]は明日[あした]です。七時[しちじ]ですね。",
+        "translation": "Reservasinya besok. Pukul tujuh, ya."
+      }
+    },
+    "usage": {
+      "heading": "Periksa apa yang sama-sama diketahui",
+      "steps": [
+        "Lihat apa yang bisa diketahui kedua orang. Mereka mungkin sudah mencoba hidangan yang sama atau sedang membaca catatan reservasi yang sama.",
+        "Tentukan tujuanmu. Untuk berbagi kesan, sebut penilaianmu. Untuk mengecek informasi bersama, sebut fakta yang ingin dipastikan, misalnya jam reservasi.",
+        "Gunakan predikat sopan, lalu tambahkan ね. Perhatikan tanggapan teman untuk tahu apakah ia setuju, mengonfirmasi, atau punya penilaian berbeda."
+      ],
+      "borderlineTitle": "Jika teman belum mencicipi sup",
+      "borderline": "Ani sudah mencicipi sup, tetapi Rin belum. Ketika Ani menyebut rasanya, Rin belum bisa menilai sup dari pengalamannya sendiri. Ani bisa menyampaikan kesannya dengan このスープは美味[おい]しいです。 Jika ia memakai bentuk dengan ね, kalimatnya tetap gramatikal. Dalam situasi itu, Rin belum bisa menyetujui penilaian berdasarkan rasa yang ia alami sendiri. Setelah mencicipinya, Rin punya dasar untuk menanggapi kesan Ani."
+    },
+    "comparison": {
+      "heading": "Penilaian yang sama, tujuan yang berbeda",
+      "leftLabel": "Menyampaikan penilaian",
+      "rightLabel": "Mengajak berbagi kesan",
+      "rows": [
+        {
+          "aspect": "Ucapan Ani",
+          "left": "このスープは美味[おい]しいです。",
+          "right": "このスープは美味[おい]しいですね。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Supnya enak.",
+          "right": "Supnya enak, ya."
+        },
+        {
+          "aspect": "Tujuan Ani",
+          "left": "Mengatakan bahwa ia merasa supnya enak.",
+          "right": "Mengatakan bahwa supnya enak sambil mengajak Rin menanggapi kesan itu."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan tujuan dan urutan kata",
+      "mistakes": [
+        {
+          "wrong": "このスープは美味[おい]しいです。",
+          "right": "このスープは美味[おい]しいですね。",
+          "reason": "Ucapan pertama wajar untuk menyampaikan penilaian. Jika Ani juga ingin mengajak Rin berbagi kesan, ia dapat menambahkan ね setelah です.",
+          "label": "Ajak Rin menanggapi",
+          "context": "Ani sudah menyampaikan pendapatnya tentang sup. Ia ingin membuka percakapan tentang rasa sup dengan Rin, yang juga sudah mencicipinya.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "このスープは美味[おい]しいねです。",
+          "right": "このスープは美味[おい]しいですね。",
+          "reason": "Ani tetap ingin mengatakan bahwa supnya enak sambil mengajak Rin berbagi kesan. Lengkapi dulu 美味[おい]しいです, lalu letakkan ね di akhir.",
+          "label": "Perbaiki letak ね",
+          "kind": "form"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Perhatikan apa yang sudah dialami atau diketahui bersama dan untuk apa penutur memakai ね."
+    },
+    "summary": {
+      "heading": "Berbagi kesan dengan ね",
+      "points": [
+        "Tambahkan ね setelah predikat sopan yang sudah lengkap.",
+        "Gunakan ね untuk mengajak lawan bicara berbagi kesan atau untuk memastikan informasi yang sama-sama bisa diketahui.",
+        "Perhatikan tanggapan lawan bicara untuk tahu apakah ia benar-benar setuju."
+      ],
+      "production": {
+        "heading": "Bagikan kesanmu kepada Mei",
+        "prompt": "Kamu dan Mei sudah mencicipi roti yang sama. Menurutmu rotinya enak. Tulis satu ucapan sopan dalam bahasa Jepang untuk mengajak Mei berbagi kesan itu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**このスープは** menetapkan sup sebagai topik. **美味[おい]しいです** menyampaikan penilaian Ani bahwa supnya enak. **ね** mengajak Rin menanggapi kesan itu.",
+        "conclusion": "Rin juga sudah mencicipi supnya. Ia menjawab はい、本当[ほんとう]に美味[おい]しいです。 Dalam percakapan ini, jawaban Rin menunjukkan bahwa ia setuju.",
+        "note": {
+          "heading": "Dari mana kita tahu Rin setuju?",
+          "body": "Sebelum Rin menjawab, kita hanya tahu bahwa Ani mengajaknya berbagi kesan. Setelah mendengar jawaban Rin, kita tahu bahwa ia juga merasa supnya enak."
+        }
+      },
+      "formation": {
+        "intro": "Mulailah dengan pernyataan sopan. Ani memakai topik このスープは dan predikat 美味[おい]しいです. Dalam percakapan di bawah, ia menambahkan ね karena Rin sudah mencicipi sup yang sama.",
+        "parts": [
+          {
+            "form": "topik + は",
+            "label": "Hal yang dibicarakan"
+          },
+          {
+            "form": "predikat sopan",
+            "label": "Penilaian atau informasi"
+          },
+          {
+            "form": "ね",
+            "label": "Ajakan menanggapi"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "このスープは",
+            "美味[おい]しいです",
+            "ね。"
+          ],
+          "translation": "Supnya enak, ya."
+        },
+        "rowsHeading": "Pakai ね dengan predikat yang sudah dipelajari",
+        "typeNote": "美味[おい]しいです sudah menjadi predikat sopan. Setelah ditambah ね, bentuknya menjadi 美味[おい]しいですね. Pada predikat nomina 七時[しちじ]です, letaknya sama: 七時[しちじ]ですね.",
+        "questionHeading": "Perhatikan tanggapan Rin",
+        "turns": [
+          {
+            "label": "Ani",
+            "ja": "A: このスープは美味[おい]しいですね。",
+            "translation": "A: Supnya enak, ya."
+          },
+          {
+            "label": "Rin",
+            "ja": "B: はい、本当[ほんとう]に美味[おい]しいです。",
+            "translation": "B: Iya, enak sekali."
+          }
+        ],
+        "noteHeading": "Tempatkan ね di akhir"
+      },
+      "examples": {
+        "intro": "Perhatikan apakah ね mengajak lawan bicara berbagi kesan atau memastikan informasi.",
+        "sentenceContext": "Mio dan Sora baru selesai mencicipi ramen di kedai yang sama. Mio menyukai rasanya dan menyampaikan kesannya kepada Sora.",
+        "dialogueContext": "Yui (A) dan Nao (B) duduk di restoran yang sama. Suasananya tenang. Yui mengomentari suasananya, lalu Nao menanggapi.",
+        "readingContext": "Ken dan Mei membaca konfirmasi reservasi restoran yang sama. Di lembar konfirmasi, tertulis bahwa reservasi mereka untuk besok pukul tujuh. Ken membacakan harinya lalu mengecek jamnya bersama Mei.",
+        "sentenceNote": "ここのラーメン menunjuk ramen di kedai itu. Mio menambahkan ね karena Sora juga sudah mencicipinya dan bisa memberi tanggapan sendiri.",
+        "readingNote": "Ken menyebut hari reservasi pada kalimat pertama. Pada 七時[しちじ]ですね, ia memakai ね untuk memastikan jam reservasi yang sama-sama bisa mereka baca."
+      },
+      "usage": {
+        "intro": "Pertimbangkan apa yang sudah dialami atau bisa diperiksa oleh lawan bicara.",
+        "titles": [
+          "Periksa pengalaman atau informasi bersama",
+          "Pilih kesan atau fakta yang ingin dibicarakan",
+          "Tambahkan ね dan perhatikan tanggapan"
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Mengomentari cuaca bersama",
+            "ja": "今日[きょう]は暖[あたた]かいですね。",
+            "translation": "Hari ini hangat ya."
+          },
+          {
+            "label": "Menyepakati suasana tempat",
+            "ja": "この喫茶店[きっさてん]は静[しず]かですね。",
+            "translation": "Kedai kopi ini tenang ya."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Ani dan Rin sudah sama-sama mencicipi sup. Pada kedua ucapan, Ani tetap menilai supnya enak. Dengan ね, ajakannya agar Rin ikut menanggapi menjadi lebih jelas.",
+        "closingHeading": "Terjemahkan sesuai percakapan",
+        "closing": "Dalam percakapan ini, “ya” membantu menyampaikan ajakan Ani. Pada situasi lain, “kan” juga bisa cocok. Pilih terjemahan berdasarkan nada dan hubungan penutur. Kadang ajakannya sudah terasa tanpa kata tambahan."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G052-Q4",
+            "heading": "Berbagi kesan tentang kari"
+          },
+          {
+            "questionId": "G052-Q5",
+            "heading": "Apa yang ditunjukkan oleh ね?"
+          },
+          {
+            "questionId": "G052-Q6",
+            "heading": "Pindahkan ね ke akhir"
+          },
+          {
+            "questionId": "G052-Q7",
+            "heading": "Cek jam pengambilan kue"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "パン",
+            "translation": "roti"
+          },
+          {
+            "ja": "美味[おい]しい",
+            "translation": "enak"
+          }
+        ],
+        "rubric": [
+          "Penilaian tentang roti memakai predikat sopan yang menyatakan “enak”.",
+          "ね ditulis setelah predikat yang sudah lengkap.",
+          "Ucapan sesuai dengan situasi ketika kamu dan Mei sudah sama-sama mencicipi roti.",
+          "Tulisan kana diterima untuk kanji yang belum dipelajari."
+        ],
+        "writingHint": "Susun dulu penilaian dalam bentuk sopan, lalu tambahkan partikel yang mengajak Mei ikut menanggapi."
+      }
+    }
+  }
 };

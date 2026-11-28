@@ -1,122 +1,570 @@
 export default {
-  id: 'G062',
-  title: 'Menyatakan tidak melakukan di masa lalu dengan Vませんでした',
-  heading: '“Saya tidak (melakukan)...” — kata kerja sopan bentuk negatif lampau.',
-  definition: 'Bahasa Indonesia menyangkal kegiatan lampau dengan “tidak” dan keterangan waktu: “Kemarin saya tidak membaca.” Bahasa Jepang mengubah penutup kata kerjanya: masu stem yang sama, ditutup dengan ませんでした — gabungan dari ません (G020) dan でした. Satu stem, empat penutup: ます, ません, ました, ませんでした.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '読[よ]み', label: 'MASU STEM', note: '読[よ]みます → 読[よ]み（buang ます）' },
-      { form: 'ません', label: 'NEGATIF SOPAN', note: 'Penutup negatif yang sama dengan G020.' },
-      { form: 'でした', label: 'LAMPAU', note: 'でした menggeser penyangkalan ke masa lalu.' }
-    ],
-    caption: '昨日[きのう]、本[ほん]を読[よ]みませんでした。— “Kemarin, saya tidak membaca buku.” Masu stem yang sama, penutup negatif yang lampau.',
-    example: { ja: '先週[せんしゅう]、友達[ともだち]に会[あ]いませんでした。', translation: 'Minggu lalu, saya tidak bertemu teman. Penyangkalan lampau dengan ませんでした.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Ambil masu stem, tempel ませんでした.', pattern: 'masu stem ＋ ませんでした',
-      groups: [
-        { group: 'V1 (godan)', verb: '書[か]きます', stem: '書[か]き', result: '書[か]きませんでした' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べ', result: '食[た]べませんでした' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'し / 来[き]（き）', result: 'しませんでした / 来[き]ませんでした' }
-      ],
-      variants: [
-        { use: 'Dengan waktu lampau', ja: '昨日[きのう]、テレビを見[み]ませんでした。', translation: 'Kemarin, saya tidak menonton TV.' },
-        { use: 'Tanya', ja: '昨日[きのう]、何[なに]もしませんでしたか。', translation: 'Kemarin, kamu tidak melakukan apa-apa?' },
-        { use: 'Pasangan positif', ja: '昨日[きのう]、映画[えいが]を見[み]ました。', translation: 'Kemarin, saya menonton film. (G061)' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menempelkan ませんでした pada bentuk kamus, jangan menambahkan です setelah ませんでした, dan jangan memakai ませんでした dengan keterangan waktu masa depan seperti 明日[あした] — waktunya harus lampau.'
-    },
-    examples: {
-      heading: 'Tiga situasi penyangkalan lampau.',
-      sentence: { label: '1 · Kalimat tunggal — kemarin', ja: '昨日[きのう]、テレビを見[み]ませんでした。', translation: 'Kemarin, saya tidak menonton TV.' },
-      dialogue: {
-        label: '2 · Dialog — bertanya kegiatan kemarin',
-        turns: [
-          { ja: 'A：昨日[きのう]、テレビを見[み]ましたか。', translation: 'Kemarin, apakah kamu menonton TV?' },
-          { ja: 'B：いいえ、見[み]ませんでした。', translation: 'Tidak, saya tidak menonton.' }
-        ],
-        note: 'Jawaban negatif lampau memakai ませんでした — pasangan dari pertanyaan ましたか.'
+  "id": "G062",
+  "title": "Melaporkan kegiatan yang tidak dilakukan dengan Vませんでした",
+  "heading": "Ceritakan apa yang tidak kamu lakukan kemarin",
+  "definition": "Hari Senin, temanmu mengira kamu menonton film pada hari Minggu. Kamu meluruskan dugaannya.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "昨日[きのう]、",
+        "label": "Petunjuk waktu"
       },
-      reading: { label: '3 · Bacaan singkat — akhir pekan lalu', ja: '先週[せんしゅう]の土曜日[どようび]、友達[ともだち]に会[あ]いませんでした。映画[えいが]も見[み]ませんでした。日曜日[にちようび]、家[いえ]で本[ほん]を読[よ]みました。', translation: 'Sabtu minggu lalu, saya tidak bertemu teman. Film juga tidak saya tonton. Minggu, saya membaca buku di rumah.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kegiatan yang tidak dilakukan di masa lalu.',
-        'Ambil masu stem kata kerjanya (buang ます).',
-        'Tempel ませんでした sebagai penutup.',
-        'Periksa waktunya: keterangan waktu harus lampau (昨日[きのう] / 先週[せんしゅう]), bukan masa depan.'
-      ],
-      borderlineTitle: 'Kasus batas: tidak kemarin vs tidak (biasanya)',
-      borderline: '昨日[きのう]、テレビを見[み]ませんでした berarti kemarin saja tidak menonton — hari lain mungkin menonton. Bandingkan dengan 毎日[まいにち]、テレビを見[み]ません (G020): itu kebiasaan tidak menonton. Yang membedakan adalah keterangan waktunya: 昨日[きのう] membatasi pada satu hari yang lalu, sedangkan 毎日[まいにち] menyatakan kebiasaan.'
-    },
-    comparison: {
-      heading: 'Vませんでした vs Vません — tidak lampau vs tidak nonpast.', leftLabel: '～ませんでした', rightLabel: '～ません (G020)',
-      rows: [
-        { aspect: 'Waktu', left: 'Lampau — tidak terjadi kemarin', right: 'Nonpast — tidak biasa / tidak akan terjadi' },
-        { aspect: 'Masu stem', left: 'Sama: 見[み]', right: 'Sama: 見[み]' },
-        { aspect: 'Contoh', left: '昨日[きのう]、見[み]ませんでした。', right: '毎日[まいにち]、見[み]ません。' }
-      ],
-      note: 'Keduanya berbagi masu stem yang sama — hanya penutup dan keterangan waktunya yang berbeda. Pasangan positif lampaunya adalah ました (G061).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: 'ご飯[はん]を食[た]みませんでした。', right: 'ご飯[はん]を食[た]べませんでした。', reason: 'Masu stem 食[た]べ harus utuh — jangan menghilangkan べ.' },
-        { wrong: '昨日[きのう]、本[ほん]を読[よ]みませんです。', right: '昨日[きのう]、本[ほん]を読[よ]みませんでした。', reason: 'Penyangkalan lampau memakai ませんでした, bukan ませんです. です tidak pernah menutup ません.' },
-        { wrong: '昨日[きのう]、本[ほん]を読[よ]みません。', right: '昨日[きのう]、本[ほん]を読[よ]みませんでした。', reason: 'Keterangan waktu 昨日[きのう] menuntut penutup lampau ませんでした, bukan ません.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vませんでした = masu stem ＋ ませんでした; stem-nya sama dengan Vます.',
-        'Waktu dan penutup harus sejalan: 昨日[きのう] ＋ ませんでした, 毎日[まいにち] ＋ ません.',
-        'Pasangan positif lampaunya ました (G061).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan dua kegiatan yang tidak kamu lakukan kemarin.' }
+      {
+        "form": "映画[えいが]を見[み]",
+        "label": "Kegiatan yang dibicarakan"
+      },
+      {
+        "form": "ませんでした",
+        "label": "Akhiran sopan negatif lampau"
+      }
+    ],
+    "caption": "Waktu · Kegiatan · Akhiran sopan negatif lampau",
+    "example": {
+      "ja": "昨日[きのう]、映画[えいが]を見[み]ませんでした。",
+      "translation": "Kemarin saya tidak menonton film."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menyangkal kegiatan lampau dengan “tidak” dan keterangan waktu, sementara kata kerjanya tetap sama: “Kemarin saya tidak membaca.” Bahasa Jepang mengubah penutup kata kerjanya menjadi ませんでした, dan keterangan waktu lampau memperkuatnya. Keduanya harus sejalan — penutup lampau dengan waktu lampau.',
-  meaning: 'Vませんでした menyatakan kegiatan yang tidak dilakukan di masa lalu. 昨日[きのう]、テレビを見[み]ませんでした berarti menonton TV tidak terjadi kemarin; 先週[せんしゅう]、友達[ともだち]に会[あ]いませんでした berarti pertemuan itu tidak terjadi minggu lalu. Keterangan waktu lampau — 昨日[きのう], 先週[せんしゅう], 先月[せんげつ], 去年[きょねん] — adalah penanda yang paling jelas.\n\nPembentukannya memakai masu stem yang sama dengan Vます (G019). 食[た]べます menjadi 食[た]べませんでした, 行[い]きます menjadi 行[い]きませんでした, します menjadi しませんでした. Bentuk ini adalah gabungan dari dua hal yang sudah dipelajari: ません (G020) untuk penyangkalan dan でした untuk waktu lampau. Karena itu ませんでした berlaku sama untuk ketiga kelompok kata kerja — tidak ada perubahan bunyi yang perlu dihafal.\n\nYang paling sering salah adalah mencampur waktu dan penutup. ませんでした tidak pernah berpasangan dengan 明日[あした] atau keterangan masa depan, dan ません tidak pernah berpasangan dengan 昨日[きのう] untuk menyatakan kejadian kemarin. Sebelum menutup kalimat, periksa keterangan waktunya: lampau atau bukan, kebiasaan atau satu kejadian?',
-  visual: { kind: 'formation', caption: 'Stem-nya sama — penutupnya menggabungkan penyangkalan dan masa lalu.', items: [
-    { label: 'Masu stem', form: '読[よ]み', description: 'Sama seperti pada 読[よ]みます.' },
-    { label: 'Negatif ＋ lampau', form: 'ませんでした', description: 'ません (tidak) ＋ でした (lampau).' },
-    { label: 'Hasil', form: '読[よ]みませんでした', description: 'Tidak membaca — kemarin.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kegiatan yang tidak dilakukan di masa lalu.',
-    'Ambil masu stem kata kerjanya (buang ます).',
-    'Tempel ませんでした sebagai penutup.',
-    'Periksa waktunya: keterangan waktu harus lampau, bukan masa depan.'
-  ], borderline: { situation: 'Kamu ingin bercerita bahwa kemarin kamu tidak menonton TV, tetapi kamu biasanya menonton TV setiap hari.', choice: '昨日[きのう]、テレビを見[み]ませんでした。', reason: 'ませんでした dengan 昨日[きのう] membatasi penyangkalan pada kemarin saja — kebiasaan menontonmu tidak disangkal. Kalau kamu memakai 毎日[まいにち]、テレビを見[み]ません (G020), kamu justru menyatakan tidak pernah menonton.' } },
-  comparison: { title: 'Tidak lampau atau tidak nonpast', leftLabel: '昨日[きのう]、テレビを見[み]ませんでした。', rightLabel: '毎日[まいにち]、テレビを見[み]ません。', rows: [
-    { aspect: 'Waktu', left: 'Kemarin — satu kejadian lampau.', right: 'Setiap hari — kebiasaan.' },
-    { aspect: 'Masu stem', left: '見[み] — sama.', right: '見[み] — sama.' },
-    { aspect: 'Penutup', left: 'ませんでした.', right: 'ません.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan kegiatanmu kemarin kepada teman.', ja: '昨日[きのう]、テレビを見[み]ませんでした。', translation: 'Kemarin, saya tidak menonton TV.', note: '昨日[きのう] menandai masa lalu; ませんでした menutup kalimat sebagai penyangkalan lampau.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apakah kamu menonton TV kemarin.', ja: 'A：昨日[きのう]、テレビを見[み]ましたか。\nB：いいえ、見[み]ませんでした。', translation: 'A: Kemarin, apakah kamu menonton TV?\nB: Tidak, saya tidak menonton.', note: 'Pertanyaan ましたか dijawab dengan ませんでした — pasangan negatif lampaunya.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang akhir pekan lalu.', ja: '先週[せんしゅう]の土曜日[どようび]、友達[ともだち]に会[あ]いませんでした。映画[えいが]も見[み]ませんでした。日曜日[にちようび]、家[いえ]で本[ほん]を読[よ]みました。', translation: 'Sabtu minggu lalu, saya tidak bertemu teman. Film juga tidak saya tonton. Minggu, saya membaca buku di rumah.', note: 'Dua penyangkalan lampau dengan ませんでした, satu pernyataan lampau dengan ました.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan でした setelah ません",
+      "pattern": "Vません + でした",
+      "groups": [
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "読[よ]みません",
+          "stem": "読[よ]み",
+          "result": "読[よ]みませんでした"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "行[い]きません",
+          "stem": "行[い]き",
+          "result": "行[い]きませんでした"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "見[み]ません",
+          "stem": "見[み]",
+          "result": "見[み]ませんでした"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "食[た]べません",
+          "stem": "食[た]べ",
+          "result": "食[た]べませんでした"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "しません",
+          "stem": "し",
+          "result": "しませんでした"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "来[き]ません",
+          "stem": "来[き]",
+          "result": "来[き]ませんでした"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Meluruskan dugaan tentang akhir pekan",
+          "ja": "先週[せんしゅう]の週末[しゅうまつ]、写真[しゃしん]を撮[と]りませんでした。",
+          "translation": "Akhir pekan lalu saya tidak mengambil foto."
+        },
+        {
+          "use": "Menjawab pertanyaan tentang belanja",
+          "ja": "いいえ、本[ほん]を買[か]いませんでした。",
+          "translation": "Tidak, saya tidak membeli buku."
+        }
+      ],
+      "note": "Gunakan bentuk ません secara utuh sebelum menambahkan でした. Pangkalnya tetap sama di ketiga kelompok, termasuk 来[き] pada 来[き]ません dan 来[き]ませんでした. Saat mulai dari bentuk ます, ubah ます menjadi ません terlebih dahulu agar kedua akhiran itu tidak bertumpuk."
+    },
+    "examples": {
+      "heading": "Meluruskan dugaan dan menjawab pertanyaan",
+      "sentence": {
+        "label": "Kabar tentang akhir pekan",
+        "ja": "先週[せんしゅう]の週末[しゅうまつ]、公園[こうえん]へ行[い]きませんでした。",
+        "translation": "Akhir pekan lalu saya tidak pergi ke taman."
+      },
+      "dialogue": {
+        "label": "Menjawab pertanyaan tentang kemarin",
+        "turns": [
+          {
+            "ja": "A: 昨日[きのう]、勉強[べんきょう]しましたか。",
+            "translation": "Kemarin kamu belajar?"
+          },
+          {
+            "ja": "B: いいえ、勉強[べんきょう]しませんでした。",
+            "translation": "Tidak, saya tidak belajar."
+          }
+        ],
+        "note": "か menjadikan 勉強[べんきょう]しました sebuah pertanyaan tentang kegiatan lampau. B menjawab dengan いいえ dan menyatakan bahwa kegiatan belajar itu tidak dilakukan. B cukup mengandalkan 昨日[きのう] yang disebut oleh A."
+      },
+      "reading": {
+        "label": "Catatan tentang hari Sabtu",
+        "ja": "土曜日[どようび]は映画[えいが]を見[み]ませんでした。\n本[ほん]を読[よ]みました。",
+        "translation": "Sabtu lalu saya tidak menonton film. Saya membaca buku."
+      }
+    },
+    "usage": {
+      "heading": "Memilih bentuk saat kegiatan tidak terjadi",
+      "steps": [
+        "Pilih kata kerja yang menyebut kegiatan itu. Kalau yang dibahas adalah mengambil foto, gunakan 写真[しゃしん]を撮[と]る sebagai ungkapan dasarnya.",
+        "Jika penutur menyatakan bahwa kegiatan itu tidak dilakukan, pilih bentuk negatif.",
+        "Tentukan apakah pembicaraan merujuk ke waktu lampau. Sebutkan waktunya jika pendengar belum tahu hari atau periode yang dimaksud.",
+        "Untuk menyampaikan penyangkalan tentang waktu lampau dengan sopan, mulai dari ません dan tambahkan でした."
+      ],
+      "borderlineTitle": "Saat hari Minggu sudah menjadi topik",
+      "borderline": "Kamu dan temanmu sedang membicarakan hari Minggu yang baru lewat. Ia bertanya apakah kamu menonton film pada hari itu.\n\n映画[えいが]を見[み]ませんでした。 — Saya tidak menonton film.\n\nBentuk 見[み]ませんでした menempatkan penyangkalan di masa lampau. Percakapan menentukan bahwa hari yang dimaksud adalah Minggu. Jika perlu menegaskan harinya, kamu juga bisa menambahkan 日曜日[にちようび]は. Riwayat menonton dan rencana berikutnya memerlukan informasi lain."
+    },
+    "comparison": {
+      "heading": "Rencana besok dan laporan kemarin",
+      "leftLabel": "Vません",
+      "rightLabel": "Vませんでした",
+      "rows": [
+        {
+          "aspect": "Penyangkalan",
+          "left": "Sopan dan negatif",
+          "right": "Sopan dan negatif"
+        },
+        {
+          "aspect": "Waktu dalam contoh",
+          "left": "Besok, ditunjukkan oleh 明日[あした]",
+          "right": "Kemarin, ditunjukkan oleh 昨日[きのう]"
+        },
+        {
+          "aspect": "Akhiran kata kerja",
+          "left": "行[い]き + ません",
+          "right": "行[い]き + ません + でした"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "明日[あした]は公園[こうえん]へ行[い]きません。",
+          "right": "昨日[きのう]は公園[こうえん]へ行[い]きませんでした。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Besok saya tidak akan pergi ke taman.",
+          "right": "Kemarin saya tidak pergi ke taman."
+        }
+      ],
+      "note": "Vません dipakai untuk konteks nonlampau. Selain rencana seperti pada contoh dengan 明日[あした], bentuk ini juga bisa menyatakan kebiasaan negatif jika konteksnya membahas rutinitas. Vませんでした menempatkan penyangkalan pada waktu lampau.",
+      "mistakesHeading": "Periksa akhiran dan waktu yang dimaksud",
+      "mistakes": [
+        {
+          "wrong": "見[み]ますませんでした",
+          "right": "見[み]ませんでした",
+          "reason": "Bentuk ini tidak gramatikal karena ます dan ません bertumpuk. Gunakan 見[み]ません sebagai bentuk awal, lalu tambahkan でした."
+        },
+        {
+          "wrong": "昨日[きのう]、本[ほん]を読[よ]みません。",
+          "right": "昨日[きのう]、本[ほん]を読[よ]みませんでした。",
+          "reason": "読[よ]みません gramatikal untuk konteks nonlampau yang sesuai. Dalam laporan tentang kemarin, tambahkan でした untuk menempatkan penyangkalan di masa lampau."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan pilih satu jawaban yang paling sesuai. Perhatikan kegiatan yang dibicarakan dan periode yang dimaksud."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan Vませんでした untuk melaporkan dengan sopan bahwa kegiatan tidak dilakukan atau tidak terjadi pada waktu lampau.",
+        "Mulai dari Vません, pertahankan bentuk itu, lalu tambahkan でした.",
+        "Penyangkalan mengikuti periode yang disebut atau dipahami dari percakapan. Alasan dan rencana berikutnya perlu informasi tersendiri.\n\nSaat menceritakan hari Minggu yang baru lewat, kamu bisa melaporkan kegiatan yang tidak kamu lakukan dengan kalimat ini.\n日曜日[にちようび]は本[ほん]を読[よ]みませんでした。 — Hari Minggu lalu saya tidak membaca buku."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Temanmu mengira kamu menonton film dan membeli buku kemarin. Balas dengan dua kalimat sopan. Pada kalimat pertama, sebutkan bahwa kamu tidak menonton film kemarin. Pada kalimat kedua, sebutkan bahwa kamu tidak membeli buku pada hari yang sama."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "昨日[きのう] menempatkan ceritanya pada hari Minggu yang baru lewat. 映画[えいが]を見[み] menyebut kegiatan menonton film. Dengan ませんでした, kamu menyatakan dengan sopan bahwa **kegiatan itu tidak kamu lakukan** pada hari tersebut.",
+        "conclusion": "Alasan kamu tidak menonton film perlu dijelaskan tersendiri.",
+        "note": {
+          "heading": "Letakkan “tidak” dalam konteks waktunya",
+          "body": "“Kemarin saya tidak menonton film” menyampaikan kegiatan dan hari yang dimaksud. Kesimpulan tentang apakah kamu pernah menonton film pada hari lain memerlukan informasi tambahan."
+        }
+      },
+      "formation": {
+        "intro": "Bentuk setara — pangkal bentuk ます + ませんでした\n\nMulai dari bentuk sopan negatif yang berakhir dengan ません, lalu tambahkan でした. **Pangkal bentuk ます** adalah bagian kata kerja yang tersisa setelah ます dihilangkan. Pangkal yang sama ada pada bentuk ません.\n\nPada tabel, kolom bentuk awal berisi kata kerja yang berakhiran ません. Arti tiap bentuk — 読[よ]みません (tidak membaca), 行[い]きません (tidak pergi), 見[み]ません (tidak melihat atau tidak menonton), 食[た]べません (tidak makan), しません (tidak melakukan), 来[き]ません (tidak datang).",
+        "worked": [
+          {
+            "form": "見[み]ます",
+            "label": "Bentuk awal untuk mengenali pangkal"
+          },
+          {
+            "form": "見[み]ません",
+            "label": "Bentuk sopan negatif"
+          },
+          {
+            "form": "見[み]ませんでした",
+            "label": "Bentuk sopan negatif lampau"
+          }
+        ],
+        "translation": "Tidak menonton, dalam laporan lampau.",
+        "rowsHeading": "Bentuk ません · Pangkal · Bentuk ませんでした",
+        "rows": [
+          {
+            "verb": "読[よ]みません",
+            "stem": "読[よ]み",
+            "result": "読[よ]みませんでした"
+          },
+          {
+            "verb": "行[い]きません",
+            "stem": "行[い]き",
+            "result": "行[い]きませんでした"
+          },
+          {
+            "verb": "見[み]ません",
+            "stem": "見[み]",
+            "result": "見[み]ませんでした"
+          },
+          {
+            "verb": "食[た]べません",
+            "stem": "食[た]べ",
+            "result": "食[た]べませんでした"
+          },
+          {
+            "verb": "しません",
+            "stem": "し",
+            "result": "しませんでした"
+          },
+          {
+            "verb": "来[き]ません",
+            "stem": "来[き]",
+            "result": "来[き]ませんでした"
+          }
+        ],
+        "variantsHeading": "Menyebut waktu dan mengandalkan konteks",
+        "noteHeading": "Periksa akhir kata kerja"
+      },
+      "examples": {
+        "intro": "Perhatikan cara penutur menyebutkan kegiatan yang tidak dilakukan dalam tiga situasi berikut.",
+        "sentenceNote": "公園[こうえん]へ menunjukkan tujuan dari kegiatan yang dibicarakan. 行[い]きませんでした menyatakan bahwa kunjungan itu tidak terjadi pada akhir pekan yang disebut di awal.",
+        "readingNote": "土曜日[どようび]は memberi kerangka waktu untuk kedua kalimat dalam catatan ini. 見[み]ませんでした menyatakan bahwa kegiatan menonton tidak dilakukan, lalu 読[よ]みました melaporkan kegiatan membaca pada hari yang sama.",
+        "sentenceContext": "Seorang teman mengira kamu pergi ke taman akhir pekan lalu. Kamu meluruskan dugaannya. 公園[こうえん] berarti “taman”.",
+        "dialogueContext": "A dan B sedang membahas persiapan untuk kelas. A ingin tahu apakah B belajar kemarin. 勉強[べんきょう]する berarti “belajar”.",
+        "readingContext": "Dalam catatan akhir pekan untuk teman, kamu menceritakan kegiatan hari Sabtu. Kamu menulis bahwa kamu tidak menonton film dan menyebut apa yang kamu lakukan hari itu."
+      },
+      "usage": {
+        "intro": "Sebelum memilih akhiran, tentukan kegiatan yang sedang dibicarakan dan periode yang dimaksud.",
+        "titles": [
+          "Kegiatan apa yang dibicarakan?",
+          "Apakah kegiatan itu dilakukan?",
+          "Waktu mana yang dibicarakan?",
+          "Bentuk sopan mana yang sesuai?"
+        ],
+        "examplesHeading": "Menyebut waktu dan mengandalkan konteks",
+        "examples": [
+          {
+            "label": "Meluruskan dugaan tentang akhir pekan — Temanmu mengira kamu mengambil foto akhir pekan lalu. Kamu menyebut waktunya agar jelas bahwa kamu sedang membicarakan akhir pekan yang baru lewat.",
+            "ja": "先週[せんしゅう]の週末[しゅうまつ]、写真[しゃしん]を撮[と]りませんでした。",
+            "translation": "Akhir pekan lalu saya tidak mengambil foto."
+          },
+          {
+            "label": "Menjawab pertanyaan tentang belanja — Temanmu bertanya apakah kamu membeli buku kemarin. Kamu memberi jawaban singkat.",
+            "ja": "いいえ、本[ほん]を買[か]いませんでした。",
+            "translation": "Tidak, saya tidak membeli buku."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kamu membicarakan kegiatan yang sama, yaitu pergi ke taman. Pada contoh pertama kamu menjelaskan rencana besok. Pada contoh kedua kamu menceritakan apa yang tidak kamu lakukan kemarin.",
+        "closing": "Perhatikan akhiran kata kerja dan periode yang sedang dibicarakan."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G062-Q4",
+            "heading": "Cerita dari taman"
+          },
+          {
+            "questionId": "G062-Q5",
+            "heading": "Obrolan tentang belanja"
+          },
+          {
+            "questionId": "G062-Q6",
+            "heading": "Memeriksa catatan hari Sabtu"
+          },
+          {
+            "questionId": "G062-Q7",
+            "heading": "Kabar tentang Mina"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "昨日[きのう]",
+            "translation": "kemarin"
+          },
+          {
+            "ja": "映画[えいが]",
+            "translation": "film"
+          },
+          {
+            "ja": "本[ほん]",
+            "translation": "buku"
+          },
+          {
+            "ja": "見[み]ません",
+            "translation": "tidak menonton atau tidak melihat"
+          },
+          {
+            "ja": "買[か]いません",
+            "translation": "tidak membeli"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama menyangkal kegiatan menonton film. Kalimat kedua menyangkal kegiatan membeli buku.",
+          "Kedua kalimat merujuk ke kemarin. Kamu bisa menyebut waktunya pada kalimat pertama jika periode pada kalimat kedua masih jelas.",
+          "Kata kerja pada kedua kalimat berakhir dengan ませんでした."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “tidak menonton” bisa dipakai untuk kemarin maupun besok. Keterangan waktu atau percakapan memberi tahu kapan. Dalam bentuk sopan bahasa Jepang yang dipelajari di sini, kata kerja memakai ませんでした saat penyangkalan merujuk ke masa lampau.",
+  "meaning": "Hari Senin, temanmu mengira kamu menonton film pada hari Minggu. Kamu meluruskan dugaannya.\n\n昨日[きのう]、映画[えいが]を見[み]ませんでした。 — Kemarin saya tidak menonton film.\n\n昨日[きのう] menempatkan ceritanya pada hari Minggu yang baru lewat. 映画[えいが]を見[み] menyebut kegiatan menonton film. Dengan ませんでした, kamu menyatakan dengan sopan bahwa **kegiatan itu tidak kamu lakukan** pada hari tersebut.\n\nAlasan kamu tidak menonton film perlu dijelaskan tersendiri.\n\n“Kemarin saya tidak menonton film” menyampaikan kegiatan dan hari yang dimaksud. Kesimpulan tentang apakah kamu pernah menonton film pada hari lain memerlukan informasi tambahan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan でした setelah ません",
+    "items": [
+      {
+        "label": "Bentuk awal untuk mengenali pangkal",
+        "form": "見[み]ます",
+        "description": "Kenali pangkal 見[み] pada bentuk ます."
+      },
+      {
+        "label": "Bentuk sopan negatif",
+        "form": "見[み]ません",
+        "description": "Ganti ます dengan ません untuk membentuk negatif sopan."
+      },
+      {
+        "label": "Bentuk sopan negatif lampau",
+        "form": "見[み]ませんでした",
+        "description": "Tambahkan でした setelah ません untuk menempatkan penyangkalan di masa lampau."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Kegiatan apa yang dibicarakan? Pilih kata kerja yang menyebut kegiatan itu. Kalau yang dibahas adalah mengambil foto, gunakan 写真[しゃしん]を撮[と]る sebagai ungkapan dasarnya.",
+      "Apakah kegiatan itu dilakukan? Jika penutur menyatakan bahwa kegiatan itu tidak dilakukan, pilih bentuk negatif.",
+      "Waktu mana yang dibicarakan? Tentukan apakah pembicaraan merujuk ke waktu lampau. Sebutkan waktunya jika pendengar belum tahu hari atau periode yang dimaksud.",
+      "Bentuk sopan mana yang sesuai? Untuk menyampaikan penyangkalan tentang waktu lampau dengan sopan, mulai dari ません dan tambahkan でした."
+    ],
+    "borderline": {
+      "situation": "Kamu dan temanmu sedang membicarakan hari Minggu yang baru lewat. Ia bertanya apakah kamu menonton film pada hari itu.",
+      "choice": "映画[えいが]を見[み]ませんでした。",
+      "reason": "Bentuk 見[み]ませんでした menempatkan penyangkalan di masa lampau. Percakapan menentukan bahwa hari yang dimaksud adalah Minggu. Jika perlu menegaskan harinya, kamu juga bisa menambahkan 日曜日[にちようび]は. Riwayat menonton dan rencana berikutnya memerlukan informasi lain."
+    }
+  },
+  "comparison": {
+    "title": "Rencana besok dan laporan kemarin",
+    "leftLabel": "Vません",
+    "rightLabel": "Vませんでした",
+    "rows": [
+      {
+        "aspect": "Penyangkalan",
+        "left": "Sopan dan negatif",
+        "right": "Sopan dan negatif"
+      },
+      {
+        "aspect": "Waktu dalam contoh",
+        "left": "Besok, ditunjukkan oleh 明日[あした]",
+        "right": "Kemarin, ditunjukkan oleh 昨日[きのう]"
+      },
+      {
+        "aspect": "Akhiran kata kerja",
+        "left": "行[い]き + ません",
+        "right": "行[い]き + ません + でした"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "明日[あした]は公園[こうえん]へ行[い]きません。",
+        "right": "昨日[きのう]は公園[こうえん]へ行[い]きませんでした。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Besok saya tidak akan pergi ke taman.",
+        "right": "Kemarin saya tidak pergi ke taman."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman mengira kamu pergi ke taman akhir pekan lalu. Kamu meluruskan dugaannya. 公園[こうえん] berarti “taman”.",
+      "ja": "先週[せんしゅう]の週末[しゅうまつ]、公園[こうえん]へ行[い]きませんでした。",
+      "translation": "Akhir pekan lalu saya tidak pergi ke taman.",
+      "note": "公園[こうえん]へ menunjukkan tujuan dari kegiatan yang dibicarakan. 行[い]きませんでした menyatakan bahwa kunjungan itu tidak terjadi pada akhir pekan yang disebut di awal."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B sedang membahas persiapan untuk kelas. A ingin tahu apakah B belajar kemarin. 勉強[べんきょう]する berarti “belajar”.",
+      "ja": "A: 昨日[きのう]、勉強[べんきょう]しましたか。\nB: いいえ、勉強[べんきょう]しませんでした。",
+      "translation": "A: Kemarin kamu belajar?\nB: Tidak, saya tidak belajar.",
+      "note": "か menjadikan 勉強[べんきょう]しました sebuah pertanyaan tentang kegiatan lampau. B menjawab dengan いいえ dan menyatakan bahwa kegiatan belajar itu tidak dilakukan. B cukup mengandalkan 昨日[きのう] yang disebut oleh A."
+    },
+    {
+      "kind": "reading",
+      "context": "Dalam catatan akhir pekan untuk teman, kamu menceritakan kegiatan hari Sabtu. Kamu menulis bahwa kamu tidak menonton film dan menyebut apa yang kamu lakukan hari itu.",
+      "ja": "土曜日[どようび]は映画[えいが]を見[み]ませんでした。\n本[ほん]を読[よ]みました。",
+      "translation": "Sabtu lalu saya tidak menonton film. Saya membaca buku.",
+      "note": "土曜日[どようび]は memberi kerangka waktu untuk kedua kalimat dalam catatan ini. 見[み]ませんでした menyatakan bahwa kegiatan menonton tidak dilakukan, lalu 読[よ]みました melaporkan kegiatan membaca pada hari yang sama."
+    }
   ],
-  production: { prompt: 'Katakan dua kegiatan yang tidak kamu lakukan kemarin.', given: ['昨日[きのう] — kemarin', 'テレビを見[み]ます — menonton TV', '買[か]い物[もの]に行[い]きます — pergi berbelanja'], rubric: ['Kedua kalimat memakai bentuk ませんでした yang benar.', 'Masu stem utuh: 見[み] dan 行[い]き.', '昨日[きのう] berada di awal sebagai keterangan waktu lampau.'], sample: '昨日[きのう]、テレビを見[み]ませんでした。買[か]い物[もの]にも行[い]きませんでした。', translation: 'Kemarin, saya tidak menonton TV. Berbelanja pun tidak saya lakukan.', note: 'も pada kalimat kedua berarti “juga” — dua hal yang sama-sama tidak dilakukan kemarin.' },
-  questions: [
-    { prompt: 'Kamu tidak menonton TV kemarin. Lengkapi kalimatmu.', stem: '昨日[きのう]、テレビを＿＿。', options: ['見[み]ませんでした', '見[み]ません', '見[み]ました', '見[み]ませんです'], answer: 0, feedback: ['Tepat. 昨日[きのう] ＋ ませんでした menyatakan tidak menonton kemarin.', '見[み]ません menyatakan kebiasaan tidak menonton — bertentangan dengan 昨日[きのう].', 'Kalimat ini menyatakan menonton — berlawanan dengan konteks.', 'ませんです bukan bentuk yang benar; penyangkalan lampau memakai ませんでした.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '先週[せんしゅう]、友達[ともだち]に会[あ]いませんでした。', options: ['Pembicara tidak bertemu teman minggu lalu.', 'Pembicara bertemu teman minggu lalu.', 'Pembicara tidak bertemu teman setiap minggu.', 'Pembicara akan bertemu teman minggu depan.'], answer: 0, feedback: ['Tepat. 先週[せんしゅう] ＋ ませんでした menyatakan pertemuan itu tidak terjadi minggu lalu.', 'Kalimat ini memakai ませんでした, bukan ました — maknanya berlawanan.', 'Kebiasaan memakai ません dengan 毎週[まいしゅう], bukan ませんでした dengan 先週[せんしゅう].', 'Minggu depan memakai ます atau ません, bukan ませんでした.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '昨日[きのう]、ご飯[はん]を食[た]べませんです。', options: ['昨日[きのう]、ご飯[はん]を食[た]べませんでした。', '昨日[きのう]、ご飯[はん]を食[た]べました。', '昨日[きのう]、ご飯[はん]を食[た]べません。', '昨日[きのう]、ご飯[はん]を食[た]みませんでした。'], answer: 0, feedback: ['Tepat. Penyangkalan lampau memakai ませんでした; です tidak pernah menutup ません.', 'Kalimat ini gramatikal, tetapi maknanya berbalik menjadi “makan”.', 'ません bertentangan dengan 昨日[きのう]; kegiatan kemarin memakai ませんでした.', 'Masu stem 食[た]べ harus utuh — jangan menghilangkan べ.'] },
-    { prompt: 'Lihat gambar: Doni tidak berenang kemarin karena kolam tutup. Pilih kalimat yang sesuai.', stem: '', options: ['ドニさんは昨日[きのう]、プールで泳[およ]ぎません。', 'ドニさんは昨日[きのう]、プールで泳[およ]ぎました。', 'ドニさんは昨日[きのう]、プールで泳[およ]ぎませんでした。', 'ドニさんは明日[あした]、プールで泳[およ]ぎませんでした。'], answer: 2, feedback: ['ません bertentangan dengan 昨日[きのう]; kejadian kemarin memakai ませんでした.', 'Kalimat ini menyatakan Doni berenang — berlawanan dengan gambar.', 'Tepat. 昨日[きのう] ＋ ませんでした menyatakan Doni tidak berenang kemarin.', 'ませんでした bertentangan dengan 明日[あした]; rencana besok memakai ません.'] }
+  "production": {
+    "prompt": "Temanmu mengira kamu menonton film dan membeli buku kemarin. Balas dengan dua kalimat sopan. Pada kalimat pertama, sebutkan bahwa kamu tidak menonton film kemarin. Pada kalimat kedua, sebutkan bahwa kamu tidak membeli buku pada hari yang sama.",
+    "given": [
+      "昨日[きのう] — kemarin",
+      "映画[えいが] — film",
+      "本[ほん] — buku",
+      "見[み]ません — tidak menonton atau tidak melihat",
+      "買[か]いません — tidak membeli"
+    ],
+    "rubric": [
+      "Kalimat pertama menyangkal kegiatan menonton film. Kalimat kedua menyangkal kegiatan membeli buku.",
+      "Kedua kalimat merujuk ke kemarin. Kamu bisa menyebut waktunya pada kalimat pertama jika periode pada kalimat kedua masih jelas.",
+      "Kata kerja pada kedua kalimat berakhir dengan ませんでした."
+    ],
+    "sample": "昨日[きのう]は映画[えいが]を見[み]ませんでした。\n本[ほん]を買[か]いませんでした。",
+    "translation": "Kemarin saya tidak menonton film.\nSaya tidak membeli buku.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Pada hari Senin, temanmu bertanya apakah kamu mengambil foto di taman kemarin. Kamu pergi ke taman, tetapi tidak mengambil foto. Pilih tanggapan untuk menjawab pertanyaannya.",
+      "stem": "",
+      "options": [
+        "写真[しゃしん]を撮[と]りました。",
+        "写真[しゃしん]を撮[と]りませんでした。",
+        "写真[しゃしん]を撮[と]りません。",
+        "公園[こうえん]へ行[い]きませんでした。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "撮[と]りました menyatakan bahwa kamu mengambil foto. Dalam situasi ini, kegiatan mengambil foto tidak dilakukan.",
+        "撮[と]りませんでした menyatakan bahwa kamu tidak mengambil foto pada waktu lampau. Pertanyaan temanmu sudah menyebut “kemarin”.",
+        "撮[と]りません gramatikal untuk konteks nonlampau, misalnya saat menjelaskan bahwa kamu tidak akan mengambil foto. Pertanyaan ini merujuk ke kemarin.",
+        "行[い]きませんでした berarti tidak pergi. Kamu memang pergi ke taman dan sedang menjawab pertanyaan tentang mengambil foto."
+      ]
+    },
+    {
+      "prompt": "Kamu dan temanmu sedang membicarakan belanja pada hari Minggu yang baru lewat. Temanmu mengatakan kalimat berikut. Informasi apa yang ia sampaikan?",
+      "stem": "本[ほん]を買[か]いませんでした。",
+      "options": [
+        "Ia tidak bisa membeli buku hari Minggu itu.",
+        "Ia tidak membeli buku pada hari Sabtu.",
+        "Ia tidak akan membeli buku Minggu depan.",
+        "Ia tidak membeli buku hari Minggu itu."
+      ],
+      "answer": 3,
+      "feedback": [
+        "買[か]いませんでした menyampaikan bahwa pembelian tidak terjadi. Untuk menyimpulkan bahwa ia tidak bisa membeli buku, kamu perlu informasi tambahan.",
+        "Kalimatnya menyatakan bahwa pembelian tidak terjadi di masa lampau. Hari Minggu adalah hari yang sedang dibicarakan.",
+        "Akhiran ませんでした menempatkan penyangkalan di masa lampau. Rencana Minggu depan tidak disampaikan.",
+        "本[ほん]を買[か]いませんでした berarti ia tidak membeli buku. Percakapan menentukan bahwa waktunya hari Minggu yang baru lewat."
+      ]
+    },
+    {
+      "prompt": "Kamu membuat catatan bahwa Sabtu lalu kamu tidak makan kari. Bentuk awalnya 食[た]べません (tidak makan). Pilih perbaikan kalimatnya.",
+      "stem": "土曜日[どようび]はカレーを食[た]べませでした。",
+      "options": [
+        "土曜日[どようび]はカレーを食[た]べませんでした。",
+        "土曜日[どようび]はカレーを食[た]べました。",
+        "土曜日[どようび]はカレーを食[た]べません。",
+        "土曜日[どようび]はカレーを食[た]べますませんでした。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Pertahankan ん pada 食[た]べません, lalu tambahkan でした. Bentuk ini melaporkan bahwa kamu tidak makan kari pada Sabtu lalu.",
+        "食[た]べました sudah tepat sebagai bentuk lampau afirmatif. Kalimat ini menyatakan bahwa kamu makan kari pada hari itu.",
+        "食[た]べません gramatikal untuk konteks nonlampau. Catatan ini membahas Sabtu yang sudah lewat.",
+        "食[た]べますませんでした menumpuk ます dan ません. Mulai dari 食[た]べません, lalu tambahkan でした."
+      ]
+    },
+    {
+      "prompt": "Kelas belajar bersama diadakan minggu lalu. Mina tidak datang saat itu. Lengkapi laporan berikut. Bentuk awalnya 来[き]ません (tidak datang).",
+      "stem": "先週[せんしゅう]、ミナさんは＿＿。",
+      "options": [
+        "来[き]ません",
+        "来[き]ました",
+        "来[き]ませんでした",
+        "来[き]ませんました"
+      ],
+      "answer": 2,
+      "feedback": [
+        "来[き]ません adalah bentuk negatif nonlampau. Untuk laporan minggu lalu, tambahkan でした.",
+        "来[き]ました melaporkan bahwa Mina datang. Laporan yang diminta menyatakan bahwa Mina tidak datang.",
+        "来[き]ません tetap utuh dan diikuti でした. Bentuk ini melaporkan bahwa Mina tidak datang minggu lalu.",
+        "来[き]ません sudah menyatakan penyangkalan. Untuk membentuk lampau, tambahkan でした setelah ません."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '読[よ]みます', to: '読[よ]み → 読[よ]みませんでした。', note: 'Buang ます, pertahankan masu stem, lalu tempel ませんでした.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]きませんでした。', note: 'V1 — masu stem 書[か]き.' },
-    { base: '食[た]べます', formed: '食[た]べませんでした。', note: 'V2 — masu stem 食[た]べ.' },
-    { base: 'します', formed: 'しませんでした。', note: 'V3 — masu stem し.' },
-    { base: '来[き]ます', formed: '来[き]ませんでした。', note: 'V3 — masu stem 来[き]（き）.' }
-  ], note: 'ませんでした = ません ＋ でした. Periksa kecocokan waktu: ませんでした hanya dengan waktu lampau.' },
-  mistakes: [
-    { wrong: 'ご飯[はん]を食[た]みませんでした。', right: 'ご飯[はん]を食[た]べませんでした。', reason: 'Masu stem 食[た]べ harus utuh — jangan menghilangkan べ.' },
-    { wrong: '昨日[きのう]、本[ほん]を読[よ]みませんです。', right: '昨日[きのう]、本[ほん]を読[よ]みませんでした。', reason: 'Penyangkalan lampau memakai ませんでした; です tidak pernah menutup ません.' },
-    { wrong: '昨日[きのう]、本[ほん]を読[よ]みません。', right: '昨日[きのう]、本[ほん]を読[よ]みませんでした。', reason: 'Keterangan waktu 昨日[きのう] menuntut penutup lampau ませんでした.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "見[み]ます",
+        "to": "見[み]ません",
+        "note": "Ganti ます dengan ません dan pertahankan pangkal 見[み]."
+      },
+      {
+        "from": "見[み]ません",
+        "to": "見[み]ませんでした",
+        "note": "Pertahankan 見[み]ません, lalu tambahkan でした."
+      }
+    ],
+    "rows": [
+      {
+        "base": "読[よ]みません",
+        "formed": "読[よ]みませんでした",
+        "note": "Pertahankan 読[よ]みません, lalu tambahkan でした."
+      },
+      {
+        "base": "行[い]きません",
+        "formed": "行[い]きませんでした",
+        "note": "Pertahankan 行[い]きません, lalu tambahkan でした."
+      },
+      {
+        "base": "見[み]ません",
+        "formed": "見[み]ませんでした",
+        "note": "Pertahankan 見[み]ません, lalu tambahkan でした."
+      },
+      {
+        "base": "食[た]べません",
+        "formed": "食[た]べませんでした",
+        "note": "Pertahankan 食[た]べません, lalu tambahkan でした."
+      },
+      {
+        "base": "しません",
+        "formed": "しませんでした",
+        "note": "Pertahankan しません, lalu tambahkan でした."
+      },
+      {
+        "base": "来[き]ません",
+        "formed": "来[き]ませんでした",
+        "note": "Pertahankan 来[き]ません, lalu tambahkan でした."
+      }
+    ],
+    "note": "Gunakan bentuk ません secara utuh sebelum menambahkan でした. Pangkalnya tetap sama di ketiga kelompok, termasuk 来[き] pada 来[き]ません dan 来[き]ませんでした. Saat mulai dari bentuk ます, ubah ます menjadi ません terlebih dahulu agar kedua akhiran itu tidak bertumpuk."
+  },
+  "mistakes": [
+    {
+      "wrong": "見[み]ますませんでした",
+      "right": "見[み]ませんでした",
+      "reason": "Bentuk ini tidak gramatikal karena ます dan ません bertumpuk. Gunakan 見[み]ません sebagai bentuk awal, lalu tambahkan でした."
+    },
+    {
+      "wrong": "昨日[きのう]、本[ほん]を読[よ]みません。",
+      "right": "昨日[きのう]、本[ほん]を読[よ]みませんでした。",
+      "reason": "読[よ]みません gramatikal untuk konteks nonlampau yang sesuai. Dalam laporan tentang kemarin, tambahkan でした untuk menempatkan penyangkalan di masa lampau."
+    }
   ]
 };

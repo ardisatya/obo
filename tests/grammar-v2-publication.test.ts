@@ -1,7 +1,7 @@
 import {expect,it} from 'vitest';
 import {createHash} from 'node:crypto';
 import {grammarSourceIdentity,GRAMMAR_CONTENT_VERSION} from '../scripts/grammar-v2.mjs';
-import {verifyGrammarPublication} from '../scripts/grammar-v2-publication.mjs';
+import {verifyGrammarPublication,verifyOwnerGrammarPublication} from '../scripts/grammar-v2-publication.mjs';
 const hash=(value:string)=>createHash('sha256').update(value).digest('hex');
 async function fixture(){
  const identity=await grammarSourceIdentity(),source='test-workbook-sha';
@@ -25,4 +25,24 @@ it('requires actual matching independent content, dependency and pipeline eviden
 it('rejects an otherwise honest old approval when a newly active lesson has not been reviewed',async()=>{
  const {identity,source,report,approval}=await fixture(),changed=structuredClone(identity);changed.lessons.G999='unreviewed';
  await expect(verifyGrammarPublication(changed,approval,source,async()=>report)).rejects.toThrow(/lesson|materi|review/i);
+});
+
+it('binds project-owner approval to the exact N5 course, including mini-reviews',async()=>{
+ const {identity,source}=await fixture();
+ const course={courseId:'jlpt-n5',editorial:{status:'draft'},unitReviews:[{id:'U01',questions:['original']}]};
+ const {editorial,...content}=course;
+ const courseSha256=hash(JSON.stringify(content));
+ const report='Owner approved '+identity.contentSha256+' and '+courseSha256;
+ const approval={
+  status:'approved',reviewerType:'project-owner',nativeHumanReviewed:false,reviewedAt:'2026-11-25',
+  contentVersion:GRAMMAR_CONTENT_VERSION,sourceSha256:source,baseContentSha256:identity.base,
+  contentSha256:identity.contentSha256,courseSha256,reportFile:'review-owner-1-7-0.md',reportSha256:hash(report),
+ };
+ const readReport=async()=>report;
+ await expect(verifyOwnerGrammarPublication(identity,approval,source,course,readReport)).resolves.toBeUndefined();
+ const changed=structuredClone(course);changed.unitReviews[0].questions[0]='changed';
+ await expect(verifyOwnerGrammarPublication(identity,approval,source,changed,readReport)).rejects.toThrow(/exact/i);
+ await expect(verifyOwnerGrammarPublication(identity,{...approval,reviewerType:'author'},source,course,readReport)).rejects.toThrow(/owner/i);
+ await expect(verifyOwnerGrammarPublication(identity,approval,source,course,async()=>report+'changed')).rejects.toThrow(/report/i);
+ await expect(verifyGrammarPublication(identity,approval,source,readReport)).rejects.toThrow(/independent/i);
 });

@@ -68,7 +68,7 @@ test('wrapped text remains accurate after compact resize, dark theme and typogra
  await expect.poll(()=>page.evaluate(()=>window.obo.settings().then(settings=>settings.fontSize))).toBe(36);
  await expect(page.frameLocator('iframe').locator('body')).toHaveCSS('font-size','36px');await page.keyboard.press('Escape');
  for(const fraction of [.2,.8]){await clickGlyph('p:nth-of-type(8)',32,1,fraction);await expect(popup().locator('blockquote mark')).toHaveText('猫');}
- await expect(popup().getByRole('button',{name:'Simpan 猫 ke deck',exact:true})).toBeInViewport({ratio:1});
+ await expect(popup().getByRole('button',{name:'Simpan 猫 ke dek',exact:true})).toBeInViewport({ratio:1});
  await page.screenshot({path:'.impeccable/review/reader-hit-compact-dark.png',animations:'disabled'});
  const before=await calls(),origin=(await page.locator('iframe').boundingBox())!;await page.mouse.click(origin.x+10,origin.y+origin.height*.5);await settle();await expect(popup()).toHaveCount(0);expect(await calls()).toBe(before);
  await page.getByRole('button',{name:'Tema terang'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','light');await native.evaluate(win=>win.setContentSize(1460,940));

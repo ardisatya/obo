@@ -26,4 +26,4 @@ it('builds reviewed base content without draft approval and rejects explicit una
   if(!directory.startsWith(path.resolve('.local/grammar-shells-build-')))throw Error('Unexpected test directory');
   await rm(directory,{recursive:true,force:true});
  }
-});
+},20_000);

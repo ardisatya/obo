@@ -1,27 +1,31 @@
 {
   "name": "obo-reader",
-  "version": "1.5.0",
+  "version": "1.7.1",
   "private": true,
   "description": "Reading dan Learning Assistant Bahasa Jepang untuk Windows",
   "author": "Obo",
   "main": "dist-electron/main.cjs",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "build": "npm run learn:build && npm run learn:tokenizer && npm run typecheck && vite build --logLevel warn && node scripts/build-electron.mjs",
-    "build:local": "npm run learn:preview && npm run learn:tokenizer && npm run typecheck && vite build --logLevel warn && node scripts/build-electron.mjs",
+    "build": "npm run learn:build && npm run speaking:build && npm run build:app",
+    "build:local": "npm run learn:preview && npm run speaking:build && npm run build:app",
+    "build:app": "npm run learn:tokenizer && npm run typecheck && vite build --logLevel warn && node scripts/build-electron.mjs",
+    "speaking:build": "node scripts/build-speaking.mjs",
     "start": "node scripts/start.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "dictionary:build": "node scripts/build-dictionary.mjs",
     "learn:check": "node scripts/check-learn.mjs",
-    "learn:build": "node scripts/build-learn.mjs && node scripts/build-lexicon.mjs",
+    "learn:build": "node scripts/build-learn.mjs && node scripts/build-lexicon.mjs && node scripts/build-reading.mjs && node scripts/build-listening.mjs",
+    "listening:audio": "node scripts/generate-listening-audio.mjs",
     "learn:publish:grammar": "node scripts/build-learn.mjs --grammar-v2",
     "learn:preview": "node scripts/build-learn-preview.mjs",
     "learn:tokenizer": "node scripts/prepare-learn-tokenizer.mjs",
     "kanji:build": "node scripts/build-kanji-strokes.mjs",
     "icon:export": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-app-icon.ps1",
-    "dist": "npm run build && electron-builder --win nsis --x64",
+    "learn:release:check": "node scripts/build-learn-release.mjs",
+    "dist": "node scripts/build-learn-release.mjs --dist",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
@@ -75,7 +79,8 @@
         "to": "resources",
         "filter": [
           "**/*",
-          "!syllabus/**"
+          "!syllabus/**",
+          "!content/**"
         ]
       }
     ],
@@ -85,6 +90,7 @@
       "signExecutable": false
     },
     "nsis": {
+      "include": "build/installer.nsh",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,

@@ -1,122 +1,567 @@
 export default {
-  id: 'G020',
-  title: 'Menyatakan tidak melakukan dengan Vません',
-  heading: '“Saya tidak (melakukan)...” — kata kerja sopan bentuk negatif nonpast.',
-  definition: 'Bahasa Indonesia menyangkal kata kerja dengan “tidak” di depan: “Saya tidak makan daging.” Bahasa Jepang menaruh penyangkalan di akhir: masu stem yang sama seperti Vます, ditutup dengan ません. Satu stem, dua penutup — positif dan negatif.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '食[た]べ', label: 'MASU STEM', note: '食[た]べます → 食[た]べ（buang ます）' },
-      { form: 'ません', label: 'SOPAN NEGATIF NONPAST', note: 'Penutup sopan yang menyatakan “tidak melakukan”.' },
-      { form: 'か', label: 'TANYA', note: 'ませんか menanyakan — dan bisa menjadi undangan (G049).' }
-    ],
-    caption: '私[わたし]は肉[にく]を食[た]べません。— “Saya tidak makan daging.” Masu stem yang sama, penutup yang menyangkal.',
-    example: { ja: '明日[あした]、学校[がっこう]で日本語[にほんご]を勉強[べんきょう]しません。', translation: 'Besok, saya tidak belajar bahasa Jepang di sekolah. Rencana negatif masa depan.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Ambil masu stem, tempel ません.', pattern: 'masu stem ＋ ません',
-      groups: [
-        { group: 'V1 (godan)', verb: '書[か]きます', stem: '書[か]き', result: '書[か]きません' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べ', result: '食[た]べません' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'し / 来[き]（き）', result: 'しません / 来[き]ません' }
-      ],
-      variants: [
-        { use: 'Kebiasaan negatif', ja: '毎日[まいにち]、テレビを見[み]ません。', translation: 'Setiap hari, saya tidak menonton TV.' },
-        { use: 'Jawaban menolak', ja: 'いいえ、行[い]きません。', translation: 'Tidak, saya tidak pergi.' },
-        { use: 'Tanya', ja: '毎日[まいにち]、コーヒーを飲[の]みませんか。', translation: 'Apakah setiap hari kamu tidak minum kopi? / Maukah minum kopi? (lihat catatan)' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menambahkan です setelah ません, jangan menggandakan ません, dan jangan menempelkan ません pada bentuk kamus. Catatan untuk varian tanya: ませんか bisa menjadi undangan sopan — pemakaian itu dipelajari sebagai pola sendiri di U08 (G049).'
-    },
-    examples: {
-      heading: 'Tiga situasi penyangkalan.',
-      sentence: { label: '1 · Kalimat tunggal — kebiasaan negatif', ja: '私[わたし]は朝[あさ]、コーヒーを飲[の]みません。', translation: 'Pagi hari, saya tidak minum kopi.' },
-      dialogue: {
-        label: '2 · Dialog — menjawab pertanyaan kebiasaan',
-        turns: [
-          { ja: 'A：毎日[まいにち]、テレビを見[み]ますか。', translation: 'Apakah setiap hari kamu menonton TV?' },
-          { ja: 'B：いいえ、見[み]ません。', translation: 'Tidak, saya tidak menonton.' }
-        ],
-        note: 'Jawaban negatif memakai ません yang sama — cukup ganti penutupnya dari ます.'
+  "id": "G020",
+  "title": "Bentuk negatif sopan ～ません",
+  "heading": "Menyampaikan kegiatan yang tidak dilakukan",
+  "definition": "Kamu baru berkenalan dengan seorang rekan kerja. Saat membandingkan jadwal kerja mingguan, kamu menjelaskan bahwa hari Minggu adalah hari liburmu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "日曜日[にちようび]は",
+        "label": "Hari yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — makanan', ja: '私[わたし]は肉[にく]を食[た]べません。魚[さかな]も食[た]べません。野菜[やさい]を食[た]べます。', translation: 'Saya tidak makan daging. Ikan juga tidak saya makan. Saya makan sayur.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kegiatan yang tidak dilakukan.',
-        'Ambil masu stem kata kerjanya (buang ます).',
-        'Tempel ません sebagai penutup.',
-        'Periksa: satu ません saja, tanpa です sesudahnya.'
-      ],
-      borderlineTitle: 'Kasus batas: menyatakan tidak pergi vs mengajak',
-      borderline: '行[い]きません dan 行[い]きませんか hanya berbeda か di akhir, tetapi fungsinya jauh berbeda. Teman mengajakmu dan kamu tidak bisa ikut: jawab すみません、行[い]きません — itu pernyataan bahwa kamu tidak pergi. Kalau kamu justru berkata 行[い]きませんか kepada temanmu, kamu malah mengajaknya pergi (G049).'
-    },
-    comparison: {
-      heading: 'Vません vs Vます — tidak melakukan vs melakukan.', leftLabel: '～ません', rightLabel: '～ます (G019)',
-      rows: [
-        { aspect: 'Makna', left: 'Tidak melakukan kegiatan', right: 'Melakukan kegiatan' },
-        { aspect: 'Masu stem', left: 'Sama: 食[た]べ', right: 'Sama: 食[た]べ' },
-        { aspect: 'Contoh', left: '肉[にく]を食[た]べません。', right: '肉[にく]を食[た]べます。' }
-      ],
-      note: 'Keduanya berbagi masu stem yang sama — hanya penutupnya yang berbeda. Bentuk lampaunya dipelajari di U10: ませんでした (G062), pasangan dari ました (G061).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: 'ご飯[はん]を食[た]みません。', right: 'ご飯[はん]を食[た]べません。', reason: 'Masu stem 食[た]べ harus utuh — jangan menghilangkan べ.' },
-        { wrong: 'テレビを見[み]ませんです。', right: 'テレビを見[み]ません。', reason: 'ません sudah lengkap sebagai penutup sopan; jangan menambahkan です.' },
-        { wrong: 'コーヒーを飲[の]みませんません。', right: 'コーヒーを飲[の]みません。', reason: 'Satu kalimat hanya punya satu penutup ません. Jangan menggandakannya.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vません = masu stem ＋ ません; stem-nya sama dengan Vます.',
-        'ません dipakai untuk kebiasaan negatif dan rencana negatif.',
-        'ませんか bisa menjadi undangan sopan (G049, U08) — jangan tertukar dengan pernyataan ません.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan dua hal yang tidak kamu lakukan setiap hari.' }
+      {
+        "form": "働[はたら]き",
+        "label": "Pangkal kata kerja"
+      },
+      {
+        "form": "ません",
+        "label": "Akhiran negatif sopan"
+      }
+    ],
+    "caption": "Hari yang dibicarakan + pangkal kata kerja + akhiran negatif sopan",
+    "example": {
+      "ja": "日曜日[にちようび]は働[はたら]きません。",
+      "translation": "Saya tidak bekerja pada hari Minggu."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menyangkal dengan “tidak” sebelum kata kerja, dan kata kerjanya tetap sama. Bahasa Jepang mengubah penutupnya: ます menjadi ません, sementara masu stem di depannya tidak berubah. Jadi yang perlu dihafal bukan kata kerja baru — hanya penutup yang berbeda.',
-  meaning: 'Vません menyatakan kegiatan yang tidak dilakukan, baik sebagai kebiasaan maupun rencana. 毎日[まいにち]、テレビを見[み]ません berarti menonton TV bukan kebiasaan; 明日[あした]、学校[がっこう]で勉強[べんきょう]しません berarti besok tidak ada rencana belajar. Seperti halnya ます, keterangan waktulah yang memberi tahu apakah ini kebiasaan atau masa depan.\n\nPembentukannya memakai masu stem yang sama dengan Vます (G019). 食[た]べます menjadi 食[た]べません, 行[い]きます menjadi 行[い]きません, します menjadi しません. Karena stem-nya sama, pelajar yang sudah menguasai Vます hanya perlu mengganti penutupnya — tidak ada kelompok baru yang perlu dihafal.\n\nHati-hati dengan bentuk tanya ませんか. Sebagai pertanyaan biasa ia menanyakan kebiasaan negatif, tetapi dalam percakapan ia sering berfungsi sebagai undangan sopan: コーヒーを飲[の]みませんか lebih sering berarti “Maukah minum kopi?” daripada “Apakah kamu tidak minum kopi?” Pemakaian undangan itu dipelajari sebagai pola sendiri di U08 (G049); di bab ini, fokuslah pada ません sebagai pernyataan negatif.',
-  visual: { kind: 'formation', caption: 'Stem-nya sama dengan Vます — hanya penutupnya yang berbalik menjadi ません.', items: [
-    { label: 'Masu stem', form: '食[た]べ', description: 'Sama seperti pada 食[た]べます.' },
-    { label: 'Penutup negatif', form: 'ません', description: '“Tidak” — menutup kalimat dengan sopan.' },
-    { label: 'Hasil', form: '食[た]べません', description: 'Tidak makan — kebiasaan atau rencana.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kegiatan yang tidak dilakukan.',
-    'Ambil masu stem kata kerjanya (buang ます).',
-    'Tempel ません sebagai penutup.',
-    'Periksa: satu ません saja, tanpa です sesudahnya.'
-  ], borderline: { situation: 'Teman mengajakmu makan siang besok, tetapi kamu tidak bisa ikut.', choice: 'すみません、明日[あした]は行[い]きません。', reason: '行[い]きません menyatakan kamu tidak pergi — itu jawaban penolakan yang tepat. Kalau kamu menjawab 行[い]きませんか, kamu justru mengajak temanmu pergi (G049), kebalikan dari maksudmu.' } },
-  comparison: { title: 'Tidak melakukan atau melakukan', leftLabel: '肉[にく]を食[た]べません。', rightLabel: '肉[にく]を食[た]べます。', rows: [
-    { aspect: 'Makna', left: 'Tidak makan daging.', right: 'Makan daging.' },
-    { aspect: 'Masu stem', left: '食[た]べ — sama.', right: '食[た]べ — sama.' },
-    { aspect: 'Penutup', left: 'ません.', right: 'ます.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menjelaskan kebiasaan pagimu kepada teman.', ja: '私[わたし]は朝[あさ]、コーヒーを飲[の]みません。', translation: 'Pagi hari, saya tidak minum kopi.', note: '朝[あさ] menandai waktu kebiasaan; ません menyangkal kegiatan minum.' },
-    { kind: 'dialogue', context: 'Teman menanyakan kebiasaan menonton TV-mu.', ja: 'A：毎日[まいにち]、テレビを見[み]ますか。\nB：いいえ、見[み]ません。', translation: 'A: Apakah setiap hari kamu menonton TV?\nB: Tidak, saya tidak menonton.', note: 'Jawaban negatif memakai ません — stem 見[み] tetap sama.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang makananmu.', ja: '私[わたし]は肉[にく]を食[た]べません。魚[さかな]も食[た]べません。野菜[やさい]を食[た]べます。', translation: 'Saya tidak makan daging. Ikan juga tidak saya makan. Saya makan sayur.', note: 'Dua penyangkalan dengan ません, satu pernyataan dengan ます — stem 食[た]べ sama di ketiganya.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Pertahankan pangkal, ganti akhirannya",
+      "pattern": "pangkal bentuk ます + ません",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "読[よ]みます",
+          "stem": "読[よ]み",
+          "result": "読[よ]みません"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べます",
+          "stem": "食[た]べ",
+          "result": "食[た]べません"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[き]ます",
+          "stem": "来[き]",
+          "result": "来[き]ません"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Rutinitas mingguan",
+          "ja": "日曜日[にちようび]は働[はたら]きません。",
+          "translation": "Saya tidak bekerja pada hari Minggu."
+        },
+        {
+          "use": "Rencana besok",
+          "ja": "明日[あした]は働[はたら]きません。",
+          "translation": "Besok saya tidak akan bekerja."
+        }
+      ],
+      "note": "Saat mulai dari bentuk kamus, gunakan aturan ～ます yang sudah dipelajari. 帰[かえ]る dan 起[お]きる sama-sama berakhiran る, tetapi pangkalnya berbeda: 帰[かえ]り dan 起[お]き. Pada 来[き]ます dan 来[き]ません, 来[き] tetap dibaca き."
+    },
+    "examples": {
+      "heading": "Dari rutinitas ke rencana yang dibicarakan",
+      "sentence": {
+        "label": "Hari libur belajar",
+        "ja": "日曜日[にちようび]は勉強[べんきょう]しません。",
+        "translation": "Saya tidak belajar pada hari Minggu."
+      },
+      "dialogue": {
+        "label": "Mengecek kehadiran besok",
+        "turns": [
+          {
+            "ja": "A: 明日[あした]は来[き]ますか。",
+            "translation": "Besok kamu datang?"
+          },
+          {
+            "ja": "B: いいえ、明日[あした]は来[き]ません。",
+            "translation": "Tidak, besok saya tidak akan datang."
+          }
+        ],
+        "note": "A memakai 来[き]ますか untuk menanyakan rencana datang. B menjawab dengan いいえ dan mengubah 来[き]ます menjadi 来[き]ません. 明日[あした]は membatasi jawaban itu pada pertemuan besok."
+      },
+      "reading": {
+        "label": "Mengatur ulang alarm",
+        "ja": "明日[あした]は六時[ろくじ]に起[お]きません。\n八時[はちじ]に起[お]きます。",
+        "translation": "Besok saya tidak akan bangun pukul enam. Saya akan bangun pukul delapan."
+      }
+    },
+    "usage": {
+      "heading": "Memilih bentuk negatif sesuai jadwal",
+      "steps": [
+        "Pilih kata kerja untuk kegiatan itu, misalnya 働[はたら]く jika kamu membicarakan pekerjaan.",
+        "Gunakan hari atau jam jika perlu. 日曜日[にちようび]は dalam jadwal mingguan mengarah pada rutinitas, sedangkan 明日[あした]は mengarah pada besok.",
+        "Gunakan ～ません untuk menyatakan bahwa kegiatan itu tidak dilakukan pada waktu yang dimaksud.",
+        "Cek bentuk ～ます terlebih dahulu. Bagian sebelum ます tetap sama ketika akhirannya diganti menjadi ません."
+      ],
+      "borderlineTitle": "Penyangkalan dengan waktu yang terbatas",
+      "borderline": "Seorang rekan bertanya apakah kamu masuk kerja besok. Dia belum tahu alasan atau jadwal mingguanmu.\n\n明日[あした]は働[はたら]きません。\n\nUcapan itu memberi informasi bahwa kamu tidak bekerja besok. Alasan, kemampuan penutur untuk bekerja, dan jadwal kerja pada hari lain masih belum diketahui. Kalau pertanyaannya sudah menyebut besok, 働[はたら]きません。 juga cukup karena waktunya sudah dipahami bersama."
+    },
+    "comparison": {
+      "heading": "Kegiatan yang dilakukan dan yang tidak dilakukan",
+      "leftLabel": "Vます",
+      "rightLabel": "Vません",
+      "rows": [
+        {
+          "aspect": "Sikap terhadap kegiatan",
+          "left": "Afirmatif · menyatakan kegiatan dilakukan",
+          "right": "Negatif · menyatakan kegiatan tidak dilakukan"
+        },
+        {
+          "aspect": "Pangkal dan akhiran",
+          "left": "行[い]き + ます",
+          "right": "行[い]き + ません"
+        },
+        {
+          "aspect": "Kesopanan dan waktu",
+          "left": "Sopan, nonlampau",
+          "right": "Sopan, nonlampau"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "わたしは明日[あした]行[い]きます。",
+          "right": "わたしは明日[あした]行[い]きません。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Saya akan pergi besok.",
+          "right": "Saya tidak akan pergi besok."
+        }
+      ],
+      "note": "行[い]きます menyatakan bahwa penutur akan pergi. 行[い]きません menyatakan bahwa penutur tidak akan pergi. Keduanya sopan dan sama-sama membicarakan waktu nonlampau.",
+      "mistakesHeading": "Dua kesalahan pembentukan",
+      "mistakes": [
+        {
+          "wrong": "読[よ]みますません",
+          "right": "読[よ]みません",
+          "reason": "Bentuk ini tidak gramatikal karena ます dan ません ditumpuk. Lepas ます lebih dahulu, lalu tambahkan ません pada 読[よ]み."
+        },
+        {
+          "wrong": "帰[かえ]ません (untuk arti “tidak pulang”)",
+          "right": "帰[かえ]りません",
+          "reason": "Untuk 帰[かえ]る (pulang), pangkalnya adalah 帰[かえ]り, seperti pada 帰[かえ]ります. Pertahankan り saat mengganti akhirannya."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan pilih satu jawaban yang paling sesuai. Setelah menjawab, periksa petunjuk waktu dan bentuk kata kerjanya."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan ～ません untuk menyatakan dengan sopan bahwa suatu kegiatan tidak dilakukan.",
+        "Ambil pangkal dari bentuk ～ます yang benar. Ganti ます dengan ません.",
+        "Kata waktu dan konteks menunjukkan apakah penyangkalan berlaku untuk rutinitas atau untuk satu kesempatan.\n\n今日[きょう]は帰[かえ]りません。 — Hari ini saya tidak akan pulang."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis",
+        "prompt": "Seorang kenalan bertanya tentang rutinitas dan jadwalmu besok. Tulis dua kalimat sopan. Sebutkan satu kegiatan yang biasanya tidak kamu lakukan pada hari tertentu dan satu kegiatan yang tidak akan kamu lakukan besok."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "日曜日[にちようび]は menetapkan hari yang sedang dibicarakan. 働[はたら]き adalah bagian yang tersisa dari 働[はたら]きます setelah ます dilepas. Akhiran ません menyatakan dengan sopan bahwa kegiatan bekerja tidak dilakukan.",
+        "conclusion": "Karena kalian sedang membahas jadwal mingguan, kalimat itu dipahami sebagai kebiasaan. Pada kalimat lain, penanda seperti 明日[あした] (besok) bisa membatasi penyangkalan pada satu kesempatan.",
+        "note": {
+          "heading": "Perhatikan waktu yang dibicarakan",
+          "body": "Bentuk **negatif nonlampau** ini bisa dipakai untuk rutinitas yang berlaku sekarang atau untuk kegiatan yang tidak akan dilakukan pada waktu tertentu."
+        }
+      },
+      "formation": {
+        "intro": "Pada Vません, V berarti kata kerja. Mulailah dari bentuk ～ます yang sudah benar. Lepas ます untuk mendapatkan **pangkal bentuk ます**, lalu tambahkan ません pada pangkal itu.\n\nArti kata kerja pada tabel — 読[よ]む (membaca), 帰[かえ]る (pulang), 行[い]く (pergi), 食[た]べる (makan), 起[お]きる (bangun), する (melakukan), 来[く]る (datang), 勉強[べんきょう]する (belajar).",
+        "worked": [
+          {
+            "form": "働[はたら]きます",
+            "label": "Mulai dari bentuk ～ます"
+          },
+          {
+            "form": "働[はたら]き",
+            "label": "Lepas ます"
+          },
+          {
+            "form": "働[はたら]きません",
+            "label": "Tambahkan ません"
+          }
+        ],
+        "translation": "Tidak bekerja.",
+        "rowsHeading": "Dari bentuk ～ます ke bentuk ～ません",
+        "rows": [
+          {
+            "verb": "読[よ]みます",
+            "stem": "読[よ]み",
+            "result": "読[よ]みません"
+          },
+          {
+            "verb": "帰[かえ]ります",
+            "stem": "帰[かえ]り",
+            "result": "帰[かえ]りません"
+          },
+          {
+            "verb": "行[い]きます",
+            "stem": "行[い]き",
+            "result": "行[い]きません"
+          },
+          {
+            "verb": "食[た]べます",
+            "stem": "食[た]べ",
+            "result": "食[た]べません"
+          },
+          {
+            "verb": "起[お]きます",
+            "stem": "起[お]き",
+            "result": "起[お]きません"
+          },
+          {
+            "verb": "します",
+            "stem": "し",
+            "result": "しません"
+          },
+          {
+            "verb": "来[き]ます",
+            "stem": "来[き]",
+            "result": "来[き]ません"
+          },
+          {
+            "verb": "勉強[べんきょう]します",
+            "stem": "勉強[べんきょう]し",
+            "result": "勉強[べんきょう]しません"
+          }
+        ],
+        "variantsHeading": "Rutinitas dan rencana dalam bentuk negatif",
+        "noteHeading": "Periksa pangkal dan bacaannya"
+      },
+      "examples": {
+        "intro": "Perhatikan kapan kegiatan itu tidak dilakukan. Petunjuknya bisa berasal dari hari yang disebutkan, rencana yang sudah dibahas, atau jam tertentu.",
+        "sentenceNote": "Percakapan tentang jadwal mingguan membuat 日曜日[にちようび]は merujuk pada hari Minggu dalam rutinitasmu. 勉強[べんきょう]しません menyatakan bahwa kamu tidak belajar pada hari itu.",
+        "readingNote": "六時[ろくじ]に menentukan jam yang disangkal pada kalimat pertama. Kalimat kedua memberi jam penggantinya lewat 八時[はちじ]に. Karena pesannya membahas besok, kedua jam itu merujuk pada hari yang sama.",
+        "sentenceContext": "Seorang teman baru bertanya tentang jadwal belajarmu setiap minggu. Kamu memakai hari Minggu untuk beristirahat.",
+        "dialogueContext": "A dan B baru bertemu di klub. Mereka sudah membicarakan pertemuan besok di tempat yang sama, lalu A memastikan apakah B akan datang.",
+        "readingContext": "Seorang teman mengira kamu akan bangun pukul enam untuk perjalanan besok. Kamu mengirim pesan singkat karena jam keberangkatannya digeser."
+      },
+      "usage": {
+        "intro": "Mulailah dari kegiatan yang ingin kamu sangkal. Setelah itu, pikirkan apakah lawan bicara sudah tahu waktu yang kamu maksud.",
+        "titles": [
+          "Kegiatan apa yang ingin kamu sangkal?",
+          "Waktu mana yang sedang dibicarakan?",
+          "Bagaimana kamu menyampaikannya dengan sopan?",
+          "Apakah pangkalnya sudah tepat?"
+        ],
+        "examplesHeading": "Satu kata kerja, dua cakupan waktu",
+        "examples": [
+          {
+            "label": "Rutinitas mingguan",
+            "ja": "日曜日[にちようび]は働[はたら]きません。",
+            "translation": "Saya tidak bekerja pada hari Minggu."
+          },
+          {
+            "label": "Rencana besok",
+            "ja": "明日[あした]は働[はたら]きません。",
+            "translation": "Besok saya tidak akan bekerja."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan dua jawaban atas pertanyaan yang sama tentang rencanamu besok. Penutur, hari, dan kegiatan yang dibicarakan tetap sama.",
+        "closing": "Jika waktu dan kata kerjanya tetap sama, periksa akhirannya untuk mengetahui apakah kegiatan itu dinyatakan atau disangkal."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G020-Q4",
+            "heading": "Jadwal membaca"
+          },
+          {
+            "questionId": "G020-Q5",
+            "heading": "Pesan tentang jadwal kerja"
+          },
+          {
+            "questionId": "G020-Q6",
+            "heading": "Memeriksa pesan pulang"
+          },
+          {
+            "questionId": "G020-Q7",
+            "heading": "Rencana ke pasar"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "日曜日[にちようび]",
+            "translation": "hari Minggu"
+          },
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "働[はたら]きます",
+            "translation": "bekerja"
+          },
+          {
+            "ja": "読[よ]みます",
+            "translation": "membaca"
+          },
+          {
+            "ja": "勉強[べんきょう]します",
+            "translation": "belajar"
+          }
+        ],
+        "rubric": [
+          "Kedua kata kerja memakai pangkal yang sama seperti pada bentuk ～ます masing-masing.",
+          "Kedua kalimat memakai ません sebagai akhiran kata kerja.",
+          "Kalimat pertama menyebut hari dalam rutinitas. Kalimat kedua membatasi kegiatan pada besok."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “tidak” muncul sebelum kata kerja. Pada pola Jepang ini, penyangkalan ada pada akhiran kata kerja. Kata seperti “besok” atau konteks jadwal mingguan membantu menjelaskan kapan penyangkalan itu berlaku.",
+  "meaning": "Kamu baru berkenalan dengan seorang rekan kerja. Saat membandingkan jadwal kerja mingguan, kamu menjelaskan bahwa hari Minggu adalah hari liburmu.\n\n日曜日[にちようび]は働[はたら]きません。 — Saya tidak bekerja pada hari Minggu.\n\n日曜日[にちようび]は menetapkan hari yang sedang dibicarakan. 働[はたら]き adalah bagian yang tersisa dari 働[はたら]きます setelah ます dilepas. Akhiran ません menyatakan dengan sopan bahwa kegiatan bekerja tidak dilakukan.\n\nKarena kalian sedang membahas jadwal mingguan, kalimat itu dipahami sebagai kebiasaan. Pada kalimat lain, penanda seperti 明日[あした] (besok) bisa membatasi penyangkalan pada satu kesempatan.\n\nBentuk **negatif nonlampau** ini bisa dipakai untuk rutinitas yang berlaku sekarang atau untuk kegiatan yang tidak akan dilakukan pada waktu tertentu.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Pangkalnya tetap. Ganti akhiran ます menjadi ません.",
+    "items": [
+      {
+        "label": "Mulai dari bentuk ～ます",
+        "form": "働[はたら]きます",
+        "description": "Bentuk sopan afirmatif untuk “bekerja”."
+      },
+      {
+        "label": "Lepas ます",
+        "form": "働[はたら]き",
+        "description": "Ini bagian kata kerja yang dipertahankan."
+      },
+      {
+        "label": "Tambahkan ません",
+        "form": "働[はたら]きません",
+        "description": "Bentuk sopan negatif untuk “tidak bekerja”."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Kegiatan apa yang ingin kamu sangkal? Pilih kata kerja untuk kegiatan itu, misalnya 働[はたら]く jika kamu membicarakan pekerjaan.",
+      "Waktu mana yang sedang dibicarakan? Gunakan hari atau jam jika perlu. 日曜日[にちようび]は dalam jadwal mingguan mengarah pada rutinitas, sedangkan 明日[あした]は mengarah pada besok.",
+      "Bagaimana kamu menyampaikannya dengan sopan? Gunakan ～ません untuk menyatakan bahwa kegiatan itu tidak dilakukan pada waktu yang dimaksud.",
+      "Apakah pangkalnya sudah tepat? Cek bentuk ～ます terlebih dahulu. Bagian sebelum ます tetap sama ketika akhirannya diganti menjadi ません."
+    ],
+    "borderline": {
+      "situation": "Seorang rekan bertanya apakah kamu masuk kerja besok. Dia belum tahu alasan atau jadwal mingguanmu.",
+      "choice": "明日[あした]は働[はたら]きません。",
+      "reason": "Ucapan itu memberi informasi bahwa kamu tidak bekerja besok. Alasan, kemampuan penutur untuk bekerja, dan jadwal kerja pada hari lain masih belum diketahui. Kalau pertanyaannya sudah menyebut besok, 働[はたら]きません。 juga cukup karena waktunya sudah dipahami bersama."
+    }
+  },
+  "comparison": {
+    "title": "Kegiatan yang dilakukan dan yang tidak dilakukan",
+    "leftLabel": "Vます",
+    "rightLabel": "Vません",
+    "rows": [
+      {
+        "aspect": "Sikap terhadap kegiatan",
+        "left": "Afirmatif · menyatakan kegiatan dilakukan",
+        "right": "Negatif · menyatakan kegiatan tidak dilakukan"
+      },
+      {
+        "aspect": "Pangkal dan akhiran",
+        "left": "行[い]き + ます",
+        "right": "行[い]き + ません"
+      },
+      {
+        "aspect": "Kesopanan dan waktu",
+        "left": "Sopan, nonlampau",
+        "right": "Sopan, nonlampau"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "わたしは明日[あした]行[い]きます。",
+        "right": "わたしは明日[あした]行[い]きません。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Saya akan pergi besok.",
+        "right": "Saya tidak akan pergi besok."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman baru bertanya tentang jadwal belajarmu setiap minggu. Kamu memakai hari Minggu untuk beristirahat.",
+      "ja": "日曜日[にちようび]は勉強[べんきょう]しません。",
+      "translation": "Saya tidak belajar pada hari Minggu.",
+      "note": "Percakapan tentang jadwal mingguan membuat 日曜日[にちようび]は merujuk pada hari Minggu dalam rutinitasmu. 勉強[べんきょう]しません menyatakan bahwa kamu tidak belajar pada hari itu."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B baru bertemu di klub. Mereka sudah membicarakan pertemuan besok di tempat yang sama, lalu A memastikan apakah B akan datang.",
+      "ja": "A: 明日[あした]は来[き]ますか。\nB: いいえ、明日[あした]は来[き]ません。",
+      "translation": "A: Besok kamu datang?\nB: Tidak, besok saya tidak akan datang.",
+      "note": "A memakai 来[き]ますか untuk menanyakan rencana datang. B menjawab dengan いいえ dan mengubah 来[き]ます menjadi 来[き]ません. 明日[あした]は membatasi jawaban itu pada pertemuan besok."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang teman mengira kamu akan bangun pukul enam untuk perjalanan besok. Kamu mengirim pesan singkat karena jam keberangkatannya digeser.",
+      "ja": "明日[あした]は六時[ろくじ]に起[お]きません。\n八時[はちじ]に起[お]きます。",
+      "translation": "Besok saya tidak akan bangun pukul enam. Saya akan bangun pukul delapan.",
+      "note": "六時[ろくじ]に menentukan jam yang disangkal pada kalimat pertama. Kalimat kedua memberi jam penggantinya lewat 八時[はちじ]に. Karena pesannya membahas besok, kedua jam itu merujuk pada hari yang sama."
+    }
   ],
-  production: { prompt: 'Katakan dua hal yang tidak kamu lakukan setiap hari.', given: ['毎日[まいにち] — setiap hari', 'テレビを見[み]ます — menonton TV', 'コーヒーを飲[の]みます — minum kopi'], rubric: ['Kedua kalimat memakai bentuk ません yang benar.', 'Masu stem utuh: 見[み] dan 飲[の]み.', '毎日[まいにち] berada di awal sebagai keterangan waktu.'], sample: '毎日[まいにち]、テレビを見[み]ません。コーヒーも飲[の]みません。', translation: 'Setiap hari, saya tidak menonton TV. Kopi juga tidak saya minum.', note: 'も pada kalimat kedua berarti “juga” — dua hal yang sama-sama tidak dilakukan.' },
-  questions: [
-    { prompt: 'Kamu tidak menonton TV setiap hari. Lengkapi kalimatmu.', stem: '毎日[まいにち]、テレビを＿＿。', options: ['見[み]ません', '見[み]ます', '見[み]ませんです', '見[み]'], answer: 0, feedback: ['Tepat. 見[み]ません menyatakan tidak menonton setiap hari.', '見[み]ます menyatakan menonton — berlawanan dengan konteks.', 'ません sudah lengkap sebagai penutup; です tidak boleh ditambahkan.', 'Masu stem saja belum menjadi kalimat — perlu penutup ません.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '私[わたし]は肉[にく]を食[た]べません。', options: ['Pembicara tidak makan daging.', 'Pembicara makan daging setiap hari.', 'Pembicara meminta orang lain makan daging.', 'Pembicara bertanya apakah daging enak.'], answer: 0, feedback: ['Tepat. ません menyangkal kegiatan makan daging.', 'Kalimat ini memakai ません, bukan ます — maknanya berlawanan.', 'Kalimat ini menyatakan kebiasaan pembicara sendiri, bukan permintaan kepada orang lain.', 'Tidak ada kata tanya tentang rasa pada kalimat ini.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]は毎朝[まいあさ]コーヒーを飲[の]みませんです。', options: ['私[わたし]は毎朝[まいあさ]コーヒーを飲[の]みません。', '私[わたし]は毎朝[まいあさ]コーヒーを飲[の]みます。', '私[わたし]は毎朝[まいあさ]コーヒーを飲[の]みませんません。', '私[わたし]は毎朝[まいあさ]コーヒーを飲[の]みますです。'], answer: 0, feedback: ['Tepat. ません sudah lengkap; です di belakangnya harus dibuang.', 'Kalimat ini gramatikal, tetapi maknanya berbalik menjadi “minum kopi”.', 'ません tidak boleh digandakan dalam satu kalimat.', 'Kalimat ini punya dua kesalahan: ます yang salah makna dan です yang menumpuk.'] },
-    { prompt: 'Lihat gambar: Doni tidak berenang karena kolam tutup. Pilih kalimat yang sesuai.', stem: '', options: ['ドニさんはプールで泳[およ]ぎます。', 'ドニさんはプールで泳[およ]ぎません。', 'ドニさんはプールで泳[およ]ぎませんです。', 'ドニさんはプールで泳[およ]ぎますです。'], answer: 1, feedback: ['Kalimat ini menyatakan Doni berenang — berlawanan dengan gambar.', 'Tepat. 泳[およ]ぎません menyatakan Doni tidak berenang.', 'ません sudah lengkap; です tidak boleh ditambahkan.', 'Kalimat ini menyatakan Doni berenang, dan penutupnya pun salah karena menumpuk です.'] }
+  "production": {
+    "prompt": "Seorang kenalan bertanya tentang rutinitas dan jadwalmu besok. Tulis dua kalimat sopan. Sebutkan satu kegiatan yang biasanya tidak kamu lakukan pada hari tertentu dan satu kegiatan yang tidak akan kamu lakukan besok.",
+    "given": [
+      "日曜日[にちようび] — hari Minggu",
+      "明日[あした] — besok",
+      "働[はたら]きます — bekerja",
+      "読[よ]みます — membaca",
+      "勉強[べんきょう]します — belajar"
+    ],
+    "rubric": [
+      "Kedua kata kerja memakai pangkal yang sama seperti pada bentuk ～ます masing-masing.",
+      "Kedua kalimat memakai ません sebagai akhiran kata kerja.",
+      "Kalimat pertama menyebut hari dalam rutinitas. Kalimat kedua membatasi kegiatan pada besok."
+    ],
+    "sample": "日曜日[にちようび]は読[よ]みません。\n明日[あした]は勉強[べんきょう]しません。",
+    "translation": "Saya tidak membaca pada hari Minggu.\nBesok saya tidak akan belajar.",
+    "note": "Latihan mandiri · tidak dinilai otomatis"
+  },
+  "questions": [
+    {
+      "prompt": "Kamu baru kenal seseorang di klub buku. Saat membahas rutinitas membaca, kamu ingin mengatakan dengan sopan bahwa pada hari Minggu kamu tidak membaca. Apa yang kamu ucapkan?",
+      "stem": "",
+      "options": [
+        "日曜日[にちようび]は読[よ]みます。",
+        "明日[あした]は読[よ]みません。",
+        "日曜日[にちようび]は読[よ]みません。",
+        "日曜日[にちようび]は勉強[べんきょう]しません。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Hari Minggunya tepat. 読[よ]みます menyatakan bahwa kamu membaca, sedangkan situasinya meminta ucapan bahwa kamu tidak membaca.",
+        "読[よ]みません sudah menyatakan bahwa kamu tidak membaca. 明日[あした]は membatasi ucapan pada besok, sementara yang diminta adalah rutinitas hari Minggu.",
+        "日曜日[にちようび]は menyebut hari yang sedang dibahas. 読[よ]みません menyampaikan dengan sopan bahwa kamu tidak membaca pada hari itu.",
+        "Hari dan bentuk negatifnya sesuai. 勉強[べんきょう]しません berarti tidak belajar, sementara kegiatan yang dibicarakan adalah membaca."
+      ]
+    },
+    {
+      "prompt": "Seorang rekan mengirim pesan saat membahas jadwal kerja. Informasi mana yang bisa kamu ambil dari pesannya?",
+      "stem": "明日[あした]は働[はたら]きません。",
+      "options": [
+        "Rekan itu tidak bekerja besok.",
+        "Rekan itu tidak bekerja pada hari apa pun.",
+        "Rekan itu tidak bisa bekerja besok.",
+        "Rekan itu meminta kamu untuk tidak bekerja besok."
+      ],
+      "answer": 0,
+      "feedback": [
+        "明日[あした]は membatasi informasi pada besok. 働[はたら]きません menyatakan bahwa rekan itu tidak bekerja pada hari tersebut.",
+        "Pesan menyebut besok secara khusus. Jadwal kerjanya pada hari lain masih belum diketahui.",
+        "Pesan menyampaikan bahwa ia tidak bekerja besok. Kemampuan dan alasan ia tidak bekerja masih belum diketahui.",
+        "Rekan itu sedang memberi tahu jadwal kerjanya. Bentuk ini menyampaikan penyangkalan kegiatan, sementara isi pesannya tidak memberi instruksi kepada penerima."
+      ]
+    },
+    {
+      "prompt": "Pesan ini dimaksudkan untuk menyatakan “Hari ini saya tidak akan pulang.” Perbaiki bagian kata kerjanya.",
+      "stem": "今日[きょう]は帰[かえ]りますません。",
+      "options": [
+        "帰[かえ]ません",
+        "帰[かえ]りません",
+        "帰[かえ]ります",
+        "帰[かえ]るません"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Untuk 帰[かえ]る yang berarti pulang, bentuk ～ます adalah 帰[かえ]ります. Bagian り tetap diperlukan pada bentuk negatifnya.",
+        "帰[かえ]ります memakai pangkal 帰[かえ]り. Ganti ます dengan ません dan pertahankan pangkalnya.",
+        "帰[かえ]ります gramatikal, tetapi menyatakan bahwa penutur akan pulang hari ini. Pesannya bermaksud menyangkal kegiatan itu.",
+        "Bentuk ini menambahkan ません langsung pada bentuk kamus 帰[かえ]る. Gunakan pangkal 帰[かえ]り sebagai tempat menempelkan akhiran."
+      ]
+    },
+    {
+      "prompt": "Kamu dan seorang kenalan sudah membicarakan rencana pergi ke pasar besok. Setelah jadwalmu berubah, kamu mengirim pesan untuk mengatakan dengan sopan bahwa besok kamu tidak akan pergi. Lengkapi pesanmu.",
+      "stem": "明日[あした]は＿＿。",
+      "options": [
+        "行[い]きます",
+        "帰[かえ]りません",
+        "行[い]くません",
+        "行[い]きません"
+      ],
+      "answer": 3,
+      "feedback": [
+        "行[い]きます sopan dan menyatakan rencana pergi. Pesan yang diminta menyatakan bahwa kamu batal pergi besok.",
+        "帰[かえ]りません sudah berbentuk negatif sopan. 帰[かえ]る berarti pulang, sementara kegiatan yang dibicarakan adalah pergi ke pasar.",
+        "行[い]く adalah bentuk kamus. Bentuk ～ます-nya ialah 行[い]きます, jadi ません mengikuti pangkal 行[い]き.",
+        "行[い]きません menyatakan dengan sopan bahwa kamu tidak akan pergi. 明日[あした]は memberi tahu bahwa rencana itu berlaku untuk besok."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '食[た]べます', to: '食[た]べ → 食[た]べません。', note: 'Buang ます, pertahankan masu stem, lalu tempel ません.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]きません。', note: 'V1 — masu stem 書[か]き.' },
-    { base: '食[た]べます', formed: '食[た]べません。', note: 'V2 — masu stem 食[た]べ.' },
-    { base: 'します', formed: 'しません。', note: 'V3 — masu stem し.' },
-    { base: '来[き]ます', formed: '来[き]ません。', note: 'V3 — masu stem 来[き]（き）.' }
-  ], note: 'Masu stem sama dengan Vます; hanya penutupnya yang berubah menjadi ません.' },
-  mistakes: [
-    { wrong: 'ご飯[はん]を食[た]みません。', right: 'ご飯[はん]を食[た]べません。', reason: 'Masu stem 食[た]べ harus utuh — jangan menghilangkan べ.' },
-    { wrong: 'テレビを見[み]ませんです。', right: 'テレビを見[み]ません。', reason: 'ません sudah lengkap sebagai penutup sopan; jangan menambahkan です.' },
-    { wrong: 'コーヒーを飲[の]みませんません。', right: 'コーヒーを飲[の]みません。', reason: 'Satu kalimat hanya punya satu penutup ません.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "働[はたら]きます",
+        "to": "働[はたら]き → 働[はたら]きません",
+        "note": "Lepas ます lalu tambahkan ません pada 働[はたら]き."
+      }
+    ],
+    "rows": [
+      {
+        "base": "読[よ]む",
+        "formed": "読[よ]みません",
+        "note": "Arti dasar “membaca”. Bentuk 読[よ]みます memakai pangkal 読[よ]み."
+      },
+      {
+        "base": "帰[かえ]る",
+        "formed": "帰[かえ]りません",
+        "note": "Arti dasar “pulang”. Bentuk 帰[かえ]ります memakai pangkal 帰[かえ]り."
+      },
+      {
+        "base": "行[い]く",
+        "formed": "行[い]きません",
+        "note": "Arti dasar “pergi”. Bentuk 行[い]きます memakai pangkal 行[い]き."
+      },
+      {
+        "base": "食[た]べる",
+        "formed": "食[た]べません",
+        "note": "Arti dasar “makan”. Bentuk 食[た]べます memakai pangkal 食[た]べ."
+      },
+      {
+        "base": "起[お]きる",
+        "formed": "起[お]きません",
+        "note": "Arti dasar “bangun”. Bentuk 起[お]きます memakai pangkal 起[お]き."
+      },
+      {
+        "base": "する",
+        "formed": "しません",
+        "note": "Arti dasar “melakukan”. Bentuk します memakai pangkal し."
+      },
+      {
+        "base": "来[く]る",
+        "formed": "来[き]ません",
+        "note": "Arti dasar “datang”. Bentuk 来[き]ます memakai pangkal 来[き]."
+      },
+      {
+        "base": "勉強[べんきょう]する",
+        "formed": "勉強[べんきょう]しません",
+        "note": "Arti dasar “belajar”. Bentuk 勉強[べんきょう]します memakai pangkal 勉強[べんきょう]し."
+      }
+    ],
+    "note": "Saat mulai dari bentuk kamus, gunakan aturan ～ます yang sudah dipelajari. 帰[かえ]る dan 起[お]きる sama-sama berakhiran る, tetapi pangkalnya berbeda: 帰[かえ]り dan 起[お]き. Pada 来[き]ます dan 来[き]ません, 来[き] tetap dibaca き."
+  },
+  "mistakes": [
+    {
+      "wrong": "読[よ]みますません",
+      "right": "読[よ]みません",
+      "reason": "Bentuk ini tidak gramatikal karena ます dan ません ditumpuk. Lepas ます lebih dahulu, lalu tambahkan ません pada 読[よ]み."
+    },
+    {
+      "wrong": "帰[かえ]ません (untuk arti “tidak pulang”)",
+      "right": "帰[かえ]りません",
+      "reason": "Untuk 帰[かえ]る (pulang), pangkalnya adalah 帰[かえ]り, seperti pada 帰[かえ]ります. Pertahankan り saat mengganti akhirannya."
+    }
   ]
 };

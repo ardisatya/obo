@@ -1,122 +1,498 @@
 export default {
-  id: 'G002',
-  title: 'Menyatakan bukan sesuatu dengan Nではありません',
-  heading: '“Bukan...” — menyangkal predikat kata benda dengan sopan.',
-  definition: 'Bahasa Indonesia menyangkal dengan “bukan” sebelum kata benda: “Saya bukan guru.” Bahasa Jepang menaruh penyangkalan di akhir kalimat: kata benda tetap di depan, lalu ではありません menutup kalimat dengan sopan.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '先生[せんせい]', label: 'KATA BENDA', note: 'Hal yang disangkal: guru, pelajar, orang Jepang.' },
-      { form: 'では', label: 'PENANDA PENYANGKALAN', note: 'では membuka bentuk negatif dari です.' },
-      { form: 'ありません', label: 'BENTUK SOPAN NEGATIF', note: 'Penutup sopan yang menyatakan “bukan”.' }
-    ],
-    caption: '私[わたし]は先生[せんせい]ではありません。— “Saya bukan guru.” Kata bendanya tetap, penutupnya yang berubah.',
-    example: { ja: '山田[やまだ]さんは学生[がくせい]ではありません。', translation: 'Yamada bukan pelajar. Penyangkalan sopan tentang orang lain.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Kata benda dulu, ではありません menutupnya.', pattern: 'N ＋ ではありません',
-      groups: [
-        { group: 'Profesi', verb: '先生[せんせい]です', stem: '先生[せんせい]', result: '先生[せんせい]ではありません' },
-        { group: 'Status', verb: '学生[がくせい]です', stem: '学生[がくせい]', result: '学生[がくせい]ではありません' },
-        { group: 'Kewarganegaraan', verb: '日本人[にほんじん]です', stem: '日本人[にほんじん]', result: '日本人[にほんじん]ではありません' }
-      ],
-      variants: [
-        { use: 'Pernyataan', ja: '私[わたし]は医者[いしゃ]ではありません。', translation: 'Saya bukan dokter.' },
-        { use: 'Pertanyaan', ja: '田中[たなか]さんは先生[せんせい]ではありませんか。', translation: 'Apakah Tanaka bukan guru?' },
-        { use: 'Jawaban singkat', ja: 'いいえ、会社員[かいしゃいん]ではありません。', translation: 'Tidak, (saya) bukan karyawan perusahaan.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: ではありません hanya menempel pada kata benda. Jangan menaruhnya setelah kata kerja, dan jangan menambahkan です lagi sesudahnya — ではありません sudah lengkap sebagai penutup.'
-    },
-    examples: {
-      heading: 'Tiga situasi penyangkalan.',
-      sentence: { label: '1 · Kalimat tunggal — memperkenalkan diri', ja: '私[わたし]は日本人[にほんじん]ではありません。', translation: 'Saya bukan orang Jepang.' },
-      dialogue: {
-        label: '2 · Dialog — meluruskan dugaan',
-        turns: [
-          { ja: 'A：山田[やまだ]さんは先生[せんせい]ですか。', translation: 'Apakah Yamada guru?' },
-          { ja: 'B：いいえ、先生[せんせい]ではありません。学生[がくせい]です。', translation: 'Tidak, (dia) bukan guru. (Dia) pelajar.' }
-        ],
-        note: 'Pola jawabannya tetap: sangkal dulu dengan ではありません, lalu beri yang benar dengan です.'
+  "id": "G002",
+  "title": "Penyangkalan sopan dengan ～ではありません",
+  "heading": "Meluruskan anggapan saat berkenalan",
+  "definition": "Di ruang kelas, seorang peserta baru menyapa Rina seolah-olah Rina adalah pengajarnya. Rina meluruskan anggapan itu dengan sopan.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "先生[せんせい]",
+        "label": "Kategori yang disangkal"
       },
-      reading: { label: '3 · Bacaan singkat — keluarga', ja: '父[ちち]は医者[いしゃ]ではありません。母[はは]は先生[せんせい]ではありません。私[わたし]は学生[がくせい]です。', translation: 'Ayah bukan dokter. Ibu bukan guru. Saya pelajar.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kata bendanya — apa yang hendak disangkal?',
-        'Taruh kata benda itu sebelum penutup, setelah topik dengan は.',
-        'Tutup dengan ではありません, bukan dengan です.',
-        'Kalau mau memberi yang benar, sambung dengan kalimat です.'
-      ],
-      borderlineTitle: 'Kasus batas: menyangkal dugaan orang lain',
-      borderline: 'Ketika seseorang menduga kamu guru dan kamu bukan, jawaban yang tepat adalah 私[わたし]は先生[せんせい]ではありません。Kalimat itu tidak mengatakan kamu apa — ia hanya menolak dugaan itu. Tambahkan kalimat kedua (学生[がくせい]です) kalau kamu mau memberi tahu yang benar.'
-    },
-    comparison: {
-      heading: 'ではありません vs です — menyangkal vs menyatakan.', leftLabel: '～ではありません', rightLabel: '～です',
-      rows: [
-        { aspect: 'Makna', left: 'Bukan hal itu', right: 'Hal itu' },
-        { aspect: 'Contoh', left: '私[わたし]は先生[せんせい]ではありません。', right: '私[わたし]は先生[せんせい]です。' },
-        { aspect: 'Dipakai saat', left: 'Meluruskan dugaan yang salah', right: 'Memperkenalkan atau menyatakan identitas' }
-      ],
-      note: 'Pasangan ini adalah dua sisi predikat kata benda yang sama: ganti penutupnya, dan maknanya berbalik. Bentuk lampaunya dipelajari di U10 (G064: じゃありませんでした).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '私[わたし]は先生[せんせい]ですではありません。', right: '私[わたし]は先生[せんせい]ではありません。', reason: 'です dan ではありません tidak boleh ditumpuk. Pilih satu penutup saja.' },
-        { wrong: '私[わたし]は先生[せんせい]ありません。', right: '私[わたし]は先生[せんせい]ではありません。', reason: 'Tanpa では, kalimatnya kehilangan penanda penyangkalan. Bentuk lengkapnya ではありません.' },
-        { wrong: '私[わたし]は先生[せんせい]ではありませんです。', right: '私[わたし]は先生[せんせい]ではありません。', reason: 'ではありません sudah lengkap sebagai penutup. Jangan menambahkan です lagi di belakangnya.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'ではありません menyangkal predikat kata benda: N ＋ ではありません.',
-        'です dan ではありません tidak pernah dipakai bersamaan.',
-        'Sangkal dulu, beri yang benar sesudahnya: ～ではありません。～です。'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa kamu bukan guru, melainkan pelajar.' }
+      {
+        "form": "ではありません",
+        "label": "Penyangkalan sopan"
+      }
+    ],
+    "caption": "Kategori yang disangkal + akhiran negatif sopan",
+    "example": {
+      "ja": "先生[せんせい]ではありません。",
+      "translation": "Saya bukan guru."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menaruh “bukan” sebelum kata benda: “Saya bukan guru.” Bahasa Jepang menaruh penyangkalan di akhir: 先生[せんせい]ではありません. Urutannya terbalik dari kebiasaan bahasa Indonesia, jadi jangan menerjemahkan kata demi kata dari depan.',
-  meaning: 'ではありません adalah penutup kalimat yang menyangkal identitas atau jenis sesuatu. Polanya selalu kata benda dulu, lalu ではありません: 私[わたし]は学生[がくせい]ではありません — “Saya bukan pelajar.” Kata bendanya tidak berubah; yang berubah hanya penutupnya dari です menjadi ではありません.\n\nGunakan pola ini ketika dugaan orang lain salah dan perlu diluruskan. Teman mengira kamu guru, padahal kamu pelajar — jawaban yang tepat adalah menyangkal dulu, baru memberi yang benar. Satu kalimat penyangkalan saja sudah lengkap; kalimat kedua dengan です hanya tambahan kalau kamu mau menjelaskan.\n\nPerhatikan bahwa ではありません hanya bekerja untuk kata benda. Ia tidak bisa menyangkal kata kerja — untuk itu ada ません (G020, U04). Dan jangan menumpuk penutup: ですではありません bukan kalimat yang benar, karena satu kalimat hanya punya satu penutup predikat.',
-  visual: { kind: 'formation', caption: 'Kata bendanya tetap — penutupnya yang berbalik dari です menjadi ではありません.', items: [
-    { label: 'Yang dibicarakan', form: '私[わたし]は', description: 'Topik kalimat, tetap sama.' },
-    { label: 'Kata benda', form: '先生[せんせい]', description: 'Hal yang disangkal.' },
-    { label: 'Penutup negatif', form: 'ではありません', description: '“Bukan” — menutup kalimat dengan sopan.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kata benda yang hendak disangkal.',
-    'Taruh kata benda itu setelah topik dengan は.',
-    'Tutup kalimat dengan ではありません.',
-    'Periksa: tidak ada です lain yang menumpuk di belakangnya.'
-  ], borderline: { situation: 'Teman baru mengira kamu dokter karena kamu membawa tas medis, padahal kamu pelajar.', choice: '私[わたし]は医者[いしゃ]ではありません。学生[がくせい]です。', reason: 'ではありません menolak dugaan “dokter” itu, dan kalimat kedua memberi identitas yang benar. Hanya menjawab 学生[がくせい]です tanpa menyangkal juga bisa dimengerti, tetapi dugaan yang salah tidak diluruskan secara langsung.' } },
-  comparison: { title: 'Menyangkal atau menyatakan', leftLabel: '私[わたし]は先生[せんせい]ではありません。', rightLabel: '私[わたし]は先生[せんせい]です。', rows: [
-    { aspect: 'Makna', left: 'Saya bukan guru.', right: 'Saya guru.' },
-    { aspect: 'Penutup', left: 'ではありません.', right: 'です.' },
-    { aspect: 'Dipakai saat', left: 'Dugaan orang lain salah.', right: 'Memperkenalkan diri.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Saat perkenalan, kamu menjelaskan bahwa kamu bukan orang Jepang.', ja: '私[わたし]は日本人[にほんじん]ではありません。', translation: 'Saya bukan orang Jepang.', note: '日本人[にほんじん] adalah kata benda, jadi penyangkalannya memakai ではありません.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apakah Yamada seorang guru.', ja: 'A：山田[やまだ]さんは先生[せんせい]ですか。\nB：いいえ、先生[せんせい]ではありません。学生[がくせい]です。', translation: 'A: Apakah Yamada guru?\nB: Tidak, (dia) bukan guru. (Dia) pelajar.', note: 'Jawaban lengkap: sangkal dengan ではありません, lalu beri yang benar dengan です.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang keluargamu.', ja: '父[ちち]は医者[いしゃ]ではありません。母[はは]は先生[せんせい]ではありません。私[わたし]は学生[がくせい]です。', translation: 'Ayah bukan dokter. Ibu bukan guru. Saya pelajar.', note: 'Dua penyangkalan dan satu pernyataan — semuanya predikat kata benda.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Kata bendanya tetap, akhirannya berganti",
+      "pattern": "N + ではありません",
+      "groups": [
+        {
+          "group": "Status pendidikan",
+          "verb": "学生[がくせい]",
+          "stem": "学生[がくせい]",
+          "result": "学生[がくせい]ではありません"
+        },
+        {
+          "group": "Peran",
+          "verb": "先生[せんせい]",
+          "stem": "先生[せんせい]",
+          "result": "先生[せんせい]ではありません"
+        },
+        {
+          "group": "Pekerjaan",
+          "verb": "会社員[かいしゃいん]",
+          "stem": "会社員[かいしゃいん]",
+          "result": "会社員[かいしゃいん]ではありません"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Meluruskan status saat orientasi",
+          "ja": "留学生[りゅうがくせい]ではありません。",
+          "translation": "Saya bukan mahasiswa internasional."
+        },
+        {
+          "use": "Menjelaskan peran orang lain",
+          "ja": "先生[せんせい]ではありません。",
+          "translation": "Dia bukan guru."
+        }
+      ],
+      "note": "Gunakan ではありません sebagai satu akhiran. Setelah kata benda, cukup pakai satu penutup kalimat. Dalam akhiran ini, では dibaca でわ dan tetap ditulis では."
+    },
+    "examples": {
+      "heading": "Meluruskan peran, sapaan, dan identitas",
+      "sentence": {
+        "label": "Menjelaskan peran seorang peserta",
+        "ja": "医者[いしゃ]ではありません。",
+        "translation": "Dia bukan dokter."
+      },
+      "dialogue": {
+        "label": "Sapaan di ruang orientasi",
+        "turns": [
+          {
+            "ja": "A: 先生[せんせい]、こんにちは。",
+            "translation": "Halo, Bu Guru."
+          },
+          {
+            "ja": "B: すみません。先生[せんせい]ではありません。留学生[りゅうがくせい]です。",
+            "translation": "Permisi, saya bukan guru. Saya mahasiswa internasional."
+          }
+        ],
+        "note": "Sapaan 先生[せんせい] menunjukkan anggapan A. B meluruskannya dengan 先生[せんせい]ではありません, lalu memakai 留学生[りゅうがくせい]です untuk menyebut statusnya sebagai mahasiswa internasional."
+      },
+      "reading": {
+        "label": "Pesan perkenalan untuk panitia",
+        "ja": "ミカです。\n日本人[にほんじん]ではありません。\n会社員[かいしゃいん]です。",
+        "translation": "Saya Mika. Saya bukan orang Jepang. Saya pegawai perusahaan."
+      }
+    },
+    "usage": {
+      "heading": "Memilih tanggapan sesuai situasi",
+      "steps": [
+        "Pastikan pendengar bisa mengenali orangnya dari sapaan atau percakapan sebelumnya. Dalam contoh Rina, sapaan tadi sudah cukup.",
+        "Pilih kata benda yang sesuai dengan anggapan tadi. Kalau orang mengira kamu guru, pilih 先生[せんせい].",
+        "Pakai ではありません setelah kategori yang ingin disangkal. Bentuk ini cocok untuk menanggapi kenalan baru dengan sopan.",
+        "Tambahkan kalimat Nです jika kategorinya diketahui dan berguna untuk percakapan."
+      ],
+      "borderlineTitle": "Satu penyangkalan memberi satu informasi",
+      "borderline": "Seorang kenalan menduga kamu pegawai perusahaan. Dalam situasi ini, cukup beri tahu dia apakah dugaannya benar.\n\n会社員[かいしゃいん]ではありません。\n\nKalimat ini hanya menyangkal kategori “pegawai perusahaan”. Pendengar masih belum tahu pekerjaanmu. Jika kamu memang seorang dokter dan hal itu relevan, kamu boleh menambahkan 医者[いしゃ]です。"
+    },
+    "comparison": {
+      "heading": "Menyatakan atau menyangkal kategori",
+      "leftLabel": "Nです",
+      "rightLabel": "Nではありません",
+      "rows": [
+        {
+          "aspect": "Maksud",
+          "left": "Menyatakan bahwa orang itu pelajar",
+          "right": "Menyangkal bahwa orang itu pelajar"
+        },
+        {
+          "aspect": "Bentuk",
+          "left": "Kata benda + です",
+          "right": "Kata benda + ではありません"
+        },
+        {
+          "aspect": "Ragam",
+          "left": "Sopan",
+          "right": "Sopan"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "学生[がくせい]です。",
+          "right": "学生[がくせい]ではありません。"
+        },
+        {
+          "aspect": "Arti tentang diri sendiri",
+          "left": "Saya pelajar.",
+          "right": "Saya bukan pelajar."
+        }
+      ],
+      "note": "Kata benda 学生[がくせい] tetap sama. Akhiran memberi tahu apakah penutur menyatakan atau menyangkal kategori itu.",
+      "mistakesHeading": "Dua kesalahan pada penutup kalimat",
+      "mistakes": [
+        {
+          "wrong": "学生[がくせい]ですではありません",
+          "right": "学生[がくせい]ではありません",
+          "reason": "Bentuk ini tidak gramatikal karena kedua akhiran ditumpuk. Ganti です dengan ではありません."
+        },
+        {
+          "wrong": "学生[がくせい]ありません",
+          "right": "学生[がくせい]ではありません",
+          "reason": "Rangkaian ini tidak membentuk predikat nomina negatif yang ditargetkan. Bagian では perlu ditulis sebelum ありません agar akhirannya lengkap."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan pilih satu jawaban yang paling sesuai. Perhatikan kategori yang disebut dan maksud penuturnya."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan Nではありません untuk menyangkal identitas, peran, atau kategori dengan sopan.",
+        "Pertahankan kata bendanya dan ganti です dengan ではありません.",
+        "Pendengar mengetahui kategori yang disangkal. Kategori yang benar bisa kamu sebut dengan Nです jika sudah diketahui dan relevan.\n\nKamu bisa memakai kalimat ini saat seseorang mengira kamu pegawai perusahaan di sebuah acara.\n会社員[かいしゃいん]ではありません。 — Saya bukan pegawai perusahaan."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Orang yang baru kamu kenal mengira kamu guru. Sebenarnya, kamu pelajar. Tulis dua kalimat sopan. Pada kalimat pertama, sangkal kategori guru. Pada kalimat kedua, sebutkan bahwa kamu pelajar."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "Rina sedang berbicara tentang dirinya. 先生[せんせい] menyebut kategori “guru” yang diduga peserta baru. Akhiran ではありません membuatnya menjadi **penyangkalan sopan**, sehingga maksudnya “Saya bukan guru”.",
+        "conclusion": "Saat orang yang dibicarakan sudah jelas, kategori dan akhirannya cukup untuk meluruskan anggapan. Dalam percakapan ini, orang itu adalah Rina karena sapaan tadi ditujukan langsung kepadanya.",
+        "note": {
+          "heading": "Arti “bukan” dalam perkenalan",
+          "body": "Dalam pelajaran ini, ではありません menyatakan bahwa seseorang tidak termasuk dalam kategori yang disebut. Dalam bahasa Indonesia, ungkapan ini biasanya memakai kata “bukan”."
+        }
+      },
+      "formation": {
+        "intro": "N berarti **nomina**, yaitu kata benda. Mulai dari Nです yang sudah kamu pelajari. Pertahankan kata bendanya dan ganti seluruh akhiran です dengan ではありません.",
+        "worked": [
+          {
+            "form": "学生[がくせい]です",
+            "label": "Bentuk awal"
+          },
+          {
+            "form": "学生[がくせい]",
+            "label": "Pertahankan kata bendanya dan lepaskan です"
+          },
+          {
+            "form": "学生[がくせい]ではありません",
+            "label": "Tambahkan ではありません"
+          }
+        ],
+        "translation": "Saya bukan pelajar.",
+        "rowsHeading": "Kata benda dan bentuk negatifnya",
+        "rows": [
+          {
+            "verb": "学生[がくせい]",
+            "stem": "学生[がくせい]",
+            "result": "学生[がくせい]ではありません"
+          },
+          {
+            "verb": "先生[せんせい]",
+            "stem": "先生[せんせい]",
+            "result": "先生[せんせい]ではありません"
+          },
+          {
+            "verb": "会社員[かいしゃいん]",
+            "stem": "会社員[かいしゃいん]",
+            "result": "会社員[かいしゃいん]ではありません"
+          }
+        ],
+        "variantsHeading": "Penyangkalan untuk diri sendiri dan orang lain",
+        "noteHeading": "Gunakan akhiran lengkap"
+      },
+      "examples": {
+        "intro": "Perhatikan siapa yang dibicarakan di setiap situasi. Satu kalimat bisa cukup untuk meluruskan anggapan. Bila relevan, penutur bisa menambahkan kategori yang benar.",
+        "sentenceNote": "医者[いしゃ] berarti “dokter”. 医者[いしゃ]ではありません menyangkal profesi itu. “Dia” merujuk pada peserta yang ditunjuk tamu.",
+        "readingNote": "ミカです memperjelas bahwa ketiga kalimat membicarakan Mika. 日本人[にほんじん]ではありません meluruskan anggapan panitia bahwa Mika orang Jepang. 会社員[かいしゃいん]です menambahkan informasi tentang pekerjaannya.",
+        "sentenceContext": "Di sebuah seminar kesehatan, seorang tamu menunjuk peserta di dekat pintu dan mengira dia dokter. Kamu tahu bahwa peserta itu bukan dokter.",
+        "dialogueContext": "A menyapa B, seorang perempuan yang sedang merapikan kursi, karena mengiranya guru. B datang untuk mengikuti orientasi mahasiswa internasional.",
+        "readingContext": "Panitia pertemuan antarperusahaan mengira Mika orang Jepang setelah membaca namanya. Mika mengirim pesan perkenalan untuk meluruskan dugaan itu dan menjelaskan perannya di acara tersebut. 会社員[かいしゃいん] berarti “pegawai perusahaan”."
+      },
+      "usage": {
+        "intro": "Mulai dari anggapan yang ingin kamu luruskan. Sampaikan informasi yang membantu pendengar memahami koreksimu.",
+        "titles": [
+          "Siapa yang dibicarakan?",
+          "Kategori apa yang perlu disangkal?",
+          "Akhiran sopan apa yang sesuai?",
+          "Perlukah menyebut kategori yang benar?"
+        ],
+        "examplesHeading": "Perhatikan siapa yang dirujuk",
+        "examples": [
+          {
+            "label": "Meluruskan status saat orientasi — Seorang panitia mengira kamu mahasiswa internasional. Kamu datang untuk mendampingi seorang peserta.",
+            "ja": "留学生[りゅうがくせい]ではありません。",
+            "translation": "Saya bukan mahasiswa internasional."
+          },
+          {
+            "label": "Menjelaskan peran orang lain — Tamu baru menunjuk seseorang di meja pendaftaran dan mengiranya guru. Kamu tahu dia peserta.",
+            "ja": "先生[せんせい]ではありません。",
+            "translation": "Dia bukan guru."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan kamu dan lawan bicaramu sudah tahu siapa yang sedang dibahas. Bandingkan dua ucapan yang sama-sama memakai 学生[がくせい] (pelajar).",
+        "closing": "Sebelum memilih akhiran, tentukan apakah kamu ingin menyebut kategori yang berlaku atau menyangkal kategori yang diduga."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G002-Q4",
+            "heading": "Perkenalan di stan kesehatan"
+          },
+          {
+            "questionId": "G002-Q5",
+            "heading": "Percakapan tentang pekerjaan"
+          },
+          {
+            "questionId": "G002-Q6",
+            "heading": "Memeriksa pesan perkenalan"
+          },
+          {
+            "questionId": "G002-Q7",
+            "heading": "Informasi untuk panitia"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "先生[せんせい]",
+            "translation": "guru"
+          },
+          {
+            "ja": "学生[がくせい]",
+            "translation": "pelajar"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama menyangkal kategori guru dengan 先生[せんせい].",
+          "Kalimat pertama memakai akhiran lengkap ではありません setelah kata bendanya.",
+          "Kalimat kedua memakai 学生[がくせい] dan です untuk menyatakan bahwa kamu pelajar."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “bukan” muncul sebelum kata benda. Pada pola Jepang ini, ではありません diletakkan sesudah kata benda yang menyebut kategori.",
+  "meaning": "Di ruang kelas, seorang peserta baru menyapa Rina seolah-olah Rina adalah pengajarnya. Rina meluruskan anggapan itu dengan sopan.\n\n先生[せんせい]ではありません。 — Saya bukan guru.\n\nRina sedang berbicara tentang dirinya. 先生[せんせい] menyebut kategori “guru” yang diduga peserta baru. Akhiran ではありません membuatnya menjadi **penyangkalan sopan**, sehingga maksudnya “Saya bukan guru”.\n\nSaat orang yang dibicarakan sudah jelas, kategori dan akhirannya cukup untuk meluruskan anggapan. Dalam percakapan ini, orang itu adalah Rina karena sapaan tadi ditujukan langsung kepadanya.\n\nDalam pelajaran ini, ではありません menyatakan bahwa seseorang tidak termasuk dalam kategori yang disebut. Dalam bahasa Indonesia, ungkapan ini biasanya memakai kata “bukan”.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Kata bendanya tetap, akhirannya berganti",
+    "items": [
+      {
+        "label": "Bentuk awal",
+        "form": "学生[がくせい]です",
+        "description": "Bentuk sopan untuk menyatakan bahwa seseorang pelajar."
+      },
+      {
+        "label": "Pertahankan kata bendanya dan lepaskan です",
+        "form": "学生[がくせい]",
+        "description": "Kata benda ini tetap menyebut kategori yang sedang dibicarakan."
+      },
+      {
+        "label": "Tambahkan ではありません",
+        "form": "学生[がくせい]ではありません",
+        "description": "Bentuk sopan untuk menyangkal kategori pelajar."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Siapa yang dibicarakan? Pastikan pendengar bisa mengenali orangnya dari sapaan atau percakapan sebelumnya. Dalam contoh Rina, sapaan tadi sudah cukup.",
+      "Kategori apa yang perlu disangkal? Pilih kata benda yang sesuai dengan anggapan tadi. Kalau orang mengira kamu guru, pilih 先生[せんせい].",
+      "Akhiran sopan apa yang sesuai? Pakai ではありません setelah kategori yang ingin disangkal. Bentuk ini cocok untuk menanggapi kenalan baru dengan sopan.",
+      "Perlukah menyebut kategori yang benar? Tambahkan kalimat Nです jika kategorinya diketahui dan berguna untuk percakapan."
+    ],
+    "borderline": {
+      "situation": "Seorang kenalan menduga kamu pegawai perusahaan. Dalam situasi ini, cukup beri tahu dia apakah dugaannya benar.",
+      "choice": "会社員[かいしゃいん]ではありません。",
+      "reason": "Kalimat ini hanya menyangkal kategori “pegawai perusahaan”. Pendengar masih belum tahu pekerjaanmu. Jika kamu memang seorang dokter dan hal itu relevan, kamu boleh menambahkan 医者[いしゃ]です。"
+    }
+  },
+  "comparison": {
+    "title": "Menyatakan atau menyangkal kategori",
+    "leftLabel": "Nです",
+    "rightLabel": "Nではありません",
+    "rows": [
+      {
+        "aspect": "Maksud",
+        "left": "Menyatakan bahwa orang itu pelajar",
+        "right": "Menyangkal bahwa orang itu pelajar"
+      },
+      {
+        "aspect": "Bentuk",
+        "left": "Kata benda + です",
+        "right": "Kata benda + ではありません"
+      },
+      {
+        "aspect": "Ragam",
+        "left": "Sopan",
+        "right": "Sopan"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "学生[がくせい]です。",
+        "right": "学生[がくせい]ではありません。"
+      },
+      {
+        "aspect": "Arti tentang diri sendiri",
+        "left": "Saya pelajar.",
+        "right": "Saya bukan pelajar."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Di sebuah seminar kesehatan, seorang tamu menunjuk peserta di dekat pintu dan mengira dia dokter. Kamu tahu bahwa peserta itu bukan dokter.",
+      "ja": "医者[いしゃ]ではありません。",
+      "translation": "Dia bukan dokter.",
+      "note": "医者[いしゃ] berarti “dokter”. 医者[いしゃ]ではありません menyangkal profesi itu. “Dia” merujuk pada peserta yang ditunjuk tamu."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A menyapa B, seorang perempuan yang sedang merapikan kursi, karena mengiranya guru. B datang untuk mengikuti orientasi mahasiswa internasional.",
+      "ja": "A: 先生[せんせい]、こんにちは。\nB: すみません。先生[せんせい]ではありません。留学生[りゅうがくせい]です。",
+      "translation": "A: Halo, Bu Guru.\nB: Permisi, saya bukan guru. Saya mahasiswa internasional.",
+      "note": "Sapaan 先生[せんせい] menunjukkan anggapan A. B meluruskannya dengan 先生[せんせい]ではありません, lalu memakai 留学生[りゅうがくせい]です untuk menyebut statusnya sebagai mahasiswa internasional."
+    },
+    {
+      "kind": "reading",
+      "context": "Panitia pertemuan antarperusahaan mengira Mika orang Jepang setelah membaca namanya. Mika mengirim pesan perkenalan untuk meluruskan dugaan itu dan menjelaskan perannya di acara tersebut. 会社員[かいしゃいん] berarti “pegawai perusahaan”.",
+      "ja": "ミカです。\n日本人[にほんじん]ではありません。\n会社員[かいしゃいん]です。",
+      "translation": "Saya Mika. Saya bukan orang Jepang. Saya pegawai perusahaan.",
+      "note": "ミカです memperjelas bahwa ketiga kalimat membicarakan Mika. 日本人[にほんじん]ではありません meluruskan anggapan panitia bahwa Mika orang Jepang. 会社員[かいしゃいん]です menambahkan informasi tentang pekerjaannya."
+    }
   ],
-  production: { prompt: 'Katakan bahwa kamu bukan guru, melainkan pelajar.', given: ['私[わたし]は — saya', '先生[せんせい] — guru', '学生[がくせい] — pelajar'], rubric: ['Penyangkalan memakai ではありません setelah kata benda.', 'Identitas yang benar memakai です.', 'Tidak ada penutup ganda dalam satu kalimat.'], sample: '私[わたし]は先生[せんせい]ではありません。学生[がくせい]です。', translation: 'Saya bukan guru. Saya pelajar.', note: 'Dua kalimat pendek lebih jelas daripada satu kalimat panjang yang menumpuk penutup.' },
-  questions: [
-    { prompt: 'Teman mengira kamu guru. Kamu pelajar. Pilih jawaban yang meluruskan dugaan itu.', stem: '', options: ['私[わたし]は先生[せんせい]です。', '私[わたし]は先生[せんせい]ではありません。学生[がくせい]です。', '私[わたし]は学生[がくせい]です。', '私[わたし]は先生[せんせい]ではありませんか。'], answer: 1, feedback: ['Kalimat ini menyatakan kamu guru — justru menguatkan dugaan yang salah.', 'Tepat. ではありません menyangkal “guru”, lalu 学生[がくせい]です memberi identitas yang benar.', 'Kalimat ini benar, tetapi hanya memberi identitas tanpa menyangkal dugaan “guru” secara langsung.', 'Ini bentuk pertanyaan, bukan pernyataan penyangkalan. Jawaban untuk dugaan butuh pernyataan, bukan pertanyaan.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '佐藤[さとう]さんは会社員[かいしゃいん]ではありません。', options: ['Sato bukan karyawan perusahaan.', 'Sato adalah karyawan perusahaan.', 'Sato dulu karyawan perusahaan.', 'Sato bertanya apakah dia karyawan perusahaan.'], answer: 0, feedback: ['Tepat. ではありません menyangkal bahwa Sato karyawan perusahaan.', 'Kalimat ini memakai ではありません, bukan です — maknanya berlawanan.', 'Tidak ada penanda lampau pada kalimat ini; ではありません menyatakan keadaan sekarang.', 'Tidak ada か di akhir kalimat, jadi ini pernyataan, bukan pertanyaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]は医者[いしゃ]ですではありません。', options: ['私[わたし]は医者[いしゃ]ではありません。', '私[わたし]は医者[いしゃ]です。', '私[わたし]は医者[いしゃ]ありません。', '私[わたし]は医者[いしゃ]ではありませんです。'], answer: 0, feedback: ['Tepat. Satu penutup saja: ではありません menggantikan です.', 'Kalimat ini gramatikal, tetapi maknanya berbalik — menyatakan “saya dokter”, bukan menyangkal.', 'Tanpa では, penyangkalannya tidak lengkap. Bentuk yang benar adalah ではありません.', 'Menambahkan です setelah ではありません adalah penumpukan penutup yang salah.'] },
-    { prompt: 'Lihat gambar: Budi memperkenalkan diri di kelas. Ia pelajar, bukan guru. Pilih kalimat yang sesuai.', stem: '', options: ['私[わたし]は先生[せんせい]です。', '私[わたし]は学生[がくせい]ではありません。', '私[わたし]は先生[せんせい]ではありません。学生[がくせい]です。', '私[わたし]は学生[がくせい]ですか。'], answer: 2, feedback: ['Kalimat ini menyatakan Budi guru — berlawanan dengan gambar.', 'Kalimat ini menyangkal bahwa Budi pelajar — berlawanan dengan gambar.', 'Tepat. Budi menyangkal “guru” dan menyatakan dirinya pelajar.', 'Ini pertanyaan, bukan perkenalan diri. Budi sedang menyatakan identitasnya, bukan bertanya.'] }
+  "production": {
+    "prompt": "Orang yang baru kamu kenal mengira kamu guru. Sebenarnya, kamu pelajar. Tulis dua kalimat sopan. Pada kalimat pertama, sangkal kategori guru. Pada kalimat kedua, sebutkan bahwa kamu pelajar.",
+    "given": [
+      "先生[せんせい] — guru",
+      "学生[がくせい] — pelajar"
+    ],
+    "rubric": [
+      "Kalimat pertama menyangkal kategori guru dengan 先生[せんせい].",
+      "Kalimat pertama memakai akhiran lengkap ではありません setelah kata bendanya.",
+      "Kalimat kedua memakai 学生[がくせい] dan です untuk menyatakan bahwa kamu pelajar."
+    ],
+    "sample": "先生[せんせい]ではありません。\n学生[がくせい]です。",
+    "translation": "Saya bukan guru.\nSaya pelajar.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Di stan kesehatan, seorang pengunjung mengira kamu dokter. Kamu sedang membantu sebagai relawan dan hanya ingin meluruskan dugaan tentang profesimu dengan sopan. Apa yang kamu katakan?",
+      "stem": "",
+      "options": [
+        "医者[いしゃ]です。",
+        "医者[いしゃ]ではありません。",
+        "先生[せんせい]ではありません。",
+        "医者[いしゃ]ありません。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "医者[いしゃ]です menyatakan bahwa kamu dokter, sehingga dugaan pengunjung justru dibenarkan.",
+        "医者[いしゃ] menyebut profesi yang diduga pengunjung. ではありません menyampaikan koreksinya secara sopan.",
+        "Kalimat ini gramatikal dan menyangkal kategori guru. Pengunjung mengira kamu dokter, jadi kategori yang perlu disebut adalah 医者[いしゃ].",
+        "Untuk menyangkal profesi setelah kata benda 医者[いしゃ], gunakan akhiran lengkap ではありません."
+      ]
+    },
+    {
+      "prompt": "Seorang kenalan mengucapkan kalimat ini saat membicarakan pekerjaannya. Apa yang bisa kamu simpulkan dari kalimatnya?",
+      "stem": "会社員[かいしゃいん]ではありません。",
+      "options": [
+        "Dia bekerja sebagai pegawai perusahaan.",
+        "Dia bekerja sebagai guru dan bukan pegawai perusahaan.",
+        "Dia tidak mempunyai pekerjaan saat ini.",
+        "Dia menyatakan bahwa dia bukan pegawai perusahaan."
+      ],
+      "answer": 3,
+      "feedback": [
+        "Kalimat berakhir dengan ではありません. Penutur menyangkal kategori pegawai perusahaan.",
+        "Kalimat menyangkal kategori pegawai perusahaan. Profesi guru baru dapat diketahui jika penutur memberi informasi tambahan.",
+        "Kalimat hanya membahas satu jenis pekerjaan. Penutur masih bisa bekerja di bidang lain.",
+        "会社員[かいしゃいん] adalah kategori yang disangkal. Kalimat ini belum memberi tahu apakah penutur memiliki pekerjaan lain."
+      ]
+    },
+    {
+      "prompt": "Seseorang ingin menulis “Saya bukan pelajar” dengan sopan. Pilih perbaikan yang menyampaikan maksud itu.",
+      "stem": "学生[がくせい]ですではありません。",
+      "options": [
+        "学生[がくせい]ではありません。",
+        "学生[がくせい]です。",
+        "学生[がくせい]ありません。",
+        "学生[がくせい]でありませんです。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Pertahankan 学生[がくせい] lalu gunakan ではありません sebagai akhiran lengkap. Hasilnya menyatakan “bukan pelajar”.",
+        "Kalimat ini gramatikal. Akhiran です menyatakan bahwa penutur pelajar, jadi maknanya berlawanan dengan yang diminta.",
+        "Bagian では masih hilang. Untuk pola ini, kata benda diikuti seluruh akhiran ではありません.",
+        "Rangkaian ini tidak gramatikal untuk maksud tersebut. Gunakan ではありません langsung setelah 学生[がくせい], tanpa です di akhir."
+      ]
+    },
+    {
+      "prompt": "Panitia acara mengira kamu mahasiswa internasional. Kamu datang sebagai pegawai perusahaan dan bukan mahasiswa internasional. Pilih pesan sopan yang meluruskan dugaan panitia, lalu menyebut pekerjaanmu.",
+      "stem": "",
+      "options": [
+        "留学生[りゅうがくせい]です。会社員[かいしゃいん]です。",
+        "学生[がくせい]ではありません。会社員[かいしゃいん]ではありません。",
+        "留学生[りゅうがくせい]ではありません。会社員[かいしゃいん]です。",
+        "会社員[かいしゃいん]ではありません。留学生[りゅうがくせい]です。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat kedua menyebut pekerjaan yang tepat. Kalimat pertama memakai です, sehingga malah membenarkan dugaan bahwa kamu mahasiswa internasional.",
+        "Kedua bentuknya gramatikal. Kalimat pertama menyangkal kategori pelajar secara umum. Kalimat kedua juga menyangkal pekerjaan yang seharusnya kamu nyatakan.",
+        "Kalimat pertama menyangkal kategori mahasiswa internasional. Kalimat kedua memberi tahu panitia bahwa kamu pegawai perusahaan.",
+        "Kedua kalimatnya gramatikal. Kamu menyangkal bahwa kamu pegawai perusahaan dan mengaku sebagai mahasiswa internasional, sehingga kedua informasinya terbalik."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '学生[がくせい]です。', to: '学生[がくせい] → 学生[がくせい]ではありません。', note: 'Ganti penutup です dengan ではありません; kata bendanya tidak berubah.' }], rows: [
-    { base: '先生[せんせい]です。', formed: '先生[せんせい]ではありません。', note: 'Bukan guru.' },
-    { base: '学生[がくせい]です。', formed: '学生[がくせい]ではありません。', note: 'Bukan pelajar.' },
-    { base: '日本人[にほんじん]です。', formed: '日本人[にほんじん]ではありません。', note: 'Bukan orang Jepang.' },
-    { base: '医者[いしゃ]です。', formed: '医者[いしゃ]ではありません。', note: 'Bukan dokter.' }
-  ], note: 'Satu kalimat hanya punya satu penutup: pilih です atau ではありません, jangan keduanya.' },
-  mistakes: [
-    { wrong: '私[わたし]は先生[せんせい]ですではありません。', right: '私[わたし]は先生[せんせい]ではありません。', reason: 'です dan ではありません tidak boleh ditumpuk. Pilih satu penutup saja.' },
-    { wrong: '私[わたし]は先生[せんせい]ありません。', right: '私[わたし]は先生[せんせい]ではありません。', reason: 'Tanpa では, kalimatnya kehilangan penanda penyangkalan.' },
-    { wrong: '私[わたし]は先生[せんせい]ではありませんです。', right: '私[わたし]は先生[せんせい]ではありません。', reason: 'ではありません sudah lengkap sebagai penutup; jangan menambahkan です lagi.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "学生[がくせい]です",
+        "to": "学生[がくせい]ではありません",
+        "note": "Pertahankan 学生[がくせい] dan ganti です dengan ではありません."
+      }
+    ],
+    "rows": [
+      {
+        "base": "学生[がくせい]です",
+        "formed": "学生[がくせい]ではありません",
+        "note": "学生[がくせい] berarti “pelajar”. Kata bendanya tetap sama."
+      },
+      {
+        "base": "先生[せんせい]です",
+        "formed": "先生[せんせい]ではありません",
+        "note": "先生[せんせい] berarti “guru”. Kata bendanya tetap sama."
+      },
+      {
+        "base": "会社員[かいしゃいん]です",
+        "formed": "会社員[かいしゃいん]ではありません",
+        "note": "会社員[かいしゃいん] berarti “pegawai perusahaan”. Kata bendanya tetap sama."
+      }
+    ],
+    "note": "Gunakan ではありません sebagai satu akhiran. Setelah kata benda, cukup pakai satu penutup kalimat. Dalam akhiran ini, では dibaca でわ dan tetap ditulis では."
+  },
+  "mistakes": [
+    {
+      "wrong": "学生[がくせい]ですではありません",
+      "right": "学生[がくせい]ではありません",
+      "reason": "Bentuk ini tidak gramatikal karena kedua akhiran ditumpuk. Ganti です dengan ではありません."
+    },
+    {
+      "wrong": "学生[がくせい]ありません",
+      "right": "学生[がくせい]ではありません",
+      "reason": "Rangkaian ini tidak membentuk predikat nomina negatif yang ditargetkan. Bagian では perlu ditulis sebelum ありません agar akhirannya lengkap."
+    }
   ]
 };

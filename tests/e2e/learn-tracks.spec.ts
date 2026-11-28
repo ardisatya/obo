@@ -53,8 +53,9 @@ test('actual desktop and minimum dark layouts retain target spellings, keyboard 
   await page.getByRole('button',{name:'Tambah ke Hafalan',exact:true}).scrollIntoViewIfNeeded();await page.getByRole('button',{name:'Tambah ke Hafalan',exact:true}).click();
   await page.screenshot({path:`.impeccable/review/learn-tracks-${width}-${theme}-import.png`,animations:'disabled'});await page.getByRole('button',{name:'Batal',exact:true}).click();await expect(page.getByRole('dialog',{name:'Tambah ke Hafalan',exact:true})).toHaveCount(0);
   await page.getByRole('tab',{name:'Kanji',exact:true}).click();await expect(page.getByRole('tab',{name:'Kanji',exact:true})).toHaveAttribute('aria-selected','true');if(await page.getByRole('button',{name:'Kembali ke unit',exact:true}).isVisible())await page.getByRole('button',{name:'Kembali ke unit',exact:true}).click();
-  await page.getByRole('button',{name:'Mulai Sesi 1',exact:true}).click();await page.getByRole('button',{name:'Tampilkan bacaan',exact:true}).click();
+  await page.getByRole('button',{name:'Mulai Sesi 1',exact:true}).click();const furigana=page.getByRole('switch',{name:'Tampilkan furigana',exact:true});await furigana.check();
   await page.screenshot({path:`.impeccable/review/learn-tracks-${width}-${theme}-kanji.png`,animations:'disabled'});expect(await page.getByRole('region',{name:'Learn Kanji',exact:true}).evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
+  await furigana.uncheck();
  }
 });
 test('reference-only kanji retain contextual readings without learning or import actions',async()=>{
@@ -67,4 +68,32 @@ test('reference-only kanji retain contextual readings without learning or import
  await expect(page.getByRole('button',{name:'Tambah ke Hafalan',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Tandai sudah dipelajari',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Latihan kanji ini',exact:true})).toHaveCount(0);
  expect(await page.evaluate(()=>window.obo.lexicon.catalog('kanji'))).toEqual(before);
  await restoreReferenceUnits(app);
+});
+test('study cards imported from Learn follow the active app language and switch live',async()=>{
+ await page.getByRole('button',{name:'Hafalan',exact:true}).click();
+ await page.getByRole('button',{name:'Pilih dek Kosakata N5',exact:true}).click();
+ await expect(page.locator('.study-table-meaning').first()).toHaveText('saya; aku');
+ // Switch language to English in Settings and confirm existing Indonesian-imported card updates live.
+ await page.getByRole('button',{name:'Pengaturan',exact:true}).click();
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.keyboard.press('Escape');
+ await expect(page.locator('.study-table-meaning').first()).toHaveText('I; me');
+ // Import a second word while in English, then switch back to Indonesian and verify both cards match.
+ await page.evaluate(()=>window.obo.lexicon.saveCards({track:'vocabulary',itemIds:['V002']}));
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ await page.getByRole('button',{name:'Bahasa Indonesia',exact:true}).click();
+ await page.keyboard.press('Escape');
+ await expect(page.locator('.study-table-meaning')).toHaveText(['saya; aku','Anda; kamu']);
+ // Active review also updates its revealed meaning live when language switches.
+ await page.getByRole('button',{name:'Mulai hafalan',exact:true}).click();
+ await page.getByRole('button',{name:/Tampilkan jawaban/}).click();
+ await expect(page.locator('.study-meaning')).toHaveText('saya; aku');
+ await page.getByRole('button',{name:'Pengaturan',exact:true}).click();
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await page.keyboard.press('Escape');
+ await expect(page.locator('.study-meaning')).toHaveText('I; me');
+ await page.getByRole('button',{name:'Settings',exact:true}).click();
+ await page.getByRole('button',{name:'Bahasa Indonesia',exact:true}).click();
+ await page.keyboard.press('Escape');
+ await expect(page.locator('.study-meaning')).toHaveText('saya; aku');
 });

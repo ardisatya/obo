@@ -1,121 +1,588 @@
 export default {
-  id: 'G102',
-  title: 'Sudah melakukan dengan もうVました',
-  heading: '“Sudah...” — pekerjaan yang selesai.',
-  definition: 'もう + Vました berarti “sudah (melakukan)”: kegiatan itu sudah selesai sebelum sekarang. もう menambahkan nuansa “sudah” pada bentuk lampau biasa, dan menjadi pasangan tetap dari まだ〜ていません (G101).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'もう', label: 'SUDAH', note: '“sudah” — menegaskan selesai' },
-      { form: 'しました', label: 'BENTUK LAMPAU', note: 'します → しました' },
-      { form: '（今[いま]より前[まえ]）', label: 'SEBELUM SEKARANG', note: 'kegiatan selesai sebelum saat ini' }
-    ],
-    caption: 'もう宿題[しゅくだい]をしました。 — “Saya sudah mengerjakan PR.”',
-    example: { ja: 'もう昼[ひる]ご飯[はん]を食[た]べました。', translation: 'Saya sudah makan siang. Makan itu selesai sebelum sekarang.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'もう di depan, ました di belakang.', pattern: 'もう ＋ V-ました',
-      groups: [
-        { group: 'V1 (godan)', verb: '読[よ]みます', stem: '読[よ]みました', result: 'もう読[よ]みました' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べました', result: 'もう食[た]べました' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'しました / 来[き]ました', result: 'もうしました / もう来[き]ました' }
-      ],
-      variants: [
-        { use: 'Pasangan まだ (G101)', ja: 'いいえ、まだしていません。', translation: 'Belum, saya belum mengerjakannya.' },
-        { use: 'Tanya', ja: 'もう宿題[しゅくだい]をしましたか。', translation: 'Apakah kamu sudah mengerjakan PR?' },
-        { use: 'Jawaban singkat', ja: 'はい、もうしました。', translation: 'Ya, sudah.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai もう dengan bentuk ます untuk “sudah”. もう宿題[しゅくだい]をします berarti “saya akan segera mengerjakan PR” — maksudnya beda. “Sudah selesai” selalu もう〜ました. Dan jangan memakai もう untuk kegiatan yang baru direncanakan: もう行[い]きます aneh kalau keberangkatannya masih besok.'
-    },
-    examples: {
-      heading: 'Tiga situasi “sudah”.',
-      sentence: { label: '1 · Kalimat tunggal — selesai', ja: 'もう宿題[しゅくだい]をしました。', translation: 'Saya sudah mengerjakan PR.' },
-      dialogue: {
-        label: '2 · Dialog — ditanya sudah atau belum',
-        turns: [
-          { ja: 'A：もう昼[ひる]ご飯[はん]を食[た]べましたか。', translation: 'Apakah kamu sudah makan siang?' },
-          { ja: 'B：はい、もう食[た]べました。', translation: 'Ya, sudah makan.' }
-        ],
-        note: 'Pertanyaan “sudah atau belum” memakai もう〜ましたか; jawaban ya memakai もう〜ました, jawaban belum memakai まだ〜ていません (G101).'
+  "id": "G102",
+  "title": "Menyatakan tindakan yang sudah selesai dengan もう＋Vました",
+  "heading": "Menanyakan dan mengabarkan apa yang sudah terjadi",
+  "definition": "Mika datang ke ruang latihan klub untuk menemui temannya. Saat ia bertanya tentang latihan hari itu, seorang anggota yang sedang merapikan peralatan memberi kabar.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "練習[れんしゅう]は",
+        "label": "Latihan yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — pagi yang selesai', ja: '今[いま]、朝[あさ]8時[じ]です。私[わたし]はもう起[お]きました。もう顔[かお]を洗[あら]いました。もう朝[あさ]ご飯[はん]を食[た]べました。でも、まだ宿題[しゅくだい]をしていません。', translation: 'Sekarang jam 8 pagi. Saya sudah bangun. Sudah mencuci muka. Sudah sarapan. Tetapi saya belum mengerjakan PR. Tiga “sudah”, satu “belum”.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah kegiatan itu sudah selesai sebelum sekarang?',
-        'Ubah kata kerjanya ke bentuk lampau ました.',
-        'Taruh もう di depan untuk menegaskan “sudah”.',
-        'Periksa: kalau kegiatan itu belum selesai, jawabannya まだ〜ていません (G101) — bukan もう〜ました.'
-      ],
-      borderlineTitle: 'Kasus batas: もう〜ました vs 〜ました saja',
-      borderline: '宿題[しゅくだい]をしました (saya mengerjakan PR) vs もう宿題[しゅくだい]をしました (saya sudah mengerjakan PR). Keduanya benar dan sama-sama lampau. もう menambahkan penekanan “sudah (selesai sebelum sekarang)” — penting saat menjawab pertanyaan “sudah atau belum”, atau saat melaporkan bahwa sesuatu sudah beres. Tanpa pertanyaan seperti itu, ました saja sudah cukup.'
-    },
-    comparison: {
-      heading: 'もう〜ました vs まだ〜ていません — sudah vs belum.', leftLabel: 'もう宿題[しゅくだい]をしました。', rightLabel: 'まだ宿題[しゅくだい]をしていません。',
-      rows: [
-        { aspect: 'Makna', left: 'Sudah selesai', right: 'Belum selesai' },
-        { aspect: 'Kata kunci', left: 'もう', right: 'まだ' },
-        { aspect: 'Bentuk', left: 'V-ました', right: 'V-te ＋ いません' }
-      ],
-      note: 'Pasangan pertanyaan tetapnya: もう〜ましたか — “sudah ...?”. Jawaban ya: はい、もう〜ました. Jawaban belum: いいえ、まだ〜ていません. Satu pertanyaan, dua jawaban yang saling melengkapi.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: 'もう宿題[しゅくだい]をします。', right: 'もう宿題[しゅくだい]をしました。', reason: '“Sudah selesai” memakai ました; します berarti akan mengerjakan.' },
-        { wrong: 'もう宿題[しゅくだい]をしていません。', right: 'まだ宿題[しゅくだい]をしていません。', reason: 'もう dan ていません bertabrakan: “belum” memakai まだ, bukan もう.' },
-        { wrong: '宿題[しゅくだい]をしましたか（maksudnya menanyakan “sudah atau belum”）。', right: 'もう宿題[しゅくだい]をしましたか。', reason: 'Tanpa もう, pertanyaannya hanya “apakah mengerjakan PR (lampau)”; もう yang menandai “sudah atau belum”.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'もう〜ました = sudah selesai: もう ＋ bentuk lampau.',
-        'Pasangannya: まだ〜ていません (belum, G101).',
-        'もう menegaskan “sudah” — penting untuk pertanyaan “sudah atau belum”.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa kamu sudah makan siang.' }
+      {
+        "form": "もう",
+        "label": "Penanda “sudah”"
+      },
+      {
+        "form": "終[お]わりました",
+        "label": "Latihan telah berakhir"
+      }
+    ],
+    "caption": "Topik · Penanda “sudah” · Tahap yang tercapai",
+    "example": {
+      "ja": "練習[れんしゅう]はもう終[お]わりました。",
+      "translation": "Latihannya sudah selesai."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai kata “sudah” di depan kata kerja: “Saya sudah makan.” Bahasa Jepang memakai もう di depan bentuk lampau: もう食[た]べました. Tanpa もう, 食[た]べました hanya berarti “makan (lampau)” — penekanan “sudah”-nya hilang.',
-  meaning: 'もう〜ました menyatakan kegiatan yang sudah selesai sebelum sekarang. もう宿題[しゅくだい]をしました berarti “saya sudah mengerjakan PR” — PR itu selesai, tidak lagi menunggu. もう menambahkan penekanan “sudah” pada bentuk lampau biasa.\n\nPola ini hidup berpasangan dengan まだ〜ていません (G101). Pertanyaan もう宿題[しゅくだい]をしましたか (“sudah mengerjakan PR?”) hanya punya dua jawaban yang wajar: はい、もうしました atau いいえ、まだしていません. Menguasai pasangan ini berarti menguasai percakapan sehari-hari tentang tugas dan jadwal.\n\nHati-hati dengan dua kesalahan umum. Pertama, もう tidak boleh dipasangkan dengan bentuk ます: もう宿題[しゅくだい]をします berarti “saya akan segera mengerjakan PR”, bukan “sudah”. Kedua, もう tidak boleh dipasangkan dengan ていません — “belum” memakai まだ, bukan もう.',
-  visual: { kind: 'formation', caption: 'もう di depan, ました di belakang — “sudah” membungkus keduanya.', items: [
-    { label: 'SUDAH', form: 'もう', description: 'menegaskan selesai sebelum sekarang' },
-    { label: 'BENTUK LAMPAU', form: 'しました', description: 'dari します' },
-    { label: 'SUDAH SELESAI', form: 'もうしました', description: 'sudah mengerjakan' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah kegiatan ini sudah selesai sebelum sekarang?',
-    'Ubah kata kerjanya ke bentuk lampau ました.',
-    'Taruh もう di depan.',
-    'Periksa: kalau belum selesai, pakai まだ〜ていません (G101).'
-  ], borderline: { situation: 'Ibu bertanya apakah kamu sudah makan siang. Kamu sudah makan siang tadi.', choice: 'はい、もう食[た]べました。', reason: 'Kegiatan sudah selesai sebelum sekarang — もう〜ました. Jawaban tanpa もう tetap benar, tetapi kurang menegaskan “sudah”.' } },
-  comparison: { title: 'Sudah vs belum', leftLabel: 'もう宿題[しゅくだい]をしました。', rightLabel: 'まだ宿題[しゅくだい]をしていません。', rows: [
-    { aspect: 'Isi utama', left: 'Sudah mengerjakan PR.', right: 'Belum mengerjakan PR.' },
-    { aspect: 'Kata kunci', left: 'もう.', right: 'まだ.' },
-    { aspect: 'Bentuk', left: 'V-ました.', right: 'V-te ＋ いません.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Ibu bertanya apakah kamu sudah sarapan. Kamu sudah sarapan.', ja: 'もう朝[あさ]ご飯[はん]を食[た]べました。', translation: 'Saya sudah sarapan.', note: 'もう〜ました: sarapan sudah selesai sebelum sekarang.' },
-    { kind: 'dialogue', context: 'Teman bertanya apakah kamu sudah mengerjakan PR.', ja: 'A：もう宿題[しゅくだい]をしましたか。\nB：はい、もうしました。', translation: 'A: Apakah kamu sudah mengerjakan PR?\nB: Ya, sudah.', note: 'Jawaban ya memakai もう〜ました; jawaban belum memakai まだ〜ていません (G101).' },
-    { kind: 'reading', context: 'Kamu menulis apa saja yang sudah kamu lakukan pagi ini.', ja: '私[わたし]はもう起[お]きました。もう歯[は]を磨[みが]きました。もう朝[あさ]ご飯[はん]を食[た]べました。', translation: 'Saya sudah bangun. Sudah menggosok gigi. Sudah sarapan.', note: 'Tiga kegiatan, semuanya sudah selesai — semuanya memakai もう〜ました.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Ubah ます menjadi ました, lalu tambahkan もう",
+      "pattern": "もう + Vました",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "終[お]わる",
+          "stem": "終[お]わります",
+          "result": "もう終[お]わりました"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "送[おく]る",
+          "stem": "送[おく]ります",
+          "result": "もう送[おく]りました"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べます",
+          "result": "もう食[た]べました"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "見[み]る",
+          "stem": "見[み]ます",
+          "result": "もう見[み]ました"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "します",
+          "result": "もうしました"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[き]ます",
+          "result": "もう来[き]ました"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Pernyataan · Teman bertanya apakah kamu sudah berolahraga hari ini. 運動[うんどう]する berarti “berolahraga”.",
+          "ja": "もう運動[うんどう]しました。",
+          "translation": "Saya sudah berolahraga."
+        },
+        {
+          "use": "Pertanyaan · Temanmu menunggu satu anggota klub dan ingin memastikan apakah orangnya sudah datang.",
+          "ja": "もう来[き]ましたか。",
+          "translation": "Dia sudah datang?"
+        }
+      ],
+      "note": "Ganti akhiran ます saja. Pada 来[き]ます, pertahankan bacaan き saat membentuk 来[き]ました. Jika perlu, tinjau kembali pelajaran bentuk sopan lampau."
+    },
+    "examples": {
+      "heading": "Kabar kedatangan, makan siang, dan persiapan klub",
+      "sentence": {
+        "label": "Kabar dari tempat janjian",
+        "ja": "ユイさんはもう着[つ]きました。",
+        "translation": "Yui sudah tiba."
+      },
+      "dialogue": {
+        "label": "Sebelum mengajak makan siang",
+        "turns": [
+          {
+            "ja": "A: もう昼[ひる]ご飯[はん]を食[た]べましたか。",
+            "translation": "A: Kamu sudah makan siang?"
+          },
+          {
+            "ja": "B: はい、食[た]べました。",
+            "translation": "B: Ya, saya sudah makan."
+          }
+        ],
+        "note": "Pertanyaan A sudah menyebut makan siang dan meminta konfirmasi statusnya. はい dan 食[た]べました cukup untuk mengonfirmasi jawaban “sudah”, sehingga B boleh tidak mengulang もう."
+      },
+      "reading": {
+        "label": "Pembaruan persiapan klub",
+        "ja": "メールはもう送[おく]りました。\nフォームはあした出[だ]します。",
+        "translation": "Surelnya sudah saya kirim.\nFormulirnya akan saya serahkan besok."
+      }
+    },
+    "usage": {
+      "heading": "Pilih tahap dan bentuk sesuai maksudmu",
+      "steps": [
+        "Pilih verba yang tepat. 始[はじ]まる berarti “mulai”, 着[つ]く berarti “tiba”, dan 終[お]わる berarti “selesai”.",
+        "Dalam percakapan ini, patokannya adalah saat bertanya atau memberi kabar. Kalau jam kejadian penting, sebutkan atau tanyakan jamnya secara terpisah.",
+        "Untuk memastikan status, akhiri pertanyaan dengan か. Untuk mengabarkan status “sudah”, akhiri pernyataan dengan ました.",
+        "Pertahankan pangkal dari bentuk ます, ganti akhirannya dengan ました, dan letakkan もう sebelum predikat."
+      ],
+      "borderlineTitle": "Sudah mulai dan masih berlangsung",
+      "borderline": "Kamu melihat pertandingan sedang berlangsung. Seorang teman yang baru tiba bertanya tentang tahap mulainya. 試合[しあい] berarti “pertandingan”.\n\n試合[しあい]はもう始[はじ]まりました。 — Pertandingannya sudah dimulai.\n\n始[はじ]まる menunjuk tahap mulai, jadi kalimat ini cocok ketika permainan masih berlangsung. Untuk mengecek tahap akhir, gunakan 終[お]わる, misalnya 試合[しあい]はもう終[お]わりましたか。"
+    },
+    "comparison": {
+      "heading": "Dua status untuk satu sesi latihan",
+      "leftLabel": "もう + Vました",
+      "rightLabel": "まだ + Vていません",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "練習[れんしゅう]はもう終[お]わりました。",
+          "right": "練習[れんしゅう]はまだ終[お]わっていません。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Latihannya sudah selesai.",
+          "right": "Latihannya belum selesai."
+        },
+        {
+          "aspect": "Tahap selesai",
+          "left": "Sesi telah berakhir saat kabar disampaikan.",
+          "right": "Sesi belum berakhir saat kabar disampaikan."
+        },
+        {
+          "aspect": "Bentuk predikat",
+          "left": "もう + 終[お]わりました.",
+          "right": "まだ + 終[お]わっていません."
+        }
+      ],
+      "note": "Kedua kalimat memakai 終[お]わる untuk membicarakan akhir latihan. Jika pertanyaannya sudah menyebut tahap itu, いいえ、まだです。 juga wajar sebagai jawaban singkat “Belum.”",
+      "mistakesHeading": "Periksa pangkal verba dan akhir predikat",
+      "mistakes": [
+        {
+          "wrong": "もう終[お]わるました",
+          "right": "もう終[お]わりました",
+          "reason": "終[お]わる adalah bentuk kamus. Ambil pangkal 終[お]わり dari 終[お]わります, lalu tambahkan ました."
+        },
+        {
+          "wrong": "もう見[み]ましたです",
+          "right": "もう見[み]ました",
+          "reason": "見[み]ました sudah merupakan bentuk sopan lampau. Akhiri predikat dengan ました. Tambahan です keliru di sini."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Perhatikan tahap yang dibicarakan dan apakah penutur ingin menanyakannya atau memberi kabar."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Pakai もうVました untuk melaporkan tindakan atau tahap yang **sudah terjadi** pada waktu yang dibicarakan.",
+        "Ganti ます dengan ました, letakkan もう sebelum predikat, lalu tambahkan か setelah ました jika ingin bertanya.",
+        "Baca tahapnya dari verba. Sebuah acara bisa sudah mulai dan masih berlangsung.\n\nKamu mengonfirmasi kedatangan Sora kepada teman yang menunggu.\nソラさんはもう来[き]ました。 — Sora sudah datang."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Bayangkan kamu sedang menyiapkan kegiatan klub. Tulis dua kalimat.\n\n1. Kabarkan bahwa Ken sudah tiba di lokasi.\n2. Tanyakan kepada teman apakah ia sudah melihat buku kumpulan foto."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "練習[れんしゅう]は menjadikan latihan sebagai topik. 終[お]わりました melaporkan bahwa latihan telah berakhir, dan もう menandai bahwa tahap itu **sudah tercapai** saat Mika bertanya.",
+        "conclusion": "Bagi Mika, kabar itu menjelaskan mengapa anggota klub sudah merapikan peralatan saat ia tiba.",
+        "note": {
+          "heading": "Status saat ditanya",
+          "body": "練習[れんしゅう] berarti “latihan”, dan 終[お]わる berarti “selesai” atau “berakhir”.\n\nUntuk tahu jam berakhirnya latihan atau apakah latihan selesai lebih cepat dari dugaan, Mika perlu informasi tambahan."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk ます. Pertahankan pangkalnya dan ganti ます dengan ました, lalu letakkan もう sebelum predikat. Topik atau objek juga dapat disebut, misalnya 練習[れんしゅう]は sebelum もう. Untuk bertanya dengan sopan, tambahkan か setelah ました.\n\n送[おく]る berarti “mengirim”, 食[た]べる “makan”, 見[み]る “melihat” atau “menonton”, する “melakukan”, dan 来[く]る “datang”.",
+        "worked": [
+          {
+            "form": "終[お]わります",
+            "label": "Bentuk ます"
+          },
+          {
+            "form": "終[お]わりました",
+            "label": "Ganti ます dengan ました"
+          },
+          {
+            "form": "もう終[お]わりました",
+            "label": "Letakkan もう sebelum predikat"
+          },
+          {
+            "form": "練習[れんしゅう]はもう終[お]わりました。",
+            "label": "Pernyataan lengkap"
+          },
+          {
+            "form": "練習[れんしゅう]はもう終[お]わりましたか。",
+            "label": "Pertanyaan lengkap"
+          }
+        ],
+        "translation": "Latihannya sudah selesai.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk ます · Bentuk akhir",
+        "rows": [
+          {
+            "verb": "終[お]わる",
+            "stem": "終[お]わります",
+            "result": "もう終[お]わりました"
+          },
+          {
+            "verb": "送[おく]る",
+            "stem": "送[おく]ります",
+            "result": "もう送[おく]りました"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べます",
+            "result": "もう食[た]べました"
+          },
+          {
+            "verb": "見[み]る",
+            "stem": "見[み]ます",
+            "result": "もう見[み]ました"
+          },
+          {
+            "verb": "する",
+            "stem": "します",
+            "result": "もうしました"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]ます",
+            "result": "もう来[き]ました"
+          }
+        ],
+        "variantsHeading": "Mengabarkan dan menanyakan status",
+        "noteHeading": "Pertahankan pangkal verba"
+      },
+      "examples": {
+        "intro": "Perhatikan apakah penutur sedang memberi kabar atau mengecek status bersama lawan bicara.",
+        "sentenceNote": "着[つ]きました menyebut kedatangan Yui di tempat janjian. Kata もう menandai bahwa ia sudah sampai saat kabar disampaikan.",
+        "readingNote": "Kalimat pertama mengabarkan pengiriman surel yang sudah dilakukan. Kalimat kedua menyebut langkah berikutnya dengan あした. 出[だ]す di sini berarti “menyerahkan”.",
+        "sentenceContext": "Kamu melihat Yui, salah satu anggota klub, di tempat janjian. Kamu memberi kabar kepada anggota lain. 着[つ]く berarti “tiba” atau “sampai”.",
+        "dialogueContext": "A ingin mengajak B makan siang, lalu mengecek apakah B sudah makan. 昼[ひる]ご飯[はん] berarti “makan siang”.",
+        "readingContext": "Seorang panitia menulis catatan singkat untuk anggota klub menjelang acara. メール berarti “surel”, フォーム berarti “formulir”, dan あした berarti “besok”."
+      },
+      "usage": {
+        "intro": "Saat mengecek persiapan bersama, tentukan tindakan yang ingin dipastikan dan kapan statusnya perlu diketahui.",
+        "titles": [
+          "Tahap apa yang dicek?",
+          "Sampai kapan statusnya diperiksa?",
+          "Apakah kamu bertanya atau memberi kabar?",
+          "Bagaimana bentuk verbanya?"
+        ],
+        "examplesHeading": "Pertanyaan dan kabar status",
+        "examples": [
+          {
+            "label": "Memastikan penyerahan formulir — Panitia sedang mengecek daftar formulir dan bertanya kepada seorang anggota.",
+            "ja": "フォームはもう出[だ]しましたか。",
+            "translation": "Formulirnya sudah kamu serahkan?"
+          },
+          {
+            "label": "Mengabarkan tugas yang selesai — Seorang teman menunggu kabar setelah kamu selesai mengerjakan tugas. 宿題[しゅくだい] berarti “pekerjaan rumah”.",
+            "ja": "宿題[しゅくだい]はもう終[お]わりました。",
+            "translation": "Pekerjaan rumahnya sudah selesai."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan dua kemungkinan saat Mika bertanya tentang sesi yang sama. Di satu situasi anggota klub sudah merapikan peralatan. Di situasi lain mereka masih berlatih.",
+        "closing": "Jawaban afirmatif bisa cukup dengan はい、終[お]わりました。 Status “sudah” dipahami dari pertanyaan dan jawaban itu."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G102-Q4",
+            "heading": "Di tempat janjian"
+          },
+          {
+            "questionId": "G102-Q5",
+            "heading": "Kabar pertandingan"
+          },
+          {
+            "questionId": "G102-Q6",
+            "heading": "Pembaruan dari panitia"
+          },
+          {
+            "questionId": "G102-Q7",
+            "heading": "Daftar persiapan"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "ケンさん",
+            "translation": "Ken"
+          },
+          {
+            "ja": "着[つ]く",
+            "translation": "tiba"
+          },
+          {
+            "ja": "写真集[しゃしんしゅう]",
+            "translation": "buku kumpulan foto"
+          },
+          {
+            "ja": "見[み]る",
+            "translation": "melihat"
+          },
+          {
+            "ja": "もう",
+            "translation": "sudah, pada pola ini"
+          }
+        ],
+        "rubric": [
+          "Sebutkan kedatangan Ken dan tindakan melihat buku kumpulan foto pada kalimat masing-masing.",
+          "Gunakan もう dan bentuk ました yang tepat pada kedua kalimat.",
+          "Tambahkan か setelah ました pada pertanyaan kedua."
+        ],
+        "writingHint": "Sebutkan Ken pada kalimat pertama dan buku yang dimaksud pada kalimat kedua."
+      }
+    }
+  },
+  "indonesianContrast": "Bahasa Indonesia memakai “sudah” sebelum tindakan. Pada pola Jepang ini, letakkan もう sebelum predikat yang berakhir dengan ました. Partikel か di akhir menandai pertanyaan.",
+  "meaning": "Mika datang ke ruang latihan klub untuk menemui temannya. Saat ia bertanya tentang latihan hari itu, seorang anggota yang sedang merapikan peralatan memberi kabar.\n\n練習[れんしゅう]はもう終[お]わりました。 — Latihannya sudah selesai.\n\n練習[れんしゅう] berarti “latihan”, dan 終[お]わる berarti “selesai” atau “berakhir”.\n\n練習[れんしゅう]は menjadikan latihan sebagai topik. 終[お]わりました melaporkan bahwa latihan telah berakhir, dan もう menandai bahwa tahap itu **sudah tercapai** saat Mika bertanya.\n\nBagi Mika, kabar itu menjelaskan mengapa anggota klub sudah merapikan peralatan saat ia tiba.\n\nUntuk tahu jam berakhirnya latihan atau apakah latihan selesai lebih cepat dari dugaan, Mika perlu informasi tambahan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Ubah ます menjadi ました, lalu tambahkan もう",
+    "items": [
+      {
+        "label": "Bentuk ます",
+        "form": "終[お]わります",
+        "description": "Mulai dengan bentuk ます dari 終[お]わる."
+      },
+      {
+        "label": "Ganti ます dengan ました",
+        "form": "終[お]わりました",
+        "description": "Pertahankan 終[お]わり, lalu ganti ます dengan ました."
+      },
+      {
+        "label": "Letakkan もう sebelum predikat",
+        "form": "もう終[お]わりました",
+        "description": "Letakkan もう sebelum predikat untuk menyatakan bahwa tahap itu sudah tercapai."
+      },
+      {
+        "label": "Pernyataan lengkap",
+        "form": "練習[れんしゅう]はもう終[お]わりました。",
+        "description": "Tambahkan 練習[れんしゅう]は untuk menyebut sesi latihan sebagai topik."
+      },
+      {
+        "label": "Pertanyaan lengkap",
+        "form": "練習[れんしゅう]はもう終[お]わりましたか。",
+        "description": "Tambahkan か setelah ました untuk bertanya “Latihannya sudah selesai?”"
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tahap apa yang dicek? Pilih verba yang tepat. 始[はじ]まる berarti “mulai”, 着[つ]く berarti “tiba”, dan 終[お]わる berarti “selesai”.",
+      "Sampai kapan statusnya diperiksa? Dalam percakapan ini, patokannya adalah saat bertanya atau memberi kabar. Kalau jam kejadian penting, sebutkan atau tanyakan jamnya secara terpisah.",
+      "Apakah kamu bertanya atau memberi kabar? Untuk memastikan status, akhiri pertanyaan dengan か. Untuk mengabarkan status “sudah”, akhiri pernyataan dengan ました.",
+      "Bagaimana bentuk verbanya? Pertahankan pangkal dari bentuk ます, ganti akhirannya dengan ました, dan letakkan もう sebelum predikat."
+    ],
+    "borderline": {
+      "situation": "Kamu melihat pertandingan sedang berlangsung. Seorang teman yang baru tiba bertanya tentang tahap mulainya. 試合[しあい] berarti “pertandingan”.",
+      "choice": "試合[しあい]はもう始[はじ]まりました。",
+      "reason": "始[はじ]まる menunjuk tahap mulai, jadi kalimat ini cocok ketika permainan masih berlangsung. Untuk mengecek tahap akhir, gunakan 終[お]わる, misalnya 試合[しあい]はもう終[お]わりましたか。"
+    }
+  },
+  "comparison": {
+    "title": "Dua status untuk satu sesi latihan",
+    "leftLabel": "もう + Vました",
+    "rightLabel": "まだ + Vていません",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "練習[れんしゅう]はもう終[お]わりました。",
+        "right": "練習[れんしゅう]はまだ終[お]わっていません。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Latihannya sudah selesai.",
+        "right": "Latihannya belum selesai."
+      },
+      {
+        "aspect": "Tahap selesai",
+        "left": "Sesi telah berakhir saat kabar disampaikan.",
+        "right": "Sesi belum berakhir saat kabar disampaikan."
+      },
+      {
+        "aspect": "Bentuk predikat",
+        "left": "もう + 終[お]わりました.",
+        "right": "まだ + 終[お]わっていません."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu melihat Yui, salah satu anggota klub, di tempat janjian. Kamu memberi kabar kepada anggota lain. 着[つ]く berarti “tiba” atau “sampai”.",
+      "ja": "ユイさんはもう着[つ]きました。",
+      "translation": "Yui sudah tiba.",
+      "note": "着[つ]きました menyebut kedatangan Yui di tempat janjian. Kata もう menandai bahwa ia sudah sampai saat kabar disampaikan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A ingin mengajak B makan siang, lalu mengecek apakah B sudah makan. 昼[ひる]ご飯[はん] berarti “makan siang”.",
+      "ja": "A: もう昼[ひる]ご飯[はん]を食[た]べましたか。\nB: はい、食[た]べました。",
+      "translation": "A: Kamu sudah makan siang?\nB: Ya, saya sudah makan.",
+      "note": "Pertanyaan A sudah menyebut makan siang dan meminta konfirmasi statusnya. はい dan 食[た]べました cukup untuk mengonfirmasi jawaban “sudah”, sehingga B boleh tidak mengulang もう."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang panitia menulis catatan singkat untuk anggota klub menjelang acara. メール berarti “surel”, フォーム berarti “formulir”, dan あした berarti “besok”.",
+      "ja": "メールはもう送[おく]りました。\nフォームはあした出[だ]します。",
+      "translation": "Surelnya sudah saya kirim.\nFormulirnya akan saya serahkan besok.",
+      "note": "Kalimat pertama mengabarkan pengiriman surel yang sudah dilakukan. Kalimat kedua menyebut langkah berikutnya dengan あした. 出[だ]す di sini berarti “menyerahkan”."
+    }
   ],
-  production: { prompt: 'Ibu bertanya apakah kamu sudah makan siang. Jawab bahwa kamu sudah makan siang.', given: ['もう — sudah', '昼[ひる]ご飯[はん]を食[た]べます — makan siang', 'はい — ya'], rubric: ['もう ada di awal kalimat.', 'Kata kerja memakai bentuk lampau ました.', 'Jawaban diawali はい.'], sample: 'はい、もう昼[ひる]ご飯[はん]を食[た]べました。', translation: 'Ya, saya sudah makan siang.', note: 'Jangan memakai 食[た]べます — “sudah selesai” selalu ました.' },
-  questions: [
-    { prompt: 'Ibu bertanya apakah kamu sudah sarapan. Kamu sudah sarapan. Pilih jawabanmu.', stem: '', options: ['朝[あさ]ご飯[はん]を食[た]べます。', 'もう朝[あさ]ご飯[はん]を食[た]べました。', 'まだ朝[あさ]ご飯[はん]を食[た]べていません。', '朝[あさ]ご飯[はん]を食[た]べていません。'], answer: 1, feedback: ['食[た]べます berarti akan sarapan — bukan “sudah”.', 'Tepat. もう〜ました menyatakan sudah sarapan.', 'まだ〜ていません berarti belum sarapan — berlawanan dengan maksud.', 'Tanpa まだ, ini hanya “tidak sedang sarapan” — tidak menjawab “sudah atau belum”.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: 'もう宿題[しゅくだい]をしました。', options: ['Pembicara akan mengerjakan PR.', 'Pembicara sedang mengerjakan PR.', 'Pembicara sudah selesai mengerjakan PR.', 'Pembicara belum mengerjakan PR.'], answer: 2, feedback: ['Bentuk ました menandai lampau — bukan rencana.', 'ています yang menandai “sedang” tidak ada di kalimat ini.', 'Tepat. もう〜ました: PR sudah selesai sebelum sekarang.', '“Belum” memakai まだ〜ていません (G101).'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: 'もう宿題[しゅくだい]をします。', options: ['もう宿題[しゅくだい]をしました。', 'もう宿題[しゅくだい]をしています。', 'まだ宿題[しゅくだい]をしていません。', '宿題[しゅくだい]をしません。'], answer: 0, feedback: ['Tepat. “Sudah selesai” memakai もう〜ました.', 'しています berarti sedang mengerjakan — bukan “sudah selesai”.', 'まだ〜ていません berarti belum — berlawanan dengan maksud.', 'しません berarti tidak mengerjakan — berlawanan dengan maksud.'] },
-    { prompt: 'Lengkapi jawaban untuk pertanyaan “Apakah kamu sudah makan?” — orang itu sudah makan.', stem: 'はい、もう食[た]べ＿＿。', options: ['ます', 'ました', 'ています', 'ていません'], answer: 1, feedback: ['食[た]べます berarti akan makan — bukan “sudah”.', 'Tepat. もう食[た]べました = sudah makan.', '食[た]べています berarti sedang makan — bukan “sudah selesai”.', '食[た]べていません berarti tidak sedang makan — berlawanan dengan はい.'] }
+  "production": {
+    "prompt": "Bayangkan kamu sedang menyiapkan kegiatan klub. Tulis dua kalimat.\n\n1. Kabarkan bahwa Ken sudah tiba di lokasi.\n2. Tanyakan kepada teman apakah ia sudah melihat buku kumpulan foto.",
+    "given": [
+      "ケンさん — Ken",
+      "着[つ]く — tiba",
+      "写真集[しゃしんしゅう] — buku kumpulan foto",
+      "見[み]る — melihat",
+      "もう — sudah, pada pola ini"
+    ],
+    "rubric": [
+      "Sebutkan kedatangan Ken dan tindakan melihat buku kumpulan foto pada kalimat masing-masing.",
+      "Gunakan もう dan bentuk ました yang tepat pada kedua kalimat.",
+      "Tambahkan か setelah ました pada pertanyaan kedua."
+    ],
+    "sample": "ケンさんはもう着[つ]きました。\n写真集[しゃしんしゅう]はもう見[み]ましたか。",
+    "translation": "Ken sudah tiba.\nKamu sudah melihat buku kumpulan fotonya?",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kamu sedang menuju tempat janjian. Temanmu sudah menunggu di sana, dan kamu ingin bertanya apakah Sora sudah tiba. Apa yang kamu tanyakan?",
+      "stem": "",
+      "options": [
+        "ソラさんはもう着[つ]きました。",
+        "ソラさんはもう着[つ]きましたか。",
+        "ソラさんはまだ着[つ]いていません。",
+        "ソラさんはいつ着[つ]きましたか。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Kalimat ini mengabarkan bahwa Sora sudah sampai. Untuk mengecek statusnya, tambahkan か setelah ました.",
+        "もう着[つ]きましたか menanyakan apakah tahap tiba sudah tercapai. Itu informasi yang kamu perlukan.",
+        "Kalimat ini melaporkan bahwa Sora belum tiba. Untuk memperoleh kabar dari temanmu, ajukan pertanyaan.",
+        "いつ berarti “kapan”. Pertanyaan ini meminta waktu kedatangan, sedangkan kamu ingin memastikan apakah Sora sudah tiba."
+      ]
+    },
+    {
+      "prompt": "Seorang teman mengirim pesan dari lapangan. Tahap apa yang dikabarkan telah terjadi?",
+      "stem": "試合[しあい]はもう始[はじ]まりました。",
+      "options": [
+        "Persiapan pertandingan sudah dimulai.",
+        "Pertandingannya sudah selesai.",
+        "Para pemain sudah tiba.",
+        "Pertandingannya sudah dimulai."
+      ],
+      "answer": 3,
+      "feedback": [
+        "始[はじ]まる memang berarti “mulai”. Topik 試合[しあい]は menyebut pertandingan itu sendiri.",
+        "Untuk mengabarkan tahap selesai, gunakan 終[お]わる. Pesan ini memakai verba untuk tahap mulai.",
+        "Kedatangan dapat dinyatakan dengan 着[つ]く. Pesan ini menyebut pertandingan dan titik mulainya.",
+        "始[はじ]まりました melaporkan tahap mulai, dan もう menandai bahwa tahap itu telah tercapai."
+      ]
+    },
+    {
+      "prompt": "Mika ingin menulis “Surelnya sudah saya kirim.” Perbaiki bentuk verba pada pesannya sambil mempertahankan maksud tersebut.",
+      "stem": "メールはもう送[おく]るました。",
+      "options": [
+        "メールはもう送[おく]ります。",
+        "メールはもう送[おく]りましたです。",
+        "メールはもう送[おく]りました。",
+        "メールはもう送[おく]りましたか。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "送[おく]ります adalah bentuk sopan yang bisa menyatakan tindakan mendatang sesuai konteks. Mika mengabarkan pengiriman yang sudah terjadi, jadi pakai ました.",
+        "送[おく]りました sudah tepat sebagai predikat sopan lampau. Hapus です di akhir.",
+        "Pertahankan pangkal 送[おく]り dari 送[おく]ります. Tambahkan ました untuk melaporkan pengiriman yang sudah terjadi.",
+        "か menjadikan kalimat ini pertanyaan. Mika bermaksud memberi kabar tentang pengiriman."
+      ]
+    },
+    {
+      "prompt": "Dalam persiapan klub, Yui sudah menyerahkan formulir. Lengkapi pesannya dengan menyebut penyerahan dan memakai kata yang secara eksplisit berarti “sudah”.",
+      "stem": "フォームは＿＿＿。",
+      "options": [
+        "もう出[だ]しました",
+        "出[だ]しました",
+        "まだ出[だ]していません",
+        "もう出[だ]しましたか"
+      ],
+      "answer": 0,
+      "feedback": [
+        "出[だ]しました melaporkan penyerahan formulir dan もう menyatakan status “sudah” secara eksplisit.",
+        "出[だ]しました sah untuk melaporkan bahwa formulir diserahkan. Tambahkan もう untuk memenuhi permintaan menyatakan “sudah” secara eksplisit.",
+        "まだ出[だ]していません berarti formulir belum diserahkan. Yui sudah menyerahkannya.",
+        "もう出[だ]しましたか meminta konfirmasi. Yui sedang mengabarkan statusnya."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '食[た]べます', to: '食[た]べました → もう食[た]べました。', note: 'Ubah ke bentuk lampau, taruh もう di depan.' }], rows: [
-    { base: '読[よ]みます', formed: 'もう読[よ]みました。', note: 'Bentuk lampaunya 読[よ]みました.' },
-    { base: '食[た]べます', formed: 'もう食[た]べました。', note: 'Bentuk lampaunya 食[た]べました.' },
-    { base: 'します', formed: 'もうしました。', note: 'Bentuk lampaunya しました.' },
-    { base: '来[き]ます', formed: 'もう来[き]ました。', note: 'Bentuk lampaunya 来[き]ました.' }
-  ], note: 'もう selalu di depan. Jawaban singkat untuk “sudah atau belum” cukup: もうしました / まだです.' },
-  mistakes: [
-    { wrong: 'もう宿題[しゅくだい]をします。', right: 'もう宿題[しゅくだい]をしました。', reason: '“Sudah selesai” memakai ました; します berarti akan mengerjakan.' },
-    { wrong: 'もう宿題[しゅくだい]をしていません。', right: 'まだ宿題[しゅくだい]をしていません。', reason: 'もう dan ていません bertabrakan: “belum” memakai まだ, bukan もう.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "終[お]わります",
+        "to": "終[お]わりました",
+        "note": "Pertahankan 終[お]わり, lalu ganti ます dengan ました."
+      },
+      {
+        "from": "終[お]わりました",
+        "to": "もう終[お]わりました",
+        "note": "Letakkan もう sebelum predikat untuk menyatakan bahwa tahap itu sudah tercapai."
+      },
+      {
+        "from": "もう終[お]わりました",
+        "to": "練習[れんしゅう]はもう終[お]わりました。",
+        "note": "Tambahkan 練習[れんしゅう]は untuk menyebut sesi latihan sebagai topik."
+      },
+      {
+        "from": "練習[れんしゅう]はもう終[お]わりました。",
+        "to": "練習[れんしゅう]はもう終[お]わりましたか。",
+        "note": "Tambahkan か setelah ました untuk bertanya “Latihannya sudah selesai?”"
+      }
+    ],
+    "rows": [
+      {
+        "base": "終[お]わります",
+        "formed": "もう終[お]わりました",
+        "note": "Ubah ます menjadi ました, lalu letakkan もう sebelum predikat."
+      },
+      {
+        "base": "送[おく]ります",
+        "formed": "もう送[おく]りました",
+        "note": "Ubah ます menjadi ました, lalu letakkan もう sebelum predikat."
+      },
+      {
+        "base": "食[た]べます",
+        "formed": "もう食[た]べました",
+        "note": "Ubah ます menjadi ました, lalu letakkan もう sebelum predikat."
+      },
+      {
+        "base": "見[み]ます",
+        "formed": "もう見[み]ました",
+        "note": "Ubah ます menjadi ました, lalu letakkan もう sebelum predikat."
+      },
+      {
+        "base": "します",
+        "formed": "もうしました",
+        "note": "Ubah ます menjadi ました, lalu letakkan もう sebelum predikat."
+      },
+      {
+        "base": "来[き]ます",
+        "formed": "もう来[き]ました",
+        "note": "Ubah ます menjadi ました, lalu letakkan もう sebelum predikat."
+      }
+    ],
+    "note": "Ganti akhiran ます saja. Pada 来[き]ます, pertahankan bacaan き saat membentuk 来[き]ました. Jika perlu, tinjau kembali pelajaran bentuk sopan lampau."
+  },
+  "mistakes": [
+    {
+      "wrong": "もう終[お]わるました",
+      "right": "もう終[お]わりました",
+      "reason": "終[お]わる adalah bentuk kamus. Ambil pangkal 終[お]わり dari 終[お]わります, lalu tambahkan ました."
+    },
+    {
+      "wrong": "もう見[み]ましたです",
+      "right": "もう見[み]ました",
+      "reason": "見[み]ました sudah merupakan bentuk sopan lampau. Akhiri predikat dengan ました. Tambahan です keliru di sini."
+    }
   ]
 };

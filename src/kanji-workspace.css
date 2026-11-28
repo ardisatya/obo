@@ -1,4 +1,4 @@
-/* Reading Workspace: approved Airy Focus composition; stroke drawing is opt-in. */
+/* Studio Goresan: the lesson canvas and explicit stroke controls. */
 .kanji-workspace-page>.learn-shell{padding:var(--space-4) var(--space-8) var(--space-6);}
 .kanji-workspace{min-width:0;}
 .kanji-workspace-header{display:flex;align-items:center;gap:var(--space-6);padding-bottom:var(--space-4);border-bottom:1px solid var(--border);}
@@ -8,44 +8,57 @@
 .kanji-workspace-session{display:grid;grid-template-columns:minmax(170px,1fr) auto minmax(170px,1fr);gap:var(--space-4);align-items:center;padding-top:var(--space-3);}
 .kanji-workspace-session>p{font-size:var(--text-sm);color:var(--muted);line-height:1.8;}
 .kanji-session-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--space-3);}
-.kanji-session-nav button{min-width:56px;min-height:44px;padding:var(--space-2) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font:400 var(--text-lg)/1.6 var(--font-japanese);cursor:pointer;}
+.kanji-session-nav button{min-width:56px;min-height:44px;padding:var(--space-2) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font:400 var(--text-lg)/1.6 var(--font-japanese);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
 .kanji-session-nav button[aria-current=step]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink);}
-.kanji-workspace-body{display:grid;grid-template-columns:minmax(250px,1fr) minmax(0,1.9fr);gap:var(--space-6);align-items:stretch;margin-top:var(--space-8);}
-.kanji-identity{min-width:0;background:var(--mint);color:var(--mint-ink);border-radius:var(--radius-popover);padding:var(--space-5);display:flex;flex-direction:column;align-items:center;}
-.kanji-stroke-player{width:100%;text-align:center;}
-.kanji-stroke-glyph{position:relative;width:112px;height:112px;margin:0 auto;color:var(--ink);}
-.kanji-stroke-glyph h1{font:500 calc(var(--text-heading)*3)/1.15 var(--font-japanese);width:100%;height:100%;margin:0;letter-spacing:0;}
+.kanji-session-nav button:hover:not([aria-current=step]):not(:disabled){background:var(--surface-subtle);}
+.kanji-workspace-header button:disabled,.kanji-session-nav button:disabled,.kanji-session-footer button:disabled:not([data-edge="true"]){opacity:1;}
+.kanji-workspace-body{display:grid;grid-template-columns:minmax(250px,.92fr) minmax(0,1.55fr);gap:var(--space-6);align-items:stretch;margin-top:var(--space-8);}
+.kanji-pane-stack{position:relative;width:100%;}
+.kanji-pane{position:relative;z-index:2;width:100%;}
+.kanji-identity .kanji-pane{display:flex;flex-direction:column;align-items:center;}
+.kanji-pane[data-dir="forward"]{animation:obo-step-in-forward var(--duration-fluid) var(--ease-fluid);}
+.kanji-pane[data-dir="back"]{animation:obo-step-in-back var(--duration-fluid) var(--ease-fluid);}
+.kanji-pane.is-leaving{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;animation:obo-track-out-forward var(--duration-fast) var(--ease-out) forwards;}
+.kanji-pane.is-leaving[data-dir="back"]{animation:obo-track-out-back var(--duration-fast) var(--ease-out) forwards;}
+.kanji-ghost-disabled{opacity:.45;}
+.kanji-identity{min-width:0;background:var(--mint);color:var(--mint-ink);border-radius:var(--radius-popover);padding:var(--space-4);display:flex;flex-direction:column;align-items:center;}
+.kanji-studio-label{align-self:stretch;margin-bottom:var(--space-2);font-size:var(--text-base);font-weight:600;line-height:1.5;}
+.kanji-stroke-player{position:relative;width:100%;text-align:center;}
+.kanji-stroke-glyph{position:relative;display:grid;place-items:center;isolation:isolate;width:min(100%,192px);aspect-ratio:1;margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);}
+.kanji-stroke-glyph::before,.kanji-stroke-glyph::after{content:"";position:absolute;z-index:-1;opacity:.5;}
+.kanji-stroke-glyph::before{inset:50% var(--space-2) auto;border-top:1px dashed var(--scroll-thumb);}
+.kanji-stroke-glyph::after{inset:var(--space-2) auto var(--space-2) 50%;border-inline-start:1px dashed var(--scroll-thumb);}
+.kanji-stroke-glyph h1,.kanji-ghost-character{display:grid;place-items:center;font:500 calc(var(--text-heading)*4.5)/1.15 var(--font-japanese);width:100%;height:100%;margin:0;letter-spacing:0;}
 .kanji-stroke-glyph h1:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--radius-control);}
-.kanji-stroke-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;}
-.kanji-stroke-glyph[data-started=true] h1>span{opacity:0;}
-.kanji-stroke-glyph[data-started=true] .kanji-stroke-svg{visibility:visible;}
+.kanji-stroke-svg{position:absolute;inset:var(--space-3);width:calc(100% - var(--space-6));height:calc(100% - var(--space-6));pointer-events:none;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;}
+.kanji-stroke-glyph[data-vector] h1>span{opacity:0;}
 .kanji-stroke-guide{stroke:currentColor;opacity:.16;}
 .kanji-stroke-ink{stroke:var(--ink);}
-.kanji-stroke-ink [data-drawing=true]{stroke:var(--mint-ink);}
-.kanji-stroke-position{font-size:var(--text-sm);line-height:1.8;font-variant-numeric:tabular-nums;margin-top:var(--space-2);}
+.kanji-stroke-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .kanji-stroke-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-2);}
 .kanji-stroke-controls>.secondary-button{min-height:44px;padding:var(--space-2) var(--space-3);}
 .kanji-stroke-controls>.kanji-stroke-icon{width:44px;padding:var(--space-2);justify-content:center;}
 .kanji-stroke-credit,.kanji-stroke-note{font-size:var(--text-xs);line-height:1.8;margin-top:var(--space-2);}
-.kanji-meaning{font-size:var(--text-title);font-weight:600;line-height:1.5;text-align:center;overflow-wrap:anywhere;margin-top:var(--space-2);}
-.kanji-reading-control{min-height:44px;margin-top:var(--space-3);}
-.kanji-reference-readings{width:100%;margin:var(--space-3) 0 0;display:grid;gap:var(--space-3);}
+.kanji-identity>.kanji-stroke-credit{margin-top:auto;padding-top:var(--space-3);opacity:.8;text-align:center;}
+.kanji-meaning{width:100%;font-size:var(--text-title);font-weight:600;line-height:1.5;text-align:center;overflow-wrap:anywhere;margin-top:var(--space-2);}
+.kanji-reference-readings{width:100%;margin:var(--space-2) 0 0;padding-top:var(--space-3);border-top:1px solid var(--border);display:grid;gap:var(--space-2);}
 .kanji-reference-readings>div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:var(--space-4);align-items:baseline;}
 .kanji-reference-readings dt{font-size:var(--text-sm);font-weight:600;background:var(--surface);border-radius:var(--radius-pill);text-align:center;padding:var(--space-1) var(--space-3);}
 .kanji-reference-readings dd{font:400 var(--text-lg)/1.8 var(--font-japanese);margin:0;overflow-wrap:anywhere;}
-.kanji-reading-note{font-size:var(--text-sm);line-height:1.8;text-align:center;width:100%;margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--border);}
 .kanji-identity>.learn-badge{margin-top:var(--space-4);}
-.kanji-teaching{min-width:0;border-left:1px solid var(--border);padding-left:var(--space-8);}
+.kanji-teaching{min-width:0;display:flex;flex-direction:column;border-inline-start:1px solid var(--border);padding-inline-start:var(--space-6);}
 .kanji-teaching>h2{font-size:var(--text-title);line-height:1.5;margin-bottom:var(--space-3);}
-.kanji-example{display:grid;grid-template-columns:minmax(120px,.7fr) minmax(0,2fr);gap:var(--space-6);padding:var(--space-6) 0;border-bottom:1px solid var(--border);}
-.kanji-example-word h3{font:400 var(--text-title)/1.8 var(--font-japanese);display:table;max-width:100%;padding:0 var(--space-3);background:var(--sky);color:var(--ink);border-radius:var(--radius-control);overflow-wrap:anywhere;}
-.kanji-example-reading{font:400 var(--text-lg)/1.8 var(--font-japanese);color:var(--muted);margin-top:var(--space-1);overflow-wrap:anywhere;}
+.kanji-teaching>.kanji-pane-stack{flex:1;display:flex;}
+.kanji-teaching .kanji-pane{display:flex;flex-direction:column;gap:var(--space-4);}
+.kanji-example{display:grid;grid-template-columns:minmax(116px,.55fr) minmax(0,2fr);gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--border);}
+.kanji-example-word h3,.kanji-ghost-word-term{font:400 var(--text-title)/1.8 var(--font-japanese);display:table;max-width:100%;padding:0 var(--space-3);background:var(--sky);color:var(--ink);border-radius:var(--radius-control);overflow-wrap:anywhere;}
+.kanji-example-reading,.kanji-ghost-reading{font:400 var(--text-lg)/1.8 var(--font-japanese);color:var(--muted);margin-top:var(--space-1);overflow-wrap:anywhere;}
 .kanji-example-ja{font-size:var(--text-title);line-height:1.8;overflow-wrap:anywhere;}
 .kanji-example-translation{font-size:var(--text-lg);line-height:1.8;color:var(--muted);margin-top:var(--space-2);overflow-wrap:anywhere;}
-.kanji-usage{margin-top:var(--space-6);}
-.kanji-usage h2{color:var(--mint-ink);font-size:var(--text-lg);line-height:1.5;margin-bottom:var(--space-2);}
-.kanji-usage>p{font-family:var(--font-ui);font-size:var(--text-base);line-height:1.85;max-width:75ch;overflow-wrap:anywhere;}
-.kanji-score{font-size:var(--text-sm);line-height:1.8;color:var(--muted);margin-top:var(--space-5);}
+.kanji-usage{margin-top:auto;padding:var(--space-3) var(--space-4);border-radius:var(--radius-control);background:var(--mint);color:var(--mint-ink);}
+.kanji-usage h2{font-size:var(--text-base);line-height:1.5;margin-bottom:var(--space-1);}
+.kanji-usage>p{font-family:var(--font-ui);font-size:var(--text-base);line-height:1.85;overflow-wrap:anywhere;}
+.kanji-score{font-size:var(--text-sm);line-height:1.8;color:var(--muted);}
 .kanji-reference-note{display:grid;justify-items:start;gap:var(--space-2);font-size:var(--text-sm);line-height:1.8;color:var(--muted);}
 .kanji-session-footer{display:flex;justify-content:space-between;align-items:center;gap:var(--space-5);border-top:1px solid var(--border);padding-top:var(--space-4);margin-top:var(--space-6);}
 .kanji-session-footer>button{min-height:44px;}

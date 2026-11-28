@@ -1,80 +1,478 @@
 export default {
-  id: 'G124',
-  title: 'Menyatakan pertentangan dengan ～が',
-  heading: 'が membalik arah: “tetapi...”',
-  definition: 'Bahasa Indonesia memakai “tetapi / namun” di awal kalimat kedua. Bahasa Jepang memakai が yang menempel di akhir kalimat pertama: kalimat pertama ＋ が、kalimat kedua. が yang sama juga dipakai sebagai penanda subjek (G033) — yang membedakan adalah posisinya: di tengah kalimat sebagai penghubung, bukan setelah kata benda.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'が (pertentangan)', description: 'Penghubung dua kalimat yang bertentangan.', ja: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', translation: 'Buku ini murah, tetapi tidak menarik.' },
-    { label: 'が (subjek)', description: 'Penanda subjek.', ja: '私[わたし]が学生[がくせい]です。', translation: 'Saya yang pelajar. (G033)' }
-  ], note: 'Uji cepatnya: kalau が berada setelah kata benda dan sebelum predikat, itu penanda subjek (G033). Kalau が berada di akhir kalimat pertama sebelum kalimat kedua, itu penghubung pertentangan (bab ini).' },
-  particlePages: {
-    formation: { heading: 'Kalimat pertama, lalu が, lalu kalimat kedua.', pattern: 'Kalimat 1 ＋ が、Kalimat 2', rows: [
-      { use: 'Murah tetapi', ja: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', translation: 'Buku ini murah, tetapi tidak menarik.' },
-      { use: 'Suka tetapi', ja: '日本語[にほんご]は好[す]きですが、難[むずか]しいです。', translation: 'Saya suka bahasa Jepang, tetapi bahasa Jepang sulit.' },
-      { use: 'Bentuk biasa', ja: 'この本[ほん]は安[やす]いが、面白[おもしろ]くない。', translation: 'Buku ini murah, tetapi tidak menarik. (Bentuk biasa — di N5, pakai bentuk sopan.)' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan menaruh が di awal kalimat kedua seperti “tetapi”. が、面白[おもしろ]くないです salah — が selalu menempel di akhir kalimat pertama. Dan jangan memakai が pertentangan setelah kata benda: 本[ほん]が面白[おもしろ]くないです berarti “buku yang tidak menarik” sebagai subjek — bukan “tetapi”.', note: 'Di N5, kalimat pertama memakai bentuk sopan (です/ます) sebelum が. Bentuk biasa (だ/る) sebelum が dipelajari di tingkat lanjut.' },
-    examples: { heading: 'Tiga situasi pertentangan.',
-      sentence: { label: '1 · Kalimat tunggal — murah tetapi tidak menarik', ja: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', translation: 'Buku ini murah, tetapi tidak menarik.' },
-      dialogue: { label: '2 · Dialog — suka tetapi sulit', turns: [
-        { ja: 'A：日本語[にほんご]は好[す]きですか。', translation: 'Apakah kamu suka bahasa Jepang?' },
-        { ja: 'B：はい、好[す]きですが、難[むずか]しいです。', translation: 'Ya, saya suka, tetapi sulit.' }
-      ], note: 'Jawaban B memakai が untuk menambahkan sisi yang bertentangan — “suka” di satu sisi, “sulit” di sisi lain. Tanpa が, dua pernyataan itu hanya berdiri berdampingan.' },
-      reading: { label: '3 · Bacaan singkat — dua kamar', ja: 'この部屋[へや]は大[おお]きいですが、暗[くら]いです。あの部屋[へや]は小[ちい]さいですが、明[あか]るいです。', translation: 'Kamar ini besar, tetapi gelap. Kamar itu kecil, tetapi terang. Dua pertentangan, polanya sama.' }
-    },
-    usage: { heading: 'Cara menyusunnya dalam 4 langkah.', steps: [
-      'Tulis kalimat pertama — sisi yang diakui dulu.',
-      'Akhiri kalimat pertama dengan が (bentuk sopan: です/ます ＋ が).',
-      'Tulis kalimat kedua — sisi yang bertentangan.',
-      'Periksa: apakah kedua sisinya memang bertentangan? Kalau tidak, が tidak dibutuhkan.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', description: 'Murah vs tidak menarik — bertentangan, pakai が.' },
-      { ja: 'この本[ほん]は安[やす]いです。面白[おもしろ]いです。', description: 'Murah dan menarik — tidak bertentangan, tanpa が.' }
-    ], note: 'が pertentangan tidak selalu berarti “tetapi” yang keras — kadang hanya “namun” yang lembut, atau sekadar pengantar: “maaf, tetapi...”. Di N5, latihannya memakai pertentangan yang jelas.' },
-    comparison: { heading: 'が pertentangan vs が subjek (G033).', leftLabel: 'が (pertentangan)', rightLabel: 'が (subjek)', rows: [
-      { aspect: 'Posisi', left: 'Akhir kalimat pertama', right: 'Setelah kata benda' },
-      { aspect: 'Menghubungkan', left: 'Dua kalimat', right: 'Subjek dengan predikat' },
-      { aspect: 'Contoh', left: '安[やす]いですが、面白[おもしろ]くないです。', right: '私[わたし]が学生[がくせい]です。' },
-      { aspect: 'Bab', left: 'Bab ini (G124)', right: 'G033 (U06)' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: 'が、面白[おもしろ]くないです。', right: '安[やす]いですが、面白[おもしろ]くないです。', reason: 'が tidak pernah berdiri di awal kalimat seperti “tetapi”. Ia selalu menempel di akhir kalimat pertama.' },
-      { wrong: 'この本[ほん]は安[やす]いです、面白[おもしろ]くないです。', right: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', reason: 'Tanpa が, hubungan pertentangannya tidak ditandai — dua kalimat hanya berdiri berdampingan.' },
-      { wrong: '本[ほん]が面白[おもしろ]くないです — untuk maksud “buku ini murah, tetapi tidak menarik”', right: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', reason: 'が setelah 本[ほん] adalah penanda subjek (G033), bukan penghubung pertentangan. Pertentangan memakai が di akhir kalimat pertama.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'が pertentangan: kalimat pertama ＋ が、kalimat kedua.',
-      'が tidak pernah berdiri di awal kalimat seperti “tetapi”.',
-      'が setelah kata benda adalah penanda subjek (G033) — bedakan posisinya.'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan buku ini murah, tetapi tidak menarik.' } }
+  id: "G124",
+  title: "Menghubungkan dua klausa berkontras dengan ～が",
+  heading: "が dapat menghubungkan dua klausa yang berkontras.",
+  definition: "Emi menanyakan keadaan Rina. Rina sudah minum obat. Saat menjawab, ia ingin menyampaikan bahwa kepalanya masih sakit.",
+  meaningPage: {
+    layout: "particles",
+    examples: [
+      {
+        label: "Sudah minum obat dan masih sakit kepala",
+        description: "Rina melaporkan tindakan yang sudah dilakukan dan keluhan yang masih terasa.",
+        ja: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+        translation: "Saya sudah minum obat, tetapi kepala saya masih sakit."
+      }
+    ],
+    note: "Emi mungkin menduga sakitnya sudah reda setelah mendengar klausa pertama."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “tetapi” di awal kalimat kedua. Bahasa Jepang memakai が di akhir kalimat pertama — posisinya terbalik. Pemula Indonesia sering menaruh が di awal kalimat kedua seperti “tetapi”, atau lupa menaruhnya sama sekali dan hanya menulis dua kalimat berdampingan.',
-  meaning: 'Bayangkan dua sisi koin: sisi pertama diakui, sisi kedua membaliknya. が adalah tepi koin itu: この本[ほん]は安[やす]いですが、面白[おもしろ]くないです — sisi pertama “murah”, sisi kedua “tidak menarik”, dan が menghubungkan keduanya.\n\nKarena itu が pertentangan selalu berada di akhir kalimat pertama. Ia bukan kata yang berdiri sendiri seperti “tetapi” — ia adalah penempel yang menutup kalimat pertama dan membuka kalimat kedua.\n\nJangan campur が pertentangan dengan が subjek (G033). Keduanya memakai bentuk yang sama — yang membedakan adalah posisinya: setelah kata benda berarti penanda subjek; di akhir kalimat berarti penghubung pertentangan. 私[わたし]が学生[がくせい]です (subjek) vs 安[やす]いですが、面白[おもしろ]くないです (pertentangan).',
-  visual: { kind: 'focus', caption: 'が adalah tepi koin: sisi pertama diakui, sisi kedua membaliknya.', items: [
-    { label: 'SISI PERTAMA', form: '安[やす]いですが', description: 'kalimat pertama diakui, ditutup が' },
-    { label: 'SISI KEDUA', form: '面白[おもしろ]くないです', description: 'kalimat kedua membaliknya' }
-  ] },
-  decisions: { steps: [
-    'Tulis kalimat pertama — sisi yang diakui dulu.',
-    'Akhiri kalimat pertama dengan が.',
-    'Tulis kalimat kedua — sisi yang bertentangan.',
-    'Periksa posisinya: が di akhir kalimat pertama, bukan di awal kalimat kedua.'
-  ], borderline: { situation: 'Kamu suka bahasa Jepang, tetapi menurutmu sulit. Kamu ingin menyampaikan keduanya dalam satu kalimat.', choice: '日本語[にほんご]は好[す]きですが、難[むずか]しいです。', reason: '“Suka” dan “sulit” bertentangan secara harapan — yang disukai biasanya mudah. が menandai pertentangan itu. Kalau kedua sisinya tidak bertentangan, が tidak dipakai.' } },
-  comparison: { title: 'Penghubung atau penanda subjek', leftLabel: '安[やす]いですが、面白[おもしろ]くないです。', rightLabel: '私[わたし]が学生[がくせい]です。', rows: [
-    { aspect: 'Posisi が', left: 'Akhir kalimat pertama.', right: 'Setelah kata benda.' },
-    { aspect: 'Fungsi', left: 'Menghubungkan dua kalimat yang bertentangan.', right: 'Menandai subjek.' },
-    { aspect: 'Bab', left: 'Bab ini (G124).', right: 'G033.' }
-  ] },
+  particlePages: {
+    formation: {
+      heading: "Tempatkan が setelah predikat klausa A.",
+      pattern: "[klausa A] ＋ が、 ＋ [klausa B]",
+      explanation: "Tulis klausa A sampai predikatnya, yaitu bagian yang menyatakan tindakan atau keadaan. Tambahkan が dan koma, lalu tulis klausa B yang berkontras.",
+      rows: [
+        {
+          use: "～ましたが · tindakan yang sudah dilakukan",
+          ja: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+          translation: "Saya sudah minum obat, tetapi kepala saya masih sakit."
+        },
+        {
+          use: "～いですが · keadaan dengan kata sifat い",
+          ja: "眠[ねむ]いですが、まだ勉強[べんきょう]します。",
+          translation: "Saya mengantuk, tetapi masih akan belajar."
+        },
+        {
+          use: "～ですが · keadaan dengan predikat nomina",
+          ja: "今日[きょう]は休[やす]みですが、仕事[しごと]をします。",
+          translation: "Hari ini hari libur, tetapi saya akan bekerja."
+        },
+        {
+          use: "～ませんが · keadaan negatif",
+          ja: "熱[ねつ]はありませんが、頭[あたま]が痛[いた]いです。",
+          translation: "Saya tidak demam, tetapi kepala saya sakit."
+        }
+      ],
+      note: "Waktu dan tingkat kesopanan mengikuti predikat tiap klausa. Pada contoh utama, 飲[の]みました menyatakan tindakan lampau dan 痛[いた]いです menyatakan kondisi sekarang. Bentuk biasa juga dapat diikuti が, misalnya 熱[ねつ]はないが、頭[あたま]が痛[いた]い。 (“Saya tidak demam, tetapi kepala saya sakit.”)."
+    },
+    examples: {
+      heading: "Periksa fakta sebelum dan sesudah が.",
+      sentence: {
+        label: "Menyampaikan dua keadaan sekaligus",
+        ja: "天気[てんき]はいいですが、風[かぜ]が強[つよ]いです。",
+        translation: "Cuacanya cerah, tetapi anginnya kencang."
+      },
+      dialogue: {
+        label: "Menjelaskan kendala saat ditanya rencana",
+        turns: [
+          {
+            ja: "A: 今日[きょう]も学校[がっこう]に行[い]きますか。",
+            translation: "A: Hari ini kamu juga akan pergi ke sekolah?"
+          },
+          {
+            ja: "B: 熱[ねつ]はありませんが、まだ咳[せき]が出[で]ます。今日[きょう]は家[いえ]で休[やす]みます。",
+            translation: "B: Saya tidak demam, tetapi saya masih batuk. Hari ini saya akan beristirahat di rumah."
+          }
+        ],
+        note: "B menyebut dua keadaan yang berbeda, yaitu tidak demam dan masih batuk. Kalimat berikutnya menyampaikan rencana B untuk hari itu. 咳[せき]が出[で]ます berarti “batuk” dalam konteks ini."
+      },
+      reading: {
+        label: "Membaca catatan tentang keluhan yang bertahan",
+        ja: "昼[ひる]ご飯[はん]を食[た]べました。少[すこ]し休[やす]みましたが、まだ眠[ねむ]いです。",
+        translation: "Saya sudah makan siang. Saya sudah beristirahat sebentar, tetapi masih mengantuk."
+      }
+    },
+    usage: {
+      heading: "Periksa hubungan kedua bagian kalimat.",
+      steps: [
+        "Cari predikat tepat sebelum が. Jika predikat itu sudah menyatakan satu tindakan atau keadaan, periksa klausa sesudahnya.",
+        "Tentukan dugaan yang bisa muncul dari klausa A. Jika klausa B memberi kondisi berbeda atau menunjukkan bahwa dugaan itu belum terpenuhi, keduanya berkontras dalam konteks tersebut."
+      ],
+      borderlineTitle: "Saat が mengantar permintaan",
+      cases: [
+        {
+          ja: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+          description: "Klausa kedua memberi kondisi yang berbeda dari dugaan setelah mendengar klausa pertama."
+        },
+        {
+          ja: "すみませんが、もう一度[いちど]言[い]ってください。",
+          description: "Bagian sebelum が membuka permintaan untuk mengulangi ucapan."
+        }
+      ],
+      note: "すみませんが mengantar permintaan. Terjemahan “Permisi, tolong katakan sekali lagi” menangkap maksudnya. Posisi が setelah predikat dapat muncul dalam pemakaian ini juga. Untuk mengenali kontras seperti pada contoh obat, periksa bagaimana isi klausa B berbeda dari dugaan setelah mendengar klausa A."
+    },
+    comparison: {
+      heading: "Dua fungsi が dalam satu kalimat",
+      leftLabel: "が penghubung klausa",
+      rightLabel: "が penanda subjek",
+      rows: [
+        {
+          aspect: "Bagian pada contoh",
+          left: "薬[くすり]を飲[の]みましたが",
+          right: "頭[あたま]が痛[いた]いです"
+        },
+        {
+          aspect: "Unsur tepat sebelum が",
+          left: "飲[の]みました, predikat klausa A.",
+          right: "頭[あたま], nomina yang menjadi subjek klausa B."
+        },
+        {
+          aspect: "Fungsi",
+          left: "Menghubungkan tindakan yang sudah dilakukan dengan kondisi yang masih terasa.",
+          right: "Menandai bagian tubuh yang terasa sakit."
+        },
+        {
+          aspect: "Pertanyaan pemandu",
+          left: "Bagaimana fakta setelahnya berkontras dengan tindakan pertama?",
+          right: "Bagian tubuh mana yang sakit?"
+        },
+        {
+          aspect: "Terjemahan dalam contoh",
+          left: "“Tetapi” menyampaikan hubungan kontras.",
+          right: "“Kepala saya masih sakit” menyampaikan makna klausa secara utuh, dengan “kepala saya” sebagai subjek."
+        }
+      ],
+      mistakesHeading: "Periksa batas antarklausa.",
+      mistakes: [
+        {
+          label: "Perbaikan letak が penghubung",
+          context: "Rina ingin menyampaikan bahwa ia sudah minum obat dan kepalanya masih sakit.",
+          wrong: "薬[くすり]をが飲[の]みました、まだ頭[あたま]が痛[いた]いです。",
+          right: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+          reason: "Selesaikan klausa pertama dengan 飲[の]みました, lalu letakkan が. Pada klausa kedua, 頭[あたま]が tetap menandai bagian tubuh yang sakit.",
+          kind: "form"
+        }
+      ]
+    },
+    practice: {
+      heading: "Cek pemahamanmu.",
+      intro: "Temukan が penghubung, lalu periksa hubungan kedua fakta."
+    },
+    summary: {
+      heading: "Yang perlu diingat.",
+      points: [
+        "Letakkan が setelah predikat klausa A untuk menghubungkannya dengan klausa B.",
+        "Baca kedua fakta. Pada pola ini, klausa B memberi kontras atau berbeda dari dugaan yang muncul dari klausa A.",
+        "が setelah nomina bisa menandai subjek di dalam satu klausa. Periksa unsur yang muncul tepat sebelum が."
+      ],
+      production: {
+        heading: "Jelaskan dua fakta yang berkontras.",
+        prompt: "Tadi malam kamu tidur lebih awal. Kamu mengira akan segar, tetapi sekarang masih mengantuk. Tulis satu kalimat sopan dengan が yang menghubungkan waktu tidurmu dan keadaanmu sekarang."
+      }
+    },
+    tutor: {
+      meaning: {
+        example: {
+          ja: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+          translation: "Saya sudah minum obat, tetapi kepala saya masih sakit."
+        },
+        explanation: "Setelah mendengar bahwa Rina sudah minum obat, Emi mungkin menduga sakit kepalanya sudah reda. Klausa sesudah が menyampaikan bahwa sakitnya masih terasa.",
+        conclusion: "まだ berarti “masih” di sini. Kata itu menunjukkan bahwa kondisi yang disebut berlanjut.",
+        note: {
+          heading: "Temukan kedua fakta",
+          body: "Klausa adalah bagian kalimat yang menyatakan satu tindakan atau keadaan. Di sini klausa A menyatakan tindakan yang sudah dilakukan, dan klausa B menyatakan kondisi yang masih dirasakan."
+        },
+        contrast: {
+          heading: "Perhatikan letak kedua が",
+          body: "が setelah 飲[の]みました menghubungkan klausa. が setelah 頭[あたま] menandai subjek di dalam klausa kedua."
+        }
+      },
+      formation: {
+        intro: "Tulis klausa A sampai predikatnya, yaitu bagian yang menyatakan tindakan atau keadaan. Tambahkan が dan koma, lalu tulis klausa B yang berkontras.",
+        parts: [
+          {
+            form: "[klausa A]",
+            label: "Fakta atau keadaan awal"
+          },
+          {
+            form: "が、",
+            label: "Penghubung setelah predikat klausa A"
+          },
+          {
+            form: "[klausa B]",
+            label: "Fakta atau keadaan yang berkontras"
+          }
+        ],
+        worked: {
+          parts: [
+            "薬[くすり]を飲[の]みました",
+            "が、",
+            "まだ頭[あたま]が痛[いた]いです。"
+          ],
+          translation: "Saya sudah minum obat, tetapi kepala saya masih sakit."
+        },
+        rowsHeading: "Baca bentuk predikat yang langsung diikuti が.",
+        headers: {
+          type: "Predikat klausa A",
+          example: "Klausa A, penghubung, dan klausa B",
+          translation: "Arti"
+        },
+        typeNote: "薬[くすり] berarti “obat”, 熱[ねつ] berarti “demam” pada konteks ini, dan 眠[ねむ]い berarti “mengantuk”.",
+        questionHeading: "Melaporkan keluhan yang masih terasa",
+        questionContext: "Seorang teman menanyakan apakah Rina demam. Ia juga memberi kesempatan untuk menyebut keluhan lain.",
+        turns: [
+          {
+            label: "A",
+            ja: "熱[ねつ]がありますか。",
+            translation: "Apakah kamu demam?"
+          },
+          {
+            label: "B",
+            ja: "熱[ねつ]はありませんが、頭[あたま]が痛[いた]いです。",
+            translation: "Saya tidak demam, tetapi kepala saya sakit."
+          }
+        ],
+        answerNote: "Rina menyebut bahwa ia tidak demam, lalu menambahkan keluhan yang ia rasakan. が setelah ありません menghubungkan kedua informasi.",
+        noteHeading: "Baca bentuk predikat pada masing-masing klausa."
+      },
+      examples: {
+        intro: "Hubungkan kedua fakta dengan situasi masing-masing.",
+        sentenceContext: "Seorang teman ingin tahu apakah cuaca di luar nyaman untuk berjalan. Nao menyebut bahwa cuaca cerah dan menambahkan satu kendala. 風[かぜ] berarti “angin”.",
+        dialogueContext: "Nao bertanya apakah Emi akan ke sekolah lagi hari ini. Emi menjelaskan keluhannya dan menyebut rencananya.",
+        readingContext: "Mina menulis catatan singkat tentang kondisinya setelah makan dan beristirahat pada siang hari.",
+        sentenceNote: "が setelah いいです menghubungkan cuaca cerah dengan angin kencang. Cuaca cerah bisa membuat orang mengira kondisi berjalan nyaman.",
+        readingNote: "Bagian sebelum が menyebut bahwa Mina sudah beristirahat. まだ眠[ねむ]いです menyampaikan keadaan yang tetap terasa setelahnya."
+      },
+      usage: {
+        intro: "Setelah mengenali が penghubung, baca kedua bagian dalam situasinya untuk menentukan apakah kalimat itu menyampaikan kontras.",
+        titles: [
+          "Apa yang mendahului が?",
+          "Apa hubungan kedua klausa?"
+        ],
+        examplesHeading: "Kontras dan pengantar permintaan.",
+        context: "Seorang teman berbicara terlalu pelan. Emi membuka ucapannya dengan permisi sebelum meminta temannya mengulangi perkataannya.",
+        examples: [
+          {
+            label: "Menyampaikan tindakan dan keluhan yang masih ada",
+            ja: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+            translation: "Saya sudah minum obat, tetapi kepala saya masih sakit."
+          },
+          {
+            label: "Mengawali permintaan sopan",
+            ja: "すみませんが、もう一度[いちど]言[い]ってください。",
+            translation: "Permisi, tolong katakan sekali lagi."
+          }
+        ]
+      },
+      comparison: {
+        intro: "Baca が pertama sesudah predikat pada klausa A, lalu が kedua sesudah nomina di dalam klausa B.",
+        context: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。 (“Saya sudah minum obat, tetapi kepala saya masih sakit.”)"
+      },
+      practice: {
+        headings: [
+          {
+            questionId: "G124-Q4",
+            heading: "Melaporkan kondisi sesuai situasi"
+          },
+          {
+            questionId: "G124-Q5",
+            heading: "Menemukan penghubung di antara dua klausa"
+          },
+          {
+            questionId: "G124-Q6",
+            heading: "Memindahkan が ke batas klausa yang tepat"
+          },
+          {
+            questionId: "G124-Q7",
+            heading: "Menyampaikan hasil yang berbeda dari dugaan"
+          }
+        ]
+      },
+      summary: {
+        reminder: {
+          ja: "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+          translation: "Saya sudah minum obat, tetapi kepala saya masih sakit."
+        },
+        given: [
+          {
+            ja: "早[はや]く",
+            translation: "lebih awal"
+          },
+          {
+            ja: "寝[ね]ました",
+            translation: "sudah tidur"
+          },
+          {
+            ja: "まだ眠[ねむ]いです",
+            translation: "masih mengantuk"
+          }
+        ],
+        rubric: [
+          "Kalimat menyebut bahwa kamu tidur lebih awal dan sekarang masih mengantuk.",
+          "が penghubung mengikuti predikat klausa A.",
+          "Klausa B menyampaikan kondisi yang berbeda dari dugaan setelah mendengar klausa A, dengan akhir kalimat yang sopan."
+        ],
+        writingHint: "Hubungkan dua fakta dalam satu kalimat sopan."
+      }
+    }
+  },
+  indonesianContrast: "Pada contoh ini, “tetapi” dapat menghubungkan dua fakta dalam terjemahan. Dalam bahasa Jepang, が diletakkan tepat setelah predikat klausa pertama, seperti pada 飲[の]みましたが.",
+  meaning: "Emi menanyakan keadaan Rina. Rina sudah minum obat. Saat menjawab, ia ingin menyampaikan bahwa kepalanya masih sakit.\n\nSetelah mendengar bahwa Rina sudah minum obat, Emi mungkin menduga sakit kepalanya sudah reda. Klausa sesudah が menyampaikan bahwa sakitnya masih terasa. まだ berarti “masih” di sini. Kata itu menunjukkan bahwa kondisi yang disebut berlanjut.",
+  visual: {
+    kind: "focus",
+    caption: "Pisahkan tindakan yang sudah dilakukan dari keluhan yang masih dirasakan.",
+    items: [
+      {
+        label: "Klausa A",
+        form: "薬[くすり]を飲[の]みました",
+        description: "Rina sudah minum obat."
+      },
+      {
+        label: "Penghubung klausa",
+        form: "が、",
+        description: "Menghubungkan tindakan yang sudah dilakukan dengan kondisi setelahnya."
+      },
+      {
+        label: "Klausa B",
+        form: "まだ頭[あたま]が痛[いた]いです。",
+        description: "Kepala Rina masih sakit."
+      }
+    ]
+  },
+  decisions: {
+    steps: [
+      "Cari predikat tepat sebelum が. Jika predikat itu sudah menyatakan satu tindakan atau keadaan, periksa klausa sesudahnya.",
+      "Tentukan dugaan yang bisa muncul dari klausa A. Jika klausa B memberi kondisi berbeda atau menunjukkan bahwa dugaan itu belum terpenuhi, keduanya berkontras dalam konteks tersebut."
+    ],
+    borderline: {
+      situation: "Seorang teman berbicara terlalu pelan. Emi membuka ucapannya dengan permisi sebelum meminta temannya mengulangi perkataannya.",
+      choice: "すみませんが、もう一度[いちど]言[い]ってください。",
+      reason: "すみませんが mengantar permintaan. Terjemahan “Permisi, tolong katakan sekali lagi” menangkap maksudnya. Posisi が setelah predikat dapat muncul dalam pemakaian ini juga. Untuk mengenali kontras seperti pada contoh obat, periksa bagaimana isi klausa B berbeda dari dugaan setelah mendengar klausa A."
+    }
+  },
+  comparison: {
+    title: "Dua fungsi が dalam satu kalimat",
+    leftLabel: "が penghubung klausa",
+    rightLabel: "が penanda subjek",
+    rows: [
+      {
+        aspect: "Bagian pada contoh",
+        left: "薬[くすり]を飲[の]みましたが",
+        right: "頭[あたま]が痛[いた]いです"
+      },
+      {
+        aspect: "Unsur tepat sebelum が",
+        left: "飲[の]みました, predikat klausa A.",
+        right: "頭[あたま], nomina yang menjadi subjek klausa B."
+      },
+      {
+        aspect: "Fungsi",
+        left: "Menghubungkan tindakan yang sudah dilakukan dengan kondisi yang masih terasa.",
+        right: "Menandai bagian tubuh yang terasa sakit."
+      },
+      {
+        aspect: "Pertanyaan pemandu",
+        left: "Bagaimana fakta setelahnya berkontras dengan tindakan pertama?",
+        right: "Bagian tubuh mana yang sakit?"
+      },
+      {
+        aspect: "Terjemahan dalam contoh",
+        left: "“Tetapi” menyampaikan hubungan kontras.",
+        right: "“Kepala saya masih sakit” menyampaikan makna klausa secara utuh, dengan “kepala saya” sebagai subjek."
+      }
+    ]
+  },
   examples: [
-    { kind: 'sentence', context: 'Kamu menilai buku yang baru dibeli.', ja: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', translation: 'Buku ini murah, tetapi tidak menarik.', note: 'が menutup kalimat pertama (murah) dan membuka kalimat kedua (tidak menarik).' },
-    { kind: 'dialogue', context: 'Teman menanyakan pendapatmu tentang bahasa Jepang.', ja: 'A：日本語[にほんご]は好[す]きですか。\nB：はい、好[す]きですが、難[むずか]しいです。', translation: 'A: Apakah kamu suka bahasa Jepang?\nB: Ya, saya suka, tetapi sulit.', note: 'Jawaban B memakai が untuk menambahkan sisi yang bertentangan.' },
-    { kind: 'reading', context: 'Kamu membandingkan dua kamar penginapan.', ja: 'この部屋[へや]は大[おお]きいですが、暗[くら]いです。あの部屋[へや]は小[ちい]さいですが、明[あか]るいです。', translation: 'Kamar ini besar, tetapi gelap. Kamar itu kecil, tetapi terang.', note: 'Dua pertentangan dalam dua kalimat, polanya sama.' }
+    {
+      kind: "sentence",
+      context: "Seorang teman ingin tahu apakah cuaca di luar nyaman untuk berjalan. Nao menyebut bahwa cuaca cerah dan menambahkan satu kendala. 風[かぜ] berarti “angin”.",
+      ja: "天気[てんき]はいいですが、風[かぜ]が強[つよ]いです。",
+      translation: "Cuacanya cerah, tetapi anginnya kencang.",
+      note: "が setelah いいです menghubungkan cuaca cerah dengan angin kencang. Cuaca cerah bisa membuat orang mengira kondisi berjalan nyaman."
+    },
+    {
+      kind: "dialogue",
+      context: "Nao bertanya apakah Emi akan ke sekolah lagi hari ini. Emi menjelaskan keluhannya dan menyebut rencananya.",
+      ja: "A: 今日[きょう]も学校[がっこう]に行[い]きますか。\nB: 熱[ねつ]はありませんが、まだ咳[せき]が出[で]ます。今日[きょう]は家[いえ]で休[やす]みます。",
+      translation: "A: Hari ini kamu juga akan pergi ke sekolah?\nB: Saya tidak demam, tetapi saya masih batuk. Hari ini saya akan beristirahat di rumah.",
+      note: "B menyebut dua keadaan yang berbeda, yaitu tidak demam dan masih batuk. Kalimat berikutnya menyampaikan rencana B untuk hari itu. 咳[せき]が出[で]ます berarti “batuk” dalam konteks ini."
+    },
+    {
+      kind: "reading",
+      context: "Mina menulis catatan singkat tentang kondisinya setelah makan dan beristirahat pada siang hari.",
+      ja: "昼[ひる]ご飯[はん]を食[た]べました。少[すこ]し休[やす]みましたが、まだ眠[ねむ]いです。",
+      translation: "Saya sudah makan siang. Saya sudah beristirahat sebentar, tetapi masih mengantuk.",
+      note: "Bagian sebelum が menyebut bahwa Mina sudah beristirahat. まだ眠[ねむ]いです menyampaikan keadaan yang tetap terasa setelahnya."
+    }
   ],
-  production: { prompt: 'Katakan buku ini murah, tetapi tidak menarik.', given: ['この本[ほん] — buku ini', '安[やす]いです — murah', '面白[おもしろ]くないです — tidak menarik'], rubric: ['Kalimat pertama ditutup dengan が.', 'Kalimat kedua menyatakan sisi yang bertentangan.', 'Tidak ada が di awal kalimat kedua.'], sample: 'この本[ほん]は安[やす]いですが、面白[おもしろ]くないです。', translation: 'Buku ini murah, tetapi tidak menarik.', note: 'Jangan menulis “が、面白[おもしろ]くないです” — が selalu menempel di akhir kalimat pertama.' },
+  production: {
+    prompt: "Tadi malam kamu tidur lebih awal. Kamu mengira akan segar, tetapi sekarang masih mengantuk. Tulis satu kalimat sopan dengan が yang menghubungkan waktu tidurmu dan keadaanmu sekarang.",
+    given: [
+      "早[はや]く — lebih awal",
+      "寝[ね]ました — sudah tidur",
+      "まだ眠[ねむ]いです — masih mengantuk"
+    ],
+    rubric: [
+      "Kalimat menyebut bahwa kamu tidur lebih awal dan sekarang masih mengantuk.",
+      "が penghubung mengikuti predikat klausa A.",
+      "Klausa B menyampaikan kondisi yang berbeda dari dugaan setelah mendengar klausa A, dengan akhir kalimat yang sopan."
+    ],
+    sample: "早[はや]く寝[ね]ましたが、まだ眠[ねむ]いです。",
+    translation: "Saya sudah tidur lebih awal, tetapi masih mengantuk.",
+    note: "が menghubungkan tindakan tidur lebih awal dengan kondisi mengantuk yang masih terasa. Terima juga tambahan keterangan tadi malam bila penempatannya wajar."
+  },
   questions: [
-    { prompt: 'Buku ini murah, tetapi tidak menarik. Lengkapi kalimatmu.', stem: 'この本[ほん]は安[やす]いです＿＿、面白[おもしろ]くないです。', options: ['に', 'が', 'を', 'で'], answer: 1, feedback: ['に tidak menghubungkan dua kalimat yang bertentangan.', 'Tepat. が menempel di akhir kalimat pertama sebagai penghubung pertentangan.', 'を menandai objek; bukan penghubung kalimat.', 'で menandai tempat atau alat, bukan penghubung kalimat.'] },
-    { prompt: 'Apa peran が dalam kalimat berikut?', stem: '日本語[にほんご]は好[す]きですが、難[むずか]しいです。', options: ['Menandai subjek “bahasa Jepang”.', 'Menghubungkan dua kalimat yang bertentangan.', 'Menandai objek yang disukai.', 'Menanyakan apakah sulit.'], answer: 1, feedback: ['Subjeknya ditandai は di sini, bukan が.', 'Tepat. が menghubungkan “suka” dan “sulit” yang bertentangan.', 'Objek rasa ditandai が — tetapi が di sini berada di akhir kalimat, bukan setelah kata benda.', 'Kalimat ini pernyataan, bukan pertanyaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: 'が、面白[おもしろ]くないです。', options: ['安[やす]いですが、面白[おもしろ]くないです。', '面白[おもしろ]くないですが、安[やす]いです。', '安[やす]いです、面白[おもしろ]くないです。', '安[やす]いが面白[おもしろ]くないです。'], answer: 0, feedback: ['Tepat. が menempel di akhir kalimat pertama, bukan berdiri di awal.', 'Urutannya terbalik: sisi yang diakui dulu, sisi yang bertentangan belakangan.', 'Tanpa が, hubungan pertentangannya tidak ditandai.', 'Kalimat ini memakai bentuk biasa sebelum が — di N5, pakai bentuk sopan (です).'] },
-    { prompt: 'Lihat gambar: kamar ini besar, tetapi gelap. Pilih kalimat yang sesuai.', stem: '', options: ['この部屋[へや]は大[おお]きいですが、暗[くら]いです。', 'この部屋[へや]は大[おお]きいです、暗[くら]いです。', 'この部屋[へや]が大[おお]きいです、暗[くら]いです。', 'この部屋[へや]は大[おお]きいが、暗[くら]いです。'], answer: 0, feedback: ['Tepat. が menutup kalimat pertama dan menghubungkan pertentangannya.', 'Tanpa が, hubungan pertentangannya tidak ditandai.', 'が setelah 部屋[へや] adalah penanda subjek (G033), bukan penghubung.', 'Bentuk biasa sebelum が dipelajari di tingkat lanjut; di N5 pakai bentuk sopan.'] }
+    {
+      prompt: "Nao sudah beristirahat, tetapi kepalanya masih sakit. Pilih satu kalimat sopan dengan が yang menyampaikan kedua fakta tersebut.",
+      stem: "",
+      options: [
+        "休[やす]みましたが、まだ頭[あたま]が痛[いた]いです。",
+        "休[やす]みましたが、まだおなかが痛[いた]いです。",
+        "薬[くすり]を飲[の]みましたが、まだ頭[あたま]が痛[いた]いです。",
+        "休[やす]みましたから、もう頭[あたま]は痛[いた]くありません。"
+      ],
+      answer: 0,
+      feedback: [
+        "Tepat. 休[やす]みました menyampaikan bahwa Nao sudah beristirahat. が menghubungkannya dengan fakta bahwa kepalanya masih sakit.",
+        "Tindakannya sesuai. おなか berarti perut, sedangkan keluhan yang disebut adalah sakit kepala.",
+        "Keluhannya sesuai. 薬[くすり]を飲[の]みました berarti sudah minum obat, sedangkan fakta pertama adalah sudah beristirahat.",
+        "Kalimat ini menjadikan istirahat sebagai alasan sakit kepala sudah reda. Dalam situasi soal, kepalanya masih sakit dan hubungannya perlu disampaikan dengan が."
+      ]
+    },
+    {
+      prompt: "Seorang teman bertanya apakah kamu tidur semalam dan bagaimana kondisimu hari ini. Bacalah jawabannya. Pilih letak が penghubung dan penjelasan makna yang sesuai.",
+      stem: "きのうの夜[よる]はよく寝[ね]ましたが、まだ頭[あたま]が痛[いた]いです。",
+      options: [
+        "が setelah 頭[あたま] menghubungkan dua klausa. Kepala masih sakit meskipun sudah tidur nyenyak.",
+        "が setelah 寝[ね]ました menghubungkan dua klausa. Sakit kepala membuat penutur tidur nyenyak.",
+        "が setelah 寝[ね]ました menghubungkan dua klausa. Penutur tidur nyenyak, tetapi kepalanya masih sakit.",
+        "Kedua が sama-sama menghubungkan klausa. Penutur mengatakan bahwa sakit kepalanya sudah reda."
+      ],
+      answer: 2,
+      feedback: [
+        "Hubungan kedua faktanya sesuai. が setelah 頭[あたま] berfungsi menandai subjek. Penghubung ada setelah 寝[ね]ました.",
+        "Letak penghubungnya sesuai. Klausa kedua memberi kondisi yang masih terasa setelah tidur nyenyak.",
+        "Tepat. が sesudah 寝[ね]ました menghubungkan dua fakta yang berkontras. が pada 頭[あたま]が menandai subjek di dalam klausa kedua.",
+        "が setelah 頭[あたま] menandai subjek. まだ痛[いた]いです memberi tahu bahwa sakitnya masih terasa."
+      ]
+    },
+    {
+      prompt: "Kamu sudah minum obat, tetapi batukmu masih berlanjut. Pilih revisi yang menaruh が penghubung setelah predikat pertama dan mempertahankan isi kedua klausa.",
+      stem: "薬[くすり]をが飲[の]みました、まだ咳[せき]が出[で]ます。",
+      options: [
+        "薬[くすり]を飲[の]みました。まだ咳[せき]が出[で]ます。",
+        "薬[くすり]を飲[の]みましたが、まだ咳[せき]が出[で]ます。",
+        "薬[くすり]を飲[の]みましたが、もう咳[せき]は出[で]ません。",
+        "薬[くすり]を飲[の]みましたから、まだ咳[せき]が出[で]ます。"
+      ],
+      answer: 1,
+      feedback: [
+        "Kedua faktanya sesuai dan dapat diucapkan sebagai dua kalimat. Soal meminta satu kalimat yang memakai が sebagai penghubung.",
+        "Tepat. 飲[の]みましたが menghubungkan tindakan minum obat dengan batuk yang masih berlanjut. 咳[せき]が tetap menjadi subjek di klausa kedua.",
+        "Letak が penghubung sudah tepat. もう咳[せき]は出[で]ません mengubah fakta kedua menjadi sudah tidak batuk lagi.",
+        "から menghubungkan klausa pertama sebagai alasan. Dalam situasi soal, batuk yang masih berlanjut perlu disampaikan sebagai kontras dengan tindakan yang sudah dilakukan."
+      ]
+    },
+    {
+      prompt: "Emi sudah berlatih dan berharap soalnya terasa mudah. Saat ujian, soalnya tetap sulit. Pilih satu kalimat sopan dengan が untuk menyampaikan dua fakta tersebut. 問題[もんだい] berarti “soal”.",
+      stem: "",
+      options: [
+        "練習[れんしゅう]しましたが、問題[もんだい]はやさしかったです。",
+        "練習[れんしゅう]しませんでしたが、問題[もんだい]は難[むずか]しかったです。",
+        "練習[れんしゅう]しましたから、問題[もんだい]はやさしかったです。",
+        "練習[れんしゅう]しましたが、問題[もんだい]は難[むずか]しかったです。"
+      ],
+      answer: 3,
+      feedback: [
+        "練習[れんしゅう]しました sesuai dengan fakta bahwa Emi sudah berlatih. やさしかったです berarti soalnya mudah, sedangkan Emi merasa soalnya sulit.",
+        "Klausa tentang soal yang sulit sesuai. 練習[れんしゅう]しませんでした berarti Emi tidak berlatih.",
+        "Kalimat ini mengatakan bahwa latihan membuat soal terasa mudah. Dalam situasi soal, Emi sudah berlatih dan soalnya tetap terasa sulit.",
+        "Tepat. 練習[れんしゅう]しました menyampaikan bahwa Emi sudah berlatih, lalu が menghubungkannya dengan fakta bahwa soalnya tetap sulit."
+      ]
+    }
   ],
-  summary: ['が pertentangan: kalimat pertama ＋ が、kalimat kedua.', 'が tidak pernah berdiri di awal kalimat seperti “tetapi”.', 'が setelah kata benda adalah penanda subjek (G033) — bedakan posisinya.']
+  summary: [
+    "Letakkan が setelah predikat klausa A untuk menghubungkannya dengan klausa B.",
+    "Baca kedua fakta. Pada pola ini, klausa B memberi kontras atau berbeda dari dugaan yang muncul dari klausa A.",
+    "が setelah nomina bisa menandai subjek di dalam satu klausa. Periksa unsur yang muncul tepat sebelum が."
+  ]
 };

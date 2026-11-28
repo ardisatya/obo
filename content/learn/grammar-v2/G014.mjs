@@ -1,80 +1,465 @@
 export default {
-  id: 'G014',
-  title: 'Menandai titik waktu dengan ～に',
-  heading: 'に menancapkan jarum jam: “pada pukul...”',
-  definition: 'Bahasa Indonesia memakai “pada pukul 9” atau “jam 9” tanpa membedakan titik dan durasi secara ketat. Bahasa Jepang membedakannya: に menandai satu titik waktu yang tepat — jam, hari, atau tanggal — tempat suatu kejadian terjadi.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'に (waktu)', description: 'Titik waktu yang tepat.', ja: '授業[じゅぎょう]は9時[じ]に始[はじ]まります。', translation: 'Pelajaran dimulai pada pukul 9.' },
-    { label: '(tanpa に)', description: 'Tanpa に, waktunya jadi topik, bukan titik kejadian.', ja: '9時[じ]は授業[じゅぎょう]です。', translation: 'Pukul 9 adalah pelajaran. — Aneh: jamnya yang dibicarakan, bukan kejadiannya.' }
-  ], note: 'に waktu hanya untuk titik yang tepat: jam, hari, bulan, tahun. Untuk rentang waktu (selama 3 jam) tidak pakai に — lihat G017.' },
-  particlePages: {
-    formation: { heading: 'Waktu yang tepat, lalu に.', pattern: 'Waktu ＋ に ＋ Vます', rows: [
-      { use: 'Jam', ja: '3時[じ]に会[あ]います。', translation: 'Bertemu pada pukul 3.' },
-      { use: 'Hari', ja: '月曜日[げつようび]に日本語[にほんご]を勉強[べんきょう]します。', translation: 'Belajar bahasa Jepang pada hari Senin.' },
-      { use: 'Tanggal', ja: '5月[がつ]3日[にち]に来[き]ます。', translation: 'Datang pada tanggal 3 Mei.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan pakai に untuk waktu yang tidak tepat — 毎日[まいにち] (setiap hari), 明日[あした] (besok), 今日[きょう] (hari ini) tidak memakai に. Juga jangan pakai に untuk durasi: 3時間[じかん]に勉強[べんきょう]します salah — durasi tanpa partikel.', note: 'Catatan unit: pola ini memakai kata kerja ます sebagai pembawa; kata kerjanya sendiri dipelajari di U04. Di bab ini, fokuslah pada に, bukan pada kata kerjanya.' },
-    examples: { heading: 'Tiga situasi titik waktu.',
-      sentence: { label: '1 · Kalimat tunggal — jam mulai', ja: '授業[じゅぎょう]は10時[じ]に終[お]わります。', translation: 'Pelajaran berakhir pada pukul 10.' },
-      dialogue: { label: '2 · Dialog — bertanya jam', turns: [
-        { ja: 'A：授業[じゅぎょう]は何時[なんじ]に始[はじ]まりますか。', translation: 'Pelajaran mulai jam berapa?' },
-        { ja: 'B：9時[じ]に始[はじ]まります。', translation: 'Mulai jam 9.' }
-      ], note: 'Bertanya titik waktu memakai 何時[なんじ]に — kata tanyanya ikut membawa に, dan jawabannya mengulang pola yang sama.' },
-      reading: { label: '3 · Bacaan singkat — jadwal seminggu', ja: '月曜日[げつようび]に日本語[にほんご]を勉強[べんきょう]します。火曜日[かようび]に英語[えいご]を勉強[べんきょう]します。', translation: 'Hari Senin belajar bahasa Jepang. Hari Selasa belajar bahasa Inggris. Dua titik hari yang berbeda, masing-masing memakai に.' }
-    },
-    usage: { heading: 'Cara memilih dalam 4 langkah.', steps: [
-      'Tanyakan: apakah ini titik waktu yang tepat (jam / hari / tanggal)?',
-      'Kalau ya, taruh waktu itu sebelum に.',
-      'Kalau waktunya relatif (今日[きょう]・明日[あした]・毎日[まいにち]) atau durasi (3時間[じかん]), jangan pakai に.',
-      'に waktu tidak pernah menggantikan に tujuan — bedakan dengan G027.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '9時[じ]に始[はじ]まります。', description: 'Titik tepat — pakai に.' },
-      { ja: '毎日[まいにち]勉強[べんきょう]します。', description: '“Setiap hari” bukan titik — tanpa に.' }
-    ], note: '“Titik” berarti satu posisi di garis waktu. Kalau waktunya mengambang (besok, setiap hari) atau membentang (3 jam), ia bukan titik.' },
-    comparison: { heading: 'に waktu vs に tujuan (G027) — sama bentuk, beda peran.', leftLabel: 'に (waktu)', rightLabel: 'に (tujuan)', rows: [
-      { aspect: 'Menempel ke', left: 'Waktu yang tepat', right: 'Tempat tujuan' },
-      { aspect: 'Pertanyaan', left: '何時[なんじ]に？', right: 'どこに？' },
-      { aspect: 'Contoh', left: '9時[じ]に始[はじ]まります。', right: '学校[がっこう]に行[い]きます。' },
-      { aspect: 'Tanpa', left: '毎日[まいにち]・今日[きょう] tidak pakai に', right: 'Tempat asal pakai から (G030)' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '毎日[まいにち]に勉強[べんきょう]します。', right: '毎日[まいにち]勉強[べんきょう]します。', reason: '毎日[まいにち] bukan titik waktu — tidak memakai に.' },
-      { wrong: '3時間[じかん]に勉強[べんきょう]します。', right: '3時間[じかん]勉強[べんきょう]します。', reason: '3時間[じかん] adalah durasi, bukan titik. Durasi tidak memakai に.' },
-      { wrong: '9時[じ]で始[はじ]まります。', right: '9時[じ]に始[はじ]まります。', reason: 'Titik waktu memakai に, bukan で. で menandai tempat kegiatan (G022).' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'に menandai satu titik waktu yang tepat: jam, hari, tanggal.',
-      'Waktu relatif (今日[きょう]・明日[あした]・毎日[まいにち]) dan durasi tidak memakai に.',
-      'Jangan campur dengan に tujuan (G027) — bentuknya sama, perannya beda.'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan pelajaran bahasa Jepangmu dimulai hari Senin pukul 9.' } }
+  "id": "G014",
+  "title": "Menandai waktu kegiatan dengan ～に",
+  "heading": "に menandai waktu terjadinya kegiatan.",
+  "definition": "Saat orientasi, seorang peserta ingin tahu jam mulai rapat. Panitia melihat jadwal dan menyebutkan jamnya. 会議[かいぎ] berarti “rapat” dan 始[はじ]まります berarti “dimulai”.",
+  "meaningPage": {
+    "layout": "particles",
+    "examples": [
+      {
+        "label": "Membaca jadwal rapat",
+        "description": "Panitia menyebutkan pukul sembilan sebagai jam mulai rapat.",
+        "ja": "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
+        "translation": "Rapat dimulai pukul sembilan."
+      }
+    ],
+    "note": "Baca 九時[くじ]に bersama 始[はじ]まります untuk mengetahui kapan rapat dimulai."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “pada pukul 9” atau “jam 9” tanpa membedakan titik dan durasi secara ketat. Bahasa Jepang membedakannya: titik tepat memakai に, durasi tidak memakai partikel, dan waktu relatif (hari ini, besok) juga tanpa に.',
-  meaning: 'Bayangkan garis waktu dengan satu jarum jam. に menancapkan jarum itu pada satu titik: 9時[じ]に — tepat pukul sembilan, bukan sekitar sembilan, bukan selama sembilan jam. Kejadian yang ditandai に terjadi pada titik itu.\n\nKarena itu hanya waktu yang tepat yang boleh memakai に. 毎日[まいにち] bukan titik — ia adalah kebiasaan yang berulang. 今日[きょう] dan 明日[あした] bukan titik — ia adalah posisi relatif terhadap hari ini. 3時間[じかん] bukan titik — ia adalah panjang rentang. Ketiganya menolak に dengan alasan yang sama: bukan satu titik.\n\nに waktu juga berbeda dari に tujuan (G027) meski bentuknya sama. 9時[じ]に始[はじ]まります menandai kapan; 学校[がっこう]に行[い]きます menandai ke mana. Yang membedakan bukan bentuknya, melainkan kata yang ditempelinya: waktu atau tempat.',
-  visual: { kind: 'focus', caption: 'に adalah jarum jam: ia hanya bisa menancap pada satu titik — bukan pada rentang, bukan pada kebiasaan.', items: [
-    { label: 'TITIK', form: '9時[じ]に', description: 'satu titik di garis waktu — jam, hari, tanggal' },
-    { label: 'BUKAN TITIK', form: '毎日[まいにち]・3時間[じかん]', description: 'rentang atau kebiasaan — tanpa に' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah waktunya satu titik yang tepat?',
-    'Kalau ya — jam, hari, atau tanggal — taruh に sesudahnya.',
-    'Kalau waktunya relatif atau berupa durasi, jangan pakai に.',
-    'Periksa kata yang ditempeli に: waktu berarti titik waktu; tempat berarti tujuan (G027).'
-  ], borderline: { situation: 'Kamu ingin bilang pelajaran dimulai besok, tanpa menyebut jam.', choice: '明日[あした]始[はじ]まります。', reason: '明日[あした] adalah waktu relatif, bukan titik — tanpa に. Kalau jamnya disebut (明日[あした]の9時[じ]に), barulah に dipakai.' } },
-  comparison: { title: 'Titik waktu atau bukan', leftLabel: '9時[じ]に始[はじ]まります。', rightLabel: '毎日[まいにち]勉強[べんきょう]します。', rows: [
-    { aspect: 'Waktu', left: 'Satu titik: pukul 9.', right: 'Kebiasaan: setiap hari.' },
-    { aspect: 'に', left: 'Wajib.', right: 'Tidak dipakai.' },
-    { aspect: 'Pertanyaan', left: '何時[なんじ]に？', right: 'いつ？ (tanpa に)' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu melihat jadwal dan memberi tahu teman jam mulai pelajaran.', ja: '授業[じゅぎょう]は9時[じ]に始[はじ]まります。', translation: 'Pelajaran dimulai pada pukul 9.', note: '9時[じ]に menandai titik mulai yang tepat.' },
-    { kind: 'dialogue', context: 'Teman menanyakan jam pertemuan besok.', ja: 'A：明日[あした]、何時[なんじ]に会[あ]いますか。\nB：3時[じ]に会[あ]います。', translation: 'A: Besok, jam berapa kita bertemu?\nB: Bertemu jam 3.', note: '明日[あした] tanpa に; jamnya (3時[じ]に) memakai に. Dua aturan dalam satu dialog.' },
-    { kind: 'reading', context: 'Kamu menulis jadwal ujian minggu ini.', ja: '試験[しけん]は金曜日[きんようび]です。金曜日[きんようび]の9時[じ]に始[はじ]まります。', translation: 'Ujiannya hari Jumat. Dimulai hari Jumat pukul 9.', note: '金曜日[きんようび] sendiri tanpa に saat menjadi topik; begitu jamnya disebut, に muncul.' }
+  "particlePages": {
+    "formation": {
+      "heading": "Letakkan に setelah seluruh frasa waktu.",
+      "pattern": "[topik] ＋ [waktu] ＋ に ＋ [predikat kegiatan]",
+      "rows": [
+        {
+          "use": "Mulai pukul 7.00",
+          "ja": "クラスは七時[しちじ]に始[はじ]まります。",
+          "translation": "Kelas dimulai pukul tujuh."
+        },
+        {
+          "use": "Mulai pukul 8.30",
+          "ja": "オリエンテーションは八時半[はちじはん]に始[はじ]まります。",
+          "translation": "Orientasi dimulai pukul setengah sembilan."
+        }
+      ],
+      "explanation": "Pada kalimat lengkap, topik menyebut kegiatan yang sedang dibicarakan. Waktu diikuti に, lalu predikat menyatakan apa yang terjadi pada jam itu. Di kedua contoh jadwal ini, 始[はじ]まります berarti “dimulai”.",
+      "note": "Jika jadwal berubah, ganti frasa waktunya. Pada 八時半[はちじはん]に, 半[はん] berarti “setengah jam”, sehingga に ditaruh sesudah 半[はん] dan frasa waktunya terbaca utuh."
+    },
+    "examples": {
+      "heading": "Pasangkan setiap jam dengan kegiatan yang tepat.",
+      "sentence": {
+        "label": "Menyampaikan jam buka pendaftaran",
+        "ja": "受付[うけつけ]は八時半[はちじはん]に始[はじ]まります。",
+        "translation": "Pendaftaran dibuka pukul setengah sembilan."
+      },
+      "dialogue": {
+        "label": "Menanyakan jam mulai rapat",
+        "turns": [
+          {
+            "ja": "A: 何時[なんじ]に始[はじ]まりますか。",
+            "translation": "A: Mulai pukul berapa?"
+          },
+          {
+            "ja": "B: 十時[じゅうじ]に始[はじ]まります。",
+            "translation": "B: Dimulai pukul sepuluh."
+          }
+        ],
+        "note": "Keduanya sedang membicarakan rapat. B dapat langsung memberi jam mulai dengan 十時[じゅうじ]に始[はじ]まります dan membiarkan kata “rapat” dipahami dari percakapan."
+      },
+      "reading": {
+        "label": "Membaca jadwal dua kegiatan kampus",
+        "ja": "説明会[せつめいかい]は九時[くじ]に始[はじ]まります。見学[けんがく]は十時[じゅうじ]に始[はじ]まります。",
+        "translation": "Sesi pengarahan dimulai pukul sembilan. Tur dimulai pukul sepuluh."
+      }
+    },
+    "usage": {
+      "heading": "Periksa bentuk keterangan waktunya.",
+      "steps": [
+        "Cari apa yang dijadwalkan. Untuk menyampaikan jam mulai, baca frasa waktu bersama 始[はじ]まります.",
+        "Lihat apakah informasi itu menyebut jam atau hanya hari relatif terhadap waktu bicara. Pada jadwal sederhana, pakai に sesudah jam seperti 九時[くじ]. Kata 明日[あした] dapat langsung dipakai saat informasi yang dibutuhkan hanya “besok”."
+      ],
+      "borderlineTitle": "Saat hari dan jam perlu disebut bersama",
+      "cases": [
+        {
+          "ja": "会議[かいぎ]は明日[あした]の九時[くじ]に始[はじ]まります。",
+          "description": "Menjawab hari dan jam mulai rapat sekaligus."
+        },
+        {
+          "ja": "会議[かいぎ]は明日[あした]始[はじ]まります。",
+          "description": "Cukup saat peserta hanya menanyakan harinya."
+        }
+      ],
+      "note": "Dalam 明日[あした]の九時[くじ]に, 明日[あした]の memperjelas hari untuk pukul sembilan. に mengikuti seluruh frasa 明日[あした]の九時[くじ]. Kalau hanya harinya yang diperlukan, 明日[あした] dapat langsung mendahului 始[はじ]まります."
+    },
+    "comparison": {
+      "heading": "Menyebut jam mulai atau menyebut harinya.",
+      "leftLabel": "九時[くじ]に",
+      "rightLabel": "明日[あした]",
+      "rows": [
+        {
+          "aspect": "Ucapan",
+          "left": "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
+          "right": "会議[かいぎ]は明日[あした]始[はじ]まります。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Rapat dimulai pukul sembilan.",
+          "right": "Rapat dimulai besok."
+        },
+        {
+          "aspect": "Pertanyaan yang dijawab",
+          "left": "Rapat mulai pukul berapa?",
+          "right": "Rapat mulai hari apa?"
+        },
+        {
+          "aspect": "Cara menyebut waktu",
+          "left": "九時[くじ] menyebut jam mulai dan diikuti に.",
+          "right": "明日[あした] menyebut hari setelah hari bicara dan langsung mendahului predikat di sini."
+        }
+      ],
+      "mistakesHeading": "Periksa posisi に.",
+      "mistakes": [
+        {
+          "label": "Perbaikan bentuk",
+          "kind": "form",
+          "context": "Panitia ingin mengatakan bahwa rapat dimulai pukul sembilan.",
+          "wrong": "会議[かいぎ]はに九時[くじ]始[はじ]まります。",
+          "right": "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
+          "reason": "Dalam pola ini, に mengikuti frasa yang menyebut jam. Letakkan に setelah 九時[くじ] untuk menghubungkan jam itu dengan 始[はじ]まります."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu.",
+      "intro": "Baca fakta jadwal, lalu periksa kegiatan, jam, dan posisi に."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat.",
+      "points": [
+        "に mengikuti frasa waktu seperti 九時[くじ] dan menghubungkannya dengan kegiatan yang terjadi pada jam itu.",
+        "Dalam 明日[あした]の九時[くじ]に, partikel に mengikuti frasa lengkap. Saat hanya menyebut “besok”, 明日[あした] lazim dipakai langsung.",
+        "Untuk menyebut kapan suatu kegiatan terjadi, gunakan に pada waktu seperti jam tertentu atau tanggal. Kata seperti 今日[きょう] dan 毎日[まいにち] biasanya langsung menyebut waktunya tanpa に."
+      ],
+      "production": {
+        "heading": "Tulis pengumuman jadwal kelas.",
+        "prompt": "Kamu membantu panitia mengumumkan bahwa kelas selesai pukul 16.30. Tulis satu kalimat sopan yang menyebut kelas, jam selesai dengan 午後[ごご], dan に setelah frasa jam lengkap."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
+          "translation": "Rapat dimulai pukul sembilan."
+        },
+        "explanation": "会議[かいぎ]は menetapkan rapat sebagai topik. 九時[くじ] menyebut pukul sembilan. に menghubungkan jam itu dengan 始[はじ]まります, yaitu dimulainya rapat.",
+        "conclusion": "Di jadwal itu, pukul sembilan adalah saat rapat mulai.",
+        "note": {
+          "heading": "Pukul sembilan menjawab kapan rapat dimulai.",
+          "body": "Untuk membaca kalimat ini, hubungkan 九時[くじ]に dengan 始[はじ]まります. Informasi yang diberikan adalah saat kegiatan itu mulai."
+        },
+        "contrast": {
+          "heading": "Saat yang ditanyakan hanya harinya",
+          "body": "Untuk memberi tahu bahwa rapatnya besok, panitia bisa berkata 会議[かいぎ]は明日[あした]始[はじ]まります。 Dalam ucapan ini, 明日[あした] langsung diikuti kata “dimulai”."
+        }
+      },
+      "formation": {
+        "intro": "Kamu sudah melihat jadwal rapat. Susun kalimat dengan menaruh に setelah jam yang tercantum.",
+        "parts": [
+          {
+            "form": "Topik",
+            "label": "Kegiatan yang dibicarakan"
+          },
+          {
+            "form": "Waktu",
+            "label": "Jam terjadinya kegiatan"
+          },
+          {
+            "form": "に",
+            "label": "Penanda waktu kegiatan"
+          },
+          {
+            "form": "Predikat kegiatan",
+            "label": "Apa yang terjadi pada waktu tersebut"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "会議[かいぎ]は",
+            "九時[くじ]",
+            "に",
+            "始[はじ]まります。"
+          ],
+          "translation": "Rapat dimulai pukul sembilan."
+        },
+        "rowsHeading": "Jam mulai dalam dua jadwal.",
+        "headers": {
+          "type": "Waktu",
+          "example": "Ucapan",
+          "translation": "Arti"
+        },
+        "questionHeading": "Dari jadwal ke pengumuman.",
+        "questionContext": "Jadwal menunjukkan bahwa orientasi mulai pukul 8.30. Bagaimana kamu mengumumkan jam mulai orientasi?",
+        "turns": [
+          {
+            "label": "Jawaban",
+            "ja": "オリエンテーションは八時半[はちじはん]に始[はじ]まります。",
+            "translation": "Orientasi dimulai pukul setengah sembilan."
+          }
+        ],
+        "answerNote": "八時半[はちじはん] adalah satu frasa waktu. に menghubungkan pukul 8.30 dengan dimulainya orientasi.",
+        "noteHeading": "Pertahankan に setelah frasa waktu."
+      },
+      "examples": {
+        "intro": "Perhatikan apakah kegiatan disebut dalam ucapan, sudah dipahami dari percakapan, atau perlu dipasangkan dengan jadwal lain dalam bacaan.",
+        "sentenceContext": "Seorang panitia membaca pengumuman dan memberi tahu peserta kapan pendaftaran dibuka. 受付[うけつけ] di sini berarti “pendaftaran”.",
+        "dialogueContext": "Jadwal rapat berubah. Dua peserta sedang memastikan jam mulai pada jadwal terbaru.",
+        "readingContext": "Jadwal kunjungan kampus memuat sesi pengarahan (説明会[せつめいかい]) dan tur (見学[けんがく]).",
+        "sentenceNote": "八時半[はちじはん]に menghubungkan pukul 8.30 dengan 始[はじ]まります. Kegiatan yang dimulai pada jam itu adalah pendaftaran.",
+        "readingNote": "Kalimat pertama menghubungkan 九時[くじ]に dengan mulainya sesi pengarahan. Kalimat kedua menghubungkan 十時[じゅうじ]に dengan mulainya tur."
+      },
+      "usage": {
+        "intro": "Mulai dari kegiatan yang dibicarakan dan informasi waktu yang diminta pendengar.",
+        "titles": [
+          "Apa yang terjadi pada waktu itu?",
+          "Apakah pendengar perlu tahu jamnya?"
+        ],
+        "examplesHeading": "Menjawab dengan hari dan jam.",
+        "context": "Seorang peserta tahu ada rapat dan ingin mengetahui hari serta jam mulainya.",
+        "examples": [
+          {
+            "label": "Rapat besok pukul sembilan",
+            "ja": "会議[かいぎ]は明日[あした]の九時[くじ]に始[はじ]まります。",
+            "translation": "Rapat dimulai besok pukul sembilan."
+          },
+          {
+            "label": "Saat cukup menyebut hari",
+            "ja": "会議[かいぎ]は明日[あした]始[はじ]まります。",
+            "translation": "Rapat dimulai besok."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kedua ucapan membicarakan dimulainya rapat. Informasi waktu yang diberikan mengikuti pertanyaan peserta."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G014-Q4",
+            "heading": "Membaca jadwal orientasi"
+          },
+          {
+            "questionId": "G014-Q5",
+            "heading": "Menghubungkan jam dengan kegiatan"
+          },
+          {
+            "questionId": "G014-Q6",
+            "heading": "Memperbaiki pengumuman rapat"
+          },
+          {
+            "questionId": "G014-Q7",
+            "heading": "Membedakan jadwal pagi dan siang"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
+          "translation": "Rapat dimulai pukul sembilan."
+        },
+        "given": [
+          {
+            "ja": "クラス",
+            "translation": "kelas"
+          },
+          {
+            "ja": "午後[ごご]",
+            "translation": "penanda jam setelah tengah hari"
+          },
+          {
+            "ja": "四時半[よじはん]",
+            "translation": "pukul setengah lima"
+          },
+          {
+            "ja": "終[お]わります",
+            "translation": "selesai"
+          }
+        ],
+        "rubric": [
+          "Frasa waktu menyatakan pukul 16.30 dengan 午後[ごご].",
+          "に muncul setelah seluruh frasa waktu.",
+          "Kalimat menyebut kelas dan memakai 終[お]わります untuk menyatakan bahwa kelas selesai pada jam itu."
+        ],
+        "writingHint": "Tulis satu kalimat pengumuman."
+      }
+    }
+  },
+  "indonesianContrast": "Bahasa Indonesia dapat mengatakan “rapat dimulai pukul sembilan” atau “rapat dimulai pada pukul sembilan”. Dalam pola Jepang yang dilatih, に mengikuti jam dan membantu menunjukkan kapan kegiatan dimulai.",
+  "meaning": "Saat orientasi, panitia membaca jadwal rapat. Ucapan 会議[かいぎ]は九時[くじ]に始[はじ]まります。 berarti “Rapat dimulai pukul sembilan.”\n\n会議[かいぎ]は menetapkan rapat sebagai topik. 九時[くじ] menyebut pukul sembilan. に menghubungkan jam itu dengan 始[はじ]まります, yaitu dimulainya rapat.",
+  "visual": {
+    "kind": "focus",
+    "caption": "Dari kegiatan yang dibahas ke jam mulai yang tercantum di jadwal.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "会議[かいぎ]は",
+        "description": "Rapat adalah kegiatan yang sedang dibicarakan."
+      },
+      {
+        "label": "Jam",
+        "form": "九時[くじ]",
+        "description": "Pukul sembilan."
+      },
+      {
+        "label": "Penanda waktu",
+        "form": "に",
+        "description": "Menghubungkan pukul sembilan dengan dimulainya rapat."
+      },
+      {
+        "label": "Kegiatan pada jam itu",
+        "form": "始[はじ]まります。",
+        "description": "Rapat dimulai."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Cari apa yang dijadwalkan. Untuk menyampaikan jam mulai, baca frasa waktu bersama 始[はじ]まります.",
+      "Lihat apakah informasi itu menyebut jam atau hanya hari relatif terhadap waktu bicara. Pada jadwal sederhana, pakai に sesudah jam seperti 九時[くじ]. Kata 明日[あした] dapat langsung dipakai saat informasi yang dibutuhkan hanya “besok”."
+    ],
+    "borderline": {
+      "situation": "Seorang peserta tahu ada rapat dan ingin mengetahui hari serta jam mulainya.",
+      "choice": "会議[かいぎ]は明日[あした]の九時[くじ]に始[はじ]まります。",
+      "reason": "Dalam 明日[あした]の九時[くじ]に, 明日[あした]の memperjelas hari untuk pukul sembilan. に mengikuti seluruh frasa 明日[あした]の九時[くじ]. Kalau hanya harinya yang diperlukan, 明日[あした] dapat langsung mendahului 始[はじ]まります."
+    }
+  },
+  "comparison": {
+    "title": "Menyebut jam mulai atau menyebut harinya.",
+    "leftLabel": "九時[くじ]に",
+    "rightLabel": "明日[あした]",
+    "rows": [
+      {
+        "aspect": "Ucapan",
+        "left": "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
+        "right": "会議[かいぎ]は明日[あした]始[はじ]まります。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Rapat dimulai pukul sembilan.",
+        "right": "Rapat dimulai besok."
+      },
+      {
+        "aspect": "Pertanyaan yang dijawab",
+        "left": "Rapat mulai pukul berapa?",
+        "right": "Rapat mulai hari apa?"
+      },
+      {
+        "aspect": "Cara menyebut waktu",
+        "left": "九時[くじ] menyebut jam mulai dan diikuti に.",
+        "right": "明日[あした] menyebut hari setelah hari bicara dan langsung mendahului predikat di sini."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang panitia membaca pengumuman dan memberi tahu peserta kapan pendaftaran dibuka. 受付[うけつけ] di sini berarti “pendaftaran”.",
+      "ja": "受付[うけつけ]は八時半[はちじはん]に始[はじ]まります。",
+      "translation": "Pendaftaran dibuka pukul setengah sembilan.",
+      "note": "八時半[はちじはん]に menghubungkan pukul 8.30 dengan 始[はじ]まります. Kegiatan yang dimulai pada jam itu adalah pendaftaran."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Jadwal rapat berubah. Dua peserta sedang memastikan jam mulai pada jadwal terbaru.",
+      "ja": "A: 何時[なんじ]に始[はじ]まりますか。\nB: 十時[じゅうじ]に始[はじ]まります。",
+      "translation": "A: Mulai pukul berapa?\nB: Dimulai pukul sepuluh.",
+      "note": "Keduanya sedang membicarakan rapat. B dapat langsung memberi jam mulai dengan 十時[じゅうじ]に始[はじ]まります dan membiarkan kata “rapat” dipahami dari percakapan."
+    },
+    {
+      "kind": "reading",
+      "context": "Jadwal kunjungan kampus memuat sesi pengarahan (説明会[せつめいかい]) dan tur (見学[けんがく]).",
+      "ja": "説明会[せつめいかい]は九時[くじ]に始[はじ]まります。見学[けんがく]は十時[じゅうじ]に始[はじ]まります。",
+      "translation": "Sesi pengarahan dimulai pukul sembilan. Tur dimulai pukul sepuluh.",
+      "note": "Kalimat pertama menghubungkan 九時[くじ]に dengan mulainya sesi pengarahan. Kalimat kedua menghubungkan 十時[じゅうじ]に dengan mulainya tur."
+    }
   ],
-  production: { prompt: 'Katakan pelajaran bahasa Jepangmu dimulai hari Senin pukul 9.', given: ['月曜日[げつようび] — hari Senin', '9時[じ] — pukul 9', '日本語[にほんご]の授業[じゅぎょう]は〜始[はじ]まります — pelajaran bahasa Jepang dimulai...'], rubric: ['Hari dan jam sama-sama memakai に.', 'Kata kerja 始[はじ]まります menutup kalimat.', 'Tidak ada に pada kata yang bukan titik.'], sample: '日本語[にほんご]の授業[じゅぎょう]は月曜日[げつようび]の9時[じ]に始[はじ]まります。', translation: 'Pelajaran bahasa Jepang dimulai hari Senin pukul 9.', note: '月曜日[げつようび]の9時[じ] adalah satu titik: hari dan jam digabung dengan の, lalu に menandai titik itu.' },
-  questions: [
-    { prompt: 'Pelajaran dimulai tepat pukul 9. Lengkapi kalimat jadwalmu.', stem: '授業[じゅぎょう]は9時[じ]＿＿始[はじ]まります。', options: ['で', 'に', 'を', 'から'], answer: 1, feedback: ['で menandai tempat kegiatan, bukan titik waktu.', 'Tepat. 9時[じ]に menandai titik mulai yang tepat.', 'を menandai objek; jam bukan objek di sini.', 'から menandai awal rentang (G015), bukan satu titik.'] },
-    { prompt: 'Apa yang salah pada kalimat berikut?', stem: '毎日[まいにち]に勉強[べんきょう]します。', options: ['毎日[まいにち] tidak boleh memakai に karena bukan titik waktu.', '勉強[べんきょう]します harus diganti 勉強[べんきょう]です.', '毎日[まいにち] harus ditulis 毎[まい]日[にち]です.', 'Kalimat ini benar dan tidak perlu diperbaiki.'], answer: 0, feedback: ['Tepat. 毎日[まいにち] adalah kebiasaan, bukan satu titik — tanpa に.', 'Kata kerjanya sudah benar; yang salah partikelnya.', 'Penulisan 毎日[まいにち] sudah benar.', 'Kalimat ini salah: に tidak dipakai untuk kebiasaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '3時間[じかん]に勉強[べんきょう]します。', options: ['3時間[じかん]で勉強[べんきょう]します。', '3時間[じかん]勉強[べんきょう]します。', '3時間[じかん]を勉強[べんきょう]します。', '3時間[じかん]から勉強[べんきょう]します。'], answer: 1, feedback: ['で menandai tempat atau cara; durasi tidak memakai で di sini.', 'Tepat. Durasi 3時間[じかん] berdiri tanpa partikel.', 'を menandai objek; durasi bukan objek.', 'から menandai awal rentang, bukan durasi.'] },
-    { prompt: 'Lihat jadwal: ujian hari Jumat, mulai pukul 9. Pilih kalimat yang sesuai.', stem: '', options: ['試験[しけん]は金曜日[きんようび]に9時[じ]です。', '試験[しけん]は金曜日[きんようび]の9時[じ]に始[はじ]まります。', '試験[しけん]は毎日[まいにち]に始[はじ]まります。', '試験[しけん]は9時[じ]で始[はじ]まります。'], answer: 1, feedback: ['Kalimat ini rancu: 9時[じ]です tidak menyatakan mulai.', 'Tepat. Titiknya lengkap — hari Jumat pukul 9 — dan ditandai に.', '毎日[まいにち] tidak memakai に, dan jadwalnya bukan setiap hari.', 'Titik waktu memakai に, bukan で.'] }
+  "production": {
+    "prompt": "Kamu membantu panitia mengumumkan bahwa kelas selesai pukul 16.30. Tulis satu kalimat sopan yang menyebut kelas, jam selesai dengan 午後[ごご], dan に setelah frasa jam lengkap.",
+    "given": [
+      "クラス — kelas",
+      "午後[ごご] — penanda jam setelah tengah hari",
+      "四時半[よじはん] — pukul setengah lima",
+      "終[お]わります — selesai"
+    ],
+    "rubric": [
+      "Frasa waktu menyatakan pukul 16.30 dengan 午後[ごご].",
+      "に muncul setelah seluruh frasa waktu.",
+      "Kalimat menyebut kelas dan memakai 終[お]わります untuk menyatakan bahwa kelas selesai pada jam itu."
+    ],
+    "sample": "クラスは午後[ごご]四時半[よじはん]に終[お]わります。",
+    "translation": "Kelas selesai pukul 16.30.",
+    "note": "午後[ごご]四時半[よじはん] menyebut pukul 16.30. に mengikuti frasa itu dan mengaitkannya dengan selesainya kelas."
+  },
+  "questions": [
+    {
+      "prompt": "Jadwal pagi mencatat pendaftaran (受付[うけつけ]) pukul 8.00, orientasi pukul 8.30, rapat pukul 9.00, dan tur pukul 10.00. Panitia ingin menyampaikan jam mulai orientasi. Pilih ucapannya.",
+      "stem": "",
+      "options": [
+        "オリエンテーションは八時[はちじ]に始[はじ]まります。",
+        "オリエンテーションは九時[くじ]に始[はじ]まります。",
+        "オリエンテーションは八時半[はちじはん]に始[はじ]まります。",
+        "オリエンテーションは十時[じゅうじ]に始[はじ]まります。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "八時[はちじ]に menyebut pukul delapan. Jam itu tercantum untuk pendaftaran.",
+        "九時[くじ]に menyebut pukul sembilan, jam mulai rapat.",
+        "Tepat. 八時半[はちじはん]に menyebut pukul 8.30, jam mulai orientasi pada jadwal ini.",
+        "十時[じゅうじ]に menyebut pukul sepuluh. Dalam jadwal ini, itulah jam mulai tur."
+      ]
+    },
+    {
+      "prompt": "Baca jadwal kelas berikut. 始[はじ]まります berarti “dimulai” dan 終[お]わります berarti “selesai”. Informasi apa yang diberikan tentang pukul sepuluh?",
+      "stem": "クラスは九時[くじ]に始[はじ]まります。十時[じゅうじ]に終[お]わります。",
+      "options": [
+        "Kelas dimulai pukul sepuluh.",
+        "Kelas selesai pukul sepuluh.",
+        "Kelas selesai pukul sembilan.",
+        "Kelas berlangsung selama sepuluh jam."
+      ],
+      "answer": 1,
+      "feedback": [
+        "Jam mulai ditunjukkan oleh 九時[くじ]に pada kalimat pertama. 十時[じゅうじ]に terhubung dengan 終[お]わります.",
+        "Tepat. に mengikuti 十時[じゅうじ] dan menghubungkan pukul sepuluh dengan 終[お]わります. Pada jam itu, kelas selesai.",
+        "九時[くじ]に menyebut pukul sembilan. Predikat yang menyertainya ialah 始[はじ]まります, “dimulai”.",
+        "十時[じゅうじ]に menyebut titik waktu pada jam. Dalam jadwal ini, pukul sepuluh adalah saat kelas selesai."
+      ]
+    },
+    {
+      "prompt": "Panitia ingin mengatakan bahwa rapat dimulai pukul sembilan. Pilih perbaikan posisi に yang mempertahankan jam mulai pada draf ini.",
+      "stem": "会議[かいぎ]はに九時[くじ]始[はじ]まります。",
+      "options": [
+        "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
+        "会議[かいぎ]は十時[じゅうじ]に始[はじ]まります。",
+        "会議[かいぎ]は八時[はちじ]に始[はじ]まります。",
+        "会議[かいぎ]は九時[くじ]始[はじ]まりますに。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. に mengikuti 九時[くじ], sehingga pukul sembilan terhubung dengan 始[はじ]まります.",
+        "Posisi に sudah tepat. 十時[じゅうじ] mengubah jam mulai rapat menjadi pukul sepuluh.",
+        "に sudah berada setelah frasa waktu. 八時[はちじ] berarti pukul delapan, sedangkan jadwal rapat menunjukkan pukul sembilan.",
+        "Jam yang disebut sudah tepat. Untuk pola waktu kegiatan ini, taruh に setelah 九時[くじ] sebelum predikat."
+      ]
+    },
+    {
+      "prompt": "Di festival kampus, tur kelompok A mulai pukul 10.00 dan tur kelompok B mulai pukul 15.00. 見学[けんがく] berarti “tur” dalam jadwal ini. Pilih pengumuman yang menyebut jam mulai tur kelompok B secara jelas. 午前[ごぜん] menandai jam sebelum tengah hari dan 午後[ごご] menandai jam setelah tengah hari.",
+      "stem": "",
+      "options": [
+        "Bグループの見学[けんがく]は午前[ごぜん]三時[さんじ]に始[はじ]まります。",
+        "Aグループの見学[けんがく]は午前[ごぜん]十時[じゅうじ]に始[はじ]まります。",
+        "Bグループの見学[けんがく]は午後[ごご]四時[よじ]に始[はじ]まります。",
+        "Bグループの見学[けんがく]は午後[ごご]三時[さんじ]に始[はじ]まります。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "三時[さんじ] berarti pukul tiga. Dengan 午前[ごぜん], frasa itu berarti pukul 03.00.",
+        "Kalimat ini sesuai dengan jadwal tur kelompok A, yaitu pukul 10.00. Pengumuman yang diminta membahas tur kelompok B.",
+        "午後[ごご] memberi penanda jam setelah tengah hari yang tepat. 四時[よじ] membuat jamnya pukul 16.00.",
+        "Tepat. 午後[ごご]三時[さんじ]に menghubungkan pukul 15.00 dengan mulainya tur kelompok B."
+      ]
+    }
   ],
-  summary: ['に menandai satu titik waktu yang tepat: jam, hari, tanggal.', 'Waktu relatif (今日[きょう]・明日[あした]・毎日[まいにち]) dan durasi tidak memakai に.', 'Jangan campur dengan に tujuan (G027) — bentuknya sama, perannya beda.']
+  "summary": [
+    "に mengikuti frasa waktu seperti 九時[くじ] dan menghubungkannya dengan kegiatan yang terjadi pada jam itu.",
+    "Dalam 明日[あした]の九時[くじ]に, partikel に mengikuti frasa lengkap. Saat hanya menyebut “besok”, 明日[あした] lazim dipakai langsung."
+  ]
 };

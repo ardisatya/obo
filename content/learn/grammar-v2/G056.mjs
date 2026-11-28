@@ -1,4 +1,471 @@
 export default {
- id:'G056',heading:'Menghitung satuan berbentuk lembar',definition:'枚[まい] menghitung benda pipih seperti kertas, tiket, foto dan kemeja.',indonesianContrast:'Bahasa Indonesia dapat menyebut “dua tiket” tanpa pencacah. Bahasa Jepang menambahkan pencacah yang sesuai setelah angka: 二枚[にまい].',meaning:'Pilih pencacah dari benda yang dihitung. Tiket dan kertas berupa lembar sehingga memakai 枚[まい]. Pada チケットを二枚[にまい]ください, dua adalah jumlah tiket, bukan harga tiket.\n\nBacaan dasar 枚[まい] tetap: 一枚[いちまい]、二枚[にまい]、三枚[さんまい]. Kemeja juga lazim dihitung dengan 枚[まい], walaupun tidak sedang dilipat rata. Penghitung mengikuti kategori benda yang lazim, bukan sekadar bentuk benda pada satu foto.',visual:{kind:'frame',caption:'Benda dan jumlah lembar berjalan bersama.',items:[{label:'Kategori',form:'紙[かみ]',description:'Kertas yang dihitung per lembar.'},{label:'Jumlah',form:'三枚[さんまい]',description:'Tiga lembar, bukan tiga yen.'}]},
- decisions:{steps:['Identifikasi benda dan satuan yang dihitung.','Untuk tiket, foto atau lembar kertas, gunakan angka + 枚[まい].','Letakkan jumlah sesuai pola kalimat dan pertahankan bacaannya.'],borderline:{situation:'Kemeja sedang digantung dan tidak terlihat seperti lembar kertas.',choice:'シャツを一枚[いちまい]買[か]います。',reason:'Kemeja tetap lazim dihitung dengan 枚[まい]. Kategori pencacah tidak berubah hanya karena posisi pakaian.'}},comparison:{title:'Harga atau jumlah lembar',leftLabel:'二枚[にまい]',rightLabel:'二百円[にひゃくえん]',rows:[{aspect:'Yang dihitung',left:'Dua satuan benda pipih.',right:'Dua ratus yen.'},{aspect:'Pertanyaan',left:'何枚[なんまい]ですか。',right:'いくらですか。'}]},examples:[{kind:'sentence',context:'Anda membeli dua tiket untuk pergi bersama teman.',ja:'切符[きっぷ]を二枚[にまい]ください。',translation:'Saya minta dua tiket.',note:'二枚[にまい] adalah banyak tiket.'},{kind:'dialogue',context:'Guru menanyakan kertas yang tersedia.',ja:'A: 紙[かみ]は何枚[なんまい]ありますか。\nB: 五枚[ごまい]あります。',translation:'A: Ada berapa lembar kertas?\nB: Ada lima lembar.',note:'Pertanyaan dan jawaban memakai kategori lembar yang sama.'},{kind:'reading',context:'Anda memilih pakaian di toko.',ja:'白[しろ]いシャツを一枚[いちまい]買[か]います。青[あお]いシャツも一枚[いちまい]買[か]います。',translation:'Saya membeli satu kemeja putih. Saya juga membeli satu kemeja biru.',note:'Masing-masing warna dibeli satu kemeja.'}],production:{prompt:'Minta tiga lembar kertas untuk menulis.',given:['紙[かみ] — kertas','三枚[さんまい] — tiga lembar'],rubric:['Saya memakai penghitung lembar.','Jumlah tiga tetap jelas dalam permintaan.'],sample:'紙[かみ]を三枚[さんまい]ください。',translation:'Saya minta tiga lembar kertas.',note:'Tidak perlu menyebut kegiatan menulis untuk membuat pesanan lengkap.'},questions:[{prompt:'Minta dua tiket, bukan menanyakan harganya.',stem:'チケットを＿＿ください。',options:['二百円[にひゃくえん]','二時[にじ]','二枚[にまい]','二人[ふたり]'],answer:2,feedback:['二百円[にひゃくえん] menyatakan nominal uang.','二時[にじ] adalah pukul dua.','二枚[にまい] menghitung dua tiket.','二人[ふたり] menghitung orang, bukan tiket.']},{prompt:'Apa yang dihitung dalam ucapan ini?',stem:'写真[しゃしん]が四枚[よんまい]あります。',options:['Empat orang dalam foto.','Harga foto empat yen.','Empat jam memotret.','Empat foto sebagai lembar.'],answer:3,feedback:['Orang dalam foto tidak dihitung oleh 四枚[よんまい].','Tidak ada satuan uang.','Tidak ada satuan durasi.','枚[まい] menghitung foto-fotonya.']},{prompt:'Perbaiki pencacah tiket; pertahankan jumlah tiga.',stem:'切符[きっぷ]を三人[さんにん]ください。',options:['切符[きっぷ]を三枚[さんまい]ください。','切符[きっぷ]を一枚[いちまい]ください。','切符[きっぷ]を三時[さんじ]ください。','切符[きっぷ]を三円[さんえん]ください。'],answer:0,feedback:['三枚[さんまい] mempertahankan tiga dengan penghitung tiket.','Penghitung sesuai tetapi jumlah berubah menjadi satu.','三時[さんじ] adalah jam, bukan banyak tiket.','三円[さんえん] adalah uang, bukan jumlah tiket.']},{prompt:'Pilih bacaan tiga lembar.',stem:'',options:['さんぼん','さんまい','さんにん','さんじ'],answer:1,feedback:['さんぼん menghitung benda panjang.','さんまい adalah bacaan 三枚[さんまい].','さんにん menghitung tiga orang.','さんじ adalah pukul tiga.']}]
+  "id": "G056",
+  "title": "Menghitung benda tipis dengan 枚[まい]",
+  "heading": "Menghitung benda pipih dengan 枚[まい]",
+  "definition": "Gabungkan angka dengan 枚[まい] untuk menghitung benda tipis dan pipih satu per satu, seperti kertas, foto cetak, dan kemeja.",
+  "indonesianContrast": "二枚[にまい] bisa menjadi “dua lembar” untuk foto atau “dua kemeja” untuk pakaian. Pilih satuan yang alami dalam bahasa Indonesia sesuai benda yang dihitung.",
+  "meaning": "Ani sudah menunjuk model kemeja. シャツを menyebut barang yang ia minta. 二枚[にまい] menyebut jumlahnya. 二[に] berarti dua dan 枚[まい] adalah pencacah yang bisa dipakai untuk kemeja.\n\nPegawai memahami bahwa Ani meminta dua kemeja dari model yang ditunjuk. ください menyampaikan permintaan itu dalam bentuk sopan.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Baca permintaan Ani dari barang sampai penutup.",
+    "items": [
+      {
+        "label": "Barang yang diminta",
+        "form": "シャツを",
+        "description": "シャツを menyebut kemeja dari model yang Ani tunjuk."
+      },
+      {
+        "label": "Jumlah dan pencacah",
+        "form": "二枚[にまい]",
+        "description": "二枚[にまい] menyatakan dua kemeja."
+      },
+      {
+        "label": "Permintaan sopan",
+        "form": "ください。",
+        "description": "ください menutup permintaan Ani."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan benda yang dihitung. Pada pesanan Ani, satu unitnya adalah satu kemeja dari model yang ia tunjuk.",
+      "Pastikan jumlahnya. Jika jumlah belum diketahui, pakai 何枚[なんまい] ketika menanyakan lembar atau benda pipih itu.",
+      "Pilih pencacah yang sesuai. Untuk kertas lepas, foto cetak, dan kemeja, gabungkan angka dengan 枚[まい]. Setelah itu, tempatkan jumlahnya sesuai pola yang digunakan."
+    ],
+    "borderline": {
+      "situation": "Di meja ada tiga lembar kertas lepas. Ada juga tiga buku catatan yang halamannya masih terjilid.",
+      "choice": "Tiga lembar kertas lepas bisa disebut 紙[かみ]が三枚[さんまい]. Saat menghitung buku catatan sebagai buku utuh, satuannya adalah buku.",
+      "reason": "Pilih pencacah berdasarkan benda yang sedang dihitung. 冊[さつ] adalah pencacah untuk buku atau buku catatan utuh."
+    }
+  },
+  "comparison": {
+    "title": "Jumlah lembar dan jumlah umum",
+    "leftLabel": "Pencacah khusus 枚[まい]",
+    "rightLabel": "Pencacah umum 〜つ",
+    "rows": [
+      {
+        "aspect": "Ucapan Mio",
+        "left": "これを二枚[にまい]ください。",
+        "right": "これを二[ふた]つください。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Minta dua lembar yang ini, ya.",
+        "right": "Minta dua yang ini, ya."
+      },
+      {
+        "aspect": "Satuan yang dipahami",
+        "left": "二枚[にまい] menyatakan dua lembar. Foto yang ditunjuk memberi tahu lembar apa yang dimaksud.",
+        "right": "二[ふた]つ menyebut dua barang. Dari foto yang ditunjuk dan cara penjualannya, pegawai paham bahwa maksudnya dua lembar."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Ken memilih satu model kemeja untuk timnya. Ia menunjuk model itu dan meminta empat kemeja kepada pegawai.",
+      "ja": "このシャツを四枚[よんまい]ください。",
+      "translation": "Minta empat kemeja model ini, ya.",
+      "note": "このシャツ merujuk pada model yang ditunjuk Ken. 四枚[よんまい] menyebut jumlah kemeja yang diminta dari model tersebut."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Pegawai tempat cetak foto (A) sudah tahu foto mana yang Mei (B) pilih. Ia menanyakan jumlah cetakan. Mei ingin tiga lembar.",
+      "ja": "A: 写真[しゃしん]は何枚[なんまい]ですか。\nB: 三枚[さんまい]です。",
+      "translation": "A: Berapa lembar fotonya?\nB: Tiga lembar.",
+      "note": "何枚[なんまい] menanyakan jumlah lembar foto yang akan dicetak. Jawaban 三枚[さんまい] memberi jumlahnya. Foto yang dirujuk sudah jelas dari pertanyaan."
+    },
+    {
+      "kind": "reading",
+      "context": "Yui memeriksa perlengkapan di atas meja untuk kegiatan kelas. Ia mencatat jumlah kertas lepas dan bahwa buku catatan juga tersedia.",
+      "ja": "机[つくえ]の上[うえ]に紙[かみ]が三枚[さんまい]あります。ノートもあります。",
+      "translation": "Ada tiga lembar kertas di atas meja. Ada buku catatan juga.",
+      "note": "三枚[さんまい] muncul setelah 紙[かみ]が dan menghitung kertas lepas pada kalimat pertama. Kalimat kedua menyebut bahwa ada buku catatan."
+    }
+  ],
+  "production": {
+    "prompt": "Di tempat cetak foto, pegawai sudah tahu foto mana yang kamu pilih. Kamu ingin satu lembar cetak. Tulis satu permintaan sopan yang menyebut foto dan memakai pencacah khusus benda pipih.",
+    "given": [
+      "写真[しゃしん] — foto",
+      "一[いち] — satu"
+    ],
+    "rubric": [
+      "Barang yang disebut adalah foto cetak.",
+      "Jumlahnya satu dan pencacahnya memakai bacaan まい.",
+      "Frasa jumlah berada setelah barang + を dan sebelum ください.",
+      "Tulisan kana diterima untuk kanji yang belum dipelajari."
+    ],
+    "sample": "写真[しゃしん]を一枚[いちまい]ください。",
+    "translation": "Tolong satu lembar foto cetak.",
+    "note": "写真[しゃしん]を menunjukkan bahwa foto adalah barang yang diminta. 一枚[いちまい] menyebut satu lembar cetak. ください melengkapi permintaan sopan."
+  },
+  "questions": [
+    {
+      "prompt": "Hana ingin membeli dua lembar kertas lepas. Pilih permintaan yang menyebut kertas dan memakai pencacah khusus untuk benda pipih.",
+      "stem": "",
+      "options": [
+        "紙[かみ]を一枚[いちまい]ください。",
+        "紙[かみ]を二枚[にまい]ください。",
+        "写真[しゃしん]を二枚[にまい]ください。",
+        "紙[かみ]を二[ふた]つください。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Barangnya sudah tepat, tetapi 一枚[いちまい] meminta satu lembar. Hana membutuhkan dua.",
+        "Tepat. 紙[かみ] menyebut kertas dan 二枚[にまい] meminta dua lembar kertas lepas.",
+        "二枚[にまい] sudah menunjukkan dua lembar. Namun, 写真[しゃしん] berarti foto, sedangkan Hana meminta kertas.",
+        "二[ふた]つ menyatakan dua barang secara umum. Tugas ini meminta satuan lembar dengan 枚[まい]."
+      ]
+    },
+    {
+      "prompt": "Di meja, Rin dan Ken memeriksa buku catatan dan foto cetak. Berdasarkan pertanyaan Rin (A) dan jawaban Ken (B), apa yang dihitung dan berapa jumlahnya?",
+      "stem": "A: 写真[しゃしん]は何枚[なんまい]ですか。\nB: 一枚[いちまい]です。",
+      "options": [
+        "Satu buku catatan.",
+        "Dua lembar foto cetak.",
+        "Satu lembar foto cetak.",
+        "Satu lembar kertas kosong."
+      ],
+      "answer": 2,
+      "feedback": [
+        "Jumlah satu sudah tepat, tetapi pertanyaan menyebut 写真[しゃしん], yaitu foto.",
+        "Benda yang dirujuk memang foto cetak. 一枚[いちまい] menyebut satu lembar.",
+        "Tepat. Pertanyaannya menyebut foto, dan 一枚[いちまい] memberi jumlah satu lembar.",
+        "枚[まい] bisa digunakan untuk kertas lepas. Pada dialog ini, benda yang ditanya adalah foto."
+      ]
+    },
+    {
+      "prompt": "Sora meminta empat kemeja dan keliru membaca frasa jumlahnya sebagai よんまえ. Pilih bacaan kana yang benar untuk empat dengan pencacah benda pipih.",
+      "stem": "",
+      "options": [
+        "よまい",
+        "しまい",
+        "よんまえ",
+        "よんまい"
+      ],
+      "answer": 3,
+      "feedback": [
+        "まい sudah tepat. Untuk empat dengan pencacah ini, gunakan よん, dengan bunyi ん di akhir angka.",
+        "Kamu sudah memilih まい. Pada gabungan ini, empat dibaca よん.",
+        "よん sudah tepat untuk empat. Pencacahnya dibaca まい, dengan い sebagai bunyi terakhir.",
+        "Tepat. よん menyebut empat dan まい adalah pencacah benda pipih."
+      ]
+    },
+    {
+      "prompt": "Di meja kegiatan kelas ada dua foto cetak dan empat lembar kertas lepas. Nao bertanya kepada Mio tentang kertas. Pilih jawaban sopan yang menyebut jumlah kertas memakai pencacah lembar.",
+      "stem": "紙[かみ]は何枚[なんまい]ですか。",
+      "options": [
+        "四枚[よんまい]です。",
+        "二枚[にまい]です。",
+        "三枚[さんまい]です。",
+        "四[よっ]つです。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. Yang ditanya adalah kertas lepas. Empat lembar disebut 四枚[よんまい].",
+        "Dua adalah jumlah foto. Nao menanyakan kertas melalui 紙[かみ]は.",
+        "三枚[さんまい] berarti tiga lembar, sedangkan kertas di meja berjumlah empat lembar.",
+        "四[よっ]つ menyebut empat barang secara umum. Tugas meminta pencacah lembar, jadi gunakan 四枚[よんまい]."
+      ]
+    }
+  ],
+  "goal": "Menghitung benda pipih dengan 枚[まい], menanyakan jumlahnya dengan 何枚[なんまい], dan menyebut jumlah dalam permintaan sopan.",
+  "situation": "Di toko pakaian, Ani menunjuk model kemeja yang ia inginkan. Pegawai sudah tahu modelnya. Kini Ani menyebut jumlah yang ia minta, yaitu dua kemeja dari model itu.",
+  "formationPattern": "N + を + angka + 枚[まい] + ください",
+  "formation": {
+    "steps": [
+      {
+        "from": "シャツ・二[に]・枚[まい]",
+        "to": "シャツを二枚[にまい]ください。",
+        "note": "Tambahkan を setelah nama barang, rangkai 二枚[にまい], lalu akhiri dengan ください."
+      }
+    ],
+    "rows": [
+      {
+        "base": "二[に]・枚[まい]",
+        "formed": "二枚[にまい]",
+        "note": "Baca gabungannya にまい."
+      },
+      {
+        "base": "四[よん]・枚[まい]",
+        "formed": "四枚[よんまい]",
+        "note": "Baca gabungannya よんまい."
+      },
+      {
+        "base": "何[なん]・枚[まい]",
+        "formed": "何枚[なんまい]",
+        "note": "Pakai gabungan ini saat menanyakan jumlah benda pipih."
+      }
+    ],
+    "note": "Dalam pola permintaan ini, letakkan jumlah setelah Nを dan sebelum ください. Pada kalimat keberadaan, jumlah bisa muncul setelah barang + が. Pada contoh kertas di atas meja, 三枚[さんまい] mengisi posisi jumlah. Untuk menanyakan jumlahnya, gunakan 何枚[なんまい] di posisi itu: 机[つくえ]の上[うえ]に紙[かみ]が何枚[なんまい]ありますか。 (“Ada berapa lembar kertas di atas meja?”)."
+  },
+  "mistakes": [
+    {
+      "wrong": "シャツをにまえください。",
+      "right": "シャツを二枚[にまい]ください。",
+      "reason": "Barangnya tetap kemeja dan jumlahnya tetap dua. Pada gabungan 二枚[にまい], pencacah dibaca まい.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Pakai angka + 枚[まい] untuk menghitung kertas lepas, foto cetak, atau kemeja. Pakai 何枚[なんまい] untuk menanyakan jumlahnya.",
+    "Dalam pola Nを jumlah ください, letakkan frasa jumlah setelah barang + を.",
+    "Perhatikan satuan barangnya. Angka dan 枚[まい] menyebut jumlah benda yang dihitung. Untuk menanyakan harga, gunakan いくら."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "シャツを二枚[にまい]ください。",
+      "translation": "Minta dua kemeja, ya."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Gabungkan angka dengan 枚[まい]",
+      "pattern": "N + を + angka + 枚[まい] + ください",
+      "rows": [
+        {
+          "use": "1",
+          "ja": "一枚[いちまい]",
+          "translation": "Satu lembar atau satu kemeja."
+        },
+        {
+          "use": "2",
+          "ja": "二枚[にまい]",
+          "translation": "Dua lembar atau dua kemeja."
+        },
+        {
+          "use": "3",
+          "ja": "三枚[さんまい]",
+          "translation": "Tiga lembar atau tiga kemeja."
+        },
+        {
+          "use": "4",
+          "ja": "四枚[よんまい]",
+          "translation": "Empat lembar atau empat kemeja."
+        },
+        {
+          "use": "Menanyakan jumlah",
+          "ja": "何枚[なんまい]",
+          "translation": "Berapa lembar atau berapa kemeja?"
+        }
+      ],
+      "note": "Dalam pola permintaan ini, letakkan jumlah setelah Nを dan sebelum ください. Pada kalimat keberadaan, jumlah bisa muncul setelah barang + が. Pada contoh kertas di atas meja, 三枚[さんまい] mengisi posisi jumlah. Untuk menanyakan jumlahnya, gunakan 何枚[なんまい] di posisi itu: 机[つくえ]の上[うえ]に紙[かみ]が何枚[なんまい]ありますか。 (“Ada berapa lembar kertas di atas meja?”)."
+    },
+    "examples": {
+      "heading": "Pesanan dan jumlah benda pipih",
+      "sentence": {
+        "label": "Empat kemeja untuk tim",
+        "ja": "このシャツを四枚[よんまい]ください。",
+        "translation": "Minta empat kemeja model ini, ya."
+      },
+      "dialogue": {
+        "label": "Jumlah cetakan foto",
+        "turns": [
+          {
+            "ja": "A: 写真[しゃしん]は何枚[なんまい]ですか。",
+            "translation": "A: Berapa lembar fotonya?"
+          },
+          {
+            "ja": "B: 三枚[さんまい]です。",
+            "translation": "B: Tiga lembar."
+          }
+        ],
+        "note": "何枚[なんまい] menanyakan jumlah lembar foto yang akan dicetak. Jawaban 三枚[さんまい] memberi jumlahnya. Foto yang dirujuk sudah jelas dari pertanyaan."
+      },
+      "reading": {
+        "label": "Catatan perlengkapan kelas",
+        "ja": "机[つくえ]の上[うえ]に紙[かみ]が三枚[さんまい]あります。ノートもあります。",
+        "translation": "Ada tiga lembar kertas di atas meja. Ada buku catatan juga."
+      }
+    },
+    "usage": {
+      "heading": "Perhatikan satuan yang dihitung",
+      "steps": [
+        "Tentukan benda yang dihitung. Pada pesanan Ani, satu unitnya adalah satu kemeja dari model yang ia tunjuk.",
+        "Pastikan jumlahnya. Jika jumlah belum diketahui, pakai 何枚[なんまい] ketika menanyakan lembar atau benda pipih itu.",
+        "Pilih pencacah yang sesuai. Untuk kertas lepas, foto cetak, dan kemeja, gabungkan angka dengan 枚[まい]. Setelah itu, tempatkan jumlahnya sesuai pola yang digunakan."
+      ],
+      "borderlineTitle": "Kertas lepas dan buku catatan utuh",
+      "borderline": "Di meja ada tiga lembar kertas lepas. Ada juga tiga buku catatan yang halamannya masih terjilid. Tiga lembar kertas lepas bisa disebut 紙[かみ]が三枚[さんまい]. Saat menghitung buku catatan sebagai buku utuh, satuannya adalah buku. Pilih pencacah berdasarkan benda yang sedang dihitung. 冊[さつ] adalah pencacah untuk buku atau buku catatan utuh."
+    },
+    "comparison": {
+      "heading": "Jumlah lembar dan jumlah umum",
+      "leftLabel": "Pencacah khusus 枚[まい]",
+      "rightLabel": "Pencacah umum 〜つ",
+      "rows": [
+        {
+          "aspect": "Ucapan Mio",
+          "left": "これを二枚[にまい]ください。",
+          "right": "これを二[ふた]つください。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Minta dua lembar yang ini, ya.",
+          "right": "Minta dua yang ini, ya."
+        },
+        {
+          "aspect": "Satuan yang dipahami",
+          "left": "二枚[にまい] menyatakan dua lembar. Foto yang ditunjuk memberi tahu lembar apa yang dimaksud.",
+          "right": "二[ふた]つ menyebut dua barang. Dari foto yang ditunjuk dan cara penjualannya, pegawai paham bahwa maksudnya dua lembar."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan satuan dan periksa bacaan",
+      "mistakes": [
+        {
+          "wrong": "これを二[ふた]つください。",
+          "right": "これを二枚[にまい]ください。",
+          "reason": "Dalam situasi ini, bentuk umum bisa dipahami karena foto tersebut dijual satuan per lembar. Untuk menyebut jumlah lembar secara khusus, gunakan 二枚[にまい].",
+          "label": "Sebut satuan lembar secara khusus",
+          "context": "Mio ingin memakai pencacah yang menyebut satuan foto cetak secara khusus.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "シャツをにまえください。",
+          "right": "シャツを二枚[にまい]ください。",
+          "reason": "Barangnya tetap kemeja dan jumlahnya tetap dua. Pada gabungan 二枚[にまい], pencacah dibaca まい.",
+          "label": "Periksa bacaan pencacah",
+          "kind": "form"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Perhatikan benda yang dihitung dan apakah yang ditanyakan jumlah barang. Pakai pencacah khusus jika tugas memintanya."
+    },
+    "summary": {
+      "heading": "Minta dan hitung benda pipih",
+      "points": [
+        "Pakai angka + 枚[まい] untuk menghitung kertas lepas, foto cetak, atau kemeja. Pakai 何枚[なんまい] untuk menanyakan jumlahnya.",
+        "Dalam pola Nを jumlah ください, letakkan frasa jumlah setelah barang + を.",
+        "Perhatikan satuan barangnya. Angka dan 枚[まい] menyebut jumlah benda yang dihitung. Untuk menanyakan harga, gunakan いくら."
+      ],
+      "production": {
+        "heading": "Minta satu lembar foto cetak",
+        "prompt": "Di tempat cetak foto, pegawai sudah tahu foto mana yang kamu pilih. Kamu ingin satu lembar cetak. Tulis satu permintaan sopan yang menyebut foto dan memakai pencacah khusus benda pipih."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**シャツを** menyebut bahwa barang yang diminta adalah kemeja. **二枚[にまい]** menyatakan dua kemeja. **ください** menyampaikan permintaan dengan sopan.",
+        "conclusion": "二[に] memberi jumlah dua. 枚[まい] menunjukkan satuan yang dihitung. Karena barangnya シャツ, yang dihitung satu per satu adalah kemeja dari model yang Ani tunjuk.",
+        "note": {
+          "heading": "Sesuaikan terjemahan dengan bendanya",
+          "body": "枚[まい] dapat diterjemahkan sebagai “lembar” untuk kertas atau foto cetak. Untuk シャツ, “dua kemeja” terdengar alami."
+        }
+      },
+      "formation": {
+        "intro": "N adalah nama barang. Gabungkan angka dengan 枚[まい], lalu masukkan gabungan itu ke dalam permintaan. Pegawai yang sudah tahu model pilihan Ani memakai 何枚[なんまい] untuk menanyakan jumlah kemejanya.",
+        "parts": [
+          {
+            "form": "barang + を",
+            "label": "Barang yang diminta"
+          },
+          {
+            "form": "jumlah + pencacah",
+            "label": "Banyaknya barang"
+          },
+          {
+            "form": "ください",
+            "label": "Penutup sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "シャツを",
+            "二枚[にまい]",
+            "ください。"
+          ],
+          "translation": "Minta dua kemeja, ya."
+        },
+        "rowsHeading": "Bacaan dasar angka dan 枚[まい]",
+        "typeNote": "Pada empat angka dasar ini, pencacah tetap dibaca まい. Angka empat pada 四枚[よんまい] dibaca よん. Gunakan 何枚[なんまい] jika jumlah benda pipihnya belum diketahui.",
+        "questionHeading": "Pegawai memastikan jumlah yang diminta",
+        "turns": [
+          {
+            "label": "Pegawai toko",
+            "ja": "A: シャツは何枚[なんまい]ですか。",
+            "translation": "A: Mau berapa kemeja?"
+          },
+          {
+            "label": "Ani",
+            "ja": "B: シャツを二枚[にまい]ください。",
+            "translation": "B: Minta dua kemeja, ya."
+          }
+        ],
+        "noteHeading": "Letakkan jumlah sesuai pola kalimat"
+      },
+      "examples": {
+        "intro": "Perhatikan apa yang dihitung dan bagaimana jumlahnya diberikan.",
+        "sentenceContext": "Ken memilih satu model kemeja untuk timnya. Ia menunjuk model itu dan meminta empat kemeja kepada pegawai.",
+        "dialogueContext": "Pegawai tempat cetak foto (A) sudah tahu foto mana yang Mei (B) pilih. Ia menanyakan jumlah cetakan. Mei ingin tiga lembar.",
+        "readingContext": "Yui memeriksa perlengkapan di atas meja untuk kegiatan kelas. Ia mencatat jumlah kertas lepas dan bahwa buku catatan juga tersedia.",
+        "sentenceNote": "このシャツ merujuk pada model yang ditunjuk Ken. 四枚[よんまい] menyebut jumlah kemeja yang diminta dari model tersebut.",
+        "readingNote": "三枚[さんまい] muncul setelah 紙[かみ]が dan menghitung kertas lepas pada kalimat pertama. Kalimat kedua menyebut bahwa ada buku catatan."
+      },
+      "usage": {
+        "intro": "Tentukan satu unit barang sebelum memilih pencacahnya.",
+        "titles": [
+          "Tentukan benda dan satu unitnya",
+          "Pastikan jumlahnya",
+          "Gabungkan angka dan pencacah"
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Menghitung kertas atau tiket",
+            "ja": "切符[きっぷ]を三枚[さんまい]買[か]いました。",
+            "translation": "Saya membeli tiga lembar tiket."
+          },
+          {
+            "label": "Menghitung piring",
+            "ja": "お皿[さら]が五枚[ごまい]あります。",
+            "translation": "Ada lima buah piring."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Mio menunjuk satu desain foto cetak yang dijual per lembar. Ia ingin dua lembar dengan desain yang sama. Di sini これ merujuk pada foto yang ditunjuk."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G056-Q4",
+            "heading": "Pesan dua lembar kertas"
+          },
+          {
+            "questionId": "G056-Q5",
+            "heading": "Tentukan apa yang dihitung"
+          },
+          {
+            "questionId": "G056-Q6",
+            "heading": "Perbaiki bacaan jumlah"
+          },
+          {
+            "questionId": "G056-Q7",
+            "heading": "Jawab jumlah kertas"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "写真[しゃしん]",
+            "translation": "foto"
+          },
+          {
+            "ja": "一[いち]",
+            "translation": "satu"
+          }
+        ],
+        "rubric": [
+          "Barang yang disebut adalah foto cetak.",
+          "Jumlahnya satu dan pencacahnya memakai bacaan まい.",
+          "Frasa jumlah berada setelah barang + を dan sebelum ください.",
+          "Tulisan kana diterima untuk kanji yang belum dipelajari."
+        ],
+        "writingHint": "Rangkai angka dan pencacah sebagai satu unsur, lalu letakkan sebelum penutup permintaan."
+      }
+    }
+  }
 };

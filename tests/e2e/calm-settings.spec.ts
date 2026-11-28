@@ -154,8 +154,8 @@ test('compact learning panel keeps its original geometry before and after settin
   await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();
   await page.getByRole('button',{name:'Baca 森の帰り道'}).click();
   const native=await app.browserWindow(page);await native.evaluate(win=>win.setContentSize(760,620));
-  await page.getByRole('button',{name:'Buka panel belajar',exact:true}).click();
-  const panel=page.getByRole('complementary',{name:'Panel belajar',exact:true});
+  await page.getByRole('button',{name:'Buka panel penjelasan AI',exact:true}).click();
+  const panel=page.getByRole('complementary',{name:'Panel penjelasan AI',exact:true});
   const main=(await page.locator('.main').boundingBox())!;
   const before=(await panel.boundingBox())!;
   expect(Math.abs(before.y-main.y)).toBeLessThan(3);

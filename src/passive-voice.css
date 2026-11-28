@@ -1,0 +1,125 @@
+.learn-shell.lesson-shell:has(.guided-lesson[data-strand-lesson='passive-voice']) {
+  display: flex;
+  flex-direction: column;
+  padding-block: var(--space-3) var(--space-4);
+}
+
+.lesson-shell:has(.guided-lesson[data-strand-lesson='passive-voice']) .learn-breadcrumb { margin-bottom: var(--space-2); }
+.guided-lesson[data-strand-lesson='passive-voice'] { display: flex; flex: 1; flex-direction: column; }
+.guided-lesson[data-strand-lesson='passive-voice'] .guided-layout { flex: 1; }
+.guided-lesson[data-strand-lesson='passive-voice'] .lesson-index { position: sticky; top: var(--space-3); }
+
+.passive-perspectives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.passive-perspectives article { min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-control); overflow: hidden; }
+.passive-perspectives header { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--sky); }
+.passive-perspectives article + article header { color: var(--mint-ink); background: var(--mint); }
+.passive-perspectives header svg { flex: none; }
+.passive-perspectives h3 { margin: 0; }
+.passive-perspectives header p, .passive-perspective-note { font-size: var(--text-base); }
+.guided-lesson[data-strand-lesson='passive-voice'] .passive-perspectives .strand-quote { background: transparent; padding-bottom: var(--space-1); }
+.guided-lesson[data-strand-lesson='passive-voice'] .passive-perspectives .lesson-ja { font-size: var(--text-title); }
+.passive-perspective-note { padding: 0 var(--space-4) var(--space-3); color: var(--muted); }
+
+.passive-form-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.passive-form-flow[data-two-forms] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.passive-form-flow li {
+  position: relative;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface-subtle);
+  overflow-wrap: anywhere;
+}
+
+.passive-form-flow li:first-child { background: var(--sky); }
+.passive-form-flow li:last-child { color: var(--mint-ink); background: var(--mint); }
+.passive-form-flow strong { display: block; font-size: var(--text-sm); line-height: 1.35; }
+.passive-form-flow p { margin: var(--space-1) 0 0; font-size: var(--text-title); line-height: 1.5; }
+.passive-form-flow small { display: block; margin-top: var(--space-1); color: var(--muted); font-size: var(--text-xs); line-height: 1.45; }
+.passive-form-arrow { position: absolute; inset: 50% calc(-1 * var(--space-5)) auto auto; transform: translateY(-50%); color: var(--muted); }
+
+.passive-forms { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--text-base); }
+.passive-forms thead { background: var(--surface-subtle); }
+.passive-forms :is(th, td) { padding: var(--space-2); text-align: start; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.passive-forms tbody .learn-japanese { font-size: var(--text-lg); }
+
+.guided-lesson[data-strand-lesson='passive-voice'] mark {
+  padding-block: 2px;
+  border-radius: var(--space-1);
+  color: var(--mint-ink);
+  background: var(--mint);
+  box-decoration-break: clone;
+}
+
+.guided-lesson[data-strand-lesson='passive-voice'] mark[data-tone='sky'] { color: var(--ink); background: var(--sky); }
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid article {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid h3 { font-size: var(--text-base); }
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid article > header { margin-bottom: var(--space-1); }
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid .lesson-context-label { color: var(--ink); background: var(--surface-subtle); font-size: var(--text-xs); padding-inline: var(--space-2); }
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid .strand-quote:not(.tutor-quote-dialogue) { background: transparent; padding: var(--space-1) 0; }
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid .strand-quote .lesson-ja { font-size: calc(var(--text-lg) + var(--space-1)); line-height: 1.7; }
+.guided-lesson[data-strand-lesson='passive-voice'] .strand-example-grid .lesson-translation { font-size: var(--text-base); line-height: 1.65; margin-top: var(--space-1); white-space: pre-line; }
+.guided-lesson[data-strand-lesson='passive-voice'] .tutor-quote-turn > div { padding-block: var(--space-1); }
+.guided-lesson[data-strand-lesson='passive-voice'] .tutor-quote-turn + .tutor-quote-turn { border-top: 0; margin-top: var(--space-1); padding-top: 0; }
+
+.passive-context-rows { display: grid; gap: var(--space-2); }
+.passive-context-rows article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.passive-context-rows h3 { margin: 0 0 var(--space-1); }
+.passive-context-rows header p { color: var(--muted); font-size: var(--text-base); }
+.guided-lesson[data-strand-lesson='passive-voice'] .passive-context-quote { background: var(--surface); border: 1px solid var(--border); }
+
+.passive-voice-practice .strand-answer-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+.passive-voice-practice .strand-practice-intro { margin: var(--space-2) 0 var(--space-1); font-size: var(--text-sm); }
+.passive-voice-practice .lesson-practice .learn-options { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+.passive-voice-practice .lesson-practice .learn-options button { padding-block: var(--space-2); }
+.passive-voice-practice .passive-form-flow { gap: var(--space-4); }
+.passive-voice-practice .passive-form-flow li { padding-inline: var(--space-2); }
+.passive-voice-practice .passive-form-flow strong { font-size: var(--text-xs); }
+.passive-voice-practice .passive-form-arrow { inset-inline-end: calc(-1 * var(--space-4)); width: 14px; }
+.passive-voice-practice .passive-form-flow p { font-size: var(--text-lg); }
+.passive-selected { padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); background: var(--surface-subtle); }
+.passive-voice-practice .learn-feedback:is(.correct, .incorrect) { margin-top: var(--space-3); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-control); }
+.passive-voice-practice .learn-feedback.correct { color: var(--mint-ink); background: var(--mint); }
+.passive-voice-practice .learn-feedback.incorrect { color: var(--ink); background: var(--danger-soft); }
+.passive-summary { align-items: start; }
+.passive-summary .passive-form-flow p { font-size: var(--text-lg); }
+.passive-summary dl { margin: 0; }
+.passive-summary dl > div { padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+.passive-summary dt { font-weight: 700; }
+.passive-summary dd { margin: 0; color: var(--muted); font-size: var(--text-base); }
+
+@media (max-width: 1040px) {
+  .passive-voice-practice .strand-answer-layout, .passive-summary { grid-template-columns: minmax(0, 1fr); }
+  .passive-form-flow p { font-size: var(--text-lg); }
+}
+
+@media (max-width: 850px) {
+  .guided-lesson[data-strand-lesson='passive-voice'] .guided-layout { grid-template-columns: 122px minmax(0, 1fr); gap: var(--space-3); }
+  .guided-lesson[data-strand-lesson='passive-voice'] .lesson-index { border-right: 1px solid var(--border); border-bottom: 0; padding: 0 var(--space-2) 0 0; }
+  .guided-lesson[data-strand-lesson='passive-voice'] .lesson-index nav { flex-direction: column; flex-wrap: nowrap; }
+  .guided-lesson[data-strand-lesson='passive-voice'] .lesson-index button { width: 100%; min-height: 40px; padding: var(--space-1) var(--space-2); font-size: var(--text-sm); }
+  .passive-perspectives, .passive-context-rows article { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+  .passive-forms :is(th, td) { padding-inline: var(--space-1); }
+}

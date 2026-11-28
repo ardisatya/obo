@@ -1,121 +1,599 @@
 export default {
-  id: 'G097',
-  title: 'Kebiasaan dengan Vています',
-  heading: '“Biasa / suka...” — kegiatan yang dilakukan berulang.',
-  definition: 'Bentuk yang sama, ています, juga dipakai untuk kegiatan yang dilakukan berulang sebagai kebiasaan: setiap hari, setiap minggu, setiap pagi. Bedanya dengan G096 bukan bentuknya, melainkan penanda waktunya: 毎日[まいにち] dan kawan-kawan, bukan 今[いま].',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '毎日[まいにち]', label: 'PENANDA RUTIN', note: 'setiap hari — kunci kebiasaan' },
-      { form: '勉強[べんきょう]して', label: 'BENTUK TE', note: '勉強[べんきょう]します → 勉強[べんきょう]して' },
-      { form: 'います', label: 'KEADAAN BERLANGSUNG', note: 'kebiasaan yang masih berjalan sampai sekarang' }
-    ],
-    caption: '私[わたし]は毎日[まいにち]日本語[にほんご]を勉強[べんきょう]しています。 — “Saya belajar bahasa Jepang setiap hari.”',
-    example: { ja: '田中[たなか]さんは毎朝[まいあさ]走[はし]っています。', translation: 'Tanaka berlari setiap pagi. Bukan sedang berlari sekarang, melainkan rutin.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuknya sama dengan G096 — penanda waktunya yang beda.', pattern: 'V-te ＋ います ＋ penanda rutin (毎日[まいにち] / 毎週[まいしゅう] / 毎朝[まいあさ])',
-      groups: [
-        { group: 'V1 (godan)', verb: '泳[およ]ぎます', stem: '泳[およ]いで', result: '毎週[まいしゅう]、泳[およ]いでいます' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べて', result: '毎朝[まいあさ]、パンを食[た]べています' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'して / 来[き]て', result: '毎週[まいしゅう]、テニスをしています' }
-      ],
-      variants: [
-        { use: 'Negatif', ja: '私[わたし]は毎朝[まいあさ]、テレビを見[み]ていません。', translation: 'Saya tidak menonton TV setiap pagi.' },
-        { use: 'Lampau (dulu rutin)', ja: '子[こ]どもの時[とき]、毎日[まいにち]泳[およ]いでいました。', translation: 'Waktu kecil, saya berenang setiap hari.' },
-        { use: 'Tanya', ja: '毎週[まいしゅう]、何[なに]をしていますか。', translation: 'Setiap minggu, kamu melakukan apa?' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai ます biasa lalu mengira maknanya sama. 毎日[まいにち]泳[およ]ぎます memang benar dan juga berarti kebiasaan — tetapi ています menekankan kebiasaan itu masih berlangsung sampai sekarang, seperti “masih rutin berenang”. Di bab ini, latih ています untuk kebiasaan yang sedang berjalan.'
-    },
-    examples: {
-      heading: 'Tiga situasi kebiasaan.',
-      sentence: { label: '1 · Kalimat tunggal — rutinitas', ja: '私[わたし]は毎日[まいにち]、日本語[にほんご]を勉強[べんきょう]しています。', translation: 'Saya belajar bahasa Jepang setiap hari.' },
-      dialogue: {
-        label: '2 · Dialog — bertanya kebiasaan',
-        turns: [
-          { ja: 'A：毎週[まいしゅう]、何[なに]をしていますか。', translation: 'Setiap minggu, kamu melakukan apa?' },
-          { ja: 'B：毎週[まいしゅう]、テニスをしています。', translation: 'Setiap minggu, saya bermain tenis.' }
-        ],
-        note: 'Pertanyaan kebiasaan memakai penanda rutin (毎週[まいしゅう]), bukan 今[いま]. Jawabannya memakai ています yang sama.'
+  "id": "G097",
+  "title": "Vています（習慣[しゅうかん]） · Menceritakan rutinitas",
+  "heading": "Ceritakan kegiatan yang rutin dilakukan",
+  "definition": "Seorang teman ingin tahu kegiatan rutin Mika di luar sekolah. Kamu tahu Mika menyisihkan waktu setiap minggu untuk bermain gitar, lalu menceritakan kebiasaannya.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ミカさんは",
+        "label": "Orang yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — minggu saya', ja: '私[わたし]は毎朝[まいあさ]、6時[じ]に起[お]きます。7時[じ]に朝[あさ]ご飯[はん]を食[た]べています。毎週[まいしゅう]土曜日[どようび]、図書館[としょかん]で本[ほん]を読[よ]んでいます。', translation: 'Setiap pagi saya bangun jam 6. Jam 7 saya makan pagi. Setiap hari Sabtu saya membaca buku di perpustakaan. Rutinitas yang masih berjalan.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah kegiatannya berulang secara rutin — setiap hari, minggu, atau pagi?',
-        'Ubah kata kerjanya ke bentuk te, lalu tambah います.',
-        'Taruh penanda rutin di depan: 毎日[まいにち]、毎週[まいしゅう]、毎朝[まいあさ].',
-        'Periksa: kalau kegiatannya hanya sekali dan sedang terjadi sekarang, itu progresif (G096), bukan kebiasaan.'
-      ],
-      borderlineTitle: 'Kasus batas: ています tanpa penanda waktu',
-      borderline: '日本語[にほんご]を勉強[べんきょう]しています。 Tanpa penanda waktu, kalimat ini ambigu: bisa berarti “sedang belajar sekarang” (G096) atau “rutin belajar” (G097). Konteks yang memutuskan — misalnya pertanyaan sebelumnya: 今[いま]、何[なに]をしていますか (progresif) atau 毎日[まいにち]、何[なに]をしていますか (kebiasaan). Kalau ragu, tambahkan penanda waktu.'
-    },
-    comparison: {
-      heading: '習慣[しゅうかん] vs 進行[しんこう] — rutin vs sedang.', leftLabel: '毎日[まいにち]、走[はし]っています。', rightLabel: '今[いま]、走[はし]っています。',
-      rows: [
-        { aspect: 'Waktu', left: 'Berulang: setiap hari / minggu', right: 'Sekali: sekarang, saat ini' },
-        { aspect: 'Penanda waktu', left: '毎日[まいにち]・毎朝[まいあさ]・毎週[まいしゅう]', right: '今[いま]' },
-        { aspect: 'Kalau berhenti', left: 'Kebiasaan berhenti → ていません (dulu rutin, sekarang tidak)', right: 'Kegiatan selesai → ました' }
-      ],
-      note: 'Fungsi ketiga ている adalah hasil (G098): 住[す]んでいます — “tinggal (di suatu tempat)”, bukan “sedang tinggal”. Kebiasaan memakai kata kerja kegiatan yang bisa diulang; hasil memakai kata kerja perubahan keadaan.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '今[いま]、毎日[まいにち]走[はし]っています。', right: '毎日[まいにち]、走[はし]っています。', reason: '今[いま] dan 毎日[まいにち] bertabrakan: satu menunjuk sekarang, satu menunjuk rutin. Pilih satu.' },
-        { wrong: '毎週[まいしゅう]、テニスをしますいます。', right: '毎週[まいしゅう]、テニスをしています。', reason: 'います menempel pada bentuk te (して), bukan pada bentuk ます.' },
-        { wrong: '私[わたし]は毎朝[まいあさ]走[はし]ります。', right: '私[わたし]は毎朝[まいあさ]走[はし]っています。', reason: 'Kalimat ini gramatikal, tetapi bab ini melatih kebiasaan dengan ています — nuansa “masih rutin sampai sekarang”.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vています kebiasaan = kegiatan rutin yang masih berjalan: bentuk te ＋ います ＋ penanda rutin.',
-        'Penanda waktunya 毎日[まいにち]・毎朝[まいあさ]・毎週[まいしゅう] — bukan 今[いま].',
-        'Bentuk sama dengan progresif (G096); konteks dan penanda waktu yang membedakan.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan satu kebiasaanmu setiap minggu.' }
+      {
+        "form": "毎週[まいしゅう]",
+        "label": "Frekuensi"
+      },
+      {
+        "form": "ギターを",
+        "label": "Alat musik yang dimainkan"
+      },
+      {
+        "form": "弾[ひ]いています",
+        "label": "Kegiatan rutin"
+      }
+    ],
+    "caption": "Topik · Frekuensi · Objek · Kegiatan rutin",
+    "example": {
+      "ja": "ミカさんは毎週[まいしゅう]ギターを弾[ひ]いています。",
+      "translation": "Mika bermain gitar setiap minggu."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia membedakan “sedang” dan “biasa” dengan kata yang berbeda: “Saya sedang berlari” vs “Saya biasa berlari setiap pagi.” Bahasa Jepang memakai bentuk yang sama, ています, untuk keduanya — yang membedakan adalah penanda waktunya, 今[いま] atau 毎日[まいにち].',
-  meaning: 'ています kebiasaan menyatakan kegiatan yang dilakukan berulang sebagai rutinitas dan masih berjalan sampai sekarang. 毎日[まいにち]日本語[にほんご]を勉強[べんきょう]しています bukan berarti sedang belajar pada detik ini, melainkan belajar itu sudah menjadi kebiasaan yang terus berlangsung.\n\nBentuknya persis sama dengan progresif (G096): bentuk te + います. Yang membedakan adalah penanda waktu dan konteks. 今[いま] menunjuk satu kejadian yang sedang berjalan; 毎日[まいにち]、毎朝[まいあさ]、毎週[まいしゅう] menunjuk pengulangan. Karena itu, membaca kalimat ています selalu butuh melihat penanda waktunya dulu.\n\nKebiasaan dengan ています menekankan bahwa rutinitas itu masih hidup sampai sekarang. Bentuk lampau ていました dipakai untuk kebiasaan yang dulu rutin tetapi sekarang sudah berhenti: 子[こ]どもの時[とき]、毎日[まいにち]泳[およ]いでいました. Jangan tertukar dengan hasil (G098): 住[す]んでいます memakai kata kerja perubahan keadaan, sedangkan kebiasaan memakai kata kerja kegiatan yang bisa diulang.',
-  visual: { kind: 'formation', caption: 'Bentuk sama dengan “sedang” — penanda rutin yang mengubah maknanya.', items: [
-    { label: 'PENANDA RUTIN', form: '毎日[まいにち]', description: 'setiap hari — kunci kebiasaan' },
-    { label: 'BENTUK TE', form: '勉強[べんきょう]して', description: 'dari 勉強[べんきょう]します' },
-    { label: 'MASIH BERJALAN', form: '勉強[べんきょう]しています', description: 'rutin belajar sampai sekarang' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah kegiatan ini berulang secara rutin?',
-    'Ubah kata kerjanya ke bentuk te, lalu tambah います.',
-    'Tambahkan penanda rutin: 毎日[まいにち]、毎週[まいしゅう]、毎朝[まいあさ].',
-    'Periksa: kalau hanya sekali dan sedang terjadi, itu progresif (G096).'
-  ], borderline: { situation: 'Teman bertanya apa yang kamu lakukan setiap minggu. Kamu bermain tenis setiap minggu.', choice: '毎週[まいしゅう]、テニスをしています。', reason: 'Kegiatannya berulang setiap minggu dan masih berjalan — ています kebiasaan, bukan ます biasa saja dan bukan progresif.' } },
-  comparison: { title: 'Rutin vs sedang terjadi', leftLabel: '毎日[まいにち]、日本語[にほんご]を勉強[べんきょう]しています。', rightLabel: '今[いま]、日本語[にほんご]を勉強[べんきょう]しています。', rows: [
-    { aspect: 'Isi utama', left: 'Belajar setiap hari (kebiasaan).', right: 'Sedang belajar sekarang.' },
-    { aspect: 'Waktu', left: 'Berulang, masih berjalan.', right: 'Sekali, saat ini.' },
-    { aspect: 'Penanda waktu', left: '毎日[まいにち].', right: '今[いま].' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan rutinitas pagimu kepada teman.', ja: '私[わたし]は毎朝[まいあさ]、6時[じ]に起[お]きています。', translation: 'Saya bangun jam 6 setiap pagi.', note: '毎朝[まいあさ] menandai kebiasaan; 起[お]きています = rutin bangun, bukan sedang bangun sekarang.' },
-    { kind: 'dialogue', context: 'Teman bertanya kegiatan rutinmu setiap minggu.', ja: 'A：毎週[まいしゅう]、何[なに]をしていますか。\nB：毎週[まいしゅう]、図書館[としょかん]で本[ほん]を読[よ]んでいます。', translation: 'A: Setiap minggu, kamu melakukan apa?\nB: Setiap minggu, saya membaca buku di perpustakaan.', note: 'Pertanyaan dan jawaban sama-sama memakai penanda rutin 毎週[まいしゅう] dan ています.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kebiasaanmu dalam seminggu.', ja: '私[わたし]は毎日[まいにち]日本語[にほんご]を勉強[べんきょう]しています。毎朝[まいあさ]、公園[こうえん]で走[はし]っています。毎週[まいしゅう]日曜日[にちようび]、友達[ともだち]とテニスをしています。', translation: 'Saya belajar bahasa Jepang setiap hari. Setiap pagi saya berlari di taman. Setiap hari Minggu saya bermain tenis bersama teman.', note: 'Tiga kegiatan, tiga penanda rutin — semuanya kebiasaan yang masih berjalan.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Sambungkan bentuk て dengan います",
+      "pattern": "Kata kerja bentuk て + います",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "弾[ひ]く",
+          "stem": "弾[ひ]いて",
+          "result": "弾[ひ]いています"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "読[よ]む",
+          "stem": "読[よ]んで",
+          "result": "読[よ]んでいます"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "描[か]く",
+          "stem": "描[か]いて",
+          "result": "描[か]いています"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "見[み]る",
+          "stem": "見[み]て",
+          "result": "見[み]ています"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べて",
+          "result": "食[た]べています"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "して",
+          "result": "しています"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "練習[れんしゅう]する",
+          "stem": "練習[れんしゅう]して",
+          "result": "練習[れんしゅう]しています"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Akhiran て · Kamu bercerita tentang rutinitas latihan musikmu.",
+          "ja": "毎週[まいしゅう]ギターを練習[れんしゅう]しています。",
+          "translation": "Saya berlatih gitar setiap minggu."
+        },
+        {
+          "use": "Akhiran で · Teman bertanya tentang kebiasaanmu sebelum tidur. 毎晩[まいばん] berarti “setiap malam” dan 本[ほん] “buku”.",
+          "ja": "毎晩[まいばん]本[ほん]を読[よ]んでいます。",
+          "translation": "Saya membaca buku setiap malam."
+        }
+      ],
+      "note": "Pertahankan で pada 読[よ]んで saat menambahkan います. Jika ragu cara membentuk 読[よ]んで atau bentuk kata kerja lain, tinjau kembali pelajaran bentuk て."
+    },
+    "examples": {
+      "heading": "Pahami rutinitas dari petunjuknya",
+      "sentence": {
+        "label": "Komik sepulang sekolah",
+        "ja": "ユイさんは毎日[まいにち]漫画[まんが]を読[よ]んでいます。",
+        "translation": "Yui membaca komik setiap hari."
+      },
+      "dialogue": {
+        "label": "Obrolan tentang waktu luang",
+        "turns": [
+          {
+            "ja": "A: 普段[ふだん]、何[なに]をしていますか。",
+            "translation": "A: Biasanya kamu melakukan apa?"
+          },
+          {
+            "ja": "B: 毎週[まいしゅう]テニスをしています。",
+            "translation": "B: Saya bermain tenis setiap minggu."
+          }
+        ],
+        "note": "普段[ふだん] mengarahkan pertanyaan pada kebiasaan di waktu luang. B menyebut tenis sebagai kegiatannya dan 毎週[まいしゅう] sebagai frekuensinya."
+      },
+      "reading": {
+        "label": "Cara Haru tetap aktif",
+        "ja": "毎朝[まいあさ]散歩[さんぽ]しています。\n毎週[まいしゅう]プールで泳[およ]いでいます。",
+        "translation": "Saya berjalan-jalan setiap pagi.\nSaya berenang di kolam renang setiap minggu."
+      }
+    },
+    "usage": {
+      "heading": "Cari petunjuk bahwa kegiatan berulang",
+      "steps": [
+        "Pilih kata kerja yang sesuai. Sebutkan juga apa yang dibaca, ditonton, atau dimainkan jika informasi itu membantu.",
+        "Cari petunjuk seperti 毎日[まいにち], 毎週[まいしゅう], atau pertanyaan tentang apa yang biasa dilakukan.",
+        "Sebutkan frekuensi jika ingin memberi tahu seberapa sering kegiatan dilakukan. Jika lawan bicara hanya bertanya tentang kegiatan yang biasa dilakukan, cukup sebutkan kegiatannya.",
+        "Ubah kata kerja ke bentuk て, lalu tambahkan います. Pertahankan bentuk て yang utuh, termasuk akhiran で."
+      ],
+      "borderlineTitle": "Satu jawaban dalam dua percakapan",
+      "borderline": "Dalam obrolan tentang kebiasaan membaca, temanmu bertanya apa yang biasa kamu baca. Di lain waktu, temanmu menelepon ketika kamu tengah membaca komik dan bertanya apa yang sedang kamu lakukan. Kamu bisa memberi jawaban yang sama dalam kedua situasi.\n\n漫画[まんが]を読[よ]んでいます。 — Saya biasanya membaca komik. (Kebiasaan)\nSaya sedang membaca komik. (Kegiatan saat ini)\n\nPada obrolan pertama, pertanyaan tentang kebiasaan mengarahkan jawaban pada bacaan yang biasa kamu pilih. Pada percakapan kedua, pertanyaan tentang kegiatan saat ini mengarahkan jawaban pada kegiatan yang sedang berlangsung. Tanpa petunjuk dari percakapan, kedua tafsir itu masih mungkin."
+    },
+    "comparison": {
+      "heading": "Bermain gitar setiap minggu atau saat ini",
+      "leftLabel": "Vています untuk rutinitas",
+      "rightLabel": "Vています untuk kegiatan yang berlangsung",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "毎週[まいしゅう]ギターを弾[ひ]いています。",
+          "right": "今[いま]、ギターを弾[ひ]いています。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Saya bermain gitar setiap minggu.",
+          "right": "Saya sedang bermain gitar sekarang."
+        },
+        {
+          "aspect": "Petunjuk",
+          "left": "毎週[まいしゅう] (“setiap minggu”) dan obrolan tentang hobi.",
+          "right": "今[いま] (“sekarang”) dan suara gitar yang sedang dimainkan."
+        },
+        {
+          "aspect": "Informasi yang diberikan",
+          "left": "Kegiatan yang berulang dalam rutinitas.",
+          "right": "Kegiatan yang tengah berlangsung saat itu."
+        }
+      ],
+      "note": "弾[ひ]いています sama pada kedua contoh. 毎週[まいしゅう] memberi frekuensi kegiatan. Pada contoh kedua, 今[いま] menyebut waktu sekarang dan situasinya menunjukkan bahwa permainan gitar sedang berlangsung.",
+      "mistakesHeading": "Periksa bentuk sebelum います",
+      "mistakes": [
+        {
+          "wrong": "読[よ]んています",
+          "right": "読[よ]んでいます",
+          "reason": "読[よ]んて keliru sebagai bentuk て dari 読[よ]む. Bentuk yang benar adalah 読[よ]んで. Pertahankan で saat menambahkan います."
+        },
+        {
+          "wrong": "見[み]ますています",
+          "right": "見[み]ています",
+          "reason": "Sambungannya keliru. Ubah 見[み]る menjadi 見[み]て, lalu tambahkan います langsung setelahnya."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan perhatikan petunjuk waktu serta bentuk kata kerjanya."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Vています bisa menyatakan **kegiatan yang berulang dan masih menjadi rutinitas**.",
+        "Sambungkan bentuk て yang utuh dengan います. Pertahankan で pada bentuk seperti 読[よ]んで.",
+        "Gunakan frekuensi dan topik percakapan untuk memahami apakah penutur membicarakan kebiasaan atau kegiatan saat ini.\n\nSaat mengobrol tentang hobi, Riku menyebut jadwal menontonnya.\nリクさんは毎週[まいしゅう]アニメを見[み]ています。 — Riku menonton anime setiap minggu."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Bayangkan kamu sedang bercerita kepada teman tentang dua rutinitasmu. Tulis satu kalimat untuk setiap kegiatan.\n\n1. Kamu menggambar setiap minggu.\n2. Kamu menonton anime setiap hari."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "ミカさんは menetapkan Mika sebagai topik. 毎週[まいしゅう] menunjukkan frekuensinya, dan ギターを menyebut alat musik yang ia mainkan. Dalam obrolan tentang kegiatan rutinnya, 弾[ひ]いています menyatakan bahwa Mika bermain gitar sebagai bagian dari rutinitasnya sekarang.",
+        "conclusion": "Dari jawaban ini, temanmu tahu bahwa bermain gitar masih menjadi bagian dari kegiatan Mika dari minggu ke minggu.",
+        "note": {
+          "heading": "Kenali petunjuk pengulangan",
+          "body": "習慣[しゅうかん] berarti “kebiasaan”, 毎週[まいしゅう] “setiap minggu”, ギター “gitar”, dan 弾[ひ]く “memainkan” alat musik seperti gitar.\n\n**Setiap minggu** menunjukkan seberapa sering Mika bermain. Kalimat ini juga bisa diucapkan saat Mika sedang melakukan kegiatan lain."
+        }
+      },
+      "formation": {
+        "intro": "Gunakan cara yang sama seperti ketika menyatakan kegiatan yang sedang berlangsung. Ubah kata kerja ke bentuk て, lalu tambahkan います langsung setelah bentuk yang utuh. Keterangan frekuensi atau konteks obrolan membantu menunjukkan bahwa kegiatan itu rutin.\n\n読[よ]む berarti “membaca”, 描[か]く “menggambar”, 見[み]る “melihat” atau “menonton”, 食[た]べる “makan”, する “melakukan”, dan 練習[れんしゅう]する “berlatih”.",
+        "worked": [
+          {
+            "form": "弾[ひ]く",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "弾[ひ]いて",
+            "label": "Bentuk て utuh"
+          },
+          {
+            "form": "弾[ひ]いています",
+            "label": "Hasil penambahan います"
+          },
+          {
+            "form": "ミカさんは毎週[まいしゅう]ギターを弾[ひ]いています。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Mika bermain gitar setiap minggu.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk て · Hasil + います",
+        "rows": [
+          {
+            "verb": "弾[ひ]く",
+            "stem": "弾[ひ]いて",
+            "result": "弾[ひ]いています"
+          },
+          {
+            "verb": "読[よ]む",
+            "stem": "読[よ]んで",
+            "result": "読[よ]んでいます"
+          },
+          {
+            "verb": "描[か]く",
+            "stem": "描[か]いて",
+            "result": "描[か]いています"
+          },
+          {
+            "verb": "見[み]る",
+            "stem": "見[み]て",
+            "result": "見[み]ています"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べて",
+            "result": "食[た]べています"
+          },
+          {
+            "verb": "する",
+            "stem": "して",
+            "result": "しています"
+          },
+          {
+            "verb": "練習[れんしゅう]する",
+            "stem": "練習[れんしゅう]して",
+            "result": "練習[れんしゅう]しています"
+          }
+        ],
+        "variantsHeading": "Bentuk て dan bentuk yang berakhir dengan で",
+        "noteHeading": "Pertahankan bentuk て yang utuh"
+      },
+      "examples": {
+        "intro": "Perhatikan seberapa sering kegiatan dilakukan. Kadang petunjuknya ada dalam kalimat, kadang sudah muncul dalam pertanyaan sebelumnya.",
+        "sentenceNote": "毎日[まいにち] memberi tahu seberapa sering Yui membaca komik. Keterangan itu, bersama pertanyaan tentang kebiasaannya, mengarahkan tafsir 読[よ]んでいます pada rutinitas.",
+        "readingNote": "Kedua kalimat menceritakan rutinitas Haru. 毎朝[まいあさ] menerangkan kebiasaan berjalan-jalan, dan 毎週[まいしゅう] menerangkan kebiasaan berenang. プールで menyebut tempat Haru berenang.",
+        "sentenceContext": "Temanmu bertanya tentang kebiasaan Yui sepulang sekolah. 毎日[まいにち] berarti “setiap hari” dan 漫画[まんが] “komik”.",
+        "dialogueContext": "A dan B sudah membicarakan kegiatan di waktu luang. A ingin tahu apa yang biasa dilakukan B. 普段[ふだん] berarti “biasanya”, 何[なに] “apa”, dan テニス “tenis”.",
+        "readingContext": "Dalam obrolan tentang olahraga, Haru menceritakan dua kegiatan yang rutin ia lakukan. 毎朝[まいあさ] berarti “setiap pagi”, 散歩[さんぽ]する “berjalan-jalan”, プール “kolam renang”, dan 泳[およ]ぐ “berenang”."
+      },
+      "usage": {
+        "intro": "Pakai Vています saat menceritakan kegiatan yang berulang dan masih menjadi bagian dari rutinitas. Petunjuknya bisa berupa keterangan frekuensi atau topik percakapan.",
+        "titles": [
+          "Kegiatan apa yang dibicarakan?",
+          "Apa petunjuk bahwa kegiatan itu berulang?",
+          "Perlukah frekuensinya disebut?",
+          "Apakah bentuk kata kerjanya sudah tepat?"
+        ],
+        "examplesHeading": "Frekuensi dalam kalimat dan rutinitas dari konteks",
+        "examples": [
+          {
+            "label": "Frekuensi disebut — Saat membahas kegiatan pagi, kamu menceritakan apa yang biasa kamu makan untuk sarapan. パン berarti “roti”.",
+            "ja": "毎朝[まいあさ]パンを食[た]べています。",
+            "translation": "Saya makan roti setiap pagi."
+          },
+          {
+            "label": "Rutinitas sudah jelas dari pertanyaan — Teman bertanya apa yang biasanya kamu lakukan untuk bersantai. アニメ berarti “anime”. Kamu menyebut kegiatan yang biasa kamu lakukan.",
+            "ja": "アニメを見[み]ています。",
+            "translation": "Saya biasanya menonton anime."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Dalam obrolan tentang hobi, kamu bercerita tentang kebiasaan bermain gitar. Pada kesempatan lain, temanmu mendengar kamu memetik senar dan bertanya apa yang sedang kamu lakukan. Kedua jawaban memakai bentuk kata kerja yang sama.",
+        "closing": "Untuk memilih tafsir, baca keterangan waktunya bersama konteks percakapan."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G097-Q4",
+            "heading": "Jadwal latihan"
+          },
+          {
+            "questionId": "G097-Q5",
+            "heading": "Obrolan sepulang sekolah"
+          },
+          {
+            "questionId": "G097-Q6",
+            "heading": "Catatan tentang bacaan"
+          },
+          {
+            "questionId": "G097-Q7",
+            "heading": "Cerita tentang kegiatan pagi"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "毎週[まいしゅう]",
+            "translation": "setiap minggu"
+          },
+          {
+            "ja": "絵[え]",
+            "translation": "gambar"
+          },
+          {
+            "ja": "描[か]く",
+            "translation": "menggambar"
+          },
+          {
+            "ja": "毎日[まいにち]",
+            "translation": "setiap hari"
+          },
+          {
+            "ja": "アニメ",
+            "translation": "anime"
+          },
+          {
+            "ja": "見[み]る",
+            "translation": "menonton dalam konteks ini"
+          }
+        ],
+        "rubric": [
+          "Sebutkan kegiatan menggambar pada kalimat pertama dan menonton anime pada kalimat kedua.",
+          "Pasangkan menggambar dengan 毎週[まいしゅう] dan menonton anime dengan 毎日[まいにち].",
+          "Gunakan bentuk て yang benar untuk setiap kata kerja, lalu sambungkan langsung dengan います."
+        ],
+        "writingHint": "Pilih keterangan frekuensi untuk masing-masing kegiatan, lalu susun bagian kata kerjanya."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam “Mika bermain gitar setiap minggu”, frekuensi muncul di akhir. Pada contoh Jepang, 毎週[まいしゅう] muncul sebelum kegiatan. Keduanya menyatakan kebiasaan mingguan.",
+  "meaning": "Seorang teman ingin tahu kegiatan rutin Mika di luar sekolah. Kamu tahu Mika menyisihkan waktu setiap minggu untuk bermain gitar, lalu menceritakan kebiasaannya.\n\nミカさんは毎週[まいしゅう]ギターを弾[ひ]いています。 — Mika bermain gitar setiap minggu.\n\n習慣[しゅうかん] berarti “kebiasaan”, 毎週[まいしゅう] “setiap minggu”, ギター “gitar”, dan 弾[ひ]く “memainkan” alat musik seperti gitar.\n\nミカさんは menetapkan Mika sebagai topik. 毎週[まいしゅう] menunjukkan frekuensinya, dan ギターを menyebut alat musik yang ia mainkan. Dalam obrolan tentang kegiatan rutinnya, 弾[ひ]いています menyatakan bahwa Mika bermain gitar sebagai bagian dari rutinitasnya sekarang.\n\nDari jawaban ini, temanmu tahu bahwa bermain gitar masih menjadi bagian dari kegiatan Mika dari minggu ke minggu.\n\n**Setiap minggu** menunjukkan seberapa sering Mika bermain. Kalimat ini juga bisa diucapkan saat Mika sedang melakukan kegiatan lain.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Sambungkan bentuk て dengan います",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "弾[ひ]く",
+        "description": "Mulai dari 弾[ひ]く, kata kerja untuk memainkan gitar dalam contoh ini."
+      },
+      {
+        "label": "Bentuk て utuh",
+        "form": "弾[ひ]いて",
+        "description": "Ubah 弾[ひ]く menjadi 弾[ひ]いて."
+      },
+      {
+        "label": "Hasil penambahan います",
+        "form": "弾[ひ]いています",
+        "description": "Pertahankan 弾[ひ]いて secara utuh, lalu tambahkan います."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "ミカさんは毎週[まいしゅう]ギターを弾[ひ]いています。",
+        "description": "Tambahkan topik ミカさんは, frekuensi 毎週[まいしゅう], dan objek ギターを."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Kegiatan apa yang dibicarakan? Pilih kata kerja yang sesuai. Sebutkan juga apa yang dibaca, ditonton, atau dimainkan jika informasi itu membantu.",
+      "Apa petunjuk bahwa kegiatan itu berulang? Cari petunjuk seperti 毎日[まいにち], 毎週[まいしゅう], atau pertanyaan tentang apa yang biasa dilakukan.",
+      "Perlukah frekuensinya disebut? Sebutkan frekuensi jika ingin memberi tahu seberapa sering kegiatan dilakukan. Jika lawan bicara hanya bertanya tentang kegiatan yang biasa dilakukan, cukup sebutkan kegiatannya.",
+      "Apakah bentuk kata kerjanya sudah tepat? Ubah kata kerja ke bentuk て, lalu tambahkan います. Pertahankan bentuk て yang utuh, termasuk akhiran で."
+    ],
+    "borderline": {
+      "situation": "Dalam obrolan tentang kebiasaan membaca, temanmu bertanya apa yang biasa kamu baca. Di lain waktu, temanmu menelepon ketika kamu tengah membaca komik dan bertanya apa yang sedang kamu lakukan. Kamu bisa memberi jawaban yang sama dalam kedua situasi.",
+      "choice": "漫画[まんが]を読[よ]んでいます。",
+      "reason": "Pada obrolan pertama, pertanyaan tentang kebiasaan mengarahkan jawaban pada bacaan yang biasa kamu pilih. Pada percakapan kedua, pertanyaan tentang kegiatan saat ini mengarahkan jawaban pada kegiatan yang sedang berlangsung. Tanpa petunjuk dari percakapan, kedua tafsir itu masih mungkin."
+    }
+  },
+  "comparison": {
+    "title": "Bermain gitar setiap minggu atau saat ini",
+    "leftLabel": "Vています untuk rutinitas",
+    "rightLabel": "Vています untuk kegiatan yang berlangsung",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "毎週[まいしゅう]ギターを弾[ひ]いています。",
+        "right": "今[いま]、ギターを弾[ひ]いています。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Saya bermain gitar setiap minggu.",
+        "right": "Saya sedang bermain gitar sekarang."
+      },
+      {
+        "aspect": "Petunjuk",
+        "left": "毎週[まいしゅう] (“setiap minggu”) dan obrolan tentang hobi.",
+        "right": "今[いま] (“sekarang”) dan suara gitar yang sedang dimainkan."
+      },
+      {
+        "aspect": "Informasi yang diberikan",
+        "left": "Kegiatan yang berulang dalam rutinitas.",
+        "right": "Kegiatan yang tengah berlangsung saat itu."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Temanmu bertanya tentang kebiasaan Yui sepulang sekolah. 毎日[まいにち] berarti “setiap hari” dan 漫画[まんが] “komik”.",
+      "ja": "ユイさんは毎日[まいにち]漫画[まんが]を読[よ]んでいます。",
+      "translation": "Yui membaca komik setiap hari.",
+      "note": "毎日[まいにち] memberi tahu seberapa sering Yui membaca komik. Keterangan itu, bersama pertanyaan tentang kebiasaannya, mengarahkan tafsir 読[よ]んでいます pada rutinitas."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B sudah membicarakan kegiatan di waktu luang. A ingin tahu apa yang biasa dilakukan B. 普段[ふだん] berarti “biasanya”, 何[なに] “apa”, dan テニス “tenis”.",
+      "ja": "A: 普段[ふだん]、何[なに]をしていますか。\nB: 毎週[まいしゅう]テニスをしています。",
+      "translation": "A: Biasanya kamu melakukan apa?\nB: Saya bermain tenis setiap minggu.",
+      "note": "普段[ふだん] mengarahkan pertanyaan pada kebiasaan di waktu luang. B menyebut tenis sebagai kegiatannya dan 毎週[まいしゅう] sebagai frekuensinya."
+    },
+    {
+      "kind": "reading",
+      "context": "Dalam obrolan tentang olahraga, Haru menceritakan dua kegiatan yang rutin ia lakukan. 毎朝[まいあさ] berarti “setiap pagi”, 散歩[さんぽ]する “berjalan-jalan”, プール “kolam renang”, dan 泳[およ]ぐ “berenang”.",
+      "ja": "毎朝[まいあさ]散歩[さんぽ]しています。\n毎週[まいしゅう]プールで泳[およ]いでいます。",
+      "translation": "Saya berjalan-jalan setiap pagi.\nSaya berenang di kolam renang setiap minggu.",
+      "note": "Kedua kalimat menceritakan rutinitas Haru. 毎朝[まいあさ] menerangkan kebiasaan berjalan-jalan, dan 毎週[まいしゅう] menerangkan kebiasaan berenang. プールで menyebut tempat Haru berenang."
+    }
   ],
-  production: { prompt: 'Teman bertanya kegiatan rutinmu. Jawab dengan satu kebiasaan setiap minggu.', given: ['毎週[まいしゅう] — setiap minggu', 'テニスをします — bermain tenis', '図書館[としょかん]で本[ほん]を読[よ]みます — membaca buku di perpustakaan'], rubric: ['Kata kerja memakai bentuk te + います.', 'Penanda rutin 毎週[まいしゅう] ada di kalimat.', 'Kegiatan yang dipilih adalah kegiatan yang bisa diulang.'], sample: '毎週[まいしゅう]、テニスをしています。', translation: 'Setiap minggu, saya bermain tenis.', note: 'Jangan memakai 今[いま] — itu menandai progresif, bukan kebiasaan.' },
-  questions: [
-    { prompt: 'Teman bertanya kegiatan rutinmu setiap pagi. Kamu berlari setiap pagi. Pilih jawabanmu.', stem: '', options: ['今[いま]、走[はし]っています。', '毎朝[まいあさ]、走[はし]っています。', '昨日[きのう]、走[はし]りました。', '明日[あした]、走[はし]ります。'], answer: 1, feedback: ['今[いま] menandai kegiatan yang sedang terjadi sekarang, bukan rutinitas.', 'Tepat. 毎朝[まいあさ] + ています menyatakan kebiasaan berlari setiap pagi.', '走[はし]りました menyatakan sudah berlari kemarin — satu kejadian lampau.', '走[はし]ります menyatakan akan berlari besok — bukan kebiasaan.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: '私[わたし]は毎週[まいしゅう]、テニスをしています。', options: ['Pembicara sedang bermain tenis sekarang.', 'Pembicara bermain tenis setiap minggu sebagai kebiasaan.', 'Pembicara sudah berhenti bermain tenis.', 'Pembicara akan bermain tenis sekali saja.'], answer: 1, feedback: ['Tidak ada 今[いま]; kalimat ini bukan tentang saat ini.', 'Tepat. 毎週[まいしゅう] + ています menandai kebiasaan yang masih berjalan.', 'Kalimat ini menyatakan kebiasaan masih berjalan, bukan sudah berhenti.', '毎週[まいしゅう] berarti berulang setiap minggu, bukan sekali saja.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '毎週[まいしゅう]、テニスをしますいます。', options: ['毎週[まいしゅう]、テニスをしています。', '毎週[まいしゅう]、テニスをします。', '今[いま]、テニスをしています。', '毎週[まいしゅう]、テニスをしました。'], answer: 0, feedback: ['Tepat. Bentuk te して + います; jangan menumpuk ます dan います.', 'Kalimat ini gramatikal, tetapi bab ini melatih kebiasaan dengan ています.', '今[いま] mengubah maknanya menjadi progresif — sedang bermain sekarang.', 'しました menyatakan sudah bermain (lampau), bukan kebiasaan yang berjalan.'] },
-    { prompt: 'Lengkapi kalimat tentang kebiasaan: seseorang belajar bahasa Jepang setiap hari.', stem: '毎日[まいにち]、日本語[にほんご]を＿＿。', options: ['勉強[べんきょう]します', '勉強[べんきょう]しています', '勉強[べんきょう]しました', '勉強[べんきょう]しません'], answer: 1, feedback: ['勉強[べんきょう]します gramatikal untuk kebiasaan, tetapi soal ini melatih pola ています.', 'Tepat. 勉強[べんきょう]しています dengan 毎日[まいにち] menyatakan kebiasaan yang masih berjalan.', '勉強[べんきょう]しました menyatakan sudah belajar (lampau).', '勉強[べんきょう]しません adalah negatif — tidak belajar.'] }
+  "production": {
+    "prompt": "Bayangkan kamu sedang bercerita kepada teman tentang dua rutinitasmu. Tulis satu kalimat untuk setiap kegiatan.\n\n1. Kamu menggambar setiap minggu.\n2. Kamu menonton anime setiap hari.",
+    "given": [
+      "毎週[まいしゅう] — setiap minggu",
+      "絵[え] — gambar",
+      "描[か]く — menggambar",
+      "毎日[まいにち] — setiap hari",
+      "アニメ — anime",
+      "見[み]る — menonton dalam konteks ini"
+    ],
+    "rubric": [
+      "Sebutkan kegiatan menggambar pada kalimat pertama dan menonton anime pada kalimat kedua.",
+      "Pasangkan menggambar dengan 毎週[まいしゅう] dan menonton anime dengan 毎日[まいにち].",
+      "Gunakan bentuk て yang benar untuk setiap kata kerja, lalu sambungkan langsung dengan います."
+    ],
+    "sample": "毎週[まいしゅう]絵[え]を描[か]いています。\n毎日[まいにち]アニメを見[み]ています。",
+    "translation": "Saya menggambar setiap minggu.\nSaya menonton anime setiap hari.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Temanmu ingin tahu jadwal latihan Hana. Hana berlatih piano setiap minggu. Pilih kalimat yang menyampaikan informasi itu. ピアノ berarti “piano”.",
+      "stem": "",
+      "options": [
+        "ハナさんは毎日[まいにち]ピアノを練習[れんしゅう]しています。",
+        "ハナさんは今[いま]、ピアノを練習[れんしゅう]しています。",
+        "ハナさんは毎週[まいしゅう]ピアノを練習[れんしゅう]しています。",
+        "ハナさんは毎週[まいしゅう]ギターを練習[れんしゅう]しています。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat ini gramatikal. 毎日[まいにち] berarti setiap hari, sementara informasi yang diberikan adalah setiap minggu.",
+        "Dalam konteks pengamatan langsung, kalimat ini cocok untuk melaporkan latihan yang sedang berlangsung. Jadwal mingguannya belum disampaikan.",
+        "毎週[まいしゅう] menyatakan frekuensi mingguan. ピアノを練習[れんしゅう]しています menyebut latihan piano sebagai kegiatan rutinnya.",
+        "Frekuensi mingguannya tepat dan susunannya gramatikal. ギターを menyebut gitar, sementara jadwal Hana adalah latihan piano."
+      ]
+    },
+    {
+      "prompt": "Kamu dan Nao sedang membicarakan kebiasaan sepulang sekolah. Kamu bertanya apa yang biasa Nao lakukan, lalu Nao menjawab seperti ini. Apa yang bisa kamu simpulkan?",
+      "stem": "散歩[さんぽ]しています。",
+      "options": [
+        "Nao biasa berjalan-jalan sepulang sekolah.",
+        "Nao sedang berjalan-jalan saat menjawab.",
+        "Nao berjalan-jalan setiap hari sepulang sekolah.",
+        "Nao baru akan mulai berjalan-jalan sepulang sekolah."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Pertanyaan sebelumnya membahas kebiasaan. Itu memberi konteks bagi 散歩[さんぽ]しています sebagai jawaban tentang kegiatan rutin Nao.",
+        "Tafsir ini wajar jika pertanyaannya tentang kegiatan saat ini. Pertanyaan yang diberikan membahas kegiatan yang biasa dilakukan.",
+        "Konteks mendukung tafsir rutinitas sepulang sekolah. Seberapa sering Nao berjalan-jalan belum disebutkan.",
+        "Dalam obrolan ini, Nao menyebut kegiatan yang sudah menjadi rutinitas. Waktu untuk mulai berjalan-jalan tidak dibicarakan."
+      ]
+    },
+    {
+      "prompt": "Dalam catatan tentang kebiasaan membaca, perbaiki bagian kata kerja pada kalimat berikut.",
+      "stem": "毎週[まいしゅう]本[ほん]を読[よ]んています。",
+      "options": [
+        "読[よ]みています",
+        "読[よ]んでします",
+        "読[よ]んでますいます",
+        "読[よ]んでいます"
+      ],
+      "answer": 3,
+      "feedback": [
+        "読[よ]みて keliru sebagai bentuk て dari 読[よ]む. Gunakan 読[よ]んで sebelum menambahkan います.",
+        "読[よ]んで sudah benar. Sambungan dengan します keliru untuk pola ini. Gunakan います setelah 読[よ]んで.",
+        "Ada ます yang tersisip setelah 読[よ]んで. Untuk bentuk lengkap, sambungkan 読[よ]んで langsung dengan います.",
+        "Bentuk て dari 読[よ]む adalah 読[よ]んで. Pertahankan で, lalu tambahkan います."
+      ]
+    },
+    {
+      "prompt": "Sora punya kebiasaan berjalan kaki di taman setiap pagi. Lengkapi kalimat yang melaporkan kebiasaannya. 公園[こうえん] berarti “taman umum”. Kata kerja 歩[ある]く berarti “berjalan kaki” dan termasuk Grup 1.",
+      "stem": "ソラさんは毎朝[まいあさ]公園[こうえん]で＿＿＿。",
+      "options": [
+        "歩[ある]いていますか",
+        "歩[ある]いています",
+        "歩[ある]いてします",
+        "歩[ある]きています"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Bentuk ini gramatikal sebagai pertanyaan karena ada か di akhir. Situasinya meminta laporan tentang kebiasaan Sora.",
+        "歩[ある]いて diikuti langsung oleh います. Bersama 毎朝[まいあさ], bentuk ini menyatakan kebiasaan Sora berjalan kaki setiap pagi.",
+        "歩[ある]いて sudah benar sebagai bentuk て. Untuk menyatakan rutinitas dengan pola ini, sambungkan dengan います.",
+        "歩[ある]きて keliru sebagai bentuk て dari 歩[ある]く. Bentuk yang tepat adalah 歩[ある]いて."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '泳[およ]ぎます', to: '泳[およ]いで → 毎週[まいしゅう]、泳[およ]いでいます。', note: 'Ubah ke bentuk te, tambah います, dan sertakan penanda rutin.' }], rows: [
-    { base: '走[はし]ります', formed: '毎朝[まいあさ]、走[はし]っています。', note: '走[はし]って + います.' },
-    { base: '食[た]べます', formed: '毎朝[まいあさ]、パンを食[た]べています。', note: '食[た]べて + います.' },
-    { base: 'します', formed: '毎週[まいしゅう]、テニスをしています。', note: 'して + います.' },
-    { base: '来[き]ます', formed: '毎週[まいしゅう]、学校[がっこう]へ来[き]ています。', note: '来[き]て + います.' }
-  ], note: 'Bentuknya sama dengan progresif (G096). Bedanya hanya penanda waktu: 毎日[まいにち]・毎朝[まいあさ]・毎週[まいしゅう] untuk kebiasaan, 今[いま] untuk progresif.' },
-  mistakes: [
-    { wrong: '今[いま]、毎日[まいにち]走[はし]っています。', right: '毎日[まいにち]、走[はし]っています。', reason: '今[いま] dan 毎日[まいにち] bertabrakan: pilih satu penanda waktu.' },
-    { wrong: '毎週[まいしゅう]、テニスをしますいます。', right: '毎週[まいしゅう]、テニスをしています。', reason: 'います menempel pada bentuk te, bukan pada bentuk ます.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "弾[ひ]く",
+        "to": "弾[ひ]いて",
+        "note": "Ubah 弾[ひ]く menjadi 弾[ひ]いて."
+      },
+      {
+        "from": "弾[ひ]いて",
+        "to": "弾[ひ]いています",
+        "note": "Pertahankan 弾[ひ]いて secara utuh, lalu tambahkan います."
+      },
+      {
+        "from": "弾[ひ]いています",
+        "to": "ミカさんは毎週[まいしゅう]ギターを弾[ひ]いています。",
+        "note": "Tambahkan topik ミカさんは, frekuensi 毎週[まいしゅう], dan objek ギターを."
+      }
+    ],
+    "rows": [
+      {
+        "base": "弾[ひ]いて",
+        "formed": "弾[ひ]いています",
+        "note": "Pertahankan 弾[ひ]いて secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "読[よ]んで",
+        "formed": "読[よ]んでいます",
+        "note": "Pertahankan 読[よ]んで secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "描[か]いて",
+        "formed": "描[か]いています",
+        "note": "Pertahankan 描[か]いて secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "見[み]て",
+        "formed": "見[み]ています",
+        "note": "Pertahankan 見[み]て secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "食[た]べて",
+        "formed": "食[た]べています",
+        "note": "Pertahankan 食[た]べて secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "して",
+        "formed": "しています",
+        "note": "Pertahankan して secara utuh, lalu tambahkan います."
+      },
+      {
+        "base": "練習[れんしゅう]して",
+        "formed": "練習[れんしゅう]しています",
+        "note": "Pertahankan 練習[れんしゅう]して secara utuh, lalu tambahkan います."
+      }
+    ],
+    "note": "Pertahankan で pada 読[よ]んで saat menambahkan います. Jika ragu cara membentuk 読[よ]んで atau bentuk kata kerja lain, tinjau kembali pelajaran bentuk て."
+  },
+  "mistakes": [
+    {
+      "wrong": "読[よ]んています",
+      "right": "読[よ]んでいます",
+      "reason": "読[よ]んて keliru sebagai bentuk て dari 読[よ]む. Bentuk yang benar adalah 読[よ]んで. Pertahankan で saat menambahkan います."
+    },
+    {
+      "wrong": "見[み]ますています",
+      "right": "見[み]ています",
+      "reason": "Sambungannya keliru. Ubah 見[み]る menjadi 見[み]て, lalu tambahkan います langsung setelahnya."
+    }
   ]
 };

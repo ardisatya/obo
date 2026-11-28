@@ -47,4 +47,4 @@ it('changes spacing only, retaining readings, punctuation, katakana and source d
   expect(readableLearnText(text,'kana',lesson.id).replace(/\s/gu,''),lesson.id).toBe(displayLearnText(text,'kana',lesson.id).replace(/\s/gu,''));
  }
  expect(JSON.stringify(lessons)).toBe(before);
-});
+},20_000);

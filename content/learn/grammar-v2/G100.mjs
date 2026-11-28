@@ -1,121 +1,573 @@
 export default {
-  id: 'G100',
-  title: 'Suka melakukan dengan Vるのが好[す]き',
-  heading: '“Suka...” — menyukai suatu kegiatan.',
-  definition: 'Untuk menyukai kegiatan, kata kerja harus diubah dulu menjadi kata benda. Caranya: bentuk kamus kata kerja + の + が好[す]きです. の di sini membungkus kata kerja menjadi “hal melakukan...”, lalu が menandai hal itu sebagai yang disukai.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '歌[うた]う', label: 'BENTUK KAMUS', note: '歌[うた]います → 歌[うた]う' },
-      { form: 'の', label: 'PEMBUNGKUS', note: 'mengubah kata kerja menjadi kata benda' },
-      { form: 'が好[す]きです', label: 'SUKA', note: 'hal itu disukai' }
-    ],
-    caption: '歌[うた]うのが好[す]きです。 — “Saya suka bernyanyi.”',
-    example: { ja: '私[わたし]は泳[およ]ぐのが好[す]きです。', translation: 'Saya suka berenang. Kegiatan berenang dibungkus の menjadi “hal berenang”.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk kamus, tambah の, lalu が好[す]きです.', pattern: 'V-kamus ＋ のが好[す]きです',
-      groups: [
-        { group: 'V1 (godan)', verb: '歌[うた]います', stem: '歌[うた]う', result: '歌[うた]うのが好[す]きです' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べる', result: '食[た]べるのが好[す]きです' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'する / 来[く]る', result: 'するのが好[す]きです / 来[く]るのが好[す]きです' }
-      ],
-      variants: [
-        { use: 'Negatif', ja: '私[わたし]は走[はし]るのが好[す]きではありません。', translation: 'Saya tidak suka berlari.' },
-        { use: 'Sangat suka', ja: '私[わたし]は映画[えいが]を見[み]るのが大好[だいす]きです。', translation: 'Saya sangat suka menonton film.' },
-        { use: 'Tanya', ja: '何[なに]をするのが好[す]きですか。', translation: 'Kamu suka melakukan apa?' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menempel が好[す]き langsung pada bentuk ます. 歌[うた]いますが好[す]きです salah — harus bentuk kamus + の. Dan jangan tertukar dengan ほしい (G105): ほしい untuk benda yang diinginkan (“ingin mobil”), sedangkan のが好[す]き untuk kegiatan yang disukai (“suka bernyanyi”).'
-    },
-    examples: {
-      heading: 'Tiga situasi kesukaan.',
-      sentence: { label: '1 · Kalimat tunggal — hobi', ja: '私[わたし]は本[ほん]を読[よ]むのが好[す]きです。', translation: 'Saya suka membaca buku.' },
-      dialogue: {
-        label: '2 · Dialog — bertanya hobi',
-        turns: [
-          { ja: 'A：何[なに]をするのが好[す]きですか。', translation: 'Kamu suka melakukan apa?' },
-          { ja: 'B：写真[しゃしん]を撮[と]るのが好[す]きです。', translation: 'Saya suka mengambil foto.' }
-        ],
-        note: 'Pertanyaan hobi memakai 何[なに]をするのが好[す]きですか; jawabannya mengganti する dengan kata kerja kegiatan yang disukai.'
+  "id": "G100",
+  "title": "V bentuk kamus + のが好[す]きです",
+  "heading": "Mengenali kegiatan yang disukai",
+  "definition": "Sepulang dari pertemuan kelompok hobi, temanmu menceritakan kesukaan Mika. Ia mendengarnya langsung saat Mika memperkenalkan diri.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ミカさんは",
+        "label": "Orang yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — hobi saya', ja: '私[わたし]の趣味[しゅみ]は音楽[おんがく]です。歌[うた]うのが好[す]きです。ギターを弾[ひ]くのも好[す]きです。毎週[まいしゅう]、友達[ともだち]と歌[うた]っています。', translation: 'Hobi saya adalah musik. Saya suka bernyanyi. Saya juga suka bermain gitar. Setiap minggu saya bernyanyi bersama teman.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah yang disukai itu kegiatan (ada kata kerjanya)? Kalau benda → Nが好[す]きです, tanpa の.',
-        'Ubah kata kerja ke bentuk kamus.',
-        'Tambahkan の, lalu が好[す]きです.',
-        'Periksa: の wajib ada — tanpa の, kata kerja tidak bisa menjadi subjek yang disukai.'
-      ],
-      borderlineTitle: 'Kasus batas: suka kegiatan vs suka benda',
-      borderline: '映画[えいが]を見[み]るのが好[す]きです (suka menonton film) vs 映画[えいが]が好[す]きです (suka film). Keduanya benar, tetapi maknanya beda: yang pertama menyukai kegiatannya, yang kedua menyukai bendanya. Kalau yang disukai adalah perbuatannya — menonton, membaca, berenang — pakai Vるのが好[す]きです.'
-    },
-    comparison: {
-      heading: 'Vるのが好[す]き vs Nが好[す]き — kegiatan vs benda.', leftLabel: '泳[およ]ぐのが好[す]きです。', rightLabel: '水[みず]が好[す]きです。',
-      rows: [
-        { aspect: 'Yang disukai', left: 'Kegiatan (berenang)', right: 'Benda (air)' },
-        { aspect: 'Bentuk', left: 'Bentuk kamus ＋ の ＋ が好[す]きです', right: 'Kata benda ＋ が好[す]きです' },
-        { aspect: 'Tanpa の', left: 'Salah — kata kerja tidak bisa langsung memakai が', right: 'Tidak butuh の — bendanya sudah kata benda' }
-      ],
-      note: 'Pasangan dekat lainnya adalah ほしい (G105): 車[くるま]がほしいです berarti “ingin mobil” — keinginan memiliki benda, bukan kesukaan. Suka kegiatan → のが好[す]き; ingin benda → Nがほしい.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '歌[うた]いますが好[す]きです。', right: '歌[うた]うのが好[す]きです。', reason: 'が好[す]き tidak menempel pada bentuk ます — pakai bentuk kamus + の.' },
-        { wrong: '歌[うた]うが好[す]きです。', right: '歌[うた]うのが好[す]きです。', reason: 'Tanpa の, kata kerja tidak bisa menjadi hal yang disukai — の wajib ada.' },
-        { wrong: '車[くるま]を買[か]うのがほしいです。', right: '車[くるま]がほしいです。', reason: 'ほしい menempel pada kata benda, bukan pada kata kerja yang dibungkus の (G105).' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vるのが好[す]き = suka melakukan: bentuk kamus ＋ の ＋ が好[す]きです.',
-        'の wajib ada — ia mengubah kata kerja menjadi “hal melakukan...”.',
-        'Benda yang disukai tidak pakai の: Nが好[す]きです. Ingin benda: Nがほしい (G105).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan satu kegiatan yang kamu sukai.' }
+      {
+        "form": "絵[え]を描[か]くの",
+        "label": "Kegiatan sebagai satu kesatuan"
+      },
+      {
+        "form": "が",
+        "label": "Penanda hal yang disukai"
+      },
+      {
+        "form": "好[す]きです",
+        "label": "Ungkapan kesukaan"
+      }
+    ],
+    "caption": "Topik · Kegiatan utuh · Penanda · Kesukaan",
+    "example": {
+      "ja": "ミカさんは絵[え]を描[か]くのが好[す]きです。",
+      "translation": "Mika suka menggambar."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai kata “suka” yang sama untuk benda dan kegiatan: “Saya suka berenang” dan “Saya suka air”. Bahasa Jepang membedakannya: kegiatan harus dibungkus の dulu (泳[およ]ぐのが好[す]きです), sedangkan benda langsung memakai が (水[みず]が好[す]きです).',
-  meaning: 'のが好[す]き dipakai untuk menyatakan kesukaan terhadap suatu kegiatan. Kata kerja tidak bisa langsung menjadi subjek kalimat, jadi ia dibungkus の menjadi kata benda: 歌[うた]う (“bernyanyi”) menjadi 歌[うた]うの (“hal bernyanyi”), lalu が menandai hal itu sebagai yang disukai. Inilah yang disebut nominalisasi — mengubah kata kerja menjadi kata benda.\n\nBentuk kata kerja yang dipakai adalah bentuk kamus: 歌[うた]います menjadi 歌[うた]う, 食[た]べます menjadi 食[た]べる, します menjadi する. Jangan memakai bentuk ます, dan jangan lupa の — keduanya kesalahan yang paling sering muncul.\n\nBedakan dengan dua pola tetangga. Nが好[す]きです untuk benda: 本[ほん]が好[す]きです (“suka buku”). Nがほしいです (G105) untuk keinginan memiliki benda: 車[くるま]がほしいです (“ingin mobil”). Tiga pola ini sering tertukar karena ketiganya memakai が — tetapi yang ditempeli が berbeda: kegiatan yang dibungkus の, benda yang disukai, atau benda yang diinginkan.',
-  visual: { kind: 'formation', caption: 'Bungkus kata kerja dengan の, baru ia bisa disukai.', items: [
-    { label: 'BENTUK KAMUS', form: '歌[うた]う', description: 'bernyanyi — dari 歌[うた]います' },
-    { label: 'PEMBUNGKUS の', form: '歌[うた]うの', description: '“hal bernyanyi” — sekarang kata benda' },
-    { label: 'SUKA', form: '歌[うた]うのが好[す]きです', description: 'saya suka bernyanyi' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah yang disukai itu kegiatan?',
-    'Ubah kata kerjanya ke bentuk kamus.',
-    'Tambahkan の, lalu が好[す]きです.',
-    'Periksa: kalau yang disukai benda, buang の (Nが好[す]きです).'
-  ], borderline: { situation: 'Teman bertanya hobimu. Kamu suka menonton film — kegiatannya, bukan sekadar bendanya.', choice: '映画[えいが]を見[み]るのが好[す]きです。', reason: 'Yang disukai adalah kegiatan menonton — kata kerja 見[み]る dibungkus の. 映画[えいが]が好[す]きです hanya berarti “suka film” sebagai benda.' } },
-  comparison: { title: 'Suka kegiatan vs suka benda', leftLabel: '本[ほん]を読[よ]むのが好[す]きです。', rightLabel: '本[ほん]が好[す]きです。', rows: [
-    { aspect: 'Isi utama', left: 'Suka membaca buku (kegiatan).', right: 'Suka buku (benda).' },
-    { aspect: 'Bentuk', left: 'Bentuk kamus ＋ の ＋ が好[す]きです.', right: 'Kata benda ＋ が好[す]きです.' },
-    { aspect: 'Tanpa の', left: 'Salah — kata kerja butuh の.', right: 'Tidak butuh の.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan hobimu kepada teman baru.', ja: '私[わたし]は泳[およ]ぐのが好[す]きです。', translation: 'Saya suka berenang.', note: '泳[およ]ぐのが好[す]きです: bentuk kamus 泳[およ]ぐ + の + が好[す]きです.' },
-    { kind: 'dialogue', context: 'Teman bertanya apa hobimu.', ja: 'A：何[なに]をするのが好[す]きですか。\nB：映画[えいが]を見[み]るのが好[す]きです。', translation: 'A: Kamu suka melakukan apa?\nB: Saya suka menonton film.', note: 'Jawaban mengganti する dengan 見[み]る — kata kerja kegiatan yang disukai.' },
-    { kind: 'reading', context: 'Kamu menulis tiga hal yang kamu sukai.', ja: '私[わたし]は歌[うた]うのが好[す]きです。踊[おど]るのも好[す]きです。本[ほん]を読[よ]むのも好[す]きです。', translation: 'Saya suka bernyanyi. Saya juga suka menari. Saya juga suka membaca buku.', note: 'Tiga kegiatan, semuanya memakai Vるのが好[す]きです — の kedua dan ketiga boleh diganti も.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan の setelah frasa kegiatan",
+      "pattern": "Frasa kegiatan berakhir V bentuk kamus + の + が好[す]きです",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "描[か]く",
+          "stem": "絵[え]を描[か]くの",
+          "result": "絵[え]を描[か]くのが好[す]きです"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "弾[ひ]く",
+          "stem": "ギターを弾[ひ]くの",
+          "result": "ギターを弾[ひ]くのが好[す]きです"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "見[み]る",
+          "stem": "アニメを見[み]るの",
+          "result": "アニメを見[み]るのが好[す]きです"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "集[あつ]める",
+          "stem": "写真集[しゃしんしゅう]を集[あつ]めるの",
+          "result": "写真集[しゃしんしゅう]を集[あつ]めるのが好[す]きです"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "散歩[さんぽ]するの",
+          "result": "散歩[さんぽ]するのが好[す]きです"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "この公園[こうえん]に来[く]るの",
+          "result": "この公園[こうえん]に来[く]るのが好[す]きです"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Dengan objek · Yui bilang ia suka menonton film. Kamu menceritakan kesukaannya kepada teman. 映画[えいが] berarti “film”.",
+          "ja": "ユイさんは映画[えいが]を見[み]るのが好[す]きです。",
+          "translation": "Yui suka menonton film."
+        },
+        {
+          "use": "Dengan tempat kegiatan · Kamu bercerita tentang kegiatan yang kamu sukai di taman.",
+          "ja": "公園[こうえん]で絵[え]を描[か]くのが好[す]きです。",
+          "translation": "Saya suka menggambar di taman."
+        }
+      ],
+      "note": "Jika frasa yang kamu punya berakhir dengan bentuk ます, kembalikan dulu verbanya ke bentuk kamus. Misalnya, 絵[え]を描[か]きます menjadi 絵[え]を描[か]く sebelum ditambah の. Bentuk kamus tetap utuh, baik yang berakhir dengan く maupun yang berakhir dengan る. Jika ragu, tinjau kembali pelajaran bentuk kamus."
+    },
+    "examples": {
+      "heading": "Kenali kegiatan yang disukai",
+      "sentence": {
+        "label": "Koleksi buku foto",
+        "ja": "ナオさんは写真集[しゃしんしゅう]を集[あつ]めるのが好[す]きです。",
+        "translation": "Nao suka mengoleksi buku kumpulan foto."
+      },
+      "dialogue": {
+        "label": "Berkenalan di kelompok hobi",
+        "turns": [
+          {
+            "ja": "A: 趣味[しゅみ]は何[なん]ですか。",
+            "translation": "A: Apa hobimu?"
+          },
+          {
+            "ja": "B: アニメを見[み]るのが好[す]きです。",
+            "translation": "B: Saya suka menonton anime."
+          }
+        ],
+        "note": "Karena A bertanya tentang hobi B, siapa yang menyukai kegiatan itu sudah jelas. B langsung menyebut アニメを見[み]るの, yaitu kegiatan menonton anime."
+      },
+      "reading": {
+        "label": "Profil anggota kelompok hobi",
+        "ja": "友達[ともだち]とゲームをするのが好[す]きです。\n毎週[まいしゅう]、友達[ともだち]とゲームをします。",
+        "translation": "Saya suka bermain gim bersama teman.\nSaya bermain gim bersama teman setiap minggu."
+      }
+    },
+    "usage": {
+      "heading": "Temukan siapa yang suka dan apa kegiatannya",
+      "steps": [
+        "Cari nama atau topik yang ditandai は. Dalam perkenalan diri, penuturnya juga bisa dipahami dari percakapan.",
+        "Cari verba tepat sebelum の. Verba itu memberi petunjuk tindakan, seperti 見[み]る untuk menonton.",
+        "Sertakan objek dan keterangan yang terhubung dengan verba. Pada 公園[こうえん]で絵[え]を描[か]く, tempat dan objek sama-sama berada di dalam frasa kegiatan.",
+        "Periksa verba di akhir frasa. Sambungkan bentuk kamus yang utuh dengan の, lalu tambahkan が好[す]きです."
+      ],
+      "borderlineTitle": "Jika kesempatan melakukannya jarang",
+      "borderline": "Mika bilang ia suka bermain gitar. Kesempatan bermainnya jarang karena ia biasanya perlu meminjam gitar.\n\nミカさんはギターを弾[ひ]くのが好[す]きです。 — Mika suka bermain gitar.\n\nKalimat ini tetap cocok untuk menyampaikan kesukaan Mika. Kalau frekuensinya penting, beri keterangan tersendiri tentang seberapa sering ia bermain."
+    },
+    "comparison": {
+      "heading": "Menyebut manga atau kegiatan membacanya",
+      "leftLabel": "Nが好[す]きです",
+      "rightLabel": "V bentuk kamus + のが好[す]きです",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "漫画[まんが]が好[す]きです。",
+          "right": "漫画[まんが]を読[よ]むのが好[す]きです。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Saya suka manga.",
+          "right": "Saya suka membaca manga."
+        },
+        {
+          "aspect": "Fokus kesukaan",
+          "left": "Nomina 漫画[まんが].",
+          "right": "Kegiatan 漫画[まんが]を読[よ]む."
+        },
+        {
+          "aspect": "Partikel",
+          "left": "が mengikuti 漫画[まんが].",
+          "right": "を menghubungkan manga dengan kegiatan membaca. が mengikuti seluruh frasa 漫画[まんが]を読[よ]むの."
+        }
+      ],
+      "note": "Dalam obrolan tentang bacaan, “suka manga” sering menyiratkan bahwa kamu suka membacanya. Kalimat dengan 読[よ]むの menyebut kegiatan membaca itu secara langsung.",
+      "mistakesHeading": "Periksa verba dan penempatan の",
+      "mistakes": [
+        {
+          "wrong": "読[よ]みますのが好[す]きです",
+          "right": "読[よ]むのが好[す]きです",
+          "reason": "Bentuk 読[よ]みます keliru sebelum の pada pola ini. Pakai bentuk kamus 読[よ]む. Kesopanan kalimat ditandai oleh です pada bagian akhir."
+        },
+        {
+          "wrong": "漫画[まんが]を読[よ]むが好[す]きです",
+          "right": "漫画[まんが]を読[よ]むのが好[す]きです",
+          "reason": "Tambahkan の setelah 読[よ]む agar seluruh kegiatan bisa diikuti が. Pertahankan 漫画[まんが]を sebagai objek di dalam kegiatan membaca."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca konteksnya. Perhatikan siapa yang dibicarakan dan bagian mana yang menyebut kegiatan yang disukai."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan pola ini untuk menyatakan **kegiatan yang disukai**.",
+        "Pertahankan objek atau tempat di dalam frasa kegiatan. Pakai verba bentuk kamus, lalu tambahkan のが好[す]きです.",
+        "Kesukaan, frekuensi, kegiatan yang sedang dilakukan, dan kemampuan adalah informasi yang berbeda. Cari petunjuk tambahan untuk memahami tiga hal terakhir.\n\nAki bilang ia suka berjalan-jalan saat memperkenalkan diri. Kamu menceritakan kesukaannya kepada anggota lain.\nアキさんは散歩[さんぽ]するのが好[す]きです。 — Aki suka berjalan-jalan."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Bayangkan kamu memperkenalkan diri di kelompok hobi. Susun dua kalimat dengan bantuan di bawah.\n\n1. Saya suka bermain gitar.\n2. Saya suka berjalan-jalan di taman."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "ミカさんは menyebut Mika sebagai orang yang dibicarakan. の menjadikan seluruh kegiatan 絵[え]を描[か]く satu kesatuan. が menandai kegiatan itu sebagai hal yang disukai Mika.",
+        "conclusion": "Saat membaca kalimat hobi seperti ini, cari verba tepat sebelum の. Lihat juga bagian yang terhubung dengan verba itu, seperti 絵[え]を.",
+        "note": {
+          "heading": "Dari kegiatan ke kesukaan",
+          "body": "絵[え] berarti “gambar”. 絵[え]を描[か]く berarti “menggambar”, dan 好[す]きです berarti “suka”.\n\nYang disukai Mika adalah **kegiatan menggambar**. Untuk tahu seberapa sering Mika menggambar, kamu perlu keterangan tambahan."
+        }
+      },
+      "formation": {
+        "intro": "Susun dulu kegiatannya, termasuk objek atau tempat jika ada. Pakai verba bentuk kamus di ujung frasa, lalu tambahkan の. Letakkan が setelah frasa yang sudah berakhir dengan の. Bagian です pada 好[す]きです membuat kalimatnya sopan.\n\n描[か]く berarti “menggambar”, ギター “gitar”, dan 弾[ひ]く “memainkan” alat musik berdawai. アニメ berarti “anime”, 見[み]る “melihat” atau “menonton”, 写真集[しゃしんしゅう] “buku kumpulan foto”, dan 集[あつ]める “mengoleksi”. する berarti “melakukan”, 散歩[さんぽ]する “berjalan-jalan”, 公園[こうえん] “taman”, この公園[こうえん] “taman ini”, dan 来[く]る “datang”.",
+        "worked": [
+          {
+            "form": "絵[え]を描[か]く",
+            "label": "Frasa kegiatan"
+          },
+          {
+            "form": "絵[え]を描[か]くの",
+            "label": "Kegiatan + の"
+          },
+          {
+            "form": "絵[え]を描[か]くのが好[す]きです",
+            "label": "Ungkapan kesukaan"
+          },
+          {
+            "form": "ミカさんは絵[え]を描[か]くのが好[す]きです。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Mika suka menggambar.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Kegiatan + の · Bentuk akhir",
+        "rows": [
+          {
+            "verb": "描[か]く",
+            "stem": "絵[え]を描[か]くの",
+            "result": "絵[え]を描[か]くのが好[す]きです"
+          },
+          {
+            "verb": "弾[ひ]く",
+            "stem": "ギターを弾[ひ]くの",
+            "result": "ギターを弾[ひ]くのが好[す]きです"
+          },
+          {
+            "verb": "見[み]る",
+            "stem": "アニメを見[み]るの",
+            "result": "アニメを見[み]るのが好[す]きです"
+          },
+          {
+            "verb": "集[あつ]める",
+            "stem": "写真集[しゃしんしゅう]を集[あつ]めるの",
+            "result": "写真集[しゃしんしゅう]を集[あつ]めるのが好[す]きです"
+          },
+          {
+            "verb": "する",
+            "stem": "散歩[さんぽ]するの",
+            "result": "散歩[さんぽ]するのが好[す]きです"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "この公園[こうえん]に来[く]るの",
+            "result": "この公園[こうえん]に来[く]るのが好[す]きです"
+          }
+        ],
+        "variantsHeading": "Kegiatan dengan objek atau tempat",
+        "noteHeading": "Pertahankan bentuk kamus sebelum の"
+      },
+      "examples": {
+        "intro": "Perhatikan siapa yang menyukai kegiatan itu. Lalu baca frasa sebelum の sebagai satu kegiatan yang utuh.",
+        "sentenceNote": "写真集[しゃしんしゅう]を menyebut benda yang dikoleksi. Yang terhubung dengan 好[す]きです adalah kegiatan utuh 写真集[しゃしんしゅう]を集[あつ]めるの.",
+        "readingNote": "Kalimat pertama memakai のが好[す]きです untuk menyebut kesukaan Ken. Frasa 友達[ともだち]とゲームをする mencakup kegiatan bermain dan teman yang ikut bermain. Kalimat kedua menambahkan frekuensi lewat 毎週[まいしゅう].",
+        "sentenceContext": "Nao bercerita bahwa ia senang mengoleksi buku kumpulan foto. Kamu menyampaikan kesukaannya kepada teman satu kelompok.",
+        "dialogueContext": "A dan B baru berkenalan. A bertanya tentang hobi B. 趣味[しゅみ] berarti “hobi”, dan 何[なん] berarti “apa” pada pertanyaan ini.",
+        "readingContext": "Ken menulis profil singkat untuk kelompok hobi. Ia menyebut kesukaannya dan satu kebiasaan. 友達[ともだち] berarti “teman”, ゲーム “gim”, dan 毎週[まいしゅう] “setiap minggu”."
+      },
+      "usage": {
+        "intro": "Saat membaca perkenalan, cari siapa yang sedang dibicarakan. Temukan kegiatan yang diikuti のが好[す]きです, lalu baca kegiatan itu bersama objek atau keterangannya.",
+        "titles": [
+          "Kesukaan siapa yang dibicarakan?",
+          "Kegiatan apa yang disukai?",
+          "Bagian mana yang termasuk dalam kegiatan?",
+          "Apakah verbanya sudah berbentuk kamus?"
+        ],
+        "examplesHeading": "Kesukaan sendiri dan kesukaan teman",
+        "examples": [
+          {
+            "label": "Menyebut kesukaan sendiri — Saat berkenalan, kamu ingin menyebut kegiatan yang kamu sukai.",
+            "ja": "絵[え]を描[か]くのが好[す]きです。",
+            "translation": "Saya suka menggambar."
+          },
+          {
+            "label": "Menceritakan kesukaan teman — Ren pernah bilang bahwa ia suka datang ke taman ini. Kamu menyampaikan kesukaannya kepada teman lain.",
+            "ja": "レンさんはこの公園[こうえん]に来[く]るのが好[す]きです。",
+            "translation": "Ren suka datang ke taman ini."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Saat teman menanyakan jenis bacaan favoritmu, kamu bisa menyebut manga. Saat peserta kelompok hobi menanyakan kegiatan yang kamu sukai, kamu bisa menyebut kegiatan membaca manga. 漫画[まんが] berarti “manga” atau “komik”, dan 読[よ]む berarti “membaca”.",
+        "closing": "Saat kegiatan tertentu penting, sebutkan verbanya agar kesukaanmu lebih jelas, misalnya membaca atau mengoleksi."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G100-Q4",
+            "heading": "Kegiatan pilihan Rina"
+          },
+          {
+            "questionId": "G100-Q5",
+            "heading": "Batas kegiatan"
+          },
+          {
+            "questionId": "G100-Q6",
+            "heading": "Kalimat perkenalan"
+          },
+          {
+            "questionId": "G100-Q7",
+            "heading": "Kesukaan Sora"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "私[わたし]は",
+            "translation": "saya, sebagai topik"
+          },
+          {
+            "ja": "ギターを弾[ひ]く",
+            "translation": "bermain gitar"
+          },
+          {
+            "ja": "公園[こうえん]で",
+            "translation": "di taman, sebagai tempat kegiatan"
+          },
+          {
+            "ja": "散歩[さんぽ]する",
+            "translation": "berjalan-jalan"
+          }
+        ],
+        "rubric": [
+          "Sebutkan bermain gitar pada kalimat pertama dan berjalan-jalan di taman pada kalimat kedua.",
+          "Pakai verba bentuk kamus secara utuh di akhir masing-masing frasa kegiatan.",
+          "Sambungkan setiap frasa kegiatan dengan のが好[す]きです."
+        ],
+        "writingHint": "Susun frasa kegiatannya terlebih dahulu. Pada kalimat kedua, tempatnya termasuk dalam frasa kegiatan. 私[わたし]は boleh ditiadakan karena konteks perkenalan sudah menunjukkan siapa yang berbicara."
+      }
+    }
+  },
+  "indonesianContrast": "Bahasa Indonesia menempatkan “suka” sebelum kegiatan, seperti “suka menggambar”. Pada pola Jepang ini, kegiatan berakhiran の muncul sebelum が好[す]きです.",
+  "meaning": "Sepulang dari pertemuan kelompok hobi, temanmu menceritakan kesukaan Mika. Ia mendengarnya langsung saat Mika memperkenalkan diri.\n\nミカさんは絵[え]を描[か]くのが好[す]きです。 — Mika suka menggambar.\n\n絵[え] berarti “gambar”. 絵[え]を描[か]く berarti “menggambar”, dan 好[す]きです berarti “suka”.\n\nミカさんは menyebut Mika sebagai orang yang dibicarakan. の menjadikan seluruh kegiatan 絵[え]を描[か]く satu kesatuan. が menandai kegiatan itu sebagai hal yang disukai Mika.\n\nSaat membaca kalimat hobi seperti ini, cari verba tepat sebelum の. Lihat juga bagian yang terhubung dengan verba itu, seperti 絵[え]を.\n\nYang disukai Mika adalah **kegiatan menggambar**. Untuk tahu seberapa sering Mika menggambar, kamu perlu keterangan tambahan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan の setelah frasa kegiatan",
+    "items": [
+      {
+        "label": "Frasa kegiatan",
+        "form": "絵[え]を描[か]く",
+        "description": "絵[え]を menyebut objek yang terhubung dengan 描[か]く di dalam frasa."
+      },
+      {
+        "label": "Kegiatan + の",
+        "form": "絵[え]を描[か]くの",
+        "description": "Tambahkan の setelah 描[か]く. Pertahankan bentuk kamusnya secara utuh."
+      },
+      {
+        "label": "Ungkapan kesukaan",
+        "form": "絵[え]を描[か]くのが好[す]きです",
+        "description": "Letakkan が setelah seluruh kegiatan berakhiran の, lalu tambahkan 好[す]きです."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "ミカさんは絵[え]を描[か]くのが好[す]きです。",
+        "description": "Tambahkan ミカさんは untuk menyebut siapa yang suka menggambar."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Kesukaan siapa yang dibicarakan? Cari nama atau topik yang ditandai は. Dalam perkenalan diri, penuturnya juga bisa dipahami dari percakapan.",
+      "Kegiatan apa yang disukai? Cari verba tepat sebelum の. Verba itu memberi petunjuk tindakan, seperti 見[み]る untuk menonton.",
+      "Bagian mana yang termasuk dalam kegiatan? Sertakan objek dan keterangan yang terhubung dengan verba. Pada 公園[こうえん]で絵[え]を描[か]く, tempat dan objek sama-sama berada di dalam frasa kegiatan.",
+      "Apakah verbanya sudah berbentuk kamus? Periksa verba di akhir frasa. Sambungkan bentuk kamus yang utuh dengan の, lalu tambahkan が好[す]きです."
+    ],
+    "borderline": {
+      "situation": "Mika bilang ia suka bermain gitar. Kesempatan bermainnya jarang karena ia biasanya perlu meminjam gitar.",
+      "choice": "ミカさんはギターを弾[ひ]くのが好[す]きです。",
+      "reason": "Kalimat ini tetap cocok untuk menyampaikan kesukaan Mika. Kalau frekuensinya penting, beri keterangan tersendiri tentang seberapa sering ia bermain."
+    }
+  },
+  "comparison": {
+    "title": "Menyebut manga atau kegiatan membacanya",
+    "leftLabel": "Nが好[す]きです",
+    "rightLabel": "V bentuk kamus + のが好[す]きです",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "漫画[まんが]が好[す]きです。",
+        "right": "漫画[まんが]を読[よ]むのが好[す]きです。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Saya suka manga.",
+        "right": "Saya suka membaca manga."
+      },
+      {
+        "aspect": "Fokus kesukaan",
+        "left": "Nomina 漫画[まんが].",
+        "right": "Kegiatan 漫画[まんが]を読[よ]む."
+      },
+      {
+        "aspect": "Partikel",
+        "left": "が mengikuti 漫画[まんが].",
+        "right": "を menghubungkan manga dengan kegiatan membaca. が mengikuti seluruh frasa 漫画[まんが]を読[よ]むの."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Nao bercerita bahwa ia senang mengoleksi buku kumpulan foto. Kamu menyampaikan kesukaannya kepada teman satu kelompok.",
+      "ja": "ナオさんは写真集[しゃしんしゅう]を集[あつ]めるのが好[す]きです。",
+      "translation": "Nao suka mengoleksi buku kumpulan foto.",
+      "note": "写真集[しゃしんしゅう]を menyebut benda yang dikoleksi. Yang terhubung dengan 好[す]きです adalah kegiatan utuh 写真集[しゃしんしゅう]を集[あつ]めるの."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A dan B baru berkenalan. A bertanya tentang hobi B. 趣味[しゅみ] berarti “hobi”, dan 何[なん] berarti “apa” pada pertanyaan ini.",
+      "ja": "A: 趣味[しゅみ]は何[なん]ですか。\nB: アニメを見[み]るのが好[す]きです。",
+      "translation": "A: Apa hobimu?\nB: Saya suka menonton anime.",
+      "note": "Karena A bertanya tentang hobi B, siapa yang menyukai kegiatan itu sudah jelas. B langsung menyebut アニメを見[み]るの, yaitu kegiatan menonton anime."
+    },
+    {
+      "kind": "reading",
+      "context": "Ken menulis profil singkat untuk kelompok hobi. Ia menyebut kesukaannya dan satu kebiasaan. 友達[ともだち] berarti “teman”, ゲーム “gim”, dan 毎週[まいしゅう] “setiap minggu”.",
+      "ja": "友達[ともだち]とゲームをするのが好[す]きです。\n毎週[まいしゅう]、友達[ともだち]とゲームをします。",
+      "translation": "Saya suka bermain gim bersama teman.\nSaya bermain gim bersama teman setiap minggu.",
+      "note": "Kalimat pertama memakai のが好[す]きです untuk menyebut kesukaan Ken. Frasa 友達[ともだち]とゲームをする mencakup kegiatan bermain dan teman yang ikut bermain. Kalimat kedua menambahkan frekuensi lewat 毎週[まいしゅう]."
+    }
   ],
-  production: { prompt: 'Teman bertanya hobimu. Jawab dengan satu kegiatan yang kamu sukai.', given: ['歌[うた]います — bernyanyi', '泳[およ]ぎます — berenang', '本[ほん]を読[よ]みます — membaca buku'], rubric: ['Kata kerja memakai bentuk kamus + の.', 'が好[す]きです menutup kalimat.', 'Kegiatan yang dipilih adalah kegiatan, bukan benda.'], sample: '私[わたし]は歌[うた]うのが好[す]きです。', translation: 'Saya suka bernyanyi.', note: 'Jangan memakai bentuk ます — harus bentuk kamus + の.' },
-  questions: [
-    { prompt: 'Teman bertanya hobimu. Kamu suka berenang. Pilih jawabanmu.', stem: '', options: ['私[わたし]は泳[およ]ぎますが好[す]きです。', '私[わたし]は泳[およ]ぐのが好[す]きです。', '私[わたし]は泳[およ]ぐが好[す]きです。', '私[わたし]は水[みず]がほしいです。'], answer: 1, feedback: ['が好[す]き tidak menempel pada bentuk ます — pakai bentuk kamus + の.', 'Tepat. 泳[およ]ぐのが好[す]きです: bentuk kamus + の + が好[す]きです.', 'Tanpa の, kata kerja tidak bisa menjadi hal yang disukai.', 'ほしい berarti “ingin (memiliki)” — bukan “suka melakukan” (G105).'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: '私[わたし]は本[ほん]を読[よ]むのが好[す]きです。', options: ['Pembicara suka buku sebagai benda.', 'Pembicara suka kegiatan membaca buku.', 'Pembicara ingin membeli buku.', 'Pembicara sedang membaca buku sekarang.'], answer: 1, feedback: ['Itu 本[ほん]が好[す]きです — tanpa kata kerja.', 'Tepat. のが好[す]き menandai kesukaan terhadap kegiatan membaca.', 'Keinginan membeli memakai たい atau ほしい — bukan のが好[す]き.', '“Sedang membaca” memakai ています (G096).'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]は歌[うた]いますのが好[す]きです。', options: ['私[わたし]は歌[うた]うのが好[す]きです。', '私[わたし]は歌[うた]うが好[す]きです。', '私[わたし]は歌[うた]いますが好[す]きです。', '私[わたし]は歌[うた]うのがほしいです。'], answer: 0, feedback: ['Tepat. Bentuk kamus 歌[うた]う + の + が好[す]きです.', 'Tanpa の, kata kerja tidak bisa menjadi hal yang disukai.', 'が好[す]き tidak menempel pada bentuk ます.', 'ほしい untuk benda yang diinginkan — bukan untuk kegiatan yang disukai.'] },
-    { prompt: 'Lengkapi pertanyaan tentang hobi lawan bicara.', stem: '何[なに]をするのが＿＿か。', options: ['好[す]きです', 'ほしいです', 'たいです', 'しています'], answer: 0, feedback: ['Tepat. 何[なに]をするのが好[す]きですか menanyakan kegiatan yang disukai.', 'ほしい menanyakan benda yang diinginkan — bukan kegiatan yang disukai.', 'たい menanyakan keinginan melakukan — bukan kesukaan.', 'しています menanyakan kegiatan yang sedang/rutin dilakukan — bukan kesukaan.'] }
+  "production": {
+    "prompt": "Bayangkan kamu memperkenalkan diri di kelompok hobi. Susun dua kalimat dengan bantuan di bawah.\n\n1. Saya suka bermain gitar.\n2. Saya suka berjalan-jalan di taman.",
+    "given": [
+      "私[わたし]は — saya, sebagai topik",
+      "ギターを弾[ひ]く — bermain gitar",
+      "公園[こうえん]で — di taman, sebagai tempat kegiatan",
+      "散歩[さんぽ]する — berjalan-jalan"
+    ],
+    "rubric": [
+      "Sebutkan bermain gitar pada kalimat pertama dan berjalan-jalan di taman pada kalimat kedua.",
+      "Pakai verba bentuk kamus secara utuh di akhir masing-masing frasa kegiatan.",
+      "Sambungkan setiap frasa kegiatan dengan のが好[す]きです."
+    ],
+    "sample": "私[わたし]はギターを弾[ひ]くのが好[す]きです。\n公園[こうえん]で散歩[さんぽ]するのが好[す]きです。",
+    "translation": "Saya suka bermain gitar.\nSaya suka berjalan-jalan di taman.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Rina menyukai kegiatan menonton anime. Pilih kalimat yang menyebut kegiatan menonton itu secara eksplisit.",
+      "stem": "",
+      "options": [
+        "リナさんはアニメが好[す]きです。",
+        "リナさんはアニメを見[み]るのが好[す]きです。",
+        "リナさんは映画[えいが]を見[み]るのが好[す]きです。",
+        "リナさんはアニメを見[み]ます。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Kalimat ini gramatikal dan menyebut anime sebagai hal yang disukai. Dalam percakapan, ini bisa menyiratkan suka menonton anime. Soal meminta kegiatan menonton disebut langsung.",
+        "アニメを見[み]る menyebut tindakan menonton anime. の menjadikan seluruh tindakan itu kegiatan yang disukai Rina.",
+        "Susunannya benar dan kegiatannya disebut langsung. 映画[えいが]を見[み]る berarti “menonton film”, sementara informasi yang diminta adalah menonton anime.",
+        "Kalimat ini gramatikal dan menyebut kegiatan menonton. Kalimat itu bisa dipakai untuk menyatakan kebiasaan atau rencana sesuai konteks, sedangkan soal meminta ungkapan kesukaan."
+      ]
+    },
+    {
+      "prompt": "Ken menyampaikan kesukaannya. Pilih bagian utuh sebelum が yang menyebut kegiatan yang ia sukai.",
+      "stem": "ケンさんは公園[こうえん]で絵[え]を描[か]くのが好[す]きです。",
+      "options": [
+        "絵[え]を描[か]くの",
+        "描[か]くの",
+        "公園[こうえん]で絵[え]を",
+        "公園[こうえん]で絵[え]を描[か]くの"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Bagian ini menyebut kegiatan menggambar. Pada kalimat Ken, 公園[こうえん]で juga termasuk karena menyebut tempat kegiatan itu.",
+        "描[か]くの memuat verba dan の. Untuk mendapatkan frasa utuh pada kalimat ini, sertakan objek 絵[え]を dan tempat 公園[こうえん]で.",
+        "Potongan ini menyebut lokasi dan objek. Kegiatannya baru utuh setelah 描[か]く, dan の berada di ujungnya sebelum が.",
+        "Frasa ini mencakup tempat, objek, dan tindakan menggambar. の mengemas seluruh bagian itu sehingga bisa ditandai oleh が."
+      ]
+    },
+    {
+      "prompt": "Seorang anggota kelompok ingin mengatakan “Saya suka mengoleksi buku kumpulan foto.” Manakah perbaikan yang sesuai dengan maksudnya?",
+      "stem": "写真集[しゃしんしゅう]を集[あつ]めますのが好[す]きです。",
+      "options": [
+        "写真集[しゃしんしゅう]を集[あつ]めるのが好[す]きです。",
+        "写真集[しゃしんしゅう]を集[あつ]めるが好[す]きです。",
+        "写真集[しゃしんしゅう]が好[す]きです。",
+        "写真集[しゃしんしゅう]を集[あつ]めてのが好[す]きです。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "集[あつ]める adalah bentuk kamus. Objek 写真集[しゃしんしゅう]を tetap di dalam kegiatan, lalu の diikuti が好[す]きです.",
+        "集[あつ]める sudah berbentuk kamus. Frasa kegiatan ini masih perlu の sebelum が.",
+        "Kalimat ini gramatikal dan berarti “Saya suka buku kumpulan foto.” Untuk menyampaikan maksud penutur, pertahankan kegiatan mengoleksinya.",
+        "集[あつ]めて adalah bentuk て. Pada pola ini, gunakan 集[あつ]める sebelum の."
+      ]
+    },
+    {
+      "prompt": "Sora ingin mengatakan “Saya suka berolahraga di rumah.” Lengkapi kalimatnya. 家[いえ]で berarti “di rumah”, dan 運動[うんどう]する berarti “berolahraga”.",
+      "stem": "家[いえ]で＿＿＿が好[す]きです。",
+      "options": [
+        "運動[うんどう]しますの",
+        "運動[うんどう]するの",
+        "運動[うんどう]する",
+        "ゲームをするの"
+      ],
+      "answer": 1,
+      "feedback": [
+        "運動[うんどう]します adalah bentuk sopan. Sebelum の pada pola ini, verba yang dibutuhkan adalah bentuk kamus.",
+        "運動[うんどう]する tetap utuh sebelum の. 家[いえ]で memberi tempat kegiatan, sehingga yang disukai adalah berolahraga di rumah.",
+        "運動[うんどう]する sudah berbentuk kamus. Tambahkan の untuk merangkai seluruh kegiatan sebelum が.",
+        "ゲームをするの menyebut kegiatan bermain gim. Kalimatnya bisa dipakai untuk menyebut kesukaan bermain gim di rumah. Sora ingin menyebut berolahraga."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '歌[うた]います', to: '歌[うた]う → 歌[うた]うのが好[す]きです。', note: 'Ubah ke bentuk kamus, tambah の, lalu が好[す]きです.' }], rows: [
-    { base: '読[よ]みます', formed: '読[よ]むのが好[す]きです。', note: 'Bentuk kamusnya 読[よ]む.' },
-    { base: '食[た]べます', formed: '食[た]べるのが好[す]きです。', note: 'Bentuk kamusnya 食[た]べる.' },
-    { base: 'します', formed: 'するのが好[す]きです。', note: 'Bentuk kamusnya する.' },
-    { base: '来[き]ます', formed: '来[く]るのが好[す]きです。', note: 'Bentuk kamusnya 来[く]る.' }
-  ], note: 'Selalu bentuk kamus + の. Bentuk ます dan bentuk te tidak bisa dibungkus の di pola ini.' },
-  mistakes: [
-    { wrong: '歌[うた]いますが好[す]きです。', right: '歌[うた]うのが好[す]きです。', reason: 'が好[す]き tidak menempel pada bentuk ます — pakai bentuk kamus + の.' },
-    { wrong: '歌[うた]うが好[す]きです。', right: '歌[うた]うのが好[す]きです。', reason: 'Tanpa の, kata kerja tidak bisa menjadi hal yang disukai.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "絵[え]を描[か]く",
+        "to": "絵[え]を描[か]くの",
+        "note": "Tambahkan の setelah 描[か]く. Pertahankan bentuk kamusnya secara utuh."
+      },
+      {
+        "from": "絵[え]を描[か]くの",
+        "to": "絵[え]を描[か]くのが好[す]きです",
+        "note": "Letakkan が setelah seluruh kegiatan berakhiran の, lalu tambahkan 好[す]きです."
+      },
+      {
+        "from": "絵[え]を描[か]くのが好[す]きです",
+        "to": "ミカさんは絵[え]を描[か]くのが好[す]きです。",
+        "note": "Tambahkan ミカさんは untuk menyebut siapa yang suka menggambar."
+      }
+    ],
+    "rows": [
+      {
+        "base": "絵[え]を描[か]く",
+        "formed": "絵[え]を描[か]くのが好[す]きです",
+        "note": "Pertahankan bentuk kamus, tambahkan の pada akhir kegiatan, lalu tambahkan が好[す]きです."
+      },
+      {
+        "base": "ギターを弾[ひ]く",
+        "formed": "ギターを弾[ひ]くのが好[す]きです",
+        "note": "Pertahankan bentuk kamus, tambahkan の pada akhir kegiatan, lalu tambahkan が好[す]きです."
+      },
+      {
+        "base": "アニメを見[み]る",
+        "formed": "アニメを見[み]るのが好[す]きです",
+        "note": "Pertahankan bentuk kamus, tambahkan の pada akhir kegiatan, lalu tambahkan が好[す]きです."
+      },
+      {
+        "base": "写真集[しゃしんしゅう]を集[あつ]める",
+        "formed": "写真集[しゃしんしゅう]を集[あつ]めるのが好[す]きです",
+        "note": "Pertahankan bentuk kamus, tambahkan の pada akhir kegiatan, lalu tambahkan が好[す]きです."
+      },
+      {
+        "base": "散歩[さんぽ]する",
+        "formed": "散歩[さんぽ]するのが好[す]きです",
+        "note": "Pertahankan bentuk kamus, tambahkan の pada akhir kegiatan, lalu tambahkan が好[す]きです."
+      },
+      {
+        "base": "この公園[こうえん]に来[く]る",
+        "formed": "この公園[こうえん]に来[く]るのが好[す]きです",
+        "note": "Pertahankan bentuk kamus, tambahkan の pada akhir kegiatan, lalu tambahkan が好[す]きです."
+      }
+    ],
+    "note": "Jika frasa yang kamu punya berakhir dengan bentuk ます, kembalikan dulu verbanya ke bentuk kamus. Misalnya, 絵[え]を描[か]きます menjadi 絵[え]を描[か]く sebelum ditambah の. Bentuk kamus tetap utuh, baik yang berakhir dengan く maupun yang berakhir dengan る. Jika ragu, tinjau kembali pelajaran bentuk kamus."
+  },
+  "mistakes": [
+    {
+      "wrong": "読[よ]みますのが好[す]きです",
+      "right": "読[よ]むのが好[す]きです",
+      "reason": "Bentuk 読[よ]みます keliru sebelum の pada pola ini. Pakai bentuk kamus 読[よ]む. Kesopanan kalimat ditandai oleh です pada bagian akhir."
+    },
+    {
+      "wrong": "漫画[まんが]を読[よ]むが好[す]きです",
+      "right": "漫画[まんが]を読[よ]むのが好[す]きです",
+      "reason": "Tambahkan の setelah 読[よ]む agar seluruh kegiatan bisa diikuti が. Pertahankan 漫画[まんが]を sebagai objek di dalam kegiatan membaca."
+    }
   ]
 };

@@ -1,3 +1,453 @@
 export default {
- id:'G067',heading:'Sifat な memakai kopula lampau',definition:'Dasar sifat な diikuti でした untuk keadaan lampau positif.',indonesianContrast:'Bunyi terakhir tidak cukup menentukan kelompok. きれい berakhir bunyi い, tetapi memakai でした seperti sifat な lainnya.',meaning:'静[しず]かです menjadi 静[しず]かでした untuk menggambarkan tempat yang tenang pada waktu lalu. Dasar 静[しず]か tidak diubah menjadi かった. な tidak diletakkan tepat sebelum でした.\n\nきれい dan 嫌[きら]い adalah contoh sifat な yang tidak ditentukan hanya oleh bunyi い. Gunakan kelompok katanya. Laporan kota dahulu tenang tidak otomatis mengatakan kota sekarang bising; keadaan sekarang perlu informasi tersendiri.',visual:{kind:'formation',caption:'Dasar sifat な tetap ketika kopula berubah.',items:[{label:'Nonlampau',form:'便利[べんり]です',description:'Praktis pada keadaan yang dibahas sekarang.'},{label:'Lampau',form:'便利[べんり]でした',description:'Praktis pada pengalaman lalu.'}]},decisions:{steps:['Pastikan sifat termasuk kelompok な, termasuk きれい.','Ambil dasar sifat tanpa な penghubung nomina.','Ganti です dengan でした untuk laporan lampau.'],borderline:{situation:'Hotel yang dulu Anda kunjungi bersih; tidak ada kabar kondisi sekarang.',choice:'ホテルはきれいでした。',reason:'Bentuk lampau melaporkan kunjungan itu. Jangan menyimpulkan hotel sekarang kotor hanya dari でした.'}},comparison:{title:'Dua kelompok sifat, dua jalur lampau',leftLabel:'静[しず]かでした',rightLabel:'寒[さむ]かったです',rows:[{aspect:'Kelompok',left:'Sifat な.',right:'Sifat い.'},{aspect:'Yang berubah',left:'です menjadi でした.',right:'い terakhir menjadi かった, lalu です.'}]},examples:[{kind:'sentence',context:'Anda mengenang keadaan kedai pada kunjungan kemarin.',ja:'店[みせ]は静[しず]かでした。',translation:'Kedainya tenang waktu itu.',note:'静[しず]か adalah dasar sifat な.'},{kind:'dialogue',context:'Teman menanyakan waktu luang kemarin.',ja:'A: 昨日[きのう]は暇[ひま]でしたか。\nB: はい、暇[ひま]でした。',translation:'A: Kemarin senggang?\nB: Ya, kemarin senggang.',note:'暇[ひま] langsung diikuti kopula lampau.'},{kind:'reading',context:'Anda membandingkan akses stasiun dahulu dengan sekarang.',ja:'昔[むかし]、この駅[えき]は不便[ふべん]でした。今[いま]は便利[べんり]です。',translation:'Dulu stasiun ini kurang praktis. Sekarang praktis.',note:'Perubahan kondisi disebut eksplisit pada kalimat kedua.'}],production:{prompt:'Laporkan bahwa hotel kunjungan lalu bersih.',given:['ホテル — hotel','きれい — bersih'],rubric:['Saya memperlakukan きれい sebagai sifat な.','Predikat lampau ialah きれいでした.'],sample:'ホテルはきれいでした。',translation:'Hotelnya bersih waktu itu.',note:'Tidak ada な di antara dasar sifat dan でした.'},questions:[{prompt:'Kota pada tahun lalu tenang. Pilih akhir predikatnya.',stem:'去年[きょねん]、町[まち]は静[しず]か＿＿。',options:['かったです','なでした','ます','でした'],answer:3,feedback:['かったです bukan jalur perubahan sifat な.','な tidak diletakkan sebelum でした.','ます adalah akhiran verba, bukan sifat ini.','Dasar 静[しず]か langsung diikuti でした.']},{prompt:'Apa yang tidak otomatis diketahui dari laporan kunjungan ini?',stem:'ホテルはきれいでした。',options:['Apakah hotel sekarang masih bersih.','Hotel bersih pada kunjungan yang dibahas.','Laporan memakai gaya sopan.','きれい dipakai sebagai sifat な.'],answer:0,feedback:['Bentuk lampau saja tidak menetapkan keadaan sekarang.','Itulah keadaan lampau yang dinyatakan.','でした adalah kopula sopan.','Pola きれいでした sesuai sifat な.']},{prompt:'Perbaiki lampau sifat な.',stem:'公園[こうえん]は静[しず]かなでした。',options:['公園[こうえん]は静[しず]かかったです。','公園[こうえん]は静[しず]かでした。','公園[こうえん]は静[しず]かます。','公園[こうえん]は静[しず]かなです。'],answer:1,feedback:['Jangan menambahkan かった pada dasar sifat な.','Hapus な penghubung sebelum kopula でした.','ます tidak langsung mengikuti dasar sifat ini.','な tidak dibutuhkan sebelum です dan bentuk ini bukan lampau.']},{prompt:'Pilih bentuk lampau positif きれい.',stem:'',options:['きれかったです','きれいかったです','きれいでした','きれいなでした'],answer:2,feedback:['きれい bukan sifat い yang kehilangan い akhir.','かった tidak ditambahkan pada きれい.','きれい adalah sifat な sehingga memakai でした.','な tidak hadir tepat sebelum kopula lampau.']}]
+  "id": "G067",
+  "heading": "Gambarkan suasana yang kamu alami.",
+  "definition": "Hari ini temanmu bertanya tentang kunjunganmu ke perpustakaan kemarin. Saat kamu di sana, hampir tidak ada suara. Kamu menceritakan suasana yang kamu alami.",
+  "meaningPage": {
+    "layout": "adjectives",
+    "example": {
+      "ja": "昨日[きのう]の図書館[としょかん]は静[しず]かでした。",
+      "translation": "Kemarin, suasana perpustakaannya tenang."
+    }
+  },
+  "adjectivePages": {
+    "formation": {
+      "heading": "Ganti です dengan でした.",
+      "pattern": "N は + kata sifat な (bentuk dasar) + でした",
+      "rows": [
+        {
+          "use": "静[しず]かです",
+          "ja": "静[しず]かでした",
+          "translation": "tenang (suasana perpustakaan)"
+        },
+        {
+          "use": "にぎやかです",
+          "ja": "にぎやかでした",
+          "translation": "ramai dan hidup (suasana taman)"
+        },
+        {
+          "use": "便利[べんり]です",
+          "ja": "便利[べんり]でした",
+          "translation": "praktis (akses dari penginapan)"
+        },
+        {
+          "use": "きれいです",
+          "ja": "きれいでした",
+          "translation": "bersih (misalnya kamar hotel yang baru dibersihkan)"
+        }
+      ],
+      "note": "Perbaiki 静[しず]かなでした menjadi 静[しず]かでした. な dalam “kata sifat な” adalah nama kelompoknya. Pada predikat lampau sopan, でした langsung mengikuti bentuk dasar 静[しず]か.",
+      "explanation": "静[しず]かです → 静[しず]かでした. Pertahankan 静[しず]か dan ganti です dengan でした. Penutup でした membawa makna lampau dan menjaga ragam sopan.\n\nきれい juga termasuk kelompok な. い adalah bagian dari kata きれい, sehingga tetap ada pada きれいでした."
+    },
+    "examples": {
+      "heading": "Perhatikan kapan sifat itu diamati.",
+      "sentence": {
+        "label": "Menceritakan pemandangan langit",
+        "ja": "昨日[きのう]の夕方[ゆうがた]の空[そら]はきれいでした。",
+        "translation": "Langit kemarin sore indah."
+      },
+      "dialogue": {
+        "label": "Menilai lokasi hotel",
+        "turns": [
+          {
+            "ja": "A: 旅行[りょこう]のホテルはどうでしたか。",
+            "translation": "Bagaimana hotel tempat kamu menginap saat perjalanan itu?"
+          },
+          {
+            "ja": "B: 便利[べんり]でした。駅[えき]の近[ちか]くでした。",
+            "translation": "Lokasinya praktis. Hotelnya dekat stasiun."
+          }
+        ],
+        "note": "便利[べんり]でした menilai kemudahan akses saat menginap. B lalu menyebut lokasi hotel yang dekat stasiun sebagai alasannya."
+      },
+      "reading": {
+        "label": "Menggambarkan suasana pasar",
+        "ja": "日曜日[にちようび]に市場[いちば]に行[い]きました。市場[いちば]はにぎやかでした。",
+        "translation": "Hari Minggu saya pergi ke pasar. Suasana pasarnya ramai dan hidup."
+      }
+    },
+    "usage": {
+      "heading": "Pilih bentuk berdasarkan waktu dan kelompok katanya.",
+      "steps": [
+        "Cari petunjuk waktu dalam pertanyaan atau percakapan. Gunakan bentuk lampau jika kamu sedang menggambarkan keadaan yang dialami pada waktu yang sudah lewat.",
+        "Periksa kelompok kata sifatnya. Untuk kata sifat な seperti 静[しず]か, gunakan bentuk dasarnya lalu tambahkan でした.",
+        "Jika tempat dan waktunya sudah jelas, kamu bisa langsung menyebut sifatnya. Jawaban pendek tetap sopan dengan でした."
+      ],
+      "borderlineTitle": "Suasana toko saat berkunjung",
+      "borderline": "Kemarin kamu mampir ke sebuah toko dan melihat banyak orang berbelanja. Temanmu bertanya tentang suasana toko saat kamu datang. にぎやかでした。 Jawaban ini berarti “Suasananya ramai dan hidup.” でした mengaitkan deskripsi itu dengan kunjungan kemarin. Hari ini toko itu mungkin masih ramai atau sudah lebih sepi."
+    },
+    "comparison": {
+      "heading": "Suasana tempat yang sama pada dua waktu.",
+      "leftLabel": "Nonlampau sopan",
+      "rightLabel": "Lampau sopan",
+      "rows": [
+        {
+          "aspect": "Kalimat",
+          "left": "今日[きょう]の公園[こうえん]はにぎやかです。",
+          "right": "昨日[きのう]の公園[こうえん]はにぎやかでした。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Hari ini suasana tamannya ramai dan hidup.",
+          "right": "Kemarin suasana tamannya ramai dan hidup."
+        },
+        {
+          "aspect": "Kata sifat",
+          "left": "にぎやか",
+          "right": "にぎやか"
+        },
+        {
+          "aspect": "Penutup sopan",
+          "left": "です (nonlampau)",
+          "right": "でした (lampau)"
+        }
+      ],
+      "note": "Kedua kalimat memakai にぎやか untuk menggambarkan suasana yang ramai. Dalam contoh pertama, 今日[きょう] memberi konteks hari ini dan predikatnya memakai です. Dalam contoh kedua, でした menandai bentuk lampau yang sesuai dengan 昨日[きのう].",
+      "mistakesHeading": "Periksa kelompok kata sifatnya.",
+      "mistakes": [
+        {
+          "label": "Menyisipkan な sebelum でした",
+          "kind": "form",
+          "wrong": "去年[きょねん]、この町[まち]は静[しず]かなでした。",
+          "right": "去年[きょねん]、この町[まち]は静[しず]かでした。",
+          "reason": "な tidak pernah dipakai di depan でした. Pasangkan bentuk dasar 静[しず]か langsung dengan でした untuk menyatakan keadaan lampau."
+        },
+        {
+          "label": "Memakai かったです pada kata sifat な",
+          "kind": "form",
+          "wrong": "昨日[きのう]のパーティーはにぎやかかったです。",
+          "right": "昨日[きのう]のパーティーはにぎやかでした。",
+          "reason": "Akhiran かったです khusus untuk kata sifat い. Untuk kata sifat な seperti にぎやか, gunakan でした sebagai penanda lampau sopan."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cocokkan bentuk dengan keadaan yang diceritakan.",
+      "intro": "Baca situasinya dan pilih satu jawaban untuk setiap soal."
+    },
+    "summary": {
+      "heading": "Ingat penutup lampau sopan.",
+      "points": [
+        "Untuk mendeskripsikan keadaan lampau dengan sopan, ganti です dengan でした setelah kata sifat な.",
+        "Pertahankan bentuk dasar kata sifat, termasuk い pada きれい.",
+        "Jangan menambahkan な di depan でした atau memakai akhiran かったです yang hanya berlaku bagi kata sifat い."
+      ],
+      "production": {
+        "heading": "Ceritakan lokasi penginapanmu.",
+        "prompt": "Akhir pekan lalu kamu menginap dekat stasiun, sehingga mudah bepergian. Seseorang bertanya tentang lokasi penginapanmu. Jawab dengan satu kalimat Jepang dalam ragam sopan."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "昨日[きのう]の図書館[としょかん]は静[しず]かでした。",
+          "translation": "Kemarin, suasana perpustakaannya tenang."
+        },
+        "explanation": "静[しず]か menggambarkan suasana hampir tanpa suara ketika penutur belajar di perpustakaan kemarin. Akhiran でした menggantikan です untuk menunjukkan bahwa keadaan tersebut terjadi di waktu lampau dengan nada sopan.",
+        "conclusion": "Penutur memakai bentuk lampau karena menceritakan suasana yang dialaminya kemarin.",
+        "note": {
+          "heading": "Pengamatan selama kunjungan.",
+          "body": "Komentar ini menggambarkan kondisi yang penutur alami saat berkunjung. Untuk mengetahui keadaan perpustakaan hari ini, pendengar perlu informasi baru."
+        },
+        "contrast": {
+          "heading": "Cara menandai waktu",
+          "body": "Dalam bahasa Indonesia, “kemarin” memberi petunjuk waktu dan kata “tenang” tetap sama. Pada pola bahasa Jepang ini, でした juga menandai bahwa keadaan itu terjadi pada waktu lampau."
+        }
+      },
+      "formation": {
+        "intro": "N berarti nomina atau frasa nomina. 昨日[きのう]の図書館[としょかん] adalah frasa nomina, dan は menandai topiknya. Kata sifat sesudahnya menjelaskan keadaan perpustakaan.",
+        "parts": [
+          {
+            "form": "N は",
+            "label": "Topik"
+          },
+          {
+            "form": "Kata sifat な (bentuk dasar)",
+            "label": "Kata sifat な"
+          },
+          {
+            "form": "でした",
+            "label": "Penutup lampau sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "昨日[きのう]の図書館[としょかん]は",
+            "静[しず]か",
+            "でした。"
+          ],
+          "translation": "Kemarin, suasana perpustakaannya tenang."
+        },
+        "rowsHeading": "Bentuk nonlampau dan lampau sopan",
+        "headers": {
+          "type": "Nonlampau sopan",
+          "example": "Lampau sopan",
+          "translation": "Arti dalam konteks"
+        },
+        "questionHeading": "Jawab pertanyaan tentang kunjungan.",
+        "questionContext": "A tahu B mengunjungi taman kemarin. Saat B datang, banyak orang sedang bermain dan mengobrol di sana.",
+        "turns": [
+          {
+            "label": "A",
+            "ja": "公園[こうえん]はどうでしたか。",
+            "translation": "Bagaimana suasana tamannya?"
+          },
+          {
+            "label": "B",
+            "ja": "にぎやかでした。",
+            "translation": "Suasananya ramai dan hidup."
+          }
+        ],
+        "answerNote": "どうでしたか meminta kesan tentang kunjungan yang sudah selesai. A menyebut taman, dan percakapan sudah menetapkan bahwa kunjungannya kemarin. B cukup menyampaikan suasananya.",
+        "noteHeading": "Letakkan でした setelah bentuk dasar."
+      },
+      "examples": {
+        "intro": "Perhatikan keadaan atau kesan yang ingin disampaikan penutur.",
+        "sentenceContext": "Kemarin sore kamu melihat warna jingga di langit. Hari ini, kamu menceritakan pemandangan itu kepada seorang teman.",
+        "sentenceNote": "Di sini きれい berarti “indah” karena yang dinilai adalah tampilan langit. でした mengaitkan kesan itu dengan kemarin sore.",
+        "dialogueContext": "A bertanya tentang hotel yang dipakai B saat perjalanan minggu lalu. B menilai lokasinya dari kemudahan bepergian dengan kereta.",
+        "readingContext": "Kamu menulis catatan akhir pekan tentang kunjungan ke pasar. Saat itu banyak orang berbelanja dan mengobrol.",
+        "readingNote": "行[い]きました menyebut kegiatan yang dilakukan. にぎやかでした menggambarkan suasana pasar saat kunjungan itu."
+      },
+      "usage": {
+        "intro": "Mulai dari waktu yang sedang diceritakan, lalu tentukan bentuknya.",
+        "titles": [
+          "Temukan waktunya.",
+          "Kenali kelompok katanya.",
+          "Jawab seperlunya."
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Suasana pasar kemarin",
+            "ja": "日曜日[にちようび]の市場[いちば]はとてもにぎやかでした。",
+            "translation": "Pasar hari Minggu kemarin sangat ramai."
+          },
+          {
+            "label": "Pengalaman menginap",
+            "ja": "あのホテルは駅[えき]から近[ちか]くて便利[べんり]でした。",
+            "translation": "Hotel itu dekat dari stasiun dan praktis."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Perhatikan kata yang mendahului penutup kalimat.",
+        "context": "Seorang teman membandingkan suasana taman yang sama hari ini dan kemarin.",
+        "closingHeading": "Bentuk lampau pada dua kelompok kata sifat",
+        "closing": "きれい tetap utuh dan langsung diikuti でした. Pada kata sifat い reguler seperti 楽[たの]しい, かった menggantikan い terakhir, lalu diikuti です. Misalnya, setelah berjalan-jalan di taman, kamu bisa memakai kedua bentuk lampau sopan ini untuk menggambarkan pemandangan dan menyampaikan kesanmu.",
+        "closingExamples": [
+          {
+            "ja": "公園[こうえん]はきれいでした。",
+            "translation": "Tamannya indah."
+          },
+          {
+            "ja": "散歩[さんぽ]は楽[たの]しかったです。",
+            "translation": "Jalan-jalannya menyenangkan."
+          }
+        ]
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G067-Q4",
+            "heading": "Ceritakan suasana di acara sekolah."
+          },
+          {
+            "questionId": "G067-Q5",
+            "heading": "Tentukan waktu yang digambarkan."
+          },
+          {
+            "questionId": "G067-Q6",
+            "heading": "Perbaiki komentar tentang ruang rapat."
+          },
+          {
+            "questionId": "G067-Q7",
+            "heading": "Ceritakan kondisi kamar hotel."
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "便利[べんり]",
+            "translation": "praktis atau memudahkan (akses)"
+          }
+        ],
+        "rubric": [
+          "Jawaban menyatakan bahwa lokasi penginapan memudahkan perjalanan.",
+          "便利[べんり] dipakai dalam bentuk dasar.",
+          "でした langsung mengikuti kata sifat dan menandai ragam sopan lampau."
+        ],
+        "writingHint": "Tulis satu kalimat tentang kemudahan bepergian dari penginapan itu."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “kemarin” memberi petunjuk waktu dan kata “tenang” tetap sama. Pada pola bahasa Jepang ini, でした juga menandai bahwa keadaan itu terjadi pada waktu lampau.",
+  "meaning": "昨日[きのう]の図書館[としょかん]は静[しず]かでした。 menggambarkan suasana perpustakaan saat penutur mengunjunginya kemarin. 静[しず]か menjelaskan bahwa hampir tidak ada suara ketika ia berada di sana.\n\nPenutup でした menyampaikan pengamatan itu dalam ragam sopan dan menempatkannya pada waktu lampau. Komentar tersebut menjadi gambaran suasana saat kunjungan itu.",
+  "visual": {
+    "kind": "anatomy",
+    "caption": "Tiga bagian dalam deskripsi suasana perpustakaan.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "昨日[きのう]の図書館[としょかん]は",
+        "description": "Menunjukkan perpustakaan yang dikunjungi kemarin sebagai topik."
+      },
+      {
+        "label": "Kata sifat な",
+        "form": "静[しず]か",
+        "description": "Menggambarkan suasana tenang."
+      },
+      {
+        "label": "Penutup lampau sopan",
+        "form": "でした。",
+        "description": "Menempatkan keadaan pada waktu lampau dalam ragam sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Cari petunjuk waktu dalam pertanyaan atau percakapan. Gunakan bentuk lampau jika kamu sedang menggambarkan keadaan yang dialami pada waktu yang sudah lewat.",
+      "Periksa kelompok kata sifatnya. Untuk kata sifat な seperti 静[しず]か, gunakan bentuk dasarnya lalu tambahkan でした.",
+      "Jika tempat dan waktunya sudah jelas, kamu bisa langsung menyebut sifatnya. Jawaban pendek tetap sopan dengan でした."
+    ],
+    "borderline": {
+      "situation": "Kemarin kamu mampir ke sebuah toko dan melihat banyak orang berbelanja. Temanmu bertanya tentang suasana toko saat kamu datang.",
+      "choice": "にぎやかでした。",
+      "reason": "Jawaban ini berarti “Suasananya ramai dan hidup.” でした mengaitkan deskripsi itu dengan kunjungan kemarin. Hari ini toko itu mungkin masih ramai atau sudah lebih sepi."
+    }
+  },
+  "comparison": {
+    "title": "Suasana tempat yang sama pada dua waktu.",
+    "leftLabel": "Nonlampau sopan",
+    "rightLabel": "Lampau sopan",
+    "rows": [
+      {
+        "aspect": "Kalimat",
+        "left": "今日[きょう]の公園[こうえん]はにぎやかです。",
+        "right": "昨日[きのう]の公園[こうえん]はにぎやかでした。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Hari ini suasana tamannya ramai dan hidup.",
+        "right": "Kemarin suasana tamannya ramai dan hidup."
+      },
+      {
+        "aspect": "Kata sifat",
+        "left": "にぎやか",
+        "right": "にぎやか"
+      },
+      {
+        "aspect": "Penutup sopan",
+        "left": "です (nonlampau)",
+        "right": "でした (lampau)"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kemarin sore kamu melihat warna jingga di langit. Hari ini, kamu menceritakan pemandangan itu kepada seorang teman.",
+      "ja": "昨日[きのう]の夕方[ゆうがた]の空[そら]はきれいでした。",
+      "translation": "Langit kemarin sore indah.",
+      "note": "Di sini きれい berarti “indah” karena yang dinilai adalah tampilan langit. でした mengaitkan kesan itu dengan kemarin sore."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A bertanya tentang hotel yang dipakai B saat perjalanan minggu lalu. B menilai lokasinya dari kemudahan bepergian dengan kereta.",
+      "ja": "A: 旅行[りょこう]のホテルはどうでしたか。\nB: 便利[べんり]でした。駅[えき]の近[ちか]くでした。",
+      "translation": "A: Bagaimana hotel tempat kamu menginap saat perjalanan itu?\nB: Lokasinya praktis. Hotelnya dekat stasiun.",
+      "note": "便利[べんり]でした menilai kemudahan akses saat menginap. B lalu menyebut lokasi hotel yang dekat stasiun sebagai alasannya."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu menulis catatan akhir pekan tentang kunjungan ke pasar. Saat itu banyak orang berbelanja dan mengobrol.",
+      "ja": "日曜日[にちようび]に市場[いちば]に行[い]きました。市場[いちば]はにぎやかでした。",
+      "translation": "Hari Minggu saya pergi ke pasar. Suasana pasarnya ramai dan hidup.",
+      "note": "行[い]きました menyebut kegiatan yang dilakukan. にぎやかでした menggambarkan suasana pasar saat kunjungan itu."
+    }
+  ],
+  "production": {
+    "prompt": "Akhir pekan lalu kamu menginap dekat stasiun, sehingga mudah bepergian. Seseorang bertanya tentang lokasi penginapanmu. Jawab dengan satu kalimat Jepang dalam ragam sopan.",
+    "given": [
+      "便利[べんり] — praktis atau memudahkan (akses)"
+    ],
+    "rubric": [
+      "Jawaban menyatakan bahwa lokasi penginapan memudahkan perjalanan.",
+      "便利[べんり] dipakai dalam bentuk dasar.",
+      "でした langsung mengikuti kata sifat dan menandai ragam sopan lampau."
+    ],
+    "sample": "ホテルは便利[べんり]でした。",
+    "translation": "Lokasi hotelnya praktis.",
+    "note": "Konteks kedekatan dengan stasiun menentukan arti 便利[べんり]. Topik dan waktu boleh tersirat jika pertanyaan tentang penginapan akhir pekan lalu sudah jelas."
+  },
+  "questions": [
+    {
+      "prompt": "Kemarin kamu datang ke acara sekolah. Aula dipenuhi orang yang mengobrol dan tertawa. Pilih kalimat sopan yang menggambarkan suasana aula yang ramai dan hidup saat acara itu.",
+      "stem": "",
+      "options": [
+        "昨日[きのう]、ホールはにぎやかです。",
+        "昨日[きのう]、ホールは静[しず]かでした。",
+        "昨日[きのう]、ホールはにぎやかでした。",
+        "昨日[きのう]、ホールはにぎやかかったです。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "にぎやかです menyatakan suasana yang ramai dalam bentuk sopan nonlampau. Soal meminta deskripsi keadaan yang diamati kemarin.",
+        "静[しず]かでした memakai bentuk lampau sopan, tetapi menggambarkan suasana tenang. Aula saat itu ramai dan penuh aktivitas.",
+        "にぎやかでした menggambarkan suasana ramai dan hidup. でした menunjukkan bahwa keadaan itu berlaku saat acara kemarin.",
+        "にぎやか termasuk kata sifat な. Bentuk dasarnya langsung diikuti でした pada predikat lampau sopan."
+      ]
+    },
+    {
+      "prompt": "Temanmu menceritakan suasana kafe saat ia berkunjung kemarin. Kamu belum mendengar kabar tentang kafe itu hari ini. Apa yang dapat disimpulkan dari komentarnya?",
+      "stem": "昨日[きのう]のカフェは静[しず]かでした。",
+      "options": [
+        "Kafe itu tenang saat kunjungan kemarin. Suasana hari ini belum diketahui.",
+        "Kafe itu pasti tenang lagi hari ini.",
+        "Kafe itu pasti ramai hari ini.",
+        "Kafe itu selalu tenang setiap hari."
+      ],
+      "answer": 0,
+      "feedback": [
+        "昨日[きのう] dan でした mengaitkan ketenangan itu dengan kemarin. Komentar tersebut hanya memberi informasi tentang suasana saat kunjungan itu.",
+        "Ketenangan kemarin bisa berlanjut hari ini, tetapi komentar itu hanya menggambarkan suasana kemarin.",
+        "Suasananya bisa berubah, tetapi でした sendiri tidak memberi petunjuk bahwa hari ini kafenya ramai.",
+        "Kalimat menggambarkan satu kesempatan tertentu. Untuk menyimpulkan keadaan setiap hari, kamu perlu informasi tentang hari-hari lain."
+      ]
+    },
+    {
+      "prompt": "Seorang pegawai ingin mengatakan dengan sopan bahwa ruang rapat kemarin tenang. Pilih perbaikan yang mempertahankan topik, sifat 静[しず]か, dan waktu lampau.",
+      "stem": "昨日[きのう]、会議室[かいぎしつ]は静[しず]かなでした。",
+      "options": [
+        "昨日[きのう]、会議室[かいぎしつ]は静[しず]かです。",
+        "昨日[きのう]、会議室[かいぎしつ]は静[しず]かでした。",
+        "昨日[きのう]、会議室[かいぎしつ]は静[しず]かかったです。",
+        "昨日[きのう]、会議室[かいぎしつ]はにぎやかでした。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "静[しず]かです memakai kata sifat yang tepat dalam ragam sopan nonlampau. Soal meminta bentuk lampau.",
+        "Bentuk dasar 静[しず]か langsung diikuti でした. Susunan ini mempertahankan suasana tenang, waktu lampau, dan ragam sopan.",
+        "かったです dipakai pada pola lampau kata sifat い. 静[しず]か termasuk kata sifat な dan langsung diikuti でした.",
+        "にぎやかでした berbentuk lampau sopan dan berarti suasananya ramai. Sifat yang ingin disampaikan adalah “tenang”."
+      ]
+    },
+    {
+      "prompt": "Minggu lalu kamu menginap di hotel. Saat kamu masuk, lantai dan kamar mandinya baru dibersihkan. Lengkapi pernyataan sopan bahwa kamarnya bersih saat itu.",
+      "stem": "ホテルの部屋[へや]は＿＿。",
+      "options": [
+        "きれいです",
+        "きれかったです",
+        "きれいなでした",
+        "きれいでした"
+      ],
+      "answer": 3,
+      "feedback": [
+        "きれいです menyatakan bahwa kamarnya bersih dalam bentuk sopan nonlampau. Soal meminta penilaian tentang kondisi minggu lalu.",
+        "きれい termasuk kelompok な. Pertahankan い sebagai bagian dari kata きれい, lalu gunakan でした.",
+        "Bentuk dasar きれい langsung diikuti でした dalam predikat lampau sopan.",
+        "きれいでした memakai bentuk lampau sopan yang tepat. Lantai dan kamar mandi yang baru dibersihkan memberi konteks arti “bersih”."
+      ]
+    }
+  ]
 };

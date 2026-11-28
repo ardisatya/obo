@@ -1,10 +1,12 @@
 // Offline extraction only. Source SVGs and their attribution/license ship unchanged.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {readInventory} from './read-learn-inventory.mjs';
 const source=JSON.parse(fs.readFileSync('resources/kanjivg/source.json','utf8'));
 const inventory=JSON.parse(fs.readFileSync('resources/learn/n5.json','utf8'));
+const n4=await readInventory('resources/syllabus/JLPT_N4_Canonical_Content_Inventory_N5_Format.xlsx','N4');
 const characters={};
-for(const item of inventory.kanji){
+for(const item of [...inventory.kanji,...n4.kanji]){
  const file=`kanji/${item.character.codePointAt(0).toString(16).padStart(5,'0')}.svg`;
  const svg=fs.readFileSync(`resources/kanjivg/${file}`,'utf8');
  if(crypto.createHash('sha256').update(svg).digest('hex')!==source.sha256[file])throw Error('KanjiVG source checksum mismatch: '+file);

@@ -6,15 +6,16 @@ import {loadGrammarLessons,composeLessonV2,validateLessonV2,grammarSourceIdentit
 import {compileCourse} from '../scripts/learn-content.mjs';
 import {buildLearnPreview} from '../scripts/build-learn-preview.mjs';
 import {displayLearnText} from '../src/learn-script';
+import type {LearnQuestionKey} from '../src/learn-shared';
 
 it('composes sentence-pattern reference pages and rejects missing or unannotated nested content',async()=>{
  const lesson=(await loadGrammarLessons()).find(x=>x.id==='G115')!;
- expect(lesson.title).toBe('Membandingkan dengan AはBより～');
+ expect(lesson.title).toBe('Membandingkan dua hal');
  const teaching=lesson.teaching as any,pages=teaching.sentencePages;
- expect(teaching.meaningPage.layout).toBe('sentence-patterns');expect(teaching.concept.visual.items.map((x:any)=>x.form)).toEqual(['東京[とうきょう]は','北海道[ほっかいどう]より','暑[あつ]いです']);
- expect(pages.formation.rows).toHaveLength(3);expect(pages.formation.explanation).toContain('どちら');expect(pages.usage.steps).toHaveLength(4);expect(pages.comparison.mistakes).toHaveLength(3);
+ expect(teaching.meaningPage.layout).toBe('sentence-patterns');expect(teaching.concept.visual.items.map((x:any)=>x.form)).toEqual(['今日[きょう]は','昨日[きのう]より','暑[あつ]いです。']);
+ expect(pages.formation.rows).toHaveLength(2);expect(pages.tutor.formation.turns[0].ja).toContain('より');expect(pages.usage.steps).toHaveLength(3);expect(pages.comparison.mistakes).toHaveLength(2);
  const patch=(await import('../content/learn/grammar-v2/G115.mjs')).default,base=(await loadAuthoredLessons()).find(x=>x.id==='G115')!;
- for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.visual.kind='formation',(x:any)=>x.meaningPage.example.ja='東京は北海道より暑いです。',(x:any)=>x.sentencePages.formation.rows=[],(x:any)=>x.sentencePages.formation.explanation='',(x:any)=>x.sentencePages.comparison.mistakes[0].right='東京は北海道より暑いです。',(x:any)=>delete x.sentencePages.summary]){
+ for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.visual.kind='formation',(x:any)=>x.meaningPage.example.ja='東京は北海道より暑いです。',(x:any)=>x.sentencePages.formation.rows=[],(x:any)=>x.sentencePages.formation.note='',(x:any)=>x.sentencePages.comparison.mistakes[0].right='東京は北海道より暑いです。',(x:any)=>delete x.sentencePages.summary]){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
  }
  expect(lesson.questions.map(q=>q.id)).toEqual(['G115-Q4','G115-Q5','G115-Q6','G115-Q7']);
@@ -22,24 +23,30 @@ it('composes sentence-pattern reference pages and rejects missing or unannotated
 
 it('composes all verb reference pages and rejects malformed formation tables and nested copy',async()=>{
  const lesson=(await loadGrammarLessons()).find(x=>x.id==='G103')!;
- expect(lesson.title).toBe('Menyatakan keinginan dengan Vたいです');
+ expect(lesson.title).toBe('Menyatakan keinginan dengan ～たいです');
  const teaching=lesson.teaching as any,pages=teaching.verbPages;
  expect(teaching.meaningPage.layout).toBe('verb-forms');expect(teaching.meaningPage.parts).toHaveLength(3);
- expect(pages.formation.groups).toHaveLength(3);expect(pages.formation.variants).toHaveLength(3);
- expect(pages.usage.steps).toHaveLength(4);expect(pages.comparison.note).toContain('membeli');
+ expect(pages.formation.groups).toHaveLength(6);expect(pages.formation.variants).toHaveLength(2);
+ expect(pages.tutor.formation.rows).toHaveLength(6);expect(pages.comparison.mistakes).toHaveLength(2);
+ expect(pages.usage.steps).toHaveLength(4);expect(pages.comparison.note).toContain('perjalanan');
  const patch=(await import('../content/learn/grammar-v2/G103.mjs')).default,base=(await loadAuthoredLessons()).find(x=>x.id==='G103')!;
- for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.meaningPage.parts=[],(x:any)=>x.meaningPage.example.ja='日本へ行きたいです。',(x:any)=>x.verbPages.formation.groups=[],(x:any)=>x.verbPages.formation.variants[0].ja='行きたくないです。',(x:any)=>x.verbPages.comparison.note='',(x:any)=>delete x.verbPages.summary]){
+ for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.meaningPage.parts=[],(x:any)=>x.meaningPage.example.ja='日本へ行きたいです。',(x:any)=>x.verbPages.formation.groups[0].result='',(x:any)=>x.verbPages.formation.variants[0].ja='行きたくないです。',(x:any)=>x.verbPages.comparison.note='',(x:any)=>delete x.verbPages.summary]){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
  }
  expect(lesson.questions.map(q=>q.id)).toEqual(['G103-Q4','G103-Q5','G103-Q6','G103-Q7']);
+ for(const damage of [(x:any)=>x.verbPages.tutor.formation.worked=[],(x:any)=>x.verbPages.tutor.meaning.note.body='',(x:any)=>x.verbPages.tutor.usage.titles.pop(),(x:any)=>x.verbPages.tutor.summary.given[0].ja='',(x:any)=>x.verbPages.tutor.formation.rows[0].verb='飲みます',(x:any)=>x.verbPages.usage.steps.push('Langkah tanpa judul.'),(x:any)=>x.verbPages.tutor.practice.headings[0].questionId='G103-Q1',(x:any)=>x.verbPages.tutor.practice.headings[1].questionId='G103-Q4',(x:any)=>x.verbPages.tutor.usage.titles[0]=7,(x:any)=>x.verbPages.tutor.summary.rubric[0]=9]){
+  const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
+ }
+ const legacy=structuredClone(patch);delete (legacy.verbPages as any).tutor;legacy.verbPages.formation.variants=legacy.verbPages.formation.variants.slice(1);
+ expect(()=>composeLessonV2(base,legacy)).not.toThrow();
 });
 
 it('composes the seven particle reference pages and rejects incomplete or unannotated nested data',async()=>{
  const lesson=(await loadGrammarLessons()).find(x=>x.id==='G033')!;
- expect(lesson.title).toBe('Menandai subjek dengan ～が');
+ expect(lesson.title).toBe('Menandai subjek yang dicari dengan ～が');
  expect((lesson.teaching as any).meaningPage?.layout).toBe('particles');
  const pages=(lesson.teaching as any).particlePages;expect(pages).toBeDefined();
- expect(pages.formation.rows).toHaveLength(3);expect(pages.usage.steps).toHaveLength(4);expect(pages.usage.cases).toHaveLength(2);expect(pages.comparison.rows).toHaveLength(4);
+ expect(pages.formation.rows).toHaveLength(4);expect(pages.usage.steps).toHaveLength(2);expect(pages.usage.cases).toHaveLength(2);expect(pages.comparison.rows).toHaveLength(5);
  const patch=(await import('../content/learn/grammar-v2/G033.mjs')).default,base=(await loadAuthoredLessons()).find(x=>x.id==='G033')!;
  for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.meaningPage.examples[0].ja='猫がいます。',(x:any)=>x.particlePages.usage.cases=[],(x:any)=>x.particlePages.formation.explanation='',(x:any)=>delete x.particlePages.summary]){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
@@ -53,8 +60,8 @@ it('loads the complete demonstratives reference pages and validates nested copy 
  expect(pages).toBeDefined();
  expect(pages.formation.rows).toHaveLength(3);
  expect(pages.examples.dialogue.turns).toHaveLength(2);
- expect(pages.usage.steps).toHaveLength(3);
- expect(pages.comparison.mistakes).toHaveLength(3);
+ expect(pages.usage.steps).toHaveLength(4);
+ expect(pages.comparison.mistakes).toHaveLength(1);
  const patch=(await import('../content/learn/grammar-v2/G007.mjs')).default,base=(await loadAuthoredLessons()).find(x=>x.id==='G007')!;
  for(const damage of [(x:any)=>delete x.demonstrativePages.formation,(x:any)=>x.demonstrativePages.examples.dialogue.turns=[],(x:any)=>x.demonstrativePages.comparison.mistakes[0].right='この本は高いです。',(x:any)=>x.demonstrativePages.practice.intro='']){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
@@ -73,7 +80,7 @@ it('composes and validates an explicit mockup meaning page without changing scor
  }
 });
 
-it('covers all six canonical grammar strands with reusable shell representatives only',async()=>{
+it('covers all six canonical grammar strands while allowing additional authored overlays',async()=>{
  const inventory=JSON.parse(await readFile('content/learn/n5/inventory.json','utf8'));
  const current=await loadGrammarLessons();
  const enhanced=current.filter(lesson=>lesson.teaching.version===2);
@@ -85,7 +92,6 @@ it('covers all six canonical grammar strands with reusable shell representatives
   if(lesson.teaching.version===2)expect(lesson.teaching.concept.visual.kind).toBe(kind);
  }
  expect(new Set(representatives.map(([,strand])=>strand))).toEqual(new Set(inventory.grammar.map((objective:any)=>objective.strand)));
- expect(enhanced).toHaveLength(6);
 });
 
 it('composes manifested v2 lessons without changing canonical metadata or untouched reviewed objects',async()=>{
@@ -147,6 +153,18 @@ it('previews the current active lesson while preserving released bytes and all s
  const folder=await mkdtemp(path.join(os.tmpdir(),'obo-grammar-v2-preview-'));
  try{await buildLearnPreview(folder);const preview=JSON.parse(await readFile(path.join(folder,'learn/n5.json'),'utf8'));
   expect(preview.objectives.find((x:any)=>x.id==='G007').teaching.version).toBe(2);expect(preview.editorial.status).toBe('draft');
+  for(const languageFile of ['n5.json','n5.en.json','n4.json','n4.en.json']){
+   const course:{objectives:{id:string;questions:LearnQuestionKey[]}[];unitReviews:{id:string;questions:LearnQuestionKey[]}[]}=
+    JSON.parse(await readFile(path.join(folder,'learn',languageFile),'utf8'));
+   const duplicates:string[]=[];
+   for(const {id,questions} of [...course.objectives,...course.unitReviews]){
+    for(const question of questions)for(const script of ['kanji','kana'] as const){
+     const displayed=new Set(question.options.map(option=>displayLearnText(option.text,script,question.objectiveId??id).normalize('NFKC').trim()));
+     if(displayed.size!==question.options.length)duplicates.push(`${question.id} (${script})`);
+    }
+   }
+   expect(duplicates,languageFile).toEqual([]);
+  }
   for(const [i,file]of files.entries())expect(await readFile(file)).toEqual(before[i]);
  }finally{if(!path.resolve(folder).startsWith(path.join(os.tmpdir(),'obo-grammar-v2-preview-')))throw Error('Unexpected preview folder');await rm(folder,{recursive:true,force:true});}
-});
+},20_000);

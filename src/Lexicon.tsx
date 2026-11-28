@@ -1,29 +1,65 @@
-import {useEffect,useRef,useState} from 'react';
+import {useContext,useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight} from 'lucide-react';
 import type {ItemTrack,TrackPosition,LexiconUnit,TrackCatalog,LexiconPractice} from './lexicon-shared';
-import {LearnScriptContext} from './LearnJapanese';
+import type {LearnCourseId,LearnQuestion} from './learn-shared';
+import {useLanguage} from './language';
+import {Japanese,LearnScriptContext} from './LearnJapanese';
 import Practice from './LearnPractice';
 import CourseImportDialog from './CourseImportDialog';
 import VocabularyHome from './VocabularyHome';
 import KanjiHome from './KanjiHome';
 import WordSpotlight from './WordSpotlight';
 import KanjiReadingWorkspace from './KanjiReadingWorkspace';
+import {useDelayedFlag,useExitPulse,type SlideDirection} from './motion';
 import './kanji-spotlight.css';
 
-export default function Lexicon({track,active,initialPosition,jump}:{track:ItemTrack;active:boolean;initialPosition?:TrackPosition;jump?:{unitId:string;nonce:number}}){
- const [route,setRoute]=useState<TrackPosition>(initialPosition??{view:'unit',unitId:'U01'}),[catalog,setCatalog]=useState<TrackCatalog|null>(null),[unit,setUnit]=useState<LexiconUnit|null>(null),[practice,setPractice]=useState<LexiconPractice|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[reading,setReading]=useState(false),[selection,setSelection]=useState<string[]>([]),[importIds,setImportIds]=useState<string[]|null>(null),[notice,setNotice]=useState(''),[focus,setFocus]=useState(0);
- const root=useRef<HTMLElement>(null),heading=useRef<HTMLHeadingElement>(null),version=useRef(0),alive=useRef(true),lock=useRef(false),wordChipFocus=useRef(false);
+const lexiconDepth=(view:TrackPosition['view'])=>view==='unit'?0:view==='practice'?2:1;
+
+export default function Lexicon({course,track,active,initialPosition,initialCatalog,initialUnit,jump}:{course:LearnCourseId;track:ItemTrack;active:boolean;initialPosition?:TrackPosition;initialCatalog?:TrackCatalog|null;initialUnit?:LexiconUnit|null;jump?:{unitId:string;nonce:number}}){
+ const script=useContext(LearnScriptContext);
+ const {language,t}=useLanguage();
+ const [route,setRoute]=useState<TrackPosition>(initialPosition??{view:'unit',unitId:'U01'}),[viewDir,setViewDir]=useState<SlideDirection>('fade'),[itemDir,setItemDir]=useState<SlideDirection>('fade'),[catalog,setCatalog]=useState<TrackCatalog|null>(initialCatalog??null),[unit,setUnit]=useState<LexiconUnit|null>(initialUnit??null),[practice,setPractice]=useState<LexiconPractice|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false),[reading,setReading]=useState(false),[selection,setSelection]=useState<string[]>([]),[importIds,setImportIds]=useState<string[]|null>(null),[notice,setNotice]=useState(''),[focus,setFocus]=useState(0);
+ const showInitialLoading=useDelayedFlag(!unit||!catalog,120);
+ const importExiting=useExitPulse(!!importIds,160);
+ const root=useRef<HTMLElement>(null),heading=useRef<HTMLHeadingElement>(null),version=useRef(0),alive=useRef(true),lock=useRef(false),wordChipFocus=useRef(false),skipInitialRefresh=useRef(Boolean(initialCatalog&&initialUnit&&initialUnit.unit.id===(initialPosition?.unitId??'U01')));
+ const routeRef=useRef(route);routeRef.current=route;
+ const unitRef=useRef(unit);unitRef.current=unit;
+ const practiceRef=useRef(practice);practiceRef.current=practice;
  const pendingPractice=useRef<{context:string;fresh:boolean}|null>(null);
- const label=track==='vocabulary'?'Kosakata':'Kanji',noun=track==='vocabulary'?'kata':'kanji';
- async function refresh(unitId=route.unitId){const id=++version.current;try{const [nextCatalog,nextUnit]=await Promise.all([window.obo.lexicon.catalog(track),window.obo.lexicon.unit(track,unitId)]);if(alive.current&&version.current===id){setCatalog(nextCatalog);setUnit(nextUnit);}}catch(error){if(alive.current&&version.current===id)throw error;}}
+ const label=track==='vocabulary'?t('Kosakata','Vocabulary'):'Kanji',noun=track==='vocabulary'?t('kata','words'):'kanji';
+ async function refresh(unitId=route.unitId){const id=++version.current;try{const [nextCatalog,nextUnit]=await Promise.all([window.obo.lexicon.catalog(track,course),window.obo.lexicon.unit(track,unitId,course)]);if(alive.current&&version.current===id){setCatalog(nextCatalog);setUnit(nextUnit);}}catch(error){if(alive.current&&version.current===id)throw error;}}
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;version.current++;};},[]);
- useEffect(()=>{setError('');setSelection([]);void refresh().catch(e=>{if(alive.current)setError(String(e));});},[route.unitId,route.view==='unit']);
+ useEffect(()=>{setError('');setSelection([]);},[route.unitId,route.view==='unit']);
+ useEffect(()=>{if(skipInitialRefresh.current){skipInitialRefresh.current=false;return;}void refresh().catch(error=>{if(alive.current)setError(String(error));});},[route.unitId,route.view==='unit',language]);
  useEffect(()=>{if(jump){pendingPractice.current=null;setRoute({view:'unit',unitId:jump.unitId});setReading(false);setError('');}},[jump?.nonce]);
  useEffect(()=>{setReading(false);if(active){root.current?.scrollTo(0,0);const target=wordChipFocus.current?root.current?.querySelector<HTMLButtonElement>('.spotlight-word-nav button[aria-current="step"], .kanji-session-nav button[aria-current="step"]'):heading.current;target?.focus({preventScroll:true});}wordChipFocus.current=false;},[route.view,route.itemId,route.contextId]);
- useEffect(()=>{let valid=true;if(route.view==='practice'&&route.contextId){setPractice(null);void loadPractice(route.contextId).then(p=>{if(valid)setPractice(p);}).catch(e=>{if(valid)setError(String(e));});}return()=>{valid=false;};},[route.view,route.contextId]);
+ useEffect(()=>{let valid=true;if(route.view!=='practice'){setPractice(null);return;}if(!active||!route.contextId||practiceRef.current?.contextId===route.contextId)return;void loadPractice(route.contextId).then(p=>{if(valid)setPractice(p);}).catch(e=>{if(valid)setError(String(e));});return()=>{valid=false;};},[active,route.view,route.contextId]);
+ const practiceId=practice?.id;
+ useEffect(()=>{
+  if(!practiceId)return;
+  let current=true;
+  void window.obo.lexicon.practice(practiceId,course).then(result=>{
+   if(current)setPractice(previous=>previous?.id===result.id&&previous.answers.length<=result.answers.length?result:previous);
+  }).catch(error=>{if(current)setError(String(error));});
+  return()=>{current=false;};
+ },[language,practiceId]);
  async function run(action:()=>Promise<void>){if(lock.current)return;lock.current=true;setBusy(true);setError('');try{await action();}catch(e){if(alive.current)setError(String(e));}finally{lock.current=false;if(alive.current)setBusy(false);}}
- async function navigate(next:TrackPosition){await window.obo.lexicon.position(track,next);if(alive.current){pendingPractice.current=null;setRoute(next);setNotice('');}}
- async function loadPractice(context:string,fresh=false){const p=await window.obo.lexicon.start(track,context,fresh);if(pendingPractice.current?.context===context)pendingPractice.current.fresh=false;await window.obo.lexicon.markRead(track,p.itemIds);return p;}
+ async function navigate(next:TrackPosition){
+  await window.obo.lexicon.position(track,next,course);
+  if(!alive.current)return;
+  const prev=routeRef.current;
+  if(prev.view==='batch'&&next.view==='batch'&&prev.contextId===next.contextId&&prev.itemId!==next.itemId){
+   const ids=unitRef.current?.batches.find(b=>b.id===next.contextId)?.itemIds??[];
+   const prevIndex=prev.itemId?ids.indexOf(prev.itemId):-1,nextIndex=next.itemId?ids.indexOf(next.itemId):-1;
+   setItemDir(nextIndex>=prevIndex?'forward':'back');
+  }else if(prev.view!==next.view||prev.unitId!==next.unitId){
+   setViewDir(lexiconDepth(next.view)>=lexiconDepth(prev.view)?'forward':'back');
+   setItemDir('fade');
+  }
+  if(prev.view!==next.view||prev.itemId!==next.itemId||prev.contextId!==next.contextId)setReading(false);
+  pendingPractice.current=null;setRoute(next);setNotice('');
+ }
+ async function loadPractice(context:string,fresh=false){const p=await window.obo.lexicon.start(track,context,fresh,course);if(pendingPractice.current?.context===context)pendingPractice.current.fresh=false;await window.obo.lexicon.markRead(track,p.itemIds,course);return p;}
  async function begin(context:string,fresh=false){await run(async()=>{pendingPractice.current={context,fresh};const p=await loadPractice(context,fresh);await navigate({view:'practice',unitId:route.unitId,contextId:context});if(alive.current){setPractice(p);setFocus(n=>n+1);}});}
  async function retry(){const pending=pendingPractice.current;if(pending){await begin(pending.context,pending.fresh);return;}await run(async()=>{await refresh();if(route.view==='practice'&&route.contextId)setPractice(await loadPractice(route.contextId));});}
  const batch=unit?.batches.find(b=>b.id===route.contextId),batchItems=batch?.itemIds.map(id=>unit!.items.find(i=>i.id===id)!)??[];
@@ -32,16 +68,25 @@ export default function Lexicon({track,active,initialPosition,jump}:{track:ItemT
  const spotlight=track==='vocabulary'&&(route.view==='item'||route.view==='batch')&&!!current;
  const workspace=track==='kanji'&&(route.view==='item'||route.view==='batch')&&!!current;
  const Home=track==='vocabulary'?VocabularyHome:KanjiHome;
- const words=unit&&<><div className="lexicon-list-heading"><h3>{unit.items.length} {noun}</h3>{selection.length>0&&<button className="primary-button" disabled={busy} onClick={()=>setImportIds(selection)}>Tambah {selection.length} ke Hafalan</button>}</div>
-  <div className="lexicon-items">{unit.items.map(value=><div className="lexicon-item" key={value.id}>{value.available&&<label className="lexicon-select"><input type="checkbox" aria-label={`Pilih ${value.term} untuk Hafalan`} checked={selection.includes(value.id)} onChange={e=>setSelection(ids=>e.target.checked?[...ids,value.id]:ids.filter(id=>id!==value.id))}/></label>}<button className="lexicon-item-open" disabled={busy} aria-label={`${value.available?'Pelajari':'Lihat'} ${value.term}`} onClick={()=>void run(()=>navigate({view:'item',unitId:route.unitId,itemId:value.id}))}><strong lang="ja" className="learn-japanese">{value.term}</strong><span lang={value.available?'id':'en'}>{value.meaning}</span>{value.available?<small>{unit.progress[value.id].completed?'Selesai dipelajari':unit.progress[value.id].read?'Sudah dibaca':'Belum dipelajari'}</small>:<small lang="ja">{value.reading}</small>}<ArrowRight size={16}/></button></div>)}</div></>;
- return <LearnScriptContext.Provider value="kanji"><section ref={root} className={`learn-page lexicon-page ${route.view==='unit'?(track==='vocabulary'?'vocabulary-page':'kanji-home-page'):''} ${spotlight?'word-spotlight-page':''} ${workspace?'kanji-workspace-page':''} ${questionSpotlight?'question-spotlight-page':''} ${questionSpotlight&&track==='kanji'?'kanji-spotlight-page':''}`} aria-label={`Learn ${label}`}><div className="learn-shell lexicon-shell">
-  {route.view!=='unit'&&!spotlight&&!workspace&&(!questionSpotlight||!practice)&&<div className="learn-breadcrumb"><button className="text-button" disabled={busy} onClick={()=>void run(()=>navigate({view:'unit',unitId:route.unitId}))}><ArrowLeft size={15}/>Kembali ke unit</button><span>{label} · Unit {route.unitId.slice(1)}</span></div>}
-  {error&&<div className="learn-error" role="alert"><p>{error}</p><button className="secondary-button" disabled={busy} onClick={()=>void retry()}>Coba lagi</button></div>}
+ function stemReading(question:LearnQuestion){
+  const owner=unit?.items.find(item=>item.id===question.id.split('-Q')[0]);
+  if(!owner)return;
+  const readings=new Set(owner.examples.filter(example=>example.word===question.stem).map(example=>example.reading).filter(Boolean));
+  if(owner.term===question.stem&&owner.reading)readings.add(owner.reading);
+  if(readings.size===1)return readings.values().next().value;
+ }
+ const openImport=(ids:string[])=>setImportIds(ids);
+ const closeImport=()=>setImportIds(null);
+ const words=unit&&<><div className="lexicon-list-heading"><h3>{unit.items.length} {noun}</h3>{selection.length>0&&<button className="primary-button" disabled={busy} onClick={()=>openImport(selection)}>{t(`Tambah ${selection.length} ke Hafalan`,`Add ${selection.length} to Flashcards`)}</button>}</div>
+  <div className="lexicon-items">{unit.items.map(value=><div className="lexicon-item" key={value.id}>{value.available&&<label className="lexicon-select"><input type="checkbox" aria-label={t(`Pilih ${value.term} untuk Hafalan`,`Select ${value.term} for Flashcards`)} checked={selection.includes(value.id)} onChange={e=>setSelection(ids=>e.target.checked?[...ids,value.id]:ids.filter(id=>id!==value.id))}/></label>}<button className="lexicon-item-open" disabled={busy} aria-label={`${value.available?t('Pelajari','Study'):t('Lihat','View')} ${value.term}`} onClick={()=>void run(()=>navigate({view:'item',unitId:route.unitId,itemId:value.id}))}><strong><Japanese text={value.term} reading={value.reading}/></strong><span lang={value.available?language:'en'}>{value.meaning}</span>{value.available?<small>{unit.progress[value.id].completed?t('Selesai dipelajari','Completed'):unit.progress[value.id].read?t('Sudah dibaca','Read'):t('Belum dipelajari','Not studied')}</small>:<small lang="ja">{value.reading}</small>}<ArrowRight size={16}/></button></div>)}</div></>;
+ return <LearnScriptContext.Provider value={script==='kana'?'kanji':script}><section ref={root} className={`learn-page lexicon-page ${route.view==='unit'?(track==='vocabulary'?'vocabulary-page':'kanji-home-page'):''} ${spotlight?'word-spotlight-page':''} ${workspace?'kanji-workspace-page':''} ${questionSpotlight?'question-spotlight-page':''} ${questionSpotlight&&track==='kanji'?'kanji-spotlight-page':''}`} aria-label={`Learn ${label}`}><div className="learn-shell lexicon-shell">
+  {route.view!=='unit'&&!spotlight&&!workspace&&(!questionSpotlight||!practice)&&<div className="learn-breadcrumb"><button className="text-button" disabled={busy} onClick={()=>void run(()=>navigate({view:'unit',unitId:route.unitId}))}><ArrowLeft size={15}/>{t('Kembali ke unit','Back to unit')}</button><span>{label} · Unit {route.unitId.slice(1)}</span></div>}
+  {error&&<div className="learn-error" role="alert"><p>{error}</p><button className="secondary-button" disabled={busy} onClick={()=>void retry()}>{t('Coba lagi','Try again')}</button></div>}
   {notice&&<p className="lexicon-notice" role="status">{notice}</p>}
-  {!unit||!catalog?<p role="status">Menyiapkan {label.toLowerCase()}…</p>:route.view==='unit'?<Home key={route.unitId} catalog={catalog} detail={unit} unitId={route.unitId} words={words} busy={busy} headingRef={heading} onUnit={id=>void run(()=>navigate({view:'unit',unitId:id}))} onSession={selected=>{const completed=selected.itemIds.every(id=>unit.progress[id].completed);if(selected.practiceStarted&&!completed)void begin(selected.id);else{const id=selected.itemIds.find(id=>!unit.progress[id].read)??selected.itemIds.find(id=>!unit.progress[id].completed)??selected.itemIds[0];void run(()=>navigate({view:'batch',unitId:route.unitId,contextId:selected.id,itemId:id}));}}}/>:spotlight&&current?<WordSpotlight item={current} unitTitle={unit.unit.title} progress={unit.progress[current.id]} reading={reading} busy={busy} headingRef={heading} session={route.view==='batch'&&batch?{title:batch.title,items:batchItems}:undefined} onBack={()=>void run(()=>navigate({view:'unit',unitId:route.unitId}))} onReading={()=>setReading(value=>!value)} onImport={()=>setImportIds([current.id])} onWord={(id,keyboard)=>{if(lock.current)return;wordChipFocus.current=!!keyboard;void run(()=>navigate({...route,itemId:id}));}} onSessionPractice={()=>batch&&void begin(batch.id)}/>:workspace&&current?<KanjiReadingWorkspace item={current} unitTitle={unit.unit.title} progress={unit.progress[current.id]} reading={reading} busy={busy} active={active} headingRef={heading} session={route.view==='batch'&&batch?{title:batch.title,items:batchItems}:undefined} onBack={()=>void run(()=>navigate({view:'unit',unitId:route.unitId}))} onReading={()=>setReading(value=>!value)} onImport={()=>setImportIds([current.id])} onKanji={(id,keyboard)=>{if(lock.current)return;wordChipFocus.current=!!keyboard;void run(()=>navigate({...route,itemId:id}));}} onSessionPractice={()=>batch&&void begin(batch.id)}/>:route.view==='practice'?<>
-   {(!questionSpotlight||!practice)&&<h1 ref={heading} tabIndex={-1} className="lexicon-practice-title">{practice?.title??'Menyiapkan latihan…'}</h1>}
-   {practice&&<><Practice key={practice.id} practice={practice} spotlight={questionSpotlight?{context:`Unit ${route.unitId.slice(1)} · ${practice.title}`,headingRef:heading,onExit:()=>void run(()=>navigate({view:'unit',unitId:route.unitId})),onImport:()=>setImportIds(practice.itemIds)}:undefined} label={`Latihan ${label.toLowerCase()}`} active={active} busy={busy} focusRequest={focus} onRestart={()=>void begin(practice.contextId,true)} onAnswer={(questionId,optionId)=>void run(async()=>{const result=await window.obo.lexicon.answer({sessionId:practice.id,questionId,optionId,submissionId:crypto.randomUUID()});if(alive.current)setPractice(result);await refresh();})}/>
-    {practice.completed&&!questionSpotlight&&<div className="lexicon-item-actions"><button className="secondary-button" disabled={busy} onClick={()=>setImportIds(practice.itemIds)}>Tambah ke Hafalan</button></div>}</>}
-  </>:<p>Materi tidak ditemukan. Kembali ke unit untuk memilih materi lain.</p>}
- </div>{importIds&&<CourseImportDialog track={track} ids={importIds} context={route.view==='practice'?practice?.title:batch?.title} onClose={()=>setImportIds(null)} onSaved={message=>{setImportIds(null);setNotice(message);}}/>}</section></LearnScriptContext.Provider>;
+  {!unit||!catalog?(showInitialLoading?<p role="status">{t(`Menyiapkan ${label.toLowerCase()}…`,`Loading ${label.toLowerCase()}…`)}</p>:null):<div key={`${route.view}:${route.unitId}:${route.contextId??''}`} data-dir={viewDir} className="lexicon-view">{route.view==='unit'?<Home key={route.unitId} level={course==='jlpt-n4'?'N4':'N5'} catalog={catalog} detail={unit} unitId={route.unitId} words={words} busy={busy} headingRef={heading} onUnit={id=>void run(()=>navigate({view:'unit',unitId:id}))} onSession={selected=>{const completed=selected.itemIds.every(id=>unit.progress[id].completed);if(selected.practiceStarted&&!completed)void begin(selected.id);else{const id=selected.itemIds.find(id=>!unit.progress[id].read)??selected.itemIds.find(id=>!unit.progress[id].completed)??selected.itemIds[0];void run(()=>navigate({view:'batch',unitId:route.unitId,contextId:selected.id,itemId:id}));}}}/>:spotlight&&current?<WordSpotlight item={current} direction={itemDir} unitTitle={unit.unit.title} progress={unit.progress[current.id]} reading={reading} busy={busy} headingRef={heading} session={route.view==='batch'&&batch?{title:batch.title,items:batchItems}:undefined} onBack={()=>void run(()=>navigate({view:'unit',unitId:route.unitId}))} onReading={()=>setReading(value=>!value)} onImport={()=>openImport([current.id])} onWord={(id,keyboard)=>{if(lock.current)return;wordChipFocus.current=!!keyboard;void run(()=>navigate({...route,itemId:id}));}} onSessionPractice={()=>batch&&void begin(batch.id)}/>:workspace&&current?<KanjiReadingWorkspace item={current} direction={itemDir} unitTitle={unit.unit.title} progress={unit.progress[current.id]} busy={busy} active={active} headingRef={heading} session={route.view==='batch'&&batch?{title:batch.title,items:batchItems}:undefined} onBack={()=>void run(()=>navigate({view:'unit',unitId:route.unitId}))} onImport={()=>openImport([current.id])} onKanji={(id,keyboard)=>{if(lock.current)return;wordChipFocus.current=!!keyboard;void run(()=>navigate({...route,itemId:id}));}} onSessionPractice={()=>batch&&void begin(batch.id)}/>:route.view==='practice'?<>
+   {(!questionSpotlight||!practice)&&<h1 ref={heading} tabIndex={-1} className="lexicon-practice-title">{practice?.title??t('Menyiapkan latihan…','Loading practice…')}</h1>}
+   {practice&&<><Practice key={practice.id} practice={practice} spotlight={questionSpotlight?{context:`Unit ${route.unitId.slice(1)} · ${practice.title}`,headingRef:heading,onExit:()=>void run(()=>navigate({view:'unit',unitId:route.unitId})),onImport:()=>openImport(practice.itemIds)}:undefined} label={t(`Latihan ${label.toLowerCase()}`,`${label} practice`)} active={active} busy={busy} focusRequest={focus} stemReading={stemReading} onRestart={()=>void begin(practice.contextId,true)} onAnswer={(questionId,payload)=>void run(async()=>{const result=await window.obo.lexicon.answer({sessionId:practice.id,courseId:course,questionId,optionId:payload.optionId!,submissionId:crypto.randomUUID()});if(alive.current)setPractice(result);await refresh();})}/>
+    {practice.completed&&!questionSpotlight&&<div className="lexicon-item-actions"><button className="secondary-button" disabled={busy} onClick={()=>openImport(practice.itemIds)}>{t('Tambah ke Hafalan','Add to Flashcards')}</button></div>}</>}
+  </>:<p>{t('Materi tidak ditemukan. Kembali ke unit untuk memilih materi lain.','Lesson unavailable. Return to the unit to choose another lesson.')}</p>}</div>}
+ </div>{importIds&&<CourseImportDialog course={course} track={track} ids={importIds} context={route.view==='practice'?practice?.title:batch?.title} onClose={closeImport} onSaved={message=>{setImportIds(null);setNotice(message);}}/>}{importExiting&&<div className="backdrop-exit-ghost" aria-hidden="true"/>}</section></LearnScriptContext.Provider>;
 }

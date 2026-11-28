@@ -22,13 +22,13 @@ afterEach(()=>{databases.splice(0).forEach(db=>db.close());});
 describe('study persistence',()=>{
   it('migrates v1 without replacing books or preferences and rejects future versions',()=>{
     const {db,study}=setup();
-    expect(db.pragma('user_version',{simple:true})).toBe(4);
+    expect(db.pragma('user_version',{simple:true})).toBe(9);
     expect(db.prepare('SELECT title FROM books').get()).toEqual({title:'My book'});
     expect(JSON.parse((db.prepare("SELECT value FROM settings WHERE key='preferences'").get() as any).value).fontSize).toBe(28);
     expect(new StudyStore(db).decks()).toHaveLength(1);
-    db.pragma('user_version=5');
+    db.pragma('user_version=10');
     expect(()=>new StudyStore(db)).toThrow(/version|versi/i);
-    expect(db.pragma('user_version',{simple:true})).toBe(5);
+    expect(db.pragma('user_version',{simple:true})).toBe(10);
     expect(study.decks()[0].name).toBe('Japanese');
   });
 

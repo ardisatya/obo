@@ -111,5 +111,5 @@ async function openSave(paragraph=0,offset=11){
   const frame=page.frameLocator('iframe');
   const point=await frame.locator('p').nth(paragraph).evaluate((el,offset)=>{window.getSelection()?.removeAllRanges();const range=document.createRange();range.setStart(el.firstChild!,offset);range.setEnd(el.firstChild!,offset+1);const rect=range.getBoundingClientRect();return{x:rect.x+rect.width*.3,y:rect.y+rect.height*.5};},offset);
   const origin=(await page.locator('iframe').boundingBox())!;await page.mouse.click(origin.x+point.x,origin.y+point.y);
-  if(paragraph===2)await page.getByRole('button',{name:'Tambah kosakata manual',exact:true}).click();else await page.getByRole('button',{name:paragraph===0?'Simpan 懐かしい ke deck':'Simpan 猫 ke deck',exact:true}).click();
+  if(paragraph===2)await page.getByRole('button',{name:'Tambah kosakata manual',exact:true}).click();else await page.getByRole('button',{name:paragraph===0?'Simpan 懐かしい ke dek':'Simpan 猫 ke dek',exact:true}).click();
 }

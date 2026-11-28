@@ -1,26 +1,168 @@
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react';
 import Grammar from './Learn';
+import {initialCatalogUnit} from './LearnCatalog';
 import Lexicon from './Lexicon';
+import Reading from './reading/Reading';
+import Listening from './listening/Listening';
+import {LearnScriptContext} from './LearnJapanese';
 import type {LearnScript} from './learn-script';
-import type {LearnTrack,ItemTrack,TrackState} from './lexicon-shared';
+import type {LearnTrack,ItemTrack,LexiconUnit,TrackCatalog,TrackState} from './lexicon-shared';
+import type {LearnCatalog,LearnCourseId,LearnUnitPreview} from './learn-shared';
+import {useLanguage} from './language';
+import {prefersReducedMotion,useDelayedFlag,useSlidingIndicator,type SlideDirection} from './motion';
 import './learn-tracks.css';
-const tracks:{id:LearnTrack;label:string}[]=[{id:'grammar',label:'Grammar'},{id:'vocabulary',label:'Kosakata'},{id:'kanji',label:'Kanji'}];
-export default function LearnTracks(props:{active:boolean;script:LearnScript;onScriptChange:(script:LearnScript)=>Promise<void>}){
- const [state,setState]=useState<TrackState|null>(null),[visited,setVisited]=useState<LearnTrack[]>(['grammar']),[error,setError]=useState(''),[busy,setBusy]=useState(false),[jump,setJump]=useState<{track:ItemTrack;unitId:string;nonce:number}>();
- const tabs=useRef(new Map<LearnTrack,HTMLButtonElement>()),lock=useRef(false),alive=useRef(true);
- async function load(){setError('');try{const saved=await window.obo.lexicon.state();if(alive.current){setState(saved);setVisited(v=>[...new Set([...v,saved.selected])]);}}catch(e){if(alive.current)setError(String(e));}}
- useEffect(()=>{alive.current=true;void load();return()=>{alive.current=false;};},[]);
- async function select(track:LearnTrack,unitId?:string){if(lock.current)return;lock.current=true;setBusy(true);setError('');try{
-  if(unitId&&track!=='grammar')await window.obo.lexicon.position(track,{view:'unit',unitId});
-  await window.obo.lexicon.select(track);if(alive.current){setState(s=>s?{...s,selected:track}:s);setVisited(v=>[...new Set([...v,track])]);if(unitId&&track!=='grammar')setJump({track,unitId,nonce:Date.now()});}
- }catch(e){if(alive.current)setError(String(e));}finally{lock.current=false;if(alive.current)setBusy(false);}}
- function key(event:KeyboardEvent<HTMLButtonElement>,index:number){const n=event.key==='ArrowRight'?(index+1)%3:event.key==='ArrowLeft'?(index+2)%3:event.key==='Home'?0:event.key==='End'?2:null;if(n===null)return;event.preventDefault();if(!lock.current){void select(tracks[n].id);tabs.current.get(tracks[n].id)?.focus();}}
- return <div className="learn-tracks">
-  <div className="learn-track-tabs" role="tablist" aria-label="Bagian Learn">{tracks.map((track,index)=><button key={track.id} ref={el=>{if(el)tabs.current.set(track.id,el);}} role="tab" id={`track-tab-${track.id}`} aria-controls={`track-panel-${track.id}`} aria-selected={state?.selected===track.id} tabIndex={state?.selected===track.id?0:-1} disabled={busy||!state} onClick={()=>void select(track.id)} onKeyDown={event=>key(event,index)}>{track.label}</button>)}</div>
-  {error&&<div className="learn-error" role="alert"><p>Bagian Learn belum dapat dibuka. {error}</p><button className="secondary-button" onClick={()=>state?void select(state.selected):void load()}>Coba lagi</button></div>}
-  {!state&&!error&&<p role="status">Menyiapkan Learn…</p>}
-  {state&&tracks.filter(track=>visited.includes(track.id)).map(track=><div className="learn-track-view" role="tabpanel" tabIndex={-1} key={track.id} id={`track-panel-${track.id}`} aria-labelledby={`track-tab-${track.id}`} hidden={state.selected!==track.id} inert={state.selected!==track.id}>
-   {track.id==='grammar'?<Grammar {...props} active={props.active&&state.selected==='grammar'}/>:<Lexicon track={track.id} active={props.active&&state.selected===track.id} initialPosition={state.positions[track.id]} jump={jump?.track===track.id?jump:undefined}/>}
-  </div>)}
- </div>;
+const trackOrder:Record<LearnTrack,number>={grammar:0,vocabulary:1,kanji:2,reading:3,listening:4};
+const courseOrder:Record<LearnCourseId,number>={'jlpt-n5':0,'jlpt-n4':1};
+type FuriganaMode=Exclude<LearnScript,'kana'>;
+type CourseBundle={
+ course:LearnCourseId;
+ state:TrackState;
+ grammarCatalog:LearnCatalog|null;
+ grammarPreview:LearnUnitPreview|null;
+ vocabulary:{catalog:TrackCatalog;unit:LexiconUnit}|null;
+ kanji:{catalog:TrackCatalog;unit:LexiconUnit}|null;
+};
+type Props={active:boolean;script:LearnScript;onScriptChange:(script:FuriganaMode)=>Promise<void>;course:LearnCourseId;onCourseChange:(course:LearnCourseId)=>Promise<void>;aiConfigured:boolean;onOpenSettings:()=>void};
+
+async function loadCourseBundle(course:LearnCourseId):Promise<CourseBundle>{
+ const [state,grammarCatalog]=await Promise.all([
+  window.obo.lexicon.state(course),
+  window.obo.learn.catalog(course).catch(()=>null),
+ ]);
+ const initialUnitId=grammarCatalog?initialCatalogUnit(grammarCatalog):null;
+ const vocabUnit=state.positions.vocabulary?.unitId??'U01';
+ const kanjiUnit=state.positions.kanji?.unitId??'U01';
+ const [grammarPreview,vocabulary,kanji]=await Promise.all([
+  initialUnitId?window.obo.learn.previewUnit(course,initialUnitId).catch(()=>null):Promise.resolve(null),
+  Promise.all([window.obo.lexicon.catalog('vocabulary',course),window.obo.lexicon.unit('vocabulary',vocabUnit,course)]).then(([catalog,unit])=>({catalog,unit})).catch(()=>null),
+  Promise.all([window.obo.lexicon.catalog('kanji',course),window.obo.lexicon.unit('kanji',kanjiUnit,course)]).then(([catalog,unit])=>({catalog,unit})).catch(()=>null),
+ ]);
+ return {course,state,grammarCatalog,grammarPreview,vocabulary,kanji};
+}
+
+export default function LearnTracks(props:Props){
+ const {t}=useLanguage();
+ const [courses,setCourses]=useState<LearnCourseId[]|null>(null),[attempt,retry]=useState(0);
+ const showCourseLoading=useDelayedFlag(!courses,120);
+ useEffect(()=>{
+  let alive=true;
+  void window.obo.learn.courses().then(value=>{if(alive)setCourses(value);}).catch(()=>{if(alive)setCourses([]);});
+  return()=>{alive=false;};
+ },[attempt]);
+ if(!courses)return showCourseLoading?<p role="status">{t('Menyiapkan Learn…','Loading Learn…')}</p>:null;
+ if(!courses.length)return <div className="learn-error" role="alert"><p>{t('Materi Learn belum dapat dibuka.','Could not open the Learn materials.')}</p><button className="secondary-button" onClick={()=>{setCourses(null);retry(n=>n+1);}}>{t('Coba lagi','Try again')}</button></div>;
+ const course=courses.includes(props.course)?props.course:courses[0];
+ return <TrackWorkspace {...props} course={course} courses={courses}/>;
+}
+
+type WorkspaceProps=Props & {courses:LearnCourseId[]};
+function TrackWorkspace({active,script,onScriptChange,course,courses,onCourseChange,aiConfigured,onOpenSettings}:WorkspaceProps){
+ const {t}=useLanguage();
+ const tracks:{id:LearnTrack;label:string}[]=[{id:'grammar',label:'Grammar'},{id:'vocabulary',label:t('Kosakata','Vocabulary')},{id:'kanji',label:'Kanji'},{id:'reading',label:t('Membaca','Reading')},{id:'listening',label:t('Mendengarkan','Listening')}];
+ const [bundle,setBundle]=useState<CourseBundle|null>(null),[courseDir,setCourseDir]=useState<SlideDirection>('fade'),[trackDir,setTrackDir]=useState<SlideDirection>('fade'),[leaving,setLeaving]=useState<{id:LearnTrack;dir:SlideDirection}|null>(null);
+ const [courseError,setCourseError]=useState(''),[error,setError]=useState(''),[changing,setChanging]=useState(false),[busy,setBusy]=useState(false),[jump,setJump]=useState<{track:ItemTrack;unitId:string;nonce:number}>(),[grammarJump,setGrammarJump]=useState<{id:string;nonce:number}>(),[readingExamLocked,setReadingExamLocked]=useState(false),[listeningExamLocked,setListeningExamLocked]=useState(false);
+ const [pendingScript,setPendingScript]=useState<FuriganaMode|null>(null);
+ const [scriptError,setScriptError]=useState<{attempted:FuriganaMode;message:string}|null>(null);
+ const state=bundle?.state??null;
+ const showStateLoading=useDelayedFlag(!bundle&&!error,120);
+ const shownScript=pendingScript??script;
+ const tabs=useRef(new Map<LearnTrack,HTMLButtonElement>()),tabListRef=useRef<HTMLDivElement>(null),tabPillRef=useRef<HTMLSpanElement>(null),lock=useRef(false),alive=useRef(true),scriptLock=useRef(false),leaveTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined),courseEpoch=useRef(0);
+ const bundleRef=useRef<CourseBundle|null>(null);bundleRef.current=bundle;
+ useSlidingIndicator(tabListRef,tabPillRef,state?.selected??null);
+
+ async function loadCourse(target:LearnCourseId){
+  const epoch=++courseEpoch.current;
+  setError('');
+  try{
+   const next=await loadCourseBundle(target);
+   if(!alive.current||courseEpoch.current!==epoch)return;
+   const prev=bundleRef.current?.course;
+   setCourseDir(prev&&prev!==target?(courseOrder[target]>=courseOrder[prev]?'forward':'back'):'fade');
+   setTrackDir('fade');
+   setLeaving(null);
+   setBundle(next);
+  }catch(e){
+   if(alive.current&&courseEpoch.current===epoch)setError(String(e));
+  }
+ }
+
+ useEffect(()=>{alive.current=true;return()=>{alive.current=false;clearTimeout(leaveTimer.current);};},[]);
+ useEffect(()=>{
+  if(bundleRef.current?.course===course)return;
+  void loadCourse(course);
+ },[course]);
+
+ async function selectCourse(next:LearnCourseId){
+  if(next===course||changing)return;
+  const epoch=++courseEpoch.current;
+  setChanging(true);setCourseError('');setError('');
+  try{
+   const [,nextBundle]=await Promise.all([onCourseChange(next),loadCourseBundle(next)]);
+   if(!alive.current||courseEpoch.current!==epoch)return;
+   const prev=bundleRef.current?.course;
+   setCourseDir(prev&&prev!==next?(courseOrder[next]>=courseOrder[prev]?'forward':'back'):'fade');
+   setTrackDir('fade');
+   setLeaving(null);
+   setBundle(nextBundle);
+  }catch(e){
+   if(alive.current&&courseEpoch.current===epoch)setCourseError(String(e));
+  }finally{
+   if(alive.current)setChanging(false);
+  }
+ }
+
+ async function select(track:LearnTrack,unitId?:string){
+  const currentBundle=bundleRef.current;
+  if(lock.current||!currentBundle)return;
+  const activeCourse=currentBundle.course;
+  lock.current=true;setBusy(true);setError('');
+  try{
+   if(unitId&&(track==='vocabulary'||track==='kanji'))await window.obo.lexicon.position(track,{view:'unit',unitId},activeCourse);
+   await window.obo.lexicon.select(track,activeCourse);
+   if(alive.current&&bundleRef.current?.course===activeCourse){
+    const prev=bundleRef.current.state.selected;
+    if(prev&&prev!==track){
+     const dir:SlideDirection=trackOrder[track]>=trackOrder[prev]?'forward':'back';
+     setTrackDir(dir);clearTimeout(leaveTimer.current);
+     if(!prefersReducedMotion()){setLeaving({id:prev,dir});leaveTimer.current=setTimeout(()=>{if(alive.current)setLeaving(null);},180);}else setLeaving(null);
+    }
+    setBundle(b=>b&&b.course===activeCourse?{...b,state:{...b.state,selected:track}}:b);
+    if(unitId&&(track==='vocabulary'||track==='kanji'))setJump({track,unitId,nonce:Date.now()});
+   }
+  }catch(e){if(alive.current)setError(String(e));}finally{lock.current=false;if(alive.current)setBusy(false);}
+ }
+
+ async function changeScript(next:FuriganaMode){
+  if(scriptLock.current)return;
+  scriptLock.current=true;setPendingScript(next);setScriptError(null);
+  try{await onScriptChange(next);}catch(error){
+   const message=String(error instanceof Error?error.message:error).replace(/^Error invoking remote method '[^']+': Error: /,'');
+   if(alive.current)setScriptError({attempted:next,message});
+  }finally{scriptLock.current=false;if(alive.current)setPendingScript(null);}
+ }
+
+ function openGrammarObjective(objectiveId:string){
+  setGrammarJump({id:objectiveId,nonce:Date.now()});
+  void select('grammar');
+ }
+
+ function key(event:KeyboardEvent<HTMLButtonElement>,index:number){const count=tracks.length;const n=event.key==='ArrowRight'?(index+1)%count:event.key==='ArrowLeft'?(index+count-1)%count:event.key==='Home'?0:event.key==='End'?count-1:null;if(n===null)return;event.preventDefault();if(!lock.current){void select(tracks[n].id);tabs.current.get(tracks[n].id)?.focus();}}
+
+ const furiganaLocked=(readingExamLocked&&state?.selected==='reading')||(listeningExamLocked&&state?.selected==='listening');
+ return <LearnScriptContext.Provider value={furiganaLocked?'kanji':shownScript}><div className="learn-tracks">
+  {courseError&&<p className="learn-error" role="alert">{t('Level belum dapat dibuka.','Could not open this level.')} {courseError}</p>}
+  <div className="learn-track-header">
+   {courses.length>1&&<div className="learn-course-select" role="group" aria-label={t('Level JLPT','JLPT level')}>
+    {courses.map(value=><button type="button" key={value} className="secondary-button" disabled={changing} aria-pressed={course===value} onClick={()=>void selectCourse(value)}>{value==='jlpt-n4'?'N4':'N5'}</button>)}
+   </div>}
+   <div ref={tabListRef} className="learn-track-tabs" data-loading={!state||undefined} role="tablist" aria-label={t('Bagian Learn','Learn tracks')}><span ref={tabPillRef} className="sliding-pill" aria-hidden="true"/>{tracks.map((track,index)=><button key={track.id} ref={el=>{if(el)tabs.current.set(track.id,el);}} role="tab" id={`track-tab-${track.id}`} aria-controls={`track-panel-${track.id}`} aria-selected={state?.selected===track.id} tabIndex={state?.selected===track.id?0:-1} disabled={busy||!state} onClick={()=>void select(track.id)} onKeyDown={event=>key(event,index)}>{track.label}</button>)}</div>
+   <label className="learn-furigana-control" title={furiganaLocked?t('Furigana otomatis nonaktif selama Mode Ujian','Furigana is automatically disabled during Exam Mode'):undefined}><input aria-label={t('Tampilkan furigana','Show furigana')} type="checkbox" role="switch" checked={furiganaLocked?false:shownScript==='furigana'} disabled={furiganaLocked||pendingScript!==null} onChange={event=>void changeScript(event.target.checked?'furigana':'kanji')}/><span className="learn-furigana-switch" aria-hidden="true"/>Furigana</label>
+  </div>
+  {scriptError&&<div className="learn-error learn-script-error" role="alert"><p>{t('Pengaturan furigana belum tersimpan.','Furigana preference could not be saved.')} {scriptError.message}</p><button className="secondary-button" onClick={()=>void changeScript(scriptError.attempted)}>{t('Coba simpan lagi','Try saving again')}</button></div>}
+  {error&&<div className="learn-error" role="alert"><p>{t('Bagian Learn belum dapat dibuka.','Could not open the Learn workspace.')} {error}</p><button className="secondary-button" onClick={()=>state?void select(state.selected):void loadCourse(course)}>{t('Coba lagi','Try again')}</button></div>}
+  {showStateLoading&&<p role="status">{t('Menyiapkan Learn…','Loading Learn…')}</p>}
+  {bundle&&<div key={bundle.course} className="learn-course-view" data-dir={courseDir}><div className="learn-track-stage">{tracks.map(track=>{const selected=bundle.state.selected===track.id,isLeaving=leaving?.id===track.id&&!selected;return <div className={`learn-track-view${isLeaving?' is-leaving':''}`} data-dir={selected?trackDir:isLeaving?leaving.dir:undefined} role="tabpanel" tabIndex={-1} key={track.id} id={`track-panel-${track.id}`} aria-labelledby={`track-tab-${track.id}`} aria-hidden={!selected||undefined} hidden={!selected&&!isLeaving} inert={!selected}>
+   {track.id==='grammar'?<Grammar course={bundle.course} active={active&&selected} initialCatalog={bundle.grammarCatalog} initialUnitPreview={bundle.grammarPreview} jumpLesson={grammarJump} aiConfigured={aiConfigured} onOpenSettings={onOpenSettings}/>:track.id==='reading'?<Reading course={bundle.course} active={active&&selected} onOpenGrammar={openGrammarObjective} onExamLockChange={setReadingExamLocked}/>:track.id==='listening'?<Listening course={bundle.course} active={active&&selected} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setListeningExamLocked}/>:<Lexicon course={bundle.course} track={track.id} active={active&&selected} initialPosition={bundle.state.positions[track.id]} initialCatalog={bundle[track.id]?.catalog} initialUnit={bundle[track.id]?.unit} jump={jump?.track===track.id?jump:undefined}/>}
+  </div>;})}</div></div>}
+ </div></LearnScriptContext.Provider>;
 }

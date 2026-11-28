@@ -44,7 +44,7 @@ it('previews units without changing a paused lesson/review or exposing answer ke
  learn.startPractice('R01');expect(learn.previewUnit('U01').current.id).toBe('G002');expect(()=>learn.previewUnit('U99')).toThrow();
 });
 it('migrates schema2 without losing vocabulary and tolerates schema3 on all store guards',()=>{
- const {base,study,learn}=setup();expect(base.db.pragma('user_version',{simple:true})).toBe(4);expect(learn.progress().total).toBe(2);
+ const {base,study,learn}=setup();expect(base.db.pragma('user_version',{simple:true})).toBe(9);expect(learn.progress().total).toBe(2);
  const deck=study.createDeck('Existing');expect(new StudyStore(base.db).decks()[0].id).toBe(deck.id);expect(new LearnStore(base.db,course).progress().completed).toBe(0);
 });
 it('completes objectives only after read plus all questions, regardless of score; review is separate',()=>{
@@ -80,6 +80,23 @@ it('grades the session snapshot after a content correction, while new attempts u
  const collision=randomUUID();respond(updated,fresh.id,'G001-Q2','a',collision);
  expect(()=>respond(updated,fresh.id,'G001-Q3','a',collision)).toThrow('Identitas jawaban sudah digunakan');
 });
+it('keeps question context tied to the saved bilingual attempt after the course changes',()=>{
+ const {base,learn}=setup();
+ const legacy=learn.startPractice('G001');
+ const revision=structuredClone(course);
+ const scale={title:'Harga jaket',unit:'yen',max:10000,rows:[{label:'A',value:5000},{label:'B',value:7000}]};
+ Object.assign(revision.objectives[0].questions[0],{contextScale:scale,correctOptionId:'b'});
+ const english=structuredClone(revision);
+ const englishScale={...scale,title:'Jacket prices'};
+ Object.assign(english.objectives[0].questions[0],{contextScale:englishScale});
+ const updated=new LearnStore(base.db,revision,'id',{resource:english,language:'en'});
+ expect(updated.startPractice('G001').questions[0]).not.toHaveProperty('contextScale');
+ expect(respond(updated,legacy.id,'G001-Q1').practice.answers[0].correct).toBe(true);
+ const fresh=updated.startPractice('G001',true);
+ expect(fresh.questions[0].contextScale).toEqual(scale);
+ expect(updated.practice(fresh.id,'en').questions[0].contextScale).toEqual(englishScale);
+ expect(respond(updated,fresh.id,'G001-Q1','b').practice.answers[0].correct).toBe(true);
+});
 it('preserves a real schema2 library, locator, preferences, vocabulary source and FSRS history across migration and reopen',async()=>{
  const directory=mkdtempSync(path.join(os.tmpdir(),'obo-learn-migration-')),filename=path.join(directory,'obo.sqlite');
  let base:Store|undefined;
@@ -90,10 +107,10 @@ it('preserves a real schema2 library, locator, preferences, vocabulary source an
   const deck=study.createDeck('Existing');const saved=await study.saveVocabulary({deckId:deck.id,term:'猫',reading:'ねこ',meaning:'kucing'},{bookId:'book',bookTitle:'本',chapterTitle:'Chapter',range:{start:{...locator,offset:0},end:locator,text:'猫'},context:'猫がいる。'});
   const queue=await study.queue(deck.id);await study.rate({token:queue.item!.token,rating:4,durationMs:100});
   const before=study.cards(deck.id)[0],logs=study.optimizationSnapshot(deck.id).logs;
-  expect(base.db.pragma('user_version',{simple:true})).toBe(4);const learn=new LearnStore(base.db,course);learn.markRead('G001');
+  expect(base.db.pragma('user_version',{simple:true})).toBe(9);const learn=new LearnStore(base.db,course);learn.markRead('G001');
   base.db.close();base=new Store(filename);const reopened=new StudyStore(base.db),relearn=new LearnStore(base.db,course);
   expect(base.book('book').progress).toEqual(locator);expect(base.preferences()).toMatchObject({fontSize:28,theme:'dark'});
   expect(reopened.cards(deck.id)).toEqual([before]);expect(reopened.cards(deck.id)[0].id).toBe(saved.card.id);expect(reopened.optimizationSnapshot(deck.id).logs).toEqual(logs);
-  expect(relearn.progress().objectives.G001.read).toBe(true);expect(base.db.pragma('user_version',{simple:true})).toBe(4);
+  expect(relearn.progress().objectives.G001.read).toBe(true);expect(base.db.pragma('user_version',{simple:true})).toBe(9);
  }finally{if(base?.db.open)base.db.close();rmSync(directory,{recursive:true,force:true});}
 });

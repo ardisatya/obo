@@ -1,0 +1,161 @@
+{
+  "title": "Obo N4 Grammar All Scripts",
+  "ids": [
+    "G009",
+    "G010",
+    "G011",
+    "G012",
+    "G013",
+    "G015",
+    "G018",
+    "G019",
+    "G020",
+    "G039",
+    "G094"
+  ],
+  "lesson_count": 11,
+  "profile_count": 11,
+  "module_count": 23,
+  "exact_copy_of_prior_chat_blocks": false,
+  "validation": {
+    "node_check": true,
+    "esm_import": true,
+    "three_examples_per_lesson": true,
+    "four_questions_per_lesson": true
+  },
+  "answer_keys": {
+    "G009": "b a c d",
+    "G010": "a b c b",
+    "G011": "b a c b",
+    "G012": "a c b d",
+    "G013": "c b d b",
+    "G015": "d b a c",
+    "G018": "c b d c",
+    "G019": "b c a b",
+    "G020": "c a b d",
+    "G039": "b c a d",
+    "G094": "c b c d"
+  },
+  "files": [
+    {
+      "path": "content/learn/n4/grammar/G009.mjs",
+      "bytes": 14696,
+      "sha256": "f7c4298e2c2e331bd0766071bd3faf09df9e07b46fd92892c2faae0072be66be"
+    },
+    {
+      "path": "content/learn/n4/profiles/G009.profile.mjs",
+      "bytes": 3434,
+      "sha256": "5310bc14031cadc27b3f8b424e20d4c425100ac5fe546313b5b01dc327352537"
+    },
+    {
+      "path": "content/learn/n4/grammar/G010.mjs",
+      "bytes": 14367,
+      "sha256": "876d8e9a55cea16062bf7c06e877b8b5ac309be6e2df880aede71a330ce0467b"
+    },
+    {
+      "path": "content/learn/n4/profiles/G010.profile.mjs",
+      "bytes": 3765,
+      "sha256": "6f11d28464cb19999bd60a80fd2e949a9135223393a05298dc5b1588a79fdf80"
+    },
+    {
+      "path": "content/learn/n4/grammar/G011.mjs",
+      "bytes": 14658,
+      "sha256": "2d12a6dc91fa2d14a7899d7e2f944af3399e219c8649a0958c0d4adf2d61486b"
+    },
+    {
+      "path": "content/learn/n4/profiles/G011.profile.mjs",
+      "bytes": 4041,
+      "sha256": "9112dc4a4899bd94bc4b7a696ce78c8598f879d17bb58fed52c4b8d3574fa97e"
+    },
+    {
+      "path": "content/learn/n4/grammar/G012.mjs",
+      "bytes": 14685,
+      "sha256": "2cb6139d735dd8ac8fb4f4291dfc05e8a5e7d420095c188c653f59380455c1ad"
+    },
+    {
+      "path": "content/learn/n4/profiles/G012.profile.mjs",
+      "bytes": 4027,
+      "sha256": "e18e877e16d5ee20769bf7df1d0b7cf051dc4949b77deaea475dd21e951861de"
+    },
+    {
+      "path": "content/learn/n4/grammar/G013.mjs",
+      "bytes": 14848,
+      "sha256": "ccf1076e1763e06c755e4e309c9476e742c09140d98d9bada2a3249c7a993da1"
+    },
+    {
+      "path": "content/learn/n4/profiles/G013.profile.mjs",
+      "bytes": 4059,
+      "sha256": "22f87022863a3400408a93ee72b829f9a4e8f33ad4a2324d584d7d119faefe9e"
+    },
+    {
+      "path": "content/learn/n4/grammar/G015.mjs",
+      "bytes": 14808,
+      "sha256": "325e3dc43b8ab7de05c56b8dd518d6a5d5c71cc6dbda60f8f62d0b15e608a0a3"
+    },
+    {
+      "path": "content/learn/n4/profiles/G015.profile.mjs",
+      "bytes": 4089,
+      "sha256": "550d4fc4cfe70ca6f585b67ba534abae82e66d23f6fac6fae0382f7f51075287"
+    },
+    {
+      "path": "content/learn/n4/grammar/G018.mjs",
+      "bytes": 14351,
+      "sha256": "8e0d641666732a2a79d5335a1dd5284ea9abb97201c7c2e94a41430732943319"
+    },
+    {
+      "path": "content/learn/n4/profiles/G018.profile.mjs",
+      "bytes": 4094,
+      "sha256": "8755e744681568f67f2b7d238767cc7ab96e9e69126bcef51fa6df45d66796a8"
+    },
+    {
+      "path": "content/learn/n4/grammar/G019.mjs",
+      "bytes": 14482,
+      "sha256": "56f479f59293c73047098c02a0366a8de24c6099c7dca5da945b1c8af4984fba"
+    },
+    {
+      "path": "content/learn/n4/profiles/G019.profile.mjs",
+      "bytes": 4014,
+      "sha256": "7c19d8a30a3c8482c008023519b8388c4e3edf1f03165dca8c4420f2126b5f99"
+    },
+    {
+      "path": "content/learn/n4/grammar/G020.mjs",
+      "bytes": 14709,
+      "sha256": "f3efe75745de33d6bc449dc98fcd9f54f2de29e8a02d527966020a110dc83a95"
+    },
+    {
+      "path": "content/learn/n4/profiles/G020.profile.mjs",
+      "bytes": 4037,
+      "sha256": "a905ae118d9cc817176a2dc46ff5367dd20f0ea092cf098e372ef8657ff7e2a3"
+    },
+    {
+      "path": "content/learn/n4/grammar/G039.mjs",
+      "bytes": 14466,
+      "sha256": "a17c1e76ef058993c2abc4809cee69778c5b91c605ca097e2aa067fb91b6a5a7"
+    },
+    {
+      "path": "content/learn/n4/profiles/G039.profile.mjs",
+      "bytes": 4017,
+      "sha256": "8b4ba07bb268352415cc697e8b7a4d8dde5515e118fbbf9cb62dbca1db252728"
+    },
+    {
+      "path": "content/learn/n4/grammar/G094.mjs",
+      "bytes": 15953,
+      "sha256": "02d281f486726f0f1b1b81733730f4cf29de99acd41c74fcb6644f55514a5968"
+    },
+    {
+      "path": "content/learn/n4/profiles/G094.profile.mjs",
+      "bytes": 4250,
+      "sha256": "1fba8ba4f137d571c3c77bd907c657dfbe377ab0355f1f3e948a488a0b7272d3"
+    },
+    {
+      "path": "content/learn/n4/ability-plans.generated.mjs",
+      "bytes": 672,
+      "sha256": "8a74ce7f7703f88aaa1523a4e7eec7ad5fcd255a4747560097f11f2cdea5d585"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1437,
+      "sha256": "3ad1cbabd4e85513ed301224b366a8dd03da60e3c0540bdbfe50bb448ff46e3e"
+    }
+  ]
+}

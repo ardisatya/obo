@@ -1,4 +1,473 @@
 export default {
- id:'G070',heading:'Kegiatan yang menjadi tujuan perjalanan',definition:'Kata benda kegiatan + に行[い]きます menyebut untuk apa seseorang pergi.',indonesianContrast:'“Ke toko” menyebut tempat; “untuk belanja” menyebut kegiatan. に sesudah kata benda kegiatan menjalankan fungsi tujuan, bukan menyebut tempat bernama belanja.',meaning:'買[か]い物[もの]に行[い]きます berarti pergi untuk berbelanja. 買[か]い物[もの] adalah nama kegiatan; に menghubungkannya dengan verba pergi. Anda dapat menyebut tempat juga: デパートへ買[か]い物[もの]に行[い]きます.\n\nTidak semua kata benda dapat mengisi tempat kegiatan. パン adalah barang, bukan kegiatan; jangan membuat パンに行[い]きます untuk maksud pergi membeli roti. Ada pola tujuan memakai pangkal verba, tetapi fokus pelajaran ini adalah kata benda kegiatan seperti 買[か]い物[もの] dan 散歩[さんぽ].',visual:{kind:'anatomy',caption:'Tempat tujuan berbeda dari kegiatan tujuan.',items:[{label:'Tempat',form:'公園[こうえん]へ',description:'Taman adalah lokasi yang dituju.'},{label:'Kegiatan',form:'散歩[さんぽ]に',description:'Berjalan-jalan adalah tujuan pergi.'},{label:'Perpindahan',form:'行[い]きます',description:'Pembicara pergi ke tempat itu.'}]},decisions:{steps:['Pisahkan tempat dari kegiatan tujuan perjalanan.','Gunakan nama kegiatan yang lazim seperti 散歩[さんぽ].','Letakkan に setelah kegiatan dan 行[い]きます di akhir.'],borderline:{situation:'Anda ingin membeli roti tetapi baru tahu kata パン; apakah barang itu langsung menjadi tujuan kegiatan?',choice:'買[か]い物[もの]に行[い]きます。',reason:'Gunakan nama kegiatan belanja. パンに行[い]きます tidak menyampaikan kegiatan membeli roti.'}},comparison:{title:'Ke mana dan untuk apa',leftLabel:'公園[こうえん]へ行[い]きます',rightLabel:'散歩[さんぽ]に行[い]きます',rows:[{aspect:'Informasi',left:'Tujuan tempat: taman.',right:'Tujuan kegiatan: berjalan-jalan.'},{aspect:'Yang belum disebut',left:'Kegiatannya belum ditentukan.',right:'Tempatnya belum ditentukan.'}]},examples:[{kind:'sentence',context:'Anda berangkat ke pusat belanja.',ja:'デパートへ買[か]い物[もの]に行[い]きます。',translation:'Saya pergi ke toserba untuk berbelanja.',note:'へ menandai tempat; に menandai kegiatan.'},{kind:'dialogue',context:'Teman menanyakan rencana kegiatan perjalanan Anda.',ja:'A: 買[か]い物[もの]に行[い]きますか。\nB: いいえ、散歩[さんぽ]に行[い]きます。',translation:'A: Pergi berbelanja?\nB: Tidak, pergi berjalan-jalan.',note:'Tujuan kegiatan dapat dikoreksi tanpa menyebut tempat.'},{kind:'reading',context:'Rencana akhir pekan dengan dua tujuan berbeda.',ja:'土曜日[どようび]は買[か]い物[もの]に行[い]きます。日曜日[にちようび]は山[やま]へスキーに行[い]きます。',translation:'Sabtu saya pergi berbelanja. Minggu saya pergi ke gunung untuk bermain ski.',note:'買[か]い物[もの] dan スキー adalah kegiatan, bukan nama lokasi.'}],production:{prompt:'Katakan Anda pergi ke taman untuk berjalan-jalan.',given:['公園[こうえん] — taman','散歩[さんぽ] — jalan-jalan'],rubric:['Taman diberi へ atau に sebagai tempat tujuan.','散歩[さんぽ] diberi に sebagai tujuan kegiatan.'],sample:'公園[こうえん]へ散歩[さんぽ]に行[い]きます。',translation:'Saya pergi ke taman untuk berjalan-jalan.',note:'Dua partikel memiliki peran berbeda meskipun tempat juga dapat memakai に.'},questions:[{prompt:'Anda pergi untuk berbelanja. Lengkapi penanda kegiatan.',stem:'買[か]い物[もの]＿＿行[い]きます。',options:['を','が','で','に'],answer:3,feedback:['を bukan penanda tujuan perjalanan ini.','が menjadikan belanja seolah subjek pergi.','で tidak menyatakan tujuan kegiatan pada pola ini.','に menghubungkan kegiatan belanja dengan pergi.']},{prompt:'Informasi apa ditambahkan 散歩[さんぽ]に?',stem:'公園[こうえん]へ散歩[さんぽ]に行[い]きます。',options:['Tujuan kegiatan berjalan-jalan.','Nama orang yang pergi.','Harga tiket taman.','Waktu lampau perjalanan.'],answer:0,feedback:['散歩[さんぽ]に menjelaskan untuk apa pergi.','Pelaku tidak disebut oleh frasa kegiatan ini.','Tidak ada nominal uang.','Frasa tujuan tidak mengubah verba menjadi lampau.']},{prompt:'Penulis bermaksud pergi berbelanja. Perbaiki penanda tujuannya.',stem:'買[か]い物[もの]を行[い]きます。',options:['買[か]い物[もの]が行[い]きます。','買[か]い物[もの]に行[い]きます。','買[か]い物[もの]はです。','買[か]い物[もの]と行[い]きます。'],answer:1,feedback:['が bukan penanda kegiatan tujuan.','に menandai belanja sebagai tujuan pergi.','Predikat pergi dan tujuan kegiatan hilang.','と tidak menjadikan kegiatan sebagai tujuan perjalanan.']},{prompt:'Lengkapi rencana pergi ke gunung untuk bermain ski.',stem:'山[やま]へ＿＿に行[い]きます。',options:['パン','切符[きっぷ]','スキー','パスポート'],answer:2,feedback:['Roti adalah barang, bukan kegiatan ski.','Tiket adalah benda, bukan kegiatan tujuan ini.','スキー adalah nama kegiatan yang dimaksud.','Paspor adalah benda bawaan, bukan kegiatan ski.']}],
- formation:{steps:[{from:'買[か]い物[もの]',to:'買[か]い物[もの]に行[い]きます。',note:'Nama kegiatan langsung diikuti に行[い]きます.'}],rows:[{base:'散歩[さんぽ]',formed:'散歩[さんぽ]に行[い]きます。',note:'Pergi untuk berjalan-jalan.'},{base:'スキー',formed:'スキーに行[い]きます。',note:'Pergi untuk bermain ski.'}],note:'Fokus pola ini ialah kata benda kegiatan + に + verba pergi, bukan kata benda barang biasa.'},summary:['Nama kegiatan sebelum に menyatakan tujuan pergi.','Tempat dan kegiatan dapat disebut terpisah dalam satu kalimat.','Barang biasa tidak otomatis menjadi kegiatan hanya dengan menambahkan に.']
+  "id": "G070",
+  "heading": "Menyebut tujuan kegiatan saat pergi",
+  "definition": "Gunakan nomina kegiatan + に + 行[い]きます untuk menyampaikan kegiatan yang menjadi tujuan pergi.",
+  "indonesianContrast": "Dalam terjemahan, “ke pusat perbelanjaan” menyebut tempat dan “untuk berbelanja” menyebut tujuan kegiatan. Pada ucapan Ani, へ mengikuti nama tempat, dan に mengikuti nomina kegiatan.",
+  "meaning": "Ani menyebut デパートへ untuk memberi tahu tempat yang dituju. 買[か]い物[もの] adalah nomina kegiatan, dan に setelahnya menandai bahwa berbelanja adalah tujuan perjalanannya. 行[い]きます menyatakan tindakan pergi dalam bentuk sopan.\n\nDalam percakapan itu, Ani juga bisa mengatakan 買[か]い物[もの]に行[い]きます。 Rin sudah tahu tempatnya, jadi tujuan kegiatan tetap jelas meski nama tempat tidak diucapkan ulang.",
+  "visual": {
+    "kind": "frame",
+    "caption": "Ikuti ucapan Ani dari tempat tujuan sampai tindakan pergi.",
+    "items": [
+      {
+        "label": "Tempat yang dituju",
+        "form": "デパートへ",
+        "description": "へ mengikuti デパート dan menandai arah atau tempat yang dituju."
+      },
+      {
+        "label": "Kegiatan yang menjadi tujuan",
+        "form": "買[か]い物[もの]に",
+        "description": "に mengikuti nomina kegiatan 買[か]い物[もの] untuk menyatakan tujuan berbelanja."
+      },
+      {
+        "label": "Tindakan pergi",
+        "form": "行[い]きます。",
+        "description": "行[い]きます menyatakan tindakan pergi dalam ragam sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tentukan informasi yang dicari lawan bicara. Sebut tempat jika ia perlu tahu ke mana kamu pergi. Sebut kegiatan jika ia ingin tahu untuk apa kamu pergi.",
+      "Pilih nomina yang benar-benar menyebut kegiatan, seperti 散歩[さんぽ] untuk berjalan-jalan. Letakkan に setelahnya.",
+      "Jika tempatnya belum jelas atau kamu ingin menyebut kedua informasi, tambahkan tempat + へ sebelum kegiatan. Pilih 行[い]きます untuk rencana seperti Ani, atau 行[い]きました bila sedang menceritakan perjalanan yang sudah terjadi."
+    ],
+    "borderline": {
+      "situation": "Rin ingin pergi ke pusat perbelanjaan untuk membeli baju. Ia tahu barang yang ingin dibeli, yaitu 服[ふく].",
+      "choice": "Untuk menyampaikan kegiatan secara umum dengan pola ini, Rin dapat mengatakan デパートへ買[か]い物[もの]に行[い]きます。",
+      "reason": "服[ふく] menyebut barang yang ingin dibeli. 買[か]い物[もの] menyebut kegiatan berbelanja. Untuk menyatakan tindakan khusus “pergi untuk membeli baju”, bentuk tujuan berbasis verba dipelajari terpisah."
+    }
+  },
+  "comparison": {
+    "title": "Ke mana pergi dan untuk apa",
+    "leftLabel": "Tempat + に",
+    "rightLabel": "Kegiatan + に",
+    "rows": [
+      {
+        "aspect": "Ucapan Ani",
+        "left": "デパートに行[い]きます。",
+        "right": "買[か]い物[もの]に行[い]きます。"
+      },
+      {
+        "aspect": "Arti",
+        "left": "Saya pergi ke pusat perbelanjaan.",
+        "right": "Saya pergi berbelanja."
+      },
+      {
+        "aspect": "Informasi sebelum に",
+        "left": "デパート adalah tempat yang dituju.",
+        "right": "買[か]い物[もの] adalah kegiatan yang menjadi tujuan pergi."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Sora ingin membeli bahan untuk makan malam besok. Ia memberi tahu Hana bahwa ia akan pergi berbelanja ke supermarket.",
+      "ja": "明日[あした]、スーパーへ買[か]い物[もの]に行[い]きます。",
+      "translation": "Besok saya pergi ke supermarket untuk berbelanja.",
+      "note": "明日[あした] menetapkan waktunya. スーパーへ menyebut tempat yang dituju Sora. 買[か]い物[もの]に menyebut kegiatan yang ia rencanakan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Nao (A) sudah mendengar bahwa Mio (B) mungkin akan pergi ke taman. Nao menanyakan rencana itu. Mio mengonfirmasi dan menyebut bahwa ia ingin berjalan-jalan.",
+      "ja": "A: 今日[きょう]は公園[こうえん]へ行[い]きますか。\nB: はい、散歩[さんぽ]に行[い]きます。",
+      "translation": "A: Hari ini kamu akan pergi ke taman?\nB: Iya, saya akan pergi berjalan-jalan.",
+      "note": "Nao sudah menyebut 公園[こうえん]へ, jadi Mio tidak perlu mengulang tempatnya. 散歩[さんぽ]に menambahkan informasi bahwa tujuan Mio adalah berjalan-jalan."
+    },
+    {
+      "kind": "reading",
+      "context": "Pada Senin, Yui menulis catatan akhir pekan. Ia menyebut jadwalnya pada Minggu pagi dan tujuannya pergi ke taman.",
+      "ja": "昨日[きのう]の朝[あさ]は休[やす]みでした。公園[こうえん]へ散歩[さんぽ]に行[い]きました。",
+      "translation": "Kemarin pagi saya libur. Saya pergi ke taman untuk berjalan-jalan.",
+      "note": "Kalimat pertama memberi waktu untuk catatannya. 行[い]きました menyatakan bahwa Yui sudah pergi, dan 散歩[さんぽ]に memberi tujuannya. Catatan itu belum menyebut apakah ia menyelesaikan kegiatan jalan-jalannya."
+    }
+  ],
+  "production": {
+    "prompt": "Kamu akan pergi ke taman pada hari Minggu untuk berjalan-jalan. Tulis satu kalimat sopan dalam bahasa Jepang yang menyebut tempat dan kegiatan yang menjadi tujuan pergimu.",
+    "given": [
+      "日曜日[にちようび] — hari Minggu",
+      "公園[こうえん] — taman",
+      "散歩[さんぽ] — jalan-jalan"
+    ],
+    "rubric": [
+      "Nomina sebelum に menyebut kegiatan berjalan-jalan.",
+      "Taman dinyatakan dengan へ atau に agar perannya sebagai tempat tujuan jelas.",
+      "行[い]きます mengikuti frasa tujuan dan sesuai dengan rencana hari Minggu.",
+      "Tulisan kana diterima untuk kanji yang belum dipelajari."
+    ],
+    "sample": "日曜日[にちようび]、公園[こうえん]へ散歩[さんぽ]に行[い]きます。",
+    "translation": "Hari Minggu saya pergi ke taman untuk berjalan-jalan.",
+    "note": "日曜日[にちようび] menyebut waktu. 公園[こうえん]へ menunjukkan ke mana kamu pergi, sedangkan 散歩[さんぽ]に menjelaskan untuk apa. 行[い]きます menyatakan rencananya dengan sopan."
+  },
+  "questions": [
+    {
+      "prompt": "Mei sudah tahu Ken akan pergi ke taman. Ken ingin memberi tahu Mei bahwa ia pergi untuk berjalan-jalan. Ucapan sopan mana yang menyampaikan tujuan itu?",
+      "stem": "",
+      "options": [
+        "公園[こうえん]に行[い]きます。",
+        "散歩[さんぽ]に行[い]きます。",
+        "買[か]い物[もの]に行[い]きます。",
+        "旅行[りょこう]に行[い]きます。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "公園[こうえん] memberi tahu tempat yang dituju. Mei sudah tahu tempatnya dan ingin tahu untuk apa Ken pergi.",
+        "Tepat. 散歩[さんぽ]に menjelaskan bahwa tujuan Ken pergi adalah berjalan-jalan.",
+        "買[か]い物[もの]に menyatakan tujuan berbelanja. Kegiatan Ken di taman adalah berjalan-jalan.",
+        "旅行[りょこう]に menyebut berwisata sebagai tujuan. Ken ingin menyampaikan rencana berjalan-jalan di taman."
+      ]
+    },
+    {
+      "prompt": "Ani dan Rin sedang membahas satu rencana: Ani pergi ke pusat perbelanjaan untuk berbelanja. Baca dua ucapan Ani berikut. Apa fungsi に pada masing-masing kalimat?",
+      "stem": "デパートに行[い]きます。\n買[か]い物[もの]に行[い]きます。",
+      "options": [
+        "Keduanya menandai tempat tujuan.",
+        "Kalimat pertama menandai tujuan kegiatan. Kalimat kedua menandai tempat tujuan.",
+        "Kalimat pertama menandai tempat tujuan. Kalimat kedua menandai tujuan kegiatan.",
+        "Keduanya menandai waktu keberangkatan."
+      ],
+      "answer": 2,
+      "feedback": [
+        "デパート adalah tempat. 買[か]い物[もの] adalah kegiatan berbelanja, jadi に pada kalimat kedua menyatakan tujuan kegiatan.",
+        "Urutannya terbalik. デパート menjawab “ke mana”, sedangkan 買[か]い物[もの] menjawab “untuk apa”.",
+        "Tepat. に mengikuti nama tempat di kalimat pertama dan nama kegiatan di kalimat kedua.",
+        "Kedua kalimat belum menyebut waktu. Perhatikan bahwa に mengikuti nama tempat atau kegiatan."
+      ]
+    },
+    {
+      "prompt": "Hana akan pergi ke supermarket untuk berbelanja lusa. Perbaiki partikel setelah 買[か]い物[もの] sambil mempertahankan waktu, tempat, kegiatan, dan bentuk sopan untuk rencananya.",
+      "stem": "明後日[あさって]、スーパーへ買[か]い物[もの]を行[い]きます。",
+      "options": [
+        "明後日[あさって]、スーパーへ買[か]い物[もの]で行[い]きます。",
+        "明後日[あさって]、スーパーへ買[か]い物[もの]に行[い]きました。",
+        "明後日[あさって]、スーパーへ買[か]い物[もの]を行[い]きます。",
+        "明後日[あさって]、スーパーへ買[か]い物[もの]に行[い]きます。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Rencana Hana adalah pergi untuk berbelanja. Setelah nomina kegiatan, pola yang diminta memakai に.",
+        "に sudah diletakkan setelah kegiatan. Namun, 行[い]きました menyebut perjalanan yang sudah terjadi, sedangkan Hana berencana pergi lusa.",
+        "を masih terbawa dari kalimat awal. Gunakan に setelah 買[か]い物[もの] untuk menunjukkan tujuan pergi.",
+        "Tepat. スーパーへ tetap menyebut tempat, 買[か]い物[もの]に menyatakan tujuan, dan 行[い]きます sesuai dengan rencana lusa."
+      ]
+    },
+    {
+      "prompt": "Yui (A) bertanya tentang rencana besok kepada Sora (B). Mereka belum membicarakan nama tempat. Informasi apa yang Sora berikan lewat jawabannya?",
+      "stem": "A: 明日[あした]は何[なに]をしますか。\nB: 旅行[りょこう]に行[い]きます。",
+      "options": [
+        "Sora berencana pergi berwisata besok. Tempatnya belum disebut.",
+        "Sora sudah pergi berwisata kemarin.",
+        "Yui berencana pergi berwisata besok.",
+        "Sora berencana pergi berbelanja besok."
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. 旅行[りょこう]に menyebut tujuan berwisata. Waktu besok sudah jelas dari pertanyaan, sementara tempat wisata belum disebut.",
+        "Sora memakai 行[い]きます dalam pembicaraan tentang besok. Jawabannya menyebut rencana yang masih akan dilakukan.",
+        "Yui yang bertanya. Sora yang menjawab dengan rencananya sendiri.",
+        "旅行[りょこう] adalah wisata atau perjalanan. Tujuan berbelanja disebut dengan 買[か]い物[もの]に."
+      ]
+    }
+  ],
+  "goal": "Menyatakan kegiatan yang menjadi tujuan pergi dengan N kegiatan + に + 行[い]きます.",
+  "situation": "Ani berencana pergi ke pusat perbelanjaan. Rin sudah tahu tempat yang Ani tuju dan ingin tahu untuk apa Ani pergi. Ani menjelaskan bahwa ia akan pergi ke sana untuk berbelanja.",
+  "formationPattern": "tempat + へ + N kegiatan + に + 行[い]きます",
+  "formation": {
+    "steps": [
+      {
+        "from": "デパート・買[か]い物[もの]・行[い]きます",
+        "to": "デパートへ買[か]い物[もの]に行[い]きます。",
+        "note": "Gunakan へ setelah tempat, に setelah kegiatan, lalu tambahkan 行[い]きます."
+      }
+    ],
+    "rows": [
+      {
+        "base": "買[か]い物[もの]",
+        "formed": "買[か]い物[もの]に行[い]きます。",
+        "note": "に menandai tujuan berbelanja."
+      },
+      {
+        "base": "散歩[さんぽ]",
+        "formed": "散歩[さんぽ]に行[い]きます。",
+        "note": "に menandai tujuan berjalan-jalan."
+      },
+      {
+        "base": "旅行[りょこう]",
+        "formed": "旅行[りょこう]に行[い]きます。",
+        "note": "に menandai tujuan berwisata."
+      }
+    ],
+    "note": "Letakkan に tepat setelah nomina kegiatan. Pada contoh Ani, tempatnya disebut lebih dulu dengan へ. Jika lawan bicara sudah tahu tempatnya, kamu cukup menyebut kegiatan yang diikuti に dan 行[い]きます."
+  },
+  "mistakes": [
+    {
+      "wrong": "デパートへ買[か]い物[もの]を行[い]きます。",
+      "right": "デパートへ買[か]い物[もの]に行[い]きます。",
+      "reason": "Rencana Ani tetap pergi ke pusat perbelanjaan untuk berbelanja. Dalam pola ini, gunakan に setelah 買[か]い物[もの] untuk menunjukkan tujuan kegiatan.",
+      "kind": "form"
+    }
+  ],
+  "summary": [
+    "Gunakan N kegiatan + に + 行[い]きます untuk menyatakan kegiatan yang menjadi tujuan pergi.",
+    "Sebut tempat dengan partikel tempat jika perlu. Jika tempatnya jelas, kamu bisa langsung menyebut kegiatan.",
+    "Dalam cerita masa lalu, 行[い]きました menyatakan bahwa orang itu sudah pergi. Kegiatan sebelum に tetap menyebut tujuannya."
+  ],
+  "meaningPage": {
+    "layout": "sentence-patterns",
+    "example": {
+      "ja": "デパートへ買[か]い物[もの]に行[い]きます。",
+      "translation": "Saya pergi ke pusat perbelanjaan untuk berbelanja."
+    }
+  },
+  "sentencePages": {
+    "formation": {
+      "heading": "Letakkan に setelah nama kegiatan",
+      "pattern": "tempat + へ + N kegiatan + に + 行[い]きます",
+      "rows": [
+        {
+          "use": "買[か]い物[もの] · berbelanja. Tempat belanja sudah disebut.",
+          "ja": "買[か]い物[もの]に行[い]きます。",
+          "translation": "Saya pergi berbelanja."
+        },
+        {
+          "use": "散歩[さんぽ] · berjalan-jalan. Teman sudah tahu tempatnya di taman.",
+          "ja": "散歩[さんぽ]に行[い]きます。",
+          "translation": "Saya pergi berjalan-jalan."
+        },
+        {
+          "use": "旅行[りょこう] · berwisata. Tujuan wisatanya sudah dibicarakan.",
+          "ja": "旅行[りょこう]に行[い]きます。",
+          "translation": "Saya pergi berwisata."
+        }
+      ],
+      "note": "Letakkan に tepat setelah nomina kegiatan. Pada contoh Ani, tempatnya disebut lebih dulu dengan へ. Jika lawan bicara sudah tahu tempatnya, kamu cukup menyebut kegiatan yang diikuti に dan 行[い]きます."
+    },
+    "examples": {
+      "heading": "Rencana dan tujuan pergi",
+      "sentence": {
+        "label": "Rencana belanja besok",
+        "ja": "明日[あした]、スーパーへ買[か]い物[もの]に行[い]きます。",
+        "translation": "Besok saya pergi ke supermarket untuk berbelanja."
+      },
+      "dialogue": {
+        "label": "Rencana pergi ke taman",
+        "turns": [
+          {
+            "ja": "A: 今日[きょう]は公園[こうえん]へ行[い]きますか。",
+            "translation": "A: Hari ini kamu akan pergi ke taman?"
+          },
+          {
+            "ja": "B: はい、散歩[さんぽ]に行[い]きます。",
+            "translation": "B: Iya, saya akan pergi berjalan-jalan."
+          }
+        ],
+        "note": "Nao sudah menyebut 公園[こうえん]へ, jadi Mio tidak perlu mengulang tempatnya. 散歩[さんぽ]に menambahkan informasi bahwa tujuan Mio adalah berjalan-jalan."
+      },
+      "reading": {
+        "label": "Catatan akhir pekan Yui",
+        "ja": "昨日[きのう]の朝[あさ]は休[やす]みでした。公園[こうえん]へ散歩[さんぽ]に行[い]きました。",
+        "translation": "Kemarin pagi saya libur. Saya pergi ke taman untuk berjalan-jalan."
+      }
+    },
+    "usage": {
+      "heading": "Pilih informasi sesuai percakapan",
+      "steps": [
+        "Tentukan informasi yang dicari lawan bicara. Sebut tempat jika ia perlu tahu ke mana kamu pergi. Sebut kegiatan jika ia ingin tahu untuk apa kamu pergi.",
+        "Pilih nomina yang benar-benar menyebut kegiatan, seperti 散歩[さんぽ] untuk berjalan-jalan. Letakkan に setelahnya.",
+        "Jika tempatnya belum jelas atau kamu ingin menyebut kedua informasi, tambahkan tempat + へ sebelum kegiatan. Pilih 行[い]きます untuk rencana seperti Ani, atau 行[い]きました bila sedang menceritakan perjalanan yang sudah terjadi."
+      ],
+      "borderlineTitle": "Saat ingin membeli baju",
+      "borderline": "Rin ingin pergi ke pusat perbelanjaan untuk membeli baju. Ia tahu barang yang ingin dibeli, yaitu 服[ふく]. Untuk menyampaikan kegiatan secara umum dengan pola ini, Rin dapat mengatakan デパートへ買[か]い物[もの]に行[い]きます。 服[ふく] menyebut barang yang ingin dibeli. 買[か]い物[もの] menyebut kegiatan berbelanja. Untuk menyatakan tindakan khusus “pergi untuk membeli baju”, bentuk tujuan berbasis verba dipelajari terpisah."
+    },
+    "comparison": {
+      "heading": "Ke mana pergi dan untuk apa",
+      "leftLabel": "Tempat + に",
+      "rightLabel": "Kegiatan + に",
+      "rows": [
+        {
+          "aspect": "Ucapan Ani",
+          "left": "デパートに行[い]きます。",
+          "right": "買[か]い物[もの]に行[い]きます。"
+        },
+        {
+          "aspect": "Arti",
+          "left": "Saya pergi ke pusat perbelanjaan.",
+          "right": "Saya pergi berbelanja."
+        },
+        {
+          "aspect": "Informasi sebelum に",
+          "left": "デパート adalah tempat yang dituju.",
+          "right": "買[か]い物[もの] adalah kegiatan yang menjadi tujuan pergi."
+        }
+      ],
+      "mistakesHeading": "Sesuaikan fokus dan periksa partikelnya",
+      "mistakes": [
+        {
+          "wrong": "デパートに行[い]きます。",
+          "right": "買[か]い物[もの]に行[い]きます。",
+          "reason": "Ucapan pertama wajar untuk memberi tahu Rin ke mana Ani pergi. Setelah tempatnya jelas, ucapan kedua menyampaikan tujuan pergi, yaitu berbelanja.",
+          "label": "Alihkan fokus dari tempat ke kegiatan",
+          "context": "Rin sudah tahu bahwa Ani akan pergi ke pusat perbelanjaan. Kini ia ingin tahu untuk apa Ani pergi.",
+          "kind": "alternative"
+        },
+        {
+          "wrong": "デパートへ買[か]い物[もの]を行[い]きます。",
+          "right": "デパートへ買[か]い物[もの]に行[い]きます。",
+          "reason": "Rencana Ani tetap pergi ke pusat perbelanjaan untuk berbelanja. Dalam pola ini, gunakan に setelah 買[か]い物[もの] untuk menunjukkan tujuan kegiatan.",
+          "label": "Tandai tujuan kegiatan dengan に",
+          "kind": "form"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Latihan",
+      "intro": "Perhatikan apakah nomina sebelum に menyebut tempat atau kegiatan. Gunakan informasi dari setiap adegan untuk menentukan jawaban."
+    },
+    "summary": {
+      "heading": "Sebut tujuan pergi dengan に",
+      "points": [
+        "Gunakan N kegiatan + に + 行[い]きます untuk menyatakan kegiatan yang menjadi tujuan pergi.",
+        "Sebut tempat dengan partikel tempat jika perlu. Jika tempatnya jelas, kamu bisa langsung menyebut kegiatan.",
+        "Dalam cerita masa lalu, 行[い]きました menyatakan bahwa orang itu sudah pergi. Kegiatan sebelum に tetap menyebut tujuannya."
+      ],
+      "production": {
+        "heading": "Ceritakan rencana hari Minggu",
+        "prompt": "Kamu akan pergi ke taman pada hari Minggu untuk berjalan-jalan. Tulis satu kalimat sopan dalam bahasa Jepang yang menyebut tempat dan kegiatan yang menjadi tujuan pergimu."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "**デパートへ** menyebut pusat perbelanjaan sebagai tempat yang Ani tuju. **買[か]い物[もの]に** menjelaskan tujuannya, yaitu berbelanja. **行[い]きます** menyatakan tindakan pergi dalam bentuk sopan.",
+        "conclusion": "Rin sudah tahu tempatnya. Informasi yang ia perlukan dari jawaban Ani adalah kegiatan yang ingin Ani lakukan di sana.",
+        "note": {
+          "heading": "Jika tempatnya sudah diketahui",
+          "body": "Ani bisa mengatakan 買[か]い物[もの]に行[い]きます。 tentang rencana yang sama. Bagian 買[か]い物[もの]に tetap menyampaikan tujuan pergi."
+        }
+      },
+      "formation": {
+        "intro": "N kegiatan adalah nomina yang menyebut apa yang hendak dilakukan. Di bawah, Rin mengecek apakah Ani akan pergi berbelanja. Ani mengonfirmasi sambil menyebut tempatnya.",
+        "parts": [
+          {
+            "form": "tempat + へ",
+            "label": "Ke mana"
+          },
+          {
+            "form": "N kegiatan + に",
+            "label": "Untuk apa"
+          },
+          {
+            "form": "行[い]きます",
+            "label": "Tindakan pergi"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "デパートへ",
+            "買[か]い物[もの]に",
+            "行[い]きます。"
+          ],
+          "translation": "Saya pergi ke pusat perbelanjaan untuk berbelanja."
+        },
+        "rowsHeading": "Pilih nomina berdasarkan tujuan pergi",
+        "typeNote": "Pada 買[か]い物[もの]に, に menjadikan kegiatan berbelanja sebagai tujuan pergi. Nama kegiatannya langsung mendahului に. 行[い]きます adalah bentuk sopan dari 行[い]く.",
+        "questionHeading": "Ani mengonfirmasi rencana belanjanya",
+        "turns": [
+          {
+            "label": "Rin",
+            "ja": "A: 買[か]い物[もの]に行[い]きますか。",
+            "translation": "A: Kamu mau pergi berbelanja?"
+          },
+          {
+            "label": "Ani",
+            "ja": "B: はい、デパートへ買[か]い物[もの]に行[い]きます。",
+            "translation": "B: Iya, saya pergi ke pusat perbelanjaan untuk berbelanja."
+          }
+        ],
+        "noteHeading": "Tempat dan kegiatan punya peran masing-masing"
+      },
+      "examples": {
+        "intro": "Cari tempat dan kegiatan pada ucapan. Perhatikan juga waktu yang diketahui dari konteks.",
+        "sentenceContext": "Sora ingin membeli bahan untuk makan malam besok. Ia memberi tahu Hana bahwa ia akan pergi berbelanja ke supermarket.",
+        "dialogueContext": "Nao (A) sudah mendengar bahwa Mio (B) mungkin akan pergi ke taman. Nao menanyakan rencana itu. Mio mengonfirmasi dan menyebut bahwa ia ingin berjalan-jalan.",
+        "readingContext": "Pada Senin, Yui menulis catatan akhir pekan. Ia menyebut jadwalnya pada Minggu pagi dan tujuannya pergi ke taman.",
+        "sentenceNote": "明日[あした] menetapkan waktunya. スーパーへ menyebut tempat yang dituju Sora. 買[か]い物[もの]に menyebut kegiatan yang ia rencanakan.",
+        "readingNote": "Kalimat pertama memberi waktu untuk catatannya. 行[い]きました menyatakan bahwa Yui sudah pergi, dan 散歩[さんぽ]に memberi tujuannya. Catatan itu belum menyebut apakah ia menyelesaikan kegiatan jalan-jalannya."
+      },
+      "usage": {
+        "intro": "Bayangkan apa yang sudah diketahui lawan bicara sebelum kamu menjelaskan tujuan pergi.",
+        "titles": [
+          "Kenali informasi yang dibutuhkan",
+          "Pilih nama kegiatannya",
+          "Tentukan apakah tempat perlu disebut"
+        ],
+        "examplesHeading": "Contoh penggunaan",
+        "examples": [
+          {
+            "label": "Pergi ke perpustakaan untuk belajar",
+            "ja": "図書館[としょかん]へ勉強[べんきょう]に行[い]きます。",
+            "translation": "Saya pergi ke perpustakaan untuk belajar."
+          },
+          {
+            "label": "Pergi ke taman untuk jalan-jalan",
+            "ja": "朝[あさ]、公園[こうえん]へ散歩[さんぽ]に行[い]きます。",
+            "translation": "Pagi hari saya pergi ke taman untuk jalan-jalan."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Ani punya satu rencana, yaitu pergi ke pusat perbelanjaan untuk berbelanja. Ia dapat menyebut tempat atau kegiatan sesuai informasi yang dibutuhkan Rin.",
+        "closingHeading": "Saat tempat dan kegiatan disebut bersama",
+        "closing": "Untuk menyebut keduanya, Ani memakai デパートへ untuk tempatnya dan 買[か]い物[もの]に untuk kegiatannya. Keduanya muncul sebelum 行[い]きます dalam ucapan yang sama.",
+        "closingExamples": [
+          {
+            "ja": "デパートへ買[か]い物[もの]に行[い]きます。",
+            "translation": "Saya pergi ke pusat perbelanjaan untuk berbelanja."
+          }
+        ]
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G070-Q4",
+            "heading": "Sebut tujuan pergi Ken"
+          },
+          {
+            "questionId": "G070-Q5",
+            "heading": "Bedakan dua fungsi に"
+          },
+          {
+            "questionId": "G070-Q6",
+            "heading": "Perbaiki partikel tujuan"
+          },
+          {
+            "questionId": "G070-Q7",
+            "heading": "Pahami rencana wisata"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "日曜日[にちようび]",
+            "translation": "hari Minggu"
+          },
+          {
+            "ja": "公園[こうえん]",
+            "translation": "taman"
+          },
+          {
+            "ja": "散歩[さんぽ]",
+            "translation": "jalan-jalan"
+          }
+        ],
+        "rubric": [
+          "Nomina sebelum に menyebut kegiatan berjalan-jalan.",
+          "Taman dinyatakan dengan へ atau に agar perannya sebagai tempat tujuan jelas.",
+          "行[い]きます mengikuti frasa tujuan dan sesuai dengan rencana hari Minggu.",
+          "Tulisan kana diterima untuk kanji yang belum dipelajari."
+        ],
+        "writingHint": "Tentukan dulu frasa tempat dan frasa kegiatan, lalu gunakan bentuk sopan untuk rencana pergi."
+      }
+    }
+  }
 };

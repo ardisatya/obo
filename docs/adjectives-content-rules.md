@@ -41,9 +41,9 @@ Simpan overlay sebagai `content/learn/grammar-v2/Gxxx.mjs` dan ekspor satu objek
 | `definition` | Fungsi bentuk sifat dalam tujuan materi tersebut. |
 | `indonesianContrast` | Penjelasan sumber kebingungan bagi penutur Indonesia. |
 | `meaning` | Penjelasan Indonesia minimal 150 karakter; pisahkan paragraf dengan `\n\n`. |
-| `visual` | `kind`, `caption`, dan 2–5 `items`. |
-| `decisions` | 3–5 `steps`; satu `borderline` dengan `situation`, `choice`, `reason`. |
-| `comparison` | `title`, `leftLabel`, `rightLabel`; 2–5 `rows` berisi `aspect`, `left`, `right`. |
+| `visual` | `kind`, `caption`, dan minimal satu `items`, tanpa kuota maksimum. |
+| `decisions` | Minimal satu `steps`; satu `borderline` dengan `situation`, `choice`, `reason`. |
+| `comparison` | `title`, `leftLabel`, `rightLabel`; minimal satu `rows` berisi `aspect`, `left`, `right`. |
 | `examples` | Tepat tiga contoh: `sentence`, `dialogue`, `reading`. |
 | `production` | `prompt`, `given`, `rubric`, `sample`, `translation`, `note`. |
 | `questions` | Tepat empat soal: konteks, nuansa, koreksi, penerapan. |
@@ -64,9 +64,11 @@ Jika kutipan Jepang berlanjut langsung ke akhiran, sebaiknya bold seluruh frasa 
 
 ### Status layout Adjectives
 
-G040 menggunakan cangkang umum dengan `visual.kind: 'anatomy'`. Implementasi saat ini belum mendukung `meaningPage.layout: 'adjectives'` dan belum membaca payload `adjectivePages` atau `adjectivesPages`.
+G040 kini mengikuti tujuh halaman tutor seimbang dengan `meaningPage: {layout:'adjectives',example:{ja,translation}}`, `visual.kind: 'anatomy'`, dan `adjectivePages` yang memiliki `tutor` lengkap. Nama field yang benar adalah `adjectivePages`, bukan `adjectivesPages`. Materi tanpa payload tambahan mempertahankan renderer sebelumnya.
 
-Untuk mengikuti G040, isi field umum dan biarkan `meaningPage` serta payload panel khusus tidak ditulis. Layout `adjectives` yang belum dikenali akan gagal validasi; payload baru yang tidak diproses composer tidak akan mengisi UI.
+Payload ini tidak menggantikan field umum. Keenam bagian `adjectivePages` adalah `formation`, `examples`, `usage`, `comparison`, `practice`, dan `summary`, ditambah `tutor` lengkap untuk tujuh halaman. `tutor.meaning` memakai model frame dengan contoh, penjelasan, kesimpulan, catatan dan pembanding. `tutor.formation.parts` serta `worked.parts` harus sama banyak dan berurutan; jumlahnya fleksibel. Tabel contoh mengambil `adjectivePages.formation.rows`, dengan header opsional `{type,example,translation}`. Judul langkah tutor harus sama banyak dengan `usage.steps`, dan judul soal harus menunjuk ID aktif yang unik. Contoh pengingat Ringkasan berasal dari `meaningPage.example`.
+
+Daftar penjelasan wajib minimal satu item tanpa maksimum; contoh tambahan penggunaan, koreksi, unsur bantuan dan judul soal boleh kosong. Penutup perbandingan opsional; `closingHeading` membutuhkan `closing` yang berisi teks dan menampilkannya sebagai catatan sand. `closingExamples` opsional berisi pasangan `{ja,translation}`. Semua teks bersarang yang mengandung kanji diperiksa anotasinya. Struktur lengkap tersedia pada [aturan umum](grammar-content-rules.md) dan [prompt authoring Adjectives](adjectives-content-prompt.md).
 
 Strand Adjectives tidak mewajibkan semua materi memakai `anatomy`. Validator menerima `position`, `focus`, `anatomy`, `formation`, `frame`, dan `timeline`. Pilih berdasarkan konsep; gunakan `anatomy` saat perlu memisahkan unsur sifat dan penutupnya seperti G040.
 
@@ -100,7 +102,7 @@ visual: {
 },
 ```
 
-Validator menerima 2–5 item. Tiga item pada contoh merupakan pilihan penyajian G040, bukan jumlah wajib untuk seluruh strand.
+Validator menerima minimal satu item tanpa batas maksimum. Tiga item pada contoh merupakan pilihan penyajian G040, bukan kuota seluruh strand. Pada model rumus berurutan, unsur harus membentuk satu contoh yang konsisten.
 
 ## 4. Makna, keputusan, dan perbandingan
 
@@ -124,8 +126,8 @@ Untuk ID lain, sesuaikan keputusan dan perbandingan dengan tujuan dalam inventar
 | Urutan | `kind` | Ketentuan |
 | --- | --- | --- |
 | 1 | `sentence` | Satu kalimat dengan konteks jelas. |
-| 2 | `dialogue` | 2–4 giliran, penanda pembicara di awal baris, termasuk `A:` dan `B:`. |
-| 3 | `reading` | 2–3 kalimat koheren; gunakan pemisah akhir kalimat `。`, `！`, atau `？`. |
+| 2 | `dialogue` | Minimal dua giliran, penanda pembicara di awal baris, termasuk `A:` dan `B:`. |
+| 3 | `reading` | Minimal dua kalimat koheren; gunakan pemisah akhir kalimat `。`, `！`, atau `？`. |
 
 Masing-masing wajib memiliki `kind`, `context`, `ja`, `translation`, dan `note`. Ketiga teks `ja` harus berbeda. Terjemahan tidak menggantikan kewajiban catatan.
 
@@ -142,6 +144,8 @@ Contoh satu objek lengkap:
 ```
 
 Gunakan `\n` untuk memisahkan giliran dialog. Setiap rangkaian kanji pada konten Jepang harus memiliki `[bacaan kana]`, termasuk bentuk visual, stem, pilihan jawaban, contoh produksi, dan kutipan dalam penjelasan.
+
+Kurung siku dalam data dicadangkan untuk furigana yang melekat pada kanji. Label rumus seperti kata sifat atau nomina memakai kurung biasa, misalnya `(kata sifat)` dan `(nomina)`, atau simbol yang dijelaskan. `[kata sifat]` dapat memicu error furigana saat teks diperiksa. Anotasi yang benar seperti `面白[おもしろ]い` tetap memakai kurung siku.
 
 Jangan menyertakan `TODO`, `PLACEHOLDER`, `lorem ipsum`, karakter rusak `�`, atau dua tanda tanya berurutan (`??`).
 
@@ -174,8 +178,8 @@ Pastikan hanya ada satu jawaban yang jelas berdasarkan konteks. Jika menggunakan
 `production` wajib memiliki:
 
 - `prompt`: tugas menulis dengan konteks jelas.
-- `given`: 1–8 unsur bantuan yang tidak kosong.
-- `rubric`: 2–8 poin evaluasi yang tidak kosong.
+- `given`: nol atau lebih unsur bantuan; setiap item yang disertakan harus berisi teks.
+- `rubric`: minimal satu poin evaluasi yang tidak kosong, tanpa maksimum.
 - `sample`: contoh jawaban Jepang dengan anotasi lengkap.
 - `translation`: terjemahan contoh jawaban.
 - `note`: catatan yang tidak kosong.
@@ -187,9 +191,9 @@ Contoh jawaban menjadi bukti editorial. Tulisan mandiri tetap tidak dinilai otom
 G040 mewarisi field dasar seperti tujuan, situasi, pola pembentukan, kesalahan umum, dan ringkasan. Composer mendukung penggantian `goal`, `situation`, `formation`, `mistakes`, dan `summary` jika diperlukan:
 
 - `goal` dan `situation` tidak boleh kosong.
-- `formation` memiliki `note`, minimal satu `steps` dengan `from`, `to`, `note`, dan minimal dua `rows` dengan `base`, `formed`, `note`.
-- `mistakes` minimal satu item dengan `wrong`, `right`, `reason`; bentuk salah dan perbaikannya tidak boleh identik.
-- `summary` tepat tiga poin berbeda yang tidak kosong.
+- `formation` memiliki `note`, minimal satu `steps` dengan `from`, `to`, `note`, dan minimal satu `rows` dengan `base`, `formed`, `note`.
+- `mistakes` boleh kosong; jika disertakan, setiap item memiliki `wrong`, `right`, `reason` dan kedua bentuk tidak identik. Alternatif gramatikal pada panel perbandingan memakai `kind:'alternative'` agar tampil netral tanpa coretan.
+- `summary` minimal satu poin berbeda yang tidak kosong, tanpa maksimum.
 - `formationPattern` dapat mengganti string pola pembentukan tingkat materi; field ini berbeda dari objek `formation`.
 
 Periksa hasil gabungan overlay dan field warisan agar seluruh tujuh bagian tetap konsisten dengan tujuan materi. Jangan menganggap penggantian teks Makna otomatis memperbarui bagian lain.
@@ -222,8 +226,8 @@ Data preview berada di `.obo-preview/learn/n5.json`. Menyimpan file saja tidak m
 - [ ] ID, nama file, dan tujuan materi sesuai inventaris.
 - [ ] File terdaftar satu kali dalam manifest jika akan diaktifkan.
 - [ ] Semua field utama lengkap dan tidak kosong.
-- [ ] Visual dipilih berdasarkan konsep dan memiliki 2–5 item.
-- [ ] Tidak memakai layout atau payload Adjectives yang belum didukung.
+- [ ] Visual dipilih berdasarkan konsep dan memiliki minimal satu item tanpa pengisi untuk mengejar kuota.
+- [ ] Jika memakai tutor Adjectives, layout `adjectives`, visual `anatomy`, `adjectivePages` dan `tutor` lengkap saling cocok; slot contoh/judul langkah/ID soal konsisten.
 - [ ] Contoh berurutan sentence/dialogue/reading, semuanya memiliki `note`.
 - [ ] Anotasi kanji lengkap dan jumlah giliran/kalimat sesuai.
 - [ ] Empat soal mempunyai empat pilihan dan empat feedback yang berbeda.

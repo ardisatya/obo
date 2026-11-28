@@ -22,7 +22,7 @@ export function compileLexicon(inventory,authored){
     validateLexiconText(q.prompt,entry.id+' prompt');if(typeof q.stem!=='string')throw Error('Stem tidak valid');if(q.stem)validateLexiconText(q.stem,entry.id+' stem');
     if(q.options?.length!==4||new Set(q.options).size!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3||q.feedback?.length!==4||new Set(q.feedback).size!==4)throw Error('Pilihan/feedback tidak valid: '+entry.id);
     q.options.forEach(text=>validateLexiconText(text,entry.id+' option'));q.feedback.forEach(text=>validateLexiconText(text,entry.id+' feedback'));
-    return {id:`${entry.id}-Q${i+1}`,prompt:q.prompt,stem:q.stem,skill:i===0?'meaning':'application',options:q.options.map((text,n)=>({id:'abcd'[n],text})),correctOptionId:'abcd'[q.answer],explanation:q.feedback[q.answer],optionFeedback:Object.fromEntries(q.feedback.map((text,n)=>['abcd'[n],text]))};
+    return {id:`${entry.id}-Q${i+1}`,prompt:q.prompt,stem:q.stem,skill:i===0?'meaning':'application',...(q.hideFurigana?{hideFurigana:true}:{}),options:q.options.map((text,n)=>({id:'abcd'[n],text})),correctOptionId:'abcd'[q.answer],explanation:q.feedback[q.answer],optionFeedback:Object.fromEntries(q.feedback.map((text,n)=>['abcd'[n],text]))};
    });
    items.push({id:entry.id,unitId:original.unitId,track,term:track==='kanji'?original.character:original.term,reading:track==='kanji'?'':original.reading,sourceMeaningEn:original.meaningEn,meaning:entry.meaning,usage:entry.usage,examples:entry.examples,...(track==='kanji'?{on:original.on,kun:original.kun}:{}),questions});
   }

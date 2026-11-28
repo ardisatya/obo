@@ -1,80 +1,306 @@
 export default {
   id: 'G005',
-  title: 'Menghubungkan kata benda dengan ～の',
-  heading: 'の menempelkan: “punya siapa, jenis apa.”',
-  definition: 'Bahasa Indonesia memakai “punya” atau urutan kata: “buku saya”. Bahasa Jepang memakai の tanpa kata tambahan: N1のN2, dengan penjelas di depan dan yang dijelaskan di belakang. の hanya menghubungkan kata benda dengan kata benda — tidak pernah berdiri sendiri.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'の (milik)', description: 'AのB = B milik A.', ja: 'これは私[わたし]の本[ほん]です。', translation: 'Ini buku saya.' },
-    { label: 'の (jenis)', description: 'AのB = B jenis A.', ja: 'これは日本語[にほんご]の本[ほん]です。', translation: 'Ini buku bahasa Jepang.' }
-  ], note: 'の tidak pernah berdiri sendiri sebagai predikat. Ia selalu berada di antara dua kata benda.' },
-  particlePages: {
-    formation: { heading: 'Penjelas dulu, yang dijelaskan belakangan.', pattern: 'N1 ＋ の ＋ N2', rows: [
-      { use: 'Kepemilikan', ja: '先生[せんせい]のかばんです。', translation: 'Tas milik guru.' },
-      { use: 'Jenis / bahasa', ja: '日本語[にほんご]の先生[せんせい]です。', translation: 'Guru bahasa Jepang.' },
-      { use: 'Asal / tempat', ja: '学校[がっこう]の時計[とけい]です。', translation: 'Jam sekolah.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan menaruh の setelah kata kerja atau kata sifat di level ini. の hanya menghubungkan kata benda dengan kata benda. Jangan juga membalik urutannya: 本[ほん]の私[わたし] berarti “saya milik buku” — terbalik.', note: 'Urutan selalu penjelas dulu, yang dijelaskan belakangan: 私[わたし]の本[ほん] = “buku (yang) saya”.' },
-    examples: { heading: 'Tiga situasi kepemilikan.',
-      sentence: { label: '1 · Kalimat tunggal — menunjuk milik guru', ja: 'あれは先生[せんせい]の車[くるま]です。', translation: 'Itu mobil milik guru.' },
-      dialogue: { label: '2 · Dialog — bertanya pemilik', turns: [
-        { ja: 'A：これはだれの本[ほん]ですか。', translation: 'Ini buku siapa?' },
-        { ja: 'B：私[わたし]の本[ほん]です。', translation: 'Buku saya.' }
-      ], note: 'Bertanya pemilik memakai だれの — kata tanya だれ ditambah の, persis seperti 私[わたし]の. Jawabannya cukup 私[わたし]の本[ほん]です.' },
-      reading: { label: '3 · Bacaan singkat — tiga の', ja: '私[わたし]の名前[なまえ]はアニです。私[わたし]の先生[せんせい]は田中[たなか]さんです。田中[たなか]さんは日本語[にほんご]の先生[せんせい]です。', translation: 'Nama saya Ani. Guru saya Bapak Tanaka. Bapak Tanaka adalah guru bahasa Jepang. の pertama milik, の ketiga jenis.' }
-    },
-    usage: { heading: 'Cara menyusunnya dalam 4 langkah.', steps: [
-      'Tentukan benda yang mau dijelaskan — itu N2, taruh di belakang.',
-      'Tentukan penjelasnya — pemilik atau jenisnya — itu N1, taruh di depan.',
-      'Sambung dengan の: N1のN2.',
-      'Kalau mau bertanya pemiliknya, ganti N1 dengan だれの: だれの本[ほん]ですか。'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '私[わたし]の本[ほん]です。', description: 'Buku milik saya. の menghubungkan saya dan buku menjadi satu frasa.' },
-      { ja: '私[わたし]は学生[がくせい]です。', description: '“Saya pelajar” — は menandai topik, bukan milik. Jangan campur: 私[わたし]の学生[がくせい] berarti “pelajar milik saya”.' }
-    ], note: 'の dan は sering muncul dalam satu kalimat, tetapi perannya berbeda: の di dalam frasa benda, は membuka topik kalimat.' },
-    comparison: { heading: 'の vs は — penghubung vs topik.', leftLabel: 'AのB', rightLabel: 'AはBです', rows: [
-      { aspect: 'Peran', left: 'Menghubungkan dua kata benda', right: 'Menandai topik lalu memberi berita' },
-      { aspect: 'Hasil', left: 'Satu frasa benda', right: 'Satu kalimat utuh' },
-      { aspect: 'Contoh', left: '私[わたし]の本[ほん]', right: '私[わたし]は学生[がくせい]です' },
-      { aspect: 'Setelahnya', left: 'Wajib kata benda', right: 'Predikat (です)' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '本[ほん]の私[わたし]です。', right: '私[わたし]の本[ほん]です。', reason: 'Urutan terbalik: penjelas (pemilik) selalu di depan, yang dijelaskan di belakang.' },
-      { wrong: '私[わたし]の学生[がくせい]です。', right: '私[わたし]は学生[がくせい]です。', reason: 'Mau menyatakan identitas diri, bukan “pelajar milik saya” — pakai は, bukan の.' },
-      { wrong: 'だれは本[ほん]ですか。', right: 'だれの本[ほん]ですか。', reason: 'Bertanya pemilik memakai だれの. だれは menanyakan topik, bukan pemilik.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'の menghubungkan dua kata benda: penjelas di depan, yang dijelaskan di belakang.',
-      'AのB bisa berarti milik (私[わたし]の本[ほん]) atau jenis (日本語[にほんご]の本[ほん]).',
-      'Bertanya pemilik: だれの ＋ N ですか.'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Perkenalkan buku catatanmu: katakan itu buku catatan milikmu.' } }
+  title: 'Menghubungkan dua nomina dengan ～の',
+  heading: 'の menghubungkan kata benda dengan keterangannya.',
+  definition: 'Di hari pertama kelas bahasa Jepang, para peserta bergiliran memperkenalkan diri. Saat mendapat giliran, Ani menyebut namanya.',
+  meaningPage: {
+    layout: 'particles',
+    examples: [
+      {
+        label: 'Ani memperkenalkan diri',
+        description: 'Ani memakai satu frasa untuk menunjukkan bahwa nama yang ia sebut adalah namanya sendiri.',
+        ja: '私[わたし]の名前[なまえ]はアニです。',
+        translation: 'Nama saya Ani.'
+      }
+    ],
+    note: 'Baca 名前[なまえ] untuk menemukan apa yang sedang disebut. Lihat kata sebelum の untuk mengetahui nama siapa.'
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “punya” atau urutan “buku saya”. Bahasa Jepang memakai の tanpa kata tambahan, dan urutannya tetap: penjelas dulu, yang dijelaskan belakangan. “Buku Ani” dalam bahasa Indonesia sudah berurutan sama — tetapi “Ani buku” tanpa の tidak bisa berdiri dalam bahasa Jepang.',
-  meaning: 'Bayangkan kamu memegang sebuah buku dan teman bertanya milik siapa. Jawaban 私[わたし]の本[ほん]です menempelkan 私[わたし] ke 本[ほん] dengan の. Tanpa の, 私[わたし] 本[ほん]です tidak membentuk frasa apa pun — dua kata benda yang berdiri berdampingan tanpa hubungan.\n\nの tidak hanya berarti milik. 日本語[にほんご]の本[ほん] berarti “buku bahasa Jepang” — 日本語[にほんご] menjelaskan jenis bukunya. 学校[がっこう]の時計[とけい] berarti “jam sekolah” — 学校[がっこう] menjelaskan asalnya. Dalam semua kasus, polanya sama: yang di depan menjelaskan, yang di belakang dijelaskan.\n\nKarena の bekerja di dalam frasa benda, ia bisa muncul berkali-kali dalam satu kalimat: 私[わたし]の先生[せんせい]の本[ほん] berarti “buku milik guru saya”. Baca dari belakang: bukunya, milik guru, gurunya milik saya — rantai の dibaca dari yang paling belakang.',
-  visual: { kind: 'focus', caption: 'の adalah lem: ia menempelkan penjelas ke kata benda — dan tidak pernah berdiri sendiri.', items: [
-    { label: 'PENJELAS (N1)', form: '私[わたし]の', description: 'pemilik atau jenis — selalu di depan' },
-    { label: 'YANG DIJELASKAN (N2)', form: '本[ほん]', description: 'kata benda yang dijelaskan — selalu di belakang' }
-  ] },
-  decisions: { steps: [
-    'Tentukan benda yang mau dijelaskan — itu N2, taruh di belakang.',
-    'Tentukan penjelasnya — pemilik atau jenisnya — itu N1, taruh di depan.',
-    'Sambung dengan の: N1のN2.',
-    'Periksa urutannya: kalau dibalik, artinya ikut terbalik.'
-  ], borderline: { situation: 'Kamu ingin bilang “buku ini milik guru”, bukan “guru adalah buku”.', choice: 'これは先生[せんせい]の本[ほん]です。', reason: '先生[せんせい]の menjelaskan 本[ほん]. Kalau memakai は — 先生[せんせい]は本[ほん]です — artinya berubah menjadi “guru adalah buku”.' } },
-  comparison: { title: 'Milik atau identitas', leftLabel: '私[わたし]の本[ほん]です。', rightLabel: '私[わたし]は学生[がくせい]です。', rows: [
-    { aspect: 'Fungsi', left: 'Menjelaskan benda: milik siapa / jenis apa.', right: 'Menyatakan identitas topik.' },
-    { aspect: 'Struktur', left: 'Satu frasa benda.', right: 'Satu kalimat utuh.' },
-    { aspect: 'Salah kalau ditukar', left: '私[わたし]は本[ほん]です — “saya adalah buku”.', right: '私[わたし]の学生[がくせい]です — “pelajar milik saya”.' }
-  ] },
+  particlePages: {
+    formation: {
+      heading: 'Letakkan keterangan sebelum の dan inti sesudahnya.',
+      pattern: 'N₁ ＋ の ＋ N₂',
+      rows: [
+        { use: 'Keterkaitan pribadi', ja: 'リナさんの名前[なまえ]', translation: 'nama Rina' },
+        { use: 'Afiliasi', ja: '大学[だいがく]の先生[せんせい]', translation: 'pengajar di universitas' }
+      ],
+      explanation: 'Frasa ini sedang menyebut apa atau siapa? Cari N₂, inti frasa. N₁ memberi keterangan apa tentang N₂? リナさん menjawab “nama siapa?” dan 大学[だいがく] menjawab “mengajar di lembaga mana?”.',
+      note: 'Pilih N₂ menurut hal yang ingin disebut dan N₁ menurut keterangan yang ingin ditambahkan. Susun keduanya dengan urutan yang sama dalam pola ini, yaitu keterangan ＋ の ＋ inti.'
+    },
+    examples: {
+      heading: 'Lihat apa yang diperjelas oleh の.',
+      sentence: {
+        label: 'Menjelaskan nama di daftar peserta',
+        ja: '「ナオ」は学生[がくせい]の名前[なまえ]です。',
+        translation: '“Nao” adalah nama seorang mahasiswa.'
+      },
+      dialogue: {
+        label: 'Memastikan peran seorang tamu',
+        turns: [
+          { ja: 'A: サトウさんは先生[せんせい]ですか。', translation: 'A: Apakah Sato seorang pengajar?' },
+          { ja: 'B: はい、大学[だいがく]の先生[せんせい]です。', translation: 'B: Ya, beliau mengajar di universitas.' }
+        ],
+        note: 'B mengiyakan pertanyaan A, lalu memakai 大学[だいがく]の untuk menyebut lembaga tempat orang itu mengajar. Kedua pembicara tetap membahas Sato.'
+      },
+      reading: {
+        label: 'Dua peserta di orientasi kampus',
+        ja: 'ユキさんは学校[がっこう]の先生[せんせい]です。ケンさんは大学[だいがく]の学生[がくせい]です。',
+        translation: 'Yuki adalah guru di sekolah. Ken kuliah di universitas.'
+      }
+    },
+    usage: {
+      heading: 'Tambahkan keterangan yang dibutuhkan pendengar.',
+      steps: [
+        'Tentukan hal yang ingin kamu sebut. Untuk memperkenalkan seseorang sebagai pengajar, jadikan 先生[せんせい] sebagai inti frasa.',
+        'Periksa apa lagi yang perlu diketahui pendengar. Jika informasi tempat mengajar diperlukan, letakkan nama atau jenis lembaganya di depan の.'
+      ],
+      borderlineTitle: 'Saat seorang tamu diperkenalkan',
+      cases: [
+        { ja: '先生[せんせい]です。', description: 'Cukup ketika panitia hanya perlu menyampaikan peran tamu.' },
+        { ja: '大学[だいがく]の先生[せんせい]です。', description: 'Menyebutkan peran tamu sekaligus jenis lembaga tempat ia mengajar.' }
+      ],
+      note: 'Kedua ucapan bisa dipakai untuk tamu yang sama. Pada pembukaan acara, perannya mungkin sudah cukup. Saat peserta perlu mengetahui apakah tamu itu mengajar di sekolah atau di universitas, sebutkan jenis lembaganya.'
+    },
+    comparison: {
+      heading: 'Peran yang sama dengan keterangan tambahan.',
+      leftLabel: 'N₂',
+      rightLabel: 'N₁ の N₂',
+      rows: [
+        { aspect: 'Frasa', left: '先生[せんせい]', right: '大学[だいがく]の先生[せんせい]' },
+        { aspect: 'Arti', left: 'pengajar', right: 'pengajar di universitas' },
+        { aspect: 'Inti frasa', left: '先生[せんせい]', right: '先生[せんせい]' },
+        { aspect: 'Informasi tentang tamu', left: 'Perannya sebagai pengajar.', right: 'Perannya sebagai pengajar dan jenis lembaga tempat ia mengajar.' }
+      ],
+      mistakesHeading: 'Periksa letak penghubung の.',
+      mistakes: [
+        {
+          label: 'Perbaikan bentuk',
+          kind: 'form',
+          context: 'Panitia ingin mengatakan bahwa Ren adalah pengajar di universitas.',
+          wrong: 'レンさんは大学[だいがく]のの先生[せんせい]です。',
+          right: 'レンさんは大学[だいがく]の先生[せんせい]です。',
+          reason: 'Gunakan satu の untuk menghubungkan 大学[だいがく] dan 先生[せんせい] dalam frasa ini.'
+        }
+      ]
+    },
+    practice: {
+      heading: 'Cek pemahamanmu.',
+      intro: 'Baca dulu situasinya. Saat memilih frasa, perhatikan apa atau siapa yang disebut dan keterangan apa yang perlu disampaikan.'
+    },
+    summary: {
+      heading: 'Yang perlu diingat.',
+      points: [
+        'Dalam N₁ の N₂, N₂ adalah inti frasa. N₁ memberi keterangan tentang inti itu.',
+        'Konteks menentukan hubungannya, seperti nama seseorang atau tempat seorang pengajar mengajar.',
+        'Dalam N₁ の N₂ は, は mengikuti seluruh frasa dan menandainya sebagai topik.'
+      ],
+      production: {
+        heading: 'Perkenalkan pengajar tamu.',
+        prompt: 'Di pertemuan klub bahasa, perkenalkan Mina kepada anggota baru. Buat satu kalimat sopan yang menyebut namanya dan menjelaskan bahwa ia mengajar di sebuah sekolah.'
+      }
+    },
+    tutor: {
+      meaning: {
+        example: { ja: '私[わたし]の名前[なまえ]はアニです。', translation: 'Nama saya Ani.' },
+        explanation: 'Bagian 私[わたし]の名前[なまえ] berarti “nama saya”. 名前[なまえ] adalah inti karena yang sedang disebut ialah sebuah nama. 私[わたし] memberi tahu nama siapa, dan の menghubungkan keduanya.',
+        conclusion: 'は menandai seluruh frasa 私[わたし]の名前[なまえ] sebagai topik. Setelah itu, アニです menyebutkan nama tersebut.',
+        note: {
+          heading: 'Cari inti frasa di sebelah kanan の.',
+          body: 'Dalam bahasa Indonesia kita mengucapkan “nama saya”. Pada frasa Jepang 私[わたし]の名前[なまえ], 私[わたし] disebut lebih dahulu dan 名前[なまえ] berada setelah の.'
+        },
+        contrast: {
+          heading: 'Apa yang ditambahkan oleh 私[わたし]の?',
+          body: '名前[なまえ] berarti “nama”. Saat Ani mengatakan 私[わたし]の名前[なまえ], ia memperjelas bahwa nama yang dibicarakan adalah namanya sendiri.'
+        }
+      },
+      formation: {
+        intro: 'Setelah menentukan inti frasa, pilih keterangan yang ingin kamu tambahkan. Letakkan keterangan di depan の dan inti di belakangnya.',
+        parts: [
+          { form: 'N₁', label: 'Nomina yang memberi keterangan' },
+          { form: 'の', label: 'Penghubung dua nomina' },
+          { form: 'N₂', label: 'Nomina yang menjadi inti frasa' }
+        ],
+        worked: { parts: ['私[わたし]', 'の', '名前[なまえ]'], translation: 'nama saya' },
+        rowsHeading: 'Dua hubungan yang sering muncul dalam perkenalan.',
+        headers: { type: 'Hubungan', example: 'Frasa', translation: 'Arti' },
+        questionHeading: 'Dari situasi ke frasa.',
+        questionContext: 'Panitia akan memperkenalkan seorang pengajar dari universitas. Frasa ini sedang menyebut apa atau siapa? Keterangan apa yang perlu ditambahkan?',
+        turns: [{ label: 'Frasa', ja: '大学[だいがく]の先生[せんせい]', translation: 'pengajar di universitas' }],
+        answerNote: '先生[せんせい] menyebut orangnya, yaitu seorang pengajar. 大学[だいがく] memberi keterangan tentang lembaga tempat ia mengajar.',
+        noteHeading: 'Isi frasa dapat berubah sesuai informasi.'
+      },
+      examples: {
+        intro: 'Perhatikan apa yang dirujuk oleh frasa の dan keterangan yang ditambahkannya.',
+        sentenceContext: 'Saat memeriksa daftar orientasi, panitia melihat nama Nao dan bertanya apakah itu nama seorang pengajar. Seorang anggota panitia menjelaskan kategori peserta tersebut.',
+        dialogueContext: 'Di orientasi, dua peserta melihat seorang tamu yang akan diperkenalkan. Salah satunya ingin memastikan peran tamu itu.',
+        readingContext: 'Panitia menyampaikan dua profil singkat sebelum sesi orientasi. Yuki datang sebagai guru tamu dan Ken sebagai peserta dari universitas.',
+        sentenceNote: '学生[がくせい]の名前[なまえ] adalah frasa yang memberi keterangan tentang “Nao”. Intinya 名前[なまえ], sementara 学生[がくせい] memberi tahu bahwa yang memiliki nama itu adalah seorang mahasiswa.',
+        readingNote: 'Inti frasa untuk Yuki adalah 先生[せんせい], dan 学校[がっこう] menerangkan tempatnya mengajar. Inti frasa untuk Ken adalah 学生[がくせい], dan 大学[だいがく] menerangkan tempatnya belajar.'
+      },
+      usage: {
+        intro: 'Dalam perkenalan, pikirkan apakah pendengar perlu mengetahui peran seseorang saja atau juga lembaganya.',
+        titles: ['Apa inti frasanya?', 'Keterangan apa yang dibutuhkan?'],
+        examplesHeading: 'Memperkenalkan tamu kepada peserta.',
+        context: 'Tamu mengajar di universitas. Panitia bisa memberi informasi sesuai kebutuhan peserta.',
+        examples: [
+          { label: 'Peran tamu', ja: '先生[せんせい]です。', translation: 'Beliau seorang pengajar.' },
+          { label: 'Peran dan lembaga', ja: '大学[だいがく]の先生[せんせい]です。', translation: 'Beliau mengajar di universitas.' }
+        ]
+      },
+      comparison: {
+        intro: 'Bayangkan kedua frasa ini muncul di kartu perkenalan orang yang sama. Frasa mana yang membantu peserta mengetahui tempat orang itu mengajar?'
+      },
+      practice: {
+        headings: [
+          { questionId: 'G005-Q4', heading: 'Label di meja pendaftaran' },
+          { questionId: 'G005-Q5', heading: 'Membaca profil peserta' },
+          { questionId: 'G005-Q6', heading: 'Memperbaiki urutan frasa' },
+          { questionId: 'G005-Q7', heading: 'Memilih frasa untuk kartu tamu' }
+        ]
+      },
+      summary: {
+        reminder: { ja: '私[わたし]の名前[なまえ]はアニです。', translation: 'Nama saya Ani.' },
+        given: [
+          { ja: 'ミナさん', translation: 'Mina' },
+          { ja: '学校[がっこう]', translation: 'sekolah' },
+          { ja: '先生[せんせい]', translation: 'guru atau pengajar' }
+        ],
+        rubric: [
+          'Nama Mina muncul sebagai topik dengan は.',
+          'Frasa yang menyatakan peran Mina meletakkan lembaga sebelum の dan 先生[せんせい] sesudahnya sebagai inti.',
+          'Hubungan yang disampaikan ialah Mina mengajar di sekolah. Kalimat berakhir dengan です.'
+        ],
+        writingHint: 'Tulis satu kalimat perkenalan.'
+      }
+    }
+  },
+  indonesianContrast: 'Dalam ungkapan Indonesia “nama saya”, kata “nama” muncul lebih dahulu. Pada 私[わたし]の名前[なまえ], 私[わたし] muncul sebelum 名前[なまえ]. Pada 大学[だいがく]の先生[せんせい], terjemahan “pengajar di universitas” mengikuti hubungan antara pengajar dan tempatnya mengajar.',
+  meaning: 'Saat giliran Ani memperkenalkan diri, ia mengatakan 私[わたし]の名前[なまえ]はアニです。 Nama adalah hal yang sedang disebut, sehingga 名前[なまえ] menjadi inti frasa. 私[わたし] menjawab “nama siapa?” dan の menghubungkannya dengan 名前[なまえ].\n\nDalam kalimat itu, は mengikuti seluruh frasa 私[わたし]の名前[なまえ] dan menjadikannya topik. アニです kemudian menyebutkan nama tersebut.',
+  visual: {
+    kind: 'focus',
+    caption: 'Tiga unsur pertama membentuk frasa “nama saya”.',
+    items: [
+      { label: 'Nama siapa?', form: '私[わたし]', description: 'Orang yang namanya disebut, yaitu pembicara.' },
+      { label: 'Penghubung', form: 'の', description: 'Menghubungkan 私[わたし] dengan 名前[なまえ].' },
+      { label: 'Inti frasa', form: '名前[なまえ]', description: 'Hal yang sedang disebut, yaitu nama.' },
+      { label: 'Penanda topik', form: 'は', description: 'Menandai seluruh frasa 私[わたし]の名前[なまえ] sebagai topik.' },
+      { label: 'Informasi tentang nama', form: 'アニです。', description: 'Menyampaikan nama Ani dengan sopan.' }
+    ]
+  },
+  decisions: {
+    steps: [
+      'Tentukan hal yang ingin kamu sebut. Untuk memperkenalkan seseorang sebagai pengajar, jadikan 先生[せんせい] sebagai inti frasa.',
+      'Periksa apa lagi yang perlu diketahui pendengar. Jika informasi tempat mengajar diperlukan, letakkan nama atau jenis lembaganya di depan の.'
+    ],
+    borderline: {
+      situation: 'Panitia memperkenalkan seorang tamu. Para peserta perlu membedakan pengajar dari sekolah dan pengajar dari universitas.',
+      choice: '大学[だいがく]の先生[せんせい]です。',
+      reason: '大学[だいがく] menyebut jenis lembaga tempat tamu itu mengajar. 先生[せんせい]です。 juga wajar saat pendengar hanya membutuhkan informasi tentang perannya.'
+    }
+  },
+  comparison: {
+    title: 'Peran yang sama dengan keterangan tambahan.',
+    leftLabel: 'N₂',
+    rightLabel: 'N₁ の N₂',
+    rows: [
+      { aspect: 'Frasa', left: '先生[せんせい]', right: '大学[だいがく]の先生[せんせい]' },
+      { aspect: 'Arti', left: 'pengajar', right: 'pengajar di universitas' },
+      { aspect: 'Inti frasa', left: '先生[せんせい]', right: '先生[せんせい]' },
+      { aspect: 'Informasi tentang tamu', left: 'Perannya sebagai pengajar.', right: 'Perannya sebagai pengajar dan jenis lembaga tempat ia mengajar.' }
+    ]
+  },
   examples: [
-    { kind: 'sentence', context: 'Kamu menunjukkan payung milik Ani kepada teman.', ja: 'これはアニさんの傘[かさ]です。', translation: 'Ini payung milik Ani.', note: 'アニさんの menjelaskan 傘[かさ]: payung milik Ani.' },
-    { kind: 'dialogue', context: 'Di kelas, ada tas yang tidak diketahui pemiliknya.', ja: 'A：それはだれのかばんですか。\nB：先生[せんせい]のかばんです。', translation: 'A: Itu tas siapa?\nB: Tas milik guru.', note: 'だれの menanyakan pemilik; jawabannya mengganti だれ dengan 先生[せんせい].' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat perkenalan yang semuanya memakai の.', ja: '私[わたし]の名前[なまえ]はアニです。私[わたし]の先生[せんせい]は田中[たなか]さんです。田中[たなか]さんは日本語[にほんご]の先生[せんせい]です。', translation: 'Nama saya Ani. Guru saya Bapak Tanaka. Bapak Tanaka adalah guru bahasa Jepang.', note: 'の pertama dan kedua berarti milik; の ketiga berarti jenis.' }
+    {
+      kind: 'sentence',
+      context: 'Saat memeriksa daftar orientasi, panitia melihat nama Nao dan bertanya apakah itu nama seorang pengajar. Seorang anggota panitia menjelaskan kategori peserta tersebut.',
+      ja: '「ナオ」は学生[がくせい]の名前[なまえ]です。',
+      translation: '“Nao” adalah nama seorang mahasiswa.',
+      note: '学生[がくせい]の名前[なまえ] adalah frasa yang memberi keterangan tentang “Nao”. Intinya 名前[なまえ], sementara 学生[がくせい] memberi tahu bahwa yang memiliki nama itu adalah seorang mahasiswa.'
+    },
+    {
+      kind: 'dialogue',
+      context: 'Di orientasi, dua peserta melihat seorang tamu yang akan diperkenalkan. Salah satunya ingin memastikan peran tamu itu.',
+      ja: 'A: サトウさんは先生[せんせい]ですか。\nB: はい、大学[だいがく]の先生[せんせい]です。',
+      translation: 'A: Apakah Sato seorang pengajar?\nB: Ya, beliau mengajar di universitas.',
+      note: 'B mengiyakan pertanyaan A, lalu memakai 大学[だいがく]の untuk menyebut lembaga tempat orang itu mengajar. Kedua pembicara tetap membahas Sato.'
+    },
+    {
+      kind: 'reading',
+      context: 'Panitia menyampaikan dua profil singkat sebelum sesi orientasi. Yuki datang sebagai guru tamu dan Ken sebagai peserta dari universitas.',
+      ja: 'ユキさんは学校[がっこう]の先生[せんせい]です。ケンさんは大学[だいがく]の学生[がくせい]です。',
+      translation: 'Yuki adalah guru di sekolah. Ken kuliah di universitas.',
+      note: 'Inti frasa untuk Yuki adalah 先生[せんせい], dan 学校[がっこう] menerangkan tempatnya mengajar. Inti frasa untuk Ken adalah 学生[がくせい], dan 大学[だいがく] menerangkan tempatnya belajar.'
+    }
   ],
-  production: { prompt: 'Perkenalkan buku catatanmu: katakan itu buku catatan milikmu.', given: ['私[わたし]のノート — buku catatan saya', 'これ — ini', 'です — adalah'], rubric: ['の menghubungkan 私[わたし] dan ノート.', 'Penunjuk これ membuka kalimat.', 'Kalimat ditutup dengan です.'], sample: 'これは私[わたし]のノートです。', translation: 'Ini buku catatan saya.', note: 'Jangan membalik urutannya: ノートの私[わたし] berarti “saya milik buku catatan”.' },
+  production: {
+    prompt: 'Di pertemuan klub bahasa, perkenalkan Mina kepada anggota baru. Buat satu kalimat sopan yang menyebut namanya dan menjelaskan bahwa ia mengajar di sebuah sekolah.',
+    given: ['ミナさん — Mina', '学校[がっこう] — sekolah', '先生[せんせい] — guru atau pengajar'],
+    rubric: [
+      'Nama Mina muncul sebagai topik dengan は.',
+      'Frasa yang menyatakan peran Mina meletakkan lembaga sebelum の dan 先生[せんせい] sesudahnya sebagai inti.',
+      'Hubungan yang disampaikan ialah Mina mengajar di sekolah. Kalimat berakhir dengan です.'
+    ],
+    sample: 'ミナさんは学校[がっこう]の先生[せんせい]です。',
+    translation: 'Mina adalah guru di sekolah.',
+    note: 'ミナさんは menyebut topik kalimat. 学校[がっこう]の先生[せんせい] menyatakan peran Mina dan tempat ia mengajar, lalu です menyelesaikan perkenalan dengan sopan.'
+  },
   questions: [
-    { prompt: 'Kamu menunjukkan kamus milik guru. Lengkapi kalimatmu.', stem: 'これは先生[せんせい]＿＿辞書[じしょ]です。', options: ['は', 'が', 'の', 'を'], answer: 2, feedback: ['は membuka topik; di sini yang dibutuhkan penghubung antara guru dan kamus.', 'が menyorot subjek; di sini yang dibutuhkan penghubung milik.', 'Tepat. 先生[せんせい]の menjelaskan 辞書[じしょ]: kamus milik guru.', 'を menandai objek; tidak ada kata kerja di kalimat ini.'] },
-    { prompt: 'Apa arti 日本語[にほんご]の本[ほん] dalam kalimat berikut?', stem: 'これは日本語[にほんご]の本[ほん]です。', options: ['Buku milik orang Jepang.', 'Buku berbahasa Jepang.', 'Buku yang ditulis oleh saya.', 'Buku tentang negara Jepang.'], answer: 1, feedback: ['“Milik orang Jepang” membutuhkan pemilik orang, bukan bahasa.', 'Tepat. の di sini menjelaskan jenis: buku berbahasa Jepang.', 'Tidak ada 私[わたし]の dalam kalimat ini.', 'Kalimat ini tidak menyebut negara Jepang sebagai topik.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Urutannya terbalik. Pilih perbaikannya.', stem: '本[ほん]の私[わたし]です。', options: ['私[わたし]は本[ほん]です。', '私[わたし]の本[ほん]です。', '私[わたし]が本[ほん]です。', '本[ほん]は私[わたし]です。'], answer: 1, feedback: ['Kalimat ini berarti “saya adalah buku” — bukan perbaikan milik.', 'Tepat. Pemilik (私[わたし]) di depan, yang dijelaskan (本[ほん]) di belakang.', 'が menyorot subjek; kalimat ini bukan jawaban “siapa”.', 'Kalimat ini berarti “buku adalah saya” — urutannya tetap terbalik.'] },
-    { prompt: 'Lihat tas di meja guru. Ani bertanya pemiliknya. Lengkapi pertanyaan Ani.', stem: 'それは＿＿かばんですか。', options: ['だれの', 'だれは', 'だれが', 'だれも'], answer: 0, feedback: ['Tepat. だれの menanyakan pemilik tas.', 'だれは menanyakan topik, bukan pemilik.', 'だれが menanyakan identitas subjek — di sini yang ditanya pemiliknya.', 'だれも berarti “siapa pun juga” dan tidak membentuk pertanyaan pemilik di sini.'] }
+    {
+      prompt: 'Kamu membuat label untuk kolom yang memuat nama Emi. Label harus menyebut bahwa kolom itu berisi nama dan bahwa nama tersebut adalah nama Emi. Pilih frasanya.',
+      stem: '',
+      options: ['名前[なまえ]', '私[わたし]の名前[なまえ]', 'エミさん', 'エミさんの名前[なまえ]'],
+      answer: 3,
+      feedback: [
+        '名前[なまえ] berarti “nama”. Label ini masih perlu keterangan untuk menunjukkan nama siapa.',
+        '私[わたし]の menunjukkan bahwa itu nama orang yang berbicara. Label yang diminta perlu menyebut Emi.',
+        'エミさん menyebut orangnya. Untuk memberi label “nama Emi”, tambahkan 名前[なまえ] sebagai inti frasa.',
+        'Tepat. 名前[なまえ] menyebut isi kolom dan エミさんの menunjukkan nama siapa.'
+      ]
+    },
+    {
+      prompt: 'Kamu membaca profil Ken pada buku orientasi. Apa inti frasa setelah は, dan keterangan apa yang ditambahkan oleh kata sebelum の?',
+      stem: 'ケンさんは大学[だいがく]の学生[がくせい]です。',
+      options: [
+        'Intinya 学生[がくせい]. 大学[だいがく] menunjukkan bahwa Ken belajar di universitas.',
+        'Intinya 大学[だいがく]. 学生[がくせい] menunjukkan universitas yang dimaksud.',
+        'Intinya 学生[がくせい]. 大学[だいがく] menunjukkan tempat Ken mengajar.',
+        'Intinya ケンさん. 大学[だいがく] menyatakan nama orang yang diperkenalkan.'
+      ],
+      answer: 0,
+      feedback: [
+        'Tepat. 学生[がくせい] berada setelah の dan menyatakan peran Ken. 大学[だいがく] menerangkan tempat ia belajar.',
+        '大学[だいがく] berada sebelum の dan memberi keterangan. Frasanya menyebut seorang mahasiswa.',
+        'Intinya memang 学生[がくせい], yang menyatakan peran sebagai pelajar atau mahasiswa. Hubungan yang disampaikan di sini adalah tempat belajar.',
+        'ケンさん berada sebelum は sebagai topik. Frasa yang ditanyakan ialah 大学[だいがく]の学生[がくせい], dengan 学生[がくせい] sebagai intinya.'
+      ]
+    },
+    {
+      prompt: 'Untuk kartu tamu, kamu ingin menulis frasa yang menyebut seorang pengajar serta menunjukkan bahwa ia mengajar di universitas. Pilih revisi yang sesuai untuk draf berikut.',
+      stem: '先生[せんせい]の大学[だいがく]',
+      options: ['大学[だいがく]', '大学[だいがく]の先生[せんせい]', '学校[がっこう]の先生[せんせい]', '先生[せんせい]'],
+      answer: 1,
+      feedback: [
+        '大学[だいがく] menyebut lembaganya. Kartu ini perlu memakai kata yang menyebut peran tamu sebagai inti.',
+        'Tepat. Dalam draf awal, intinya 大学[だいがく], sehingga frasa merujuk pada universitas yang terkait dengan pengajar. Setelah urutannya diubah, 先生[せんせい] menjadi inti dan 大学[だいがく] menerangkan tempatnya mengajar.',
+        'Susunannya sesuai untuk menyebut seorang pengajar. 学校[がっこう] memberi keterangan “di sekolah”, sedangkan tamu ini mengajar di universitas.',
+        '先生[せんせい] tepat untuk menyebut peran tamu. Soal ini juga meminta keterangan tentang tempat ia mengajar.'
+      ]
+    },
+    {
+      prompt: 'Di acara pertukaran bahasa, Sora belajar di universitas dan Hana mengajar di sekolah. Panitia sedang membuat kartu untuk Hana. Pilih frasa setelah は yang mencantumkan perannya sekaligus jenis lembaganya.',
+      stem: 'ハナさんは＿＿です。',
+      options: ['先生[せんせい]', '大学[だいがく]の学生[がくせい]', '学校[がっこう]の先生[せんせい]', '大学[だいがく]の先生[せんせい]'],
+      answer: 2,
+      feedback: [
+        '先生[せんせい] menyatakan peran Hana sebagai pengajar. Kartu ini juga perlu menyebut lembaganya.',
+        'Frasa ini menyebut mahasiswa yang belajar di universitas. Informasi itu sesuai dengan Sora.',
+        'Tepat. 先生[せんせい] menyebut peran Hana dan 学校[がっこう]の menerangkan bahwa ia mengajar di sekolah.',
+        '先生[せんせい] cocok dengan peran Hana. Lembaga yang disebut oleh 大学[だいがく] adalah universitas, sedangkan Hana mengajar di sekolah.'
+      ]
+    }
   ],
-  summary: ['の menghubungkan dua kata benda: penjelas di depan, yang dijelaskan di belakang.', 'AのB bisa berarti milik (私[わたし]の本[ほん]) atau jenis (日本語[にほんご]の本[ほん]).', 'Bertanya pemilik: だれの ＋ N ですか.']
+  summary: [
+    'Dalam N₁ の N₂, N₂ adalah inti frasa. N₁ memberi keterangan tentang inti itu.',
+    'Konteks menentukan hubungannya, seperti nama seseorang atau tempat seorang pengajar mengajar.',
+    'Dalam N₁ の N₂ は, は mengikuti seluruh frasa dan menandainya sebagai topik.'
+  ]
 };

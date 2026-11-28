@@ -26,7 +26,7 @@ test('reader saves exact vocabulary to a deck, merges contexts and persists sour
   const frame=page.frameLocator('iframe');
   await expect(frame.locator('h1')).toHaveText('語彙の練習');
   await frame.locator('p').first().click({position:{x:8,y:18}});
-  await page.getByRole('button',{name:'Simpan 猫 ke deck',exact:true}).first().click();
+  await page.getByRole('button',{name:'Simpan 猫 ke dek',exact:true}).first().click();
   await expect(page.getByRole('dialog',{name:'Simpan kosakata'})).toBeVisible();
   await page.getByRole('textbox',{name:'Nama dek baru',exact:true}).fill('Novel');
   await page.getByRole('button',{name:'Buat dek',exact:true}).click();
@@ -40,7 +40,7 @@ test('reader saves exact vocabulary to a deck, merges contexts and persists sour
   await expect(page.getByText('Tersimpan: Novel',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Tutup kamus'}).click();
   await frame.locator('p').nth(1).click({position:{x:8,y:18}});
-  await page.getByRole('button',{name:'Simpan 猫 ke deck',exact:true}).first().click();
+  await page.getByRole('button',{name:'Simpan 猫 ke dek',exact:true}).first().click();
   await page.getByRole('button',{name:'Simpan kartu',exact:true}).click();
   await expect(page.getByRole('dialog',{name:'Simpan kosakata'})).toHaveCount(0);
   const cards=await page.evaluate(async()=>{const decks=await window.obo.study.decks();return window.obo.study.cards(decks[0].id);});

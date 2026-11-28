@@ -36,7 +36,7 @@ test('Context Peek shows an exact source quote, saved deck and reachable actions
   await expect(popup.locator('blockquote')).toHaveText('古い写真を見て、とても懐かしかった。');
   await expect(popup.locator('blockquote mark')).toHaveText('懐かしかった');
   await page.screenshot({animations:'disabled',path:'.impeccable/review/context-peek-light.png'});
-  await popup.getByRole('button',{name:'Simpan 懐かしい ke deck',exact:true}).click();
+  await popup.getByRole('button',{name:'Simpan 懐かしい ke dek',exact:true}).click();
   await page.getByRole('textbox',{name:'Nama dek baru',exact:true}).fill('Novel Jepang');
   await page.getByRole('button',{name:'Buat dek',exact:true}).click();
   await page.getByRole('button',{name:'Simpan kartu',exact:true}).click();
@@ -44,7 +44,7 @@ test('Context Peek shows an exact source quote, saved deck and reachable actions
   await expect.poll(()=>page.frameLocator('iframe').locator('body').evaluate(()=>((CSS as any).highlights.get('obo-saved-vocabulary')?.size??0))).toBe(1);
   await clickWord(0,11);
   await expect(popup.getByText('Tersimpan: Novel Jepang',{exact:true})).toBeVisible();
-  await expect(popup.getByRole('button',{name:'Simpan 懐かしい ke deck',exact:true})).toHaveText('Simpan ke deck lain');
+  await expect(popup.getByRole('button',{name:'Simpan 懐かしい ke dek',exact:true})).toHaveText('Simpan ke dek lain');
   await expect(page.locator('.toast')).toHaveCount(0);
   await page.screenshot({animations:'disabled',path:'.impeccable/review/context-peek-saved.png'});
 });
@@ -58,7 +58,7 @@ test('popup stays inside compact windows in both themes and preserves the clicke
     const popup=page.getByRole('dialog',{name:'Kamus kosakata'});
     await expect(popup.locator('blockquote')).toHaveText('猫は眠った。');
     await expect(popup.locator('blockquote mark')).toHaveText('猫');
-    await expect(popup.getByRole('button',{name:'Simpan 猫 ke deck',exact:true})).toBeInViewport({ratio:1});
+    await expect(popup.getByRole('button',{name:'Simpan 猫 ke dek',exact:true})).toBeInViewport({ratio:1});
     await expect(popup.getByRole('button',{name:'Jelaskan arti Indonesia',exact:true})).toBeInViewport({ratio:1});
     const box=(await popup.boundingBox())!,viewport=await page.evaluate(()=>({width:innerWidth,height:innerHeight}));
     expect(box.x).toBeGreaterThanOrEqual(15);expect(box.y).toBeGreaterThanOrEqual(79);
@@ -121,7 +121,7 @@ test('long results scroll while actions persist; alternate entries save and expl
   await expect(popup.getByText('Menyiapkan kamus…',{exact:true})).toBeVisible();
   await expect(popup.locator('.lookup-term')).toHaveText('猫');
   expect(await app.evaluate(()=>(globalThis as any).__contextAiCalls.length)).toBe(0);
-  await expect(popup.getByRole('button',{name:'Simpan 猫 ke deck',exact:true})).toBeInViewport({ratio:1});
+  await expect(popup.getByRole('button',{name:'Simpan 猫 ke dek',exact:true})).toBeInViewport({ratio:1});
   await popup.locator('.popup-body').evaluate(el=>el.scrollTop=el.scrollHeight);
   await expect(popup.locator('blockquote mark')).toBeInViewport();
   expect(await popup.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true);
@@ -129,7 +129,7 @@ test('long results scroll while actions persist; alternate entries save and expl
   await popup.getByRole('button',{name:'Entri berikutnya',exact:true}).click();
   await expect(popup.locator('.lookup-term')).toHaveText('子猫');
   await expect(popup.locator('blockquote mark')).toHaveText('猫');
-  await popup.getByRole('button',{name:'Simpan 子猫 ke deck',exact:true}).click();
+  await popup.getByRole('button',{name:'Simpan 子猫 ke dek',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Kosakata',exact:true})).toHaveValue('子猫');
   await expect(page.getByRole('textbox',{name:'Kata dalam bacaan',exact:true})).toHaveValue('猫');
   await page.getByRole('button',{name:'Tutup Simpan kosakata',exact:true}).click();

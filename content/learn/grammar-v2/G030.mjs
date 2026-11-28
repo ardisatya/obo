@@ -1,80 +1,547 @@
 export default {
-  id: 'G030',
-  title: 'Menandai asal tempat dengan ～から',
-  heading: 'から menandai titik berangkat: “dari...”',
-  definition: 'Bahasa Indonesia memakai “dari” untuk asal waktu maupun asal tempat. Bahasa Jepang juga memakai から untuk keduanya — tetapi bab ini hanya membahas から sebagai asal tempat. から menandai tempat sesuatu berasal atau berangkat.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'から (tempat)', description: 'Tempat asal.', ja: '私[わたし]はジャカルタから来[き]ました。', translation: 'Saya datang dari Jakarta.' },
-    { label: 'から (waktu)', description: 'Waktu awal.', ja: '授業[じゅぎょう]は9時[じ]からです。', translation: 'Pelajaran dari pukul 9. (G015)' }
-  ], note: 'Bentuknya sama persis dengan から waktu (G015) — yang membedakan adalah kata yang ditempelinya: tempat atau waktu. Catatan: 来[き]ました adalah bentuk lampau (U10); di bab ini ia hanya pembawa pola.' },
-  particlePages: {
-    formation: { heading: 'Tempat asal, lalu から.', pattern: 'N (tempat) ＋ から ＋ Vます', rows: [
-      { use: 'Datang', ja: 'ジャカルタから来[き]ます。', translation: 'Datang dari Jakarta.' },
-      { use: 'Pulang', ja: '学校[がっこう]から帰[かえ]ります。', translation: 'Pulang dari sekolah.' },
-      { use: 'Berangkat', ja: '家[いえ]から行[い]きます。', translation: 'Berangkat dari rumah.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan memakai から untuk tempat tujuan. 学校[がっこう]から行[い]きます berarti “berangkat dari sekolah” — bukan “pergi ke sekolah”. Tujuan memakai に (G027) atau へ (G026).', note: 'から asal selalu berpasangan dengan kata kerja perpindahan. Tanpa perpindahan, から tidak punya titik berangkat.' },
-    examples: { heading: 'Tiga situasi asal tempat.',
-      sentence: { label: '1 · Kalimat tunggal — asal kota', ja: '私[わたし]はジャカルタから来[き]ました。', translation: 'Saya datang dari Jakarta.' },
-      dialogue: { label: '2 · Dialog — bertanya asal', turns: [
-        { ja: 'A：どこから来[き]ましたか。', translation: 'Kamu datang dari mana?' },
-        { ja: 'B：ジャカルタから来[き]ました。', translation: 'Saya datang dari Jakarta.' }
-      ], note: 'Bertanya asal memakai どこから — kata tanyanya ikut membawa から, dan jawabannya mengulang pola yang sama.' },
-      reading: { label: '3 · Bacaan singkat — tiga asal', ja: '朝[あさ]、家[いえ]から学校[がっこう]へ行[い]きます。午後[ごご]、学校[がっこう]から家[いえ]へ帰[かえ]ります。', translation: 'Pagi hari, saya berangkat dari rumah ke sekolah. Sore hari, saya pulang dari sekolah ke rumah. Setiap perpindahan punya asal (から) dan tujuan (へ).' }
-    },
-    usage: { heading: 'Cara memilih dalam 4 langkah.', steps: [
-      'Tanyakan: apakah kata kerjanya perpindahan?',
-      'Kalau ya, tanyakan “dari mana berangkatnya?” — tempat itu memakai から.',
-      'Tujuan perpindahannya memakai に (G027) atau へ (G026) — jangan tertukar.',
-      'Kalau awalnya waktu, bukan tempat — itu から waktu (G015), bukan bab ini.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '学校[がっこう]から帰[かえ]ります。', description: 'Berangkat dari sekolah — pakai から.' },
-      { ja: '学校[がっこう]へ行[い]きます。', description: 'Tujuan ke sekolah — pakai へ (G026). Arahnya berlawanan.' }
-    ], note: 'から dan へ/に sering muncul dalam satu kalimat: asal dengan から, tujuan dengan へ/に. Keduanya menandai ujung perpindahan yang berlawanan.' },
-    comparison: { heading: 'から vs へ — asal vs tujuan.', leftLabel: 'から', rightLabel: 'へ / に', rows: [
-      { aspect: 'Peran', left: 'Titik berangkat', right: 'Titik tiba / arah' },
-      { aspect: 'Pertanyaan', left: 'どこから～？', right: 'どこへ / どこに～？' },
-      { aspect: 'Contoh', left: '学校[がっこう]から帰[かえ]ります。', right: '学校[がっこう]へ行[い]きます。' },
-      { aspect: 'Pasangan', left: 'Sering dengan へ / に', right: 'Sering dengan から' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '学校[がっこう]から行[い]きます — untuk maksud “pergi ke sekolah”', right: '学校[がっこう]へ行[い]きます。', reason: 'から berarti “dari sekolah” — arahnya berlawanan. Tujuan memakai へ atau に.' },
-      { wrong: 'ジャカルタに来[き]ました — untuk maksud “datang dari Jakarta”', right: 'ジャカルタから来[き]ました。', reason: 'に menandai titik tiba, bukan asal. Asal memakai から.' },
-      { wrong: '9時[じ]から来[き]ます — untuk maksud “datang dari Jakarta jam 9”', right: 'ジャカルタから来[き]ます。', reason: '9時[じ]から adalah awal waktu (G015), bukan asal tempat. Asal tempatnya tetap Jakarta dengan から.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'から menandai tempat asal perpindahan.',
-      'Tujuan memakai に (G027) atau へ (G026) — jangan tertukar arahnya.',
-      'Bertanya asal: どこから～？'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan kamu datang dari Jakarta.' } }
+  "id": "G030",
+  "title": "Menyebut tempat asal dengan ～から",
+  "heading": "から menunjukkan dari mana perjalanan dimulai.",
+  "definition": "Seorang penumpang menuju bandara melihat beberapa lokasi pemberhentian di peta. Ia bertanya kepada petugas dari mana busnya berangkat. Petugas menunjuk stasiun dan menjawab.",
+  "meaningPage": {
+    "layout": "particles",
+    "examples": [
+      {
+        "label": "Menyebut tempat berangkat bus",
+        "description": "Petugas memberi tahu penumpang bahwa bus berangkat dari stasiun.",
+        "ja": "バスは駅[えき]から出発[しゅっぱつ]します。",
+        "translation": "Bus berangkat dari stasiun."
+      }
+    ],
+    "note": "駅[えき]から menjawab pertanyaan “Dari mana bus berangkat?”."
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “dari” untuk asal waktu dan asal tempat tanpa membedakan bab. Bahasa Jepang memakai から yang sama untuk keduanya — tetapi inventaris ini memisahnya menjadi dua bab: から waktu (G015) dan から tempat (bab ini). Di bab ini, yang ditempeli から selalu tempat.',
-  meaning: 'Bayangkan sebuah perjalanan dengan dua ujung: titik berangkat dan titik tiba. から menandai titik berangkatnya: ジャカルタから来[き]ました — perjalanan dimulai di Jakarta. Titik tibanya ditandai に atau へ — dan keduanya sering muncul dalam satu kalimat: 家[いえ]から学校[がっこう]へ行[い]きます.\n\nKarena itu から asal selalu berpasangan dengan kata kerja perpindahan. Tanpa perpindahan, から tidak punya titik berangkat: 学校[がっこう]から勉強[べんきょう]します tidak masuk akal — belajar bukan perpindahan.\n\nJangan campur から tempat dengan から waktu (G015). Bentuknya sama, tetapi yang ditempelinya berbeda: tempat atau waktu. Di bab ini, latihannya hanya memakai tempat — kota, sekolah, dan rumah.',
-  visual: { kind: 'focus', caption: 'から adalah titik berangkat: perjalanan dimulai di situ, dan tujuannya ditandai へ atau に.', items: [
-    { label: 'TITIK BERANGKAT', form: 'ジャカルタから', description: 'asal perpindahan' },
-    { label: 'TITIK TIBA', form: '学校[がっこう]へ', description: 'tujuan perpindahan (G026)' }
-  ] },
-  decisions: { steps: [
-    'Periksa kata kerjanya: apakah perpindahan?',
-    'Kalau ya, tanyakan “dari mana berangkatnya?” — tempat itu memakai から.',
-    'Tujuan perpindahannya memakai に (G027) atau へ (G026).',
-    'Kalau awalnya waktu, itu から waktu (G015) — bukan bab ini.'
-  ], borderline: { situation: 'Kamu berangkat dari rumah menuju sekolah. Keduanya perlu disebut.', choice: '家[いえ]から学校[がっこう]へ行[い]きます。', reason: 'Asal (rumah) memakai から, tujuan (sekolah) memakai へ. Satu kalimat, dua ujung perpindahan yang berlawanan.' } },
-  comparison: { title: 'Berangkat atau tiba', leftLabel: '家[いえ]から行[い]きます。', rightLabel: '学校[がっこう]へ行[い]きます。', rows: [
-    { aspect: 'Yang ditandai', left: 'Tempat berangkat: rumah.', right: 'Tempat tujuan: sekolah.' },
-    { aspect: 'Partikel', left: 'から.', right: 'へ.' },
-    { aspect: 'Pertanyaan', left: 'どこから行[い]きますか。', right: 'どこへ行[い]きますか。' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu memperkenalkan asal kotamu kepada teman baru.', ja: '私[わたし]はジャカルタから来[き]ました。', translation: 'Saya datang dari Jakarta.', note: 'ジャカルタから menandai asal kotamu. 来[き]ました adalah bentuk lampau (U10) — di bab ini ia hanya pembawa pola.' },
-    { kind: 'dialogue', context: 'Teman baru menanyakan asalmu.', ja: 'A：どこから来[き]ましたか。\nB：ジャカルタから来[き]ました。', translation: 'A: Kamu datang dari mana?\nB: Saya datang dari Jakarta.', note: 'どこから menanyakan asal; jawabannya mengulang から.' },
-    { kind: 'reading', context: 'Kamu menulis perjalananmu dalam sehari.', ja: '朝[あさ]、家[いえ]から学校[がっこう]へ行[い]きます。午後[ごご]、学校[がっこう]から家[いえ]へ帰[かえ]ります。', translation: 'Pagi hari, saya berangkat dari rumah ke sekolah. Sore hari, saya pulang dari sekolah ke rumah.', note: 'Setiap kalimat punya asal (から) dan tujuan (へ) yang berlawanan.' }
+  "particlePages": {
+    "formation": {
+      "heading": "Letakkan から setelah frasa tempat asal.",
+      "pattern": "[topik dengan は] ＋ [tempat asal] ＋ から ＋ [verba pergerakan]",
+      "explanation": "Pola intinya adalah (tempat asal) ＋ から ＋ (verba pergerakan). Topik dapat disebut dengan は jika perlu. Tempat asal dapat berupa satu kata, seperti 駅[えき], atau frasa lengkap, seperti 町[まち]の駅[えき] (“stasiun di kota”).",
+      "rows": [
+        {
+          "use": "Tempat asal dan tindakan bus",
+          "ja": "バスは駅[えき]から出発[しゅっぱつ]します。",
+          "translation": "Bus berangkat dari stasiun."
+        },
+        {
+          "use": "Topik sudah diketahui",
+          "ja": "駅[えき]から出発[しゅっぱつ]します。",
+          "translation": "Berangkat dari stasiun."
+        },
+        {
+          "use": "Asal berupa frasa tempat lengkap",
+          "ja": "電車[でんしゃ]は町[まち]の駅[えき]から出発[しゅっぱつ]します。",
+          "translation": "Kereta berangkat dari stasiun di kota."
+        }
+      ],
+      "note": "Letakkan から setelah seluruh frasa tempat, seperti pada 町[まち]の駅[えき]から. Tempat dan tindakan bisa berubah mengikuti rute yang dibicarakan."
+    },
+    "examples": {
+      "heading": "Temukan tempat asal di tiap situasi.",
+      "sentence": {
+        "label": "Menyebut asal perjalanan ke taman",
+        "ja": "学校[がっこう]から公園[こうえん]へ行[い]きます。",
+        "translation": "Saya pergi dari sekolah ke taman."
+      },
+      "dialogue": {
+        "label": "Menanyakan tempat asal setelah tiba",
+        "turns": [
+          {
+            "ja": "A: どこから来[き]ましたか。",
+            "translation": "A: Kamu datang dari mana?"
+          },
+          {
+            "ja": "B: 家[いえ]から来[き]ました。",
+            "translation": "B: Saya datang dari rumah."
+          }
+        ],
+        "note": "A menanyakan titik asal dengan どこから. B mengisinya dengan 家[いえ]から. 来[き]ました berarti “datang” dalam dialog ini. Keduanya sedang berada di sekolah, tempat B tiba."
+      },
+      "reading": {
+        "label": "Membaca rute dengan dua bagian",
+        "ja": "家[いえ]から駅[えき]へ行[い]きます。駅[えき]から電車[でんしゃ]で町[まち]へ行[い]きます。",
+        "translation": "Saya pergi dari rumah ke stasiun. Dari stasiun, saya naik kereta ke kota."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan perjalanan yang sedang dibahas.",
+      "steps": [
+        "Temukan perjalanan yang sedang dibicarakan. Jika pertanyaan menyebut kendaraan tertentu, perhatikan tempat seseorang mulai naik kendaraan itu.",
+        "Mulai dari verba pergerakan dan tanyakan “Dari mana?”. Letakkan から setelah seluruh frasa yang menjawab pertanyaan tersebut."
+      ],
+      "borderlineTitle": "Saat tempat asal bergantung pada bagian perjalanan",
+      "cases": [
+        {
+          "ja": "駅[えき]からバスで空港[くうこう]へ行[い]きます。",
+          "description": "Rina memulai bagian perjalanan naik bus di stasiun."
+        },
+        {
+          "ja": "家[いえ]から駅[えき]へ行[い]きます。",
+          "description": "Rina berangkat dari rumah menuju stasiun."
+        }
+      ],
+      "note": "駅[えき]から menjawab pertanyaan tentang bagian perjalanan naik bus. バスで menyebut kendaraannya. 家[いえ]から pada kalimat kedua menyebut asal ketika Rina membicarakan bagian dari rumah ke stasiun. Rumah juga merupakan titik awal perjalanan Rina secara keseluruhan."
+    },
+    "comparison": {
+      "heading": "Tempat asal dan tujuan dalam satu rute.",
+      "leftLabel": "から untuk tempat asal",
+      "rightLabel": "へ untuk tujuan",
+      "rows": [
+        {
+          "aspect": "Frasa pada rute ini",
+          "left": "駅[えき]から",
+          "right": "空港[くうこう]へ"
+        },
+        {
+          "aspect": "Pertanyaan yang dijawab",
+          "left": "Dari mana bus berangkat?",
+          "right": "Ke mana bus pergi?"
+        },
+        {
+          "aspect": "Peran tempat",
+          "left": "Stasiun adalah titik awal.",
+          "right": "Bandara adalah tempat yang dituju."
+        }
+      ],
+      "mistakesHeading": "Cocokkan arah dengan jadwal.",
+      "mistakes": [
+        {
+          "label": "Menyesuaikan arah rute",
+          "context": "Jadwal menunjukkan bahwa bus berangkat dari stasiun menuju bandara.",
+          "wrong": "バスは空港[くうこう]から駅[えき]へ行[い]きます。",
+          "right": "バスは駅[えき]から空港[くうこう]へ行[い]きます。",
+          "reason": "Kalimat awal gramatikal untuk perjalanan dari bandara ke stasiun. Pada jadwal ini, stasiun adalah asal dan bandara adalah tujuan. Pilih 駅[えき]から untuk tempat asal dan 空港[くうこう]へ untuk tujuan.",
+          "kind": "context"
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu.",
+      "intro": "Baca situasinya, lalu tentukan tempat berangkat dan tujuan untuk perjalanan yang sedang dibicarakan."
+    },
+    "summary": {
+      "heading": "Yang perlu diingat.",
+      "points": [
+        "Letakkan から setelah seluruh frasa tempat yang menjadi titik awal pergerakan.",
+        "Dalam perjalanan bertahap, cari titik awal bagian yang sedang ditanyakan.",
+        "Ketika asal dan tujuan disebut bersama, baca [tempat asal]＋から untuk “Dari mana?” dan [tujuan]＋へ untuk “Ke mana?”."
+      ],
+      "production": {
+        "heading": "Ceritakan rute perjalananmu.",
+        "prompt": "Seorang teman ingin tahu rute yang akan kamu tempuh setelah mengembalikan buku. Kamu pergi dari perpustakaan ke taman. Tulis satu kalimat sopan yang menyebut asal dengan から dan menyampaikan tujuan."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "example": {
+          "ja": "バスは駅[えき]から出発[しゅっぱつ]します。",
+          "translation": "Bus berangkat dari stasiun."
+        },
+        "explanation": "バスは menyebut bus yang sedang dibahas. 駅[えき]から menandai stasiun sebagai titik awal bagi tindakan 出発[しゅっぱつ]します, “berangkat”.",
+        "conclusion": "Kini penumpang tahu di mana harus menunggu bus. Untuk mengetahui tujuan bus, ia perlu informasi lain, misalnya nama tujuan pada papan rute.",
+        "note": {
+          "heading": "Mulai dari tindakan yang disebut.",
+          "body": "Dari 出発[しゅっぱつ]します, tanyakan “Dari mana bus berangkat?”. Frasa 駅[えき]から memberi lokasinya."
+        },
+        "contrast": {
+          "heading": "Titik awal dan arah perjalanan",
+          "body": "Jika petugas juga ingin menyebut tujuan, 空港[くうこう]へ berarti “ke bandara”. Frasa itu memberi informasi tujuan, sementara 駅[えき]から menyebut titik awal."
+        }
+      },
+      "formation": {
+        "intro": "Pola intinya adalah (tempat asal) ＋ から ＋ (verba pergerakan). Topik dapat disebut dengan は jika perlu. Tempat asal dapat berupa satu kata, seperti 駅[えき], atau frasa lengkap, seperti 町[まち]の駅[えき] (“stasiun di kota”).",
+        "parts": [
+          {
+            "form": "[topik dengan は]",
+            "label": "Hal yang sedang dibicarakan"
+          },
+          {
+            "form": "[tempat asal]",
+            "label": "Tempat pergerakan dimulai"
+          },
+          {
+            "form": "から",
+            "label": "Penanda tempat asal"
+          },
+          {
+            "form": "[verba pergerakan]",
+            "label": "Tindakan dalam bentuk sopan"
+          }
+        ],
+        "worked": {
+          "parts": [
+            "バスは",
+            "駅[えき]",
+            "から",
+            "出発[しゅっぱつ]します。"
+          ],
+          "translation": "Bus berangkat dari stasiun."
+        },
+        "rowsHeading": "Susun kalimat sesuai tempat asal.",
+        "headers": {
+          "type": "Informasi yang disampaikan",
+          "example": "Tempat asal dan tindakan",
+          "translation": "Arti"
+        },
+        "typeNote": "出発[しゅっぱつ]します berarti “berangkat”. 電車[でんしゃ] berarti “kereta”.",
+        "questionHeading": "Menanyakan tempat keberangkatan.",
+        "questionContext": "Penumpang dan petugas sudah sama-sama tahu bus mana yang sedang dibicarakan.",
+        "turns": [
+          {
+            "label": "A",
+            "ja": "バスはどこから出発[しゅっぱつ]しますか。",
+            "translation": "Bus berangkat dari mana?"
+          },
+          {
+            "label": "B",
+            "ja": "駅[えき]から出発[しゅっぱつ]します。",
+            "translation": "Berangkat dari stasiun."
+          }
+        ],
+        "answerNote": "どこから menanyakan tempat asal. B memberi informasi itu dengan 駅[えき]から dan menyebut tindakan berangkat. Frasa バスは boleh dihilangkan dari jawaban karena A sudah menyebut busnya.",
+        "noteHeading": "Satu frasa tempat di depan から."
+      },
+      "examples": {
+        "intro": "Perhatikan bagaimana tempat asal disebut sebelum berangkat, setelah tiba, dan ketika perjalanan berganti bagian.",
+        "sentenceContext": "Nao akan berangkat dari sekolah menuju taman. Saat seorang teman menanyakan rutenya, Nao menyebut tempat berangkat sekaligus tujuan. 公園[こうえん] berarti “taman”.",
+        "dialogueContext": "Dua murid bertemu di sekolah. A sedang mencatat dari mana teman-temannya berangkat pagi ini. B baru tiba.",
+        "readingContext": "Emi menulis rencana pergi ke kota. Catatan ini menyebut tempat ia berangkat dan tempat ia naik kereta.",
+        "sentenceNote": "学校[がっこう]から menunjukkan tempat Nao memulai perjalanan. 公園[こうえん]へ memberi tahu ke mana Nao pergi.",
+        "readingNote": "Stasiun punya dua peran. Pada kalimat pertama, 駅[えき]へ menandai tujuan dari rumah. Pada kalimat kedua, 駅[えき]から menandai titik awal bagian perjalanan naik kereta. 電車[でんしゃ]で menyebut kendaraan untuk bagian kedua."
+      },
+      "usage": {
+        "intro": "Satu perjalanan dapat terdiri dari beberapa bagian. Pilih titik awal sesuai bagian yang ditanyakan.",
+        "titles": [
+          "Bagian perjalanan mana yang dimaksud?",
+          "Di mana pergerakan itu dimulai?"
+        ],
+        "examplesHeading": "Dua titik awal dalam perjalanan Rina.",
+        "context": "Rina berjalan dari rumah ke stasiun, lalu naik bus ke bandara. Temannya sudah tahu bahwa Rina berangkat dari rumah. Ia ingin tahu tempat Rina mulai naik bus.",
+        "examples": [
+          {
+            "label": "Bagian perjalanan dengan bus",
+            "ja": "駅[えき]からバスで空港[くうこう]へ行[い]きます。",
+            "translation": "Dari stasiun, saya naik bus ke bandara."
+          },
+          {
+            "label": "Bagian perjalanan menuju stasiun",
+            "ja": "家[いえ]から駅[えき]へ行[い]きます。",
+            "translation": "Saya pergi dari rumah ke stasiun."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Pada jadwal ini, bus bergerak dari stasiun menuju bandara. Baca tiap tempat bersama partikel yang mengikutinya untuk memahami arah rute.",
+        "context": "バスは駅[えき]から空港[くうこう]へ行[い]きます。 (“Bus pergi dari stasiun ke bandara.”)"
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G030-Q4",
+            "heading": "Membedakan asal keberangkatan dan tujuan"
+          },
+          {
+            "questionId": "G030-Q5",
+            "heading": "Membaca titik awal dalam percakapan asal"
+          },
+          {
+            "questionId": "G030-Q6",
+            "heading": "Susun kalimat titik keberangkatan dengan ★"
+          },
+          {
+            "questionId": "G030-Q7",
+            "heading": "Tulis keterangan naik bus dari stasiun"
+          },
+          {
+            "questionId": "G030-Q8",
+            "heading": "Jawab pertanyaan tentang tempat berangkat bus"
+          }
+        ]
+      },
+      "summary": {
+        "reminder": {
+          "ja": "バスは駅[えき]から出発[しゅっぱつ]します。",
+          "translation": "Bus berangkat dari stasiun."
+        },
+        "given": [
+          {
+            "ja": "図書館[としょかん]",
+            "translation": "perpustakaan"
+          },
+          {
+            "ja": "公園[こうえん]",
+            "translation": "taman"
+          },
+          {
+            "ja": "行[い]きます",
+            "translation": "pergi"
+          }
+        ],
+        "rubric": [
+          "Tempat asalnya perpustakaan dan から muncul setelah seluruh frasa tempat asal.",
+          "Tujuannya taman, ditandai dengan へ atau に.",
+          "Tindakan pergi dinyatakan dengan 行[い]きます dalam bentuk sopan."
+        ],
+        "writingHint": "Sebutkan tempat berangkat dan tujuan dalam satu kalimat."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam “dari stasiun”, kata “dari” mendahului tempatnya. Dalam 駅[えき]から, から mengikuti frasa tempat. Kedua ungkapan menunjuk tempat awal perjalanan dalam contoh bus.",
+  "meaning": "Seorang penumpang menuju bandara melihat beberapa lokasi pemberhentian di peta. Ia bertanya kepada petugas dari mana busnya berangkat. Petugas menunjuk stasiun dan menjawab.\n\nバスは menyebut bus yang sedang dibahas. 駅[えき]から menandai stasiun sebagai titik awal bagi tindakan 出発[しゅっぱつ]します, “berangkat”. Kini penumpang tahu di mana harus menunggu bus. Untuk mengetahui tujuan bus, ia perlu informasi lain, misalnya nama tujuan pada papan rute.",
+  "visual": {
+    "kind": "focus",
+    "caption": "Temukan bagian yang menyebut titik awal perjalanan bus.",
+    "items": [
+      {
+        "label": "Topik",
+        "form": "バスは",
+        "description": "Bus yang sedang ditanyakan penumpang."
+      },
+      {
+        "label": "Tempat asal",
+        "form": "駅[えき]",
+        "description": "Stasiun, tempat bus memulai perjalanan."
+      },
+      {
+        "label": "Penanda asal",
+        "form": "から",
+        "description": "Menghubungkan tempat asal dengan keberangkatan bus."
+      },
+      {
+        "label": "Pergerakan",
+        "form": "出発[しゅっぱつ]します。",
+        "description": "Berangkat, dalam bentuk sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Temukan perjalanan yang sedang dibicarakan. Jika pertanyaan menyebut kendaraan tertentu, perhatikan tempat seseorang mulai naik kendaraan itu.",
+      "Mulai dari verba pergerakan dan tanyakan “Dari mana?”. Letakkan から setelah seluruh frasa yang menjawab pertanyaan tersebut."
+    ],
+    "borderline": {
+      "situation": "Rina berjalan dari rumah ke stasiun, lalu naik bus ke bandara. Temannya sudah tahu bahwa Rina berangkat dari rumah. Ia ingin tahu tempat Rina mulai naik bus.",
+      "choice": "駅[えき]からバスで空港[くうこう]へ行[い]きます。",
+      "reason": "駅[えき]から menjawab pertanyaan tentang bagian perjalanan naik bus. バスで menyebut kendaraannya. 家[いえ]から pada kalimat kedua menyebut asal ketika Rina membicarakan bagian dari rumah ke stasiun. Rumah juga merupakan titik awal perjalanan Rina secara keseluruhan."
+    }
+  },
+  "comparison": {
+    "title": "Tempat asal dan tujuan dalam satu rute.",
+    "leftLabel": "から untuk tempat asal",
+    "rightLabel": "へ untuk tujuan",
+    "rows": [
+      {
+        "aspect": "Frasa pada rute ini",
+        "left": "駅[えき]から",
+        "right": "空港[くうこう]へ"
+      },
+      {
+        "aspect": "Pertanyaan yang dijawab",
+        "left": "Dari mana bus berangkat?",
+        "right": "Ke mana bus pergi?"
+      },
+      {
+        "aspect": "Peran tempat",
+        "left": "Stasiun adalah titik awal.",
+        "right": "Bandara adalah tempat yang dituju."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Nao akan berangkat dari sekolah menuju taman. Saat seorang teman menanyakan rutenya, Nao menyebut tempat berangkat sekaligus tujuan. 公園[こうえん] berarti “taman”.",
+      "ja": "学校[がっこう]から公園[こうえん]へ行[い]きます。",
+      "translation": "Saya pergi dari sekolah ke taman.",
+      "note": "学校[がっこう]から menunjukkan tempat Nao memulai perjalanan. 公園[こうえん]へ memberi tahu ke mana Nao pergi."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua murid bertemu di sekolah. A sedang mencatat dari mana teman-temannya berangkat pagi ini. B baru tiba.",
+      "ja": "A: どこから来[き]ましたか。\nB: 家[いえ]から来[き]ました。",
+      "translation": "A: Kamu datang dari mana?\nB: Saya datang dari rumah.",
+      "note": "A menanyakan titik asal dengan どこから. B mengisinya dengan 家[いえ]から. 来[き]ました berarti “datang” dalam dialog ini. Keduanya sedang berada di sekolah, tempat B tiba."
+    },
+    {
+      "kind": "reading",
+      "context": "Emi menulis rencana pergi ke kota. Catatan ini menyebut tempat ia berangkat dan tempat ia naik kereta.",
+      "ja": "家[いえ]から駅[えき]へ行[い]きます。駅[えき]から電車[でんしゃ]で町[まち]へ行[い]きます。",
+      "translation": "Saya pergi dari rumah ke stasiun. Dari stasiun, saya naik kereta ke kota.",
+      "note": "Stasiun punya dua peran. Pada kalimat pertama, 駅[えき]へ menandai tujuan dari rumah. Pada kalimat kedua, 駅[えき]から menandai titik awal bagian perjalanan naik kereta. 電車[でんしゃ]で menyebut kendaraan untuk bagian kedua."
+    }
   ],
-  production: { prompt: 'Katakan kamu datang dari Jakarta.', given: ['ジャカルタ — Jakarta', '来[き]ました — datang (lampau)', 'から — dari...'], rubric: ['Tempat asal memakai から.', 'Kata kerja 来[き]ました menutup kalimat.', 'Tidak ada に pada tempat asal ini.'], sample: 'ジャカルタから来[き]ました。', translation: 'Saya datang dari Jakarta.', note: '来[き]ました adalah bentuk lampau (U10) — di bab ini ia hanya pembawa pola から. Fokuslah pada から, bukan pada bentuk lampau.' },
-  questions: [
-    { prompt: 'Kamu datang dari Jakarta. Lengkapi kalimatmu.', stem: 'ジャカルタ＿＿来[き]ました。', options: ['に', 'へ', 'から', 'で'], answer: 2, feedback: ['に menandai titik tiba, bukan asal.', 'へ menandai arah tujuan, bukan asal.', 'Tepat. から menandai Jakarta sebagai tempat asal.', 'で menandai tempat kegiatan, bukan asal perpindahan.'] },
-    { prompt: 'Apa perbedaan utama kedua kalimat berikut?', stem: '学校[がっこう]から帰[かえ]ります。／ 学校[がっこう]へ行[い]きます。', options: ['Kalimat pertama salah tata bahasa.', 'Kalimat pertama berangkat dari sekolah, kalimat kedua menuju sekolah.', 'Kalimat kedua berarti pulang dari sekolah.', 'Kedua kalimat berarti hal yang sama.'], answer: 1, feedback: ['Kalimat pertama gramatikal.', 'Tepat. から = titik berangkat; へ = titik tujuan. Arahnya berlawanan.', 'Kalimat kedua berarti “pergi ke sekolah”.', 'Arah perpindahannya berlawanan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah untuk maksud “pergi ke sekolah”. Pilih perbaikannya.', stem: '学校[がっこう]から行[い]きます。', options: ['学校[がっこう]へ行[い]きます。', '学校[がっこう]から帰[かえ]ります。', '学校[がっこう]に勉強[べんきょう]します。', '学校[がっこう]で帰[かえ]ります。'], answer: 0, feedback: ['Tepat. Tujuan memakai へ (atau に); から berarti “dari sekolah”.', 'Kalimat ini berarti “pulang dari sekolah” — arahnya tetap dari sekolah.', 'に tidak menandai tempat kegiatan.', 'で tidak menandai asal perpindahan.'] },
-    { prompt: 'Lihat gambar: Ani berangkat dari rumah menuju sekolah. Pilih kalimat yang sesuai.', stem: '', options: ['アニさんは家[いえ]へ学校[がっこう]から行[い]きます。', 'アニさんは家[いえ]から学校[がっこう]へ行[い]きます。', 'アニさんは学校[がっこう]から家[いえ]へ行[い]きます。', 'アニさんは家[いえ]に学校[がっこう]で行[い]きます。'], answer: 1, feedback: ['Urutannya terbalik: asal (から) disebut dulu, tujuan (へ) belakangan.', 'Tepat. Asal rumah dengan から, tujuan sekolah dengan へ.', 'Kalimat ini berarti berangkat dari sekolah ke rumah — terbalik.', 'に dan で tidak membentuk pasangan asal-tujuan di sini.'] }
+  "production": {
+    "prompt": "Seorang teman ingin tahu rute yang akan kamu tempuh setelah mengembalikan buku. Kamu pergi dari perpustakaan ke taman. Tulis satu kalimat sopan yang menyebut asal dengan から dan menyampaikan tujuan.",
+    "given": [
+      "図書館[としょかん] — perpustakaan",
+      "公園[こうえん] — taman",
+      "行[い]きます — pergi"
+    ],
+    "rubric": [
+      "Tempat asalnya perpustakaan dan から muncul setelah seluruh frasa tempat asal.",
+      "Tujuannya taman, ditandai dengan へ atau に.",
+      "Tindakan pergi dinyatakan dengan 行[い]きます dalam bentuk sopan."
+    ],
+    "sample": "図書館[としょかん]から公園[こうえん]へ行[い]きます。",
+    "translation": "Saya pergi dari perpustakaan ke taman.",
+    "note": "図書館[としょかん]から menyebut asal dan 公園[こうえん]へ menyebut tujuan. 公園[こうえん]に juga dapat menyebut tujuan dengan 行[い]きます dalam situasi ini."
+  },
+  "questions": [
+    {
+      "skill": "context",
+      "prompt": "Baca percakapan tentang rute bus berikut dan pilih partikel yang tepat.",
+      "stem": "A：このバスはどこ＿＿出[で]ますか。\nB：ホテルの前[まえ]から出[で]ます。",
+      "options": [
+        "まで",
+        "から",
+        "で",
+        "と"
+      ],
+      "answer": 1,
+      "feedback": [
+        "まで menandai titik akhir, sedangkan jawaban B memakai ホテルの前[まえ]から (titik berangkat).",
+        "Tepat. どこから menanyakan titik keberangkatan dan dijawab dengan ホテルの前[まえ]から.",
+        "で tidak dipakai dengan 出[で]ます untuk menanyakan titik asal keberangkatan bus.",
+        "と menandai pendamping, bukan lokasi keberangkatan."
+      ]
+    },
+    {
+      "skill": "nuance",
+      "prompt": "Baca percakapan perkenalan berikut dan pilih partikel yang paling tepat.",
+      "stem": "A：リナさんはどの国[くに]＿＿来[き]ましたか。\nB：インドネシア＿＿来[き]ました。",
+      "options": [
+        "まで",
+        "から",
+        "で",
+        "へ"
+      ],
+      "answer": 1,
+      "feedback": [
+        "まで menandai batas tujuan akhir, bukan negara asal kedatangan.",
+        "Tepat. 国[くに]から来[き]ました menandai negara asal tempat keberangkatan.",
+        "で menandai sarana atau tempat kegiatan, bukan asal kedatangan.",
+        "へ menandai tujuan yang dituju, bukan tempat asal."
+      ]
+    },
+    {
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat tentang rute berangkat ke kantor.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "行[い]きます。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        2,
+        0,
+        3,
+        1
+      ],
+      "options": [
+        "から",
+        "会社[かいしゃ]へ",
+        "うち",
+        "自転車[じてんしゃ]で"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Tepat. Urutannya わたしはうちから自転車[じてんしゃ]で会社[かいしゃ]へ行[い]きます。",
+        "会社[かいしゃ]へ adalah tujuan di slot terakhir sebelum 行[い]きます.",
+        "うち berada di slot pertama sebagai titik asal sebelum から.",
+        "自転車[じてんしゃ]で menyebut kendaraan di slot ketiga sebelum tujuan."
+      ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut mengenai tempat kamu naik bus setiap pagi.",
+      "stem": "",
+      "explanation": "Gabungkan titik berangkat + から + バスに乗[の]ります: 駅[えき]からバスに乗[の]ります.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎朝[まいあさ]、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "naik bus (バスに乗[の]る) berangkat dari stasiun (駅[えき])"
+        ],
+        "accepted": [
+          [
+            "駅[えき]からバスに乗[の]ります"
+          ]
+        ],
+        "sample": "毎朝[まいあさ]、駅[えき]からバスに乗[の]ります。",
+        "traps": [
+          {
+            "patterns": [
+              "駅[えき]までバスに乗[の]ります"
+            ],
+            "feedback": "まで berarti “sampai stasiun”, sedangkan di sini stasiun adalah titik awal naik bus. Gunakan 駅[えき]からバスに乗[の]ります."
+          },
+          {
+            "patterns": [
+              "から駅[えき]バスに乗[の]ります"
+            ],
+            "feedback": "Partikel から selalu berada sesudah kata tempat: 駅[えき]からバスに乗[の]ります."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan pengunjung mengenai asal keberangkatan bus bandara.",
+      "stem": "",
+      "explanation": "Sebut tempat asal + から + 出[で]ます: ホテルから出[で]ます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "空港[くうこう]のバスは、どこから出[で]ますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "berangkat dari hotel (ホテル)"
+        ],
+        "accepted": [
+          [
+            "ホテルから出[で]ます"
+          ],
+          [
+            "ホテルの前[まえ]から出[で]ます"
+          ]
+        ],
+        "sample": "ホテルから出[で]ます。",
+        "traps": [
+          {
+            "patterns": [
+              "ホテルまで出[で]ます",
+              "ホテルへ出[で]ます"
+            ],
+            "feedback": "Titik keberangkatan memakai から, bukan まで atau へ: ホテルから出[で]ます."
+          }
+        ]
+      }
+    }
   ],
-  summary: ['から menandai tempat asal perpindahan.', 'Tujuan memakai に (G027) atau へ (G026) — jangan tertukar arahnya.', 'Bertanya asal: どこから～？']
+  "summary": [
+    "Letakkan から setelah seluruh frasa tempat yang menjadi titik awal pergerakan.",
+    "Dalam perjalanan bertahap, cari titik awal bagian yang sedang ditanyakan.",
+    "Ketika asal dan tujuan disebut bersama, baca [tempat asal]＋から untuk “Dari mana?” dan [tujuan]＋へ untuk “Ke mana?”."
+  ]
 };

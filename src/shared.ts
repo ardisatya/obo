@@ -8,15 +8,29 @@ export type BookDetail = Book & { chapters: Pick<Chapter, 'id' | 'title' | 'path
 export type DictionaryEntry = { term: string; reading: string; pos: string; gloss: string[]; dictionary: string; rules?: string; score?: number; matched?: string };
 export type DictionaryInfo = { id: string; name: string; count: number; enabled: boolean; builtin: boolean };
 export type Explanation = { id: string; bookId: string; range: TextRange; content: string; model: string; createdAt: string; kind: 'sentence' | 'word' };
-export type Preferences = { theme: 'light' | 'dark'; fontSize: number; lineHeight: number; width: number; envPath?: string; learnScript:import('./learn-script').LearnScript };
-export type Settings = Preferences & { configured: boolean; model: string; dataPath: string; dictionaryVersion: string };
+export type AppLanguage = 'id' | 'en';
+export type Preferences = {
+  theme: 'light' | 'dark'; fontSize: number; lineHeight: number; width: number; envPath?: string;
+  learnScript:import('./learn-script').LearnScript; language:AppLanguage; learnCourse:'jlpt-n5'|'jlpt-n4';
+  ttsProvider: import('./speaking-shared').TtsProvider;
+  sttProvider: import('./speaking-shared').SttProvider;
+  voiceSpeed: number;
+  voicevoxSpeaker: number;
+};
+export type Settings = Preferences & {
+  configured: boolean; model: string; dataPath: string; dictionaryVersion: string;
+  voiceConfigured?: { ttsCloud: boolean; sttCloud: boolean; voicevoxUrl: string; ttsModel: string; sttModel: string };
+};
 export type ExplainInput = { requestId: string; bookId: string; range: TextRange; kind: 'sentence' | 'word'; regenerate?: boolean };
 export type ImportResult = { id: string; duplicate: boolean };
 export type ImportPreview = {duplicate:true;id:string} | {duplicate:false;token:string;title:string;author:string;filename:string;suggestedName:string};
 export type OboApi = {
   lexicon:import('./lexicon-shared').LexiconApi;
   learn: import('./learn-shared').LearnApi;
+  reading: import('./reading-shared').ReadingApi;
+  listening: import('./listening-shared').ListeningApi;
   study: import('./study-shared').StudyApi;
+  speaking?: import('./speaking-shared').SpeakingApi;
   books(): Promise<Book[]>;
   importBook(path?: string): Promise<ImportResult | null>;
   prepareImport(path?: string): Promise<ImportPreview | null>;

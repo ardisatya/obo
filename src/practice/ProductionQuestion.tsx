@@ -1,0 +1,193 @@
+import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Check, Keyboard } from 'lucide-react';
+import type { LearnFeedback, LearnQuestion } from '../learn-shared';
+import { Japanese, LessonText } from '../LearnJapanese';
+import { convertRomajiAtCursor, flushRomajiToHiragana } from '../romaji-kana';
+import { useLanguage } from '../language';
+
+const ROMAJI_PREF_KEY = 'obo.learn.romajiKana';
+
+export function readRomajiPref(): boolean {
+  try {
+    const saved = window.localStorage.getItem(ROMAJI_PREF_KEY);
+    return saved === null ? true : saved === '1';
+  } catch {
+    return true;
+  }
+}
+
+export function writeRomajiPref(enabled: boolean) {
+  try {
+    window.localStorage.setItem(ROMAJI_PREF_KEY, enabled ? '1' : '0');
+  } catch {
+    // Ignore storage failures in restricted contexts.
+  }
+}
+
+type Props = {
+  question: LearnQuestion;
+  objectiveId: string;
+  submitted?: LearnFeedback;
+  busy: boolean;
+  onSubmit: (inputs: string[]) => void;
+};
+
+export default function ProductionQuestion({ question, objectiveId, submitted, busy, onSubmit }: Props) {
+  const { t } = useLanguage();
+  const prod = question.production!;
+  const [values, setValues] = useState<string[]>(() => prod.template.map(() => ''));
+  const [romajiMode, setRomajiMode] = useState<boolean>(readRomajiPref);
+  const composingRef = useRef<boolean[]>(prod.template.map(() => false));
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+
+  const displayedValues = submitted?.submittedInputs ?? values;
+  const canSubmit = !submitted && !busy && values.every(value => value.trim().length > 0);
+
+  function toggleRomaji() {
+    const next = !romajiMode;
+    setRomajiMode(next);
+    writeRomajiPref(next);
+  }
+
+  function handleChange(index: number, event: ChangeEvent<HTMLInputElement>) {
+    if (submitted || busy) return;
+    const raw = event.target.value;
+    if (romajiMode && !composingRef.current[index]) {
+      const caret = event.target.selectionStart ?? raw.length;
+      const converted = convertRomajiAtCursor(raw, caret);
+      setValues(prev => prev.map((item, i) => (i === index ? converted.value : item)));
+      requestAnimationFrame(() => {
+        const el = inputRefs.current[index];
+        if (el && document.activeElement === el) {
+          el.setSelectionRange(converted.cursor, converted.cursor);
+        }
+      });
+      return;
+    }
+    setValues(prev => prev.map((item, i) => (i === index ? raw : item)));
+  }
+
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    if (!canSubmit) return;
+    const prepared = values.map(value => (romajiMode ? flushRomajiToHiragana(value).trim() : value.trim()));
+    if (prepared.some(value => !value)) return;
+    setValues(prepared);
+    onSubmit(prepared);
+  }
+
+  const templateNodes = (
+    <div className="production-template-line">
+      {prod.template.map((part, index) => (
+        <span key={index} className="production-template-chunk">
+          {part.before && <Japanese text={part.before} objectiveId={objectiveId} />}
+          <input
+            ref={el => {
+              inputRefs.current[index] = el;
+            }}
+            type="text"
+            lang="ja"
+            spellCheck={false}
+            autoComplete="off"
+            aria-label={
+              prod.template.length > 1
+                ? t(`Isian bagian ${index + 1}`, `Blank ${index + 1}`)
+                : t('Jawaban bahasa Jepang', 'Japanese answer')
+            }
+            className={`production-input${submitted ? (submitted.correct ? ' correct' : ' incorrect') : ''}`}
+            value={displayedValues[index] ?? ''}
+            readOnly={Boolean(submitted)}
+            disabled={busy}
+            placeholder={
+              romajiMode
+                ? t('Ketik romaji / kana…', 'Type romaji / kana…')
+                : t('Ketik bahasa Jepang…', 'Type Japanese…')
+            }
+            onCompositionStart={() => {
+              composingRef.current[index] = true;
+            }}
+            onCompositionEnd={event => {
+              composingRef.current[index] = false;
+              const raw = event.currentTarget.value;
+              setValues(prev => prev.map((item, i) => (i === index ? raw : item)));
+            }}
+            onChange={event => handleChange(index, event)}
+          />
+          {part.after && <Japanese text={part.after} objectiveId={objectiveId} />}
+        </span>
+      ))}
+    </div>
+  );
+
+  return (
+    <form className="production-question" onSubmit={handleSubmit}>
+      <div className="production-card">
+        <div className="production-card-body">
+          {prod.mode === 'dialogue-response' && prod.dialogue?.length ? (
+            <div className="production-dialogue">
+              {prod.dialogue.map((turn, idx) => (
+                <div key={idx} className="production-turn">
+                  <span className="production-speaker">{turn.speaker}</span>
+                  <p className="production-turn-text">
+                    <Japanese text={turn.text} objectiveId={objectiveId} />
+                  </p>
+                </div>
+              ))}
+              <div className="production-turn is-response">
+                <span className="production-speaker">B</span>
+                <div className="production-turn-input">{templateNodes}</div>
+              </div>
+            </div>
+          ) : (
+            <div className="production-sentence">{templateNodes}</div>
+          )}
+        </div>
+
+        <div className="production-cue-strip" aria-label={t('Petunjuk situasi', 'Situation cues')}>
+          <span className="production-cues-label">
+            {prod.mode === 'dialogue-response' ? t('Situasi', 'Situation') : t('Bahan', 'Cue')}
+          </span>
+          <div className="production-cue-list">
+            {prod.cues.map((cue, index) => (
+              <span key={index} className="production-cue-item">
+                <LessonText text={cue} objectiveId={objectiveId} />
+              </span>
+            ))}
+          </div>
+          {prod.hint && (
+            <p className="production-hint">
+              <LessonText text={prod.hint} objectiveId={objectiveId} />
+            </p>
+          )}
+        </div>
+      </div>
+
+      {!submitted && (
+        <div className="production-controls">
+          <div className="production-ime-bar">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={romajiMode}
+              className={`romaji-toggle${romajiMode ? ' is-active' : ''}`}
+              onClick={toggleRomaji}
+            >
+              <Keyboard size={15} aria-hidden="true" />
+              <span>{t('あ Romaji → Hiragana', 'あ Romaji → Hiragana')}</span>
+              <span className="romaji-toggle-state">{romajiMode ? t('Aktif', 'On') : t('Nonaktif', 'Off')}</span>
+            </button>
+            <span className="production-ime-note">
+              {romajiMode
+                ? t('Ketik romaji (mis. shizukananode → しずかなので). Kanji & Hiragana sama-sama diterima.', 'Type romaji (e.g. shizukananode → しずかなので). Both Kanji and Hiragana are accepted.')
+                : t('Mode IME aktif. Ketik langsung dengan keyboard Jepangmu.', 'IME mode active. Type directly with your Japanese keyboard.')}
+            </span>
+          </div>
+          <button type="submit" className="primary-button" disabled={!canSubmit}>
+            <Check size={16} />
+            {t('Kirim jawaban', 'Submit answer')}
+          </button>
+        </div>
+      )}
+    </form>
+  );
+}

@@ -121,18 +121,20 @@ export class StudyStore {
   async saveCourseCards(input:{deckId?:string;cards:CourseCardDraft[]}):Promise<SaveCourseCardsResult>{
     if(!Array.isArray(input.cards)||!input.cards.length||input.cards.length>40)throw Error('Pilih 1–40 materi.');
     if(input.deckId)this.deckRow(input.deckId);
-    const kind=input.cards[0].kind;
+    const {kind,source:{courseId}}=input.cards[0];
+    const level=courseId==='jlpt-n4'?'N4':'N5';
+    const defaultName=`${kind==='kanji'?'Kanji':'Kosakata'} ${level}`;
     const cards=input.cards.map(card=>{
-      if(!['vocabulary','kanji'].includes(card.kind)||card.kind!==kind||card.source.track!==kind||card.source.courseId!=='jlpt-n5'||!new RegExp(kind==='kanji'?'^K\\d{3}$':'^V\\d{3}$').test(card.source.itemId))throw Error('Identitas materi tidak valid.');
+      if(!['vocabulary','kanji'].includes(card.kind)||card.kind!==kind||card.source.track!==kind||!['jlpt-n5','jlpt-n4'].includes(courseId)||card.source.courseId!==courseId||!new RegExp(kind==='kanji'?'^K\\d{3}$':'^V\\d{3}$').test(card.source.itemId))throw Error('Identitas materi tidak valid.');
       return {...card,term:required(card.term,'Materi',500),reading:card.kind==='kanji'?'':card.reading.trim(),meaning:required(card.meaning,'Arti')};
     });
     if(new Set(cards.map(c=>c.source.itemId)).size!==cards.length)throw Error('Materi pilihan berulang.');
     const prepared=await Promise.all(cards.map(async card=>{const id=randomUUID(),at=new Date().toISOString();return {card,id,at,schedule:await newSchedule(id,new Date(at))};}));
     return this.db.transaction(()=>{
       let deckId=input.deckId;
-      if(!deckId){const settingKey='learn-default-deck:'+kind,stored=this.db.prepare('SELECT value FROM settings WHERE key=?').get(settingKey) as Row|undefined;
-        const existing=(stored&&this.db.prepare('SELECT id FROM vocabulary_decks WHERE id=?').get(stored.value) as Row|undefined)??this.db.prepare('SELECT id FROM vocabulary_decks WHERE name=? ORDER BY rowid LIMIT 1').get(kind==='kanji'?'Kanji N5':'Kosakata N5') as Row|undefined;
-        deckId=existing?.id??this.createDeck(kind==='kanji'?'Kanji N5':'Kosakata N5').id;
+      if(!deckId){const settingKey=courseId==='jlpt-n5'?'learn-default-deck:'+kind:`learn-default-deck:${courseId}:${kind}`,stored=this.db.prepare('SELECT value FROM settings WHERE key=?').get(settingKey) as Row|undefined;
+        const existing=(stored&&this.db.prepare('SELECT id FROM vocabulary_decks WHERE id=?').get(stored.value) as Row|undefined)??this.db.prepare('SELECT id FROM vocabulary_decks WHERE name=? ORDER BY rowid LIMIT 1').get(defaultName) as Row|undefined;
+        deckId=existing?.id??this.createDeck(defaultName).id;
         this.db.prepare('INSERT OR REPLACE INTO settings VALUES(?,?)').run(settingKey,deckId);
       }
       this.deckRow(deckId!);let duplicates=0;const saved:StudyCard[]=[];
@@ -140,7 +142,7 @@ export class StudyStore {
         let row=this.db.prepare('SELECT c.* FROM vocabulary_cards c JOIN study_course_sources s ON s.cardId=c.id WHERE c.deckId=? AND c.kind=? AND s.courseId=? AND s.track=? AND s.itemId=?').get(deckId,kind,card.source.courseId,kind,card.source.itemId) as Row|undefined;
         row??=this.db.prepare('SELECT * FROM vocabulary_cards WHERE deckId=? AND kind=? AND termKey=? AND readingKey=?').get(deckId,kind,key(card.term),key(card.reading)) as Row|undefined;
         if(row)duplicates++;
-        else{this.db.prepare("INSERT INTO vocabulary_cards(id,deckId,term,reading,termKey,readingKey,meaning,dictionary,state,dueAt,schedule,createdAt,updatedAt,kind) VALUES(?,?,?,?,?,?,?,'Learn N5','new',?,?,?,?,?)").run(id,deckId,card.term,card.reading,key(card.term),key(card.reading),card.meaning,String(schedule.dueAt??at),JSON.stringify(schedule),at,at,kind);row=this.cardRow(id);}
+        else{this.db.prepare("INSERT INTO vocabulary_cards(id,deckId,term,reading,termKey,readingKey,meaning,dictionary,state,dueAt,schedule,createdAt,updatedAt,kind) VALUES(?,?,?,?,?,?,?,?,'new',?,?,?,?,?)").run(id,deckId,card.term,card.reading,key(card.term),key(card.reading),card.meaning,`Learn ${level}`,String(schedule.dueAt??at),JSON.stringify(schedule),at,at,kind);row=this.cardRow(id);}
         this.db.prepare('INSERT OR IGNORE INTO study_course_sources VALUES(?,?,?,?,?,?)').run(row.id,card.source.courseId,kind,card.source.itemId,card.source.version,JSON.stringify(card.source));
         saved.push(this.card(row));
       }

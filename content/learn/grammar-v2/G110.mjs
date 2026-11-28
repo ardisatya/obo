@@ -1,121 +1,612 @@
 export default {
-  id: 'G110',
-  title: 'Menerangkan kata benda dengan Vた＋N',
-  heading: '“Buku yang (sudah) dibaca” — perbuatan selesai menerangkan benda.',
-  definition: 'Kata kerja bentuk ta (Vた) dapat ditaruh tepat sebelum kata benda untuk menerangkannya: 読[よ]んだ本[ほん] berarti “buku yang (sudah) dibaca”. Bentuk ta menandai perbuatan itu sudah selesai — cerminan dari Vる＋N (G109) yang menandai belum selesai.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '読[よ]んだ', label: 'BENTUK TA', note: '読[よ]みます → 読[よ]んだ' },
-      { form: '（langsung menempel）', label: 'TANPA PARTIKEL', note: 'tidak ada の atau が di antaranya' },
-      { form: '本[ほん]', label: 'KATA BENDA', note: 'benda yang diterangkan' }
-    ],
-    caption: '読[よ]んだ本[ほん] — “buku yang (sudah) dibaca”.',
-    example: { ja: 'これは昨日[きのう]読[よ]んだ本[ほん]です。', translation: 'Ini buku yang saya baca kemarin. Vた menandai “sudah dilakukan”.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk ta, langsung tempel ke kata benda.', pattern: 'V-ta ＋ N',
-      groups: [
-        { group: 'V1 (godan)', verb: '読[よ]みます', stem: '読[よ]んだ', result: '読[よ]んだ本[ほん]（buku yang sudah dibaca）' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べた', result: '食[た]べたもの（hal yang sudah dimakan）' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'した / 来[き]た', result: 'した仕事[しごと] / 来[き]た人[ひと]' }
-      ],
-      variants: [
-        { use: 'Dengan tempat', ja: '昨日[きのう]行[い]った店[みせ]', translation: 'Toko yang dikunjungi kemarin.' },
-        { use: 'Dengan orang', ja: '日本語[にほんご]を教[おし]えた先生[せんせい]', translation: 'Guru yang (dulu) mengajar bahasa Jepang.' },
-        { use: 'Negatif', ja: '読[よ]まなかった本[ほん]', translation: 'Buku yang tidak dibaca.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menyisipkan の atau が antara kata kerja dan kata benda. 読[よ]んだの本[ほん] salah — sama seperti G109, modifikasi nomina tidak memakai penghubung. Dan jangan memakai bentuk ました: 読[よ]みました本[ほん] salah — selalu bentuk ta biasa (tanpa ます).'
-    },
-    examples: {
-      heading: 'Tiga situasi perbuatan selesai.',
-      sentence: { label: '1 · Kalimat tunggal — benda yang sudah dipakai', ja: 'これは昨日[きのう]読[よ]んだ本[ほん]です。', translation: 'Ini buku yang saya baca kemarin.' },
-      dialogue: {
-        label: '2 · Dialog — mencari barang',
-        turns: [
-          { ja: 'A：昨日[きのう]買[か]った本[ほん]はどこにありますか。', translation: 'Buku yang dibeli kemarin ada di mana?' },
-          { ja: 'B：机[つくえ]の上[うえ]にあります。', translation: 'Ada di atas meja.' }
-        ],
-        note: '昨日[きのう]買[か]った本[ほん] — bentuk ta 買[か]った menerangkan 本[ほん]; pembeliannya sudah selesai kemarin.'
+  "id": "G110",
+  "title": "Menerangkan nomina dengan klausa lampau Vた＋N",
+  "heading": "Mengenali orang atau benda dari tindakan yang sudah terjadi",
+  "definition": "Seorang guru memilih satu dari beberapa karangan yang sudah dikumpulkan. Ia memberi tahu karangan mana yang akan dibacanya hari ini.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ミカさんが昨日[きのう]書[か]いた",
+        "label": "Klausa yang menerangkan karangan"
       },
-      reading: { label: '3 · Bacaan singkat — kemarin', ja: '昨日[きのう]は楽[たの]しい日[ひ]でした。昨日[きのう]行[い]った店[みせ]は新[あたら]しい店[みせ]でした。昨日[きのう]食[た]べた料理[りょうり]はおいしかったです。', translation: 'Kemarin adalah hari yang menyenangkan. Toko yang dikunjungi kemarin adalah toko baru. Masakan yang dimakan kemarin enak. Tiga perbuatan selesai menerangkan tiga benda.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah kata benda itu perlu diterangkan dengan suatu perbuatan?',
-        'Apakah perbuatan itu sudah selesai?',
-        'Ubah kata kerjanya ke bentuk ta.',
-        'Taruh bentuk ta tepat sebelum kata benda, tanpa partikel di antaranya.'
-      ],
-      borderlineTitle: 'Kasus batas: Vた＋N vs Vる＋N',
-      borderline: '昨日[きのう]読[よ]んだ本[ほん] (buku yang dibaca kemarin) vs 明日[あした]読[よ]む本[ほん] (buku yang akan dibaca besok). Kata kerja yang sama, kata benda yang sama — yang membedakan hanya waktunya: sudah selesai → Vた (G110); belum selesai → Vる (G109). Kalau tidak ada penanda waktu, konteks yang memutuskan.'
-    },
-    comparison: {
-      heading: 'Vた＋N vs Vる＋N — sudah vs belum.', leftLabel: '昨日[きのう]読[よ]んだ本[ほん]', rightLabel: '明日[あした]読[よ]む本[ほん]',
-      rows: [
-        { aspect: 'Waktu perbuatan', left: 'Sudah selesai', right: 'Belum selesai: akan / sedang / biasa' },
-        { aspect: 'Bentuk kata kerja', left: 'Bentuk ta (Vた)', right: 'Bentuk kamus (Vる)' },
-        { aspect: 'Contoh', left: '買[か]った本[ほん] — buku yang sudah dibeli', right: '買[か]う本[ほん] — buku yang akan dibeli' }
-      ],
-      note: 'Bentuk ta juga dipakai untuk pengalaman (G122: 行[い]ったことがあります) dan “sesudah” (G123: 食[た]べた後[あと]で). Di ketiga pola itu, bentuk ta sama-sama menandai “sudah selesai” — tetapi yang mengikutinya berbeda: kata benda (G110), ことがあります (G122), atau 後[あと]で (G123).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '読[よ]んだの本[ほん]', right: '読[よ]んだ本[ほん]', reason: 'Modifikasi nomina tidak memakai penghubung の — kata kerja langsung menempel pada kata benda.' },
-        { wrong: '読[よ]みました本[ほん]', right: '読[よ]んだ本[ほん]', reason: 'Yang menempel pada kata benda adalah bentuk ta biasa, bukan bentuk ました.' },
-        { wrong: '明日[あした]読[よ]んだ本[ほん]', right: '明日[あした]読[よ]む本[ほん]', reason: 'Perbuatan yang akan dilakukan besok memakai bentuk kamus (G109), bukan bentuk ta.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vた＋N = kata kerja bentuk ta menerangkan kata benda, tanpa penghubung.',
-        'Nuansanya sudah selesai — cerminan Vる＋N (G109) yang belum selesai.',
-        'Bentuk ta juga menandai “sudah” di G122 dan G123 — yang mengikutinya yang berbeda.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan: “Ini buku yang saya baca kemarin.”' }
+      {
+        "form": "作文[さくぶん]",
+        "label": "Nomina inti"
+      },
+      {
+        "form": "を",
+        "label": "Penanda objek kalimat utama"
+      },
+      {
+        "form": "今日[きょう]",
+        "label": "Waktu membaca"
+      },
+      {
+        "form": "読[よ]みます",
+        "label": "Predikat utama"
+      }
+    ],
+    "caption": "Klausa penerang · Nomina inti · Penanda objek · Waktu membaca · Predikat utama",
+    "example": {
+      "ja": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を今日[きょう]読[よ]みます。",
+      "translation": "Hari ini saya akan membaca karangan yang ditulis Mika kemarin."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai kata “yang” yang sama untuk perbuatan selesai dan belum selesai: “buku yang dibaca kemarin” dan “buku yang akan dibaca besok”. Bahasa Jepang membedakan bentuk kata kerjanya: sudah selesai memakai bentuk ta (読[よ]んだ本[ほん]), belum selesai memakai bentuk kamus (読[よ]む本[ほん]).',
-  meaning: 'Vた＋N dipakai ketika sebuah kata benda perlu diterangkan dengan perbuatan yang sudah selesai. 読[よ]んだ本[ほん] berarti “buku yang (sudah) dibaca” — pembacaannya sudah terjadi, misalnya kemarin. Kata kerja ditaruh dalam bentuk ta tepat sebelum kata benda, tanpa partikel apa pun di antaranya.\n\nBentuk ta di sini sama dengan bentuk ta pada kalimat lampau biasa: 読[よ]みました dan 読[よ]んだ berasal dari perubahan yang sama, hanya saja yang satu memakai ます dan yang satu tidak. Karena itu, menguasai bentuk ta lampau berarti sudah setengah menguasai pola ini.\n\nBedakan dengan Vる＋N (G109): perbuatan yang belum selesai memakai bentuk kamus. 明日[あした]読[よ]む本[ほん] berarti “buku yang akan dibaca besok”. Penanda waktu adalah petunjuk tercepat: 昨日[きのう] dan 先週[せんしゅう] menunjuk Vた; 明日[あした] dan 来週[らいしゅう] menunjuk Vる.',
-  visual: { kind: 'formation', caption: 'Bentuk ta menempel langsung — perbuatan sudah selesai, bendanya diterangkan.', items: [
-    { label: 'BENTUK TA', form: '読[よ]んだ', description: 'dari 読[よ]みます' },
-    { label: 'TANPA PENGHUBUNG', form: '（langsung）', description: 'tidak ada の atau が' },
-    { label: 'KATA BENDA', form: '読[よ]んだ本[ほん]', description: 'buku yang (sudah) dibaca' }
-  ] },
-  decisions: { steps: [
-    'Tanyakan: apakah kata benda ini perlu diterangkan dengan suatu perbuatan?',
-    'Apakah perbuatan itu sudah selesai?',
-    'Ubah kata kerjanya ke bentuk ta.',
-    'Taruh bentuk ta tepat sebelum kata benda, tanpa partikel.'
-  ], borderline: { situation: 'Kamu menunjukkan buku kepada teman dan berkata buku itu kamu baca kemarin.', choice: 'これは昨日[きのう]読[よ]んだ本[ほん]です。', reason: 'Perbuatan membaca sudah selesai — kemarin. Bentuk ta menandai “sudah”; bentuk kamus (G109) akan berarti akan dibaca.' } },
-  comparison: { title: 'Sudah dibaca vs akan dibaca', leftLabel: '昨日[きのう]読[よ]んだ本[ほん]', rightLabel: '明日[あした]読[よ]む本[ほん]', rows: [
-    { aspect: 'Isi utama', left: 'Buku yang dibaca kemarin.', right: 'Buku yang akan dibaca besok.' },
-    { aspect: 'Waktu', left: 'Sudah selesai.', right: 'Belum selesai.' },
-    { aspect: 'Bentuk', left: 'Bentuk ta.', right: 'Bentuk kamus.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menunjukkan buku yang kamu baca kemarin.', ja: 'これは昨日[きのう]読[よ]んだ本[ほん]です。', translation: 'Ini buku yang saya baca kemarin.', note: '読[よ]んだ本[ほん]: bentuk ta 読[よ]んだ menerangkan 本[ほん]; perbuatan sudah selesai.' },
-    { kind: 'dialogue', context: 'Kamu mencari buku yang kamu beli kemarin.', ja: 'A：昨日[きのう]買[か]った本[ほん]はどこにありますか。\nB：机[つくえ]の上[うえ]にあります。', translation: 'A: Buku yang dibeli kemarin ada di mana?\nB: Ada di atas meja.', note: '買[か]った本[ほん]: bentuk ta 買[か]った menerangkan 本[ほん].' },
-    { kind: 'reading', context: 'Kamu menulis tentang kemarin.', ja: '昨日[きのう]は楽[たの]しい日[ひ]でした。昨日[きのう]行[い]った公園[こうえん]は大[おお]きい公園[こうえん]でした。昨日[きのう]食[た]べた料理[りょうり]はおいしかったです。', translation: 'Kemarin adalah hari yang menyenangkan. Taman yang dikunjungi kemarin adalah taman besar. Masakan yang dimakan kemarin enak.', note: 'Tiga modifikasi nomina bentuk ta: 行[い]った公園[こうえん]、食[た]べた料理[りょうり] — semuanya perbuatan yang sudah selesai.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Letakkan klausa bentuk た sebelum nomina inti",
+      "pattern": "Klausa berakhir dengan verba bentuk た + nomina",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "作文[さくぶん]",
+          "stem": "ミカさんが昨日[きのう]書[か]いた",
+          "result": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "文章[ぶんしょう]",
+          "stem": "授業[じゅぎょう]で読[よ]んだ",
+          "result": "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "動画[どうが]",
+          "stem": "昨日[きのう]見[み]た",
+          "result": "昨日[きのう]見[み]た動画[どうが]"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "パン",
+          "stem": "昼休[ひるやす]みに食[た]べた",
+          "result": "昼休[ひるやす]みに食[た]べたパン"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "学生[がくせい]",
+          "stem": "授業[じゅぎょう]で質問[しつもん]した",
+          "result": "授業[じゅぎょう]で質問[しつもん]した学生[がくせい]"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "人[ひと]",
+          "stem": "昨日[きのう]学校[がっこう]に来[き]た",
+          "result": "昨日[きのう]学校[がっこう]に来[き]た人[ひと]"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Benda yang ditonton · Kamu ingin memutar ulang video yang kamu tonton kemarin. もう一度[いちど] berarti “sekali lagi”.",
+          "ja": "昨日[きのう]見[み]た動画[どうが]をもう一度[いちど]見[み]ます。",
+          "translation": "Saya akan menonton lagi video yang saya tonton kemarin."
+        },
+        {
+          "use": "Orang yang melakukan tindakan · Temanmu bertanya siapa orang yang datang ke sekolah kemarin. Kamu menyebut Ken.",
+          "ja": "昨日[きのう]学校[がっこう]に来[き]た人[ひと]はケンさんです。",
+          "translation": "Orang yang datang ke sekolah kemarin itu Ken."
+        }
+      ],
+      "note": "Jika nomina inti adalah sasaran tindakan, cukup sebutkan sekali, tepat setelah verba pewatas. Pada contoh karangan, 作文[さくぶん] berada setelah 書[か]いた. Partikel を sesudah 作文[さくぶん] menandai seluruh frasa sebagai objek dari 読[よ]みます."
+    },
+    "examples": {
+      "heading": "Buku pilihan, video kelas, dan pelajar yang bertanya",
+      "sentence": {
+        "label": "Buku pilihan guru",
+        "ja": "これは先生[せんせい]が選[えら]んだ本[ほん]です。",
+        "translation": "Ini buku yang dipilih guru."
+      },
+      "dialogue": {
+        "label": "Mencari video yang ditonton di kelas",
+        "turns": [
+          {
+            "ja": "A: さっき授業[じゅぎょう]で見[み]た動画[どうが]はどれですか。",
+            "translation": "A: Yang mana video yang kita tonton di kelas tadi?"
+          },
+          {
+            "ja": "B: この動画[どうが]です。",
+            "translation": "B: Video ini."
+          }
+        ],
+        "note": "さっき berarti mereka menontonnya tadi, dan 授業[じゅぎょう]で menunjukkan bahwa mereka menonton saat pelajaran. は muncul setelah seluruh frasa yang mengidentifikasi video."
+      },
+      "reading": {
+        "label": "Catatan tentang pelajar di kelas",
+        "ja": "今日[きょう]の授業[じゅぎょう]で質問[しつもん]した学生[がくせい]はユイさんです。\n授業[じゅぎょう]のあと、ユイさんと話[はな]しました。",
+        "translation": "Pelajar yang bertanya saat pelajaran hari ini adalah Yui.\nSetelah pelajaran, saya berbicara dengan Yui."
+      }
+    },
+    "usage": {
+      "heading": "Temukan batas frasa sebelum membaca predikat utama",
+      "steps": [
+        "Cari kata benda tepat setelah bentuk た, misalnya 文章[ぶんしょう] setelah 読[よ]んだ.",
+        "Baca klausa di depan nomina, termasuk waktu atau tempat bila disebut.",
+        "Dalam frasa tentang pelajar yang bertanya, pelajar itu yang melakukan tindakan. Dalam frasa tentang teks yang dibaca, teks itu yang menjadi sasaran tindakan membaca.",
+        "Perhatikan partikel setelah nomina dan predikat utama. Misalnya, を setelah frasa tentang teks menandainya sebagai benda yang akan dibaca."
+      ],
+      "borderlineTitle": "Peristiwa sudah terjadi, waktunya belum disebut",
+      "borderline": "Kamu menunjuk sebuah buku yang telah kamu pinjam dari perpustakaan. 図書館[としょかん] berarti “perpustakaan”, dan 借[か]りる berarti “meminjam”.\n\n図書館[としょかん]で借[か]りた本[ほん] — buku yang dipinjam dari perpustakaan\n\nDalam situasi ini, 借[か]りた menunjukkan bahwa bukunya sudah dipinjam. Kalau hari atau jam peminjaman penting, tambahkan keterangan waktu pada klausa."
+    },
+    "comparison": {
+      "heading": "Teks yang akan dibaca dan teks yang sudah dibaca",
+      "leftLabel": "V bentuk kamus + N",
+      "rightLabel": "V bentuk た + N",
+      "rows": [
+        {
+          "aspect": "Frasa",
+          "left": "授業[じゅぎょう]で読[よ]む文章[ぶんしょう]",
+          "right": "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "teks yang akan dibaca di kelas",
+          "right": "teks yang dibaca di kelas"
+        },
+        {
+          "aspect": "Bentuk sebelum nomina",
+          "left": "読[よ]む, bentuk kamus.",
+          "right": "読[よ]んだ, bentuk た yang berakhir dengan だ."
+        },
+        {
+          "aspect": "Petunjuk waktu",
+          "left": "Guru sedang menyampaikan rencana pelajaran.",
+          "right": "Kelas dan kegiatan membaca telah selesai dalam situasi ini."
+        },
+        {
+          "aspect": "Fungsi frasa",
+          "left": "Seluruh frasa menunjuk satu teks.",
+          "right": "Seluruh frasa menunjuk satu teks."
+        }
+      ],
+      "note": "Pada situasi pertama, bentuk kamus dipahami sebagai rencana karena guru sedang menjelaskan pelajaran yang akan datang. Dalam konteks lain, bentuk kamus sebelum nomina juga bisa menerangkan kegiatan rutin.",
+      "mistakesHeading": "Periksa bentuk verba dan sambungannya dengan nomina",
+      "mistakes": [
+        {
+          "wrong": "読[よ]みました文章[ぶんしょう]",
+          "right": "読[よ]んだ文章[ぶんしょう]",
+          "reason": "Untuk menerangkan 文章[ぶんしょう] dengan tindakan membaca yang sudah terjadi, pakai bentuk biasa 読[よ]んだ. 読[よ]みました dapat menjadi predikat utama yang sopan pada kalimat lain."
+        },
+        {
+          "wrong": "書[か]いたの作文[さくぶん]",
+          "right": "書[か]いた作文[さくぶん]",
+          "reason": "Pada pola ini, klausa yang berakhir 書[か]いた langsung diikuti oleh 作文[さくぶん]. Hilangkan の di antara keduanya."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca konteksnya, lalu cari nomina inti dan tindakan yang menerangkannya. Jika ada dua tindakan, periksa waktunya masing-masing."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan klausa bentuk た untuk **mengenali orang atau benda** melalui tindakan yang telah terjadi dalam situasi yang dibahas.",
+        "Letakkan klausa tepat sebelum nomina inti. Bentuk た juga mencakup akhiran だ, seperti 読[よ]んだ.",
+        "Periksa waktu tindakan dalam klausa dan waktu predikat utama secara terpisah.\n\nKamu menunjuk pelajar yang kemarin bertanya saat kelas. あの人[ひと] berarti “orang itu”.\nあの人[ひと]は昨日[きのう]授業[じゅぎょう]で質問[しつもん]した学生[がくせい]です。 — Orang itu adalah pelajar yang bertanya di kelas kemarin."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Bayangkan kamu sedang menulis catatan kelas. Tulis dua kalimat dengan bantuan bentuk verba yang sudah disediakan.\n\n1. Tunjuk sebuah video dan nyatakan bahwa ini video yang kamu tonton kemarin.\n2. Sampaikan bahwa hari ini kamu akan membaca buku yang dipilih guru."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "作文[さくぶん] adalah **nomina inti**, yaitu benda yang dibicarakan. Bagian ミカさんが昨日[きのう]書[か]いた menerangkan karangan yang mana. ミカさんが menyebut Mika sebagai penulisnya, dan 昨日[きのう] menyebut waktu ia menulis.",
+        "conclusion": "Partikel を mengikuti seluruh frasa ミカさんが昨日[きのう]書[か]いた作文[さくぶん] dan menandainya sebagai objek dari 読[よ]みます. Yang akan membaca adalah guru yang sedang berbicara. 今日[きょう] menyebut waktu ia membaca.",
+        "note": {
+          "heading": "Dua tindakan dalam satu kalimat",
+          "body": "作文[さくぶん] berarti “karangan”, 書[か]く “menulis”, dan 読[よ]む “membaca”. 昨日[きのう] berarti “kemarin” dan 今日[きょう] “hari ini”.\n\nGunakan tindakan menulis untuk mengenali karangannya. Lalu cari predikat utama untuk mengetahui apa yang akan dilakukan terhadap karangan itu."
+        }
+      },
+      "formation": {
+        "intro": "Susun keterangan yang menerangkan orang atau benda, lalu letakkan bentuk た tepat sebelum nomina inti. Untuk meninjau pembentukan dari bentuk て, ubah て menjadi た, seperti 書[か]く → 書[か]いて → 書[か]いた. Jika bentuknya berakhir dengan で, ubah で menjadi だ, seperti 読[よ]む → 読[よ]んで → 読[よ]んだ. Keduanya disebut bentuk た.\n\n授業[じゅぎょう] berarti “kelas” atau “pelajaran”, 文章[ぶんしょう] “teks”, 動画[どうが] “video”, 昼休[ひるやす]み “istirahat siang”, パン “roti”, 学生[がくせい] “pelajar”, 人[ひと] “orang”, dan 学校[がっこう] “sekolah”.\n\nVerba dalam tabel berasal dari 書[か]く dan 読[よ]む (Grup 1), 見[み]る “menonton” dan 食[た]べる “makan” (Grup 2), serta 質問[しつもん]する “bertanya” dan 来[く]る “datang” (Grup 3). Perhatikan perubahan bacaannya pada 来[く]る → 来[き]た.",
+        "worked": [
+          {
+            "form": "ミカさんが昨日[きのう]書[か]いた",
+            "label": "Klausa pewatas atau penerang"
+          },
+          {
+            "form": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]",
+            "label": "Klausa + nomina inti"
+          },
+          {
+            "form": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を",
+            "label": "Frasa utuh + penanda objek"
+          },
+          {
+            "form": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を今日[きょう]読[よ]みます。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Hari ini saya akan membaca karangan yang ditulis Mika kemarin.",
+        "rowsHeading": "Kelompok · Nomina inti · Klausa pewatas · Frasa lengkap",
+        "rows": [
+          {
+            "verb": "作文[さくぶん]",
+            "stem": "ミカさんが昨日[きのう]書[か]いた",
+            "result": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]"
+          },
+          {
+            "verb": "文章[ぶんしょう]",
+            "stem": "授業[じゅぎょう]で読[よ]んだ",
+            "result": "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]"
+          },
+          {
+            "verb": "動画[どうが]",
+            "stem": "昨日[きのう]見[み]た",
+            "result": "昨日[きのう]見[み]た動画[どうが]"
+          },
+          {
+            "verb": "パン",
+            "stem": "昼休[ひるやす]みに食[た]べた",
+            "result": "昼休[ひるやす]みに食[た]べたパン"
+          },
+          {
+            "verb": "学生[がくせい]",
+            "stem": "授業[じゅぎょう]で質問[しつもん]した",
+            "result": "授業[じゅぎょう]で質問[しつもん]した学生[がくせい]"
+          },
+          {
+            "verb": "人[ひと]",
+            "stem": "昨日[きのう]学校[がっこう]に来[き]た",
+            "result": "昨日[きのう]学校[がっこう]に来[き]た人[ひと]"
+          }
+        ],
+        "variantsHeading": "Nomina inti sebagai sasaran atau pelaku",
+        "noteHeading": "Jaga batas klausa dan frasa utuh"
+      },
+      "examples": {
+        "intro": "Cari nomina setelah bentuk た. Perhatikan bagaimana tindakan itu membantu mengenali orang atau benda yang dibicarakan.",
+        "sentenceNote": "本[ほん] adalah benda yang dikenali. 先生[せんせい]が menyebut pelaku pemilihan, dan 選[えら]んだ menerangkan buku yang mana.",
+        "readingNote": "学生[がくせい] adalah pelaku dari 質問[しつもん]した. 今日[きょう]の授業[じゅぎょう]で menyebut pelajaran saat Yui bertanya. Kalimat kedua menyebut tindakan penutur setelah kelas, yaitu berbicara dengan Yui.",
+        "sentenceContext": "Guru memilih sebuah buku dari beberapa buku di meja. Kamu menunjuk buku pilihannya kepada teman. 先生[せんせい] berarti “guru”, 選[えら]ぶ “memilih”, 本[ほん] “buku”, dan これ “ini”.",
+        "dialogueContext": "Kelas baru selesai. Dua pelajar melihat daftar video dan mencari video yang mereka tonton bersama. さっき berarti “tadi”, どれ “yang mana”, dan この “ini” sebelum nomina.",
+        "readingContext": "Seusai pelajaran, seorang pelajar mencatat siapa yang tadi bertanya dan apa yang ia lakukan setelah kelas. あと berarti “setelah” pada 授業[じゅぎょう]のあと, dan 話[はな]す berarti “berbicara”."
+      },
+      "usage": {
+        "intro": "Mulai dari nomina inti. Setelah tahu siapa atau benda apa yang dikenali, baca bagian di luar frasa untuk memahami kalimat utuh.",
+        "titles": [
+          "Apa nomina intinya?",
+          "Tindakan apa yang menerangkannya?",
+          "Apakah nomina inti pelaku atau sasaran tindakan?",
+          "Apa yang dinyatakan kalimat utama tentang frasa itu?"
+        ],
+        "examplesHeading": "Mengenali benda dan orang dari tindakan",
+        "examples": [
+          {
+            "label": "Teks sebagai sasaran tindakan — Kamu akan membaca lagi di rumah teks yang sudah kamu baca di kelas. 家[いえ] berarti “rumah”, dan また berarti “lagi” di sini.",
+            "ja": "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]を家[いえ]でまた読[よ]みます。",
+            "translation": "Di rumah saya akan membaca lagi teks yang saya baca di kelas."
+          },
+          {
+            "label": "Pelajar sebagai pelaku tindakan — Temanmu ingin tahu siapa pelajar yang menulis karangan kemarin. Kamu mengenalinya sebagai Nao.",
+            "ja": "昨日[きのう]作文[さくぶん]を書[か]いた学生[がくせい]はナオさんです。",
+            "translation": "Pelajar yang menulis karangan kemarin adalah Nao."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Sebelum pelajaran, guru menyampaikan rencana bacaan. Setelah pelajaran selesai, pelajar membicarakan teks yang mereka baca. Kedua situasi memakai verba dan nomina yang sama.",
+        "closing": "Pada situasi kedua, 読[よ]んだ mengenali teks lewat kegiatan membaca yang telah terjadi. Jika frasa ini masuk dalam kalimat yang lebih panjang, baca waktu predikat utamanya secara terpisah."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G110-Q4",
+            "heading": "Obrolan tentang roti"
+          },
+          {
+            "questionId": "G110-Q5",
+            "heading": "Tugas kelas"
+          },
+          {
+            "questionId": "G110-Q6",
+            "heading": "Catatan bacaan"
+          },
+          {
+            "questionId": "G110-Q7",
+            "heading": "Rencana membaca"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "昨日[きのう]",
+            "translation": "kemarin"
+          },
+          {
+            "ja": "見[み]た",
+            "translation": "menonton, bentuk た"
+          },
+          {
+            "ja": "動画[どうが]",
+            "translation": "video"
+          },
+          {
+            "ja": "これ",
+            "translation": "ini"
+          },
+          {
+            "ja": "先生[せんせい]が",
+            "translation": "guru sebagai pelaku dalam klausa"
+          },
+          {
+            "ja": "選[えら]んだ",
+            "translation": "memilih, bentuk た"
+          },
+          {
+            "ja": "本[ほん]",
+            "translation": "buku"
+          },
+          {
+            "ja": "今日[きょう]",
+            "translation": "hari ini"
+          },
+          {
+            "ja": "読[よ]みます",
+            "translation": "akan membaca, dalam konteks ini"
+          }
+        ],
+        "rubric": [
+          "Letakkan klausa yang berakhir dengan 見[み]た atau 選[えら]んだ tepat sebelum nomina yang diterangkannya.",
+          "Hubungkan “kemarin” dengan menonton. Pada kalimat kedua, guru yang memilih buku, dan “hari ini” menerangkan kegiatan membaca.",
+          "Gunakan です untuk mengidentifikasi video dan を setelah frasa buku sebelum predikat membaca."
+        ],
+        "writingHint": "Tempatkan klausa penerang sebelum kata “video” atau “buku”. Untuk menunjuk videonya, mulai dengan これは dan akhiri dengan です. Untuk kalimat kedua, tandai frasa buku sebagai objek dari kegiatan membaca."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, keterangan dengan “yang” biasanya muncul setelah nomina, seperti “karangan yang ditulis Mika”. Dalam pola Jepang ini, klausa penerang mendahului nomina inti.",
+  "meaning": "Seorang guru memilih satu dari beberapa karangan yang sudah dikumpulkan. Ia memberi tahu karangan mana yang akan dibacanya hari ini.\n\nミカさんが昨日[きのう]書[か]いた作文[さくぶん]を今日[きょう]読[よ]みます。 — Hari ini saya akan membaca karangan yang ditulis Mika kemarin.\n\n作文[さくぶん] berarti “karangan”, 書[か]く “menulis”, dan 読[よ]む “membaca”. 昨日[きのう] berarti “kemarin” dan 今日[きょう] “hari ini”.\n\n作文[さくぶん] adalah **nomina inti**, yaitu benda yang dibicarakan. Bagian ミカさんが昨日[きのう]書[か]いた menerangkan karangan yang mana. ミカさんが menyebut Mika sebagai penulisnya, dan 昨日[きのう] menyebut waktu ia menulis.\n\nPartikel を mengikuti seluruh frasa ミカさんが昨日[きのう]書[か]いた作文[さくぶん] dan menandainya sebagai objek dari 読[よ]みます. Yang akan membaca adalah guru yang sedang berbicara. 今日[きょう] menyebut waktu ia membaca.\n\nGunakan tindakan menulis untuk mengenali karangannya. Lalu cari predikat utama untuk mengetahui apa yang akan dilakukan terhadap karangan itu.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Letakkan klausa bentuk た sebelum nomina inti",
+    "items": [
+      {
+        "label": "Klausa pewatas atau penerang",
+        "form": "ミカさんが昨日[きのう]書[か]いた",
+        "description": "ミカさんが menyebut penulisnya dan 昨日[きのう] menyebut waktu menulis. Akhiri klausa dengan 書[か]いた."
+      },
+      {
+        "label": "Klausa + nomina inti",
+        "form": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]",
+        "description": "Letakkan 作文[さくぶん] tepat setelah 書[か]いた. Seluruh frasa kini merujuk pada satu karangan."
+      },
+      {
+        "label": "Frasa utuh + penanda objek",
+        "form": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を",
+        "description": "Karena frasa itu menjadi objek dari 読[よ]みます, letakkan を setelah 作文[さくぶん]."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を今日[きょう]読[よ]みます。",
+        "description": "Tambahkan 今日[きょう]読[よ]みます. Pilih bentuk predikat utama sesuai konteks kalimat."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa nomina intinya? Cari kata benda tepat setelah bentuk た, misalnya 文章[ぶんしょう] setelah 読[よ]んだ.",
+      "Tindakan apa yang menerangkannya? Baca klausa di depan nomina, termasuk waktu atau tempat bila disebut.",
+      "Apakah nomina inti pelaku atau sasaran tindakan? Dalam frasa tentang pelajar yang bertanya, pelajar itu yang melakukan tindakan. Dalam frasa tentang teks yang dibaca, teks itu yang menjadi sasaran tindakan membaca.",
+      "Apa yang dinyatakan kalimat utama tentang frasa itu? Perhatikan partikel setelah nomina dan predikat utama. Misalnya, を setelah frasa tentang teks menandainya sebagai benda yang akan dibaca."
+    ],
+    "borderline": {
+      "situation": "Kamu menunjuk sebuah buku yang telah kamu pinjam dari perpustakaan. 図書館[としょかん] berarti “perpustakaan”, dan 借[か]りる berarti “meminjam”.",
+      "choice": "図書館[としょかん]で借[か]りた本[ほん]",
+      "reason": "Dalam situasi ini, 借[か]りた menunjukkan bahwa bukunya sudah dipinjam. Kalau hari atau jam peminjaman penting, tambahkan keterangan waktu pada klausa."
+    }
+  },
+  "comparison": {
+    "title": "Teks yang akan dibaca dan teks yang sudah dibaca",
+    "leftLabel": "V bentuk kamus + N",
+    "rightLabel": "V bentuk た + N",
+    "rows": [
+      {
+        "aspect": "Frasa",
+        "left": "授業[じゅぎょう]で読[よ]む文章[ぶんしょう]",
+        "right": "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "teks yang akan dibaca di kelas",
+        "right": "teks yang dibaca di kelas"
+      },
+      {
+        "aspect": "Bentuk sebelum nomina",
+        "left": "読[よ]む, bentuk kamus.",
+        "right": "読[よ]んだ, bentuk た yang berakhir dengan だ."
+      },
+      {
+        "aspect": "Petunjuk waktu",
+        "left": "Guru sedang menyampaikan rencana pelajaran.",
+        "right": "Kelas dan kegiatan membaca telah selesai dalam situasi ini."
+      },
+      {
+        "aspect": "Fungsi frasa",
+        "left": "Seluruh frasa menunjuk satu teks.",
+        "right": "Seluruh frasa menunjuk satu teks."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Guru memilih sebuah buku dari beberapa buku di meja. Kamu menunjuk buku pilihannya kepada teman. 先生[せんせい] berarti “guru”, 選[えら]ぶ “memilih”, 本[ほん] “buku”, dan これ “ini”.",
+      "ja": "これは先生[せんせい]が選[えら]んだ本[ほん]です。",
+      "translation": "Ini buku yang dipilih guru.",
+      "note": "本[ほん] adalah benda yang dikenali. 先生[せんせい]が menyebut pelaku pemilihan, dan 選[えら]んだ menerangkan buku yang mana."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Kelas baru selesai. Dua pelajar melihat daftar video dan mencari video yang mereka tonton bersama. さっき berarti “tadi”, どれ “yang mana”, dan この “ini” sebelum nomina.",
+      "ja": "A: さっき授業[じゅぎょう]で見[み]た動画[どうが]はどれですか。\nB: この動画[どうが]です。",
+      "translation": "A: Yang mana video yang kita tonton di kelas tadi?\nB: Video ini.",
+      "note": "さっき berarti mereka menontonnya tadi, dan 授業[じゅぎょう]で menunjukkan bahwa mereka menonton saat pelajaran. は muncul setelah seluruh frasa yang mengidentifikasi video."
+    },
+    {
+      "kind": "reading",
+      "context": "Seusai pelajaran, seorang pelajar mencatat siapa yang tadi bertanya dan apa yang ia lakukan setelah kelas. あと berarti “setelah” pada 授業[じゅぎょう]のあと, dan 話[はな]す berarti “berbicara”.",
+      "ja": "今日[きょう]の授業[じゅぎょう]で質問[しつもん]した学生[がくせい]はユイさんです。\n授業[じゅぎょう]のあと、ユイさんと話[はな]しました。",
+      "translation": "Pelajar yang bertanya saat pelajaran hari ini adalah Yui.\nSetelah pelajaran, saya berbicara dengan Yui.",
+      "note": "学生[がくせい] adalah pelaku dari 質問[しつもん]した. 今日[きょう]の授業[じゅぎょう]で menyebut pelajaran saat Yui bertanya. Kalimat kedua menyebut tindakan penutur setelah kelas, yaitu berbicara dengan Yui."
+    }
   ],
-  production: { prompt: 'Tunjukkan sebuah buku dan katakan itu buku yang kamu baca kemarin.', given: ['これ — ini', '昨日[きのう] — kemarin', '読[よ]みます — membaca', '本[ほん] — buku'], rubric: ['Kata kerja memakai bentuk ta.', 'Bentuk ta menempel langsung pada 本[ほん] tanpa penghubung.', '昨日[きのう] menunjukkan perbuatan sudah terjadi.'], sample: 'これは昨日[きのう]読[よ]んだ本[ほん]です。', translation: 'Ini buku yang saya baca kemarin.', note: 'Jangan memakai 読[よ]みました atau 読[よ]んだの — bentuk ta biasa langsung menempel.' },
-  questions: [
-    { prompt: 'Kamu menunjukkan buku yang kamu baca kemarin. Pilih kalimatmu.', stem: '', options: ['これは昨日[きのう]読[よ]む本[ほん]です。', 'これは昨日[きのう]読[よ]んだ本[ほん]です。', 'これは昨日[きのう]読[よ]みました本[ほん]です。', 'これは昨日[きのう]読[よ]んだの本[ほん]です。'], answer: 1, feedback: ['読[よ]む berarti akan dibaca — padahal bukunya sudah dibaca kemarin (G109).', 'Tepat. 読[よ]んだ本[ほん]: bentuk ta menerangkan buku yang sudah dibaca.', 'Bentuk ました tidak bisa menerangkan kata benda — pakai bentuk ta biasa.', 'Modifikasi nomina tidak memakai の sebagai penghubung.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: 'これは昨日[きのう]買[か]った本[ほん]です。', options: ['Buku itu akan dibeli besok.', 'Buku itu sedang dibeli sekarang.', 'Buku itu sudah dibeli kemarin.', 'Buku itu tidak akan dibeli.'], answer: 2, feedback: ['“Akan dibeli” memakai bentuk kamus: 買[か]う本[ほん] (G109).', '“Sedang dibeli” tetap memakai bentuk kamus 買[か]う, bukan bentuk ta.', 'Tepat. 買[か]った本[ほん] dengan 昨日[きのう] berarti buku yang sudah dibeli kemarin.', 'Kalimat ini menyatakan buku sudah dibeli — bukan tidak akan dibeli.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '昨日[きのう]食[た]べました料理[りょうり]はおいしかったです。', options: ['昨日[きのう]食[た]べた料理[りょうり]はおいしかったです。', '昨日[きのう]食[た]べる料理[りょうり]はおいしかったです。', '昨日[きのう]食[た]べたの料理[りょうり]はおいしかったです。', '昨日[きのう]食[た]べます料理[りょうり]はおいしかったです。'], answer: 0, feedback: ['Tepat. Bentuk ta 食[た]べた menerangkan 料理[りょうり].', '食[た]べる berarti akan dimakan — padahal masakannya sudah dimakan kemarin (G109).', 'Modifikasi nomina tidak memakai の sebagai penghubung.', 'Bentuk ます tidak bisa menerangkan kata benda.'] },
-    { prompt: 'Lengkapi kalimat: “toko yang dikunjungi kemarin”.', stem: '昨日[きのう]行[い]＿＿店[みせ]は新[あたら]しい店[みせ]でした。', options: ['く', 'きます', 'った', 'きました'], answer: 2, feedback: ['行[い]く adalah bentuk kamus — untuk perbuatan yang belum selesai (G109).', '行[い]きます adalah bentuk ます — tidak bisa menerangkan kata benda.', 'Tepat. 行[い]った店[みせ] = toko yang dikunjungi kemarin.', '行[い]きました adalah bentuk ました — tidak bisa menerangkan kata benda.'] }
+  "production": {
+    "prompt": "Bayangkan kamu sedang menulis catatan kelas. Tulis dua kalimat dengan bantuan bentuk verba yang sudah disediakan.\n\n1. Tunjuk sebuah video dan nyatakan bahwa ini video yang kamu tonton kemarin.\n2. Sampaikan bahwa hari ini kamu akan membaca buku yang dipilih guru.",
+    "given": [
+      "昨日[きのう] — kemarin",
+      "見[み]た — menonton, bentuk た",
+      "動画[どうが] — video",
+      "これ — ini",
+      "先生[せんせい]が — guru sebagai pelaku dalam klausa",
+      "選[えら]んだ — memilih, bentuk た",
+      "本[ほん] — buku",
+      "今日[きょう] — hari ini",
+      "読[よ]みます — akan membaca, dalam konteks ini"
+    ],
+    "rubric": [
+      "Letakkan klausa yang berakhir dengan 見[み]た atau 選[えら]んだ tepat sebelum nomina yang diterangkannya.",
+      "Hubungkan “kemarin” dengan menonton. Pada kalimat kedua, guru yang memilih buku, dan “hari ini” menerangkan kegiatan membaca.",
+      "Gunakan です untuk mengidentifikasi video dan を setelah frasa buku sebelum predikat membaca."
+    ],
+    "sample": "これは昨日[きのう]見[み]た動画[どうが]です。\n先生[せんせい]が選[えら]んだ本[ほん]を今日[きょう]読[よ]みます。",
+    "translation": "Ini video yang saya tonton kemarin.\nHari ini saya akan membaca buku yang dipilih guru.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Istirahat siang sudah lewat. Temanmu membicarakan roti yang ia makan saat istirahat siang tadi. 買[か]う berarti “membeli”. Pilih frasa yang sesuai.",
+      "stem": "",
+      "options": [
+        "昼休[ひるやす]みに食[た]べるパン",
+        "昼休[ひるやす]みに食[た]べたパン",
+        "昨日[きのう]食[た]べたパン",
+        "昼休[ひるやす]みに買[か]ったパン"
+      ],
+      "answer": 1,
+      "feedback": [
+        "食[た]べるパン dapat menunjuk roti yang akan dimakan dalam konteks rencana. Temanmu membicarakan kegiatan makan yang telah terjadi.",
+        "食[た]べた menerangkan roti lewat kegiatan makan yang sudah terjadi, dan 昼休[ひるやす]みに menunjukkan kapan ia memakannya.",
+        "食[た]べた menyatakan kegiatan makan yang sudah terjadi. 昨日[きのう] menempatkannya pada kemarin, sedangkan situasi menyebut istirahat siang tadi.",
+        "買[か]ったパン berarti “roti yang dibeli”. Temanmu mengenali roti itu lewat kegiatan memakannya."
+      ]
+    },
+    {
+      "prompt": "Baca bagian sebelum を. Apa nomina intinya dan siapa yang melakukan tindakan dalam klausa penerangnya?",
+      "stem": "ケンさんが昨日[きのう]書[か]いた文章[ぶんしょう]を先生[せんせい]が読[よ]みました。",
+      "options": [
+        "Nomina inti “guru”. Ken yang menulis.",
+        "Nomina inti “teks”. Guru yang menulis.",
+        "Nomina inti “Ken”. Guru yang menulis.",
+        "Nomina inti “teks”. Ken yang menulis."
+      ],
+      "answer": 3,
+      "feedback": [
+        "Ken memang yang menulis. 先生[せんせい]が muncul setelah を dan menyebut pelaku tindakan membaca. Nomina yang diterangkan oleh klausa adalah 文章[ぶんしょう].",
+        "文章[ぶんしょう] memang nomina intinya. 先生[せんせい]が terkait dengan 読[よ]みました, yaitu tindakan membaca.",
+        "ケンさんが berada dalam klausa sebelum 書[か]いた dan menyebut penulisnya. Nomina inti muncul tepat setelah 書[か]いた, yaitu 文章[ぶんしょう].",
+        "書[か]いた langsung menerangkan 文章[ぶんしょう]. ケンさんが muncul di dalam klausa itu dan menunjukkan bahwa Ken yang menulis."
+      ]
+    },
+    {
+      "prompt": "Kelasnya sudah selesai. Perbaiki catatan ini agar berarti “teks yang dibaca di kelas”.",
+      "stem": "授業[じゅぎょう]で読[よ]みました文章[ぶんしょう]",
+      "options": [
+        "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]",
+        "授業[じゅぎょう]で読[よ]む文章[ぶんしょう]",
+        "授業[じゅぎょう]で読[よ]んで文章[ぶんしょう]",
+        "授業[じゅぎょう]で読[よ]んだの文章[ぶんしょう]"
+      ],
+      "answer": 0,
+      "feedback": [
+        "読[よ]んだ adalah bentuk た dari 読[よ]む. Letakkan bentuk biasa ini langsung sebelum 文章[ぶんしょう].",
+        "読[よ]む文章[ぶんしょう] bisa dipakai saat membicarakan rencana membaca. Pada catatan ini, tindakan membaca sudah terjadi.",
+        "読[よ]んで adalah bentuk て. Ubah bagian akhir で menjadi だ untuk membentuk 読[よ]んだ.",
+        "読[よ]んだ sudah tepat. Hubungkan langsung dengan 文章[ぶんしょう] tanpa の."
+      ]
+    },
+    {
+      "prompt": "Pagi ini guru sudah memilih satu teks. Besok kamu akan membacanya. Pilih kalimat yang menyebut waktu pemilihan dan waktu membacanya dengan tepat. 明日[あした] berarti “besok”.",
+      "stem": "",
+      "options": [
+        "先生[せんせい]が昨日[きのう]選[えら]んだ文章[ぶんしょう]を明日[あした]読[よ]みます。",
+        "先生[せんせい]が今日[きょう]選[えら]んだ文章[ぶんしょう]を今日[きょう]読[よ]みます。",
+        "先生[せんせい]が今日[きょう]選[えら]んだ文章[ぶんしょう]を明日[あした]読[よ]みます。",
+        "先生[せんせい]が昨日[きのう]選[えら]んだ文章[ぶんしょう]を今日[きょう]読[よ]みます。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "明日[あした] sudah tepat untuk membaca. Namun 昨日[きのう] dalam klausa menempatkan pemilihan teks pada kemarin.",
+        "今日[きょう] tepat untuk pemilihan teks. Yang mengikuti を juga 今日[きょう], sehingga kalimat menjadwalkan membaca pada hari ini.",
+        "今日[きょう] berada dalam klausa dan menerangkan 選[えら]んだ. 明日[あした] berada setelah frasa objek dan menerangkan 読[よ]みます.",
+        "Kalimatnya gramatikal. 昨日[きのう] menempatkan pemilihan pada kemarin, dan 今日[きょう] menempatkan kegiatan membaca pada hari ini."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '読[よ]みます', to: '読[よ]んだ → 読[よ]んだ本[ほん]。', note: 'Ubah ke bentuk ta, lalu tempel langsung pada kata benda.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]いた手紙[てがみ]。', note: 'Surat yang (sudah) ditulis.' },
-    { base: '食[た]べます', formed: '食[た]べたもの。', note: 'Hal yang (sudah) dimakan.' },
-    { base: 'します', formed: 'した仕事[しごと]。', note: 'Pekerjaan yang (sudah) dilakukan.' },
-    { base: '来[き]ます', formed: '来[き]た人[ひと]。', note: 'Orang yang (sudah) datang.' }
-  ], note: 'Selalu bentuk ta biasa (tanpa ます). Bentuk ます, bentuk kamus untuk perbuatan selesai, dan の tidak pernah muncul antara kata kerja dan kata benda di pola ini.' },
-  mistakes: [
-    { wrong: '読[よ]んだの本[ほん]', right: '読[よ]んだ本[ほん]', reason: 'Modifikasi nomina tidak memakai penghubung の.' },
-    { wrong: '読[よ]みました本[ほん]', right: '読[よ]んだ本[ほん]', reason: 'Yang menerangkan kata benda adalah bentuk ta biasa, bukan bentuk ました.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "ミカさんが昨日[きのう]書[か]いた",
+        "to": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]",
+        "note": "Letakkan 作文[さくぶん] tepat setelah 書[か]いた. Seluruh frasa kini merujuk pada satu karangan."
+      },
+      {
+        "from": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]",
+        "to": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を",
+        "note": "Karena frasa itu menjadi objek dari 読[よ]みます, letakkan を setelah 作文[さくぶん]."
+      },
+      {
+        "from": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を",
+        "to": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]を今日[きょう]読[よ]みます。",
+        "note": "Tambahkan 今日[きょう]読[よ]みます. Pilih bentuk predikat utama sesuai konteks kalimat."
+      }
+    ],
+    "rows": [
+      {
+        "base": "作文[さくぶん]",
+        "formed": "ミカさんが昨日[きのう]書[か]いた作文[さくぶん]",
+        "note": "karangan yang ditulis Mika kemarin"
+      },
+      {
+        "base": "文章[ぶんしょう]",
+        "formed": "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]",
+        "note": "teks yang dibaca di kelas"
+      },
+      {
+        "base": "動画[どうが]",
+        "formed": "昨日[きのう]見[み]た動画[どうが]",
+        "note": "video yang ditonton kemarin"
+      },
+      {
+        "base": "パン",
+        "formed": "昼休[ひるやす]みに食[た]べたパン",
+        "note": "roti yang dimakan saat istirahat siang"
+      },
+      {
+        "base": "学生[がくせい]",
+        "formed": "授業[じゅぎょう]で質問[しつもん]した学生[がくせい]",
+        "note": "pelajar yang bertanya saat pelajaran"
+      },
+      {
+        "base": "人[ひと]",
+        "formed": "昨日[きのう]学校[がっこう]に来[き]た人[ひと]",
+        "note": "orang yang datang ke sekolah kemarin"
+      }
+    ],
+    "note": "Jika nomina inti adalah sasaran tindakan, cukup sebutkan sekali, tepat setelah verba pewatas. Pada contoh karangan, 作文[さくぶん] berada setelah 書[か]いた. Partikel を sesudah 作文[さくぶん] menandai seluruh frasa sebagai objek dari 読[よ]みます."
+  },
+  "mistakes": [
+    {
+      "wrong": "読[よ]みました文章[ぶんしょう]",
+      "right": "読[よ]んだ文章[ぶんしょう]",
+      "reason": "Untuk menerangkan 文章[ぶんしょう] dengan tindakan membaca yang sudah terjadi, pakai bentuk biasa 読[よ]んだ. 読[よ]みました dapat menjadi predikat utama yang sopan pada kalimat lain."
+    },
+    {
+      "wrong": "書[か]いたの作文[さくぶん]",
+      "right": "書[か]いた作文[さくぶん]",
+      "reason": "Pada pola ini, klausa yang berakhir 書[か]いた langsung diikuti oleh 作文[さくぶん]. Hilangkan の di antara keduanya."
+    }
   ]
 };

@@ -1,121 +1,666 @@
 export default {
-  id: 'G069',
-  title: 'Bentuk plain negatif: Vない',
-  heading: 'Vない — “tidak...” dalam bentuk plain.',
-  definition: 'Bahasa Indonesia menyangkal dengan “tidak” di depan kata kerja. Bahasa Jepang mengubah ujung kata kerjanya: bentuk plain negatif Vない. Ia pasangan kasual dari Vません, dan seperti Vる (G068), ia diturunkan dari bentuk kamus.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '書[か]く → 書[か]かない', label: 'V1 · BARIS-A + ない', note: 'Akhiran kamus baris-u ganti ke baris-a: く → か' },
-      { form: '食[た]べる → 食[た]べない', label: 'V2 · + ない', note: 'Buang る, tambah ない' },
-      { form: 'しない / 来[こ]ない', label: 'V3 · TIDAK BERATURAN', note: 'する → しない, 来[く]る → 来[こ]ない' }
-    ],
-    caption: '書[か]かない — “tidak menulis” dalam bentuk plain. Lawan kasualnya Vません, lawan positifnya Vる (G068).',
-    example: { ja: '私[わたし]は今朝[けさ]、ご飯[はん]を食[た]べない。', translation: 'Saya tidak makan nasi pagi ini. (gaya kasual, antar teman)' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Dari bentuk kamus ke Vない.', pattern: 'V1: akhiran kamus baris-u → baris-a ＋ ない · V2: buang る ＋ ない · V3: しない / 来[こ]ない',
-      groups: [
-        { group: 'V1 (godan)', verb: '書[か]きます', stem: '書[か]く', result: '書[か]かない' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べる', result: '食[た]べない' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'する / 来[く]る', result: 'しない / 来[こ]ない' }
-      ],
-      variants: [
-        { use: 'V1 lain', ja: '話[はな]す → 話[はな]さない。', translation: 'Tidak berbicara.' },
-        { use: 'V1 khusus う', ja: '買[か]う → 買[か]わない。', translation: 'Tidak membeli. う → わ, bukan あ.' },
-        { use: 'V1 lain', ja: '飲[の]む → 飲[の]まない。', translation: 'Tidak minum.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai ます sebelum ない (× 食[た]べますない) dan jangan lupa pengecualian う → わ. Pengecualian lain: あります → ない (bukan あらない).'
-    },
-    examples: {
-      heading: 'Tiga situasi penyangkalan.',
-      sentence: { label: '1 · Kalimat tunggal — kebiasaan', ja: '私[わたし]は肉[にく]を食[た]べない。', translation: 'Saya tidak makan daging.' },
-      dialogue: {
-        label: '2 · Dialog — antar teman',
-        turns: [
-          { ja: 'A：明日[あした]、学校[がっこう]へ行[い]く？', translation: 'Besok, kamu pergi ke sekolah?' },
-          { ja: 'B：ううん、行[い]かない。', translation: 'Tidak, saya tidak pergi.' }
-        ],
-        note: 'Jawaban kasual memakai Vない. Jawaban sopannya adalah 行[い]きません (U04).'
+  "id": "G069",
+  "title": "Bentuk ない untuk kebiasaan dan rencana",
+  "heading": "Menyampaikan apa yang tidak akan kamu lakukan",
+  "definition": "Kamu dan teman dekatmu sedang menyiapkan perjalanan. Saat membahas jadwal pembelian 切符[きっぷ] (tiket), kamu menjelaskan rencanamu untuk besok.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "明日[あした]は",
+        "label": "Hari yang dibicarakan"
       },
-      reading: { label: '3 · Bacaan singkat — hari Minggu', ja: '日曜日[にちようび]、私[わたし]は働[はたら]かない。テレビを見[み]ない。本[ほん]を読[よ]む。', translation: 'Hari Minggu, saya tidak bekerja. Tidak menonton TV. Saya membaca buku.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kata kerjanya dan kelompoknya: V1, V2, atau V3.',
-        'V1: ubah akhiran kamus ke baris-a lalu tambah ない (う → わ). V2: buang る, tambah ない.',
-        'V3: hafalkan しない dan 来[こ]ない. Ingat あります → ない.',
-        'Periksa lawan bicara: teman dekat → Vない boleh; guru atau orang yang dihormati → pakai Vません.'
-      ],
-      borderlineTitle: 'Kasus batas: menjawab “tidak” kepada guru',
-      borderline: 'Kepada 先生[せんせい], jawaban 行[い]かない terdengar kasar meski artinya benar. Yang sopan adalah 行[い]きません. Vない bukan bentuk “salah” — ia bentuk yang salah alamat, sama seperti Vる (G068).'
-    },
-    comparison: {
-      heading: 'Vない vs Vません — sama-sama “tidak”, beda sopan santun.', leftLabel: 'Vない (plain)', rightLabel: 'Vません (sopan)',
-      rows: [
-        { aspect: 'Kesan', left: 'Kasual, antar teman dekat', right: 'Sopan, untuk umum' },
-        { aspect: 'Dibuat dari', left: 'Bentuk kamus + ない', right: 'Masu stem + ません' },
-        { aspect: 'Contoh', left: '行[い]かない。', right: '行[い]きません。' }
-      ],
-      note: 'Artinya sama. Pilih berdasarkan lawan bicara, bukan berdasarkan makna.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '食[た]べますない', right: '食[た]べない', reason: 'Buang ます dan る dulu; ない menempel pada masu stem (V2), bukan pada ます.' },
-        { wrong: '買[か]う → 買[か]あない', right: '買[か]う → 買[か]わない', reason: 'Kata kerja berakhiran う memakai わ, bukan あ: う → わない.' },
-        { wrong: '来[き]ます → 来[き]ない', right: '来[き]ます → 来[こ]ない', reason: '来[く]る tidak beraturan: bentuk negatifnya 来[こ]ない.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Vない = bentuk plain negatif: V1 baris-a + ない, V2 buang る + ない, V3 hafalkan しない / 来[こ]ない.',
-        'Pasangan sopannya Vません; pasangan positifnya Vる (G068).',
-        'Ingat dua pengecualian: う → わない dan あります → ない.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan kepada teman dekatmu: hari Minggu kamu tidak bekerja dan tidak menonton TV.' }
+      {
+        "form": "切符[きっぷ]を",
+        "label": "Barang yang dibicarakan"
+      },
+      {
+        "form": "買[か]わない",
+        "label": "Kata kerja bentuk ない"
+      }
+    ],
+    "caption": "Waktu · Objek · Kata kerja bentuk ない",
+    "example": {
+      "ja": "明日[あした]は切符[きっぷ]を買[か]わない。",
+      "translation": "Besok aku tidak akan membeli tiket."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menyangkal dengan “tidak” tanpa mengubah kata kerja. Bahasa Jepang mengubah ujungnya: 行[い]きます menjadi 行[い]きません (sopan) atau 行[い]かない (plain). Bentuk plain negatif diturunkan dari bentuk kamus, bukan dari bentuk ます.',
-  meaning: 'Vない menyatakan “tidak melakukan” dengan gaya kasual. Pembentukannya berangkat dari bentuk kamus (G068): V1 mengubah akhiran kamus dari baris-u ke baris-a lalu menambah ない (書[か]く → 書[か]かない, 話[はな]す → 話[はな]さない), V2 membuang る lalu menambah ない (食[た]べる → 食[た]べない), dan V3 dihafalkan (する → しない, 来[く]る → 来[こ]ない).\n\nAda dua pengecualian yang wajib dihafal. Kata kerja V1 berakhiran う tidak memakai あ, melainkan わ: 買[か]う → 買[か]わない, 会[あ]う → 会[あ]わない. Dan kata kerja keberadaan あります punya negatif plain yang sama sekali berbeda: ない.\n\nVない adalah pasangan kasual dari Vません yang sudah kamu kenal sejak U04. Maknanya identik; yang membedakan hanya lawan bicara. Kepada teman dekat, 行[い]かない terdengar alami; kepada 先生[せんせい], pakai 行[い]きません.',
-  visual: { kind: 'formation', caption: 'Dari bentuk kamus ke Vない: ubah akhiran ke baris-a, lalu tambah ない.', items: [
-    { label: 'Bentuk kamus', form: '書[か]く', description: 'Menulis (G068).' },
-    { label: 'Baris-a', form: '書[か]か', description: 'Akhiran く berubah menjadi か.' },
-    { label: 'Bentuk plain negatif', form: '書[か]かない', description: 'Tidak menulis, gaya kasual.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kamu menyangkal suatu kegiatan.',
-    'Tentukan kelompok kata kerjanya dan bentuk kamusnya (G068).',
-    'Ubah akhiran kamus ke baris-a (V1) atau buang る (V2), lalu tambah ない.',
-    'Periksa lawan bicara: teman dekat → Vない; guru → Vません.'
-  ], borderline: { situation: 'Teman dekat bertanya apakah besok kamu pergi ke sekolah. Kamu tidak pergi.', choice: 'ううん、行[い]かない。', reason: 'Antar teman dekat, Vない adalah jawaban yang alami. 行[い]きません juga benar, tetapi terlalu formal untuk percakapan ini.' } },
-  comparison: { title: 'Menyangkal dengan gaya kasual atau sopan', leftLabel: '行[い]かない。', rightLabel: '行[い]きません。', rows: [
-    { aspect: 'Isi utama', left: 'Tidak pergi.', right: 'Tidak pergi.' },
-    { aspect: 'Tingkat kesopanan', left: 'Kasual — antar teman dekat.', right: 'Sopan — untuk umum.' },
-    { aspect: 'Dibuat dari', left: 'Bentuk kamus 行[い]く + ない.', right: 'Masu stem 行[い]き + ません.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu bercerita kepada teman dekat tentang makanan yang tidak kamu makan.', ja: '私[わたし]は肉[にく]を食[た]べない。', translation: 'Saya tidak makan daging.', note: '食[た]べる → 食[た]べない (V2). Kalimat kasual antar teman.' },
-    { kind: 'dialogue', context: 'Teman dekat menanyakan apakah besok kamu pergi ke sekolah.', ja: 'A：明日[あした]、学校[がっこう]へ行[い]く？\nB：ううん、行[い]かない。', translation: 'A: Besok, kamu pergi ke sekolah?\nB: Tidak, saya tidak pergi.', note: 'Pertanyaan kasual dijawab dengan Vない: 行[い]く → 行[い]かない.' },
-    { kind: 'reading', context: 'Kamu menulis kegiatan hari Minggumu dengan gaya kasual.', ja: '日曜日[にちようび]、私[わたし]は働[はたら]かない。テレビを見[み]ない。本[ほん]を読[よ]む。', translation: 'Hari Minggu, saya tidak bekerja. Tidak menonton TV. Saya membaca buku.', note: 'Dua penyangkalan Vない (働[はたら]かない, 見[み]ない) dan satu bentuk kamus positif (読[よ]む).' }
+  "verbPages": {
+    "formation": {
+      "heading": "Ubah bentuk kamus sesuai kelompok kata kerja",
+      "pattern": "Vない（普通形[ふつうけい]）",
+      "groups": [
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "読[よ]む",
+          "stem": "読[よ]ま",
+          "result": "読[よ]まない"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "飲[の]む",
+          "stem": "飲[の]ま",
+          "result": "飲[の]まない"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "行[い]く",
+          "stem": "行[い]か",
+          "result": "行[い]かない"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "帰[かえ]る",
+          "stem": "帰[かえ]ら",
+          "result": "帰[かえ]らない"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "買[か]う",
+          "stem": "買[か]わ",
+          "result": "買[か]わない"
+        },
+        {
+          "group": "Grup 1 (godan)",
+          "verb": "持[も]つ",
+          "stem": "持[も]た",
+          "result": "持[も]たない"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "食[た]べる",
+          "stem": "食[た]べ",
+          "result": "食[た]べない"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "見[み]る",
+          "stem": "見[み]",
+          "result": "見[み]ない"
+        },
+        {
+          "group": "Grup 2 (ichidan)",
+          "verb": "借[か]りる",
+          "stem": "借[か]り",
+          "result": "借[か]りない"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "する",
+          "stem": "し",
+          "result": "しない"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "準備[じゅんび]する",
+          "stem": "準備[じゅんび]し",
+          "result": "準備[じゅんび]しない"
+        },
+        {
+          "group": "Grup 3 (tak beraturan)",
+          "verb": "来[く]る",
+          "stem": "来[こ]",
+          "result": "来[こ]ない"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Kebiasaan",
+          "ja": "コーヒーは飲[の]まない。",
+          "translation": "Aku tidak minum kopi."
+        },
+        {
+          "use": "Pilihan hari ini",
+          "ja": "今日[きょう]はコーヒーを飲[の]まない。",
+          "translation": "Hari ini aku tidak akan minum kopi."
+        }
+      ],
+      "note": "ある (ada) punya bentuk khusus ない. Dalam persiapan perjalanan, 切符[きっぷ]がない。 berarti “Tidak ada tiket.” Bentuk あらない keliru untuk menyatakan bahwa tiket tidak tersedia. Pada contoh utama, 買[か]わない membicarakan keputusan membeli tiket. Ada atau tidaknya tiket tetap perlu diketahui dari konteks.\n\nPeriksa kelompok kata kerja yang berakhir dengan る. 帰[かえ]る (pulang) masuk Grup 1 dan menghasilkan 帰[かえ]らない. 借[か]りる (meminjam) masuk Grup 2 dan menghasilkan 借[か]りない."
+    },
+    "examples": {
+      "heading": "Kebiasaan, rencana, dan catatan perjalanan",
+      "sentence": {
+        "label": "Kebiasaan memilih minuman",
+        "ja": "コーヒーは飲[の]まない。",
+        "translation": "Aku tidak minum kopi."
+      },
+      "dialogue": {
+        "label": "Rencana pergi ke stasiun",
+        "turns": [
+          {
+            "ja": "A: 明日[あした]、駅[えき]へ行[い]く。",
+            "translation": "Besok aku akan pergi ke stasiun."
+          },
+          {
+            "ja": "B: 私[わたし]は行[い]かない。",
+            "translation": "Aku tidak akan pergi."
+          }
+        ],
+        "note": "A menyebut 明日[あした] dan tujuan 駅[えき]へ. B memakai 私[わたし]は untuk menyatakan rencananya sendiri. Waktu dan tujuan pada 行[い]かない dipahami dari kalimat A."
+      },
+      "reading": {
+        "label": "Catatan persiapan hari ini",
+        "ja": "今日[きょう]は駅[えき]へ行[い]かない。\n家[いえ]で荷物[にもつ]の準備[じゅんび]をする。",
+        "translation": "Hari ini aku tidak akan pergi ke stasiun. Aku akan menyiapkan barang bawaan di rumah."
+      }
+    },
+    "usage": {
+      "heading": "Memilih bentuk untuk menyatakan “tidak”",
+      "steps": [
+        "Pilih kata kerja untuk tindakan yang ingin kamu sangkal. Untuk kegiatan minum, bentuk kamusnya 飲[の]む.",
+        "Perhatikan petunjuk seperti 今日[きょう] (hari ini) dan 明日[あした] (besok). Topik percakapan juga bisa menunjukkan bahwa kamu sedang membahas rutinitas.",
+        "Bentuk ない cocok untuk banyak obrolan akrab dan catatan pribadi. Dalam percakapan sopan, kamu bisa memilih bentuk ません.",
+        "Mulai dari bentuk kamus. Setelah tahu kelompoknya, periksa apa yang perlu diubah sebelum menambahkan ない."
+      ],
+      "borderlineTitle": "Saat rencananya sudah dipahami",
+      "borderline": "Kamu dan teman dekatmu sedang membahas satu perjalanan tertentu. Ia ingin tahu rencanamu soal tiket.\n\n切符[きっぷ]は買[か]わない。 — Soal tiket, aku tidak akan membelinya.\n\nPerjalanan yang dibicarakan membuat kalimat ini dipahami sebagai rencana tentang tiket. Untuk mengetahui tanggal yang dimaksud atau alasannya, temanmu perlu keterangan tambahan. Jika keputusanmu hanya berlaku untuk besok, sebutkan 明日[あした] secara langsung."
+    },
+    "comparison": {
+      "heading": "Satu rencana negatif dalam dua ragam",
+      "leftLabel": "Vない",
+      "rightLabel": "Vません",
+      "rows": [
+        {
+          "aspect": "Ragam dalam contoh",
+          "left": "Biasa, dalam catatan pribadi atau obrolan akrab",
+          "right": "Sopan, saat berbicara dengan kenalan baru"
+        },
+        {
+          "aspect": "Waktu dan maksud",
+          "left": "Rencana untuk tidak membeli tiket besok",
+          "right": "Rencana untuk tidak membeli tiket besok"
+        },
+        {
+          "aspect": "Pembentukan pada contoh",
+          "left": "買[か]う → 買[か]わ + ない",
+          "right": "買[か]い + ません"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "明日[あした]は切符[きっぷ]を買[か]わない。",
+          "right": "明日[あした]は切符[きっぷ]を買[か]いません。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Besok aku tidak akan membeli tiket.",
+          "right": "Besok saya tidak akan membeli tiket."
+        }
+      ],
+      "note": "Kedua bentuk sama-sama negatif nonlampau. 明日[あした]は memberi konteks rencana untuk besok. Akhiran kata kerja menunjukkan ragam yang dipilih.",
+      "mistakesHeading": "Periksa perubahan sebelum ない",
+      "mistakes": [
+        {
+          "wrong": "買[か]あない",
+          "right": "買[か]わない",
+          "reason": "買[か]あない tidak gramatikal sebagai bentuk negatif dari 買[か]う. Pada kata kerja Grup 1 yang berakhir dengan う, ubah う menjadi わ sebelum menambahkan ない."
+        },
+        {
+          "wrong": "食[た]べるない",
+          "right": "食[た]べない",
+          "reason": "食[た]べるない tidak gramatikal sebagai bentuk negatif dari 食[た]べる. Lepaskan る pada kata kerja Grup 2 ini, lalu tambahkan ない pada 食[た]べ."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya, lalu pilih jawaban yang sesuai dengan tindakan, waktu, dan ragam yang diminta."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Vない adalah bentuk biasa negatif nonlampau. Gunakan bentuk ini untuk menyatakan kebiasaan negatif atau rencana untuk tidak melakukan suatu tindakan.",
+        "Mulai dari bentuk kamus, lalu gunakan aturan kelompok kata kerjanya. Pada 買[か]う, perubahan う → わ menghasilkan 買[か]わない.",
+        "Baca konteks untuk menentukan waktunya. Alasan tindakan itu tidak dilakukan perlu disebut tersendiri.\n\nSaat teman dekat menyebut rencana pergi ke stasiun besok, kamu bisa mencatat rencanamu sendiri dengan bentuk ini.\n明日[あした]は駅[えき]へ行[い]かない。 — Besok aku tidak akan pergi ke stasiun."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat bentuk biasa untuk catatan persiapan perjalanan. Pada kalimat pertama, tulis bahwa besok kamu tidak akan membeli tiket. Pada kalimat kedua, tulis bahwa untuk perjalanan kali ini kamu tidak akan membawa barang bawaan besar."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "明日[あした]は menetapkan hari yang sedang dibicarakan. 切符[きっぷ]を menunjukkan barangnya, dan 買[か]わない menyatakan bahwa kamu **tidak akan membeli** tiket pada hari itu. Bentuk biasa ini wajar dalam obrolan dengan teman dekat.",
+        "conclusion": "Temanmu tahu bahwa kamu tidak berencana membeli tiket besok. Alasan dan jadwal pembelian pada hari lain masih perlu dijelaskan tersendiri.",
+        "note": {
+          "heading": "Waktu dipahami dari percakapan",
+          "body": "Dalam terjemahan ini, “akan” muncul karena waktu yang dibicarakan adalah besok. Dalam obrolan tentang rutinitas, bentuk ない juga bisa menyampaikan kebiasaan negatif."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk kamus dan kenali kelompoknya. Pada 買[か]う, ubah kana terakhir う menjadi わ. Setelah itu, tambahkan ない.\n\nBagian “Bentuk sebelum ない” menampilkan bagian kata kerja setelah diubah dan sebelum ない ditambahkan. 持[も]つ berarti “membawa” atau “memegang”, dan 準備[じゅんび]する berarti “mempersiapkan”.\n\nGrup 1. Pindahkan kana terakhir dari baris bunyi う ke baris bunyi あ dalam kolom kana yang sama, lalu tambahkan ない. Contohnya む → ま dan く → か. Untuk akhiran う, gunakan わ sebelum ない, seperti pada 買[か]わない.\n\nGrup 2. Lepaskan る, lalu tambahkan ない. Pada 食[た]べる, bagian 食[た]べ tetap dan menghasilkan 食[た]べない.\n\nGrup 3. Pasangkan する dengan しない dan 来[く]る dengan 来[こ]ない. Bacaan kanji pada kata “datang” berubah dari く menjadi こ. Dalam gabungan seperti 準備[じゅんび]する, bagian 準備[じゅんび] tetap.",
+        "worked": [
+          {
+            "form": "買[か]う",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "買[か]わ",
+            "label": "Bentuk sebelum ない"
+          },
+          {
+            "form": "買[か]わない",
+            "label": "Bentuk ない utuh"
+          }
+        ],
+        "translation": "Tidak membeli.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk sebelum ない · Bentuk ない",
+        "rows": [
+          {
+            "verb": "読[よ]む",
+            "stem": "読[よ]ま",
+            "result": "読[よ]まない"
+          },
+          {
+            "verb": "飲[の]む",
+            "stem": "飲[の]ま",
+            "result": "飲[の]まない"
+          },
+          {
+            "verb": "行[い]く",
+            "stem": "行[い]か",
+            "result": "行[い]かない"
+          },
+          {
+            "verb": "帰[かえ]る",
+            "stem": "帰[かえ]ら",
+            "result": "帰[かえ]らない"
+          },
+          {
+            "verb": "買[か]う",
+            "stem": "買[か]わ",
+            "result": "買[か]わない"
+          },
+          {
+            "verb": "持[も]つ",
+            "stem": "持[も]た",
+            "result": "持[も]たない"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べ",
+            "result": "食[た]べない"
+          },
+          {
+            "verb": "見[み]る",
+            "stem": "見[み]",
+            "result": "見[み]ない"
+          },
+          {
+            "verb": "借[か]りる",
+            "stem": "借[か]り",
+            "result": "借[か]りない"
+          },
+          {
+            "verb": "する",
+            "stem": "し",
+            "result": "しない"
+          },
+          {
+            "verb": "準備[じゅんび]する",
+            "stem": "準備[じゅんび]し",
+            "result": "準備[じゅんび]しない"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[こ]",
+            "result": "来[こ]ない"
+          }
+        ],
+        "variantsHeading": "Kebiasaan dan rencana negatif",
+        "noteHeading": "Periksa kelompok kata kerjanya"
+      },
+      "examples": {
+        "intro": "Cari tahu tindakan yang disangkal dan petunjuk yang menunjukkan kapan penyangkalan itu berlaku.",
+        "sentenceNote": "コーヒーは menempatkan kopi sebagai topik. Karena kalian membahas pilihan minuman sehari-hari, 飲[の]まない menyatakan kebiasaan. Minuman lain tidak dibahas dalam kalimat itu.",
+        "readingNote": "今日[きょう]は memberi waktu untuk kedua kalimat. 行[い]かない mencatat kegiatan yang tidak direncanakan, lalu 準備[じゅんび]をする menyebut kegiatan yang akan dilakukan di rumah.",
+        "sentenceContext": "Seorang teman dekat bertanya tentang minuman yang biasa kamu pilih. Kamu menjelaskan kebiasaanmu soal kopi.",
+        "dialogueContext": "Dua teman dekat membahas persiapan perjalanan. A menyebut rencananya untuk pergi ke 駅[えき] (stasiun). B menjelaskan rencananya sendiri.",
+        "readingContext": "Kamu menulis catatan pribadi tentang persiapan perjalanan hari ini. 家[いえ] berarti “rumah”, dan 荷物[にもつ] berarti “barang bawaan”."
+      },
+      "usage": {
+        "intro": "Sebelum memilih bentuk kata kerja, tentukan apa yang tidak dilakukan dan waktu yang sedang dibahas.",
+        "titles": [
+          "Tindakan apa yang dibicarakan?",
+          "Kebiasaan atau keputusan untuk waktu tertentu?",
+          "Ragam apa yang sesuai?",
+          "Termasuk kelompok kata kerja mana?"
+        ],
+        "examplesHeading": "Satu kata kerja, dua konteks waktu",
+        "examples": [
+          {
+            "label": "Kebiasaan — Teman dekat bertanya tentang minuman yang biasanya kamu pilih.",
+            "ja": "コーヒーは飲[の]まない。",
+            "translation": "Aku tidak minum kopi."
+          },
+          {
+            "label": "Pilihan hari ini — Saat berbelanja minuman dengan teman dekat, kamu menjelaskan pilihanmu untuk hari ini.",
+            "ja": "今日[きょう]はコーヒーを飲[の]まない。",
+            "translation": "Hari ini aku tidak akan minum kopi."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kamu ingin menyampaikan bahwa besok kamu tidak akan membeli tiket. Dalam catatan pribadi, bentuk biasa sesuai. Jika kamu menyampaikan rencana itu kepada kenalan baru, bentuk sopan wajar dipakai.",
+        "closing": "Saat mengubah ragam, pertahankan tindakan dan waktu yang ingin kamu sampaikan."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G069-Q4",
+            "heading": "Catatan hari ini"
+          },
+          {
+            "questionId": "G069-Q5",
+            "heading": "Pilihan minuman"
+          },
+          {
+            "questionId": "G069-Q6",
+            "heading": "Memeriksa kalimat"
+          },
+          {
+            "questionId": "G069-Q7",
+            "heading": "Kabar dari Mika"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "切符[きっぷ]",
+            "translation": "tiket"
+          },
+          {
+            "ja": "買[か]う",
+            "translation": "membeli (Grup 1)"
+          },
+          {
+            "ja": "大[おお]きい荷物[にもつ]",
+            "translation": "barang bawaan besar"
+          },
+          {
+            "ja": "持[も]つ",
+            "translation": "membawa (Grup 1)"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama menyatakan bahwa kamu tidak akan membeli tiket besok.",
+          "Kalimat kedua menyatakan bahwa kamu tidak akan membawa barang bawaan besar untuk perjalanan kali ini.",
+          "Kedua kata kerja memakai bentuk ない dengan perubahan kana yang sesuai untuk Grup 1."
+        ],
+        "writingHint": "Tulis dua kalimat bentuk ない untuk catatanmu."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, penyangkalan dapat dinyatakan dengan “tidak” sebelum kata kerja, seperti “tidak membeli”. Dalam bahasa Jepang, 買[か]う berubah menjadi 買[か]わない. Pada contoh dengan 明日[あした], keterangan waktu membuat “tidak akan membeli” terdengar alami.",
+  "meaning": "Kamu dan teman dekatmu sedang menyiapkan perjalanan. Saat membahas jadwal pembelian 切符[きっぷ] (tiket), kamu menjelaskan rencanamu untuk besok.\n\n明日[あした]は切符[きっぷ]を買[か]わない。 — Besok aku tidak akan membeli tiket.\n\n明日[あした]は menetapkan hari yang sedang dibicarakan. 切符[きっぷ]を menunjukkan barangnya, dan 買[か]わない menyatakan bahwa kamu **tidak akan membeli** tiket pada hari itu. Bentuk biasa ini wajar dalam obrolan dengan teman dekat.\n\nTemanmu tahu bahwa kamu tidak berencana membeli tiket besok. Alasan dan jadwal pembelian pada hari lain masih perlu dijelaskan tersendiri.\n\nDalam terjemahan ini, “akan” muncul karena waktu yang dibicarakan adalah besok. Dalam obrolan tentang rutinitas, bentuk ない juga bisa menyampaikan kebiasaan negatif.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Ubah bentuk kamus sesuai kelompok kata kerja",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "買[か]う",
+        "description": "Mulai dari bentuk kamus untuk “membeli”."
+      },
+      {
+        "label": "Bentuk sebelum ない",
+        "form": "買[か]わ",
+        "description": "Ubah う menjadi わ pada akhir 買[か]う."
+      },
+      {
+        "label": "Bentuk ない utuh",
+        "form": "買[か]わない",
+        "description": "Tambahkan ない pada 買[か]わ."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tindakan apa yang dibicarakan? Pilih kata kerja untuk tindakan yang ingin kamu sangkal. Untuk kegiatan minum, bentuk kamusnya 飲[の]む.",
+      "Kebiasaan atau keputusan untuk waktu tertentu? Perhatikan petunjuk seperti 今日[きょう] (hari ini) dan 明日[あした] (besok). Topik percakapan juga bisa menunjukkan bahwa kamu sedang membahas rutinitas.",
+      "Ragam apa yang sesuai? Bentuk ない cocok untuk banyak obrolan akrab dan catatan pribadi. Dalam percakapan sopan, kamu bisa memilih bentuk ません.",
+      "Termasuk kelompok kata kerja mana? Mulai dari bentuk kamus. Setelah tahu kelompoknya, periksa apa yang perlu diubah sebelum menambahkan ない."
+    ],
+    "borderline": {
+      "situation": "Kamu dan teman dekatmu sedang membahas satu perjalanan tertentu. Ia ingin tahu rencanamu soal tiket.",
+      "choice": "切符[きっぷ]は買[か]わない。",
+      "reason": "Perjalanan yang dibicarakan membuat kalimat ini dipahami sebagai rencana tentang tiket. Untuk mengetahui tanggal yang dimaksud atau alasannya, temanmu perlu keterangan tambahan. Jika keputusanmu hanya berlaku untuk besok, sebutkan 明日[あした] secara langsung."
+    }
+  },
+  "comparison": {
+    "title": "Satu rencana negatif dalam dua ragam",
+    "leftLabel": "Vない",
+    "rightLabel": "Vません",
+    "rows": [
+      {
+        "aspect": "Ragam dalam contoh",
+        "left": "Biasa, dalam catatan pribadi atau obrolan akrab",
+        "right": "Sopan, saat berbicara dengan kenalan baru"
+      },
+      {
+        "aspect": "Waktu dan maksud",
+        "left": "Rencana untuk tidak membeli tiket besok",
+        "right": "Rencana untuk tidak membeli tiket besok"
+      },
+      {
+        "aspect": "Pembentukan pada contoh",
+        "left": "買[か]う → 買[か]わ + ない",
+        "right": "買[か]い + ません"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "明日[あした]は切符[きっぷ]を買[か]わない。",
+        "right": "明日[あした]は切符[きっぷ]を買[か]いません。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Besok aku tidak akan membeli tiket.",
+        "right": "Besok saya tidak akan membeli tiket."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Seorang teman dekat bertanya tentang minuman yang biasa kamu pilih. Kamu menjelaskan kebiasaanmu soal kopi.",
+      "ja": "コーヒーは飲[の]まない。",
+      "translation": "Aku tidak minum kopi.",
+      "note": "コーヒーは menempatkan kopi sebagai topik. Karena kalian membahas pilihan minuman sehari-hari, 飲[の]まない menyatakan kebiasaan. Minuman lain tidak dibahas dalam kalimat itu."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua teman dekat membahas persiapan perjalanan. A menyebut rencananya untuk pergi ke 駅[えき] (stasiun). B menjelaskan rencananya sendiri.",
+      "ja": "A: 明日[あした]、駅[えき]へ行[い]く。\nB: 私[わたし]は行[い]かない。",
+      "translation": "A: Besok aku akan pergi ke stasiun.\nB: Aku tidak akan pergi.",
+      "note": "A menyebut 明日[あした] dan tujuan 駅[えき]へ. B memakai 私[わたし]は untuk menyatakan rencananya sendiri. Waktu dan tujuan pada 行[い]かない dipahami dari kalimat A."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu menulis catatan pribadi tentang persiapan perjalanan hari ini. 家[いえ] berarti “rumah”, dan 荷物[にもつ] berarti “barang bawaan”.",
+      "ja": "今日[きょう]は駅[えき]へ行[い]かない。\n家[いえ]で荷物[にもつ]の準備[じゅんび]をする。",
+      "translation": "Hari ini aku tidak akan pergi ke stasiun. Aku akan menyiapkan barang bawaan di rumah.",
+      "note": "今日[きょう]は memberi waktu untuk kedua kalimat. 行[い]かない mencatat kegiatan yang tidak direncanakan, lalu 準備[じゅんび]をする menyebut kegiatan yang akan dilakukan di rumah."
+    }
   ],
-  production: { prompt: 'Katakan kepada teman dekatmu: hari Minggu kamu tidak bekerja dan tidak menonton TV.', given: ['日曜日[にちようび] — hari Minggu', '働[はたら]きます — bekerja', 'テレビを見[み]ます — menonton TV'], rubric: ['Kedua kata kerja memakai Vない.', '働[はたら]きます menjadi 働[はたら]かない dan 見[み]ます menjadi 見[み]ない.', 'Objek televisi memakai を.'], sample: '日曜日[にちようび]、私[わたし]は働[はたら]かない。テレビを見[み]ない。', translation: 'Hari Minggu, saya tidak bekerja. Saya tidak menonton TV.', note: 'Kalimat ini untuk teman dekat; kepada guru, pakai 働[はたら]きません dan 見[み]ません.' },
-  questions: [
-    { prompt: 'Teman dekat bertanya apakah kamu makan daging. Kamu tidak makan daging. Pilih jawaban yang kasual dan benar.', stem: '', options: ['肉[にく]を食[た]べます。', '肉[にく]を食[た]べる。', '肉[にく]を食[た]べない。', '肉[にく]を食[た]べません。'], answer: 2, feedback: ['食[た]べます adalah bentuk sopan yang menyatakan “makan daging” — maknanya berlawanan dengan maksudmu, dan gaya sopannya juga tidak cocok untuk jawaban kasual kepada teman dekat.', 'Artinya “makan daging” — berlawanan dengan maksudmu.', 'Tepat. 食[た]べない adalah Vない dari 食[た]べる, cocok untuk teman dekat.', 'Artinya benar, tetapi bentuk sopan; konteks ini kasual antar teman.'] },
-    { prompt: 'Apa yang dinyatakan oleh kalimat berikut?', stem: '明日[あした]、私[わたし]は学校[がっこう]へ行[い]かない。', options: ['Pembicara pergi ke sekolah besok.', 'Pembicara tidak pergi ke sekolah besok, dengan gaya kasual.', 'Pembicara sudah pergi ke sekolah kemarin.', 'Pembicara meminta pendengar tidak pergi ke sekolah.'], answer: 1, feedback: ['行[い]かない adalah bentuk negatif, bukan positif.', 'Tepat. 行[い]かない = tidak pergi, dan bentuk plain menandakan gaya kasual.', 'Tidak ada penanda lampau; 明日[あした] menunjuk besok.', 'Kalimat menyatakan kegiatan pembicara, bukan permintaan kepada pendengar.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '私[わたし]は買[か]あない。', options: ['私[わたし]は買[か]わない。', '私[わたし]は買[か]いません。', '私[わたし]は買[か]う。', '私[わたし]は買[か]った。'], answer: 0, feedback: ['Tepat. Kata kerja berakhiran う memakai わ: 買[か]う → 買[か]わない.', 'Artinya benar, tetapi bentuk sopan; kalimat asal memakai bentuk plain.', 'Artinya “membeli” — maknanya berubah menjadi positif.', 'Bentuk lampau; kalimat asal menyatakan penolakan saat ini, bukan kejadian lampau.'] },
-    { prompt: 'Lengkapi kalimat kasual berikut.', stem: '今日[きょう]、私[わたし]はコーヒーを＿＿。', options: ['飲[の]みます', '飲[の]む', '飲[の]まない', '飲[の]んだ'], answer: 2, feedback: ['Bentuk sopan positif; kalimat ini membutuhkan bentuk negatif kasual.', 'Bentuk kamus positif; kalimat ini membutuhkan bentuk negatif.', 'Tepat. 飲[の]みます → 飲[の]む → 飲[の]まない.', 'Bentuk lampau positif; bukan negatif kasual.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat bentuk biasa untuk catatan persiapan perjalanan. Pada kalimat pertama, tulis bahwa besok kamu tidak akan membeli tiket. Pada kalimat kedua, tulis bahwa untuk perjalanan kali ini kamu tidak akan membawa barang bawaan besar.",
+    "given": [
+      "明日[あした] — besok",
+      "切符[きっぷ] — tiket",
+      "買[か]う — membeli (Grup 1)",
+      "大[おお]きい荷物[にもつ] — barang bawaan besar",
+      "持[も]つ — membawa (Grup 1)"
+    ],
+    "rubric": [
+      "Kalimat pertama menyatakan bahwa kamu tidak akan membeli tiket besok.",
+      "Kalimat kedua menyatakan bahwa kamu tidak akan membawa barang bawaan besar untuk perjalanan kali ini.",
+      "Kedua kata kerja memakai bentuk ない dengan perubahan kana yang sesuai untuk Grup 1."
+    ],
+    "sample": "明日[あした]、切符[きっぷ]を買[か]わない。\n大[おお]きい荷物[にもつ]は持[も]たない。",
+    "translation": "Besok aku tidak akan membeli tiket.\nAku tidak akan membawa barang bawaan besar.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Untuk catatan pribadi dalam ragam biasa, tulis bahwa hari ini kamu tidak akan membeli buku. Pilih kalimat yang sesuai.",
+      "stem": "",
+      "options": [
+        "今日[きょう]は本[ほん]を買[か]いません。",
+        "今日[きょう]は本[ほん]を買[か]わない。",
+        "明日[あした]は本[ほん]を買[か]わない。",
+        "今日[きょう]は本[ほん]を買[か]う。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "買[か]いません gramatikal dan menyampaikan rencana yang tepat dalam ragam sopan. Catatan ini meminta ragam biasa.",
+        "今日[きょう]は menetapkan hari ini, dan 買[か]わない menyatakan rencana untuk tidak membeli buku dalam ragam biasa.",
+        "買[か]わない sudah berbentuk biasa negatif. 明日[あした] menunjuk besok, sedangkan catatan ini membahas hari ini.",
+        "買[か]う sesuai dengan ragam biasa, tetapi bentuk itu menyatakan rencana membeli buku. Tugasnya meminta rencana untuk tidak membeli."
+      ]
+    },
+    {
+      "prompt": "Kamu bertanya tentang minuman yang biasa dipilih temanmu sehari-hari. Ia menjawab dengan kalimat berikut. Apa maksudnya dalam obrolan itu?",
+      "stem": "コーヒーは飲[の]まない。",
+      "options": [
+        "Besok ia tidak akan minum kopi.",
+        "Ia tidak bisa minum kopi.",
+        "Dalam kebiasaannya, ia tidak minum kopi.",
+        "Ia biasanya minum kopi."
+      ],
+      "answer": 2,
+      "feedback": [
+        "飲[の]まない bisa dipakai untuk rencana dalam konteks yang sesuai. Obrolan ini membahas kebiasaan dan tidak menetapkan waktu besok.",
+        "飲[の]まない menyatakan tindakan minum yang tidak dilakukan. Kemampuan atau alasan temanmu memerlukan keterangan lain.",
+        "Topik sehari-hari membuat 飲[の]まない dipahami sebagai kebiasaan negatif tentang kopi.",
+        "Akhiran ない menyangkal tindakan minum kopi. Untuk menyatakan kebiasaan minum kopi, diperlukan bentuk afirmatif."
+      ]
+    },
+    {
+      "prompt": "Kalimat catatan ini dimaksudkan untuk menyatakan bahwa besok kamu tidak akan pulang, dalam ragam biasa. Bentuk kamusnya adalah 帰[かえ]る (Grup 1). Pilih perbaikannya.",
+      "stem": "明日[あした]は帰[かえ]ない。",
+      "options": [
+        "明日[あした]は帰[かえ]らない。",
+        "明日[あした]は帰[かえ]りない。",
+        "明日[あした]は帰[かえ]るない。",
+        "明日[あした]は帰[かえ]りません。"
+      ],
+      "answer": 0,
+      "feedback": [
+        "Pada 帰[かえ]る, ubah る menjadi ら sebelum menambahkan ない. Hasilnya sesuai dengan rencana negatif dalam ragam biasa.",
+        "帰[かえ]り dipakai pada 帰[かえ]ります. Untuk bentuk ない dari kata kerja ini, bagian yang diperlukan adalah 帰[かえ]ら.",
+        "Menempelkan ない langsung pada 帰[かえ]る menghasilkan bentuk yang tidak gramatikal. Akhiran る perlu berubah menjadi ら.",
+        "帰[かえ]りません menyatakan rencana negatif yang tepat dalam ragam sopan. Catatan yang diminta memakai ragam biasa."
+      ]
+    },
+    {
+      "prompt": "Mika akan absen besok. Kamu ingin memberi tahu teman dekat bahwa Mika tidak akan datang. Bentuk kamus untuk “datang” adalah 来[く]る. Lengkapi pesan dalam ragam biasa.",
+      "stem": "明日[あした]、ミカさんは＿＿。",
+      "options": [
+        "来[く]る",
+        "来[き]ます",
+        "行[い]かない",
+        "来[こ]ない"
+      ],
+      "answer": 3,
+      "feedback": [
+        "来[く]る adalah bentuk kamus yang menyatakan kedatangan. Pesan ini menyatakan bahwa Mika tidak datang.",
+        "来[き]ます menyatakan kedatangan dalam ragam sopan. Soal meminta bentuk negatif dalam ragam biasa.",
+        "行[い]かない gramatikal dan berarti “tidak pergi”. Pesan ini menyatakan bahwa Mika tidak datang.",
+        "来[く]る termasuk Grup 3. Pasangannya adalah 来[こ]ない, bentuk biasa untuk menyatakan bahwa Mika tidak akan datang."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '書[か]く', to: '書[か]か → 書[か]かない。', note: 'Ubah akhiran kamus ke baris-a, lalu tambah ない.' }], rows: [
-    { base: '書[か]きます', formed: '書[か]かない。', note: 'V1: く → か + ない.' },
-    { base: '買[か]います', formed: '買[か]わない。', note: 'V1: う → わ + ない.' },
-    { base: '食[た]べます', formed: '食[た]べない。', note: 'V2: buang る + ない.' },
-    { base: '来[き]ます', formed: '来[こ]ない。', note: 'V3: tidak beraturan.' }
-  ], note: 'Berangkat dari bentuk kamus (G068), bukan dari bentuk ます. Ingat: あります → ない.' },
-  mistakes: [
-    { wrong: '食[た]べますない', right: '食[た]べない', reason: 'Buang ます dan る dulu; ない menempel pada masu stem, bukan pada ます.' },
-    { wrong: '買[か]う → 買[か]あない', right: '買[か]う → 買[か]わない', reason: 'Kata kerja berakhiran う memakai わ, bukan あ.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "買[か]う",
+        "to": "買[か]わ",
+        "note": "Ubah う menjadi わ pada akhir 買[か]う."
+      },
+      {
+        "from": "買[か]わ",
+        "to": "買[か]わない",
+        "note": "Tambahkan ない pada 買[か]わ."
+      }
+    ],
+    "rows": [
+      {
+        "base": "読[よ]む",
+        "formed": "読[よ]まない",
+        "note": "Ubah む menjadi ま, lalu tambahkan ない."
+      },
+      {
+        "base": "飲[の]む",
+        "formed": "飲[の]まない",
+        "note": "Ubah む menjadi ま, lalu tambahkan ない."
+      },
+      {
+        "base": "行[い]く",
+        "formed": "行[い]かない",
+        "note": "Ubah く menjadi か, lalu tambahkan ない."
+      },
+      {
+        "base": "帰[かえ]る",
+        "formed": "帰[かえ]らない",
+        "note": "Ubah る menjadi ら, lalu tambahkan ない."
+      },
+      {
+        "base": "買[か]う",
+        "formed": "買[か]わない",
+        "note": "Ubah う menjadi わ, lalu tambahkan ない."
+      },
+      {
+        "base": "持[も]つ",
+        "formed": "持[も]たない",
+        "note": "Ubah つ menjadi た, lalu tambahkan ない."
+      },
+      {
+        "base": "食[た]べる",
+        "formed": "食[た]べない",
+        "note": "Lepaskan る dari 食[た]べる, lalu tambahkan ない."
+      },
+      {
+        "base": "見[み]る",
+        "formed": "見[み]ない",
+        "note": "Lepaskan る dari 見[み]る, lalu tambahkan ない."
+      },
+      {
+        "base": "借[か]りる",
+        "formed": "借[か]りない",
+        "note": "Lepaskan る dari 借[か]りる, lalu tambahkan ない."
+      },
+      {
+        "base": "する",
+        "formed": "しない",
+        "note": "Gunakan し sebelum ない."
+      },
+      {
+        "base": "準備[じゅんび]する",
+        "formed": "準備[じゅんび]しない",
+        "note": "Pertahankan 準備[じゅんび] dan ubah する menjadi しない."
+      },
+      {
+        "base": "来[く]る",
+        "formed": "来[こ]ない",
+        "note": "Gunakan 来[こ] sebelum ない. Baca kanjinya こ pada bentuk ini."
+      }
+    ],
+    "note": "ある (ada) punya bentuk khusus ない. Dalam persiapan perjalanan, 切符[きっぷ]がない。 berarti “Tidak ada tiket.” Bentuk あらない keliru untuk menyatakan bahwa tiket tidak tersedia. Pada contoh utama, 買[か]わない membicarakan keputusan membeli tiket. Ada atau tidaknya tiket tetap perlu diketahui dari konteks.\n\nPeriksa kelompok kata kerja yang berakhir dengan る. 帰[かえ]る (pulang) masuk Grup 1 dan menghasilkan 帰[かえ]らない. 借[か]りる (meminjam) masuk Grup 2 dan menghasilkan 借[か]りない."
+  },
+  "mistakes": [
+    {
+      "wrong": "買[か]あない",
+      "right": "買[か]わない",
+      "reason": "買[か]あない tidak gramatikal sebagai bentuk negatif dari 買[か]う. Pada kata kerja Grup 1 yang berakhir dengan う, ubah う menjadi わ sebelum menambahkan ない."
+    },
+    {
+      "wrong": "食[た]べるない",
+      "right": "食[た]べない",
+      "reason": "食[た]べるない tidak gramatikal sebagai bentuk negatif dari 食[た]べる. Lepaskan る pada kata kerja Grup 2 ini, lalu tambahkan ない pada 食[た]べ."
+    }
   ]
 };

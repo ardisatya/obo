@@ -1,6 +1,8 @@
 import {afterEach,expect,it} from 'vitest';
 import {Store} from '../electron/store';
 import {StudyStore} from '../electron/study-store';
+import {registerStudy} from '../electron/study-service';
+import {registerLexicon} from '../electron/lexicon-service';
 const opened:Store[]=[];
 afterEach(()=>opened.splice(0).forEach(s=>s.db.close()));
 function setup(){const base=new Store(':memory:');opened.push(base);return {db:base.db,study:new StudyStore(base.db)};}
@@ -34,4 +36,38 @@ it('reuses an existing default deck and prevents moving a linked card onto the s
  const other=study.createDeck('Other'),second=(await study.saveCourseCards({deckId:other.id,cards:[draft]})).cards[0];
  study.updateCard({...first.cards[0],term:'日本！'});
  expect(()=>study.updateCard({...second,deckId:deck.id})).toThrow();
+});
+it('localizes mixed Indonesian and English course cards dynamically with app language while preserving manual edits',async()=>{
+ const base=new Store(':memory:');opened.push(base);
+ const handlers=new Map<string,(...args:any[])=>any>();
+ const register=(name:string,handler:(...args:any[])=>any)=>{handlers.set(name,handler);};
+ const studyService=registerStudy(register,base,async()=>({key:'',model:''}),new Map(),'resources');
+ registerLexicon(register,base,'resources',studyService.saveCourseCards);
+ const call=(name:string,...args:any[])=>handlers.get(name)!(...args);
+ try{
+  // Import V001 while app is in Indonesian, then switch to English and import V002 + K001.
+  base.savePreferences({language:'id'});
+  const idImport=await call('lexicon:saveCards',{track:'vocabulary',itemIds:['V001']});
+  expect(idImport.cards[0].meaning).toBe('saya; aku');
+  base.savePreferences({language:'en'});
+  const enImport=await call('lexicon:saveCards',{track:'vocabulary',itemIds:['V002'],deckId:idImport.deck.id});
+  expect(enImport.cards[0].meaning).toBe('you');
+  // In English, both the old Indonesian-imported card and new English-imported card display English meanings.
+  const enCards=await call('study:cards',idImport.deck.id);
+  expect(enCards.map((c:any)=>c.meaning)).toEqual(['I; me','you']);
+  const enQueue=await call('study:queue',idImport.deck.id);
+  expect(enQueue.item.card.meaning).toBe('I; me');
+  // Switching back to Indonesian switches both cards to Indonesian meanings.
+  base.savePreferences({language:'id'});
+  const idCards=await call('study:cards',idImport.deck.id);
+  expect(idCards.map((c:any)=>c.meaning)).toEqual(['saya; aku','Anda; kamu']);
+  const idQueue=await call('study:queue',idImport.deck.id);
+  expect(idQueue.item.card.meaning).toBe('saya; aku');
+  // A manually edited meaning stays preserved across language switches.
+  await call('study:updateCard',{id:idCards[0].id,deckId:idImport.deck.id,term:idCards[0].term,reading:idCards[0].reading,meaning:'Catatan pribadiku',suspended:false});
+  base.savePreferences({language:'en'});
+  expect((await call('study:cards',idImport.deck.id)).map((c:any)=>c.meaning)).toEqual(['Catatan pribadiku','you']);
+  base.savePreferences({language:'id'});
+  expect((await call('study:cards',idImport.deck.id)).map((c:any)=>c.meaning)).toEqual(['Catatan pribadiku','Anda; kamu']);
+ }finally{studyService.close();}
 });

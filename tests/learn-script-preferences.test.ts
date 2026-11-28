@@ -8,7 +8,7 @@ it('defaults old preferences to Kanji and retains mode and reading preferences a
  try{
   store.db.prepare("INSERT OR REPLACE INTO settings VALUES('preferences',?)").run(JSON.stringify({theme:'dark',fontSize:28,lineHeight:2.3,width:38}));
   expect(store.preferences()).toMatchObject({learnScript:'kanji',theme:'dark',fontSize:28,lineHeight:2.3,width:38});
-  store.savePreferences({learnScript:'kana'});store.db.close();store=new Store(filename);
-  expect(store.preferences()).toMatchObject({learnScript:'kana',theme:'dark',fontSize:28,lineHeight:2.3,width:38});
+  store.savePreferences({learnScript:'kana',language:'en'});store.db.close();store=new Store(filename);
+  expect(store.preferences()).toMatchObject({learnScript:'furigana',language:'en',theme:'dark',fontSize:28,lineHeight:2.3,width:38});
  }finally{store.db.close();await rm(directory,{recursive:true,force:true});}
 });

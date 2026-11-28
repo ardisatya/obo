@@ -230,17 +230,47 @@
       {
         "name": "duration-fast",
         "value": "180ms",
-        "purpose": "Interactive control and library row-state transitions."
+        "purpose": "Interactive controls, exit animations, and lightweight fades."
       },
       {
         "name": "ease-out",
         "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "Interactive control and library row-state easing."
+        "purpose": "Interactive control and quick exit easing."
+      },
+      {
+        "name": "duration-fluid",
+        "value": "240ms",
+        "purpose": "Directional View Transitions, sliding active pills, AI panel/reader width morph, and directional EPUB chapter turns."
+      },
+      {
+        "name": "ease-fluid",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Soft deceleration curve for fluid spatial glides and ambient canvas drift."
+      },
+      {
+        "name": "duration-ambient",
+        "value": "520ms",
+        "purpose": "Subtle ambient sky/mint background drift per active scene (data-scene)."
+      },
+      {
+        "name": "directional-glides",
+        "value": "Synchronous data-nav-dir / data-dir glides (240ms ease-fluid) + non-blocking exit layers (160-180ms)",
+        "purpose": "Directional spatial motion across navigation, Learn hierarchy/sections, Study review, Settings, AI panel clip-path reveal, and modal scrim exits with zero state/focus lag."
+      },
+      {
+        "name": "sliding-pill",
+        "value": "Transient .sliding-pill behind segmented tabs (240ms ease-fluid)",
+        "purpose": "Physical capsule glide across top navigation, Learn tracks, AI panel tabs, and Settings theme/language controls while keeping native active button colors at rest."
+      },
+      {
+        "name": "anti-flash",
+        "value": "120-150ms delayed loading indicators; pre-styled Reader srcDoc with directional data-ready glide; 120ms SRS reveal",
+        "purpose": "Prevents single-frame loading flashes on fast local IPC transitions and dark-mode FOUC when switching EPUB chapters."
       },
       {
         "name": "spinner",
         "value": "spin 1s linear infinite",
-        "purpose": "Loading rotation; reduced motion changes duration to 2s."
+        "purpose": "Loading rotation; reduced motion disables transitions, animations, View Transitions, and ambient drift while slowing spin to 2s."
       }
     ],
     "breakpoints": [
@@ -593,15 +623,15 @@
     },
     "kanjiReadingWorkspace": {
       "source": "src/KanjiReadingWorkspace.tsx, src/KanjiStrokePlayer.tsx, src/kanji-workspace.css and src/Lexicon.tsx",
-      "approvedReference": "docs/mockups/kanji-lesson/02-reading-workspace.png",
+      "approvedReference": "docs/mockups/kanji-learning/render-obo/01-studio-goresan-revisi.png",
       "scope": "Kanji material pages and explicit stroke playback; catalog uses the separately approved kanjiSessionFocus extension",
-      "layout": "Shared return/actual-unit-title/explicit-import header; actual session position and five character capsules; mint character/meaning/On/Kun reference panel beside open contextual word/sentence/translation rows, sky word labels and complete authored usage; session footer with one primary progression action",
+      "layout": "Studio Goresan. The mint studio shows a ruled canvas and stroke controls, followed by the centered meaning and On/Kun references. Contextual examples, sky word labels and mint usage note sit beside the studio. The shared header, session capsules and footer carry navigation and import actions.",
       "foundations": "Existing Airy Focus semantic light/dark surface/ink/border/mint/sky, capsule/control/popover corners, spacing and focus from src/design-system.ts; bundled offline Plus Jakarta Sans UI/usage and Noto Serif JP Japanese; no shared primitive token changes",
-      "typography": "Japanese character derives from text-heading at 3x; Japanese readings/examples retain shared Japanese font roles; On/Kun are reference readings and contextual example words determine their actual readings",
-      "responsive": "Desktop columns 1:1.9; at <=1200px session navigation stacks and example rows become single-column; at <=850px main columns stack, divider becomes horizontal and header/footer wrap. Natural outer-page scrolling and wrapping text at native minimum 760x620; 44px minimum actions",
+      "typography": "The studio uses the same KanjiVG glyph at rest and during playback. Noto Serif JP sets Japanese examples, readings and fallback characters. UI uses Plus Jakarta Sans. The global Furigana switch controls example readings.",
+      "responsive": "Desktop studio takes about 37% of body width. At 1200px the session navigation and example rows reflow. At 850px main columns stack, the divider becomes horizontal and the header and footer wrap. The 760x620 minimum relies on outer-page scrolling and 44px controls.",
       "strokeAssets": "Pinned locally bundled KanjiVG ordered vector paths cover all 100 inventory characters; src/data/kanji-strokes.json, resources/kanjivg original SVGs/source.json/COPYING and scripts/build-kanji-strokes.mjs retain extraction provenance and CC BY-SA 3.0 attribution; no runtime network or SVG document injection",
-      "strokeInteraction": "Static full glyph until explicit play, replay or step action; play/pause/resume, replay and previous/next stroke controls with visible position; 700ms ordered single-stroke drawing, no loop; character change resets, Settings/inactive tracks/document hiding pause; reduced motion uses discrete steps without drawing playback; unavailable data reports honestly; playback never records study/practice/import",
-      "interaction": "Separate pilot example-reading reveal; visible On/Kun reference readings; character capsules support Left/Right/Home/End with focus. Capsules and Previous/Next persist position only. Final character replaces Next with ten-question Latihan sesi; no studied-mark/mark-all/individual-practice controls. Confirmed Hafalan import remains explicit",
+      "strokeInteraction": "Explicit play, pause, resume, replay and previous/next controls reveal the same local paths as the idle glyph. Each stroke takes 340 to 760 ms according to path length, with eased motion and a short fade at the start. Screen readers can announce stroke position. Reduced motion uses discrete steps. Character changes reset playback, and Settings, inactive tracks and document hiding pause it.",
+      "interaction": "The global Furigana switch controls example readings. On/Kun reference readings are visible. Character capsules support Left/Right/Home/End. Capsules and Previous/Next persist the session position. Final character offers Latihan sesi. Hafalan import requires confirmation.",
       "state": "Only explicit Kanji practice start/resume records study through existing markRead; both saved questions per item remain required. Failed study-save retry retains pending context/snapshot without another retake; historical immutable snapshots/grading remain. Reading/route restoration and actual completion/latest/best scores stay authoritative; no content/schema/API/AI/FSRS change",
       "boundaries": "Single-item entry has no session navigation/practice and returns to its unit for session entry; source-English references show actual readings and optional local stroke inspection with no study/practice/import actions",
       "evidence": [

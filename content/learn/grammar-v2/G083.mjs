@@ -1,118 +1,585 @@
 export default {
-  id: 'G083',
-  title: 'Meminta jangan melakukan dengan Vないでください',
-  heading: '“Tolong jangan...” — meminta orang lain tidak melakukan sesuatu.',
-  definition: 'Bahasa Indonesia memakai “tolong jangan” di depan kata kerja. Bahasa Jepang memakai bentuk ない dari kata kerja ditambah でください: 話[はな]さないでください — “tolong jangan bicara.” Ini pasangan negatif dari てください (G082): yang diminta adalah menahan diri, bukan bertindak.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '話[はな]さない', label: 'BENTUK ない', note: '話[はな]します → 話[はな]さない' },
-      { form: 'でください', label: 'PERMINTAAN SOPAN', note: 'で ＋ ください — “tolong” dalam bentuk negatif' },
-      { form: 'すみません、…', label: 'PEMBUKA SOPAN', note: 'すみません、話[はな]さないでください。' }
-    ],
-    caption: '話[はな]さないでください — “Tolong jangan bicara.” Satu-satunya cara N5 meminta orang lain tidak melakukan sesuatu dengan sopan.',
-    example: { ja: 'ここで写真[しゃしん]を撮[と]らないでください。', translation: 'Tolong jangan mengambil foto di sini.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk ない, tempel でください.', pattern: 'V bentuk ない ＋ でください',
-      groups: [
-        { group: 'V1 (godan)', verb: '話[はな]します', stem: '話[はな]さない', result: '話[はな]さないでください' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べない', result: '食[た]べないでください' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'しない / 来[こ]ない', result: 'しないでください / 来[こ]ないでください' }
-      ],
-      variants: [
-        { use: 'Dengan objek', ja: '写真[しゃしん]を撮[と]らないでください。', translation: 'Tolong jangan mengambil foto.' },
-        { use: 'Dengan tempat', ja: 'ここに入[はい]らないでください。', translation: 'Tolong jangan masuk ke sini.' },
-        { use: 'Pasangan positifnya', ja: '静[しず]かにしてください。', translation: 'Tolong tenang. (G082 — minta melakukan, bukan minta jangan)' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menempelkan ないでください pada bentuk te. 話[はな]してないでください salah — polanya selalu bentuk ない ＋ でください.'
-    },
-    examples: {
-      heading: 'Tiga situasi meminta jangan.',
-      sentence: { label: '1 · Kalimat tunggal — di perpustakaan', ja: '図書館[としょかん]で大[おお]きい声[こえ]で話[はな]さないでください。', translation: 'Tolong jangan berbicara dengan suara keras di perpustakaan.' },
-      dialogue: {
-        label: '2 · Dialog — di museum',
-        turns: [
-          { ja: 'A：すみません、ここで写真[しゃしん]を撮[と]らないでください。', translation: 'Maaf, tolong jangan mengambil foto di sini.' },
-          { ja: 'B：すみません、分[わ]かりました。', translation: 'Maaf, saya mengerti.' }
-        ],
-        note: 'A meminta B menahan diri. B meminta maaf dan menyetujui — jawaban khas untuk permintaan negatif.'
+  "id": "G083",
+  "title": "Vないでください · Meminta orang menghindari suatu tindakan",
+  "heading": "Tolong jangan memotret di sini",
+  "definition": "Kamu mengangkat kamera di ruang pamer. Petugas mengingatkanmu untuk menyimpan kamera karena pengunjung diminta menghindari pemotretan di ruangan itu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ここで",
+        "label": "Tempat yang dimaksud · di sini"
       },
-      reading: { label: '3 · Bacaan singkat — peraturan kelas', ja: '教室[きょうしつ]では、携帯電話[けいたいでんわ]を使[つか]わないでください。食[た]べ物[もの]を食[た]べないでください。静[しず]かに勉強[べんきょう]してください。', translation: 'Di kelas, tolong jangan memakai ponsel. Tolong jangan makan makanan. Tolong belajar dengan tenang.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Kamu ingin orang lain tidak melakukan sesuatu? Kalau ingin mereka melakukan → てください (G082).',
-        'Ambil bentuk ない dari kata kerjanya.',
-        'Tempel でください di belakang bentuk ない.',
-        'Tambahkan すみません di awal kalau meminta kepada orang yang lebih senior atau belum akrab.'
-      ],
-      borderlineTitle: 'Kasus batas: meminta jangan vs melarang',
-      borderline: 'ないでください adalah permintaan yang sopan (“tolong jangan”), sedangkan てはいけません adalah larangan keras (“dilarang”, G086). Kepada teman, pakai ないでください. Larangan resmi di papan pengumuman — misalnya di museum atau di kereta — memakai てはいけません, bukan ないでください. Pilih sesuai siapa yang bicara dan seberapa keras larangannya.'
-    },
-    comparison: {
-      heading: 'ないでください vs てはいけません — minta jangan vs dilarang.', leftLabel: '〜ないでください', rightLabel: '〜てはいけません',
-      rows: [
-        { aspect: 'Kerasnya', left: 'Permintaan sopan, masih bisa dinegosiasi', right: 'Larangan keras, aturan yang harus ditaati' },
-        { aspect: 'Siapa yang bicara', left: 'Seseorang meminta kepada orang lain', right: 'Aturan, guru, atau pengumuman resmi' },
-        { aspect: 'Contoh', left: 'ここで話[はな]さないでください。 tolong jangan bicara di sini', right: 'ここで話[はな]してはいけません。 dilarang bicara di sini' }
-      ],
-      note: 'Kalimat yang sama soal bicara — bedanya nada. ないでください: “tolong jangan ya”. てはいけません: “tidak boleh, ini aturan”.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '話[はな]してないでください。', right: '話[はな]さないでください。', reason: 'ないでください menempel ke bentuk ない, bukan ke bentuk te. 話[はな]します → 話[はな]さない → 話[はな]さないでください.' },
-        { wrong: '話[はな]さないください。', right: '話[はな]さないでください。', reason: 'で tidak boleh hilang. Pola lengkapnya bentuk ない ＋ でください.' },
-        { wrong: 'ここで写真[しゃしん]を撮[と]ってはいけません（saat meminta teman dengan sopan）。', right: 'ここで写真[しゃしん]を撮[と]らないでください。', reason: 'てはいけません adalah larangan keras. Kepada teman, permintaan sopan memakai ないでください.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        '〜ないでください = “tolong jangan”: bentuk ない ＋ でください, untuk meminta orang lain menahan diri.',
-        'Pasangan positifnya adalah 〜てください (G082): minta melakukan vs minta jangan.',
-        'Larangan keras memakai mesin lain: 〜てはいけません (G086), bukan ないでください.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Minta temanmu jangan memakai ponsel di kelas dan jangan makan di kelas.' }
+      {
+        "form": "写真[しゃしん]を",
+        "label": "Objek kata kerja · foto"
+      },
+      {
+        "form": "撮[と]らないでください",
+        "label": "Tindakan yang perlu dihindari · memotret"
+      }
+    ],
+    "caption": "Tempat · Objek · Tindakan yang perlu dihindari",
+    "example": {
+      "ja": "ここで写真[しゃしん]を撮[と]らないでください。",
+      "translation": "Tolong jangan memotret di sini."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia menaruh “tolong jangan” sebelum kata kerja dan kata kerjanya tidak berubah: “tolong jangan bicara”. Bahasa Jepang mengubah kata kerjanya dulu menjadi bentuk ない, baru menambahkan でください di belakang: “tolong jangan bicara” menjadi 話[はな]さないでください. Jangan menempelkan ない pada bentuk te — urutan pembentukannya berbeda dari dugaan pertama.',
-  meaning: 'ないでください dipakai ketika kamu ingin orang lain tidak melakukan sesuatu dan memintanya dengan sopan. Kata kerjanya harus diubah dulu ke bentuk ない: 話[はな]します menjadi 話[はな]さない, lalu ditambah でください. Perhatikan で di tengah — tanpa で, kalimatnya tidak terbentuk.\n\nPola ini adalah pasangan negatif dari てください (G082). てください meminta orang bertindak, ないでください meminta orang menahan diri. Keduanya mengarah ke lawan bicara, keduanya sopan, dan keduanya sering didahului すみません kepada orang yang lebih senior.\n\nJangan tertukar dengan larangan keras てはいけません (G086). ないでください cocok untuk permintaan antar orang — “tolong jangan berisik ya” — sedangkan てはいけません adalah aturan yang tidak bisa ditawar, seperti larangan merokok di papan pengumuman. Memilih yang salah membuat nadamu terlalu keras atau terlalu lunak.',
-  visual: { kind: 'formation', caption: 'Ubah ke bentuk ない dulu, baru tempel でください.', items: [
-    { label: 'Bentuk sopan awal', form: '話[はな]します', description: 'Berbicara sebagai kegiatan.' },
-    { label: 'Bentuk ない', form: '話[はな]さない', description: 'Tidak berbicara.' },
-    { label: 'Permintaan negatif sopan', form: '話[はな]さないでください', description: 'Tolong jangan bicara.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kamu meminta orang lain tidak melakukan sesuatu.',
-    'Pastikan yang diminta menahan diri adalah lawan bicara.',
-    'Ambil bentuk ない dari kata kerjanya.',
-    'Tempel でください dan tambahkan すみません di awal bila perlu.'
-  ], borderline: { situation: 'Temanmu berbicara keras di perpustakaan. Kamu ingin memintanya pelan-pelan, bukan melarangnya dengan aturan.', choice: 'すみません、ここで大[おお]きい声[こえ]で話[はな]さないでください。', reason: 'Ini permintaan sopan antar teman, bukan larangan resmi. てはいけません (G086) akan terdengar seperti kamu menegakkan aturan perpustakaan.' } },
-  comparison: { title: 'Meminta jangan atau meminta lakukan', leftLabel: '話[はな]さないでください。', rightLabel: '話[はな]してください。', rows: [
-    { aspect: 'Isi utama', left: 'Tolong jangan bicara.', right: 'Tolong bicara.' },
-    { aspect: 'Bentuk yang ditempel', left: 'Bentuk ない ＋ でください.', right: 'Bentuk te ＋ ください.' },
-    { aspect: 'Contoh lain', left: '入[はい]らないでください。 tolong jangan masuk', right: '入[はい]ってください。 tolong masuk' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Di perpustakaan, seseorang berbicara dengan suara keras.', ja: '図書館[としょかん]で大[おお]きい声[こえ]で話[はな]さないでください。', translation: 'Tolong jangan berbicara dengan suara keras di perpustakaan.', note: '話[はな]さないでください meminta orang menahan diri. Tempatnya ditandai で (G022).' },
-    { kind: 'dialogue', context: 'Di museum, seorang pengunjung hendak mengambil foto.', ja: 'A：すみません、ここで写真[しゃしん]を撮[と]らないでください。\nB：すみません、分[わ]かりました。', translation: 'A: Maaf, tolong jangan mengambil foto di sini.\nB: Maaf, saya mengerti.', note: 'A meminta B tidak mengambil foto; B meminta maaf dan menyetujui.' },
-    { kind: 'reading', context: 'Guru menulis peraturan kelas di papan tulis.', ja: '教室[きょうしつ]では、携帯電話[けいたいでんわ]を使[つか]わないでください。食[た]べ物[もの]を食[た]べないでください。静[しず]かに勉強[べんきょう]してください。', translation: 'Di kelas, tolong jangan memakai ponsel. Tolong jangan makan makanan. Tolong belajar dengan tenang.', note: 'Dua permintaan negatif (ないでください) dan satu permintaan positif (してください) dalam satu peraturan.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan でください pada bentuk ない",
+      "pattern": "Vない + でください",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "撮[と]る",
+          "stem": "撮[と]らない",
+          "result": "撮[と]らないでください"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "使[つか]う",
+          "stem": "使[つか]わない",
+          "result": "使[つか]わないでください"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "走[はし]る",
+          "stem": "走[はし]らない",
+          "result": "走[はし]らないでください"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "開[あ]ける",
+          "stem": "開[あ]けない",
+          "result": "開[あ]けないでください"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べない",
+          "result": "食[た]べないでください"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "しない",
+          "result": "しないでください"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[こ]ない",
+          "result": "来[こ]ないでください"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Permintaan lisan · komputer sedang dipakai",
+          "ja": "今[いま]はこのパソコンを使[つか]わないでください。",
+          "translation": "Tolong jangan gunakan komputer ini untuk saat ini."
+        },
+        {
+          "use": "Petunjuk tertulis · aturan di area pamer",
+          "ja": "ここで電話[でんわ]をしないでください。",
+          "translation": "Jangan menelepon di sini."
+        }
+      ],
+      "note": "Pada 使[つか]う, akhiran う berubah menjadi わ sebelum ない. Pada 来[く]る, bacaan kanji berubah dari く menjadi こ pada 来[こ]ない. Setelah bentuk ない tepat, langsung tambahkan でください. Jika perlu, tinjau kembali pelajaran tentang bentuk ない."
+    },
+    "examples": {
+      "heading": "Kenali tindakan yang perlu dihindari",
+      "sentence": {
+        "label": "Aturan memakai ponsel",
+        "ja": "ここで携帯電話[けいたいでんわ]を使[つか]わないでください。",
+        "translation": "Jangan gunakan ponsel di sini."
+      },
+      "dialogue": {
+        "label": "Menjaga pintu tetap tertutup",
+        "turns": [
+          {
+            "ja": "A: 今[いま]はドアを開[あ]けないでください。",
+            "translation": "Tolong jangan buka pintunya dulu."
+          },
+          {
+            "ja": "B: はい、わかりました。",
+            "translation": "Baik, aku mengerti."
+          }
+        ],
+        "note": "開[あ]けないでください meminta B untuk tidak membuka pintu. 今[いま]は menunjukkan bahwa A sedang membicarakan keadaan saat ini, sehingga “jangan buka pintunya dulu” sesuai dengan percakapannya."
+      },
+      "reading": {
+        "label": "Petunjuk bagi pengunjung di koridor",
+        "ja": "廊下[ろうか]で走[はし]らないでください。\nこの部屋[へや]に入[はい]らないでください。",
+        "translation": "Jangan berlari di koridor. Jangan masuk ke ruangan ini."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan tindakan dan batasnya",
+      "steps": [
+        "Pilih kata kerja yang tepat. Pada contoh ruang pamer, tindakannya adalah memotret.",
+        "Lihat siapa yang diajak bicara atau dituju petunjuk. Dalam percakapan tentang pintu, teman yang hendak membuka pintulah yang diminta menahan diri.",
+        "Gunakan ここで untuk menunjuk tempat dan 今[いま]は untuk menandai keadaan saat ini. Jika durasinya penting, beri keterangan tambahan.",
+        "Periksa perubahan ke bentuk ない. Setelah itu, tambahkan でください."
+      ],
+      "borderlineTitle": "Saat permintaan hanya berlaku untuk sementara",
+      "borderline": "Temanmu hendak membuka pintu ketika kegiatan di ruangan sebelah masih berlangsung. Ia sudah tahu bahwa pintu perlu tetap tertutup selama kegiatan itu.\n\nドアを開[あ]けないでください。 — Tolong jangan buka pintunya.\n\nSituasi itu sudah cukup untuk memahami bahwa permintaannya sementara. Jika batas waktunya perlu disebut, gunakan 今[いま]はドアを開[あ]けないでください。 Artinya “Tolong jangan buka pintunya dulu.” 今[いま]は memperjelas bahwa permintaannya berlaku sekarang."
+    },
+    "comparison": {
+      "heading": "Meminta orang memotret atau menahan diri",
+      "leftLabel": "Vてください",
+      "rightLabel": "Vないでください",
+      "rows": [
+        {
+          "aspect": "Konteks",
+          "left": "Panitia menunjuk tempat yang ditentukan untuk mengambil foto.",
+          "right": "Petugas mengingatkan pengunjung agar tidak memotret di ruang pamer."
+        },
+        {
+          "aspect": "Bentuk kata kerja",
+          "left": "撮[と]って + ください",
+          "right": "撮[と]らない + でください"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "ここで写真[しゃしん]を撮[と]ってください。",
+          "right": "ここで写真[しゃしん]を撮[と]らないでください。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Silakan ambil foto di sini.",
+          "right": "Tolong jangan memotret di sini."
+        }
+      ],
+      "note": "Keduanya mengarahkan tindakan orang yang dituju. 撮[と]ってください meminta orang itu memotret. 撮[と]らないでください meminta orang itu menghindari pemotretan.",
+      "mistakesHeading": "Periksa bentuk ない dan sambungannya",
+      "mistakes": [
+        {
+          "wrong": "撮[と]らないください",
+          "right": "撮[と]らないでください",
+          "reason": "撮[と]らない sudah tepat. Dalam pola ini, で menyambungkan bentuk ない dengan ください."
+        },
+        {
+          "wrong": "使[つか]あないでください",
+          "right": "使[つか]わないでください",
+          "reason": "Sambungan でください sudah tepat. Bentuk ない dari 使[つか]う memakai わ, sehingga hasilnya 使[つか]わない."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya sebelum memilih jawaban. Periksa tindakan yang perlu dihindari, orang yang dituju, dan batas tempat atau waktunya."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Vないでください meminta seseorang menghindari tindakan. Pola ini bisa dipakai dalam percakapan dan petunjuk tertulis.",
+        "Pertahankan bentuk ない secara utuh, lalu tambahkan でください.",
+        "Baca batas tempat atau waktu dari keterangan seperti ここで dan 今[いま]は, serta dari situasinya.\n\nPetugas mengingatkan pengunjung yang berdiri di koridor agar tidak menelepon di sana.\n廊下[ろうか]で電話[でんわ]をしないでください。 — Jangan menelepon di koridor."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat. Pertama, buat petunjuk bagi pengunjung agar tidak makan di area ini. Kedua, minta temanmu agar tidak menelepon untuk saat ini."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "ここで menetapkan batas tempat permintaan itu. Partikel で menandai tempat kegiatan memotret. 写真[しゃしん]を adalah objek kata kerja, dan 撮[と]らないでください meminta agar tindakan memotret dihindari.",
+        "conclusion": "Petugas berbicara kepada pengunjung yang mengangkat kamera. Dalam situasi ini, kamulah yang diminta untuk tidak memotret.",
+        "note": {
+          "heading": "Permintaan berlaku di tempat yang disebut",
+          "body": "ここ berarti “di sini”. 写真[しゃしん] berarti “foto”, dan 写真[しゃしん]を撮[と]る berarti “mengambil foto” atau “memotret”.\n\nPetugas meminta pengunjung untuk menahan diri. Untuk tahu apakah foto sudah diambil, kamu perlu melihat apa yang terjadi sebelum petugas bicara."
+        }
+      },
+      "formation": {
+        "intro": "Mulai dari bentuk ない yang sudah kamu pelajari. Pertahankan ない secara utuh, lalu tambahkan でください.\n\n使[つか]う berarti “menggunakan”, 走[はし]る “berlari”, 開[あ]ける “membuka”, 食[た]べる “makan”, する “melakukan”, dan 来[く]る “datang”.\n\n今[いま]は berarti “untuk saat ini” dalam contoh ini, このパソコン “komputer ini”, 電話[でんわ] “telepon”, dan 電話[でんわ]をする “menelepon”.",
+        "worked": [
+          {
+            "form": "撮[と]る",
+            "label": "Bentuk kamus untuk memotret"
+          },
+          {
+            "form": "撮[と]らない",
+            "label": "Bentuk ない"
+          },
+          {
+            "form": "撮[と]らないでください",
+            "label": "Permintaan untuk menghindari tindakan"
+          },
+          {
+            "form": "ここで写真[しゃしん]を撮[と]らないでください。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Tolong jangan memotret di sini.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk ない · Bentuk + でください",
+        "rows": [
+          {
+            "verb": "撮[と]る",
+            "stem": "撮[と]らない",
+            "result": "撮[と]らないでください"
+          },
+          {
+            "verb": "使[つか]う",
+            "stem": "使[つか]わない",
+            "result": "使[つか]わないでください"
+          },
+          {
+            "verb": "走[はし]る",
+            "stem": "走[はし]らない",
+            "result": "走[はし]らないでください"
+          },
+          {
+            "verb": "開[あ]ける",
+            "stem": "開[あ]けない",
+            "result": "開[あ]けないでください"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べない",
+            "result": "食[た]べないでください"
+          },
+          {
+            "verb": "する",
+            "stem": "しない",
+            "result": "しないでください"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[こ]ない",
+            "result": "来[こ]ないでください"
+          }
+        ],
+        "variantsHeading": "Permintaan lisan dan petunjuk tertulis",
+        "noteHeading": "Pertahankan bentuk ない yang lengkap"
+      },
+      "examples": {
+        "intro": "Cari kata kerja yang menunjukkan tindakan untuk dihindari. Perhatikan juga siapa yang dituju dan di mana atau kapan permintaan itu berlaku.",
+        "sentenceNote": "Petugas meminta peserta untuk tidak menggunakan ponsel. Kata ここで mengaitkan instruksi itu dengan ruangan tempat mereka berada.",
+        "readingNote": "廊下[ろうか]で menyebut tempat pengunjung diminta untuk tidak berlari. この部屋[へや]に menunjuk ruangan yang tidak boleh mereka masuki. Kedua petunjuk ditujukan kepada pengunjung yang membaca papan.",
+        "sentenceContext": "Sebelum kegiatan dimulai, petugas menyampaikan aturan di dalam ruangan kepada peserta. 携帯電話[けいたいでんわ] berarti “ponsel”.",
+        "dialogueContext": "B hendak membuka pintu menuju ruangan sebelah. Kegiatan di sana masih berlangsung, jadi A meminta B menahan diri. ドア berarti “pintu”, dan はい、わかりました adalah respons yang berarti “Baik, aku mengerti.”",
+        "readingContext": "Sebuah papan di koridor meminta pengunjung menjaga ketertiban dan menjauhi ruang khusus petugas yang ada di sisi koridor. 廊下[ろうか] berarti “koridor”, この部屋[へや] “ruangan ini”, dan 入[はい]る “masuk”."
+      },
+      "usage": {
+        "intro": "Sebut tindakan yang perlu dihindari dengan jelas. Jika permintaan berlaku di satu tempat atau hanya untuk sementara, sertakan petunjuk yang membantu lawan bicara memahami batasnya.",
+        "titles": [
+          "Tindakan apa yang perlu dihindari?",
+          "Siapa yang perlu menahan diri?",
+          "Di mana atau kapan permintaan berlaku?",
+          "Sudah tepatkah bentuk permintaannya?"
+        ],
+        "examplesHeading": "Permintaan sementara dan petunjuk pengunjung",
+        "examples": [
+          {
+            "label": "Permintaan sementara kepada teman — Kamu dan temanmu sedang bersiap melakukan rekaman. Kamu meminta dia untuk tidak memakai ponselnya dulu.",
+            "ja": "今[いま]は携帯電話[けいたいでんわ]を使[つか]わないでください。",
+            "translation": "Tolong jangan gunakan ponsel untuk saat ini."
+          },
+          {
+            "label": "Aturan untuk pengunjung — Papan di samping lukisan ditujukan kepada pengunjung. 絵[え] berarti “lukisan” di sini, dan 触[さわ]る berarti “menyentuh”.",
+            "ja": "この絵[え]に触[さわ]らないでください。",
+            "translation": "Jangan sentuh lukisan ini."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan kamu membawa kamera. Di lokasi kegiatan, panitia ingin kamu mengambil foto di tempat tertentu. Di ruang pamer, petugas ingin kamu menahan diri di tempat yang ditunjuk.",
+        "closing": "Untuk menangkap arah permintaannya, baca bentuk kata kerja sebelum ください."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G083-Q4",
+            "heading": "Arahan di ruang pamer"
+          },
+          {
+            "questionId": "G083-Q5",
+            "heading": "Pesan untuk peserta"
+          },
+          {
+            "questionId": "G083-Q6",
+            "heading": "Menyunting catatan"
+          },
+          {
+            "questionId": "G083-Q7",
+            "heading": "Saat merapikan ruangan"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "ここで",
+            "translation": "di sini"
+          },
+          {
+            "ja": "食[た]べる",
+            "translation": "makan"
+          },
+          {
+            "ja": "今[いま]は",
+            "translation": "untuk saat ini"
+          },
+          {
+            "ja": "電話[でんわ]をする",
+            "translation": "menelepon"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama meminta pengunjung untuk tidak makan. Kalimat kedua meminta teman untuk tidak menelepon.",
+          "Kalimat pertama mencantumkan batas tempat dengan ここで. Kalimat kedua mencantumkan batas waktu dengan 今[いま]は.",
+          "Bentuk ない kedua kata kerja utuh dan langsung diikuti でください."
+        ],
+        "writingHint": "Untuk petunjuk pertama, sebutkan tempatnya. Untuk permintaan kedua, tunjukkan bahwa batasnya adalah waktu sekarang."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “jangan” muncul sebelum tindakan yang perlu dihindari. Dalam pola Jepang ini, kata kerja berbentuk ない diikuti でください. Pada percakapan, “tolong jangan” bisa menyampaikan permintaan sopan. Pada papan petunjuk, “jangan” sering terdengar lebih alami.",
+  "meaning": "Kamu mengangkat kamera di ruang pamer. Petugas mengingatkanmu untuk menyimpan kamera karena pengunjung diminta menghindari pemotretan di ruangan itu.\n\nここで写真[しゃしん]を撮[と]らないでください。 — Tolong jangan memotret di sini.\n\nここ berarti “di sini”. 写真[しゃしん] berarti “foto”, dan 写真[しゃしん]を撮[と]る berarti “mengambil foto” atau “memotret”.\n\nここで menetapkan batas tempat permintaan itu. Partikel で menandai tempat kegiatan memotret. 写真[しゃしん]を adalah objek kata kerja, dan 撮[と]らないでください meminta agar tindakan memotret dihindari.\n\nPetugas berbicara kepada pengunjung yang mengangkat kamera. Dalam situasi ini, kamulah yang diminta untuk tidak memotret.\n\nPetugas meminta pengunjung untuk menahan diri. Untuk tahu apakah foto sudah diambil, kamu perlu melihat apa yang terjadi sebelum petugas bicara.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan でください pada bentuk ない",
+    "items": [
+      {
+        "label": "Bentuk kamus untuk memotret",
+        "form": "撮[と]る",
+        "description": "Mulai dari kata kerja “memotret”."
+      },
+      {
+        "label": "Bentuk ない",
+        "form": "撮[と]らない",
+        "description": "Gunakan bentuk ない dari 撮[と]る."
+      },
+      {
+        "label": "Permintaan untuk menghindari tindakan",
+        "form": "撮[と]らないでください",
+        "description": "Tambahkan でください tepat setelah 撮[と]らない."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "ここで写真[しゃしん]を撮[と]らないでください。",
+        "description": "Letakkan ここで dan 写真[しゃしん]を di depan untuk memperjelas tempat dan tindakan yang dimaksud."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tindakan apa yang perlu dihindari? Pilih kata kerja yang tepat. Pada contoh ruang pamer, tindakannya adalah memotret.",
+      "Siapa yang perlu menahan diri? Lihat siapa yang diajak bicara atau dituju petunjuk. Dalam percakapan tentang pintu, teman yang hendak membuka pintulah yang diminta menahan diri.",
+      "Di mana atau kapan permintaan berlaku? Gunakan ここで untuk menunjuk tempat dan 今[いま]は untuk menandai keadaan saat ini. Jika durasinya penting, beri keterangan tambahan.",
+      "Sudah tepatkah bentuk permintaannya? Periksa perubahan ke bentuk ない. Setelah itu, tambahkan でください."
+    ],
+    "borderline": {
+      "situation": "Temanmu hendak membuka pintu ketika kegiatan di ruangan sebelah masih berlangsung. Ia sudah tahu bahwa pintu perlu tetap tertutup selama kegiatan itu.",
+      "choice": "ドアを開[あ]けないでください。",
+      "reason": "Situasi itu sudah cukup untuk memahami bahwa permintaannya sementara. Jika batas waktunya perlu disebut, gunakan 今[いま]はドアを開[あ]けないでください。 Artinya “Tolong jangan buka pintunya dulu.” 今[いま]は memperjelas bahwa permintaannya berlaku sekarang."
+    }
+  },
+  "comparison": {
+    "title": "Meminta orang memotret atau menahan diri",
+    "leftLabel": "Vてください",
+    "rightLabel": "Vないでください",
+    "rows": [
+      {
+        "aspect": "Konteks",
+        "left": "Panitia menunjuk tempat yang ditentukan untuk mengambil foto.",
+        "right": "Petugas mengingatkan pengunjung agar tidak memotret di ruang pamer."
+      },
+      {
+        "aspect": "Bentuk kata kerja",
+        "left": "撮[と]って + ください",
+        "right": "撮[と]らない + でください"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "ここで写真[しゃしん]を撮[と]ってください。",
+        "right": "ここで写真[しゃしん]を撮[と]らないでください。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Silakan ambil foto di sini.",
+        "right": "Tolong jangan memotret di sini."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Sebelum kegiatan dimulai, petugas menyampaikan aturan di dalam ruangan kepada peserta. 携帯電話[けいたいでんわ] berarti “ponsel”.",
+      "ja": "ここで携帯電話[けいたいでんわ]を使[つか]わないでください。",
+      "translation": "Jangan gunakan ponsel di sini.",
+      "note": "Petugas meminta peserta untuk tidak menggunakan ponsel. Kata ここで mengaitkan instruksi itu dengan ruangan tempat mereka berada."
+    },
+    {
+      "kind": "dialogue",
+      "context": "B hendak membuka pintu menuju ruangan sebelah. Kegiatan di sana masih berlangsung, jadi A meminta B menahan diri. ドア berarti “pintu”, dan はい、わかりました adalah respons yang berarti “Baik, aku mengerti.”",
+      "ja": "A: 今[いま]はドアを開[あ]けないでください。\nB: はい、わかりました。",
+      "translation": "A: Tolong jangan buka pintunya dulu.\nB: Baik, aku mengerti.",
+      "note": "開[あ]けないでください meminta B untuk tidak membuka pintu. 今[いま]は menunjukkan bahwa A sedang membicarakan keadaan saat ini, sehingga “jangan buka pintunya dulu” sesuai dengan percakapannya."
+    },
+    {
+      "kind": "reading",
+      "context": "Sebuah papan di koridor meminta pengunjung menjaga ketertiban dan menjauhi ruang khusus petugas yang ada di sisi koridor. 廊下[ろうか] berarti “koridor”, この部屋[へや] “ruangan ini”, dan 入[はい]る “masuk”.",
+      "ja": "廊下[ろうか]で走[はし]らないでください。\nこの部屋[へや]に入[はい]らないでください。",
+      "translation": "Jangan berlari di koridor. Jangan masuk ke ruangan ini.",
+      "note": "廊下[ろうか]で menyebut tempat pengunjung diminta untuk tidak berlari. この部屋[へや]に menunjuk ruangan yang tidak boleh mereka masuki. Kedua petunjuk ditujukan kepada pengunjung yang membaca papan."
+    }
   ],
-  production: { prompt: 'Minta temanmu jangan memakai ponsel di kelas dan jangan makan di kelas.', given: ['携帯電話[けいたいでんわ] — ponsel', '使[つか]います — memakai', '食[た]べます — makan'], rubric: ['Kedua permintaan memakai bentuk ない ＋ でください.', 'Bentuk ない dari 使[つか]います dan 食[た]べます benar.', 'Tempatnya (kelas) disebut dengan benar.'], sample: '教室[きょうしつ]で携帯電話[けいたいでんわ]を使[つか]わないでください。食[た]べ物[もの]を食[た]べないでください。', translation: 'Tolong jangan memakai ponsel di kelas. Tolong jangan makan makanan.', note: 'Nilai apakah kedua kalimatmu meminta teman menahan diri, bukan melarang dengan aturan keras.' },
-  questions: [
-    { prompt: 'Di perpustakaan, temanmu berbicara keras. Pilih kalimat yang memintanya berhenti berbicara keras dengan sopan.', stem: '', options: ['図書館[としょかん]で話[はな]してください。', '図書館[としょかん]で話[はな]さないでください。', '図書館[としょかん]で話[はな]してはいけません。', '図書館[としょかん]で話[はな]してもいいですか。'], answer: 1, feedback: ['Bentuk ini meminta teman berbicara — kebalikan dari yang kamu mau.', 'Tepat. 話[はな]さないでください meminta teman jangan berbicara.', 'Bentuk ini larangan keras seperti aturan — terlalu keras untuk permintaan antar teman.', 'Bentuk ini meminta izin agar kamu yang berbicara.'] },
-    { prompt: 'Apa yang diminta oleh kalimat berikut?', stem: 'ここで写真[しゃしん]を撮[と]らないでください。', options: ['Pendengar diminta mengambil foto di sini.', 'Pendengar diminta jangan mengambil foto di sini.', 'Pendengar dilarang keras mengambil foto di mana pun.', 'Pembicara meminta izin mengambil foto di sini.'], answer: 1, feedback: ['Kalimat ini meminta kebalikannya: jangan mengambil foto.', 'Tepat. 撮[と]らないでください meminta pendengar menahan diri.', 'Larangan keras memakai 〜てはいけません (G086); kalimat ini permintaan sopan.', 'Meminta izin memakai 〜てもいいですか (G085).'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '話[はな]してないでください。', options: ['話[はな]さないでください。', '話[はな]さないください。', '話[はな]してください。', '話[はな]してはいけません。'], answer: 0, feedback: ['Tepat. Polanya bentuk ない ＋ でください: 話[はな]さないでください.', 'で tidak boleh hilang dari pola ini.', 'Bentuk ini meminta bicara — maknanya berlawanan.', 'Bentuk ini larangan keras, bukan permintaan sopan “tolong jangan”.'] },
-    { prompt: 'Lihat situasi: Di dalam kereta, ada tanda “tolong jangan menelepon”. Seorang penumpang hendak menelepon. Pilih kalimat yang sesuai untuk memintanya berhenti dengan sopan.', stem: '', options: ['電話[でんわ]をかけてください。', '電話[でんわ]をかけないでください。', '電話[でんわ]をかけてもいいですか。', '電話[でんわ]をかけなくてもいいです。'], answer: 1, feedback: ['Bentuk ini meminta menelepon — kebalikan dari yang dibutuhkan.', 'Tepat. かけないでください meminta jangan menelepon.', 'Bentuk ini meminta izin menelepon untuk diri sendiri.', 'Bentuk ini menyatakan tidak wajib menelepon — bukan permintaan kepada orang lain.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat. Pertama, buat petunjuk bagi pengunjung agar tidak makan di area ini. Kedua, minta temanmu agar tidak menelepon untuk saat ini.",
+    "given": [
+      "ここで — di sini",
+      "食[た]べる — makan",
+      "今[いま]は — untuk saat ini",
+      "電話[でんわ]をする — menelepon"
+    ],
+    "rubric": [
+      "Kalimat pertama meminta pengunjung untuk tidak makan. Kalimat kedua meminta teman untuk tidak menelepon.",
+      "Kalimat pertama mencantumkan batas tempat dengan ここで. Kalimat kedua mencantumkan batas waktu dengan 今[いま]は.",
+      "Bentuk ない kedua kata kerja utuh dan langsung diikuti でください."
+    ],
+    "sample": "ここで食[た]べないでください。\n今[いま]は電話[でんわ]をしないでください。",
+    "translation": "Jangan makan di sini.\nTolong jangan menelepon untuk saat ini.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Seorang pengunjung hendak menggunakan lampu kilat saat memotret. Petugas hanya meminta agar lampu kilatnya tidak dipakai. フラッシュ berarti “lampu kilat”. Ucapan mana yang sesuai?",
+      "stem": "",
+      "options": [
+        "フラッシュを使[つか]ってください。",
+        "写真[しゃしん]を撮[と]らないでください。",
+        "フラッシュを使[つか]わないでください。",
+        "フラッシュを使[つか]わないください。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "使[つか]ってください gramatikal untuk meminta pengunjung menggunakan lampu kilat. Petugas ingin lampu kilatnya tidak dipakai.",
+        "撮[と]らないでください gramatikal untuk meminta pengunjung agar tidak memotret. Permintaan petugas di sini khusus tentang penggunaan lampu kilat.",
+        "使[つか]わないでください meminta pengunjung menghindari penggunaan lampu kilat. Tindakan dan bendanya sesuai dengan situasi.",
+        "使[つか]わない sudah berbentuk ない dengan benar. Perlu で sebelum ください agar permintaannya terbentuk."
+      ]
+    },
+    {
+      "prompt": "Petugas sedang memberi arahan sebelum kegiatan dimulai. Batas apa yang dinyatakan dalam ucapan berikut?",
+      "stem": "今[いま]はここに来[こ]ないでください。",
+      "options": [
+        "Untuk saat ini, peserta diminta untuk tidak datang ke sini.",
+        "Selama seluruh acara, peserta diminta untuk tidak datang ke sini.",
+        "Untuk saat ini, peserta diminta untuk tidak berlari di sini.",
+        "Peserta diminta untuk segera datang ke sini."
+      ],
+      "answer": 0,
+      "feedback": [
+        "今[いま]は menandai waktu sekarang. ここに menunjukkan tujuan dan 来[こ]ないでください meminta peserta untuk tidak datang ke sana saat ini.",
+        "Tujuan dan tindakannya sesuai. 今[いま]は menyatakan keadaan saat ini. Untuk mengetahui apakah permintaan berlaku sepanjang acara, peserta memerlukan informasi tambahan.",
+        "Waktu saat ini sudah tepat, tetapi 来[こ]ない berasal dari 来[く]る, yang berarti “datang”.",
+        "来[こ]ないでください meminta peserta untuk tidak datang. Permintaannya berlaku untuk saat ini, sebagaimana ditunjukkan oleh 今[いま]は."
+      ]
+    },
+    {
+      "prompt": "Petugas sedang menyunting petunjuk agar pengunjung tidak masuk ke ruangan ini. Pilih pengganti untuk bagian yang keliru.",
+      "stem": "この部屋[へや]に入[はい]らないください。",
+      "options": [
+        "入[はい]ってください",
+        "入[はい]らないください",
+        "入[はい]るでください",
+        "入[はい]らないでください"
+      ],
+      "answer": 3,
+      "feedback": [
+        "入[はい]ってください gramatikal untuk mempersilakan pengunjung masuk. Petunjuk ini meminta pengunjung menghindari tindakan masuk.",
+        "入[はい]らない sudah tepat sebagai bentuk ない. Tambahkan で sebelum ください.",
+        "入[はい]る masih bentuk kamus. Ubah menjadi 入[はい]らない sebelum menambahkan でください.",
+        "入[はい]らない diikuti でください. Bentuk ini sesuai untuk meminta pengunjung agar tidak masuk."
+      ]
+    },
+    {
+      "prompt": "Temanmu hendak memindahkan kursi, padahal kursi itu masih dipakai. Kamu memintanya agar kursi itu dibiarkan di tempatnya. いす berarti “kursi”, dan 動[うご]かさない adalah bentuk ない dari 動[うご]かす (“memindahkan”). Lengkapi ucapannya.",
+      "stem": "このいすを（　）。",
+      "options": [
+        "動[うご]かしてください",
+        "動[うご]かさないでください",
+        "動[うご]かさでください",
+        "動[うご]かすください"
+      ],
+      "answer": 1,
+      "feedback": [
+        "動[うご]かしてください gramatikal untuk meminta teman memindahkan kursi. Dalam situasi ini, kursinya perlu tetap di tempat.",
+        "動[うご]かさない tetap utuh dan diikuti でください. Hasilnya meminta teman agar tidak memindahkan kursi.",
+        "動[うご]かさ belum menjadi bentuk ない yang utuh. Pertahankan ない sebelum menambahkan でください.",
+        "動[うご]かす masih bentuk kamus. Untuk permintaan ini, gunakan 動[うご]かさない lalu tambahkan でください."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '話[はな]します', to: '話[はな]さない → 話[はな]さないでください。', note: 'Ubah ke bentuk ない, lalu tempel でください.' }], rows: [
-    { base: '入[はい]ります', formed: '入[はい]らないでください。', note: 'Bentuk ない-nya 入[はい]らない.' },
-    { base: '食[た]べます', formed: '食[た]べないでください。', note: 'Bentuk ない-nya 食[た]べない.' },
-    { base: 'します', formed: 'しないでください。', note: 'Bentuk ない-nya しない.' },
-    { base: '来[き]ます', formed: '来[こ]ないでください。', note: 'Bentuk ない-nya 来[こ]ない.' }
-  ], note: 'Selalu mulai dari bentuk ない; jangan menempelkan でください pada bentuk te.' },
-  mistakes: [{ wrong: '話[はな]してないでください。', right: '話[はな]さないでください。', reason: 'ないでください menempel ke bentuk ない. 話[はな]します harus diubah dulu menjadi 話[はな]さない.' }]
+  "formation": {
+    "steps": [
+      {
+        "from": "撮[と]る",
+        "to": "撮[と]らない",
+        "note": "Gunakan bentuk ない dari 撮[と]る."
+      },
+      {
+        "from": "撮[と]らない",
+        "to": "撮[と]らないでください",
+        "note": "Tambahkan でください tepat setelah 撮[と]らない."
+      },
+      {
+        "from": "撮[と]らないでください",
+        "to": "ここで写真[しゃしん]を撮[と]らないでください。",
+        "note": "Letakkan ここで dan 写真[しゃしん]を di depan untuk memperjelas tempat dan tindakan yang dimaksud."
+      }
+    ],
+    "rows": [
+      {
+        "base": "撮[と]らない",
+        "formed": "撮[と]らないでください",
+        "note": "Tambahkan でください setelah 撮[と]らない."
+      },
+      {
+        "base": "使[つか]わない",
+        "formed": "使[つか]わないでください",
+        "note": "Tambahkan でください setelah 使[つか]わない."
+      },
+      {
+        "base": "走[はし]らない",
+        "formed": "走[はし]らないでください",
+        "note": "Tambahkan でください setelah 走[はし]らない."
+      },
+      {
+        "base": "開[あ]けない",
+        "formed": "開[あ]けないでください",
+        "note": "Tambahkan でください setelah 開[あ]けない."
+      },
+      {
+        "base": "食[た]べない",
+        "formed": "食[た]べないでください",
+        "note": "Tambahkan でください setelah 食[た]べない."
+      },
+      {
+        "base": "しない",
+        "formed": "しないでください",
+        "note": "Tambahkan でください setelah しない."
+      },
+      {
+        "base": "来[こ]ない",
+        "formed": "来[こ]ないでください",
+        "note": "Tambahkan でください setelah 来[こ]ない."
+      }
+    ],
+    "note": "Pada 使[つか]う, akhiran う berubah menjadi わ sebelum ない. Pada 来[く]る, bacaan kanji berubah dari く menjadi こ pada 来[こ]ない. Setelah bentuk ない tepat, langsung tambahkan でください. Jika perlu, tinjau kembali pelajaran tentang bentuk ない."
+  },
+  "mistakes": [
+    {
+      "wrong": "撮[と]らないください",
+      "right": "撮[と]らないでください",
+      "reason": "撮[と]らない sudah tepat. Dalam pola ini, で menyambungkan bentuk ない dengan ください."
+    },
+    {
+      "wrong": "使[つか]あないでください",
+      "right": "使[つか]わないでください",
+      "reason": "Sambungan でください sudah tepat. Bentuk ない dari 使[つか]う memakai わ, sehingga hasilnya 使[つか]わない."
+    }
+  ]
 };

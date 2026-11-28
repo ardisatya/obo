@@ -1,121 +1,556 @@
 export default {
-  id: 'G079',
-  title: 'Ketika...: 〜とき (klausa kata kerja)',
-  heading: '〜とき — “ketika...”.',
-  definition: 'Bahasa Indonesia menaruh “ketika” di depan kegiatan: “Ketika pergi ke Jepang, saya membeli tas.” Bahasa Jepang menempelkan とき langsung pada kata kerja: 行[い]くとき. Bentuk kata kerjanya menentukan waktu: Vるとき untuk yang belum terjadi, Vたとき untuk yang sudah terjadi.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'Vる + とき', label: 'BELUM TERJADI', note: '行[い]くとき — ketika (akan) pergi' },
-      { form: 'Vた + とき', label: 'SUDAH TERJADI', note: '行[い]ったとき — ketika (sudah) pergi' },
-      { form: 'Vない + とき', label: 'NEGATIF', note: '行[い]かないとき — ketika tidak pergi' }
-    ],
-    caption: '日本[にほん]へ行[い]くとき、かばんを買[か]います — “Ketika pergi ke Jepang, saya membeli tas.”',
-    example: { ja: 'ご飯[はん]を食[た]べるとき、手[て]を洗[あら]います。', translation: 'Ketika makan, saya mencuci tangan.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Kata kerja plain + とき, lalu kalimat utama.', pattern: 'Vる / Vない / Vた ＋ とき、Vます',
-      groups: [
-        { group: 'Vる (non-lampau)', verb: '行[い]きます', stem: '行[い]く', result: '行[い]くとき' },
-        { group: 'Vた (lampau)', verb: '行[い]きます', stem: '行[い]った', result: '行[い]ったとき' },
-        { group: 'Vない (negatif)', verb: '行[い]きます', stem: '行[い]かない', result: '行[い]かないとき' }
-      ],
-      variants: [
-        { use: 'Kebiasaan', ja: 'ご飯[はん]を食[た]べるとき、手[て]を洗[あら]います。', translation: 'Ketika makan, saya mencuci tangan.' },
-        { use: 'Pengalaman lampau', ja: '日本[にほん]に来[き]たとき、日本語[にほんご]がわかりませんでした。', translation: 'Ketika datang ke Jepang, saya tidak mengerti bahasa Jepang.' },
-        { use: 'Masa kecil', ja: '子[こ]どものとき、よく公園[こうえん]で遊[あそ]びました。', translation: 'Waktu kecil, saya sering bermain di taman.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai bentuk ます sebelum とき (× 行[い]きますとき). Kata benda memakai のとき (子[こ]どものとき), bukan とき langsung — itu varian kata benda dari pola yang sama.'
-    },
-    examples: {
-      heading: 'Tiga situasi “ketika”.',
-      sentence: { label: '1 · Kalimat tunggal — kebiasaan', ja: 'ご飯[はん]を食[た]べるとき、手[て]を洗[あら]います。', translation: 'Ketika makan, saya mencuci tangan.' },
-      dialogue: {
-        label: '2 · Dialog — menanyakan waktu',
-        turns: [
-          { ja: 'A：日本[にほん]へ行[い]くとき、何[なに]を買[か]いますか。', translation: 'Ketika pergi ke Jepang, kamu membeli apa?' },
-          { ja: 'B：かばんを買[か]います。', translation: 'Saya membeli tas.' }
-        ],
-        note: 'Pertanyaan memakai Vるとき karena keberangkatannya belum terjadi.'
+  "summary": [
+    "Mengatakan “ketika” dengan klausa kata kerja dan とき.",
+    "Gunakan bentuk kamus atau bentuk た sebelum とき. Pilih berdasarkan tahap kegiatan yang menjadi patokan waktunya.",
+    "とき menandai situasi atau waktu umum; 前に khusus menyatakan sebelum."
+  ],
+  "id": "G079",
+  "title": "Menyebut kapan kejadian berlangsung V bentuk biasa + とき",
+  "heading": "Kapan pesan itu dikirim?",
+  "definition": "Kemarin kamu hendak keluar rumah untuk bertemu teman. Kamu masih di dalam, tepat di depan pintu, ketika mengirim pesan kepadanya.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "家[いえ]を出[で]るとき",
+        "label": "Bagian waktu · saat hendak keluar rumah"
       },
-      reading: { label: '3 · Bacaan singkat — dulu dan sekarang', ja: '子[こ]どものとき、よく公園[こうえん]で遊[あそ]びました。日本[にほん]に来[き]たとき、日本語[にほんご]がわかりませんでした。', translation: 'Waktu kecil, saya sering bermain di taman. Ketika datang ke Jepang, saya tidak mengerti bahasa Jepang.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan kegiatan dalam klausa “ketika” dan kegiatan utama.',
-        'Tentukan waktunya: belum terjadi → Vる; sudah terjadi → Vた; negatif → Vない.',
-        'Ubah kata kerja klausa ke bentuk plain itu, lalu tempelkan とき.',
-        'Tulis kalimat utama — boleh ます atau ました, sesuai waktunya.'
-      ],
-      borderlineTitle: 'Kasus batas: 行[い]くとき vs 行[い]ったとき',
-      borderline: 'Kalimat 日本[にほん]へ行[い]くとき、かばんを買[か]います berarti membeli tas sebelum berangkat — keberangkatan belum terjadi. Kalimat 日本[にほん]へ行[い]ったとき、かばんを買[か]いました berarti membeli tas sesudah tiba — keberangkatan sudah terjadi. Satu huruf た membalik urutannya: Vるとき = sebelum/saat akan, Vたとき = sesudah/saat sudah.'
-    },
-    comparison: {
-      heading: 'Vるとき vs Vたとき — belum vs sudah.', leftLabel: 'Vるとき', rightLabel: 'Vたとき',
-      rows: [
-        { aspect: 'Waktu klausa', left: 'Belum terjadi / kebiasaan', right: 'Sudah terjadi' },
-        { aspect: 'Hubungan dengan kalimat utama', left: 'Kegiatan utama terjadi sebelum atau saat klausa', right: 'Kegiatan utama terjadi sesudah klausa' },
-        { aspect: 'Contoh', left: '日本[にほん]へ行[い]くとき、かばんを買[か]います。', right: '日本[にほん]へ行[い]ったとき、かばんを買[か]いました。' }
-      ],
-      note: 'Perhatikan contohnya: kalimat pertama membeli sebelum berangkat, kalimat kedua membeli sesudah tiba.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '日本[にほん]へ行[い]きますとき、かばんを買[か]います。', right: '日本[にほん]へ行[い]くとき、かばんを買[か]います。', reason: 'Sebelum とき hanya boleh bentuk plain, bukan bentuk ます.' },
-        { wrong: '日本[にほん]へ行[い]くとき、かばんを買[か]いました。（maksud: membeli sesudah tiba）', right: '日本[にほん]へ行[い]ったとき、かばんを買[か]いました。', reason: 'Kalau keberangkatannya sudah terjadi, klausa memakai Vた, bukan Vる.' },
-        { wrong: '子[こ]どもとき、公園[こうえん]で遊[あそ]びました。', right: '子[こ]どものとき、公園[こうえん]で遊[あそ]びました。', reason: 'Kata benda sebelum とき memakai の: 子[こ]どものとき.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        '〜とき = ketika: kata kerja plain + とき.',
-        'Vるとき = belum terjadi; Vたとき = sudah terjadi; Vないとき = negatif.',
-        'Jangan pakai ます sebelum とき; kata benda memakai のとき.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan: ketika makan, kamu mencuci tangan; waktu kecil, kamu sering bermain di taman.' }
+      {
+        "form": "友達[ともだち]にメッセージを送[おく]りました",
+        "label": "Kejadian utama · mengirim pesan kepada teman"
+      }
+    ],
+    "caption": "Bagian waktu · Kejadian utama",
+    "example": {
+      "ja": "家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。",
+      "translation": "Saat hendak keluar rumah, aku mengirim pesan kepada temanku."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai satu kata “ketika” untuk semua waktu: “ketika pergi” dan “ketika sudah pergi” sama-sama “ketika”. Bahasa Jepang membedakannya lewat bentuk kata kerja: 行[い]くとき (belum pergi) vs 行[い]ったとき (sudah pergi). Bentuknya — bukan kata “ketika”-nya — yang membawa informasi waktu.',
-  meaning: '〜とき menempelkan klausa waktu pada kalimat utama. Polanya: kata kerja bentuk plain, lalu とき, lalu kalimat utama — ご飯[はん]を食[た]べるとき、手[て]を洗[あら]います. Kata kerja sebelum とき tidak boleh bentuk ます; ia wajib bentuk plain (G068, G069, G073).\n\nKunci pola ini adalah memilih bentuk plain yang tepat. Vる dipakai untuk kegiatan yang belum terjadi atau kebiasaan: 行[い]くとき (ketika akan pergi). Vた dipakai untuk kegiatan yang sudah terjadi: 行[い]ったとき (ketika sudah pergi). Vない dipakai untuk kegiatan yang tidak terjadi: 行[い]かないとき (ketika tidak pergi). Memilih bentuk yang salah tidak membuat kalimat “tidak gramatikal” — ia membuat ceritanya berbalik.\n\nVarian kata benda mengikuti aturan yang sama dengan の: 子[こ]どものとき (waktu kecil), 休[やす]みのとき (waktu libur). Pola ini berbeda dengan Vる前[まえ]に (G071) yang selalu menandai “sebelum”: とき menandai “pada waktu itu”, dan waktu pastinya dibaca dari bentuk kata kerjanya.',
-  visual: { kind: 'formation', caption: 'Bentuk plain + とき: bentuknya yang menentukan sudah atau belum.', items: [
-    { label: 'Belum terjadi', form: '行[い]くとき', description: 'Ketika (akan) pergi.' },
-    { label: 'Sudah terjadi', form: '行[い]ったとき', description: 'Ketika (sudah) pergi.' },
-    { label: 'Kalimat utama', form: 'かばんを買[か]います', description: 'Membeli tas — sebelum atau sesudah, tergantung bentuknya.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan kegiatan dalam klausa “ketika” dan kegiatan utama.',
-    'Tentukan waktunya: belum terjadi, sudah terjadi, atau negatif.',
-    'Ubah kata kerja klausa ke bentuk plain yang sesuai.',
-    'Tempelkan とき, lalu tulis kalimat utama.'
-  ], borderline: { situation: 'Kamu bercerita bahwa kamu membeli tas sesudah tiba di Jepang. Kamu menulis klausa dengan bentuk non-lampau.', choice: '日本[にほん]へ行[い]ったとき、かばんを買[か]いました。', reason: 'Keberangkatan sudah terjadi, jadi klausa memakai Vた. 行[い]くとき justru berarti membeli sebelum berangkat.' } },
-  comparison: { title: 'Ketika akan atau ketika sudah', leftLabel: '日本[にほん]へ行[い]くとき、かばんを買[か]います。', rightLabel: '日本[にほん]へ行[い]ったとき、かばんを買[か]いました。', rows: [
-    { aspect: 'Waktu keberangkatan', left: 'Belum terjadi.', right: 'Sudah terjadi.' },
-    { aspect: 'Waktu membeli tas', left: 'Sebelum berangkat.', right: 'Sesudah tiba.' },
-    { aspect: 'Bentuk klausa', left: 'Vる: 行[い]く.', right: 'Vた: 行[い]った.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan kebiasaanmu ketika makan.', ja: 'ご飯[はん]を食[た]べるとき、手[て]を洗[あら]います。', translation: 'Ketika makan, saya mencuci tangan.', note: '食[た]べるとき memakai Vる karena makan adalah kebiasaan yang berulang.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apa yang kamu beli ketika pergi ke Jepang.', ja: 'A：日本[にほん]へ行[い]くとき、何[なに]を買[か]いますか。\nB：かばんを買[か]います。', translation: 'A: Ketika pergi ke Jepang, kamu membeli apa?\nB: Saya membeli tas.', note: '行[い]くとき memakai Vる karena keberangkatan belum terjadi.' },
-    { kind: 'reading', context: 'Kamu menulis dua kenangan: masa kecil dan pertama kali datang ke Jepang.', ja: '子[こ]どものとき、よく公園[こうえん]で遊[あそ]びました。日本[にほん]に来[き]たとき、日本語[にほんご]がわかりませんでした。', translation: 'Waktu kecil, saya sering bermain di taman. Ketika datang ke Jepang, saya tidak mengerti bahasa Jepang.', note: '子[こ]どものとき memakai の (kata benda); 来[き]たとき memakai Vた karena kedatangan sudah terjadi.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Pasangkan bentuk biasa dengan とき",
+      "pattern": "V bentuk kamus + とき、kejadian utama\nV bentuk た + とき、kejadian utama",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "着[つ]く",
+          "stem": "着[つ]いた",
+          "result": "着[つ]くとき / 着[つ]いたとき"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "出[で]る",
+          "stem": "出[で]た",
+          "result": "出[で]るとき / 出[で]たとき"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "した",
+          "result": "するとき / したとき"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[き]た",
+          "result": "来[く]るとき / 来[き]たとき"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Cerita lampau dengan bentuk kamus sebelum とき",
+          "ja": "昨日[きのう]、家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。",
+          "translation": "Kemarin, saat hendak keluar rumah, aku mengirim pesan kepada temanku."
+        },
+        {
+          "use": "Rencana mendatang dengan bentuk た sebelum とき",
+          "ja": "明日[あした]、友達[ともだち]が来[き]たとき、プレゼントを渡[わた]します。",
+          "translation": "Besok, saat temanku tiba, aku akan menyerahkan hadiahnya."
+        }
+      ],
+      "note": "Lihat dua petunjuk yang berbeda. Pada rencana besok, 来[き]た menunjukkan bahwa teman sudah tiba pada saat hadiah diserahkan. Saat rencana itu disampaikan, kedatangannya masih akan terjadi. 明日[あした] dan 渡[わた]します menempatkan penyerahan hadiah pada waktu mendatang."
+    },
+    "examples": {
+      "heading": "Baca kapan kejadiannya",
+      "sentence": {
+        "label": "Pesan setibanya di stasiun",
+        "ja": "駅[えき]に着[つ]いたとき、友達[ともだち]にメッセージを送[おく]りました。",
+        "translation": "Saat tiba di stasiun, aku mengirim pesan kepada temanku."
+      },
+      "dialogue": {
+        "label": "Memastikan kapan pesan dikirim",
+        "turns": [
+          {
+            "ja": "A: いつメッセージを送[おく]りましたか。",
+            "translation": "Kapan kamu mengirim pesan itu?"
+          },
+          {
+            "ja": "B: 駅[えき]へ行[い]くとき、送[おく]りました。まだ家[いえ]にいました。",
+            "translation": "Aku mengirimnya saat hendak pergi ke stasiun. Saat itu aku masih di rumah."
+          }
+        ],
+        "note": "B memakai 駅[えき]へ行[い]くとき sebagai bagian waktu. Kalimat まだ家[いえ]にいました memperjelas bahwa B masih di rumah ketika mengirim pesan."
+      },
+      "reading": {
+        "label": "Rencana menyambut teman",
+        "ja": "明日[あした]、駅[えき]で友達[ともだち]を待[ま]ちます。\n友達[ともだち]が来[き]たとき、プレゼントを渡[わた]します。",
+        "translation": "Besok, aku akan menunggu temanku di stasiun. Saat ia tiba, aku akan menyerahkan hadiahnya."
+      }
+    },
+    "usage": {
+      "heading": "Baca waktu dan kejadian utama secara terpisah",
+      "steps": [
+        "Cari predikat utama. Pada contoh pesan, 送[おく]りました melaporkan tindakan mengirim.",
+        "Cari bagian yang berakhir dengan とき. Misalnya, 家[いえ]を出[で]るとき mengaitkan pengiriman dengan momen keluar rumah.",
+        "Periksa bentuk sebelum とき dan petunjuk situasinya. Masih di dalam rumah dan sudah melangkah ke luar adalah dua tahap berbeda dalam contoh ini.",
+        "Lihat keterangan waktu dan predikat utama. 昨日[きのう] bersama ました mendukung laporan lampau. 明日[あした] bersama ます mendukung rencana."
+      ],
+      "borderlineTitle": "Jika selang waktunya penting",
+      "borderline": "Temanmu bertanya kapan kamu mengabarinya. Kamu ingat bahwa pesan itu dikirim saat tiba di stasiun, tetapi tidak mencatat selang waktunya.\n\n駅[えき]に着[つ]いたとき、友達[ともだち]にメッセージを送[おく]りました。 — Saat tiba di stasiun, aku mengirim pesan kepada temanku.\n\n駅[えき]に着[つ]いたとき memakai momen saat kamu sudah tiba sebagai acuan. “Saat tiba” sesuai dengan cerita ini. Untuk menyampaikan selang waktu tertentu, tambahkan keterangan yang didukung oleh ceritanya."
+    },
+    "comparison": {
+      "heading": "Memberi acuan waktu atau menegaskan urutan",
+      "leftLabel": "Vたとき",
+      "rightLabel": "Vてから",
+      "rows": [
+        {
+          "aspect": "Fokus dalam cerita ini",
+          "left": "Memakai kedatangan sebagai acuan kapan pesan dikirim.",
+          "right": "Menyatakan secara eksplisit bahwa pesan dikirim sesudah tiba."
+        },
+        {
+          "aspect": "Bentuk sebelum penanda",
+          "left": "着[つ]いた + とき",
+          "right": "着[つ]いて + から"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "駅[えき]に着[つ]いたとき、友達[ともだち]にメッセージを送[おく]りました。",
+          "right": "駅[えき]に着[つ]いてから、友達[ともだち]にメッセージを送[おく]りました。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Saat tiba di stasiun, aku mengirim pesan kepada temanku.",
+          "right": "Setelah tiba di stasiun, aku mengirim pesan kepada temanku."
+        }
+      ],
+      "note": "Kedua kalimat bisa cocok dengan cerita yang sama. Pada contoh dengan とき, kedatangan menjawab pertanyaan “Kapan pesan dikirim?” Pada contoh dengan てから, urutan tiba dahulu lalu mengirim pesan dinyatakan dengan jelas.",
+      "mistakesHeading": "Periksa bentuk dan tahap kejadian",
+      "mistakes": [
+        {
+          "wrong": "着[つ]きましたとき",
+          "right": "着[つ]いたとき",
+          "reason": "Untuk pola standar yang dipelajari di sini, gunakan bentuk biasa 着[つ]いた sebelum とき. Bentuk sopan bisa dipakai pada predikat utama, misalnya 送[おく]りました."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "出[で]たとき",
+          "right": "出[で]るとき",
+          "reason": "Untuk pengiriman pesan ketika kamu masih bersiap di dalam rumah, 出[で]るとき cocok dengan tahap hendak keluar. 出[で]たとき gramatikal dan sesuai jika kamu sudah keluar pada saat pengiriman."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Pilih jawaban berdasarkan kalimat utuh. Perhatikan bagian waktu, kejadian utama, dan petunjuk dari situasinya."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Bagian dengan とき memberi acuan waktu bagi kejadian utama.",
+        "Tambahkan とき pada bentuk kamus atau bentuk た. Pada contoh keluar dan tiba, pilihan bentuk membantu mengenali tahap peristiwa yang menjadi acuan.",
+        "Baca waktu seluruh kalimat dari konteks dan predikat utama. Bentuk た sebelum とき bisa muncul dalam rencana besok.\n\n明日[あした]、駅[えき]に着[つ]いたとき、メッセージを送[おく]ります。 — Besok, saat tiba di stasiun, aku akan mengirim pesan."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Rangkai dua kalimat dengan bantuan potongan di bawah. Kalimat pertama melaporkan bahwa kemarin kamu mengirim pesan saat hendak keluar rumah, ketika masih di dalam. Kalimat kedua menyampaikan rencana untuk menyerahkan hadiah besok saat temanmu sudah tiba di stasiun."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "家[いえ]を出[で]るとき memberi acuan waktu. Pada saat itu kamu masih di dalam rumah dan hendak keluar. 友達[ともだち]にメッセージを送[おく]りました menyebut kejadian utama, yaitu mengirim pesan kepada teman.",
+        "conclusion": "Pengiriman pesan sudah terjadi, seperti yang ditunjukkan oleh 送[おく]りました dan konteks “kemarin”. Bentuk kamus 出[で]る membantu menunjukkan tahap keluar rumah ketika pesan dikirim.",
+        "note": {
+          "heading": "Detail dari situasi",
+          "body": "家[いえ] berarti “rumah”, 出[で]る “keluar”, 友達[ともだち] “teman”, メッセージ “pesan”, dan 送[おく]る “mengirim”.\n\nKeterangan bahwa kamu berada di depan pintu berasal dari cerita. Bagian dengan とき membantu pembaca mengaitkan pengiriman pesan dengan momen hendak keluar."
+        }
+      },
+      "formation": {
+        "intro": "Pilih bentuk biasa kata kerja pada bagian waktu, lalu tambahkan とき. Pada contoh keluar rumah dan tiba di stasiun, pilih bentuk kamus ketika titik yang dirujuk belum tercapai dan bentuk た ketika titik itu sudah tercapai pada momen kejadian utama.\n\n駅[えき] berarti “stasiun”, 着[つ]く “tiba”, する “melakukan”, dan 来[く]る “datang”. Tabel menunjukkan cara membentuk bagian waktu. Kalimat utuh membantu menentukan kapan peristiwanya terjadi.\n\nPada pasangan ini, kata kerja utama tetap sama. Petunjuk masih di dalam atau sudah di luar menentukan tahap keluar rumah yang menjadi acuan.\n\n昨日[きのう] berarti “kemarin”, 明日[あした] “besok”, プレゼント “hadiah”, dan 渡[わた]す “menyerahkan”.\n\nMasih di dalam, bersiap melangkah keluar\n家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。 — Saat hendak keluar rumah, aku mengirim pesan kepada temanku.\n\nSudah melangkah ke luar rumah\n家[いえ]を出[で]たとき、友達[ともだち]にメッセージを送[おく]りました。 — Saat sudah keluar rumah, aku mengirim pesan kepada temanku.",
+        "worked": [
+          {
+            "form": "家[いえ]を出[で]るとき",
+            "label": "Bagian waktu setelah ditambah とき"
+          },
+          {
+            "form": "家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。",
+            "label": "Kalimat lengkap dengan kejadian utama"
+          }
+        ],
+        "translation": "Saat hendak keluar rumah, aku mengirim pesan kepada temanku.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk た · Bentuk dengan とき",
+        "rows": [
+          {
+            "verb": "着[つ]く",
+            "stem": "着[つ]いた",
+            "result": "着[つ]くとき / 着[つ]いたとき"
+          },
+          {
+            "verb": "出[で]る",
+            "stem": "出[で]た",
+            "result": "出[で]るとき / 出[で]たとき"
+          },
+          {
+            "verb": "する",
+            "stem": "した",
+            "result": "するとき / したとき"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]た",
+            "result": "来[く]るとき / 来[き]たとき"
+          }
+        ],
+        "variantsHeading": "Cerita lampau dan rencana mendatang",
+        "noteHeading": "Waktu cerita dan tahap kejadian"
+      },
+      "examples": {
+        "intro": "Pada setiap contoh, temukan bagian yang berakhir dengan とき, lalu baca apa yang terjadi pada waktu itu.",
+        "sentenceNote": "着[つ]いたとき memberi acuan saat kamu sudah sampai. 送[おく]りました melaporkan kejadian utama, yaitu pengiriman pesan.",
+        "readingNote": "明日[あした] pada kalimat pertama menetapkan waktu rencana. 来[き]たとき menunjukkan momen saat teman sudah tiba. Kejadian utama pada kalimat kedua adalah penyerahan hadiah, 渡[わた]します.",
+        "sentenceContext": "Saat menceritakan perjalanan kemarin, kamu mengingat bahwa begitu sampai di stasiun kamu mengabari teman.",
+        "dialogueContext": "Dua teman membicarakan pesan tentang janji bertemu kemarin. いつ berarti “kapan” dan まだ berarti “masih” pada jawaban ini.",
+        "readingContext": "Kamu berencana menyambut teman di stasiun dengan sebuah hadiah. 待[ま]つ berarti “menunggu”."
+      },
+      "usage": {
+        "intro": "Mulailah dari kejadian utama. Setelah itu, cari bagian yang menjawab kapan kejadian itu berlangsung.",
+        "titles": [
+          "Apa yang dilakukan atau terjadi?",
+          "Kejadian apa yang menjadi acuan waktu?",
+          "Tahap mana yang dimaksud pada saat itu?",
+          "Kapan seluruh peristiwa berlangsung?"
+        ],
+        "examplesHeading": "Menjelang keluar dan saat sudah tiba",
+        "examples": [
+          {
+            "label": "Pesan menjelang keluar — Kemarin kamu masih di dalam rumah ketika mengabari teman.",
+            "ja": "昨日[きのう]、家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。",
+            "translation": "Kemarin, saat hendak keluar rumah, aku mengirim pesan kepada temanku."
+          },
+          {
+            "label": "Hadiah saat teman sudah tiba — Kamu merencanakan momen untuk menyerahkan hadiah besok.",
+            "ja": "明日[あした]、友達[ともだち]が来[き]たとき、プレゼントを渡[わた]します。",
+            "translation": "Besok, saat temanku tiba, aku akan menyerahkan hadiahnya."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kamu tiba di stasiun dan mengirim pesan. Cerita yang sama bisa disampaikan dari dua sudut.",
+        "closing": "Durasi jeda perlu disebut tersendiri jika penting bagi cerita."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G079-Q4",
+            "heading": "Pesan sebelum berangkat"
+          },
+          {
+            "questionId": "G079-Q5",
+            "heading": "Cerita dari stasiun"
+          },
+          {
+            "questionId": "G079-Q6",
+            "heading": "Menyunting catatan"
+          },
+          {
+            "questionId": "G079-Q7",
+            "heading": "Rencana makan bersama"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "昨日[きのう]",
+            "translation": "kemarin"
+          },
+          {
+            "ja": "家[いえ]を出[で]る",
+            "translation": "keluar rumah"
+          },
+          {
+            "ja": "メッセージを送[おく]りました",
+            "translation": "mengirim pesan (lampau)"
+          },
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "友達[ともだち]が駅[えき]に来[く]る",
+            "translation": "teman datang ke stasiun"
+          },
+          {
+            "ja": "来[く]る → 来[き]た",
+            "translation": "datang → bentuk た dari kata kerja datang"
+          },
+          {
+            "ja": "プレゼントを渡[わた]します",
+            "translation": "akan menyerahkan hadiah (dalam rencana ini)"
+          }
+        ],
+        "rubric": [
+          "Bagian waktu kalimat pertama sesuai dengan tahap masih di dalam. Bagian waktu kalimat kedua sesuai dengan tahap teman sudah tiba.",
+          "Kejadian utama kalimat pertama adalah mengirim pesan. Kejadian utama kalimat kedua adalah menyerahkan hadiah.",
+          "Kalimat pertama memakai 昨日[きのう] dan ました. Kalimat kedua memakai 明日[あした] dan ます."
+        ],
+        "writingHint": "Untuk tiap kalimat, susun penanda hari, bagian waktu dengan とき, lalu kejadian utama."
+      }
+    }
+  },
+  "indonesianContrast": "Bahasa Indonesia memakai “saat” di awal bagian waktu. Pada pola Jepang ini, とき muncul sesudah kata kerja yang memberi acuan waktu.",
+  "meaning": "Kemarin kamu hendak keluar rumah untuk bertemu teman. Kamu masih di dalam, tepat di depan pintu, ketika mengirim pesan kepadanya.\n\n家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。 — Saat hendak keluar rumah, aku mengirim pesan kepada temanku.\n\n家[いえ] berarti “rumah”, 出[で]る “keluar”, 友達[ともだち] “teman”, メッセージ “pesan”, dan 送[おく]る “mengirim”.\n\n家[いえ]を出[で]るとき memberi acuan waktu. Pada saat itu kamu masih di dalam rumah dan hendak keluar. 友達[ともだち]にメッセージを送[おく]りました menyebut kejadian utama, yaitu mengirim pesan kepada teman.\n\nPengiriman pesan sudah terjadi, seperti yang ditunjukkan oleh 送[おく]りました dan konteks “kemarin”. Bentuk kamus 出[で]る membantu menunjukkan tahap keluar rumah ketika pesan dikirim.\n\nKeterangan bahwa kamu berada di depan pintu berasal dari cerita. Bagian dengan とき membantu pembaca mengaitkan pengiriman pesan dengan momen hendak keluar.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Pasangkan bentuk biasa dengan とき",
+    "items": [
+      {
+        "label": "Kegiatan acuan dalam bentuk kamus",
+        "form": "家[いえ]を出[で]る",
+        "description": "Mulai dari ungkapan “keluar rumah”."
+      },
+      {
+        "label": "Bagian waktu setelah ditambah とき",
+        "form": "家[いえ]を出[で]るとき",
+        "description": "Tambahkan とき setelah 出[で]る."
+      },
+      {
+        "label": "Kalimat lengkap dengan kejadian utama",
+        "form": "家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。",
+        "description": "Tambahkan kejadian utama. Di sini, pengiriman pesan diceritakan dengan 送[おく]りました."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa yang dilakukan atau terjadi? Cari predikat utama. Pada contoh pesan, 送[おく]りました melaporkan tindakan mengirim.",
+      "Kejadian apa yang menjadi acuan waktu? Cari bagian yang berakhir dengan とき. Misalnya, 家[いえ]を出[で]るとき mengaitkan pengiriman dengan momen keluar rumah.",
+      "Tahap mana yang dimaksud pada saat itu? Periksa bentuk sebelum とき dan petunjuk situasinya. Masih di dalam rumah dan sudah melangkah ke luar adalah dua tahap berbeda dalam contoh ini.",
+      "Kapan seluruh peristiwa berlangsung? Lihat keterangan waktu dan predikat utama. 昨日[きのう] bersama ました mendukung laporan lampau. 明日[あした] bersama ます mendukung rencana."
+    ],
+    "borderline": {
+      "situation": "Temanmu bertanya kapan kamu mengabarinya. Kamu ingat bahwa pesan itu dikirim saat tiba di stasiun, tetapi tidak mencatat selang waktunya.",
+      "choice": "駅[えき]に着[つ]いたとき、友達[ともだち]にメッセージを送[おく]りました。",
+      "reason": "駅[えき]に着[つ]いたとき memakai momen saat kamu sudah tiba sebagai acuan. “Saat tiba” sesuai dengan cerita ini. Untuk menyampaikan selang waktu tertentu, tambahkan keterangan yang didukung oleh ceritanya."
+    }
+  },
+  "comparison": {
+    "title": "Memberi acuan waktu atau menegaskan urutan",
+    "leftLabel": "Vたとき",
+    "rightLabel": "Vてから",
+    "rows": [
+      {
+        "aspect": "Fokus dalam cerita ini",
+        "left": "Memakai kedatangan sebagai acuan kapan pesan dikirim.",
+        "right": "Menyatakan secara eksplisit bahwa pesan dikirim sesudah tiba."
+      },
+      {
+        "aspect": "Bentuk sebelum penanda",
+        "left": "着[つ]いた + とき",
+        "right": "着[つ]いて + から"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "駅[えき]に着[つ]いたとき、友達[ともだち]にメッセージを送[おく]りました。",
+        "right": "駅[えき]に着[つ]いてから、友達[ともだち]にメッセージを送[おく]りました。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Saat tiba di stasiun, aku mengirim pesan kepada temanku.",
+        "right": "Setelah tiba di stasiun, aku mengirim pesan kepada temanku."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Saat menceritakan perjalanan kemarin, kamu mengingat bahwa begitu sampai di stasiun kamu mengabari teman.",
+      "ja": "駅[えき]に着[つ]いたとき、友達[ともだち]にメッセージを送[おく]りました。",
+      "translation": "Saat tiba di stasiun, aku mengirim pesan kepada temanku.",
+      "note": "着[つ]いたとき memberi acuan saat kamu sudah sampai. 送[おく]りました melaporkan kejadian utama, yaitu pengiriman pesan."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Dua teman membicarakan pesan tentang janji bertemu kemarin. いつ berarti “kapan” dan まだ berarti “masih” pada jawaban ini.",
+      "ja": "A: いつメッセージを送[おく]りましたか。\nB: 駅[えき]へ行[い]くとき、送[おく]りました。まだ家[いえ]にいました。",
+      "translation": "A: Kapan kamu mengirim pesan itu?\nB: Aku mengirimnya saat hendak pergi ke stasiun. Saat itu aku masih di rumah.",
+      "note": "B memakai 駅[えき]へ行[い]くとき sebagai bagian waktu. Kalimat まだ家[いえ]にいました memperjelas bahwa B masih di rumah ketika mengirim pesan."
+    },
+    {
+      "kind": "reading",
+      "context": "Kamu berencana menyambut teman di stasiun dengan sebuah hadiah. 待[ま]つ berarti “menunggu”.",
+      "ja": "明日[あした]、駅[えき]で友達[ともだち]を待[ま]ちます。\n友達[ともだち]が来[き]たとき、プレゼントを渡[わた]します。",
+      "translation": "Besok, aku akan menunggu temanku di stasiun. Saat ia tiba, aku akan menyerahkan hadiahnya.",
+      "note": "明日[あした] pada kalimat pertama menetapkan waktu rencana. 来[き]たとき menunjukkan momen saat teman sudah tiba. Kejadian utama pada kalimat kedua adalah penyerahan hadiah, 渡[わた]します."
+    }
   ],
-  production: { prompt: 'Katakan: ketika makan, kamu mencuci tangan; waktu kecil, kamu sering bermain di taman.', given: ['ご飯[はん]を食[た]べます — makan', '手[て]を洗[あら]います — mencuci tangan', '子[こ]ども — anak kecil', '公園[こうえん]で遊[あそ]びます — bermain di taman'], rubric: ['Klausa “ketika makan” memakai Vる + とき.', 'Klausa “waktu kecil” memakai のとき.', 'Kegiatan masa kecil memakai bentuk lampau ました.'], sample: 'ご飯[はん]を食[た]べるとき、手[て]を洗[あら]います。子[こ]どものとき、よく公園[こうえん]で遊[あそ]びました。', translation: 'Ketika makan, saya mencuci tangan. Waktu kecil, saya sering bermain di taman.', note: 'Periksa bentuk sebelum とき: Vる untuk kebiasaan, の untuk kata benda.' },
-  questions: [
-    { prompt: 'Kamu mencuci tangan ketika makan. Lengkapi kalimatmu.', stem: 'ご飯[はん]を食[た]べる＿＿、手[て]を洗[あら]います。', options: ['前[まえ]に', 'とき', 'から', 'ながら'], answer: 1, feedback: ['前[まえ]に berarti “sebelum” — bukan “ketika”.', 'Tepat. 食[た]べるとき berarti “ketika makan”.', 'から sesudah bentuk te berarti “sesudah”; di sini bentuknya Vる.', 'ながら berarti “sambil” — kedua kegiatan bersamaan penuh, bukan klausa waktu.'] },
-    { prompt: 'Apa yang dipastikan oleh kalimat berikut?', stem: '日本[にほん]へ行[い]ったとき、かばんを買[か]いました。', options: ['Pembicara membeli tas sebelum berangkat ke Jepang.', 'Pembicara membeli tas sesudah tiba di Jepang.', 'Pembicara tidak pergi ke Jepang.', 'Pembicara meminta pendengar membeli tas.'], answer: 1, feedback: ['Itu makna Vるとき, bukan Vたとき.', 'Tepat. 行[い]ったとき = ketika sudah pergi; pembelian terjadi sesudah tiba.', '行[い]った menyatakan sudah pergi.', 'Kalimat menyatakan kegiatan pembicara, bukan permintaan.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '日本[にほん]へ行[い]きますとき、かばんを買[か]います。', options: ['日本[にほん]へ行[い]くとき、かばんを買[か]います。', '日本[にほん]へ行[い]ったとき、かばんを買[か]います。', '日本[にほん]へ行[い]かないとき、かばんを買[か]います。', '日本[にほん]へ行[い]ってとき、かばんを買[か]います。'], answer: 0, feedback: ['Tepat. Sebelum とき hanya boleh bentuk plain: 行[い]くとき.', 'Bentuknya benar, tetapi maknanya berubah: keberangkatan sudah terjadi.', 'Artinya berubah menjadi “ketika tidak pergi”.', 'Bentuk te tidak boleh sebelum とき.'] },
-    { prompt: 'Lengkapi kalimat tentang masa kecil.', stem: '子[こ]どもの＿＿、よく公園[こうえん]で遊[あそ]びました。', options: ['とき', 'のとき', 'るとき', 'たとき'], answer: 1, feedback: ['Kata benda tidak langsung menempel pada とき.', 'Tepat. Kata benda memakai のとき: 子[こ]どものとき.', 'るとき menempel pada kata kerja, bukan kata benda.', 'たとき menempel pada kata kerja bentuk た, bukan kata benda.'] }
+  "production": {
+    "prompt": "Rangkai dua kalimat dengan bantuan potongan di bawah. Kalimat pertama melaporkan bahwa kemarin kamu mengirim pesan saat hendak keluar rumah, ketika masih di dalam. Kalimat kedua menyampaikan rencana untuk menyerahkan hadiah besok saat temanmu sudah tiba di stasiun.",
+    "given": [
+      "昨日[きのう] — kemarin",
+      "家[いえ]を出[で]る — keluar rumah",
+      "メッセージを送[おく]りました — mengirim pesan (lampau)",
+      "明日[あした] — besok",
+      "友達[ともだち]が駅[えき]に来[く]る — teman datang ke stasiun",
+      "来[く]る → 来[き]た — datang → bentuk た dari kata kerja datang",
+      "プレゼントを渡[わた]します — akan menyerahkan hadiah (dalam rencana ini)"
+    ],
+    "rubric": [
+      "Bagian waktu kalimat pertama sesuai dengan tahap masih di dalam. Bagian waktu kalimat kedua sesuai dengan tahap teman sudah tiba.",
+      "Kejadian utama kalimat pertama adalah mengirim pesan. Kejadian utama kalimat kedua adalah menyerahkan hadiah.",
+      "Kalimat pertama memakai 昨日[きのう] dan ました. Kalimat kedua memakai 明日[あした] dan ます."
+    ],
+    "sample": "昨日[きのう]、家[いえ]を出[で]るとき、メッセージを送[おく]りました。\n明日[あした]、友達[ともだち]が駅[えき]に来[き]たとき、プレゼントを渡[わた]します。",
+    "translation": "Kemarin, saat hendak keluar rumah, aku mengirim pesan.\nBesok, saat temanku tiba di stasiun, aku akan menyerahkan hadiahnya.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kemarin kamu mengirim pesan dari dalam rumah, tepat sebelum melangkah keluar. Pilih kalimat yang sesuai.",
+      "stem": "",
+      "options": [
+        "家[いえ]を出[で]たとき、友達[ともだち]にメッセージを送[おく]りました。",
+        "駅[えき]に着[つ]いたとき、友達[ともだち]にメッセージを送[おく]りました。",
+        "家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。",
+        "家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]ります。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "出[で]たとき cocok jika kamu sudah keluar saat mengirim pesan. Dalam cerita ini kamu masih di dalam.",
+        "着[つ]いたとき memakai kedatangan di stasiun sebagai acuan. Di sini pengiriman terjadi di rumah, menjelang keluar.",
+        "出[で]るとき sesuai dengan tahap hendak keluar. 送[おく]りました menyampaikan pengiriman sebagai kejadian lampau.",
+        "出[で]るとき sesuai dengan tahap hendak keluar. Untuk melaporkan pengiriman kemarin, akhiri dengan 送[おく]りました."
+      ]
+    },
+    {
+      "prompt": "切符[きっぷ] berarti “tiket”. Apa bagian waktu dan kejadian utama dalam catatan ini?",
+      "stem": "昨日[きのう]、駅[えき]に着[つ]いたとき、切符[きっぷ]を買[か]いました。",
+      "options": [
+        "Acuannya membeli tiket. Kejadian utamanya tiba di stasiun.",
+        "Acuannya tiba di stasiun. Kejadian utamanya membeli tiket.",
+        "Acuannya tiba di stasiun. Kejadian utamanya mengirim pesan.",
+        "Acuannya berangkat ke stasiun. Kejadian utamanya membeli tiket."
+      ],
+      "answer": 1,
+      "feedback": [
+        "着[つ]いたとき adalah bagian waktu. Peran membeli tiket dan tiba di stasiun pada jawaban ini tertukar.",
+        "着[つ]いたとき memberi acuan tiba di stasiun. 買[か]いました menyebut pembelian tiket sebagai kejadian utama.",
+        "Acuan tiba di stasiun tepat. Predikat utamanya 買[か]いました, yang berarti “membeli”.",
+        "Membeli tiket memang kejadian utama. 着[つ]いた menyatakan sudah tiba, sehingga acuannya kedatangan."
+      ]
+    },
+    {
+      "prompt": "Pesan dikirim saat kamu sudah sampai di stasiun. Ganti 着[つ]きましたとき dengan bagian waktu yang sesuai pola standar yang dipelajari.",
+      "stem": "駅[えき]に着[つ]きましたとき、友達[ともだち]にメッセージを送[おく]りました。",
+      "options": [
+        "着[つ]いたとき",
+        "着[つ]くとき",
+        "着[つ]いてとき",
+        "着[つ]きますとき"
+      ],
+      "answer": 0,
+      "feedback": [
+        "着[つ]いた adalah bentuk biasa yang sesuai dengan situasi sudah sampai. とき mengaitkan pengiriman dengan momen kedatangan.",
+        "着[つ]くとき gramatikal. Pada situasi ini, petunjuk “sudah sampai” mengarahkan kita ke 着[つ]いたとき.",
+        "着[つ]いて adalah bentuk て. Dalam pola ini, とき mengikuti bentuk biasa seperti 着[つ]いた.",
+        "着[つ]きます masih berbentuk sopan. Bagian waktu pada pola yang dipelajari memakai bentuk biasa, sementara kesopanan kalimat terlihat pada 送[おく]りました."
+      ]
+    },
+    {
+      "prompt": "Emma dijadwalkan tiba besok. Kamu membaca catatan tentang makan bersama. いっしょに berarti “bersama”. Menurut catatan itu, kapan mereka akan makan?",
+      "stem": "明日[あした]、エマさんが来[き]たとき、いっしょにご飯[はん]を食[た]べます。",
+      "options": [
+        "Besok, saat Emma masih dalam perjalanan.",
+        "Besok, setelah Emma tiba hari ini.",
+        "Hari ini, saat Emma sudah tiba.",
+        "Besok, saat Emma sudah tiba."
+      ],
+      "answer": 3,
+      "feedback": [
+        "来[き]たとき menempatkan waktu makan saat Emma sudah tiba. Perjalanan Emma sudah selesai pada momen itu.",
+        "明日[あした] menempatkan rencana ini pada besok. Kedatangan Emma menjadi acuan untuk makan bersama pada hari yang sama.",
+        "Tahap kedatangannya tepat. Kata 明日[あした] berarti “besok” dan menempatkan rencana makan pada besok.",
+        "明日[あした] dan 食[た]べます menempatkan acara makan pada besok. 来[き]たとき menunjukkan bahwa saat itu Emma sudah tiba."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '行[い]きます', to: '行[い]く → 行[い]くとき。', note: 'Ubah ke bentuk plain dulu, baru tempel とき.' }], rows: [
-    { base: '行[い]きます', formed: '行[い]くとき。', note: 'Vる: belum terjadi.' },
-    { base: '行[い]きます', formed: '行[い]ったとき。', note: 'Vた: sudah terjadi.' },
-    { base: '食[た]べます', formed: '食[た]べるとき。', note: 'Vる: kebiasaan.' },
-    { base: '来[き]ます', formed: '来[き]たとき。', note: 'Vた: sudah terjadi.' }
-  ], note: 'Kata kerja sebelum とき selalu bentuk plain (G068, G069, G073). Kata benda memakai のとき.' },
-  mistakes: [
-    { wrong: '日本[にほん]へ行[い]きますとき、かばんを買[か]います。', right: '日本[にほん]へ行[い]くとき、かばんを買[か]います。', reason: 'Sebelum とき hanya boleh bentuk plain, bukan bentuk ます.' },
-    { wrong: '子[こ]どもとき、公園[こうえん]で遊[あそ]びました。', right: '子[こ]どものとき、公園[こうえん]で遊[あそ]びました。', reason: 'Kata benda sebelum とき memakai の.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "家[いえ]を出[で]る",
+        "to": "家[いえ]を出[で]るとき",
+        "note": "Tambahkan とき setelah 出[で]る."
+      },
+      {
+        "from": "家[いえ]を出[で]るとき",
+        "to": "家[いえ]を出[で]るとき、友達[ともだち]にメッセージを送[おく]りました。",
+        "note": "Tambahkan kejadian utama. Di sini, pengiriman pesan diceritakan dengan 送[おく]りました."
+      }
+    ],
+    "rows": [
+      {
+        "base": "着[つ]く",
+        "formed": "着[つ]くとき",
+        "note": "Tambahkan とき pada bentuk kamus."
+      },
+      {
+        "base": "着[つ]いた",
+        "formed": "着[つ]いたとき",
+        "note": "Tambahkan とき pada bentuk た."
+      },
+      {
+        "base": "出[で]る",
+        "formed": "出[で]るとき",
+        "note": "Tambahkan とき pada bentuk kamus."
+      },
+      {
+        "base": "出[で]た",
+        "formed": "出[で]たとき",
+        "note": "Tambahkan とき pada bentuk た."
+      },
+      {
+        "base": "する",
+        "formed": "するとき",
+        "note": "Tambahkan とき pada bentuk kamus."
+      },
+      {
+        "base": "した",
+        "formed": "したとき",
+        "note": "Tambahkan とき pada bentuk た."
+      },
+      {
+        "base": "来[く]る",
+        "formed": "来[く]るとき",
+        "note": "Tambahkan とき pada bentuk kamus."
+      },
+      {
+        "base": "来[き]た",
+        "formed": "来[き]たとき",
+        "note": "Tambahkan とき pada bentuk た."
+      }
+    ],
+    "note": "Lihat dua petunjuk yang berbeda. Pada rencana besok, 来[き]た menunjukkan bahwa teman sudah tiba pada saat hadiah diserahkan. Saat rencana itu disampaikan, kedatangannya masih akan terjadi. 明日[あした] dan 渡[わた]します menempatkan penyerahan hadiah pada waktu mendatang."
+  },
+  "mistakes": [
+    {
+      "wrong": "着[つ]きましたとき",
+      "right": "着[つ]いたとき",
+      "reason": "Untuk pola standar yang dipelajari di sini, gunakan bentuk biasa 着[つ]いた sebelum とき. Bentuk sopan bisa dipakai pada predikat utama, misalnya 送[おく]りました."
+    },
+    {
+      "wrong": "出[で]たとき",
+      "right": "出[で]るとき",
+      "reason": "Untuk pengiriman pesan ketika kamu masih bersiap di dalam rumah, 出[で]るとき cocok dengan tahap hendak keluar. 出[で]たとき gramatikal dan sesuai jika kamu sudah keluar pada saat pengiriman."
+    }
   ]
 };

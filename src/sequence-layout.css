@@ -1,0 +1,24 @@
+/* Shared one-row policy, scoped to opt-in learning models. Time/counters do not opt in. */
+.lesson-section:has(.single-row-track){min-width:0;}
+.single-row-viewport{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:var(--space-1);scrollbar-color:var(--scroll-thumb) transparent;}
+.single-row-viewport:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius-control);}
+.single-row-track[data-frame-count]{--frame-gap:var(--space-8);--sequence-min-slot:calc(var(--space-10)*2 + var(--space-4));--sequence-padding:var(--space-3);--sequence-font:calc(var(--text-title) - var(--space-1));--sequence-label:var(--text-sm);display:grid;width:100%;grid-template-columns:var(--sequence-columns,repeat(var(--verb-columns),minmax(var(--sequence-min-slot),1fr)));column-gap:var(--frame-gap);min-width:var(--sequence-width,calc(var(--verb-columns)*var(--sequence-min-slot) + (var(--verb-columns) - 1)*var(--frame-gap)));}
+.single-row-track[data-density="compact"]{--frame-gap:var(--space-4);--sequence-min-slot:calc(var(--space-10)*2 + var(--space-4));--sequence-padding:var(--space-2);--sequence-font:var(--text-lg);}
+.single-row-track[data-density="dense"]{--frame-gap:var(--space-3);--sequence-min-slot:calc(var(--space-10) + var(--space-8));--sequence-padding:var(--space-1);--sequence-font:var(--text-base);--sequence-label:var(--text-xs);}
+.single-row-track[data-gapless]{--frame-gap:0px;column-gap:0;}
+.single-row-track[data-frame-count][data-density]{grid-template-columns:var(--sequence-columns,repeat(var(--verb-columns),minmax(var(--sequence-min-slot),1fr)));}
+.single-row-track[data-frame-count][data-density] :is(.lesson-ja,.grammar-concept-form,.lesson-transformation){font-size:var(--sequence-font);}
+.single-row-track>.sequence-card,.single-row-track>.grammar-concept-item,.single-row-track>.verb-meaning-part,.single-row-track>.lesson-formation-step{min-width:0;padding:var(--sequence-padding);}
+.single-row-track>.sequence-card>p+p,.single-row-track>.grammar-concept-item>p:last-child,.single-row-track .verb-part-note,.single-row-track .lesson-explanation{font-size:var(--sequence-label);}
+.single-row-track.tutor-worked li>svg{left:calc(-1 * var(--frame-gap));width:var(--frame-gap);top:calc(var(--sequence-padding) + var(--sequence-font)*.95 - var(--space-3));}
+.single-row-track.tutor-worked{row-gap:0;}
+.single-row-track.tutor-worked>li{display:grid;grid-template-rows:subgrid;grid-row:span 2;}
+.single-row-track.tutor-worked>li>div{display:contents;}
+.single-row-track.tutor-worked .lesson-ja,.single-row-track.tutor-worked li p+p{padding:var(--sequence-padding);}
+.single-row-track.tutor-worked li p+p{font-size:var(--sequence-label);}
+.tutor-worked-caption{margin-top:var(--space-2);}
+.single-row-track.verb-meaning-parts .verb-meaning-plus{left:calc(-1 * var(--frame-gap));right:auto;width:var(--frame-gap);}
+.single-row-track.grammar-concept-items .grammar-concept-item{border-top:0;}
+.single-row-track.tutor-meaning-strip{overflow:visible;}
+.sequence-scroll-hint{font-size:var(--text-xs);color:var(--muted);margin-top:var(--space-1);}
+@media(max-width:850px){.single-row-track[data-frame-count]{--frame-gap:var(--space-4);--sequence-min-slot:calc(var(--space-10)*2 + var(--space-4));--sequence-padding:var(--space-2);--sequence-font:var(--text-lg);}.single-row-track[data-density="compact"]{--frame-gap:var(--space-4);--sequence-min-slot:calc(var(--space-10)*2 + var(--space-4));--sequence-font:var(--text-lg);}.single-row-track[data-density="dense"]{--frame-gap:var(--space-3);--sequence-min-slot:calc(var(--space-10) + var(--space-8));--sequence-padding:var(--space-1);--sequence-font:var(--text-base);}.single-row-track[data-gapless]{--frame-gap:0px;}}

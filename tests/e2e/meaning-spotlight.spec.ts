@@ -18,9 +18,9 @@ test('G001 uses the selected spotlight and balanced explanations without changin
  await expect(meaning.locator('.lesson-meaning-columns>div')).toHaveCount(2);
  await expect(meaning.locator('.lesson-meaning-interpretation p')).toHaveCount(2);await expect(meaning.locator('.lesson-meaning-function p')).toHaveCount(2);
  await expect(meaning.locator('details,table,.lesson-transformation')).toHaveCount(0);
- await expect(meaning.locator('ruby,rt')).toHaveCount(0);await page.getByRole('switch',{name:'Gunakan kana',exact:true}).check();await expect(meaning).not.toContainText(/\p{Script=Han}/u);
- await page.getByRole('switch',{name:'Gunakan kana',exact:true}).uncheck();await expect(meaning.locator('.lesson-meaning-example .lesson-ja')).toHaveText('私は学生です。');
- await page.getByRole('button',{name:'Pengaturan',exact:true}).click();await page.keyboard.press('Escape');await expect(page.getByRole('switch',{name:'Gunakan kana',exact:true})).not.toBeChecked();
+ await expect(meaning.locator('ruby,rt')).toHaveCount(0);await page.getByRole('switch',{name:'Tampilkan furigana',exact:true}).check();await expect(meaning.locator('.lesson-meaning-example .lesson-ja rt')).toHaveText(['わたし','がくせい']);
+ await page.getByRole('switch',{name:'Tampilkan furigana',exact:true}).uncheck();await expect(meaning.locator('.lesson-meaning-example .lesson-ja')).toHaveText('私は学生です。');
+ await page.getByRole('button',{name:'Pengaturan',exact:true}).click();await page.keyboard.press('Escape');await expect(page.getByRole('switch',{name:'Tampilkan furigana',exact:true})).not.toBeChecked();
  await page.getByRole('button',{name:'Lanjut ke Pola',exact:true}).click();await expect(page.locator('[data-lesson-panel="1"]')).toBeVisible();await index.getByRole('button',{name:'Makna',exact:true}).click();
  expect(await page.evaluate(()=>window.obo.learn.progress('jlpt-n5'))).toEqual(before);
 });
@@ -29,7 +29,7 @@ test('actual G001 and existing long Makna remain readable in both themes and win
   if(id!=='G001')await openSaved(id);
   for(const [width,height]of [[1536,1024],[760,620]])for(const theme of ['light','dark']){
    await size(width,height);if(await page.locator('html').getAttribute('data-theme')!==theme)await page.getByRole('button',{name:theme==='dark'?'Tema gelap':'Tema terang',exact:true}).click();
-   await page.locator('[data-lesson-step="0"]').click();await page.getByRole('switch',{name:'Gunakan kana',exact:true}).uncheck();
+   await page.locator('[data-lesson-step="0"]').click();await page.getByRole('switch',{name:'Tampilkan furigana',exact:true}).uncheck();
    const region=page.getByRole('region',{name:'Learn Grammar',exact:true});await region.evaluate(el=>el.scrollTop=0);
    await page.screenshot({path:`.impeccable/review/meaning-spotlight-${id}-${width}-${theme}-top.png`,animations:'disabled'});
    await page.locator('.lesson-meaning-columns').scrollIntoViewIfNeeded();await page.screenshot({path:`.impeccable/review/meaning-spotlight-${id}-${width}-${theme}-meaning.png`,animations:'disabled'});

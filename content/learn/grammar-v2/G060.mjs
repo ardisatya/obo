@@ -1,80 +1,498 @@
 export default {
-  id: 'G060',
-  title: 'Menandai patokan perbandingan dengan ～より',
-  heading: 'より menandai patokan: “daripada...”',
-  definition: 'Bahasa Indonesia memakai “daripada” sebelum pembandingnya: “Tokyo lebih panas daripada Hokkaido.” Bahasa Jepang memakai より setelah pembandingnya: Bより — pembanding datang dulu, sifatnya menutup kalimat tanpa kata “lebih”. Pola kalimat lengkapnya dibahas di G115; bab ini fokus pada peran より sebagai penanda patokan.',
-  meaningPage: { layout: 'particles', examples: [
-    { label: 'より (patokan)', description: 'Pembanding yang menjadi patokan.', ja: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです。', translation: 'Tokyo lebih panas daripada Hokkaido.' },
-    { label: 'は (topik)', description: 'Hal yang dinilai.', ja: '東京[とうきょう]は暑[あつ]いです。', translation: 'Tokyo panas. (Tanpa pembanding.)' }
-  ], note: 'より tidak pernah berdiri sendiri — ia selalu menempel pada patokan (B), dan sifatnya selalu bentuk positif biasa.' },
-  particlePages: {
-    formation: { heading: 'Patokan dulu, lalu より.', pattern: 'B ＋ より ＋ sifat ＋ です', rows: [
-      { use: 'Sifat-i', ja: 'この本[ほん]はあの本[ほん]よりおもしろいです。', translation: 'Buku ini lebih menarik daripada buku itu.' },
-      { use: 'Sifat-na', ja: '電車[でんしゃ]はバスより便利[べんり]です。', translation: 'Kereta lebih praktis daripada bus.' },
-      { use: 'Harga', ja: 'このかばんはあのかばんより安[やす]いです。', translation: 'Tas ini lebih murah daripada tas itu.' }
-    ], explanation: 'Yang tidak boleh dilakukan: jangan menambahkan kata “lebih” terpisah. より lebih 暑[あつ]い tidak ada — makna “lebih” sudah terkandung dalam konstruksi より ＋ sifat positif biasa. Jangan juga menaruh より setelah A (yang dinilai): 東京[とうきょう]より暑[あつ]いです berarti “lebih panas daripada Tokyo” — arahnya terbalik.', note: 'Pola kalimat lengkap AはBより～ dibahas di G115 (Sentence patterns). Bab ini hanya mengunci peran より sebagai penanda patokan.' },
-    examples: { heading: 'Tiga situasi patokan.',
-      sentence: { label: '1 · Kalimat tunggal — suhu', ja: '今日[きょう]は昨日[きのう]より寒[さむ]いです。', translation: 'Hari ini lebih dingin daripada kemarin.' },
-      dialogue: { label: '2 · Dialog — bertanya perbandingan', turns: [
-        { ja: 'A：このかばんとあのかばんと、どちらが重[おも]いですか。', translation: 'Antara tas ini dan tas itu, mana yang lebih berat?' },
-        { ja: 'B：このかばんのほうが重[おも]いです。', translation: 'Tas ini yang lebih berat.' }
-      ], note: 'Pertanyaan “mana yang lebih” memakai どちらが, dan jawabannya memakai のほうが (G059) — bukan mengulang より. Itulah sebabnya Perbandingan bab ini memasangkan より dengan ほうが.' },
-      reading: { label: '3 · Bacaan singkat — dua kamar', ja: 'この部屋[へや]はあの部屋[へや]より大[おお]きいです。でも、あの部屋[へや]はこの部屋[へや]より安[やす]いです。', translation: 'Kamar ini lebih besar daripada kamar itu. Namun, kamar itu lebih murah daripada kamar ini. Dua patokan, dua sifat — arahnya berlawanan.' }
-    },
-    usage: { heading: 'Cara memilih dalam 4 langkah.', steps: [
-      'Tentukan dua hal yang dibandingkan dan satu sifat yang dinilai.',
-      'Pilih hal yang ingin dinilai sebagai A, lalu beri は.',
-      'Letakkan patokan B sebelum より.',
-      'Tutup dengan sifat bentuk positif biasa ＋ です — tanpa penanda “lebih” tambahan.'
-    ], borderlineTitle: 'Kasus batas yang wajib dikenali', cases: [
-      { ja: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです。', description: 'Tokyo dinilai, Hokkaido patokan — Tokyo lebih panas.' },
-      { ja: '北海道[ほっかいどう]は東京[とうきょう]より寒[さむ]いです。', description: 'Hubungan yang sama dari arah berlawanan: Hokkaido lebih dingin. A dan sifatnya ikut bertukar.' }
-    ], note: 'Kesalahan arah paling sering bukan di sifatnya, tapi di siapa yang dipasangi より: yang dipasangi より selalu yang kalah / jadi patokan.' },
-    comparison: { heading: 'より vs ほうが — patokan vs pemenang.', leftLabel: 'B より ～', rightLabel: 'A のほうが ～', rows: [
-      { aspect: 'Menempel ke', left: 'Pembanding (yang kalah)', right: 'Pemenang perbandingannya' },
-      { aspect: 'Posisi khas', left: 'Di tengah kalimat pernyataan', right: 'Di jawaban atas pertanyaan どちら' },
-      { aspect: 'Contoh', left: '電車[でんしゃ]はバスより速[はや]いです。', right: '電車[でんしゃ]のほうが速[はや]いです。' },
-      { aspect: 'Bab', left: 'Bab ini (G060)', right: 'G059 (U09)' }
-    ], mistakesHeading: 'Kesalahan yang paling sering muncul', mistakes: [
-      { wrong: '北海道[ほっかいどう]は東京[とうきょう]より暑[あつ]いです。（maksud: Tokyo lebih panas）', right: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです。', reason: 'Slot tertukar: yang diikuti より adalah patokannya. Periksa selalu “siapa yang kalah?” sebelum menaruh より.' },
-      { wrong: 'どちらが速[はや]いですか — dijawab: 電車[でんしゃ]より速[はや]いです。', right: '電車[でんしゃ]のほうが速[はや]いです。', reason: 'Jawaban “yang ini” memakai のほうが, bukan より — より sendirian tidak menunjuk pemenangnya.' },
-      { wrong: '東京[とうきょう]は北海道[ほっかいどう]よりいちばん暑[あつ]いです。', right: '東京[とうきょう]は北海道[ほっかいどう]より暑[あつ]いです。', reason: 'いちばん (“paling”) untuk perbandingan tiga hal atau lebih (G117) — pola lain. Untuk dua hal, より ＋ sifat biasa saja.' }
-    ] },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: { heading: 'Yang perlu diingat.', points: [
-      'より menandai patokan: yang diikuti より selalu yang kalah.',
-      'Sifatnya bentuk positif biasa — tanpa kata “lebih” tambahan.',
-      'Ditanya どちらが～? Jawab dengan ～のほうが～ (G059).'
-    ], production: { heading: 'Produksi terikat (L4)', prompt: 'Bandingkan dua tas: katakan tas ini lebih berat daripada tas itu.' } }
+  id: "G060",
+  title: "Menandai patokan perbandingan dengan ～より",
+  heading: "より mengikuti barang yang menjadi patokan perbandingan.",
+  definition: "Rina dan Emi sedang memilih topi di toko. Topi merah berharga 1.000 yen dan topi hitam 1.500 yen. Emi sudah melihat kedua label harga, lalu meminta Rina membandingkan harga topi merah dengan topi hitam.",
+  meaningPage: {
+    layout: "particles",
+    examples: [
+      {
+        label: "Membandingkan harga dua topi",
+        description: "Rina menilai harga topi merah dengan harga topi hitam sebagai patokan.",
+        ja: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+        translation: "Topi merah lebih murah daripada topi hitam."
+      }
+    ],
+    note: "Pada contoh ini, frasa tepat sebelum より adalah topi hitam."
   },
-  indonesianContrast: 'Bahasa Indonesia menempatkan “lebih” sebelum sifat dan “daripada” sebelum pembanding. Dalam pola Jepang ini, Bより berada sebelum sifat. Jangan menganggap benda yang dekat dengan sifat otomatis yang lebih besar, dingin, atau mahal; telusuri peran は dan より.',
-  meaning: 'Pada 今日[きょう]は昨日[きのう]より寒[さむ]いです, yang dinilai ialah hari ini. Kemarin menjadi patokan karena diikuti より, dan 寒[さむ]い adalah ukuran yang dibandingkan. Jadi hari ini lebih dingin daripada kemarin. Tidak perlu menambahkan kata tersendiri untuk “lebih” sebelum kata sifat.\n\nPerbandingan hanya berlaku pada sifat yang disebut. Lebih dingin tidak berarti lebih baik atau lebih buruk secara keseluruhan. Bila A dan B dibalik tetapi sifatnya tetap, arah makna ikut terbalik. Untuk menggambarkan hubungan yang sama dari sisi lain, balik juga sifatnya, misalnya berat menjadi ringan.\n\nより adalah partikelnya; pola kalimat lengkapnya (AはBより～) dibahas di G115. Di bab ini, yang harus dikuasai adalah satu hal: siapa yang dipasangi より. Jawabannya selalu patokan — pihak yang kalah pada sifat itu.',
-  visual: { kind: 'focus', caption: 'Baca より sebagai garis patokan: apa yang di sebelah kirinya adalah pembanding, dan A dinyatakan melampauinya.', items: [
-    { label: 'YANG DINILAI', form: 'A ＋ は', description: 'hal yang dinyatakan “lebih”' },
-    { label: 'PATOKAN', form: 'B ＋ より', description: 'pembanding: “daripada B”' }
-  ] },
-  decisions: { steps: [
-    'Tentukan dua hal yang dibandingkan dan satu sifat yang dinilai.',
-    'Pilih hal yang ingin dinilai sebagai A, lalu beri は.',
-    'Letakkan patokan B sebelum より.',
-    'Periksa: apakah B memang pihak yang kalah pada sifat itu?'
-  ], borderline: { situation: 'Dua ruangan sama-sama terasa hangat, tetapi termometer menunjukkan ruangan ini 24°C dan ruangan itu 28°C.', choice: 'この部屋[へや]はあの部屋[へや]より涼[すず]しいです。', reason: 'Ruangan ini lebih sejuk relatif terhadap ruangan itu. Kalimat tidak mengharuskan ruangan ini dingin secara mutlak; yang dinyatakan adalah hubungan pada ukuran suhu.' } },
-  comparison: { title: 'Dua arah yang menggambarkan hubungan sama', leftLabel: 'このかばんはあのかばんより重[おも]いです。', rightLabel: 'あのかばんはこのかばんより軽[かる]いです。', rows: [
-    { aspect: 'Yang dinilai', left: 'Tas ini.', right: 'Tas itu.' },
-    { aspect: 'Patokan', left: 'Tas itu.', right: 'Tas ini.' },
-    { aspect: 'Ukuran dan arah', left: 'Tas ini lebih berat.', right: 'Tas itu lebih ringan; hubungan beratnya sama.' }
-  ] },
+  particlePages: {
+    formation: {
+      heading: "Letakkan より setelah seluruh frasa patokan.",
+      pattern: "[barang A] ＋ は ＋ [patokan B] ＋ より ＋ [sifat] ＋ です",
+      explanation: "Baca A sebagai barang yang dinilai. より mengikuti B, termasuk kata yang menerangkan B. Kata sifat di akhir kalimat menjelaskan bagaimana A dibandingkan dengan B.",
+      rows: [
+        {
+          use: "Menilai topi merah dengan topi hitam sebagai patokan",
+          ja: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+          translation: "Topi merah lebih murah daripada topi hitam."
+        },
+        {
+          use: "Menilai topi hitam dengan topi merah sebagai patokan",
+          ja: "黒[くろ]い帽子[ぼうし]は赤[あか]い帽子[ぼうし]より高[たか]いです。",
+          translation: "Topi hitam lebih mahal daripada topi merah."
+        }
+      ],
+      note: "Temukan より dan baca frasa tepat sebelumnya sebagai patokan. Setelah itu, periksa barang yang dinilai dan sifat di akhir. Jika posisi kedua topi ditukar, 安[やす]い berubah menjadi 高[たか]い agar hubungan harganya tetap sama."
+    },
+    examples: {
+      heading: "Cari barang, patokan, dan sifat yang dibandingkan.",
+      sentence: {
+        label: "Membandingkan dua kemeja yang terlihat",
+        ja: "このシャツはそのシャツより高[たか]いです。",
+        translation: "Kemeja ini lebih mahal daripada kemeja itu."
+      },
+      dialogue: {
+        label: "Membandingkan harga setelah bertanya kepada penjual",
+        turns: [
+          {
+            ja: "A: このノートはいくらですか。",
+            translation: "A: Berapa harga buku catatan ini?"
+          },
+          {
+            ja: "B: 五百円[ごひゃくえん]です。",
+            translation: "B: Harganya 500 yen."
+          },
+          {
+            ja: "A: そのノートはこのノートより高[たか]いです。",
+            translation: "A: Buku catatan itu lebih mahal daripada buku catatan ini."
+          }
+        ],
+        note: "Setelah penjual menyebut harga buku yang dipegang pelanggan, pelanggan memakai このノートより sebagai patokan. そのノート adalah buku lain di dekat penjual, yang labelnya 800 yen."
+      },
+      reading: {
+        label: "Membaca catatan belanja",
+        ja: "白[しろ]い靴[くつ]は千円[せんえん]です。黒[くろ]い靴[くつ]は二千円[にせんえん]です。白[しろ]い靴[くつ]は黒[くろ]い靴[くつ]より安[やす]いです。",
+        translation: "Sepatu putih harganya 1.000 yen. Sepatu hitam harganya 2.000 yen. Sepatu putih lebih murah daripada sepatu hitam."
+      }
+    },
+    usage: {
+      heading: "Putuskan apakah patokan perlu disebut.",
+      steps: [
+        "Tentukan barang yang ingin kamu jelaskan dan sifat yang ingin dibandingkan. Periksa kedua harga sebelum memilih “lebih murah” atau “lebih mahal”.",
+        "Periksa apakah lawan bicara sudah tahu barang pembandingnya. Sebutkan frasa patokan diikuti より jika perlu memperjelas barang mana yang dibandingkan."
+      ],
+      borderlineTitle: "Saat lawan bicara sudah tahu patokannya",
+      cases: [
+        {
+          ja: "赤[あか]い帽子[ぼうし]のほうが安[やす]いです。",
+          description: "Emi sudah tahu bahwa topi hitam adalah pembandingnya."
+        },
+        {
+          ja: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+          description: "Rina menyebut topi hitam kepada Nao agar patokannya jelas."
+        }
+      ],
+      note: "Kepada Emi, kalimat dengan のほうが cukup karena topi hitam sudah jelas dari obrolan mereka. Kepada Nao, sebutkan 黒[くろ]い帽子[ぼうし]より agar ia bisa mengenali patokannya. Kedua kalimat menyampaikan hubungan harga yang sama jika patokannya sama."
+    },
+    comparison: {
+      heading: "Patokan dan barang yang dinilai pada dua susunan",
+      leftLabel: "Patokan pembanding",
+      rightLabel: "Barang yang dinilai",
+      rows: [
+        {
+          aspect: "Susunan dengan は",
+          left: "黒[くろ]い帽子[ぼうし]より",
+          right: "赤[あか]い帽子[ぼうし]は"
+        },
+        {
+          aspect: "Susunan dengan のほうが",
+          left: "黒[くろ]い帽子[ぼうし]より",
+          right: "赤[あか]い帽子[ぼうし]のほうが"
+        },
+        {
+          aspect: "Peran dalam kedua kalimat",
+          left: "Harga topi hitam dipakai sebagai patokan.",
+          right: "Harga topi merah dinilai lebih rendah."
+        }
+      ],
+      mistakesHeading: "Cocokkan arah perbandingan dengan harga.",
+      mistakes: [
+        {
+          label: "Menyesuaikan perbandingan dengan harga",
+          context: "Topi merah berharga 1.000 yen. Topi hitam berharga 1.500 yen. Rina hendak mendeskripsikan topi merah.",
+          wrong: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より高[たか]いです。",
+          right: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+          reason: "Kalimat awal memiliki susunan yang gramatikal dan berarti harga topi merah lebih tinggi. Label toko menunjukkan harga topi merah lebih rendah, sehingga predikat yang sesuai adalah 安[やす]いです.",
+          kind: "context"
+        }
+      ]
+    },
+    practice: {
+      heading: "Cek pemahamanmu.",
+      intro: "Periksa barang yang dinilai, patokan, dan hubungan harga sebelum memilih."
+    },
+    summary: {
+      heading: "Yang perlu diingat.",
+      points: [
+        "Cari より. Seluruh frasa nomina tepat sebelumnya adalah patokan pembanding.",
+        "Baca barang yang dinilai dan sifat di akhir untuk menentukan arah perbandingan.",
+        "のほうが menandai pilihan yang dinilai. Saat patokan sudah jelas, pilihan itu bisa disebut tanpa mengulang patokan."
+      ],
+      production: {
+        heading: "Bandingkan harga kedua kemeja.",
+        prompt: "Kemeja biru berharga 1.800 yen dan kemeja putih berharga 1.300 yen. Tulis satu kalimat sopan dengan より yang mendeskripsikan harga kemeja biru dengan kemeja putih sebagai patokan."
+      }
+    },
+    tutor: {
+      meaning: {
+        example: {
+          ja: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+          translation: "Topi merah lebih murah daripada topi hitam."
+        },
+        explanation: "Rina menilai harga topi merah dengan patokan harga topi hitam. Karena 1.000 yen lebih rendah daripada 1.500 yen, ia memakai 安[やす]いです, “lebih murah” dalam perbandingan ini.",
+        conclusion: "Ujaran itu memberi urutan harga kedua topi. Label harga masih diperlukan untuk mengetahui angka persisnya, dan anggaran pembeli bisa menentukan apakah topi merah terasa murah.",
+        note: {
+          heading: "Kenali nama barang dan warnanya",
+          body: "帽子[ぼうし] berarti “topi”, 赤[あか]い berarti “merah”, dan 黒[くろ]い berarti “hitam”. Baca warna dan nama barang sebagai satu frasa saat mencari patokan."
+        },
+        contrast: {
+          heading: "Menyebut pilihan dengan のほうが",
+          body: "赤[あか]い帽子[ぼうし]のほうが安[やす]いです。 juga bisa dipahami dalam percakapan ini karena Rina dan Emi sudah tahu topi hitam adalah pembandingnya."
+        }
+      },
+      formation: {
+        intro: "Baca A sebagai barang yang dinilai. より mengikuti B, termasuk kata yang menerangkan B. Kata sifat di akhir kalimat menjelaskan bagaimana A dibandingkan dengan B.",
+        parts: [
+          {
+            form: "[barang A]",
+            label: "Barang yang dinilai"
+          },
+          {
+            form: "は",
+            label: "Penanda topik pada bentuk ini"
+          },
+          {
+            form: "[patokan B]",
+            label: "Frasa lengkap yang menjadi patokan"
+          },
+          {
+            form: "より",
+            label: "Penanda patokan"
+          },
+          {
+            form: "[sifat]",
+            label: "Sifat yang dibandingkan"
+          },
+          {
+            form: "です",
+            label: "Penutup sopan"
+          }
+        ],
+        worked: {
+          parts: [
+            "赤[あか]い帽子[ぼうし]",
+            "は",
+            "黒[くろ]い帽子[ぼうし]",
+            "より",
+            "安[やす]い",
+            "です。"
+          ],
+          translation: "Topi merah lebih murah daripada topi hitam."
+        },
+        rowsHeading: "Baca arah perbandingan dari kata sifat.",
+        headers: {
+          type: "Barang dan patokan",
+          example: "Perbandingan harga",
+          translation: "Arti"
+        },
+        typeNote: "安[やす]い berarti “murah”. 高[たか]い berarti “mahal” saat membicarakan harga.",
+        questionHeading: "Menjawab pertanyaan tentang harga topi merah",
+        questionContext: "Di toko lain, Emi dan Rina melihat dua topi serupa. Rina bisa membaca kedua label harga. Emi meminta harga topi merah, dan Rina menambahkan perbandingannya dengan topi hitam.",
+        turns: [
+          {
+            label: "A",
+            ja: "赤[あか]い帽子[ぼうし]はいくらですか。",
+            translation: "Berapa harga topi merah?"
+          },
+          {
+            label: "B",
+            ja: "千円[せんえん]です。赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+            translation: "Harganya 1.000 yen. Topi merah lebih murah daripada topi hitam."
+          }
+        ],
+        answerNote: "Rina menyebut harga persis topi merah, lalu menambahkan perbandingannya. 黒[くろ]い帽子[ぼうし] berada tepat sebelum より sehingga topi hitam menjadi patokan.",
+        noteHeading: "Cara cepat mengecek arah perbandingan."
+      },
+      examples: {
+        intro: "Baca posisi より, lalu cocokkan kata sifat dengan harga pada situasi.",
+        sentenceContext: "Nao memegang kemeja seharga 1.200 yen. Di dekat Emi ada kemeja seharga 900 yen. Nao membandingkan harga keduanya. シャツ berarti “kemeja”.",
+        dialogueContext: "Pelanggan memegang sebuah buku catatan tanpa label harga. Ia melihat label 800 yen pada buku catatan lain di dekat penjual. ノート berarti “buku catatan”.",
+        readingContext: "Rina mencatat harga dua pasang sepatu untuk dibandingkan sebelum memilih. 靴[くつ] berarti “sepatu”. 白[しろ]い berarti “putih”.",
+        sentenceNote: "Nao menilai kemeja yang dipegangnya dengan そのシャツより sebagai patokan. 高[たか]いです sesuai dengan harga 1.200 yen dibanding 900 yen.",
+        readingNote: "Dua label harga memberi angka persis. Pada kalimat terakhir, 黒[くろ]い靴[くつ]より menandai sepatu hitam sebagai patokan, lalu 安[やす]いです merangkum bahwa harga sepatu putih lebih rendah."
+      },
+      usage: {
+        intro: "Pilihan bentuk bergantung pada apa yang sudah diketahui lawan bicara.",
+        titles: [
+          "Apa yang kamu bandingkan?",
+          "Apakah patokannya sudah jelas?"
+        ],
+        examplesHeading: "Dua ujaran tentang harga topi merah.",
+        context: "Emi dan Rina melihat kedua topi dan baru saja membahas harga topi hitam. Nao datang belakangan dan belum tahu topi mana yang dipakai sebagai pembanding.",
+        examples: [
+          {
+            label: "Patokan sudah dipahami",
+            ja: "赤[あか]い帽子[ぼうし]のほうが安[やす]いです。",
+            translation: "Topi merah lebih murah."
+          },
+          {
+            label: "Patokan perlu disebut",
+            ja: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+            translation: "Topi merah lebih murah daripada topi hitam."
+          }
+        ]
+      },
+      comparison: {
+        intro: "Kedua susunan menyatakan fakta harga yang sama. Saat frasa topi hitam pindah ke awal kalimat, より tetap mengikutinya. Pada susunan kedua, のほうが mengikuti topi merah, yaitu pilihan yang sifatnya dinilai.",
+        closingHeading: "Dua cara menyampaikan harga relatif",
+        closing: "Predikat 安[やす]いです memberi arah perbandingan pada kedua kalimat.",
+        closingExamples: [
+          {
+            ja: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+            translation: "Topi merah lebih murah daripada topi hitam."
+          },
+          {
+            ja: "黒[くろ]い帽子[ぼうし]より赤[あか]い帽子[ぼうし]のほうが安[やす]いです。",
+            translation: "Topi merah lebih murah daripada topi hitam."
+          }
+        ]
+      },
+      practice: {
+        headings: [
+          {
+            questionId: "G060-Q4",
+            heading: "Memilih kalimat yang sesuai label harga"
+          },
+          {
+            questionId: "G060-Q5",
+            heading: "Mengenali peran tiap barang"
+          },
+          {
+            questionId: "G060-Q6",
+            heading: "Memperbaiki kalimat yang membalik hubungan harga"
+          },
+          {
+            questionId: "G060-Q7",
+            heading: "Menyampaikan perbandingan untuk barang pilihan"
+          }
+        ]
+      },
+      summary: {
+        reminder: {
+          ja: "赤[あか]い帽子[ぼうし]は黒[くろ]い帽子[ぼうし]より安[やす]いです。",
+          translation: "Topi merah lebih murah daripada topi hitam."
+        },
+        given: [
+          {
+            ja: "青[あお]いシャツ",
+            translation: "kemeja biru"
+          },
+          {
+            ja: "白[しろ]いシャツ",
+            translation: "kemeja putih"
+          },
+          {
+            ja: "安[やす]い",
+            translation: "murah"
+          },
+          {
+            ja: "高[たか]い",
+            translation: "mahal"
+          }
+        ],
+        rubric: [
+          "Kalimat menilai kemeja biru.",
+          "より mengikuti seluruh frasa kemeja putih sebagai patokan.",
+          "Predikat sopan menyatakan harga kemeja biru lebih tinggi. Susunan dengan は atau のほうが boleh dipakai jika peran kedua kemeja tetap tepat."
+        ],
+        writingHint: "Tulis perbandingan dalam satu kalimat sopan."
+      }
+    }
+  },
+  indonesianContrast: "Dalam “daripada topi hitam”, kata “daripada” mendahului pembanding. Dalam 黒[くろ]い帽子[ぼうし]より, より muncul setelah seluruh frasa patokannya.",
+  meaning: "Rina dan Emi sedang memilih topi di toko. Topi merah berharga 1.000 yen dan topi hitam 1.500 yen. Emi sudah melihat kedua label harga, lalu meminta Rina membandingkan harga topi merah dengan topi hitam.\n\nRina menilai harga topi merah dengan patokan harga topi hitam. Karena 1.000 yen lebih rendah daripada 1.500 yen, ia memakai 安[やす]いです, “lebih murah” dalam perbandingan ini. Ujaran itu memberi urutan harga kedua topi. Label harga masih diperlukan untuk mengetahui angka persisnya, dan anggaran pembeli bisa menentukan apakah topi merah terasa murah.",
+  visual: {
+    kind: "focus",
+    caption: "Pisahkan barang yang dinilai, patokan, dan sifatnya.",
+    items: [
+      {
+        label: "Barang yang dinilai",
+        form: "赤[あか]い帽子[ぼうし]",
+        description: "Topi merah, barang yang sedang dinilai."
+      },
+      {
+        label: "Penanda topik",
+        form: "は",
+        description: "Menetapkan topi merah sebagai topik kalimat ini."
+      },
+      {
+        label: "Patokan pembanding",
+        form: "黒[くろ]い帽子[ぼうし]",
+        description: "Topi hitam, barang yang dipakai sebagai pembanding."
+      },
+      {
+        label: "Penanda patokan",
+        form: "より",
+        description: "Mengikuti seluruh frasa “topi hitam”."
+      },
+      {
+        label: "Sifat",
+        form: "安[やす]い",
+        description: "Murah. Dalam pola ini, harganya lebih rendah daripada patokan."
+      },
+      {
+        label: "Penutup sopan",
+        form: "です。",
+        description: "Mengakhiri predikat kata sifat dalam bentuk sopan."
+      }
+    ]
+  },
+  decisions: {
+    steps: [
+      "Tentukan barang yang ingin kamu jelaskan dan sifat yang ingin dibandingkan. Periksa kedua harga sebelum memilih “lebih murah” atau “lebih mahal”.",
+      "Periksa apakah lawan bicara sudah tahu barang pembandingnya. Sebutkan frasa patokan diikuti より jika perlu memperjelas barang mana yang dibandingkan."
+    ],
+    borderline: {
+      situation: "Emi dan Rina melihat kedua topi dan baru saja membahas harga topi hitam. Nao datang belakangan dan belum tahu topi mana yang dipakai sebagai pembanding.",
+      choice: "赤[あか]い帽子[ぼうし]のほうが安[やす]いです。",
+      reason: "Kepada Emi, kalimat dengan のほうが cukup karena topi hitam sudah jelas dari obrolan mereka. Kepada Nao, sebutkan 黒[くろ]い帽子[ぼうし]より agar ia bisa mengenali patokannya. Kedua kalimat menyampaikan hubungan harga yang sama jika patokannya sama."
+    }
+  },
+  comparison: {
+    title: "Patokan dan barang yang dinilai pada dua susunan",
+    leftLabel: "Patokan pembanding",
+    rightLabel: "Barang yang dinilai",
+    rows: [
+      {
+        aspect: "Susunan dengan は",
+        left: "黒[くろ]い帽子[ぼうし]より",
+        right: "赤[あか]い帽子[ぼうし]は"
+      },
+      {
+        aspect: "Susunan dengan のほうが",
+        left: "黒[くろ]い帽子[ぼうし]より",
+        right: "赤[あか]い帽子[ぼうし]のほうが"
+      },
+      {
+        aspect: "Peran dalam kedua kalimat",
+        left: "Harga topi hitam dipakai sebagai patokan.",
+        right: "Harga topi merah dinilai lebih rendah."
+      }
+    ]
+  },
   examples: [
-    { kind: 'sentence', context: 'Kamu memeriksa suhu pagi sebelum memilih pakaian: hari ini 10°C dan kemarin 16°C.', ja: '今日[きょう]は昨日[きのう]より寒[さむ]いです。', translation: 'Hari ini lebih dingin daripada kemarin.', note: '今日[きょう] yang dinilai; 昨日[きのう] menjadi patokan. Kalimat sesuai dengan suhu hari ini yang lebih rendah.' },
-    { kind: 'dialogue', context: 'Dua tas ditimbang di toko: tas ini 2 kg dan tas itu 1 kg. Teman memastikan hasilnya.', ja: 'A：このかばんはあのかばんより重[おも]いですか。\nB：はい、重[おも]いです。', translation: 'A: Apakah tas ini lebih berat daripada tas itu?\nB: Ya, lebih berat.', note: 'Jawaban singkat tetap memakai patokan dari pertanyaan. “Berat” di sini berarti lebih berat dibanding tas itu.' },
-    { kind: 'reading', context: 'Kamu mencatat hasil pengamatan dua kamar penginapan sebelum memilih.', ja: 'この部屋[へや]はあの部屋[へや]より大[おお]きいです。窓[まど]も大[おお]きいです。でも、あの部屋[へや]はこの部屋[へや]より安[やす]いです。', translation: 'Kamar ini lebih besar daripada kamar itu. Jendelanya juga besar. Namun, kamar itu lebih murah daripada kamar ini.', note: 'Ukuran dan harga memakai perbandingan tersendiri. Kamar yang lebih besar belum tentu lebih murah.' }
+    {
+      kind: "sentence",
+      context: "Nao memegang kemeja seharga 1.200 yen. Di dekat Emi ada kemeja seharga 900 yen. Nao membandingkan harga keduanya. シャツ berarti “kemeja”.",
+      ja: "このシャツはそのシャツより高[たか]いです。",
+      translation: "Kemeja ini lebih mahal daripada kemeja itu.",
+      note: "Nao menilai kemeja yang dipegangnya dengan そのシャツより sebagai patokan. 高[たか]いです sesuai dengan harga 1.200 yen dibanding 900 yen."
+    },
+    {
+      kind: "dialogue",
+      context: "Pelanggan memegang sebuah buku catatan tanpa label harga. Ia melihat label 800 yen pada buku catatan lain di dekat penjual. ノート berarti “buku catatan”.",
+      ja: "A: このノートはいくらですか。\nB: 五百円[ごひゃくえん]です。\nA: そのノートはこのノートより高[たか]いです。",
+      translation: "A: Berapa harga buku catatan ini?\nB: Harganya 500 yen.\nA: Buku catatan itu lebih mahal daripada buku catatan ini.",
+      note: "Setelah penjual menyebut harga buku yang dipegang pelanggan, pelanggan memakai このノートより sebagai patokan. そのノート adalah buku lain di dekat penjual, yang labelnya 800 yen."
+    },
+    {
+      kind: "reading",
+      context: "Rina mencatat harga dua pasang sepatu untuk dibandingkan sebelum memilih. 靴[くつ] berarti “sepatu”. 白[しろ]い berarti “putih”.",
+      ja: "白[しろ]い靴[くつ]は千円[せんえん]です。黒[くろ]い靴[くつ]は二千円[にせんえん]です。白[しろ]い靴[くつ]は黒[くろ]い靴[くつ]より安[やす]いです。",
+      translation: "Sepatu putih harganya 1.000 yen. Sepatu hitam harganya 2.000 yen. Sepatu putih lebih murah daripada sepatu hitam.",
+      note: "Dua label harga memberi angka persis. Pada kalimat terakhir, 黒[くろ]い靴[くつ]より menandai sepatu hitam sebagai patokan, lalu 安[やす]いです merangkum bahwa harga sepatu putih lebih rendah."
+    }
   ],
-  production: { prompt: 'Bandingkan dua tas: katakan tas ini lebih berat daripada tas itu.', given: ['このかばん — tas ini: 2 kg', 'あのかばん — tas itu: 1 kg', '重[おも]い — berat'], rubric: ['Tas ini menjadi topik dengan は.', 'Tas itu menjadi patokan dengan より.', 'Sifat 重[おも]い dipakai bentuk positif biasa.'], sample: 'このかばんはあのかばんより重[おも]いです。', translation: 'Tas ini lebih berat daripada tas itu.', note: 'Jangan menaruh より setelah tas ini — yang dipasangi より selalu patokannya.' },
+  production: {
+    prompt: "Kemeja biru berharga 1.800 yen dan kemeja putih berharga 1.300 yen. Tulis satu kalimat sopan dengan より yang mendeskripsikan harga kemeja biru dengan kemeja putih sebagai patokan.",
+    given: [
+      "青[あお]いシャツ — kemeja biru",
+      "白[しろ]いシャツ — kemeja putih",
+      "安[やす]い — murah",
+      "高[たか]い — mahal"
+    ],
+    rubric: [
+      "Kalimat menilai kemeja biru.",
+      "より mengikuti seluruh frasa kemeja putih sebagai patokan.",
+      "Predikat sopan menyatakan harga kemeja biru lebih tinggi. Susunan dengan は atau のほうが boleh dipakai jika peran kedua kemeja tetap tepat."
+    ],
+    sample: "青[あお]いシャツは白[しろ]いシャツより高[たか]いです。",
+    translation: "Kemeja biru lebih mahal daripada kemeja putih.",
+    note: "Terima juga 白[しろ]いシャツより青[あお]いシャツのほうが高[たか]いです。 Kedua bentuk menilai kemeja biru dan memakai kemeja putih sebagai patokan."
+  },
   questions: [
-    { prompt: 'Termometer menunjukkan hari ini 30°C dan kemarin 24°C. Pilih perbandingan suhu yang sesuai.', stem: '', options: ['今日[きょう]は昨日[きのう]より寒[さむ]いです。', '昨日[きのう]は今日[きょう]より暑[あつ]いです。', '今日[きょう]は昨日[きのう]より暑[あつ]いです。', '今日[きょう]も昨日[きのう]も寒[さむ]いです。'], answer: 2, feedback: ['Bentuknya gramatikal, tetapi arah suhu terbalik: hari ini lebih panas, bukan lebih dingin.', 'Bentuknya gramatikal, tetapi kemarin 24°C tidak lebih panas daripada hari ini 30°C.', 'Tepat. Hari ini menjadi yang dinilai, kemarin patokan, dan 暑[あつ]い sesuai suhu yang lebih tinggi.', 'Ini pernyataan tentang kedua hari, bukan perbandingan yang diminta; juga tidak menyampaikan selisih arah suhu.'] },
-    { prompt: 'Apa yang dapat disimpulkan tanpa menambah informasi lain?', stem: 'この部屋[へや]はあの部屋[へや]より明[あか]るいです。', options: ['Kamar ini lebih terang daripada kamar itu.', 'Kamar itu lebih terang daripada kamar ini.', 'Kamar ini lebih baik dalam segala hal.', 'Kamar itu pasti gelap sepanjang hari.'], answer: 0, feedback: ['Tepat. この部屋[へや] adalah yang dinilai lebih terang; あの部屋[へや] adalah patokannya.', 'Ini membalik peran topik dan patokan sehingga membalik informasi kalimat.', 'Kalimat hanya membandingkan terang, bukan mutu kamar secara keseluruhan.', 'Lebih terang adalah perbandingan relatif. Kedua kamar bisa sama-sama terang; tidak ada keterangan sepanjang hari.'] },
-    { prompt: 'Tas ini 4 kg dan tas itu 2 kg. Kalimat berikut gramatikal, tetapi tidak sesuai data. Pilih perbaikan yang mempertahankan tas ini sebagai topik.', stem: 'このかばんはあのかばんより軽[かる]いです。', options: ['あのかばんはこのかばんより重[おも]いです。', 'このかばんはあのかばんより重[おも]いです。', 'このかばんはあのかばんより軽[かる]いですか。', 'このかばんはあのかばんより安[やす]いです。'], answer: 1, feedback: ['Kalimat ini gramatikal, tetapi tetap membalik hubungan berat dan juga mengganti topik.', 'Tepat. Tas ini 4 kg lebih berat daripada patokan tas itu 2 kg; topiknya tetap tas ini.', 'Menambahkan か mengubahnya menjadi pertanyaan, bukan memperbaiki pernyataan agar sesuai data.', 'Kalimat ini gramatikal, tetapi membandingkan harga yang tidak diberikan. Itu bukan perbaikan hubungan berat.'] },
-    { prompt: 'Lengkapi pernyataan “Musim panas lebih panas daripada musim semi”.', stem: '夏[なつ]は春[はる]＿＿暑[あつ]いです。', options: ['まで', 'だけ', 'から', 'より'], answer: 3, feedback: ['まで menunjukkan batas; tidak menandai musim semi sebagai patokan perbandingan suhu di sini.', 'だけ membatasi unsur, bukan membentuk hubungan “lebih panas daripada musim semi”.', 'から dapat menunjukkan asal atau awal, tetapi tidak membentuk perbandingan sifat pada kalimat ini.', 'Tepat. 春[はる]より menjadikan musim semi patokan bagi suhu musim panas.'] }
+    {
+      prompt: "Kamu memegang kemeja seharga 900 yen. Kemeja di dekat temanmu berharga 1.400 yen. Pilih kalimat dengan より yang mendeskripsikan kemeja di tanganmu.",
+      stem: "",
+      options: [
+        "このシャツはそのシャツより高[たか]いです。",
+        "そのシャツはこのシャツより安[やす]いです。",
+        "このシャツはそのシャツより安[やす]いです。",
+        "このシャツのほうが安[やす]いです。"
+      ],
+      answer: 2,
+      feedback: [
+        "Barang dan patokannya sesuai. 高[たか]いです menyatakan bahwa kemeja di tanganmu lebih mahal, padahal harganya 900 yen.",
+        "そのシャツは menjadikan kemeja di dekat temanmu sebagai barang yang dinilai. Kalimat ini juga menyebutnya lebih murah, padahal harganya 1.400 yen.",
+        "Tepat. このシャツは menilai kemeja di tanganmu. そのシャツより menjadikan kemeja di dekat temanmu patokan, dan 900 yen lebih rendah daripada 1.400 yen.",
+        "Kalimat ini wajar jika patokannya sudah diketahui. Soal meminta patokannya disebut dengan より."
+      ]
+    },
+    {
+      prompt: "Di toko sepatu, penjual membandingkan sepatu biru (青[あお]い靴[くつ]) dan sepatu hitam. Tentukan barang yang dinilai, patokan, dan hubungan harganya.",
+      stem: "黒[くろ]い靴[くつ]より青[あお]い靴[くつ]のほうが高[たか]いです。",
+      options: [
+        "Sepatu biru dinilai lebih mahal. Patokannya sepatu hitam.",
+        "Sepatu hitam dinilai lebih mahal. Patokannya sepatu biru.",
+        "Sepatu biru dinilai lebih murah. Patokannya sepatu hitam.",
+        "Sepatu hitam dinilai lebih murah. Patokannya sepatu biru."
+      ],
+      answer: 0,
+      feedback: [
+        "Tepat. より mengikuti sepatu hitam sebagai patokan. のほうが mengikuti sepatu biru, dan 高[たか]いです menyatakan harganya lebih tinggi.",
+        "Letak より setelah 黒[くろ]い靴[くつ] menunjukkan bahwa sepatu hitam adalah patokan. Sepatu biru yang dinilai lebih mahal.",
+        "Barang dan patokannya sesuai. 高[たか]いです menyatakan harga yang lebih tinggi.",
+        "Hubungan harga dapat diungkapkan seperti ini dalam susunan lain. Pada kalimat yang diberikan, より menempatkan sepatu hitam sebagai patokan dan のほうが menempatkan sepatu biru sebagai barang yang dinilai."
+      ]
+    },
+    {
+      prompt: "Payung merah berharga 700 yen. Payung hitam berharga 1.000 yen. Kamu ingin mendeskripsikan payung merah dengan payung hitam sebagai patokan. Pilih revisi yang memakai より dan sesuai harga.",
+      stem: "赤[あか]い傘[かさ]は黒[くろ]い傘[かさ]より高[たか]いです。",
+      options: [
+        "黒[くろ]い傘[かさ]は赤[あか]い傘[かさ]より安[やす]いです。",
+        "赤[あか]い傘[かさ]のほうが安[やす]いです。",
+        "赤[あか]い傘[かさ]より黒[くろ]い傘[かさ]のほうが安[やす]いです。",
+        "赤[あか]い傘[かさ]は黒[くろ]い傘[かさ]より安[やす]いです。"
+      ],
+      answer: 3,
+      feedback: [
+        "Kalimat ini menilai payung hitam lebih murah daripada payung merah. Harga 1.000 yen untuk payung hitam lebih tinggi dari 700 yen.",
+        "Penilaiannya sesuai. Soal meminta payung hitam disebut sebagai patokan dengan より.",
+        "赤[あか]い傘[かさ]より menjadikan payung merah sebagai patokan. Kalimat ini menilai payung hitam lebih murah, padahal harganya lebih tinggi.",
+        "Tepat. Susunan kalimat awal sudah gramatikal. Ganti 高[たか]いです dengan 安[やす]いです agar penilaian terhadap payung merah sesuai label."
+      ]
+    },
+    {
+      prompt: "Kamu membandingkan dua tas. Tas kain (布[ぬの]のかばん) berharga 1.200 yen. Tas kulit (革[かわ]のかばん) berharga 2.000 yen. Pilih kalimat dengan より yang menilai tas kulit terhadap tas kain.",
+      stem: "",
+      options: [
+        "布[ぬの]のかばんより革[かわ]のかばんのほうが安[やす]いです。",
+        "布[ぬの]のかばんより革[かわ]のかばんのほうが高[たか]いです。",
+        "革[かわ]のかばんより布[ぬの]のかばんのほうが高[たか]いです。",
+        "革[かわ]のかばんのほうが高[たか]いです。"
+      ],
+      answer: 1,
+      feedback: [
+        "より dan のほうが menunjukkan barang yang sesuai. 安[やす]いです menyatakan tas kulit lebih murah, sementara harganya 2.000 yen.",
+        "Tepat. 布[ぬの]のかばんより menandai tas kain sebagai patokan. 革[かわ]のかばんのほうが高[たか]いです menyatakan harga tas kulit lebih tinggi.",
+        "革[かわ]のかばんより menjadikan tas kulit patokan. Kalimat ini menilai tas kain lebih mahal, padahal harganya 1.200 yen.",
+        "Hubungan harga tas kulit sesuai jika pembandingnya sudah diketahui. Soal meminta tas kain disebut secara eksplisit dengan より."
+      ]
+    }
   ],
-  summary: ['より menandai patokan: yang diikuti より selalu yang kalah.', 'Sifatnya bentuk positif biasa — tanpa kata “lebih” tambahan.', 'Ditanya どちらが～? Jawab dengan ～のほうが～ (G059).']
+  summary: [
+    "Cari より. Seluruh frasa nomina tepat sebelumnya adalah patokan pembanding.",
+    "Baca barang yang dinilai dan sifat di akhir untuk menentukan arah perbandingan.",
+    "のほうが menandai pilihan yang dinilai. Saat patokan sudah jelas, pilihan itu bisa disebut tanpa mengulang patokan."
+  ]
 };

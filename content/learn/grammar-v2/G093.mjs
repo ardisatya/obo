@@ -1,118 +1,512 @@
 export default {
-  id: 'G093',
-  title: 'Menanyakan lokasi dengan 〜どこにありますか',
-  heading: '“Di mana...?” — menanyakan tempat suatu benda berada.',
-  definition: 'Bahasa Indonesia memakai “di mana” untuk menanyakan lokasi. Bahasa Jepang memakai どこにありますか: 図書館[としょかん]はどこにありますか — “Perpustakaan ada di mana?” Pola ini menanyakan lokasi benda; untuk orang, kata kerjanya berubah menjadi います (lihat Perbandingan).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: 'どこ', label: 'KATA TANYA', note: 'どこ = di mana' },
-      { form: 'に', label: 'TEMPAT BERADA', note: 'に menandai tempat keberadaan (U06)' },
-      { form: 'ありますか', label: 'KEBERADAAN BENDA', note: 'あります = ada, untuk benda' }
-    ],
-    caption: '図書館[としょかん]はどこにありますか — “Perpustakaan ada di mana?” Pertanyaan lokasi yang paling dasar di N5.',
-    example: { ja: 'すみません、トイレはどこにありますか。', translation: 'Maaf, toilet ada di mana?' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Topik は、tanya どこに、tutup ありますか.', pattern: 'N は どこにありますか',
-      groups: [
-        { group: 'Benda — あります', verb: '図書館[としょかん]', stem: 'どこに', result: '図書館[としょかん]はどこにありますか。' },
-        { group: 'Orang — います', verb: '先生[せんせい]', stem: 'どこに', result: '先生[せんせい]はどこにいますか。' },
-        { group: 'Jawaban lokasi', verb: '駅[えき]の前[まえ]', stem: 'に', result: '駅[えき]の前[まえ]にあります。' }
-      ],
-      variants: [
-        { use: 'Jawaban — tempat', ja: '駅[えき]の前[まえ]にあります。', translation: 'Ada di depan stasiun.' },
-        { use: 'Jawaban — orang', ja: '先生[せんせい]は教室[きょうしつ]にいます。', translation: 'Guru ada di kelas.' },
-        { use: 'Negatif — tidak ada di sini', ja: 'ここにありません。', translation: 'Tidak ada di sini.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai あります untuk orang. 先生[せんせい]はどこにありますか salah — orang memakai います: 先生[せんせい]はどこにいますか. Jangan juga memakai で untuk tempat berada; tempat keberadaan memakai に (G022 memakai で hanya untuk tempat kegiatan).'
-    },
-    examples: {
-      heading: 'Tiga situasi menanyakan lokasi.',
-      sentence: { label: '1 · Kalimat tunggal — di stasiun', ja: 'すみません、銀行[ぎんこう]はどこにありますか。', translation: 'Maaf, bank ada di mana?' },
-      dialogue: {
-        label: '2 · Dialog — mencari toilet',
-        turns: [
-          { ja: 'A：すみません、トイレはどこにありますか。', translation: 'Maaf, toilet ada di mana?' },
-          { ja: 'B：あそこにありますよ。', translation: 'Ada di sana.' }
-        ],
-        note: 'Jawaban singkat memakai あそこにあります — tempatnya ditunjuk dengan あそこ, lalu ditutup あります. Pola jawaban lengkapnya adalah G094.'
+  "id": "G093",
+  "title": "Nはどこにありますか · Menanyakan letak",
+  "heading": "Kuncinya ada di mana?",
+  "definition": "Kamu mau keluar rumah dan sedang mencari kunci yang biasa dipakai. Kamu tahu kunci mana yang dicari, tetapi belum tahu letaknya. Kamu pun bertanya kepada teman di rumah.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "鍵[かぎ]は",
+        "label": "Benda yang dibahas"
       },
-      reading: { label: '3 · Bacaan singkat — hari pertama di sekolah', ja: '今日[きょう]は学校[がっこう]の初[はじ]めての日[ひ]です。「すみません、図書館[としょかん]はどこにありますか。」「2階[かい]にありますよ。」「教室[きょうしつ]はどこにありますか。」「3階[かい]にありますよ。」', translation: 'Hari ini hari pertama di sekolah. “Maaf, perpustakaan ada di mana?” “Ada di lantai 2.” “Kelas ada di mana?” “Ada di lantai 3.”' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Kamu menanyakan lokasi sesuatu? Kalau menyatakan lokasi → G094 atau G095.',
-        'Tentukan bendanya benda atau orang: benda → あります, orang → います.',
-        'Taruh benda itu sebagai topik dengan は, lalu どこに.',
-        'Tutup dengan ありますか (benda) atau いますか (orang).'
-      ],
-      borderlineTitle: 'Kasus batas: benda atau orang?',
-      borderline: 'あります untuk benda dan tempat (本[ほん], 図書館[としょかん], 駅[えき]), います untuk orang dan hewan (先生[せんせい], 友達[ともだち], 猫[ねこ]). 先生[せんせい]はどこにありますか salah karena guru adalah orang. Sebaliknya, 本[ほん]はどこにいますか juga salah karena buku adalah benda. Uji cepatnya selalu: apakah yang dicari bisa bergerak sendiri? Kalau ya, います; kalau tidak, あります.'
-    },
-    comparison: {
-      heading: 'どこにありますか vs どこにいますか — benda vs orang.', leftLabel: '〜どこにありますか', rightLabel: '〜どこにいますか',
-      rows: [
-        { aspect: 'Yang dicari', left: 'Benda atau tempat', right: 'Orang atau hewan' },
-        { aspect: 'Kata kerja', left: 'あります', right: 'います' },
-        { aspect: 'Contoh', left: '本[ほん]はどこにありますか。 buku ada di mana', right: '先生[せんせい]はどこにいますか。 guru ada di mana' }
-      ],
-      note: 'Pertanyaannya sama (“di mana?”), jawabannya beda mesin. Salah memilih kata kerja membuat kalimatmu salah meski lokasinya benar.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '先生[せんせい]はどこにありますか。', right: '先生[せんせい]はどこにいますか。', reason: 'Guru adalah orang — orang memakai います, bukan あります.' },
-        { wrong: '図書館[としょかん]はどこでありますか。', right: '図書館[としょかん]はどこにありますか。', reason: 'Tempat keberadaan memakai に, bukan で. で dipakai untuk tempat kegiatan (G022).' },
-        { wrong: 'どこに図書館[としょかん]はありますか。', right: '図書館[としょかん]はどこにありますか。', reason: 'Topik (図書館[としょかん]は) di awal, kata tanya どこに di tengah. Jangan menaruh どこに di depan topik.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        '〜どこにありますか = “di mana (benda) itu?”: N は どこにありますか.',
-        'Orang dan hewan memakai います: 〜どこにいますか.',
-        'Tempat keberadaan memakai に, bukan で — dan topik は selalu di awal.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Tanyakan di mana perpustakaan dan di mana toilet, lalu jawab bahwa perpustakaan ada di lantai 2.' }
+      {
+        "form": "どこに",
+        "label": "Lokasi yang ditanyakan"
+      },
+      {
+        "form": "ありますか",
+        "label": "Predikat dan penanda tanya"
+      }
+    ],
+    "caption": "Topik · Lokasi yang ditanyakan · Predikat dan penanda tanya",
+    "example": {
+      "ja": "鍵[かぎ]はどこにありますか。",
+      "translation": "Kuncinya ada di mana?"
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai satu kata “di mana” untuk benda maupun orang: “Guru ada di mana?” dan “Buku ada di mana?” sama-sama memakai “ada”. Bahasa Jepang membedakan kata kerjanya: benda memakai あります, orang memakai います. Jadi “guru ada di mana” menjadi 先生[せんせい]はどこにいますか, sedangkan “buku ada di mana” menjadi 本[ほん]はどこにありますか. Perbedaan ini tidak ada dalam bahasa Indonesia dan harus dihafalkan sebagai pasangan.',
-  meaning: 'どこにありますか menanyakan lokasi suatu benda. Susunannya tetap: benda yang dicari menjadi topik dengan は, lalu どこに, lalu ありますか. 図書館[としょかん]はどこにありますか berarti “perpustakaan ada di mana?” — dan jawaban lengkapnya memakai pola G094: 図書館[としょかん]は駅[えき]の前[まえ]にあります.\n\nUntuk orang dan hewan, kata kerjanya berubah menjadi います: 先生[せんせい]はどこにいますか. Ini bukan pilihan gaya — memakai あります untuk orang adalah kesalahan. Sebaliknya, memakai います untuk benda juga salah. Pasangan あります/います adalah pembeda paling penting di bab lokasi ini.\n\nPerhatikan juga partikelnya: tempat keberadaan memakai に, bukan で. で dipakai untuk tempat kegiatan (G022) — “belajar di perpustakaan” memakai で, tetapi “perpustakaan ada di mana” memakai に. Tertukar keduanya adalah kesalahan khas bab ini.',
-  visual: { kind: 'formation', caption: 'Topik は, tanya どこに, tutup ありますか.', items: [
-    { label: 'Topik yang dicari', form: '図書館[としょかん]は', description: 'perpustakaan — bendanya' },
-    { label: 'Kata tanya lokasi', form: 'どこに', description: 'di mana' },
-    { label: 'Keberadaan benda', form: 'ありますか', description: 'ada (benda)?' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kamu menanyakan lokasi sesuatu.',
-    'Tentukan bendanya benda atau orang: benda → あります, orang → います.',
-    'Taruh yang dicari sebagai topik dengan は.',
-    'Tambahkan どこに dan tutup dengan ありますか atau いますか.'
-  ], borderline: { situation: 'Kamu baru sampai di sekolah dan mencari guru, tetapi kamu tidak tahu ia di kelas atau di kantor.', choice: 'すみません、先生[せんせい]はどこにいますか。', reason: 'Yang dicari adalah orang, jadi kata kerjanya います. Memakai あります untuk guru salah, meski pertanyaannya sama-sama “di mana”.' } },
-  comparison: { title: 'Menanyakan lokasi atau menyatakan lokasi', leftLabel: '図書館[としょかん]はどこにありますか。', rightLabel: '図書館[としょかん]は駅[えき]の前[まえ]にあります。', rows: [
-    { aspect: 'Isi utama', left: 'Perpustakaan ada di mana? (pertanyaan).', right: 'Perpustakaan ada di depan stasiun (pernyataan).' },
-    { aspect: 'Kata tanya', left: 'Ada どこ — menanyakan lokasi.', right: 'Tidak ada どこ — lokasinya sudah disebut.' },
-    { aspect: 'Jawaban yang diharapkan', left: 'Lokasi perpustakaan.', right: 'Tidak perlu dijawab — ini pemberitahuan.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu baru tiba di kota dan mencari bank.', ja: 'すみません、銀行[ぎんこう]はどこにありますか。', translation: 'Maaf, bank ada di mana?', note: '銀行[ぎんこう]は menjadi topik; どこに menanyakan lokasinya.' },
-    { kind: 'dialogue', context: 'Di sekolah, kamu mencari toilet.', ja: 'A：すみません、トイレはどこにありますか。\nB：あそこにありますよ。', translation: 'A: Maaf, toilet ada di mana?\nB: Ada di sana.', note: 'Jawaban singkat: あそこにあります — tempatnya ditunjuk, kata kerjanya tetap あります.' },
-    { kind: 'reading', context: 'Hari pertama di sekolah baru, kamu bertanya tentang dua tempat.', ja: '今日[きょう]は学校[がっこう]の初[はじ]めての日[ひ]です。「すみません、図書館[としょかん]はどこにありますか。」「2階[かい]にありますよ。」', translation: 'Hari ini hari pertama di sekolah. “Maaf, perpustakaan ada di mana?” “Ada di lantai 2.”', note: 'Satu pertanyaan lokasi dengan jawaban singkat memakai angka lantai dan にあります.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Rangkai pertanyaan letak",
+      "pattern": "Nは + どこに + ありますか",
+      "groups": [
+        {
+          "group": "Mencari kunci",
+          "verb": "鍵[かぎ]は",
+          "stem": "どこにありますか",
+          "result": "鍵[かぎ]はどこにありますか。"
+        },
+        {
+          "group": "Mencari kamus yang dibicarakan",
+          "verb": "その辞書[じしょ]は",
+          "stem": "どこにありますか",
+          "result": "その辞書[じしょ]はどこにありますか。"
+        },
+        {
+          "group": "Menanyakan letak toilet",
+          "verb": "トイレは",
+          "stem": "どこにありますか",
+          "result": "トイレはどこにありますか。"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Topik disebut · Kamu mencari rak untuk menyimpan buku. 棚[たな] berarti “rak”.",
+          "ja": "棚[たな]はどこにありますか。",
+          "translation": "Raknya ada di mana?"
+        },
+        {
+          "use": "Topik sudah jelas · Teman baru berkata 辞書[じしょ]がありますよ。 (“Ada kamus, lho.”). Kamu ingin tahu letaknya.",
+          "ja": "どこにありますか。",
+          "translation": "Ada di mana?"
+        }
+      ],
+      "note": "Letakkan に tepat setelah どこ. Pada pertanyaan letak ini, に menghubungkan tempat yang dicari dengan predikat keberadaan あります. Susunan itu tetap sama saat topiknya sudah dipahami."
+    },
+    "examples": {
+      "heading": "Cocokkan benda dan tempatnya",
+      "sentence": {
+        "label": "Kamus di rumah",
+        "ja": "日本語[にほんご]の辞書[じしょ]はどこにありますか。",
+        "translation": "Kamus bahasa Jepangnya ada di mana?"
+      },
+      "dialogue": {
+        "label": "Mencari microwave saat bertamu",
+        "turns": [
+          {
+            "ja": "A: すみません、電子[でんし]レンジはどこにありますか。",
+            "translation": "A: Permisi, microwave-nya ada di mana?"
+          },
+          {
+            "ja": "B: 冷蔵庫[れいぞうこ]の隣[となり]にあります。",
+            "translation": "B: Di sebelah kulkas."
+          },
+          {
+            "ja": "A: ありがとうございます。",
+            "translation": "A: Terima kasih."
+          }
+        ],
+        "note": "Microwave adalah benda yang dicari. Tuan rumah memakai kulkas sebagai patokan lokasi dan menjawab dengan 冷蔵庫[れいぞうこ]の隣[となり]にあります. Letak microwave dijelaskan tanpa mengulang namanya."
+      },
+      "reading": {
+        "label": "Setelah kamar dirapikan",
+        "ja": "部屋[へや]を片[かた]づけました。\n「本[ほん]はどこにありますか。」\n「テーブルの下[した]にあります。」",
+        "translation": "Saya sudah merapikan kamar.\n“Bukunya ada di mana?”\n“Di bawah meja.”"
+      }
+    },
+    "usage": {
+      "heading": "Tentukan informasi yang kamu butuhkan",
+      "steps": [
+        "Tentukan benda yang ingin kamu cari. Jika ada beberapa benda sejenis, gunakan nama yang lebih spesifik.",
+        "Pakai どこ jika kamu membutuhkan informasi tempat. Jika tempatnya sudah disebut dan kamu ingin tahu apakah bendanya ada di sana, pakai pertanyaan konfirmasi.",
+        "Sebutkan benda dengan は agar lawan bicara tahu apa yang ingin kamu bahas, terutama jika ada beberapa benda yang mungkin dimaksud. Jika bendanya sudah jelas, kamu bisa langsung bertanya どこにありますか。",
+        "Periksa urutannya. に mengikuti どこ, lalu あります diikuti か."
+      ],
+      "borderlineTitle": "Kalau ada dua benda yang baru disebut",
+      "borderline": "Temanmu baru menyebut sebuah buku dan sebuah kotak. Kamu sedang mencari kotaknya.\n\n箱[はこ]はどこにありますか。 — Kotaknya ada di mana?\n\nDengan 箱[はこ]は, temanmu tahu bahwa kamu mencari kotak. Kalau kamu hanya bertanya どこにありますか, ia bisa mengira kamu mencari buku. Jika kamu sedang menunjuk kotak di foto dan maksudnya jelas bagi kalian berdua, pertanyaan tanpa topik eksplisit juga wajar."
+    },
+    "comparison": {
+      "heading": "Meminta lokasi atau mengecek satu tempat",
+      "leftLabel": "Nはどこにありますか",
+      "rightLabel": "LokasiにNがありますか",
+      "rows": [
+        {
+          "aspect": "Contoh",
+          "left": "鍵[かぎ]はどこにありますか。",
+          "right": "箱[はこ]の中[なか]に鍵[かぎ]がありますか。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Kuncinya ada di mana?",
+          "right": "Apakah ada kunci di dalam kotak?"
+        },
+        {
+          "aspect": "Informasi yang dicari",
+          "left": "Letak kunci yang sedang dibahas.",
+          "right": "Ada atau tidaknya kunci di lokasi yang disebut."
+        },
+        {
+          "aspect": "Contoh jawaban",
+          "left": "箱[はこ]の中[なか]です。 — Di dalam kotak.",
+          "right": "はい、あります。 — Ya, ada."
+        }
+      ],
+      "note": "どこ membuka pertanyaan yang meminta lokasi. Pada pertanyaan tentang kotak, lokasinya sudah disebutkan. Jawaban はい、あります。 mengonfirmasi bahwa kunci ada di sana.",
+      "mistakesHeading": "Periksa partikel dan tujuan pertanyaan",
+      "mistakes": [
+        {
+          "wrong": "鍵[かぎ]はどこでありますか。",
+          "right": "鍵[かぎ]はどこにありますか。",
+          "reason": "Untuk letak kunci, あります menyatakan keberadaan benda dan lokasinya ditandai dengan に. Dalam konteks ini, どこで perlu diganti dengan どこに."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "箱[はこ]の中[なか]に鍵[かぎ]がありますか。",
+          "right": "鍵[かぎ]はどこにありますか。",
+          "reason": "Kalimat tentang kotak tetap gramatikal dan cocok untuk meminta konfirmasi ya atau tidak. Jika kamu belum memiliki dugaan tempat dan ingin tahu letak kunci, gunakan pertanyaan dengan どこに."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya sebelum memilih jawaban. Perhatikan benda yang dirujuk, informasi yang diminta, dan kata posisi yang muncul."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan Nはどこにありますか untuk **menanyakan letak benda atau fasilitas**.",
+        "Rangkai benda + は, lalu どこに dan ありますか. に menandai lokasi keberadaan, dan か menandai pertanyaan.",
+        "Jika bendanya sudah jelas bagi kedua pihak, cukup tanyakan どこにありますか。 Saat ada beberapa kemungkinan, sebutkan bendanya.\n\nSaat bersiap pergi, kamu mencari tas yang biasa dipakai. かばん berarti “tas”.\nかばんはどこにありますか。 — Tasnya ada di mana?"
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua pertanyaan sopan.\n\n1. Kamu hendak memakai kamus. Tanyakan letak kamus itu.\n2. Kamu baru tiba sebagai tamu. Tanyakan kepada tuan rumah letak mesin cuci."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "鍵[かぎ]は menjadikan kunci sebagai topik. Pada どこに, どこ menanyakan tempat dan に menandai lokasi keberadaan. あります menyatakan keberadaan benda atau fasilitas, dan か di akhir menandai pertanyaan.",
+        "conclusion": "Temanmu cukup menjawab 箱[はこ]の中[なか]です。 Artinya “Di dalam kotak.” 箱[はこ] berarti “kotak” dan 中[なか] berarti “bagian dalam”.",
+        "note": {
+          "heading": "Dengarkan lokasi dalam jawabannya",
+          "body": "鍵[かぎ] berarti “kunci” dan どこ berarti “di mana”.\n\nJawaban singkat itu sudah cukup karena kalian sama-sama tahu kunci mana yang dibahas. Temanmu tinggal menyebut **lokasinya**."
+        }
+      },
+      "formation": {
+        "intro": "Masukkan nama benda atau fasilitas pada bagian N, lalu tambahkan は untuk menetapkannya sebagai topik. Letakkan どこに sesudahnya untuk menanyakan lokasi. Akhiri dengan predikat あります dan penanda tanya か.\n\n辞書[じしょ] berarti “kamus”, その berarti “itu” sebelum nama benda, dan トイレ berarti “toilet”.",
+        "worked": [
+          {
+            "form": "鍵[かぎ]は",
+            "label": "Potongan awal · topik"
+          },
+          {
+            "form": "鍵[かぎ]はどこに",
+            "label": "Potongan berikutnya · topik dan lokasi yang ditanyakan"
+          },
+          {
+            "form": "鍵[かぎ]はどこにありますか。",
+            "label": "Pertanyaan lengkap"
+          }
+        ],
+        "translation": "Kuncinya ada di mana?",
+        "rowsHeading": "Konteks · Benda + は · Bagian pertanyaan · Kalimat lengkap",
+        "rows": [
+          {
+            "verb": "鍵[かぎ]は",
+            "stem": "どこにありますか",
+            "result": "鍵[かぎ]はどこにありますか。"
+          },
+          {
+            "verb": "その辞書[じしょ]は",
+            "stem": "どこにありますか",
+            "result": "その辞書[じしょ]はどこにありますか。"
+          },
+          {
+            "verb": "トイレは",
+            "stem": "どこにありますか",
+            "result": "トイレはどこにありますか。"
+          }
+        ],
+        "variantsHeading": "Pertanyaan dengan topik disebut atau dipahami",
+        "noteHeading": "Periksa letak に"
+      },
+      "examples": {
+        "intro": "Perhatikan benda yang dibahas lalu cocokkan tempat dalam jawaban dengan informasi yang ditanyakan oleh どこ.",
+        "sentenceNote": "日本語[にほんご]の辞書[じしょ] memperjelas kamus yang dicari. Kata どこに meminta letak kamus itu.",
+        "readingNote": "Pertanyaannya menyebut 本[ほん] sebagai benda yang dicari. テーブルの下[した] menunjuk posisi buku dan テーブル menjadi patokannya.",
+        "sentenceContext": "Di rumah, kamu bertanya kepada teman tentang letak kamus bahasa Jepang. 日本語[にほんご] berarti “bahasa Jepang” dan 辞書[じしょ] berarti “kamus”.",
+        "dialogueContext": "Tamu (A) ingin memakai microwave dan bertanya kepada tuan rumah (B). すみません berarti “permisi” di sini, 電子[でんし]レンジ “microwave”, 冷蔵庫[れいぞうこ] “kulkas”, 隣[となり] “sebelah”, dan ありがとうございます berarti “terima kasih”.",
+        "readingContext": "Setelah merapikan kamar, kamu mencari buku yang tadi kamu baca. Temanmu tahu tempatnya. 部屋[へや] berarti “ruangan” atau “kamar”, 片[かた]づける “merapikan”, 本[ほん] “buku”, テーブル “meja”, dan 下[した] “bagian bawah”."
+      },
+      "usage": {
+        "intro": "Pakai どこにありますか ketika kamu membutuhkan nama tempat atau posisi suatu benda. Sebelum bertanya, periksa apakah lawan bicara sudah tahu benda yang kamu maksud.",
+        "titles": [
+          "Benda atau fasilitas apa yang dibahas?",
+          "Perlu tahu letaknya atau mengecek satu tempat?",
+          "Perlu menyebut topiknya?",
+          "Apakah bagian pertanyaannya sudah lengkap?"
+        ],
+        "examplesHeading": "Saat topik perlu disebut",
+        "examples": [
+          {
+            "label": "Topik disebut — Saat baru tiba di rumah teman, kamu ingin tahu letak toilet. Kamu menyebut トイレ agar temanmu tahu fasilitas yang kamu cari.",
+            "ja": "トイレはどこにありますか。",
+            "translation": "Toiletnya ada di mana?"
+          },
+          {
+            "label": "Topik dipahami dari konteks — Petugas di penginapan baru menyebut bahwa ada printer yang bisa dipakai. プリンター berarti “printer”. Kamu langsung menanyakan letaknya.",
+            "ja": "どこにありますか。",
+            "translation": "Ada di mana?"
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Kamu mencari kunci di rumah. Jika belum punya dugaan lokasi, mintalah petunjuk tempat. Jika ingin mengecek apakah ada kunci di dalam kotak, sebutkan kotaknya dalam pertanyaan.",
+        "closing": "Saat memilih bentuk, pikirkan jawaban yang akan membantumu. Apakah kamu perlu tahu tempatnya, atau cukup tahu apakah bendanya ada di tempat itu?"
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G093-Q4",
+            "heading": "Rak di ruang kerja"
+          },
+          {
+            "questionId": "G093-Q5",
+            "heading": "Petunjuk di rumah"
+          },
+          {
+            "questionId": "G093-Q6",
+            "heading": "Pertanyaan tentang buku"
+          },
+          {
+            "questionId": "G093-Q7",
+            "heading": "Saat bertamu"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "辞書[じしょ]",
+            "translation": "kamus"
+          },
+          {
+            "ja": "洗濯機[せんたくき]",
+            "translation": "mesin cuci"
+          },
+          {
+            "ja": "どこ",
+            "translation": "di mana"
+          },
+          {
+            "ja": "あります",
+            "translation": "ada, untuk benda atau fasilitas"
+          }
+        ],
+        "rubric": [
+          "Sebutkan kamus pada pertanyaan pertama dan mesin cuci pada pertanyaan kedua.",
+          "Gunakan どこに untuk meminta informasi lokasi.",
+          "Akhiri kedua pertanyaan dengan ありますか."
+        ],
+        "writingHint": "Sebutkan benda atau fasilitas di masing-masing pertanyaan agar lawan bicara bisa langsung tahu apa yang kamu cari."
+      }
+    }
+  },
+  "indonesianContrast": "“Kuncinya ada di mana?” biasa diucapkan dengan “di mana” setelah “ada”. Dalam pola Jepang ini, どこに muncul sebelum あります, lalu か menutup pertanyaan.",
+  "meaning": "Kamu mau keluar rumah dan sedang mencari kunci yang biasa dipakai. Kamu tahu kunci mana yang dicari, tetapi belum tahu letaknya. Kamu pun bertanya kepada teman di rumah.\n\n鍵[かぎ]はどこにありますか。 — Kuncinya ada di mana?\n\n鍵[かぎ] berarti “kunci” dan どこ berarti “di mana”.\n\n鍵[かぎ]は menjadikan kunci sebagai topik. Pada どこに, どこ menanyakan tempat dan に menandai lokasi keberadaan. あります menyatakan keberadaan benda atau fasilitas, dan か di akhir menandai pertanyaan.\n\nTemanmu cukup menjawab 箱[はこ]の中[なか]です。 Artinya “Di dalam kotak.” 箱[はこ] berarti “kotak” dan 中[なか] berarti “bagian dalam”.\n\nJawaban singkat itu sudah cukup karena kalian sama-sama tahu kunci mana yang dibahas. Temanmu tinggal menyebut **lokasinya**.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Rangkai pertanyaan letak",
+    "items": [
+      {
+        "label": "Potongan awal · topik",
+        "form": "鍵[かぎ]は",
+        "description": "Mulai dengan kunci sebagai topik."
+      },
+      {
+        "label": "Potongan berikutnya · topik dan lokasi yang ditanyakan",
+        "form": "鍵[かぎ]はどこに",
+        "description": "Tambahkan どこに untuk membuka pertanyaan tentang lokasi."
+      },
+      {
+        "label": "Pertanyaan lengkap",
+        "form": "鍵[かぎ]はどこにありますか。",
+        "description": "Tambahkan ありますか untuk menyelesaikan pertanyaan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Benda atau fasilitas apa yang dibahas? Tentukan benda yang ingin kamu cari. Jika ada beberapa benda sejenis, gunakan nama yang lebih spesifik.",
+      "Perlu tahu letaknya atau mengecek satu tempat? Pakai どこ jika kamu membutuhkan informasi tempat. Jika tempatnya sudah disebut dan kamu ingin tahu apakah bendanya ada di sana, pakai pertanyaan konfirmasi.",
+      "Perlu menyebut topiknya? Sebutkan benda dengan は agar lawan bicara tahu apa yang ingin kamu bahas, terutama jika ada beberapa benda yang mungkin dimaksud. Jika bendanya sudah jelas, kamu bisa langsung bertanya どこにありますか。",
+      "Apakah bagian pertanyaannya sudah lengkap? Periksa urutannya. に mengikuti どこ, lalu あります diikuti か."
+    ],
+    "borderline": {
+      "situation": "Temanmu baru menyebut sebuah buku dan sebuah kotak. Kamu sedang mencari kotaknya.",
+      "choice": "箱[はこ]はどこにありますか。",
+      "reason": "Dengan 箱[はこ]は, temanmu tahu bahwa kamu mencari kotak. Kalau kamu hanya bertanya どこにありますか, ia bisa mengira kamu mencari buku. Jika kamu sedang menunjuk kotak di foto dan maksudnya jelas bagi kalian berdua, pertanyaan tanpa topik eksplisit juga wajar."
+    }
+  },
+  "comparison": {
+    "title": "Meminta lokasi atau mengecek satu tempat",
+    "leftLabel": "Nはどこにありますか",
+    "rightLabel": "LokasiにNがありますか",
+    "rows": [
+      {
+        "aspect": "Contoh",
+        "left": "鍵[かぎ]はどこにありますか。",
+        "right": "箱[はこ]の中[なか]に鍵[かぎ]がありますか。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Kuncinya ada di mana?",
+        "right": "Apakah ada kunci di dalam kotak?"
+      },
+      {
+        "aspect": "Informasi yang dicari",
+        "left": "Letak kunci yang sedang dibahas.",
+        "right": "Ada atau tidaknya kunci di lokasi yang disebut."
+      },
+      {
+        "aspect": "Contoh jawaban",
+        "left": "箱[はこ]の中[なか]です。 — Di dalam kotak.",
+        "right": "はい、あります。 — Ya, ada."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Di rumah, kamu bertanya kepada teman tentang letak kamus bahasa Jepang. 日本語[にほんご] berarti “bahasa Jepang” dan 辞書[じしょ] berarti “kamus”.",
+      "ja": "日本語[にほんご]の辞書[じしょ]はどこにありますか。",
+      "translation": "Kamus bahasa Jepangnya ada di mana?",
+      "note": "日本語[にほんご]の辞書[じしょ] memperjelas kamus yang dicari. Kata どこに meminta letak kamus itu."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Tamu (A) ingin memakai microwave dan bertanya kepada tuan rumah (B). すみません berarti “permisi” di sini, 電子[でんし]レンジ “microwave”, 冷蔵庫[れいぞうこ] “kulkas”, 隣[となり] “sebelah”, dan ありがとうございます berarti “terima kasih”.",
+      "ja": "A: すみません、電子[でんし]レンジはどこにありますか。\nB: 冷蔵庫[れいぞうこ]の隣[となり]にあります。\nA: ありがとうございます。",
+      "translation": "A: Permisi, microwave-nya ada di mana?\nB: Di sebelah kulkas.\nA: Terima kasih.",
+      "note": "Microwave adalah benda yang dicari. Tuan rumah memakai kulkas sebagai patokan lokasi dan menjawab dengan 冷蔵庫[れいぞうこ]の隣[となり]にあります. Letak microwave dijelaskan tanpa mengulang namanya."
+    },
+    {
+      "kind": "reading",
+      "context": "Setelah merapikan kamar, kamu mencari buku yang tadi kamu baca. Temanmu tahu tempatnya. 部屋[へや] berarti “ruangan” atau “kamar”, 片[かた]づける “merapikan”, 本[ほん] “buku”, テーブル “meja”, dan 下[した] “bagian bawah”.",
+      "ja": "部屋[へや]を片[かた]づけました。\n「本[ほん]はどこにありますか。」\n「テーブルの下[した]にあります。」",
+      "translation": "Saya sudah merapikan kamar.\n“Bukunya ada di mana?”\n“Di bawah meja.”",
+      "note": "Pertanyaannya menyebut 本[ほん] sebagai benda yang dicari. テーブルの下[した] menunjuk posisi buku dan テーブル menjadi patokannya."
+    }
   ],
-  production: { prompt: 'Tanyakan di mana perpustakaan dan di mana toilet, lalu jawab bahwa perpustakaan ada di lantai 2.', given: ['図書館[としょかん] — perpustakaan', 'トイレ — toilet', '2階[かい] — lantai 2'], rubric: ['Kedua pertanyaan memakai N は どこにありますか.', 'Jawaban memakai 2階[かい]にあります.', 'Kata kerja あります dipakai untuk benda, bukan います.'], sample: 'すみません、図書館[としょかん]はどこにありますか。トイレはどこにありますか。図書館[としょかん]は2階[かい]にあります。', translation: 'Maaf, perpustakaan ada di mana? Toilet ada di mana? Perpustakaan ada di lantai 2.', note: 'Nilai apakah pertanyaanmu menanyakan lokasi benda dengan あります, bukan います.' },
-  questions: [
-    { prompt: 'Kamu baru tiba di stasiun dan mencari bank. Pilih kalimat yang menanyakan lokasi bank.', stem: '', options: ['銀行[ぎんこう]はどこにいますか。', '銀行[ぎんこう]はどこにありますか。', '銀行[ぎんこう]はどこでありますか。', '銀行[ぎんこう]はどこにあります。'], answer: 1, feedback: ['Bank adalah benda — orang dan hewan memakai います, bukan bank.', 'Tepat. 銀行[ぎんこう]はどこにありますか menanyakan lokasi bank.', 'Tempat keberadaan memakai に, bukan で.', 'Kalimat ini pernyataan, bukan pertanyaan — tidak ada ですか.'] },
-    { prompt: 'Apa yang ditanyakan oleh kalimat berikut?', stem: 'すみません、トイレはどこにありますか。', options: ['Apakah toilet ada di sini?', 'Di mana lokasi toilet?', 'Apakah pembicara boleh memakai toilet?', 'Apakah toilet sedang dipakai?'], answer: 1, feedback: ['Kalimat ini tidak menanyakan ada atau tidak — ia menanyakan lokasinya.', 'Tepat. どこにありますか menanyakan di mana toilet berada.', 'Meminta izin memakai 〜てもいいですか (G085).', 'Tidak ada informasi tentang toilet sedang dipakai atau tidak.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '先生[せんせい]はどこにありますか。', options: ['先生[せんせい]はどこにあります。', '先生[せんせい]はどこでいますか。', '先生[せんせい]はどこにいますか。', '先生[せんせい]はどこにありますか。'], answer: 2, feedback: ['Kalimat ini pernyataan, bukan pertanyaan — dan kata kerjanya tetap salah untuk orang.', 'Tempat keberadaan memakai に, bukan で.', 'Tepat. Guru adalah orang, jadi memakai います: どこにいますか.', 'Kalimat ini sama dengan kalimat yang salah — guru memakai います, bukan あります.'] },
-    { prompt: 'Lihat situasi: Seorang turis bertanya kepada petugas stasiun tentang lokasi perpustakaan. Pilih kalimat turis yang sesuai.', stem: '', options: ['図書館[としょかん]は駅[えき]の前[まえ]にあります。', '図書館[としょかん]はどこにありますか。', '図書館[としょかん]へ行[い]ってもいいですか。', '図書館[としょかん]で本[ほん]を読[よ]んでください。'], answer: 1, feedback: ['Kalimat ini menyatakan lokasi — turis belum tahu lokasinya, jadi ia bertanya.', 'Tepat. どこにありますか menanyakan lokasi perpustakaan.', 'Kalimat ini meminta izin pergi — bukan menanyakan lokasi.', 'Kalimat ini meminta orang lain membaca — bukan menanyakan lokasi.'] }
+  "production": {
+    "prompt": "Tulis dua pertanyaan sopan.\n\n1. Kamu hendak memakai kamus. Tanyakan letak kamus itu.\n2. Kamu baru tiba sebagai tamu. Tanyakan kepada tuan rumah letak mesin cuci.",
+    "given": [
+      "辞書[じしょ] — kamus",
+      "洗濯機[せんたくき] — mesin cuci",
+      "どこ — di mana",
+      "あります — ada, untuk benda atau fasilitas"
+    ],
+    "rubric": [
+      "Sebutkan kamus pada pertanyaan pertama dan mesin cuci pada pertanyaan kedua.",
+      "Gunakan どこに untuk meminta informasi lokasi.",
+      "Akhiri kedua pertanyaan dengan ありますか."
+    ],
+    "sample": "辞書[じしょ]はどこにありますか。\n洗濯機[せんたくき]はどこにありますか。",
+    "translation": "Kamusnya ada di mana?\nMesin cucinya ada di mana?",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kamu dan pemilik rumah sedang membicarakan rak untuk menyimpan buku. Kamu belum tahu letak rak itu. Apa yang kamu tanyakan untuk mendapatkan petunjuk tempat?",
+      "stem": "",
+      "options": [
+        "部屋[へや]に棚[たな]がありますか。",
+        "棚[たな]はどこにありますか。",
+        "棚[たな]の上[うえ]に本[ほん]があります。",
+        "棚[たな]の下[した]に本[ほん]がありますか。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Pertanyaan ini gramatikal dan mengecek apakah ada rak di ruangan. Jawaban ya atau tidak belum menunjukkan letak rak.",
+        "棚[たな]は menyebut rak yang dibahas, lalu どこにありますか meminta lokasi rak itu.",
+        "Kalimat ini menyatakan bahwa ada buku di atas rak. Kalimat itu memberi letak buku, sementara kamu sedang mencari rak.",
+        "Pertanyaan ini mengecek apakah ada buku di bawah rak. Kamu sedang mencari raknya, jadi jawaban ya atau tidak tentang buku belum membantu."
+      ]
+    },
+    {
+      "prompt": "Seorang teman sedang mencari buku yang tadi ia lihat. Kamu mendengar tanya jawab berikut. Di mana letak buku itu?",
+      "stem": "A: 本[ほん]はどこにありますか。\nB: 箱[はこ]の隣[となり]にあります。",
+      "options": [
+        "Di atas kotak.",
+        "Di bawah kotak.",
+        "Di dalam kotak.",
+        "Di sebelah kotak."
+      ],
+      "answer": 3,
+      "feedback": [
+        "Di atas kotak adalah 箱[はこ]の上[うえ]. Jawaban temanmu memakai 隣[となり].",
+        "Di bawah kotak adalah 箱[はこ]の下[した]. Letak yang disebut berada di samping kotak.",
+        "Di dalam kotak adalah 箱[はこ]の中[なか]. Dalam kalimat ini, kotak menjadi patokan untuk posisi di sebelahnya.",
+        "箱[はこ]の隣[となり] menunjuk posisi di sebelah kotak. 本[ほん] yang disebut dalam pertanyaan adalah benda yang ada di sana."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin bertanya letak buku dengan あります. Partikel apa yang perlu menggantikan で pada kalimat ini?",
+      "stem": "本[ほん]はどこでありますか。",
+      "options": [
+        "に",
+        "が",
+        "を",
+        "の"
+      ],
+      "answer": 0,
+      "feedback": [
+        "に mengikuti どこ dan menandai lokasi keberadaan buku. Kalimatnya menjadi 本[ほん]はどこにありますか。",
+        "Dalam bentuk seperti 本[ほん]があります, が menandai benda yang ada. Bagian setelah どこ di sini perlu menandai lokasi.",
+        "を menandai objek pada banyak kalimat tentang tindakan. Pada pertanyaan ini, partikel setelah どこ harus menandai lokasi keberadaan buku.",
+        "の menghubungkan kata benda dalam frasa posisi seperti 箱[はこ]の中[なか]. Pada pertanyaan letak ini, hubungan antara lokasi dan あります ditandai dengan に."
+      ]
+    },
+    {
+      "prompt": "Kamu baru tiba di rumah teman dan ingin tahu letak dapur. Pilih pelengkap yang meminta petunjuk tempat. 台所[だいどころ] berarti “dapur”.",
+      "stem": "台所[だいどころ]は＿＿＿。",
+      "options": [
+        "ここにありますか",
+        "部屋[へや]にあります",
+        "どこにありますか",
+        "どこがありますか"
+      ],
+      "answer": 2,
+      "feedback": [
+        "ここにありますか gramatikal dan mengecek apakah dapur ada di sini. Kamu sedang meminta lokasi tanpa mengusulkan satu tempat.",
+        "部屋[へや]にあります berbentuk pernyataan bahwa dapur ada di ruangan. Untuk meminta lokasi, gunakan どこ dan penanda tanya か.",
+        "Dengan 台所[だいどころ]は sebagai topik, どこにありますか meminta letak dapur.",
+        "Pada kalimat yang sedang dirangkai, どこ menanyakan lokasi dapur. Pakai に setelah どこ untuk menandai lokasi keberadaan."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '図書館[としょかん]', to: '図書館[としょかん]は → 図書館[としょかん]はどこにありますか。', note: 'Topik は, lalu どこに, tutup dengan ありますか.' }], rows: [
-    { base: '銀行[ぎんこう]', formed: '銀行[ぎんこう]はどこにありますか。', note: 'Bank adalah benda — pakai あります.' },
-    { base: 'トイレ', formed: 'トイレはどこにありますか。', note: 'Toilet adalah tempat — pakai あります.' },
-    { base: '先生[せんせい]', formed: '先生[せんせい]はどこにいますか。', note: 'Guru adalah orang — pakai います.' },
-    { base: '友達[ともだち]', formed: '友達[ともだち]はどこにいますか。', note: 'Teman adalah orang — pakai います.' }
-  ], note: 'Uji cepatnya selalu benda atau orang: benda → あります, orang → います.' },
-  mistakes: [{ wrong: '先生[せんせい]はどこにありますか。', right: '先生[せんせい]はどこにいますか。', reason: 'Guru adalah orang — orang memakai います, bukan あります.' }]
+  "formation": {
+    "steps": [
+      {
+        "from": "鍵[かぎ]は",
+        "to": "鍵[かぎ]はどこに",
+        "note": "Tambahkan どこに untuk membuka pertanyaan tentang lokasi."
+      },
+      {
+        "from": "鍵[かぎ]はどこに",
+        "to": "鍵[かぎ]はどこにありますか。",
+        "note": "Tambahkan ありますか untuk menyelesaikan pertanyaan."
+      }
+    ],
+    "rows": [
+      {
+        "base": "鍵[かぎ]は",
+        "formed": "鍵[かぎ]はどこにありますか。",
+        "note": "Rangkai 鍵[かぎ]は dengan どこにありますか."
+      },
+      {
+        "base": "その辞書[じしょ]は",
+        "formed": "その辞書[じしょ]はどこにありますか。",
+        "note": "Rangkai その辞書[じしょ]は dengan どこにありますか."
+      },
+      {
+        "base": "トイレは",
+        "formed": "トイレはどこにありますか。",
+        "note": "Rangkai トイレは dengan どこにありますか."
+      }
+    ],
+    "note": "Letakkan に tepat setelah どこ. Pada pertanyaan letak ini, に menghubungkan tempat yang dicari dengan predikat keberadaan あります. Susunan itu tetap sama saat topiknya sudah dipahami."
+  },
+  "mistakes": [
+    {
+      "wrong": "鍵[かぎ]はどこでありますか。",
+      "right": "鍵[かぎ]はどこにありますか。",
+      "reason": "Untuk letak kunci, あります menyatakan keberadaan benda dan lokasinya ditandai dengan に. Dalam konteks ini, どこで perlu diganti dengan どこに."
+    },
+    {
+      "wrong": "箱[はこ]の中[なか]に鍵[かぎ]がありますか。",
+      "right": "鍵[かぎ]はどこにありますか。",
+      "reason": "Kalimat tentang kotak tetap gramatikal dan cocok untuk meminta konfirmasi ya atau tidak. Jika kamu belum memiliki dugaan tempat dan ingin tahu letak kunci, gunakan pertanyaan dengan どこに."
+    }
+  ]
 };

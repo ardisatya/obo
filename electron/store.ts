@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { supportedSchemaVersion } from './schema';
 import {migrateDatabase} from './migrations';
 import type { Book, BookDetail, Chapter, Explanation, Locator, ParsedBook, Preferences, TextRange } from '../src/shared';
-export const defaultPreferences: Preferences = {theme:'light',fontSize:22,lineHeight:2,width:34,learnScript:'kanji'};
+export const defaultPreferences: Preferences = {theme:'light',fontSize:22,lineHeight:2,width:34,learnScript:'kanji',language:'id',learnCourse:'jlpt-n5',ttsProvider:'off',sttProvider:'off',voiceSpeed:1,voicevoxSpeaker:3};
 export class Store {
   db: Database.Database;
   constructor(filename:string) {
@@ -38,7 +38,11 @@ export class Store {
     })();
   }
   progress(id:string,locator:Locator) {this.db.prepare('UPDATE books SET progress=?,lastRead=? WHERE id=?').run(JSON.stringify(locator),new Date().toISOString(),id);}
-  preferences():Preferences {const row=this.db.prepare("SELECT value FROM settings WHERE key='preferences'").get() as any;return {...defaultPreferences,...(row?JSON.parse(row.value):{})};}
+  preferences():Preferences {
+    const row=this.db.prepare("SELECT value FROM settings WHERE key='preferences'").get() as {value:string}|undefined;
+    const saved:Partial<Preferences>=row?JSON.parse(row.value):{};
+    return {...defaultPreferences,...saved,learnScript:saved.learnScript==='kana'?'furigana':saved.learnScript??'kanji'};
+  }
   savePreferences(settings:Partial<Preferences>) {const next={...this.preferences(),...settings};this.db.prepare("INSERT OR REPLACE INTO settings VALUES('preferences',?)").run(JSON.stringify(next));return next;}
   history(bookId:string):Explanation[] {return (this.db.prepare('SELECT * FROM explanations WHERE bookId=? ORDER BY createdAt DESC').all(bookId) as any[]).map(row=>({...row,range:JSON.parse(row.range)}));}
   cached(key:string):Explanation|undefined {const row=this.db.prepare('SELECT * FROM explanations WHERE cacheKey=? ORDER BY createdAt DESC LIMIT 1').get(key) as any;return row?{...row,range:JSON.parse(row.range)}:undefined;}

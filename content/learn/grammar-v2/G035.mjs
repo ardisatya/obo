@@ -1,122 +1,502 @@
 export default {
-  id: 'G035',
-  title: 'Menyatakan keberadaan benda dengan Nがあります',
-  heading: '“Ada (benda)...” — keberadaan benda dan hal yang tidak hidup.',
-  definition: 'Bahasa Indonesia memakai satu kata “ada” untuk semua: “Ada kucing” dan “Ada buku.” Bahasa Jepang membedakannya: benda, tumbuhan, dan hal yang tidak bergerak sendiri memakai あります, sedangkan orang dan hewan memakai います (G034).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '本[ほん]', label: 'KATA BENDA TAK HIDUP', note: 'Benda, tumbuhan, atau hal yang keberadaannya dinyatakan.' },
-      { form: 'が', label: 'PENANDA SUBJEK', note: 'が menandai apa yang ada (G033).' },
-      { form: 'あります', label: 'ADA — BENDA', note: 'Kata kerja keberadaan khusus untuk benda.' }
-    ],
-    caption: '本[ほん]があります。— “Ada buku.” Kalau yang ada tidak bisa bergerak sendiri, pakai あります.',
-    example: { ja: '車[くるま]があります。', translation: 'Ada mobil. Keberadaan benda, tanpa menyebut tempat.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Kata benda ＋ が ＋ あります.', pattern: 'N ＋ が ＋ あります',
-      groups: [
-        { group: 'Benda', verb: '本[ほん]', stem: '本[ほん]が', result: '本[ほん]があります' },
-        { group: 'Kendaraan', verb: '車[くるま]', stem: '車[くるま]が', result: '車[くるま]があります' },
-        { group: 'Hal tak berwujud', verb: '時間[じかん]', stem: '時間[じかん]が', result: '時間[じかん]があります' }
-      ],
-      variants: [
-        { use: 'Pernyataan', ja: '机[つくえ]があります。', translation: 'Ada meja.' },
-        { use: 'Pertanyaan', ja: '時間[じかん]がありますか。', translation: 'Apakah kamu punya waktu?' },
-        { use: 'Negatif', ja: 'お金[かね]がありません。', translation: 'Tidak ada uang. / Saya tidak punya uang.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai あります untuk orang atau hewan — 犬[いぬ]があります salah, yang benar 犬[いぬ]がいます (G034). Jangan juga menghilangkan が: 本[ほん]あります tidak lengkap.'
-    },
-    examples: {
-      heading: 'Tiga situasi keberadaan.',
-      sentence: { label: '1 · Kalimat tunggal — benda di sekitar', ja: '私[わたし]は車[くるま]があります。', translation: 'Saya punya mobil. (Secara harfiah: mobil ada [pada saya].)' },
-      dialogue: {
-        label: '2 · Dialog — bertanya tentang waktu',
-        turns: [
-          { ja: 'A：時間[じかん]がありますか。', translation: 'Apakah kamu punya waktu?' },
-          { ja: 'B：はい、時間[じかん]があります。', translation: 'Ya, saya punya waktu.' }
-        ],
-        note: 'あります juga dipakai untuk hal yang tidak berwujud seperti waktu dan rencana: 時間[じかん]があります, 予定[よてい]があります.'
+  "id": "G035",
+  "title": "Menyatakan keberadaan benda dengan Nがあります",
+  "heading": "Memberi tahu benda yang ada atau tersedia",
+  "definition": "Kamu dan teman sedang menyiapkan sesi belajar. Temanmu perlu mencatat, lalu kamu menemukan buku catatan di antara perlengkapan yang kalian cek.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ノート",
+        "label": "Benda yang disebut"
       },
-      reading: { label: '3 · Bacaan singkat — kamar saya', ja: '机[つくえ]があります。本[ほん]があります。テレビもあります。', translation: 'Ada meja. Ada buku. Ada juga televisi.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan apa yang ada — benda atau hal tak hidup?',
-        'Kalau benda atau hal tak hidup, pilih あります (bukan います).',
-        'Tandai dengan が: N ＋ が ＋ あります.',
-        'Untuk meniadakan, pakai ありません: N ＋ が ＋ ありません.'
-      ],
-      borderlineTitle: 'Kasus batas: ikan sebagai makanan',
-      borderline: 'Ikan yang berenang di akuarium adalah makhluk hidup: 魚[さかな]がいます (G034). Tetapi ikan bakar di atas meja sudah menjadi hidangan, yaitu benda: 魚[さかな]があります. Bukan jenisnya yang menentukan, melainkan keadaannya — masih hidup dan bergerak, atau sudah menjadi barang.'
-    },
-    comparison: {
-      heading: 'あります vs います — benda vs hidup.', leftLabel: '～があります', rightLabel: '～がいます (G034)',
-      rows: [
-        { aspect: 'Untuk', left: 'Benda, tumbuhan, hal tak hidup', right: 'Orang dan hewan' },
-        { aspect: 'Contoh', left: '本[ほん]があります。', right: '犬[いぬ]がいます。' },
-        { aspect: 'Makna “punya”', left: '私[わたし]は車[くるま]があります。', right: '私[わたし]は犬[いぬ]がいます。' }
-      ],
-      note: 'Keduanya sama-sama berarti “ada” dan sama-sama bisa berarti “punya”. Bedanya hanya pada jenis yang ada. Kalau tempatnya disebut, polanya menjadi NにNがあります (G037) dan NにNがいます (G036).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '犬[いぬ]があります。', right: '犬[いぬ]がいます。', reason: 'Anjing adalah makhluk hidup — keberadaannya memakai います, bukan あります.' },
-        { wrong: '本[ほん]あります。', right: '本[ほん]があります。', reason: 'Yang ada harus ditandai が. Tanpa が, kalimatnya tidak lengkap.' },
-        { wrong: '私[わたし]は車[くるま]です。', right: '私[わたし]は車[くるま]があります。', reason: '“Saya mobil” dan “saya punya mobil” berbeda. Kepemilikan benda memakai があります, bukan です.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'あります hanya untuk benda dan hal tak hidup: N ＋ が ＋ あります.',
-        'Orang dan hewan memakai います (G034) — jangan tertukar.',
-        'あります juga berarti “punya” untuk benda, waktu, dan rencana.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa kamu punya meja dan buku.' }
+      {
+        "form": "が",
+        "label": "Penanda benda yang ada"
+      },
+      {
+        "form": "あります",
+        "label": "Menyatakan “ada” dengan sopan"
+      }
+    ],
+    "caption": "Benda + penanda が + あります",
+    "example": {
+      "ja": "ノートがあります。",
+      "translation": "Ada buku catatan."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “ada” dan “punya” untuk semua hal: “Ada buku”, “Ada kucing”, “Saya punya mobil”, “Saya punya waktu.” Bahasa Jepang memisahkan berdasarkan jenisnya: yang benda memakai あります, yang hidup memakai います. Jadi sebelum memilih kata, tanyakan dulu: yang ada ini benda atau makhluk hidup?',
-  meaning: 'あります menyatakan keberadaan benda dan hal yang tidak bergerak sendiri: buku, meja, mobil, televisi, bahkan hal yang tidak berwujud seperti waktu dan rencana. 本[ほん]があります berarti ada buku; 時間[じかん]があります berarti ada waktu. Polanya selalu kata benda ＋ が ＋ あります, dan が menandai apa yang ada.\n\nPola yang sama juga dipakai untuk menyatakan kepemilikan atas benda. 私[わたし]は車[くるま]があります secara harfiah berarti “mobil ada (pada saya)”, tetapi diterjemahkan “Saya punya mobil.” Begitu pula 予定[よてい]があります berarti “saya punya rencana” — hal yang tidak berwujud pun memakai あります, karena ia bukan makhluk hidup.\n\nBatasnya jelas: あります tidak pernah dipakai untuk orang atau hewan. Anak, guru, anjing, dan kucing memakai います (G034). Pengecualian yang perlu diingat adalah keadaan, bukan jenisnya: ikan hidup memakai います, tetapi ikan sebagai hidangan memakai あります. Kalau ragu, tanyakan apakah hal itu masih hidup dan bisa bergerak sendiri.',
-  visual: { kind: 'formation', caption: 'Yang ada tidak bisa bergerak sendiri? Pakai あります — bukan います.', items: [
-    { label: 'Yang ada', form: '本[ほん]', description: 'Benda atau hal tak hidup.' },
-    { label: 'Penanda', form: 'が', description: 'Menandai apa yang ada.' },
-    { label: 'Keberadaan', form: 'あります', description: '“Ada” khusus benda.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apa yang ada — benda atau hal tak hidup?',
-    'Kalau benda atau hal tak hidup, pilih あります (bukan います).',
-    'Tandai dengan が: N ＋ が ＋ あります.',
-    'Untuk meniadakan, pakai ありません.'
-  ], borderline: { situation: 'Di atas meja makan ada ikan bakar, dan di akuarium ada ikan yang berenang.', choice: '魚[さかな]があります。魚[さかな]がいます。', reason: 'Ikan bakar di atas meja sudah menjadi hidangan, yaitu benda — pakai あります. Ikan di akuarium masih hidup dan bergerak — pakai います (G034). Jenisnya sama, keadaannya yang berbeda.' } },
-  comparison: { title: 'Ada benda atau ada yang hidup', leftLabel: '本[ほん]があります。', rightLabel: '犬[いぬ]がいます。', rows: [
-    { aspect: 'Yang ada', left: 'Buku — benda.', right: 'Anjing — makhluk hidup.' },
-    { aspect: 'Kata kerja', left: 'あります.', right: 'います.' },
-    { aspect: 'Arti “punya”', left: '私[わたし]は本[ほん]があります。', right: '私[わたし]は犬[いぬ]がいます。' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu menceritakan barang yang kamu punya kepada teman.', ja: '私[わたし]は車[くるま]があります。', translation: 'Saya punya mobil.', note: 'が menandai mobil sebagai yang ada; あります menunjukkan ia benda.' },
-    { kind: 'dialogue', context: 'Teman menanyakan apakah kamu punya waktu luang.', ja: 'A：時間[じかん]がありますか。\nB：はい、時間[じかん]があります。', translation: 'A: Apakah kamu punya waktu?\nB: Ya, saya punya waktu.', note: 'Waktu adalah hal tak hidup, jadi memakai あります — bukan います.' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang barang di kamarmu.', ja: '机[つくえ]があります。本[ほん]があります。テレビもあります。', translation: 'Ada meja. Ada buku. Ada juga televisi.', note: 'Semua yang disebut adalah benda — semuanya memakai あります.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Mulai dari nama bendanya",
+      "pattern": "N + が + あります",
+      "groups": [
+        {
+          "group": "Bahan bacaan",
+          "verb": "本[ほん]",
+          "stem": "本[ほん]が",
+          "result": "本[ほん]があります。"
+        },
+        {
+          "group": "Perlengkapan belajar",
+          "verb": "辞書[じしょ]",
+          "stem": "辞書[じしょ]が",
+          "result": "辞書[じしょ]があります。"
+        },
+        {
+          "group": "Alat bantu arah",
+          "verb": "地図[ちず]",
+          "stem": "地図[ちず]が",
+          "result": "地図[ちず]があります。"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Melaporkan benda yang terlihat",
+          "ja": "本[ほん]があります。",
+          "translation": "Ada buku."
+        },
+        {
+          "use": "Mengonfirmasi perlengkapan yang tersedia",
+          "ja": "ボールペンがあります。",
+          "translation": "Pulpen tersedia."
+        }
+      ],
+      "note": "Pada susunan dasar ini, periksa bahwa が langsung mengikuti nama benda. Bentuk あります sudah sopan, jadi kalimat bisa berhenti di situ."
+    },
+    "examples": {
+      "heading": "Dari benda yang terlihat ke daftar perlengkapan",
+      "sentence": {
+        "label": "Benda yang baru terlihat",
+        "ja": "鞄[かばん]があります。",
+        "translation": "Ada tas."
+      },
+      "dialogue": {
+        "label": "Mengecek kamus untuk belajar",
+        "turns": [
+          {
+            "ja": "A: 辞書[じしょ]がありますか。",
+            "translation": "Ada kamus yang bisa dipakai?"
+          },
+          {
+            "ja": "B: はい、辞書[じしょ]があります。",
+            "translation": "Ya, ada kamus."
+          }
+        ],
+        "note": "か membuat kalimat A menjadi pertanyaan. B menjawab はい dan memakai 辞書[じしょ]があります untuk memastikan kamus tersedia. Makna “bisa dipakai” pada pertanyaan berasal dari situasi belajar bersama."
+      },
+      "reading": {
+        "label": "Perlengkapan di ruang kelas",
+        "ja": "ここは教室[きょうしつ]です。\n本[ほん]があります。\nボールペンもあります。",
+        "translation": "Ini ruang kelas. Ada buku. Ada pulpen juga."
+      }
+    },
+    "usage": {
+      "heading": "Memilih ucapan sesuai kebutuhan pendengar",
+      "steps": [
+        "Tentukan apakah kamu sedang melaporkan benda yang terlihat atau mengonfirmasi bahwa perlengkapan tersedia.",
+        "Pilih nama benda yang menjawab kebutuhan pendengar. Jika dia mencari pulpen, misalnya, sebut ボールペン.",
+        "Letakkan が sesudah nama benda, lalu gunakan あります untuk menyampaikan keberadaannya dengan sopan.",
+        "Kalimat pendek ini cukup jika kalian sedang melihat atau membicarakan tempat yang sama. Jika temanmu perlu letak persis barangnya, tambahkan informasi itu secara terpisah."
+      ],
+      "borderlineTitle": "Saat pendengar perlu informasi lebih rinci",
+      "borderline": "Kelompokmu sedang mengecek perlengkapan untuk kegiatan membaca peta. Kamu sudah memastikan petanya ada.\n\n地図[ちず]があります。\n\nKalimat ini mengonfirmasi bahwa ada peta. Jika pendengar perlu tahu letak persis peta atau siapa pemiliknya, sampaikan informasi itu secara terpisah. “Ada peta” dan “Peta tersedia” sama-sama wajar ketika yang sedang dicek adalah perlengkapan kegiatan."
+    },
+    "comparison": {
+      "heading": "Benda yang ada dan orang yang hadir",
+      "leftLabel": "Nがあります",
+      "rightLabel": "Nがいます",
+      "rows": [
+        {
+          "aspect": "Yang disebut dalam contoh dasar",
+          "left": "Benda",
+          "right": "Orang atau hewan"
+        },
+        {
+          "aspect": "Kata kerja",
+          "left": "あります",
+          "right": "います"
+        },
+        {
+          "aspect": "Fungsi",
+          "left": "Menyatakan bahwa sesuatu ada",
+          "right": "Menyatakan bahwa seseorang atau hewan ada"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "辞書[じしょ]があります。",
+          "right": "先生[せんせい]がいます。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Ada kamus.",
+          "right": "Ada guru."
+        }
+      ],
+      "note": "Dalam contoh sehari-hari ini, 辞書[じしょ] adalah benda sehingga memakai あります. 先生[せんせい] menyebut orang sehingga memakai います.",
+      "mistakesHeading": "Periksa partikel dan penutup kalimat",
+      "mistakes": [
+        {
+          "wrong": "本[ほん]をあります",
+          "right": "本[ほん]があります",
+          "reason": "Buku adalah benda yang dinyatakan ada. Dalam susunan ini, gunakan が setelah 本[ほん] untuk menandainya sebagai subjek."
+        },
+        {
+          "wrong": "ノートがありますです",
+          "right": "ノートがあります",
+          "reason": "あります sudah berbentuk sopan. Tambahan です membuat penutup kalimat tidak gramatikal."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan pilih satu jawaban yang paling sesuai. Perhatikan benda yang disebut dan informasi yang dibutuhkan pendengar."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan Nがあります untuk menyatakan dengan sopan bahwa benda ada atau tersedia.",
+        "Sebut nama bendanya, letakkan が setelahnya, lalu akhiri dengan あります.",
+        "Konteks membantu menentukan apakah “ada” atau “tersedia” lebih alami. Letak persis dan pemilik perlu diketahui dari informasi lain.\n\nSaat mengecek bahan bacaan bersama, kamu bisa memberi tahu teman bahwa ada buku.\n本[ほん]があります。 — Ada buku."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Kamu dan seorang teman sedang mengecek perlengkapan yang boleh dipakai untuk sesi belajar. Tulis dua kalimat sopan. Pada kalimat pertama, laporkan bahwa tersedia kamus. Pada kalimat kedua, laporkan bahwa tersedia peta."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "ノート menyebut buku catatan. が menandai benda yang keberadaannya disebut, dan あります menyampaikan bahwa benda itu ada dengan sopan. Karena kalian sedang menyiapkan perlengkapan, ucapan ini juga mengonfirmasi bahwa buku catatan tersedia untuk dipakai.",
+        "conclusion": "Kalian sudah tahu perlengkapan mana yang sedang diperiksa. Karena itu, menyebut bendanya saja sudah cukup untuk menyampaikan kabar tersebut.",
+        "note": {
+          "heading": "Keberadaan dan ketersediaan",
+          "body": "“Ada” menyampaikan bahwa bendanya ditemukan atau diketahui ada. “Tersedia” cocok saat pembicaraan berfokus pada perlengkapan yang bisa dipakai."
+        }
+      },
+      "formation": {
+        "intro": "N berarti **nomina**, yaitu kata benda. Pilih nama benda yang ingin kamu sebut. Letakkan が setelah nomina, lalu tutup dengan あります, bentuk sopan dari ある.",
+        "worked": [
+          {
+            "form": "本[ほん]",
+            "label": "Nomina"
+          },
+          {
+            "form": "本[ほん]が",
+            "label": "Nomina + が"
+          },
+          {
+            "form": "本[ほん]があります。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Ada buku.",
+        "rowsHeading": "Nomina · Nomina + が · Kalimat lengkap",
+        "rows": [
+          {
+            "verb": "本[ほん]",
+            "stem": "本[ほん]が",
+            "result": "本[ほん]があります。"
+          },
+          {
+            "verb": "辞書[じしょ]",
+            "stem": "辞書[じしょ]が",
+            "result": "辞書[じしょ]があります。"
+          },
+          {
+            "verb": "地図[ちず]",
+            "stem": "地図[ちず]が",
+            "result": "地図[ちず]があります。"
+          }
+        ],
+        "variantsHeading": "Benda yang terlihat dan perlengkapan yang tersedia",
+        "noteHeading": "Periksa letak が"
+      },
+      "examples": {
+        "intro": "Perhatikan informasi yang dicari pendengar. Dalam contoh berikut, penutur menyebut benda yang terlihat, mengonfirmasi perlengkapan, atau memberi gambaran tentang ruang kelas.",
+        "sentenceNote": "鞄[かばん] adalah benda yang baru kamu perhatikan. Dalam situasi ini, ucapanmu memberi tahu teman tentang keberadaan tas, sementara lokasi dekat pintu dipahami dari apa yang kalian lihat.",
+        "readingNote": "ここは教室[きょうしつ]です memberi tahu ruang yang sedang dibicarakan. 本[ほん]があります menyebut buku yang ada. Pada kalimat terakhir, も memberi arti “juga” saat pulpen ditambahkan ke daftar perlengkapan.",
+        "sentenceContext": "Kamu dan seorang teman melewati pintu masuk. Kalian sama-sama melihat ke arah pintu, tetapi temanmu belum memperhatikan tas di dekatnya. 鞄[かばん] berarti “tas”.",
+        "dialogueContext": "A perlu mencari arti sebuah kata. A dan B sedang memeriksa perlengkapan yang boleh dipakai untuk sesi belajar.",
+        "readingContext": "Seorang murid memperkenalkan ruang kelas dan menyebut dua benda yang tersedia. 教室[きょうしつ] berarti “ruang kelas” dan ボールペン berarti “pulpen”."
+      },
+      "usage": {
+        "intro": "Saat melaporkan sebuah benda, pikirkan apa yang ingin diketahui temanmu. Mungkin dia baru ingin tahu apa yang kamu lihat, atau sedang memastikan perlengkapan untuk dipakai.",
+        "titles": [
+          "Apa tujuan ucapanmu?",
+          "Benda apa yang perlu disebut?",
+          "Bagaimana kamu menyusun kalimatnya?",
+          "Apakah tempatnya sudah dipahami bersama?"
+        ],
+        "examplesHeading": "Benda yang terlihat dan perlengkapan yang tersedia",
+        "examples": [
+          {
+            "label": "Melaporkan benda yang terlihat — Kamu melihat buku saat mengecek barang yang tertinggal setelah kelas. Temanmu bertanya apa yang kamu temukan.",
+            "ja": "本[ほん]があります。",
+            "translation": "Ada buku."
+          },
+          {
+            "label": "Mengonfirmasi perlengkapan yang tersedia — Temanmu butuh alat tulis. Kamu mengecek perlengkapan yang boleh dipakai dan menemukan pulpen.",
+            "ja": "ボールペンがあります。",
+            "translation": "Pulpen tersedia."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Seorang teman bertanya apa yang tersedia dan siapa yang bisa ditemui di kelas. Kedua jawaban singkat ini sama-sama menyampaikan makna “ada”.",
+        "closing": "Lihat dulu apa yang disebut. Pada laporan seperti ini, benda konkret memakai あります, sementara orang atau hewan memakai います."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G035-Q4",
+            "heading": "Menyiapkan alat tulis"
+          },
+          {
+            "questionId": "G035-Q5",
+            "heading": "Laporan perlengkapan"
+          },
+          {
+            "questionId": "G035-Q6",
+            "heading": "Memeriksa kalimat"
+          },
+          {
+            "questionId": "G035-Q7",
+            "heading": "Benda yang tertinggal"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "辞書[じしょ]",
+            "translation": "kamus"
+          },
+          {
+            "ja": "地図[ちず]",
+            "translation": "peta"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama menyebut 辞書[じしょ] dan kalimat kedua menyebut 地図[ちず].",
+          "Kedua kalimat memakai urutan nomina + が + あります.",
+          "Kedua kalimat berbentuk pernyataan yang mengonfirmasi ketersediaan perlengkapan."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “ada” cocok untuk melaporkan benda yang terlihat. “Tersedia” cocok saat yang diperiksa adalah perlengkapan yang bisa dipakai. Dalam contoh Jepang, kedua konteks memakai が + あります.",
+  "meaning": "Kamu dan teman sedang menyiapkan sesi belajar. Temanmu perlu mencatat, lalu kamu menemukan buku catatan di antara perlengkapan yang kalian cek.\n\nノートがあります。 — Ada buku catatan.\n\nノート menyebut buku catatan. が menandai benda yang keberadaannya disebut, dan あります menyampaikan bahwa benda itu ada dengan sopan. Karena kalian sedang menyiapkan perlengkapan, ucapan ini juga mengonfirmasi bahwa buku catatan tersedia untuk dipakai.\n\nKalian sudah tahu perlengkapan mana yang sedang diperiksa. Karena itu, menyebut bendanya saja sudah cukup untuk menyampaikan kabar tersebut.\n\n“Ada” menyampaikan bahwa bendanya ditemukan atau diketahui ada. “Tersedia” cocok saat pembicaraan berfokus pada perlengkapan yang bisa dipakai.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Mulai dari nama bendanya",
+    "items": [
+      {
+        "label": "Nomina",
+        "form": "本[ほん]",
+        "description": "Pilih kata benda yang menyebut buku."
+      },
+      {
+        "label": "Nomina + が",
+        "form": "本[ほん]が",
+        "description": "Tambahkan が untuk menandai benda yang ada."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "本[ほん]があります。",
+        "description": "Tambahkan あります untuk menyampaikan keberadaan dengan sopan."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa tujuan ucapanmu? Tentukan apakah kamu sedang melaporkan benda yang terlihat atau mengonfirmasi bahwa perlengkapan tersedia.",
+      "Benda apa yang perlu disebut? Pilih nama benda yang menjawab kebutuhan pendengar. Jika dia mencari pulpen, misalnya, sebut ボールペン.",
+      "Bagaimana kamu menyusun kalimatnya? Letakkan が sesudah nama benda, lalu gunakan あります untuk menyampaikan keberadaannya dengan sopan.",
+      "Apakah tempatnya sudah dipahami bersama? Kalimat pendek ini cukup jika kalian sedang melihat atau membicarakan tempat yang sama. Jika temanmu perlu letak persis barangnya, tambahkan informasi itu secara terpisah."
+    ],
+    "borderline": {
+      "situation": "Kelompokmu sedang mengecek perlengkapan untuk kegiatan membaca peta. Kamu sudah memastikan petanya ada.",
+      "choice": "地図[ちず]があります。",
+      "reason": "Kalimat ini mengonfirmasi bahwa ada peta. Jika pendengar perlu tahu letak persis peta atau siapa pemiliknya, sampaikan informasi itu secara terpisah. “Ada peta” dan “Peta tersedia” sama-sama wajar ketika yang sedang dicek adalah perlengkapan kegiatan."
+    }
+  },
+  "comparison": {
+    "title": "Benda yang ada dan orang yang hadir",
+    "leftLabel": "Nがあります",
+    "rightLabel": "Nがいます",
+    "rows": [
+      {
+        "aspect": "Yang disebut dalam contoh dasar",
+        "left": "Benda",
+        "right": "Orang atau hewan"
+      },
+      {
+        "aspect": "Kata kerja",
+        "left": "あります",
+        "right": "います"
+      },
+      {
+        "aspect": "Fungsi",
+        "left": "Menyatakan bahwa sesuatu ada",
+        "right": "Menyatakan bahwa seseorang atau hewan ada"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "辞書[じしょ]があります。",
+        "right": "先生[せんせい]がいます。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Ada kamus.",
+        "right": "Ada guru."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu dan seorang teman melewati pintu masuk. Kalian sama-sama melihat ke arah pintu, tetapi temanmu belum memperhatikan tas di dekatnya. 鞄[かばん] berarti “tas”.",
+      "ja": "鞄[かばん]があります。",
+      "translation": "Ada tas.",
+      "note": "鞄[かばん] adalah benda yang baru kamu perhatikan. Dalam situasi ini, ucapanmu memberi tahu teman tentang keberadaan tas, sementara lokasi dekat pintu dipahami dari apa yang kalian lihat."
+    },
+    {
+      "kind": "dialogue",
+      "context": "A perlu mencari arti sebuah kata. A dan B sedang memeriksa perlengkapan yang boleh dipakai untuk sesi belajar.",
+      "ja": "A: 辞書[じしょ]がありますか。\nB: はい、辞書[じしょ]があります。",
+      "translation": "A: Ada kamus yang bisa dipakai?\nB: Ya, ada kamus.",
+      "note": "か membuat kalimat A menjadi pertanyaan. B menjawab はい dan memakai 辞書[じしょ]があります untuk memastikan kamus tersedia. Makna “bisa dipakai” pada pertanyaan berasal dari situasi belajar bersama."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang murid memperkenalkan ruang kelas dan menyebut dua benda yang tersedia. 教室[きょうしつ] berarti “ruang kelas” dan ボールペン berarti “pulpen”.",
+      "ja": "ここは教室[きょうしつ]です。\n本[ほん]があります。\nボールペンもあります。",
+      "translation": "Ini ruang kelas. Ada buku. Ada pulpen juga.",
+      "note": "ここは教室[きょうしつ]です memberi tahu ruang yang sedang dibicarakan. 本[ほん]があります menyebut buku yang ada. Pada kalimat terakhir, も memberi arti “juga” saat pulpen ditambahkan ke daftar perlengkapan."
+    }
   ],
-  production: { prompt: 'Katakan bahwa kamu punya meja dan buku.', given: ['机[つくえ] — meja', '本[ほん] — buku', 'あります — ada (benda)'], rubric: ['Kedua benda memakai あります.', 'Masing-masing ditandai が.', 'Tidak ada います untuk benda.'], sample: '机[つくえ]があります。本[ほん]もあります。', translation: 'Saya punya meja. Ada juga buku.', note: 'も pada kalimat kedua berarti “juga” — buku ditambahkan ke daftar yang ada.' },
-  questions: [
-    { prompt: 'Kamu punya sebuah mobil. Lengkapi kalimatmu.', stem: '私[わたし]は車[くるま]＿＿。', options: ['があります', 'がいます', 'です', 'がありません'], answer: 0, feedback: ['Tepat. Mobil adalah benda — keberadaannya memakai があります.', 'います untuk makhluk hidup; mobil bukan makhluk hidup.', 'です menyatakan identitas (“saya mobil”), bukan kepemilikan.', 'Kalimat ini menyatakan tidak ada mobil — berlawanan dengan konteks.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '時間[じかん]があります。', options: ['Ada waktu. / Pembicara punya waktu.', 'Ada seorang teman di sini.', 'Pembicara adalah orang yang sibuk.', 'Pembicara sedang menunggu seseorang.'], answer: 0, feedback: ['Tepat. 時間[じかん]があります menyatakan ada waktu — hal tak hidup memakai あります.', 'Teman adalah orang dan memakai います; kalimat ini tentang waktu.', 'Tidak ada pernyataan identitas pada kalimat ini.', 'Tidak ada keterangan kegiatan menunggu pada kalimat ini.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '犬[いぬ]があります。', options: ['犬[いぬ]がいます。', '犬[いぬ]があります。', '犬[いぬ]です。', '犬[いぬ]がありません。'], answer: 0, feedback: ['Tepat. Anjing adalah makhluk hidup — keberadaannya memakai います.', 'Kalimat ini salah: あります hanya untuk benda dan hal tak hidup.', 'Kalimat ini menyatakan “(ini) anjing”, bukan “ada anjing”.', 'Kalimat ini menyatakan tidak ada anjing — maknanya berlawanan dan kata kerjanya tetap salah untuk hewan.'] },
-    { prompt: 'Lihat gambar: Ada sebuah buku. Pilih kalimat yang sesuai.', stem: '', options: ['本[ほん]がいます。', '本[ほん]があります。', '本[ほん]です。', '本[ほん]がありません。'], answer: 1, feedback: ['います untuk makhluk hidup; buku adalah benda.', 'Tepat. Buku adalah benda — keberadaannya memakai があります.', 'です menyatakan identitas, bukan keberadaan.', 'Kalimat ini menyatakan tidak ada buku — berlawanan dengan gambar.'] }
+  "production": {
+    "prompt": "Kamu dan seorang teman sedang mengecek perlengkapan yang boleh dipakai untuk sesi belajar. Tulis dua kalimat sopan. Pada kalimat pertama, laporkan bahwa tersedia kamus. Pada kalimat kedua, laporkan bahwa tersedia peta.",
+    "given": [
+      "辞書[じしょ] — kamus",
+      "地図[ちず] — peta"
+    ],
+    "rubric": [
+      "Kalimat pertama menyebut 辞書[じしょ] dan kalimat kedua menyebut 地図[ちず].",
+      "Kedua kalimat memakai urutan nomina + が + あります.",
+      "Kedua kalimat berbentuk pernyataan yang mengonfirmasi ketersediaan perlengkapan."
+    ],
+    "sample": "辞書[じしょ]があります。\n地図[ちず]があります。",
+    "translation": "Kamus tersedia.\nPeta tersedia.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Seorang teman perlu menulis namanya. Kamu mengecek alat tulis dan melihat pulpen yang boleh dipakai. Ucapan mana yang mengonfirmasi bahwa pulpen tersedia?",
+      "stem": "",
+      "options": [
+        "ボールペンがありますか。",
+        "ノートがあります。",
+        "ボールペンがあります。",
+        "先生[せんせい]がいます。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "か membuat kalimat gramatikal ini menjadi pertanyaan tentang pulpen. Dalam situasi ini kamu sudah melihat pulpennya dan ingin mengonfirmasi ketersediaannya.",
+        "Kalimat ini melaporkan bahwa ada buku catatan. Temanmu membutuhkan pulpen untuk menulis.",
+        "ボールペン menyebut pulpen dan があります menyatakan bahwa benda itu ada. Karena kalian sedang mengecek alat tulis yang boleh dipakai, ucapan ini mengonfirmasi ketersediaannya.",
+        "先生[せんせい]がいます gramatikal untuk menyebut kehadiran guru. Benda yang diperlukan temanmu adalah pulpen."
+      ]
+    },
+    {
+      "prompt": "Seorang teman baru saja mengecek perlengkapan untuk kegiatan membaca peta. Kesimpulan apa yang didukung oleh ucapannya?",
+      "stem": "地図[ちず]があります。",
+      "options": [
+        "Ada peta.",
+        "Petanya ada di dalam tas.",
+        "Peta itu milik temanmu.",
+        "Ada dua peta."
+      ],
+      "answer": 0,
+      "feedback": [
+        "地図[ちず] menyebut peta, dan あります mengonfirmasi bahwa peta ada di antara perlengkapan yang sedang dibicarakan.",
+        "Kalimat ini memberi tahu bahwa ada peta. Letak persisnya, misalnya di dalam tas, masih perlu diketahui dari informasi lain.",
+        "Kalimat ini mengonfirmasi keberadaan peta. Pemilik peta belum disebutkan.",
+        "Kalimat menyebut peta tanpa memberikan jumlah. Jumlahnya perlu diketahui dari informasi lain."
+      ]
+    },
+    {
+      "prompt": "Catatan ini dimaksudkan untuk melaporkan “Ada kamus” dengan sopan. Pilih versi yang menyampaikan maksud itu dengan benar.",
+      "stem": "辞書[じしょ]がありますです。",
+      "options": [
+        "辞書[じしょ]です。",
+        "辞書[じしょ]があります。",
+        "本[ほん]があります。",
+        "辞書[じしょ]がありますか。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "辞書[じしょ]です gramatikal untuk menyatakan bahwa sesuatu adalah kamus. Catatan ini bermaksud memberi tahu bahwa ada kamus.",
+        "Pertahankan 辞書[じしょ]が dan akhiri kalimat dengan あります. Kata kerja itu sudah berbentuk sopan.",
+        "Susunannya gramatikal untuk melaporkan keberadaan buku, sesuai arti 本[ほん]. Catatan ini membahas kamus.",
+        "Kalimat ini gramatikal sebagai pertanyaan tentang ada atau tidaknya kamus. Catatan ini perlu melaporkan keberadaannya."
+      ]
+    },
+    {
+      "prompt": "Setelah kegiatan selesai, kamu dan teman mengecek barang yang tertinggal. Kamu menemukan tas dan ingin melaporkan bahwa ada tas. Lengkapi kalimatnya.",
+      "stem": "鞄[かばん]＿＿。",
+      "options": [
+        "がありますか",
+        "です",
+        "をあります",
+        "があります"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Bentuk ini menghasilkan pertanyaan “Ada tas?” Kamu sudah melihat tasnya dan sedang memberi tahu teman tentang temuanmu.",
+        "鞄[かばん]です gramatikal untuk memberi tahu bahwa benda yang dimaksud adalah tas. Di sini kamu ingin melaporkan bahwa ada tas.",
+        "Dalam susunan dasar ini, benda yang dinyatakan ada ditandai dengan が. Pakai が setelah 鞄[かばん].",
+        "鞄[かばん]があります menyatakan dengan sopan bahwa ada tas. Kalian sudah tahu tempat yang sedang diperiksa."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '本[ほん]', to: '本[ほん] → 本[ほん]があります。', note: 'Tambahkan が setelah kata benda, lalu tutup dengan あります.' }], rows: [
-    { base: '机[つくえ]', formed: '机[つくえ]があります。', note: 'Ada meja.' },
-    { base: '車[くるま]', formed: '車[くるま]があります。', note: 'Ada mobil.' },
-    { base: '時間[じかん]', formed: '時間[じかん]があります。', note: 'Ada waktu.' },
-    { base: 'テレビ', formed: 'テレビがあります。', note: 'Ada televisi.' }
-  ], note: 'あります hanya untuk benda dan hal tak hidup. Orang dan hewan memakai います (G034).' },
-  mistakes: [
-    { wrong: '犬[いぬ]があります。', right: '犬[いぬ]がいます。', reason: 'Anjing adalah makhluk hidup — keberadaannya memakai います, bukan あります.' },
-    { wrong: '本[ほん]あります。', right: '本[ほん]があります。', reason: 'Yang ada harus ditandai が; tanpa が kalimatnya tidak lengkap.' },
-    { wrong: '私[わたし]は車[くるま]です。', right: '私[わたし]は車[くるま]があります。', reason: '“Saya mobil” dan “saya punya mobil” berbeda. Kepemilikan benda memakai があります.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "本[ほん]",
+        "to": "本[ほん]があります。",
+        "note": "Letakkan が setelah 本[ほん], lalu akhiri dengan あります."
+      }
+    ],
+    "rows": [
+      {
+        "base": "本[ほん]",
+        "formed": "本[ほん]があります。",
+        "note": "本[ほん] berarti “buku”. Letakkan が setelah nomina ini, lalu gunakan あります."
+      },
+      {
+        "base": "辞書[じしょ]",
+        "formed": "辞書[じしょ]があります。",
+        "note": "辞書[じしょ] berarti “kamus”. Letakkan が setelah nomina ini, lalu gunakan あります."
+      },
+      {
+        "base": "地図[ちず]",
+        "formed": "地図[ちず]があります。",
+        "note": "地図[ちず] berarti “peta”. Letakkan が setelah nomina ini, lalu gunakan あります."
+      }
+    ],
+    "note": "Pada susunan dasar ini, periksa bahwa が langsung mengikuti nama benda. Bentuk あります sudah sopan, jadi kalimat bisa berhenti di situ."
+  },
+  "mistakes": [
+    {
+      "wrong": "本[ほん]をあります",
+      "right": "本[ほん]があります",
+      "reason": "Buku adalah benda yang dinyatakan ada. Dalam susunan ini, gunakan が setelah 本[ほん] untuk menandainya sebagai subjek."
+    },
+    {
+      "wrong": "ノートがありますです",
+      "right": "ノートがあります",
+      "reason": "あります sudah berbentuk sopan. Tambahan です membuat penutup kalimat tidak gramatikal."
+    }
   ]
 };

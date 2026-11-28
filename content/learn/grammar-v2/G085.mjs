@@ -1,118 +1,600 @@
 export default {
-  id: 'G085',
-  title: 'Meminta izin dengan Vてもいいですか',
-  heading: '“Bolehkah saya...?” — meminta izin sebelum bertindak.',
-  definition: 'Bahasa Indonesia memakai “bolehkah saya” untuk meminta izin. Bahasa Jepang memakai bentuk te dari kata kerja ditambah もいいですか: 窓[まど]を開[あ]けてもいいですか — “Bolehkah saya membuka jendela?” Ini pertanyaan meminta izin, berbeda dari pernyataan izin てもいいです (G084).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '開[あ]けて', label: 'BENTUK TE', note: '開[あ]けます → 開[あ]けて (U12)' },
-      { form: 'もいい', label: 'PENANDA IZIN', note: 'も ＋ いい — “tidak apa-apa”' },
-      { form: 'ですか', label: 'PERTANYAAN SOPAN', note: 'ですか mengubah pernyataan menjadi pertanyaan' }
-    ],
-    caption: '開[あ]けてもいいですか — “Bolehkah saya membuka jendela?” Pertanyaan izin yang paling sering dipakai di N5.',
-    example: { ja: 'すみません、ここで写真[しゃしん]を撮[と]ってもいいですか。', translation: 'Maaf, bolehkah saya mengambil foto di sini?' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk te, tempel もいいですか.', pattern: 'V te-form ＋ もいいですか',
-      groups: [
-        { group: 'V1 (godan)', verb: '開[あ]けます', stem: '開[あ]けて', result: '開[あ]けてもいいですか' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べて', result: '食[た]べてもいいですか' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'して / 来[き]て', result: 'してもいいですか / 来[き]てもいいですか' }
-      ],
-      variants: [
-        { use: 'Jawaban ya', ja: 'はい、どうぞ。', translation: 'Ya, silakan.' },
-        { use: 'Jawaban ya (penuh)', ja: 'はい、開[あ]けてもいいですよ。', translation: 'Ya, boleh dibuka.' },
-        { use: 'Jawaban tidak (halus)', ja: 'すみません、ちょっと…。', translation: 'Maaf, sebentar... (penolakan halus)' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan menjawab pertanyaan izin dengan てください. “Bolehkah saya masuk?” dijawab はい、どうぞ atau はい、入[はい]ってもいいですよ — bukan 入[はい]ってください, karena itu justru meminta lawan bicara masuk.'
-    },
-    examples: {
-      heading: 'Tiga situasi meminta izin.',
-      sentence: { label: '1 · Kalimat tunggal — di kelas', ja: '先生[せんせい]、トイレへ行[い]ってもいいですか。', translation: 'Pak/Bu Guru, bolehkah saya pergi ke toilet?' },
-      dialogue: {
-        label: '2 · Dialog — minta membuka jendela',
-        turns: [
-          { ja: 'A：すみません、窓[まど]を開[あ]けてもいいですか。', translation: 'Maaf, bolehkah saya membuka jendela?' },
-          { ja: 'B：はい、どうぞ。', translation: 'Ya, silakan.' }
-        ],
-        note: 'A yang mau bertindak (membuka jendela) dan meminta izin. Jawaban ya yang paling singkat adalah はい、どうぞ.'
+  "id": "G085",
+  "title": "Vてもいいですか · Meminta izin sebelum bertindak",
+  "heading": "Boleh saya mengambil foto di sini?",
+  "definition": "Di ruang pamer, kamu ingin memotret salah satu pajangan. Sebelum memotret, kamu bertanya kepada petugas yang mengetahui aturan di area itu.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "ここで",
+        "label": "Tempat yang ditanyakan · di sini"
       },
-      reading: { label: '3 · Bacaan singkat — di rumah teman', ja: '友達[ともだち]の家[いえ]へ行[い]きました。「ここで靴[くつ]を脱[ぬ]いでもいいですか。」「はい、どうぞ。あそこで座[すわ]ってもいいですよ。」', translation: 'Saya pergi ke rumah teman. “Bolehkah saya melepas sepatu di sini?” “Ya, silakan. Boleh duduk di sana.”' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Kamulah yang mau bertindak dan belum tahu apakah boleh? Kalau orang lain yang bertindak → てください (G082).',
-        'Ambil bentuk te dari kata kerjanya (U12).',
-        'Tempel もいいですか di belakang bentuk te.',
-        'Dengarkan jawabannya: はい、どうぞ berarti boleh; penolakan biasanya diucapkan dengan halus.'
-      ],
-      borderlineTitle: 'Kasus batas: meminta izin vs meminta tolong',
-      borderline: 'てもいいですか: kamulah yang bertindak dan meminta izin (“bolehkah saya membuka jendela?”). てください: lawan bicara yang bertindak (“tolong buka jendela”). Salah memilih membuat arah tindakan terbalik: 窓[まど]を開[あ]けてください kepada teman yang duduk jauh dari jendela meminta dia yang membuka; 窓[まど]を開[あ]けてもいいですか berarti kamu sendiri yang mau membuka dan meminta persetujuannya.'
-    },
-    comparison: {
-      heading: 'てもいいですか vs てください — minta izin vs minta tolong.', leftLabel: '〜てもいいですか', rightLabel: '〜てください',
-      rows: [
-        { aspect: 'Siapa yang bertindak', left: 'Pembicara sendiri yang mau bertindak', right: 'Lawan bicara yang diminta bertindak' },
-        { aspect: 'Makna', left: '“Bolehkah saya melakukan ini?”', right: '“Tolong lakukan ini”' },
-        { aspect: 'Contoh', left: '窓[まど]を開[あ]けてもいいですか。 bolehkah saya membuka jendela', right: '窓[まど]を開[あ]けてください。 tolong buka jendela' }
-      ],
-      note: 'Dua kalimat sama-sama soal jendela — bedanya siapa yang membuka. てもいいですか: saya yang membuka, minta izin dulu. てください: kamu yang membuka, saya yang meminta.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '窓[まど]を開[あ]けてもいいです（saat kamu bertanya kepada guru apakah boleh membuka jendela）。', right: '窓[まど]を開[あ]けてもいいですか。', reason: 'Kalau kamu bertanya, ujungnya harus ですか. Bentuk pernyataan terdengar seperti kamu yang memberi izin.' },
-        { wrong: '開[あ]けもいいですか。', right: '開[あ]けてもいいですか。', reason: 'もいいですか menempel ke bentuk te, bukan ke masu stem. 開[あ]けます → 開[あ]けて → 開[あ]けてもいいですか.' },
-        { wrong: 'はい、開[あ]けてください。（sebagai jawaban atas “開[あ]けてもいいですか”)', right: 'はい、どうぞ。/ はい、開[あ]けてもいいですよ。', reason: 'てください meminta lawan bicara bertindak. Menjawab izin dengan てください justru meminta si penanya bertindak — arahnya terbalik.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        '〜てもいいですか = “bolehkah saya...?”: bentuk te ＋ もいいですか, untuk meminta izin sebelum bertindak.',
-        'Yang bertindak adalah kamu sendiri — kalau orang lain yang bertindak, pakai 〜てください (G082).',
-        'Jawaban ya: はい、どうぞ. Jawaban tidak biasanya diucapkan dengan halus.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Minta izin kepada guru untuk pergi ke toilet dan untuk memakai kamus.' }
+      {
+        "form": "写真[しゃしん]を",
+        "label": "Objek kata kerja · foto"
+      },
+      {
+        "form": "撮[と]ってもいいですか",
+        "label": "Pertanyaan izin · boleh mengambil foto?"
+      }
+    ],
+    "caption": "Tempat · Objek · Pertanyaan izin",
+    "example": {
+      "ja": "ここで写真[しゃしん]を撮[と]ってもいいですか？",
+      "translation": "Boleh saya mengambil foto di sini?"
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “bolehkah saya” untuk meminta izin. Bahasa Jepang menempelkan もいいですか pada bentuk te kata kerja: “bolehkah saya membuka jendela” menjadi 窓[まど]を開[あ]けてもいいですか. Perhatikan perbedaan satu huruf saja dengan pernyataan izin: てもいいです menyatakan, てもいいですか menanyakan (G084). Salah ujung, salah arah pembicaraan.',
-  meaning: 'てもいいですか dipakai ketika kamulah yang mau melakukan sesuatu dan kamu meminta izin dulu. Kata kerjanya diubah ke bentuk te: 開[あ]けます menjadi 開[あ]けて, lalu ditambah もいいですか. Tanda tanya ですか inilah yang mengubah pernyataan izin menjadi pertanyaan izin.\n\nJangan tertukar dengan てください (G082). Pada てください, lawan bicara yang bertindak; pada てもいいですか, kamulah yang bertindak. 窓[まど]を開[あ]けてください berarti “tolong buka jendela” — temanmu yang membuka. 窓[まど]を開[あ]けてもいいですか berarti “bolehkah saya membuka jendela” — kamulah yang membuka, setelah mendapat izin.\n\nJawaban yang paling umum adalah はい、どうぞ (“ya, silakan”) atau jawaban penuh はい、〜てもいいですよ. Penolakan jarang diucapkan langsung dengan いいえ; biasanya orang Jepang menjawab dengan halus, misalnya すみません、ちょっと… dan menunggu kamu memahami maksudnya.',
-  visual: { kind: 'formation', caption: 'Ubah ke bentuk te dulu, baru tempel もいいですか.', items: [
-    { label: 'Bentuk sopan awal', form: '開[あ]けます', description: 'Membuka sebagai kegiatan.' },
-    { label: 'Bentuk te', form: '開[あ]けて', description: 'Bentuk penghubung dari U12.' },
-    { label: 'Pertanyaan izin', form: '開[あ]けてもいいですか', description: 'Bolehkah saya membuka?' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kamulah yang mau bertindak dan perlu izin dulu.',
-    'Pastikan yang bertindak adalah dirimu sendiri, bukan lawan bicara.',
-    'Ambil bentuk te dari kata kerjanya.',
-    'Tempel もいいですか dan dengarkan jawabannya sebelum bertindak.'
-  ], borderline: { situation: 'Jendela kelas tertutup dan ruangan terasa panas. Kamu duduk di dekat jendela dan ingin membukanya, tetapi tidak yakin apakah boleh.', choice: 'すみません、窓[まど]を開[あ]けてもいいですか。', reason: 'Kamulah yang mau membuka jendela dan kamu meminta izin dulu. Memakai てください di sini justru meminta orang lain yang membuka.' } },
-  comparison: { title: 'Meminta izin atau menyatakan izin', leftLabel: '開[あ]けてもいいですか。', rightLabel: '開[あ]けてもいいです。', rows: [
-    { aspect: 'Isi utama', left: 'Bolehkah saya membuka? (pertanyaan).', right: 'Boleh membuka (pernyataan).' },
-    { aspect: 'Siapa yang belum tahu', left: 'Pembicara belum tahu dan bertanya.', right: 'Pembicara tahu aturan dan memberitahu.' },
-    { aspect: 'Jawaban yang diharapkan', left: 'Ya / tidak — ini pertanyaan.', right: 'Tidak perlu dijawab — ini pemberitahuan.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Di tengah pelajaran, kamu ingin pergi ke toilet.', ja: '先生[せんせい]、トイレへ行[い]ってもいいですか。', translation: 'Pak/Bu Guru, bolehkah saya pergi ke toilet?', note: '行[い]ってもいいですか meminta izin pergi. Yang pergi adalah pembicara sendiri.' },
-    { kind: 'dialogue', context: 'Ruangan terasa panas dan kamu duduk di dekat jendela.', ja: 'A：すみません、窓[まど]を開[あ]けてもいいですか。\nB：はい、どうぞ。', translation: 'A: Maaf, bolehkah saya membuka jendela?\nB: Ya, silakan.', note: 'A meminta izin; B memberi izin dengan jawaban singkat はい、どうぞ.' },
-    { kind: 'reading', context: 'Kamu berkunjung ke rumah teman untuk pertama kalinya.', ja: '「ここで靴[くつ]を脱[ぬ]いでもいいですか。」「はい、どうぞ。あそこで座[すわ]ってもいいですよ。」', translation: '“Bolehkah saya melepas sepatu di sini?” “Ya, silakan. Boleh duduk di sana.”', note: 'Satu pertanyaan izin (てもいいですか) dan satu pernyataan izin sebagai jawaban (てもいいですよ).' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan か pada bentuk izin",
+      "pattern": "V bentuk て + もいいです + か",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "撮[と]る",
+          "stem": "撮[と]って",
+          "result": "撮[と]ってもいいですか"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "読[よ]む",
+          "stem": "読[よ]んで",
+          "result": "読[よ]んでもいいですか"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "飲[の]む",
+          "stem": "飲[の]んで",
+          "result": "飲[の]んでもいいですか"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "開[あ]ける",
+          "stem": "開[あ]けて",
+          "result": "開[あ]けてもいいですか"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べて",
+          "result": "食[た]べてもいいですか"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "して",
+          "result": "してもいいですか"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[き]て",
+          "result": "来[き]てもいいですか"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Meminta izin menelepon · kepada petugas di lobi",
+          "ja": "電話[でんわ]をしてもいいですか？",
+          "translation": "Boleh saya menelepon?"
+        },
+        {
+          "use": "Meminta izin minum · kepada tuan rumah yang meletakkan segelas air di meja",
+          "ja": "この水[みず]を飲[の]んでもいいですか？",
+          "translation": "Boleh saya minum air ini?"
+        }
+      ],
+      "note": "Pada 読[よ]んで dan 飲[の]んで, で sudah menjadi bagian dari bentuk て. Sambungkan もいいですか langsung sesudahnya dan pertahankan も. Jika ragu tentang perubahan kata kerjanya, tinjau kembali pelajaran bentuk て."
+    },
+    "examples": {
+      "heading": "Kenali pertanyaan dan jawaban izin",
+      "sentence": {
+        "label": "Membuka jendela",
+        "ja": "窓[まど]を開[あ]けてもいいですか？",
+        "translation": "Boleh saya membuka jendela?"
+      },
+      "dialogue": {
+        "label": "Meminta izin membaca buku",
+        "turns": [
+          {
+            "ja": "A: この本[ほん]を読[よ]んでもいいですか？",
+            "translation": "Boleh saya membaca buku ini?"
+          },
+          {
+            "ja": "B: はい、どうぞ。",
+            "translation": "Ya, silakan."
+          }
+        ],
+        "note": "この本[ほん] menunjukkan buku yang ingin dibaca A. Jawaban はい、どうぞ memberi A izin membaca buku tersebut."
+      },
+      "reading": {
+        "label": "Aturan ponsel di ruang baca lain",
+        "ja": "ここは図書室[としょしつ]です。\n携帯電話[けいたいでんわ]を使[つか]ってもいいですか？\nここでは携帯電話[けいたいでんわ]を使[つか]わないでください。",
+        "translation": "Ini ruang perpustakaan.\nPengunjung: Boleh saya menggunakan ponsel?\nPetugas: Tolong jangan gunakan ponsel di ruangan ini."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan tindakan dan batasnya",
+      "steps": [
+        "Pilih kata kerja dan, jika perlu, sebutkan objeknya. 読[よ]む bersama この本[ほん]を memperjelas buku yang ingin kamu baca.",
+        "Tanyakan kepada orang yang bisa memberi izin atau menjelaskan aturan, seperti petugas ruang baca atau tuan rumah.",
+        "Pakai ここで jika yang kamu tanyakan adalah tempat ini. Pakai 今[いま] jika kamu perlu tahu apakah tindakan itu boleh dilakukan sekarang.",
+        "Periksa bentuk て, tambahkan もいいです, lalu akhiri dengan か."
+      ],
+      "borderlineTitle": "Jika tempatnya sudah jelas",
+      "borderline": "Kamu dan petugas sedang berdiri di depan pajangan yang sama. Kalian sedang membicarakan area itu.\n\n写真[しゃしん]を撮[と]ってもいいですか？ — Boleh saya mengambil foto?\n\nKonteks sudah menunjukkan area yang dimaksud, sehingga pertanyaan ini wajar. Jika ada beberapa area yang sedang dibahas, sebutkan tempat yang ingin kamu tanyakan. Kamu bisa memakai ここで sambil menunjuk area tertentu."
+    },
+    "comparison": {
+      "heading": "Meminta izin dan memberi izin",
+      "leftLabel": "Vてもいいですか",
+      "rightLabel": "Vてもいいです",
+      "rows": [
+        {
+          "aspect": "Penutur dan maksud",
+          "left": "Pengunjung menanyakan apakah ia boleh memotret.",
+          "right": "Petugas menyatakan bahwa pengunjung boleh memotret."
+        },
+        {
+          "aspect": "Akhir kalimat",
+          "left": "もいいですか",
+          "right": "もいいです"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "ここで写真[しゃしん]を撮[と]ってもいいですか？",
+          "right": "ここで写真[しゃしん]を撮[と]ってもいいです。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Boleh saya mengambil foto di sini?",
+          "right": "Anda boleh mengambil foto di sini."
+        }
+      ],
+      "note": "Pengunjunglah yang akan memotret dalam kedua kalimat. Peran penutur berbeda. Pengunjung bertanya dengan か, dan petugas menjawab dengan pernyataan izin.",
+      "mistakesHeading": "Periksa fungsi dan bentuk kata kerja",
+      "mistakes": [
+        {
+          "kind": "alternative",
+          "wrong": "開[あ]けてもいいです",
+          "right": "開[あ]けてもいいですか",
+          "reason": "開[あ]けてもいいです sah sebagai pernyataan izin. Untuk membentuk pertanyaan izin standar yang dipelajari di sini, tambahkan か."
+        },
+        {
+          "wrong": "読[よ]んてもいいですか",
+          "right": "読[よ]んでもいいですか",
+          "reason": "Bentuk て dari 読[よ]む adalah 読[よ]んで. Pertahankan で saat menambahkan もいいですか."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan tentukan apakah orang yang berbicara sedang meminta izin atau menjawabnya."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Pakai Vてもいいですか untuk menanyakan apakah suatu tindakan diperbolehkan.",
+        "Gunakan bentuk て yang utuh, lalu tambahkan もいいです dan か. Bentuk seperti 読[よ]んで tetap berakhir dengan で.",
+        "Izin diketahui dari jawaban. Perhatikan tindakan, tempat, atau waktu yang disebut saat menafsirkan cakupannya.\n\nSebagai tamu, kamu ingin bertanya kepada tuan rumah apakah besok kamu boleh datang. 明日[あした] berarti “besok”.\n明日[あした]、来[き]てもいいですか？ — Boleh saya datang besok?"
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua pertanyaan izin. Pertama, tanyakan kepada tuan rumah apakah kamu boleh makan di tempat yang sedang ditunjuk. Kedua, tanyakan kepada tuan rumah apakah kamu boleh menelepon sekarang."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "ここで menunjukkan tempat yang ditanyakan. 写真[しゃしん]を menyebut objek kegiatan memotret. Pada 撮[と]ってもいいですか, か mengubah pernyataan izin menjadi **pertanyaan apakah kamu boleh memotret**.",
+        "conclusion": "Di sini, kamu sebagai pengunjung yang ingin mengambil foto. Petugaslah yang bisa menjawab apakah tindakan itu diperbolehkan.",
+        "note": {
+          "heading": "Izin diketahui dari jawabannya",
+          "body": "ここ berarti “di sini”. 写真[しゃしん] berarti “foto”, dan 写真[しゃしん]を撮[と]る berarti “mengambil foto”.\n\nPertanyaan membuka kesempatan bagi petugas untuk memberi atau menolak izin. Tunggu jawabannya sebelum memotret."
+        }
+      },
+      "formation": {
+        "intro": "Mulailah dari bentuk て kata kerja. Tambahkan もいいです untuk membentuk pernyataan izin, lalu letakkan か di akhir untuk menanyakannya.\n\n読[よ]む berarti “membaca”, 飲[の]む “minum”, 開[あ]ける “membuka”, 食[た]べる “makan”, する “melakukan”, dan 来[く]る “datang”.\n\n電話[でんわ]をする berarti “menelepon”, この berarti “ini” sebelum kata benda, dan 水[みず] berarti “air”.",
+        "worked": [
+          {
+            "form": "撮[と]る",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "撮[と]って",
+            "label": "Bentuk て"
+          },
+          {
+            "form": "撮[と]ってもいいです",
+            "label": "Pernyataan izin"
+          },
+          {
+            "form": "撮[と]ってもいいですか",
+            "label": "Pertanyaan izin"
+          },
+          {
+            "form": "ここで写真[しゃしん]を撮[と]ってもいいですか？",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Boleh saya mengambil foto di sini?",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk て · Pertanyaan izin",
+        "rows": [
+          {
+            "verb": "撮[と]る",
+            "stem": "撮[と]って",
+            "result": "撮[と]ってもいいですか"
+          },
+          {
+            "verb": "読[よ]む",
+            "stem": "読[よ]んで",
+            "result": "読[よ]んでもいいですか"
+          },
+          {
+            "verb": "飲[の]む",
+            "stem": "飲[の]んで",
+            "result": "飲[の]んでもいいですか"
+          },
+          {
+            "verb": "開[あ]ける",
+            "stem": "開[あ]けて",
+            "result": "開[あ]けてもいいですか"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べて",
+            "result": "食[た]べてもいいですか"
+          },
+          {
+            "verb": "する",
+            "stem": "して",
+            "result": "してもいいですか"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]て",
+            "result": "来[き]てもいいですか"
+          }
+        ],
+        "variantsHeading": "Meminta izin dalam percakapan",
+        "noteHeading": "Pertahankan akhiran bentuk て"
+      },
+      "examples": {
+        "intro": "Saat membaca contoh, perhatikan siapa yang ingin bertindak dan kepada siapa izin diminta.",
+        "sentenceNote": "Kamulah yang ingin membuka jendela. Tuan rumah yang diajak bicara bisa memberi izin.",
+        "readingNote": "Pengunjung bertanya apakah ia boleh memakai ponsel. Petugas menolak izin dengan meminta pengunjung untuk tidak memakainya. Pada ここでは, は menonjolkan ruangan yang sedang dibahas. Untuk mengetahui aturan di luar ruangan, pengunjung perlu informasi lain.",
+        "sentenceContext": "Kamu bertamu dan ruangan terasa pengap. Kamu ingin membuka jendela, jadi kamu meminta izin kepada tuan rumah. 窓[まど] berarti “jendela”.",
+        "dialogueContext": "Di ruang baca, pengunjung A menunjuk sebuah buku dan bertanya kepada petugas B. 本[ほん] berarti “buku”, dan どうぞ berarti “silakan” dalam jawaban ini.",
+        "readingContext": "Di ruang baca lain, pengunjung belum tahu aturan penggunaan ponsel. Ia bertanya sebelum memakainya. 図書室[としょしつ] berarti “ruang perpustakaan”, 携帯電話[けいたいでんわ] “ponsel”, dan 使[つか]う “menggunakan”."
+      },
+      "usage": {
+        "intro": "Ajukan pertanyaan sebelum bertindak. Pilih orang yang bisa memberi izin atau mengetahui aturannya.",
+        "titles": [
+          "Apa yang ingin kamu lakukan?",
+          "Siapa yang bisa menjawab?",
+          "Perlukah menyebut tempat atau waktu?",
+          "Sudah lengkapkah pertanyaannya?"
+        ],
+        "examplesHeading": "Batas tempat dan waktu",
+        "examples": [
+          {
+            "label": "Izin di tempat tertentu — Di area kegiatan, kamu ingin minum air di tempatmu berdiri. Kamu bertanya kepada petugas.",
+            "ja": "ここで水[みず]を飲[の]んでもいいですか？",
+            "translation": "Boleh saya minum air di sini?"
+          },
+          {
+            "label": "Izin pada waktu tertentu — Di ruang tunggu, kamu ingin memakai ponsel sekarang dan bertanya kepada petugas. 今[いま] berarti “sekarang”.",
+            "ja": "今[いま]、携帯電話[けいたいでんわ]を使[つか]ってもいいですか？",
+            "translation": "Boleh saya menggunakan ponsel sekarang?"
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Seorang pengunjung ingin memotret di ruang pamer. Ia bertanya kepada petugas, lalu petugas memberi izin untuk tempat yang sama.",
+        "closing": "Kata “saya” dan “Anda” mengacu pada orang yang sama, yaitu pengunjung."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G085-Q4",
+            "heading": "Di ruang tunggu"
+          },
+          {
+            "questionId": "G085-Q5",
+            "heading": "Jawaban petugas"
+          },
+          {
+            "questionId": "G085-Q6",
+            "heading": "Menyunting pertanyaan"
+          },
+          {
+            "questionId": "G085-Q7",
+            "heading": "Di meja pendaftaran"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "ここで",
+            "translation": "di sini"
+          },
+          {
+            "ja": "食[た]べる",
+            "translation": "makan"
+          },
+          {
+            "ja": "今[いま]",
+            "translation": "sekarang"
+          },
+          {
+            "ja": "電話[でんわ]をする",
+            "translation": "menelepon"
+          }
+        ],
+        "rubric": [
+          "Pertanyaan pertama menanyakan izin makan di tempat yang ditunjuk. Pertanyaan kedua menanyakan izin menelepon sekarang.",
+          "Kata kerjanya memakai bentuk て yang benar.",
+          "Kedua pertanyaan berakhir dengan もいいですか."
+        ],
+        "writingHint": "Untuk pertanyaan pertama, sebutkan tempatnya. Untuk pertanyaan kedua, sebutkan waktunya."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, pertanyaan bisa diawali “Boleh saya …?”. Dalam pola Jepang ini, tindakan muncul lebih dulu dalam bentuk て. Tambahkan もいいですか untuk menanyakan izinnya.",
+  "meaning": "Di ruang pamer, kamu ingin memotret salah satu pajangan. Sebelum memotret, kamu bertanya kepada petugas yang mengetahui aturan di area itu.\n\nここで写真[しゃしん]を撮[と]ってもいいですか？ — Boleh saya mengambil foto di sini?\n\nここ berarti “di sini”. 写真[しゃしん] berarti “foto”, dan 写真[しゃしん]を撮[と]る berarti “mengambil foto”.\n\nここで menunjukkan tempat yang ditanyakan. 写真[しゃしん]を menyebut objek kegiatan memotret. Pada 撮[と]ってもいいですか, か mengubah pernyataan izin menjadi **pertanyaan apakah kamu boleh memotret**.\n\nDi sini, kamu sebagai pengunjung yang ingin mengambil foto. Petugaslah yang bisa menjawab apakah tindakan itu diperbolehkan.\n\nPertanyaan membuka kesempatan bagi petugas untuk memberi atau menolak izin. Tunggu jawabannya sebelum memotret.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan か pada bentuk izin",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "撮[と]る",
+        "description": "Mulai dari kata kerja yang menyebut tindakan."
+      },
+      {
+        "label": "Bentuk て",
+        "form": "撮[と]って",
+        "description": "Gunakan bentuk て dari 撮[と]る."
+      },
+      {
+        "label": "Pernyataan izin",
+        "form": "撮[と]ってもいいです",
+        "description": "Tambahkan もいいです setelah bentuk て."
+      },
+      {
+        "label": "Pertanyaan izin",
+        "form": "撮[と]ってもいいですか",
+        "description": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "ここで写真[しゃしん]を撮[と]ってもいいですか？",
+        "description": "Letakkan ここで dan 写真[しゃしん]を di depan untuk menjelaskan tempat dan objeknya."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa yang ingin kamu lakukan? Pilih kata kerja dan, jika perlu, sebutkan objeknya. 読[よ]む bersama この本[ほん]を memperjelas buku yang ingin kamu baca.",
+      "Siapa yang bisa menjawab? Tanyakan kepada orang yang bisa memberi izin atau menjelaskan aturan, seperti petugas ruang baca atau tuan rumah.",
+      "Perlukah menyebut tempat atau waktu? Pakai ここで jika yang kamu tanyakan adalah tempat ini. Pakai 今[いま] jika kamu perlu tahu apakah tindakan itu boleh dilakukan sekarang.",
+      "Sudah lengkapkah pertanyaannya? Periksa bentuk て, tambahkan もいいです, lalu akhiri dengan か."
+    ],
+    "borderline": {
+      "situation": "Kamu dan petugas sedang berdiri di depan pajangan yang sama. Kalian sedang membicarakan area itu.",
+      "choice": "写真[しゃしん]を撮[と]ってもいいですか？",
+      "reason": "Konteks sudah menunjukkan area yang dimaksud, sehingga pertanyaan ini wajar. Jika ada beberapa area yang sedang dibahas, sebutkan tempat yang ingin kamu tanyakan. Kamu bisa memakai ここで sambil menunjuk area tertentu."
+    }
+  },
+  "comparison": {
+    "title": "Meminta izin dan memberi izin",
+    "leftLabel": "Vてもいいですか",
+    "rightLabel": "Vてもいいです",
+    "rows": [
+      {
+        "aspect": "Penutur dan maksud",
+        "left": "Pengunjung menanyakan apakah ia boleh memotret.",
+        "right": "Petugas menyatakan bahwa pengunjung boleh memotret."
+      },
+      {
+        "aspect": "Akhir kalimat",
+        "left": "もいいですか",
+        "right": "もいいです"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "ここで写真[しゃしん]を撮[と]ってもいいですか？",
+        "right": "ここで写真[しゃしん]を撮[と]ってもいいです。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Boleh saya mengambil foto di sini?",
+        "right": "Anda boleh mengambil foto di sini."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu bertamu dan ruangan terasa pengap. Kamu ingin membuka jendela, jadi kamu meminta izin kepada tuan rumah. 窓[まど] berarti “jendela”.",
+      "ja": "窓[まど]を開[あ]けてもいいですか？",
+      "translation": "Boleh saya membuka jendela?",
+      "note": "Kamulah yang ingin membuka jendela. Tuan rumah yang diajak bicara bisa memberi izin."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Di ruang baca, pengunjung A menunjuk sebuah buku dan bertanya kepada petugas B. 本[ほん] berarti “buku”, dan どうぞ berarti “silakan” dalam jawaban ini.",
+      "ja": "A: この本[ほん]を読[よ]んでもいいですか？\nB: はい、どうぞ。",
+      "translation": "A: Boleh saya membaca buku ini?\nB: Ya, silakan.",
+      "note": "この本[ほん] menunjukkan buku yang ingin dibaca A. Jawaban はい、どうぞ memberi A izin membaca buku tersebut."
+    },
+    {
+      "kind": "reading",
+      "context": "Di ruang baca lain, pengunjung belum tahu aturan penggunaan ponsel. Ia bertanya sebelum memakainya. 図書室[としょしつ] berarti “ruang perpustakaan”, 携帯電話[けいたいでんわ] “ponsel”, dan 使[つか]う “menggunakan”.",
+      "ja": "ここは図書室[としょしつ]です。\n携帯電話[けいたいでんわ]を使[つか]ってもいいですか？\nここでは携帯電話[けいたいでんわ]を使[つか]わないでください。",
+      "translation": "Ini ruang perpustakaan.\nPengunjung: Boleh saya menggunakan ponsel?\nPetugas: Tolong jangan gunakan ponsel di ruangan ini.",
+      "note": "Pengunjung bertanya apakah ia boleh memakai ponsel. Petugas menolak izin dengan meminta pengunjung untuk tidak memakainya. Pada ここでは, は menonjolkan ruangan yang sedang dibahas. Untuk mengetahui aturan di luar ruangan, pengunjung perlu informasi lain."
+    }
   ],
-  production: { prompt: 'Minta izin kepada guru untuk pergi ke toilet dan untuk memakai kamus.', given: ['トイレ — toilet', '行[い]きます — pergi', '辞書[じしょ]を使[つか]います — memakai kamus'], rubric: ['Kedua permintaan memakai bentuk te ＋ もいいですか.', 'Bentuk te dari 行[い]きます dan 使[つか]います benar.', 'Guru disebut sebagai orang yang dimintai izin.'], sample: '先生[せんせい]、トイレへ行[い]ってもいいですか。辞書[じしょ]を使[つか]ってもいいですか。', translation: 'Pak/Bu Guru, bolehkah saya pergi ke toilet? Bolehkah saya memakai kamus?', note: 'Nilai apakah kedua kalimatmu meminta izin untuk tindakanmu sendiri, bukan meminta guru bertindak.' },
-  questions: [
-    { prompt: 'Kamu duduk di dekat jendela dan ruangan terasa panas. Pilih kalimat yang meminta izin untuk membuka jendela.', stem: '', options: ['窓[まど]を開[あ]けてください。', '窓[まど]を開[あ]けてもいいですか。', '窓[まど]を開[あ]けてもいいです。', '窓[まど]を開[あ]けてはいけません。'], answer: 1, feedback: ['Bentuk ini meminta orang lain membuka jendela — bukan kamu yang membuka.', 'Tepat. 開[あ]けてもいいですか meminta izin agar kamu sendiri yang membuka.', 'Bentuk ini menyatakan izin, bukan bertanya — aneh dipakai saat kamu yang belum tahu.', 'Bentuk ini menyatakan larangan membuka jendela.'] },
-    { prompt: 'Apa yang ditanyakan oleh kalimat berikut?', stem: 'すみません、ここで写真[しゃしん]を撮[と]ってもいいですか。', options: ['Apakah pembicara boleh mengambil foto di sini?', 'Apakah pendengar mau mengambil foto di sini?', 'Apakah mengambil foto di sini dilarang?', 'Apakah pembicara harus mengambil foto di sini?'], answer: 0, feedback: ['Tepat. 撮[と]ってもいいですか menanyakan izin untuk tindakan pembicara sendiri.', 'Kalimat ini bukan meminta pendengar bertindak; yang mau memotret adalah pembicara.', 'Larangan memakai 〜てはいけません (G086).', 'Kewajiban memakai 〜なければなりません (G088).'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '窓[まど]を開[あ]けもいいですか。', options: ['窓[まど]を開[あ]けますもいいですか。', '窓[まど]を開[あ]けてもいいですか。', '窓[まど]を開[あ]けないもいいですか。', '窓[まど]を開[あ]けるもいいですか。'], answer: 1, feedback: ['もいいですか tidak menempel ke bentuk ます.', 'Tepat. 開[あ]けます menjadi bentuk te 開[あ]けて, lalu ditambah もいいですか.', 'もいいですか tidak menempel ke bentuk ない pada pola ini.', 'もいいですか tidak menempel ke bentuk kamus.'] },
-    { prompt: 'Lihat situasi: Temanmu bertanya “トイレへ行[い]ってもいいですか。” Pilih jawaban yang memberi izin.', stem: '', options: ['いいえ、行[い]ってください。', 'はい、どうぞ。', 'すみません、行[い]かないでください。', 'はい、行[い]ってはいけません。'], answer: 1, feedback: ['いいえ menolak, dan てください meminta lawan bicara bertindak — bukan jawaban izin.', 'Tepat. はい、どうぞ adalah jawaban ya yang paling umum untuk pertanyaan izin.', 'Bentuk ini meminta jangan pergi — menolak dengan cara yang salah arah.', 'はい bertentangan dengan larangan てはいけません; jawabannya tidak konsisten.'] }
+  "production": {
+    "prompt": "Tulis dua pertanyaan izin. Pertama, tanyakan kepada tuan rumah apakah kamu boleh makan di tempat yang sedang ditunjuk. Kedua, tanyakan kepada tuan rumah apakah kamu boleh menelepon sekarang.",
+    "given": [
+      "ここで — di sini",
+      "食[た]べる — makan",
+      "今[いま] — sekarang",
+      "電話[でんわ]をする — menelepon"
+    ],
+    "rubric": [
+      "Pertanyaan pertama menanyakan izin makan di tempat yang ditunjuk. Pertanyaan kedua menanyakan izin menelepon sekarang.",
+      "Kata kerjanya memakai bentuk て yang benar.",
+      "Kedua pertanyaan berakhir dengan もいいですか."
+    ],
+    "sample": "ここで食[た]べてもいいですか？\n今[いま]、電話[でんわ]をしてもいいですか？",
+    "translation": "Boleh saya makan di sini?\nBoleh saya menelepon sekarang?",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Kamu ingin duduk di kursi dekat loket dan bertanya kepada petugas apakah kamu boleh duduk di sana. 座[すわ]る berarti “duduk”. Pilih ucapan yang sesuai.",
+      "stem": "",
+      "options": [
+        "ここに座[すわ]るもいいですか？",
+        "ここに座[すわ]ってもいいです。",
+        "ここに座[すわ]ってもいいですか？",
+        "ここに座[すわ]りますか？"
+      ],
+      "answer": 2,
+      "feedback": [
+        "座[すわ]る masih berbentuk kamus. Gunakan 座[すわ]って sebagai dasar pertanyaan izin.",
+        "Kalimat ini gramatikal sebagai pernyataan izin. Dalam situasi ini, kamu perlu mengajukan pertanyaan kepada petugas.",
+        "ここに menunjukkan tempat duduk. 座[すわ]ってもいいですか meminta izin kepada petugas untuk duduk di sana.",
+        "座[すわ]りますか bisa menanyakan apakah seseorang akan duduk. Untuk meminta izin duduk, gunakan 座[すわ]ってもいいですか."
+      ]
+    },
+    {
+      "prompt": "Pengunjung meminta izin menggunakan ponsel di ruang baca. Petugas menjawab seperti di bawah ini. Apa maksud jawabannya?",
+      "stem": "ここでは携帯電話[けいたいでんわ]を使[つか]わないでください。",
+      "options": [
+        "Pengunjung diminta tidak menggunakan ponsel di ruangan ini.",
+        "Pengunjung boleh menggunakan ponsel di ruangan ini.",
+        "Pengunjung diminta tidak menggunakan ponsel di seluruh gedung.",
+        "Pengunjung boleh menggunakan ponsel di luar ruangan."
+      ],
+      "answer": 0,
+      "feedback": [
+        "使[つか]わないでください meminta pengunjung untuk tidak menggunakan ponsel. ここでは menonjolkan ruangan yang sedang dibahas.",
+        "Petugas meminta pengunjung untuk tidak menggunakan ponsel. Dalam percakapan ini, jawaban itu menolak izin di ruangan tersebut.",
+        "ここでは membatasi pembicaraan pada ruangan ini. Aturan untuk bagian gedung yang lain masih perlu diketahui.",
+        "Jawaban ini menyebut aturan di ruangan ini. Untuk tahu apakah ponsel boleh dipakai di luar ruangan, pengunjung perlu informasi tambahan."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin meminta izin minum air. Perbaiki bagian kata kerja dalam pertanyaan berikut.",
+      "stem": "水[みず]を飲[の]んてもいいですか？",
+      "options": [
+        "飲[の]んてもいいですか",
+        "飲[の]むもいいですか",
+        "飲[の]んでもいいです",
+        "飲[の]んでもいいですか"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Dalam bentuk て, akhiran む pada 飲[の]む berubah menjadi んで. Gunakan 飲[の]んで sebelum もいいですか.",
+        "飲[の]む masih berbentuk kamus. Ubah menjadi 飲[の]んで sebelum menambahkan もいいですか.",
+        "飲[の]んでもいいです sah sebagai pernyataan izin. Akhiri dengan か untuk menanyakan izin dalam pola ini.",
+        "飲[の]んで adalah bentuk て yang benar. Tambahkan もいいですか langsung setelah で."
+      ]
+    },
+    {
+      "prompt": "Kamu ingin membawa pena dari meja pendaftaran ke tempat dudukmu dan mengembalikannya setelah selesai. ペン berarti “pena”. 借[か]りる berarti “meminjam” dan bentuk て-nya adalah 借[か]りて. Lengkapi pertanyaanmu kepada petugas.",
+      "stem": "このペンを（　）",
+      "options": [
+        "借[か]りてもいいです。",
+        "借[か]りてもいいですか？",
+        "借[か]りてもいいかです？",
+        "借[か]りるもいいですか？"
+      ],
+      "answer": 1,
+      "feedback": [
+        "借[か]りてもいいです merupakan pernyataan tentang izin meminjam. Tambahkan か untuk menanyakan izin.",
+        "借[か]りて menyebut tindakan meminjam. もいいですか menjadikannya pertanyaan izin.",
+        "Letak か pada pilihan ini keliru. Bentuk yang dipelajari menempatkannya setelah です.",
+        "借[か]りる masih berbentuk kamus. Bentuk sebelum もいいですか adalah 借[か]りて."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '開[あ]けます', to: '開[あ]けて → 開[あ]けてもいいですか。', note: 'Ubah ke bentuk te (U12), lalu tempel もいいですか.' }], rows: [
-    { base: '座[すわ]ります', formed: '座[すわ]ってもいいですか。', note: 'Bentuk te-nya 座[すわ]って.' },
-    { base: '食[た]べます', formed: '食[た]べてもいいですか。', note: 'Bentuk te-nya 食[た]べて.' },
-    { base: 'します', formed: 'してもいいですか。', note: 'Bentuk te-nya して.' },
-    { base: '来[き]ます', formed: '来[き]てもいいですか。', note: 'Bentuk te-nya 来[き]て.' }
-  ], note: 'Mulai dari bentuk te yang benar (U12); ujung ですか inilah yang membuat kalimat menjadi pertanyaan izin.' },
-  mistakes: [{ wrong: '開[あ]けもいいですか。', right: '開[あ]けてもいいですか。', reason: 'もいいですか menempel ke bentuk te. 開[あ]けます harus diubah dulu menjadi 開[あ]けて.' }]
+  "formation": {
+    "steps": [
+      {
+        "from": "撮[と]る",
+        "to": "撮[と]って",
+        "note": "Gunakan bentuk て dari 撮[と]る."
+      },
+      {
+        "from": "撮[と]って",
+        "to": "撮[と]ってもいいです",
+        "note": "Tambahkan もいいです setelah bentuk て."
+      },
+      {
+        "from": "撮[と]ってもいいです",
+        "to": "撮[と]ってもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "from": "撮[と]ってもいいですか",
+        "to": "ここで写真[しゃしん]を撮[と]ってもいいですか？",
+        "note": "Letakkan ここで dan 写真[しゃしん]を di depan untuk menjelaskan tempat dan objeknya."
+      }
+    ],
+    "rows": [
+      {
+        "base": "撮[と]ってもいいです",
+        "formed": "撮[と]ってもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "base": "読[よ]んでもいいです",
+        "formed": "読[よ]んでもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "base": "飲[の]んでもいいです",
+        "formed": "飲[の]んでもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "base": "開[あ]けてもいいです",
+        "formed": "開[あ]けてもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "base": "食[た]べてもいいです",
+        "formed": "食[た]べてもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "base": "してもいいです",
+        "formed": "してもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      },
+      {
+        "base": "来[き]てもいいです",
+        "formed": "来[き]てもいいですか",
+        "note": "Tambahkan か di akhir pernyataan izin."
+      }
+    ],
+    "note": "Pada 読[よ]んで dan 飲[の]んで, で sudah menjadi bagian dari bentuk て. Sambungkan もいいですか langsung sesudahnya dan pertahankan も. Jika ragu tentang perubahan kata kerjanya, tinjau kembali pelajaran bentuk て."
+  },
+  "mistakes": [
+    {
+      "wrong": "開[あ]けてもいいです",
+      "right": "開[あ]けてもいいですか",
+      "reason": "開[あ]けてもいいです sah sebagai pernyataan izin. Untuk membentuk pertanyaan izin standar yang dipelajari di sini, tambahkan か."
+    },
+    {
+      "wrong": "読[よ]んてもいいですか",
+      "right": "読[よ]んでもいいですか",
+      "reason": "Bentuk て dari 読[よ]む adalah 読[よ]んで. Pertahankan で saat menambahkan もいいですか."
+    }
+  ]
 };

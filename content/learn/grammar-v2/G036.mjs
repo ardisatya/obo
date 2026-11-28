@@ -1,122 +1,512 @@
 export default {
-  id: 'G036',
-  title: 'Menyatakan keberadaan makhluk hidup di suatu tempat dengan NにNがいます',
-  heading: '“Di (tempat) ada (orang / hewan)...” — makhluk hidup di suatu tempat.',
-  definition: 'Bahasa Indonesia menyebut tempat dengan “di”: “Di taman ada anjing.” Bahasa Jepang menaruh tempat di depan dengan に, lalu menyatakan keberadaannya: 公園[こうえん]に犬[いぬ]がいます. Tempat dulu, baru yang ada — dan yang ada harus makhluk hidup.',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '公園[こうえん]に', label: 'TEMPAT ＋ に', note: 'Tempat keberadaan ditandai に.' },
-      { form: '犬[いぬ]が', label: 'YANG ADA ＋ が', note: 'Orang atau hewan yang ada di tempat itu.' },
-      { form: 'います', label: 'ADA — MAKHLUK HIDUP', note: 'Keberadaan khusus orang dan hewan (G034).' }
-    ],
-    caption: '公園[こうえん]に犬[いぬ]がいます。— “Di taman ada anjing.” Tempat dengan に, yang hidup dengan います.',
-    example: { ja: '学校[がっこう]に先生[せんせい]がいます。', translation: 'Di sekolah ada guru. Tempat dulu, baru orangnya.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Tempat ＋ に, lalu N ＋ が ＋ います.', pattern: 'Tempat ＋ に ＋ N ＋ が ＋ います',
-      groups: [
-        { group: 'Orang di sekolah', verb: '先生[せんせい]', stem: '学校[がっこう]に先生[せんせい]が', result: '学校[がっこう]に先生[せんせい]がいます' },
-        { group: 'Hewan di taman', verb: '犬[いぬ]', stem: '公園[こうえん]に犬[いぬ]が', result: '公園[こうえん]に犬[いぬ]がいます' },
-        { group: 'Hewan di rumah', verb: '猫[ねこ]', stem: '家[いえ]に猫[ねこ]が', result: '家[いえ]に猫[ねこ]がいます' }
-      ],
-      variants: [
-        { use: 'Pernyataan', ja: '家[いえ]に猫[ねこ]がいます。', translation: 'Di rumah ada kucing.' },
-        { use: 'Pertanyaan', ja: '公園[こうえん]に犬[いぬ]がいますか。', translation: 'Apakah di taman ada anjing?' },
-        { use: 'Negatif', ja: '部屋[へや]に友達[ともだち]がいません。', translation: 'Di kamar tidak ada teman.' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai で untuk tempat keberadaan — 公園[こうえん]で犬[いぬ]がいます salah, yang benar memakai に. で dipakai untuk tempat kegiatan (G022), sedangkan に dipakai untuk tempat sesuatu berada. Jangan juga memakai あります untuk orang atau hewan (G037 untuk benda).'
-    },
-    examples: {
-      heading: 'Tiga situasi keberadaan di tempat.',
-      sentence: { label: '1 · Kalimat tunggal — di taman', ja: '公園[こうえん]に犬[いぬ]がいます。', translation: 'Di taman ada anjing.' },
-      dialogue: {
-        label: '2 · Dialog — mencari guru',
-        turns: [
-          { ja: 'A：先生[せんせい]はどこにいますか。', translation: 'Guru ada di mana?' },
-          { ja: 'B：学校[がっこう]にいます。', translation: '(Beliau) ada di sekolah.' }
-        ],
-        note: 'Bertanya tempat keberadaan memakai どこにいますか — どこ (di mana) ikut ditandai に.'
+  "id": "G036",
+  "title": "Menyebut tempat keberadaan dengan NにNがいます",
+  "heading": "Beri tahu siapa yang ada di suatu tempat",
+  "definition": "Temanmu ingin menemui guru dan belum tahu harus menuju ke mana. Kamu baru melihat guru di ruang kelas, jadi kamu menyebut siapa yang ada sekaligus tempatnya.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "教室[きょうしつ]に",
+        "label": "Tempat + に"
       },
-      reading: { label: '3 · Bacaan singkat — sekolah saya', ja: '学校[がっこう]に先生[せんせい]がいます。友達[ともだち]もいます。図書館[としょかん]に学生[がくせい]がいます。', translation: 'Di sekolah ada guru. Ada juga teman. Di perpustakaan ada pelajar.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Tentukan tempatnya — di mana sesuatu berada?',
-        'Tandai tempat itu dengan に.',
-        'Tentukan yang ada — orang atau hewan? Kalau ya, pilih います.',
-        'Tandai yang ada dengan が: Tempat ＋ に ＋ N ＋ が ＋ います.'
-      ],
-      borderlineTitle: 'Kasus batas: berada di tempat vs berkegiatan di tempat',
-      borderline: '図書館[としょかん]に友達[ともだち]がいます berarti temanmu berada di perpustakaan — hanya keberadaannya yang dinyatakan. Kalau temanmu sedang belajar di sana, tempat kegiatannya memakai で (G022): 図書館[としょかん]で勉強[べんきょう]します. Uji cepatnya: hanya “ada” → に; ada kegiatan → で.'
-    },
-    comparison: {
-      heading: 'NにNがいます vs NにNがあります — hidup vs benda di tempat.', leftLabel: '～に～がいます', rightLabel: '～に～があります (G037)',
-      rows: [
-        { aspect: 'Yang ada', left: 'Orang dan hewan', right: 'Benda dan hal tak hidup' },
-        { aspect: 'Contoh', left: '公園[こうえん]に犬[いぬ]がいます。', right: '公園[こうえん]に車[くるま]があります。' },
-        { aspect: 'Tanpa tempat', left: '犬[いぬ]がいます。(G034)', right: '車[くるま]があります。(G035)' }
-      ],
-      note: 'Tempatnya sama-sama memakai に; yang membedakan hanya kata kerja keberadaannya. Tanpa tempat, polanya kembali ke G034 (います) dan G035 (あります).',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '公園[こうえん]で犬[いぬ]がいます。', right: '公園[こうえん]に犬[いぬ]がいます。', reason: 'Tempat keberadaan memakai に. で dipakai untuk tempat kegiatan (G022), bukan tempat berada.' },
-        { wrong: '公園[こうえん]に車[くるま]がいます。', right: '公園[こうえん]に車[くるま]があります。', reason: 'Mobil adalah benda — di tempat mana pun, bendanya memakai あります (G037).' },
-        { wrong: '公園[こうえん]犬[いぬ]がいます。', right: '公園[こうえん]に犬[いぬ]がいます。', reason: 'Tempat harus ditandai に. Tanpa に, hubungan taman dan anjing tidak ditandai.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        'Tempat keberadaan memakai に: Tempat ＋ に ＋ N ＋ が ＋ います.',
-        'Yang ada makhluk hidup → います; benda → あります (G037).',
-        'Hanya “ada” → に; ada kegiatan → で (G022).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan bahwa di taman ada anjing dan di rumah ada kucing.' }
+      {
+        "form": "先生[せんせい]が",
+        "label": "Orang + が"
+      },
+      {
+        "form": "います",
+        "label": "Keberadaan, disampaikan dengan sopan"
+      }
+    ],
+    "caption": "Tempat + に · Orang atau hewan + が · います",
+    "example": {
+      "ja": "教室[きょうしつ]に先生[せんせい]がいます。",
+      "translation": "Ada guru di ruang kelas."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “di” untuk tempat berada dan tempat berkegiatan: “Ada anjing di taman” dan “Saya belajar di perpustakaan.” Bahasa Jepang membedakannya: tempat sesuatu berada memakai に, sedangkan tempat melakukan kegiatan memakai で (G022). Jadi sebelum memilih, tanyakan: di tempat itu sesuatu hanya berada, atau ada kegiatan?',
-  meaning: 'Pola ini menambahkan tempat pada keberadaan makhluk hidup. 公園[こうえん]に犬[いぬ]がいます berarti di taman ada anjing — taman ditandai に, anjing ditandai が, dan います menyatakan ia makhluk hidup. Urutannya tetap: tempat dulu, baru yang ada.\n\nに di sini adalah に tempat keberadaan, berbeda dengan に waktu (G014, U03) dan に tujuan (G027, U05). Bentuknya sama, perannya berbeda: di sini に menjawab “di mana (sesuatu) ada?” Bertanya tempat keberadaan memakai どこにいますか, dan jawabannya mengganti どこ dengan nama tempatnya.\n\nJangan tertukar dengan で. 図書館[としょかん]に友達[ともだち]がいます hanya menyatakan temanmu berada di perpustakaan, sedangkan 図書館[としょかん]で勉強[べんきょう]します menyatakan kegiatan belajar di sana. Kalau kalimatnya tidak punya kata kerja kegiatan, hanya keberadaan — pakai に.',
-  visual: { kind: 'formation', caption: 'Tempat dulu dengan に, baru yang hidup dengan います.', items: [
-    { label: 'Tempat', form: '公園[こうえん]に', description: 'Di mana — ditandai に.' },
-    { label: 'Yang ada', form: '犬[いぬ]が', description: 'Orang atau hewan — ditandai が.' },
-    { label: 'Keberadaan', form: 'います', description: '“Ada” khusus makhluk hidup.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan tempatnya — di mana sesuatu berada?',
-    'Tandai tempat itu dengan に.',
-    'Tentukan yang ada — orang atau hewan? Kalau ya, pilih います.',
-    'Tandai yang ada dengan が.'
-  ], borderline: { situation: 'Temanmu berada di perpustakaan, dan ia sedang belajar di sana. Kamu ingin mengatakan ia berada di sana.', choice: '図書館[としょかん]に友達[ともだち]がいます。', reason: 'Kalimat ini hanya menyatakan keberadaan temanmu di perpustakaan, jadi tempatnya memakai に. Kalau kamu ingin menekankan kegiatannya belajar, kalimatnya berubah menjadi 図書館[としょかん]で勉強[べんきょう]します dengan で (G022).' } },
-  comparison: { title: 'Di tempat itu ada yang hidup atau ada benda', leftLabel: '公園[こうえん]に犬[いぬ]がいます。', rightLabel: '公園[こうえん]に車[くるま]があります。', rows: [
-    { aspect: 'Yang ada', left: 'Anjing — makhluk hidup.', right: 'Mobil — benda.' },
-    { aspect: 'Kata kerja', left: 'います.', right: 'あります.' },
-    { aspect: 'Tempat', left: '公園[こうえん]に — sama.', right: '公園[こうえん]に — sama.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Kamu memberi tahu teman bahwa di taman ada anjing.', ja: '公園[こうえん]に犬[いぬ]がいます。', translation: 'Di taman ada anjing.', note: '公園[こうえん]に menandai tempat; 犬[いぬ]が menandai yang ada.' },
-    { kind: 'dialogue', context: 'Kamu menanyakan di mana guru berada.', ja: 'A：先生[せんせい]はどこにいますか。\nB：学校[がっこう]にいます。', translation: 'A: Guru ada di mana?\nB: (Beliau) ada di sekolah.', note: 'どこにいますか menanyakan tempat keberadaan; jawabannya mengganti どこ dengan 学校[がっこう].' },
-    { kind: 'reading', context: 'Kamu menulis tiga kalimat tentang sekolahmu.', ja: '学校[がっこう]に先生[せんせい]がいます。友達[ともだち]もいます。図書館[としょかん]に学生[がくせい]がいます。', translation: 'Di sekolah ada guru. Ada juga teman. Di perpustakaan ada pelajar.', note: 'Dua tempat berbeda, tiga makhluk hidup — semuanya memakai に dan います.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan tempat pada kalimat yang sudah kamu kenal",
+      "pattern": "N1 (tempat) + に + N2 (orang atau hewan) + が + います",
+      "groups": [
+        {
+          "group": "Ruang kelas",
+          "verb": "教室[きょうしつ]に",
+          "stem": "先生[せんせい]が",
+          "result": "教室[きょうしつ]に先生[せんせい]がいます。"
+        },
+        {
+          "group": "Taman",
+          "verb": "公園[こうえん]に",
+          "stem": "子供[こども]が",
+          "result": "公園[こうえん]に子供[こども]がいます。"
+        },
+        {
+          "group": "Rumah",
+          "verb": "家[いえ]に",
+          "stem": "犬[いぬ]が",
+          "result": "家[いえ]に犬[いぬ]がいます。"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Mengabari teman sebelum kelas",
+          "ja": "教室[きょうしつ]に学生[がくせい]がいます。",
+          "translation": "Ada pelajar di ruang kelas."
+        },
+        {
+          "use": "Mengabari anggota keluarga di rumah",
+          "ja": "部屋[へや]にお母[かあ]さんがいます。",
+          "translation": "Ibu ada di kamar."
+        }
+      ],
+      "note": "Periksa kata yang diikuti tiap partikel. に mengikuti nama tempat, sedangkan が mengikuti orang atau hewan yang keberadaannya kamu laporkan. Bagian がいます tetap sama saat frasa tempat ditambahkan."
+    },
+    "examples": {
+      "heading": "Melaporkan keberadaan di taman, kamar, dan kelas",
+      "sentence": {
+        "label": "Tiba di taman",
+        "ja": "公園[こうえん]に子供[こども]がいます。",
+        "translation": "Ada anak-anak di taman."
+      },
+      "dialogue": {
+        "label": "Memastikan Ibu ada di kamar",
+        "turns": [
+          {
+            "ja": "A: 部屋[へや]にお母[かあ]さんがいますか。",
+            "translation": "Ibu ada di kamar?"
+          },
+          {
+            "ja": "B: はい、います。",
+            "translation": "Ya, Ibu ada di sana."
+          }
+        ],
+        "note": "A menyebut tempat dengan 部屋[へや]に dan orangnya dengan お母[かあ]さんが, lalu memakai か untuk bertanya. B cukup menjawab はい、います。 karena ruangan dan orangnya sudah jelas dari pertanyaan."
+      },
+      "reading": {
+        "label": "Pesan pembuka sebelum kelas",
+        "ja": "ここは教室[きょうしつ]です。\n教室[きょうしつ]に学生[がくせい]がいます。",
+        "translation": "Ini ruang kelas. Ada pelajar di ruang kelas."
+      }
+    },
+    "usage": {
+      "heading": "Memilih tempat, orang, dan kata kerjanya",
+      "steps": [
+        "Gunakan pola ini saat kamu ingin melaporkan keberadaan seseorang atau hewan di tempat tertentu.",
+        "Pilih nama tempat yang dibutuhkan pendengar. Setelah nama tempat, bubuhkan に untuk menandai lokasi keberadaan.",
+        "Sebut orang atau hewannya, lalu letakkan が. Bagian ini memberi tahu siapa yang kamu lihat atau ketahui ada di sana.",
+        "Gunakan います untuk menyatakan bahwa orang atau hewan itu ada. Bentuk ini sudah sopan."
+      ],
+      "borderlineTitle": "Jika tempatnya sudah diketahui",
+      "borderline": "Kamu dan teman sedang membicarakan satu ruang kelas. Temanmu hanya ingin tahu apakah ada guru di sana.\n\n先生[せんせい]がいます。\n\nKalimat pendek itu cukup karena ruang kelas sudah menjadi bagian dari percakapan. Saat teman masih perlu tahu tempatnya, tambahkan 教室[きょうしつ]に dan ucapkan 教室[きょうしつ]に先生[せんせい]がいます。"
+    },
+    "comparison": {
+      "heading": "Menyebut siapa yang ada, dengan atau tanpa tempat",
+      "leftLabel": "Nがいます",
+      "rightLabel": "NにNがいます",
+      "rows": [
+        {
+          "aspect": "Fungsi",
+          "left": "Menyatakan bahwa ada guru",
+          "right": "Menyatakan bahwa ada guru"
+        },
+        {
+          "aspect": "Informasi tempat",
+          "left": "Tempat dipahami dari situasi",
+          "right": "Tempat disebut dengan 教室[きょうしつ]に"
+        },
+        {
+          "aspect": "Kapan dipakai",
+          "left": "Saat pendengar sudah tahu ruang mana yang dibahas",
+          "right": "Saat pendengar juga perlu diberi tahu bahwa tempatnya ruang kelas"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "先生[せんせい]がいます。",
+          "right": "教室[きょうしつ]に先生[せんせい]がいます。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Ada guru.",
+          "right": "Ada guru di ruang kelas."
+        }
+      ],
+      "note": "Pada kedua contoh, 先生[せんせい]がいます menyatakan bahwa ada guru. Frasa 教室[きょうしつ]に pada kalimat kedua menyebut tempatnya secara langsung.",
+      "mistakesHeading": "Dua hal yang perlu diperbaiki",
+      "mistakes": [
+        {
+          "wrong": "教室[きょうしつ]で先生[せんせい]がいます。",
+          "right": "教室[きょうしつ]に先生[せんせい]がいます。",
+          "reason": "Pada pola tempat kegiatan yang sudah dipelajari, で menandai tempat suatu kegiatan berlangsung. Untuk menyatakan keberadaan guru dengan います dalam kalimat ini, gunakan 教室[きょうしつ]に."
+        },
+        {
+          "wrong": "先生[せんせい]がいます。 (jika tugas meminta tempat disebutkan)",
+          "right": "教室[きょうしつ]に先生[せんせい]がいます。",
+          "reason": "Kalimat pendek ini gramatikal dan cocok jika ruang yang dimaksud sudah jelas. Pada tugas yang meminta tempat secara eksplisit, tambahkan 教室[きょうしつ]に agar jawabannya lengkap."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasinya dan pilih satu jawaban yang paling sesuai. Periksa siapa yang disebut serta apakah tempatnya harus tertulis dalam jawaban."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan NにNがいます untuk melaporkan siapa atau hewan apa yang ada di tempat tertentu.",
+        "Tempat diikuti に. Orang atau hewan diikuti が. Tutup kalimat dengan います.",
+        "Sebutkan tempat jika pendengar membutuhkannya. Ketika tempat sudah jelas, kalimat pendek seperti 先生[せんせい]がいます。 bisa cukup.\n\nSaat memberi tahu kakakmu bahwa Ibu ada di kamar, kamu bisa mengucapkan kalimat ini.\n部屋[へや]にお母[かあ]さんがいます。 — Ibu ada di kamar."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Kamu mengirim dua kabar singkat kepada teman yang belum tahu tempatnya. Tulis satu kalimat sopan untuk melaporkan bahwa ada guru di ruang kelas. Lalu tulis satu kalimat sopan untuk melaporkan bahwa ada beberapa anak di taman."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "教室[きょうしつ]に memberi tahu tempatnya, yaitu ruang kelas. 先生[せんせい]が menunjukkan siapa yang ada, yaitu guru. います menyampaikan keberadaan guru itu dengan sopan.",
+        "conclusion": "Dari kalimat ini, temanmu tahu ke mana harus menuju untuk menemui guru.",
+        "note": {
+          "heading": "Informasi yang disampaikan",
+          "body": "Kalimat ini memberi tahu **siapa yang ada dan di mana**. Dari kalimat itu saja, temanmu belum tahu kegiatan guru atau jumlah guru di ruang kelas."
+        }
+      },
+      "formation": {
+        "intro": "N1 dan N2 sama-sama **nomina**, yaitu kata benda. Mulailah dari 先生[せんせい]がいます。 Tambahkan 教室[きょうしつ]に di awal agar tempatnya ikut disebut. Kolom pertama berisi tempat + に. Kolom kedua berisi orang atau hewan + が. Kolom terakhir menampilkan kalimat lengkap. 公園[こうえん] berarti “taman”, 子供[こども] berarti “anak”, dan 家[いえ] berarti “rumah”. Pada baris terakhir, 犬[いぬ] berarti “anjing”. Bayangkan kamu mengabari teman setelah memastikan anjing yang kalian cari ada di rumah.",
+        "worked": [
+          {
+            "form": "先生[せんせい]がいます。",
+            "label": "Pernyataan keberadaan"
+          },
+          {
+            "form": "教室[きょうしつ]に",
+            "label": "Frasa tempat yang ditambahkan di awal"
+          },
+          {
+            "form": "教室[きょうしつ]に先生[せんせい]がいます。",
+            "label": "Kalimat lengkap"
+          }
+        ],
+        "translation": "Ada guru di ruang kelas.",
+        "rowsHeading": "Tempat + に · Orang/hewan + が · Kalimat lengkap",
+        "rows": [
+          {
+            "verb": "教室[きょうしつ]に",
+            "stem": "先生[せんせい]が",
+            "result": "教室[きょうしつ]に先生[せんせい]がいます。"
+          },
+          {
+            "verb": "公園[こうえん]に",
+            "stem": "子供[こども]が",
+            "result": "公園[こうえん]に子供[こども]がいます。"
+          },
+          {
+            "verb": "家[いえ]に",
+            "stem": "犬[いぬ]が",
+            "result": "家[いえ]に犬[いぬ]がいます。"
+          }
+        ],
+        "variantsHeading": "Keberadaan di kelas dan di rumah",
+        "noteHeading": "Periksa kata yang diikuti に dan が"
+      },
+      "examples": {
+        "intro": "Perhatikan tempat yang disebut setiap penutur. Dalam dialog, sebagian informasi bisa dipahami dari pertanyaan sebelumnya.",
+        "sentenceNote": "公園[こうえん]に menyebut taman sebagai tempat. 子供[こども]が menunjukkan bahwa yang ada di sana adalah anak. Terjemahan “anak-anak” mengikuti situasi, karena kamu melihat beberapa anak. Kata 子供[こども] sendiri tidak menyebut jumlah.",
+        "readingNote": "Kalimat pertama memperkenalkan tempat dengan pola Nです. Kalimat kedua memakai 教室[きょうしつ]に untuk menyebut tempat yang sama dan 学生[がくせい]が untuk menunjukkan siapa yang ada di sana.",
+        "sentenceContext": "Kamu tiba di taman dan melihat beberapa anak. Temanmu masih di jalan, jadi kamu mengirim pesan singkat untuk memberi tahu siapa yang ada di taman.",
+        "dialogueContext": "Kakak dan adik baru pulang. Mereka sedang membicarakan ibu mereka dan sama-sama tahu kamar mana yang dimaksud. 部屋[へや] berarti “kamar” dan お母[かあ]さん berarti “ibu”.",
+        "readingContext": "Seorang panitia mengirim pesan kepada peserta yang baru pertama kali datang. Ia memperkenalkan ruangan yang sedang ia tunjukkan dan melaporkan siapa yang sudah ada di sana. 学生[がくせい] berarti “pelajar” atau “mahasiswa”. Dalam situasi ini, pesertanya pelajar."
+      },
+      "usage": {
+        "intro": "Pikirkan informasi yang dibutuhkan pendengar. Jika dia perlu tahu tempat sekaligus siapa yang ada di sana, sebutkan keduanya dalam kalimat yang sama.",
+        "titles": [
+          "Apa tujuan ucapanmu?",
+          "Tempat mana yang perlu disebut?",
+          "Siapa atau hewan apa yang ada di situ?",
+          "Kata kerja apa yang sesuai?"
+        ],
+        "examplesHeading": "Keberadaan di kelas dan di rumah",
+        "examples": [
+          {
+            "label": "Mengabari teman sebelum kelas — Temanmu ingin tahu apakah ada pelajar di ruang kelas sebelum ia masuk.",
+            "ja": "教室[きょうしつ]に学生[がくせい]がいます。",
+            "translation": "Ada pelajar di ruang kelas."
+          },
+          {
+            "label": "Mengabari anggota keluarga di rumah — Kakakmu sedang mencari Ibu. Kamu baru melihat Ibu di kamar dan menyebut tempatnya agar kakakmu tahu ke mana harus pergi.",
+            "ja": "部屋[へや]にお母[かあ]さんがいます。",
+            "translation": "Ibu ada di kamar."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan kamu memberi kabar tentang guru yang sama. Pilih bentuk berdasarkan informasi tempat yang dibutuhkan temanmu.",
+        "closing": "Saat tempatnya penting dan belum diketahui, sebut tempat itu dengan に. Saat tempatnya sudah jelas, pernyataan pendek bisa cukup."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G036-Q4",
+            "heading": "Kabar sebelum kelas"
+          },
+          {
+            "questionId": "G036-Q5",
+            "heading": "Kabar dari rumah"
+          },
+          {
+            "questionId": "G036-Q6",
+            "heading": "Memeriksa pesan"
+          },
+          {
+            "questionId": "G036-Q7",
+            "heading": "Pesan untuk penghuni rumah"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "教室[きょうしつ]",
+            "translation": "ruang kelas"
+          },
+          {
+            "ja": "先生[せんせい]",
+            "translation": "guru"
+          },
+          {
+            "ja": "公園[こうえん]",
+            "translation": "taman"
+          },
+          {
+            "ja": "子供[こども]",
+            "translation": "anak"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama memasangkan guru dengan ruang kelas. Kalimat kedua memasangkan anak-anak dengan taman.",
+          "に mengikuti kata tempat dan が mengikuti kata orang pada kedua kalimat.",
+          "Kedua kalimat berakhir dengan います sebagai pernyataan sopan."
+        ],
+        "writingHint": "Tulis dua kalimatmu di sini…"
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, kamu bisa mengatakan “Ada guru di ruang kelas”. Pada pola Jepang ini, tempat disebut di awal sebagai 教室[きょうしつ]に, lalu disusul orang yang ada dan います.",
+  "meaning": "Temanmu ingin menemui guru dan belum tahu harus menuju ke mana. Kamu baru melihat guru di ruang kelas, jadi kamu menyebut siapa yang ada sekaligus tempatnya.\n\n教室[きょうしつ]に先生[せんせい]がいます。 — Ada guru di ruang kelas.\n\n教室[きょうしつ]に memberi tahu tempatnya, yaitu ruang kelas. 先生[せんせい]が menunjukkan siapa yang ada, yaitu guru. います menyampaikan keberadaan guru itu dengan sopan.\n\nDari kalimat ini, temanmu tahu ke mana harus menuju untuk menemui guru.\n\nKalimat ini memberi tahu **siapa yang ada dan di mana**. Dari kalimat itu saja, temanmu belum tahu kegiatan guru atau jumlah guru di ruang kelas.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan tempat pada kalimat yang sudah kamu kenal",
+    "items": [
+      {
+        "label": "Pernyataan keberadaan",
+        "form": "先生[せんせい]がいます。",
+        "description": "Kalimat awal menyampaikan bahwa ada guru."
+      },
+      {
+        "label": "Frasa tempat yang ditambahkan di awal",
+        "form": "教室[きょうしつ]に",
+        "description": "Frasa ini ditambahkan di awal untuk menyebut ruang kelas."
+      },
+      {
+        "label": "Kalimat lengkap",
+        "form": "教室[きょうしつ]に先生[せんせい]がいます。",
+        "description": "Gabungkan keduanya agar orang dan tempatnya disebut dalam satu kalimat."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apa tujuan ucapanmu? Gunakan pola ini saat kamu ingin melaporkan keberadaan seseorang atau hewan di tempat tertentu.",
+      "Tempat mana yang perlu disebut? Pilih nama tempat yang dibutuhkan pendengar. Setelah nama tempat, bubuhkan に untuk menandai lokasi keberadaan.",
+      "Siapa atau hewan apa yang ada di situ? Sebut orang atau hewannya, lalu letakkan が. Bagian ini memberi tahu siapa yang kamu lihat atau ketahui ada di sana.",
+      "Kata kerja apa yang sesuai? Gunakan います untuk menyatakan bahwa orang atau hewan itu ada. Bentuk ini sudah sopan."
+    ],
+    "borderline": {
+      "situation": "Kamu dan teman sedang membicarakan satu ruang kelas. Temanmu hanya ingin tahu apakah ada guru di sana.",
+      "choice": "先生[せんせい]がいます。",
+      "reason": "Kalimat pendek itu cukup karena ruang kelas sudah menjadi bagian dari percakapan. Saat teman masih perlu tahu tempatnya, tambahkan 教室[きょうしつ]に dan ucapkan 教室[きょうしつ]に先生[せんせい]がいます。"
+    }
+  },
+  "comparison": {
+    "title": "Menyebut siapa yang ada, dengan atau tanpa tempat",
+    "leftLabel": "Nがいます",
+    "rightLabel": "NにNがいます",
+    "rows": [
+      {
+        "aspect": "Fungsi",
+        "left": "Menyatakan bahwa ada guru",
+        "right": "Menyatakan bahwa ada guru"
+      },
+      {
+        "aspect": "Informasi tempat",
+        "left": "Tempat dipahami dari situasi",
+        "right": "Tempat disebut dengan 教室[きょうしつ]に"
+      },
+      {
+        "aspect": "Kapan dipakai",
+        "left": "Saat pendengar sudah tahu ruang mana yang dibahas",
+        "right": "Saat pendengar juga perlu diberi tahu bahwa tempatnya ruang kelas"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "先生[せんせい]がいます。",
+        "right": "教室[きょうしつ]に先生[せんせい]がいます。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Ada guru.",
+        "right": "Ada guru di ruang kelas."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Kamu tiba di taman dan melihat beberapa anak. Temanmu masih di jalan, jadi kamu mengirim pesan singkat untuk memberi tahu siapa yang ada di taman.",
+      "ja": "公園[こうえん]に子供[こども]がいます。",
+      "translation": "Ada anak-anak di taman.",
+      "note": "公園[こうえん]に menyebut taman sebagai tempat. 子供[こども]が menunjukkan bahwa yang ada di sana adalah anak. Terjemahan “anak-anak” mengikuti situasi, karena kamu melihat beberapa anak. Kata 子供[こども] sendiri tidak menyebut jumlah."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Kakak dan adik baru pulang. Mereka sedang membicarakan ibu mereka dan sama-sama tahu kamar mana yang dimaksud. 部屋[へや] berarti “kamar” dan お母[かあ]さん berarti “ibu”.",
+      "ja": "A: 部屋[へや]にお母[かあ]さんがいますか。\nB: はい、います。",
+      "translation": "A: Ibu ada di kamar?\nB: Ya, Ibu ada di sana.",
+      "note": "A menyebut tempat dengan 部屋[へや]に dan orangnya dengan お母[かあ]さんが, lalu memakai か untuk bertanya. B cukup menjawab はい、います。 karena ruangan dan orangnya sudah jelas dari pertanyaan."
+    },
+    {
+      "kind": "reading",
+      "context": "Seorang panitia mengirim pesan kepada peserta yang baru pertama kali datang. Ia memperkenalkan ruangan yang sedang ia tunjukkan dan melaporkan siapa yang sudah ada di sana. 学生[がくせい] berarti “pelajar” atau “mahasiswa”. Dalam situasi ini, pesertanya pelajar.",
+      "ja": "ここは教室[きょうしつ]です。\n教室[きょうしつ]に学生[がくせい]がいます。",
+      "translation": "Ini ruang kelas. Ada pelajar di ruang kelas.",
+      "note": "Kalimat pertama memperkenalkan tempat dengan pola Nです. Kalimat kedua memakai 教室[きょうしつ]に untuk menyebut tempat yang sama dan 学生[がくせい]が untuk menunjukkan siapa yang ada di sana."
+    }
   ],
-  production: { prompt: 'Katakan bahwa di taman ada anjing dan di rumah ada kucing.', given: ['公園[こうえん] — taman', '犬[いぬ] — anjing', '家[いえ] — rumah', '猫[ねこ] — kucing'], rubric: ['Kedua tempat ditandai に.', 'Anjing dan kucing memakai います.', 'Masing-masing ditandai が.'], sample: '公園[こうえん]に犬[いぬ]がいます。家[いえ]に猫[ねこ]がいます。', translation: 'Di taman ada anjing. Di rumah ada kucing.', note: 'Dua tempat, dua kalimat — jangan menggabungkannya menjadi satu kalimat dengan dua に.' },
-  questions: [
-    { prompt: 'Di taman ada seekor anjing. Lengkapi kalimatmu.', stem: '公園[こうえん]＿＿犬[いぬ]がいます。', options: ['に', 'で', 'へ', 'を'], answer: 0, feedback: ['Tepat. Tempat keberadaan memakai に.', 'で dipakai untuk tempat kegiatan (G022), bukan tempat berada.', 'へ menandai arah perpindahan; anjing di sini hanya berada, bukan pergi ke taman.', 'を menandai objek; taman bukan objek dari います.'] },
-    { prompt: 'Apa yang dinyatakan kalimat berikut?', stem: '学校[がっこう]に先生[せんせい]がいます。', options: ['Di sekolah ada guru.', 'Guru sedang mengajar di sekolah.', 'Guru pergi ke sekolah.', 'Di sekolah ada sebuah mobil.'], answer: 0, feedback: ['Tepat. Kalimat ini hanya menyatakan keberadaan guru di sekolah.', 'Tidak ada kata kerja mengajar pada kalimat ini — hanya keberadaan yang dinyatakan.', 'Tidak ada kata kerja pergi pada kalimat ini.', 'Mobil adalah benda dan memakai あります (G037); kalimat ini tentang guru.'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '公園[こうえん]で犬[いぬ]がいます。', options: ['公園[こうえん]に犬[いぬ]がいます。', '公園[こうえん]で犬[いぬ]があります。', '公園[こうえん]に犬[いぬ]があります。', '公園[こうえん]犬[いぬ]がいます。'], answer: 0, feedback: ['Tepat. Tempat keberadaan memakai に, dan anjing memakai います.', 'Kalimat ini masih salah dua hal: で untuk tempat berada dan あります untuk hewan.', 'Tempatnya sudah benar, tetapi anjing adalah makhluk hidup — pakai います, bukan あります.', 'Tempat tanpa に tidak ditandai; kalimatnya tidak lengkap.'] },
-    { prompt: 'Lihat gambar: Di rumah ada seekor kucing. Pilih kalimat yang sesuai.', stem: '', options: ['家[いえ]に猫[ねこ]があります。', '家[いえ]で猫[ねこ]がいます。', '家[いえ]に猫[ねこ]がいます。', '家[いえ]に猫[ねこ]がいません。'], answer: 2, feedback: ['あります untuk benda; kucing adalah makhluk hidup.', 'で dipakai untuk tempat kegiatan; keberadaan memakai に.', 'Tepat. Kucing di rumah: tempat dengan に, kucing dengan がいます.', 'Kalimat ini menyatakan tidak ada kucing — berlawanan dengan gambar.'] }
+  "production": {
+    "prompt": "Kamu mengirim dua kabar singkat kepada teman yang belum tahu tempatnya. Tulis satu kalimat sopan untuk melaporkan bahwa ada guru di ruang kelas. Lalu tulis satu kalimat sopan untuk melaporkan bahwa ada beberapa anak di taman.",
+    "given": [
+      "教室[きょうしつ] — ruang kelas",
+      "先生[せんせい] — guru",
+      "公園[こうえん] — taman",
+      "子供[こども] — anak"
+    ],
+    "rubric": [
+      "Kalimat pertama memasangkan guru dengan ruang kelas. Kalimat kedua memasangkan anak-anak dengan taman.",
+      "に mengikuti kata tempat dan が mengikuti kata orang pada kedua kalimat.",
+      "Kedua kalimat berakhir dengan います sebagai pernyataan sopan."
+    ],
+    "sample": "教室[きょうしつ]に先生[せんせい]がいます。\n公園[こうえん]に子供[こども]がいます。",
+    "translation": "Ada guru di ruang kelas.\nAda anak-anak di taman.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Seorang teman ingin menemui guru dan belum tahu harus ke mana. Kamu melihat guru di ruang kelas. Pilih pesan yang menyebut guru dan tempatnya.",
+      "stem": "",
+      "options": [
+        "教室[きょうしつ]に学生[がくせい]がいます。",
+        "公園[こうえん]に先生[せんせい]がいます。",
+        "教室[きょうしつ]に先生[せんせい]がいます。",
+        "先生[せんせい]がいます。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "教室[きょうしつ]に menyebut tempat yang tepat. 学生[がくせい]が menyebut pelajar, sementara temanmu mencari guru.",
+        "Kalimat ini gramatikal dan menyebut guru. 公園[こうえん]に menunjukkan taman sebagai tempatnya, sementara guru yang kamu lihat ada di ruang kelas.",
+        "教室[きょうしつ]に menyebut ruang kelas, dan 先生[せんせい]がいます menyatakan bahwa ada guru. Temanmu mendapat kedua informasi yang dibutuhkan.",
+        "先生[せんせい]がいます gramatikal dan memberi tahu bahwa ada guru. Temanmu juga membutuhkan tempatnya, jadi ruang kelas perlu disebut dalam pesan."
+      ]
+    },
+    {
+      "prompt": "Kakakmu mengirim pesan tentang ibu kalian. Kesimpulan apa yang didukung oleh kalimat ini?",
+      "stem": "家[いえ]にお母[かあ]さんがいます。",
+      "options": [
+        "Ibu ada di rumah.",
+        "Ibu sedang memasak di rumah.",
+        "Ibu ada di taman.",
+        "Ada anak di rumah."
+      ],
+      "answer": 0,
+      "feedback": [
+        "家[いえ]に menunjukkan rumah sebagai tempat. お母[かあ]さんがいます menyatakan bahwa Ibu ada di sana.",
+        "Rumahnya tepat. Kalimat ini menyatakan keberadaan Ibu, dan kegiatan yang sedang Ibu lakukan belum disebutkan.",
+        "Orang yang dimaksud memang Ibu. Tempatnya 家[いえ], yaitu rumah.",
+        "Tempatnya rumah. お母[かあ]さん menyebut Ibu, sehingga kesimpulannya harus menyebut Ibu sebagai orang yang ada."
+      ]
+    },
+    {
+      "prompt": "Seorang teman menulis pesan untuk mengatakan “Ada pelajar di ruang kelas.” Pilih versi yang sudah diperbaiki dan tetap menyebut tempatnya.",
+      "stem": "教室[きょうしつ]で学生[がくせい]がいます。",
+      "options": [
+        "学生[がくせい]がいます。",
+        "教室[きょうしつ]に学生[がくせい]がいます。",
+        "教室[きょうしつ]が学生[がくせい]にいます。",
+        "公園[こうえん]に学生[がくせい]がいます。"
+      ],
+      "answer": 1,
+      "feedback": [
+        "学生[がくせい]がいます gramatikal dan menyebut pelajar. Pesan yang diminta juga perlu menyebut ruang kelas.",
+        "教室[きょうしつ]に menandai tempat keberadaan. 学生[がくせい]が menunjukkan siapa yang ada, dan います menutup kalimat dengan sopan.",
+        "Dalam pola ini, に mengikuti ruang kelas sebagai tempat. が mengikuti pelajar sebagai orang yang ada. Susunan ini menukar kedua perannya.",
+        "Kalimat ini gramatikal untuk melaporkan pelajar di taman. Tempat yang diminta adalah ruang kelas."
+      ]
+    },
+    {
+      "prompt": "Kamu melihat beberapa anak di kamar dan ingin memberi tahu penghuni rumah. Lengkapi pesan yang menyebut kamar sebagai tempat dan anak-anak sebagai orang yang ada.",
+      "stem": "部屋[へや]＿＿います。",
+      "options": [
+        "で子供[こども]が",
+        "に先生[せんせい]が",
+        "が子供[こども]に",
+        "に子供[こども]が"
+      ],
+      "answer": 3,
+      "feedback": [
+        "子供[こども]が sudah menyebut orang yang tepat. Untuk keberadaan dengan います, gunakan に setelah 部屋[へや].",
+        "Bentuk ini menghasilkan kalimat gramatikal tentang guru di kamar. Orang yang dilihat adalah anak-anak.",
+        "に perlu mengikuti 部屋[へや] sebagai tempat. が perlu mengikuti 子供[こども] sebagai orang yang ada.",
+        "部屋[へや]に menyebut kamar, dan 子供[こども]が menyebut anak. Kalimat lengkapnya melaporkan kedua informasi tersebut."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '犬[いぬ]がいます。', to: '公園[こうえん]に → 公園[こうえん]に犬[いぬ]がいます。', note: 'Tambahkan tempat dengan に di depan pola keberadaan G034.' }], rows: [
-    { base: '猫[ねこ]がいます。', formed: '家[いえ]に猫[ねこ]がいます。', note: 'Di rumah ada kucing.' },
-    { base: '先生[せんせい]がいます。', formed: '学校[がっこう]に先生[せんせい]がいます。', note: 'Di sekolah ada guru.' },
-    { base: '友達[ともだち]がいます。', formed: '部屋[へや]に友達[ともだち]がいます。', note: 'Di kamar ada teman.' },
-    { base: '犬[いぬ]がいます。', formed: '公園[こうえん]に犬[いぬ]がいます。', note: 'Di taman ada anjing.' }
-  ], note: 'Tempat keberadaan memakai に, bukan で. Yang ada harus makhluk hidup — benda memakai G037.' },
-  mistakes: [
-    { wrong: '公園[こうえん]で犬[いぬ]がいます。', right: '公園[こうえん]に犬[いぬ]がいます。', reason: 'Tempat keberadaan memakai に. で dipakai untuk tempat kegiatan (G022).' },
-    { wrong: '公園[こうえん]に車[くるま]がいます。', right: '公園[こうえん]に車[くるま]があります。', reason: 'Mobil adalah benda — bendanya memakai あります (G037).' },
-    { wrong: '公園[こうえん]犬[いぬ]がいます。', right: '公園[こうえん]に犬[いぬ]がいます。', reason: 'Tempat harus ditandai に; tanpa に kalimatnya tidak lengkap.' }
+  "formation": {
+    "steps": [
+      {
+        "from": "先生[せんせい]がいます。",
+        "to": "教室[きょうしつ]に先生[せんせい]がいます。",
+        "note": "Tambahkan 教室[きょうしつ]に di awal 先生[せんせい]がいます。"
+      }
+    ],
+    "rows": [
+      {
+        "base": "先生[せんせい]がいます。",
+        "formed": "教室[きょうしつ]に先生[せんせい]がいます。",
+        "note": "Menunjukkan ruang yang bisa dituju untuk menemui guru. Tambahkan 教室[きょうしつ]に di awal."
+      },
+      {
+        "base": "子供[こども]がいます。",
+        "formed": "公園[こうえん]に子供[こども]がいます。",
+        "note": "Melaporkan keberadaan anak di taman. Tambahkan 公園[こうえん]に di awal."
+      },
+      {
+        "base": "犬[いぬ]がいます。",
+        "formed": "家[いえ]に犬[いぬ]がいます。",
+        "note": "Mengabari teman bahwa anjing yang mereka cari ada di rumah. Tambahkan 家[いえ]に di awal."
+      }
+    ],
+    "note": "Periksa kata yang diikuti tiap partikel. に mengikuti nama tempat, sedangkan が mengikuti orang atau hewan yang keberadaannya kamu laporkan. Bagian がいます tetap sama saat frasa tempat ditambahkan."
+  },
+  "mistakes": [
+    {
+      "wrong": "教室[きょうしつ]で先生[せんせい]がいます。",
+      "right": "教室[きょうしつ]に先生[せんせい]がいます。",
+      "reason": "Pada pola tempat kegiatan yang sudah dipelajari, で menandai tempat suatu kegiatan berlangsung. Untuk menyatakan keberadaan guru dengan います dalam kalimat ini, gunakan 教室[きょうしつ]に."
+    },
+    {
+      "wrong": "先生[せんせい]がいます。 (jika tugas meminta tempat disebutkan)",
+      "right": "教室[きょうしつ]に先生[せんせい]がいます。",
+      "reason": "Kalimat pendek ini gramatikal dan cocok jika ruang yang dimaksud sudah jelas. Pada tugas yang meminta tempat secara eksplisit, tambahkan 教室[きょうしつ]に agar jawabannya lengkap."
+    }
   ]
 };

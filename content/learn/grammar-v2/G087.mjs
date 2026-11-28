@@ -1,118 +1,600 @@
 export default {
-  id: 'G087',
-  title: 'Menyatakan tidak wajib dengan Vなくてもいいです',
-  heading: '“Tidak wajib...” — boleh tidak melakukan.',
-  definition: 'Bahasa Indonesia memakai “tidak wajib” atau “tidak perlu” untuk menyatakan tidak ada kewajiban. Bahasa Jepang memakai bentuk ない dari kata kerja, mengubah ない menjadi なくて, lalu menambah もいいです: 行[い]かなくてもいいです — “Tidak wajib pergi.” Ini kebalikan dari kewajiban なければなりません (G088).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '行[い]かない', label: 'BENTUK ない', note: '行[い]きます → 行[い]かない' },
-      { form: 'なくて', label: 'BENTUK TE DARI ない', note: 'ない → なくて — “meskipun tidak...”' },
-      { form: 'もいいです', label: 'TIDAK APA-APA', note: 'もいいです = boleh / tidak apa-apa' }
-    ],
-    caption: '行[い]かなくてもいいです — “Tidak wajib pergi.” Tidak melakukan pun tidak apa-apa.',
-    example: { ja: '今日[きょう]は忙[いそが]しくないですから、学校[がっこう]へ行[い]かなくてもいいです。', translation: 'Hari ini tidak sibuk, jadi tidak wajib pergi ke sekolah.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk ない, ubah ない menjadi なくて, tempel もいいです.', pattern: 'V bentuk ない (tanpa ない) ＋ なくてもいいです',
-      groups: [
-        { group: 'V1 (godan)', verb: '行[い]きます', stem: '行[い]か', result: '行[い]かなくてもいいです' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べ', result: '食[た]べなくてもいいです' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'し / 来[こ]', result: 'しなくてもいいです / 来[こ]なくてもいいです' }
-      ],
-      variants: [
-        { use: 'Dengan alasan', ja: '雨[あめ]ですから、行[い]かなくてもいいです。', translation: 'Karena hujan, tidak wajib pergi.' },
-        { use: 'Dengan objek', ja: 'この本[ほん]を読[よ]まなくてもいいです。', translation: 'Tidak wajib membaca buku ini.' },
-        { use: 'Pasangan wajibnya', ja: '行[い]かなければなりません。', translation: 'Harus pergi. (G088 — kewajiban, kebalikan dari pola ini)' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai なくてもいいです untuk melarang. “Dilarang pergi” bukan 行[い]かなくてもいいです — itu wilayah てはいけません (G086). なくてもいいです berarti tidak pergi pun tidak apa-apa, bukan pergi itu dilarang.'
-    },
-    examples: {
-      heading: 'Tiga situasi tidak wajib.',
-      sentence: { label: '1 · Kalimat tunggal — hari libur', ja: '明日[あした]は休[やす]みですから、早[はや]く起[お]きなくてもいいです。', translation: 'Besok libur, jadi tidak wajib bangun pagi.' },
-      dialogue: {
-        label: '2 · Dialog — tentang PR',
-        turns: [
-          { ja: 'A：先生[せんせい]、この宿題[しゅくだい]をしなくてもいいですか。', translation: 'Pak/Bu Guru, bolehkah saya tidak mengerjakan PR ini?' },
-          { ja: 'B：はい、しなくてもいいですよ。', translation: 'Ya, tidak wajib mengerjakannya.' }
-        ],
-        note: 'A bertanya dengan bentuk pertanyaan dari pola ini (なくてもいいですか); B menjawab dengan bentuk pernyataan (なくてもいいです). Keduanya memakai mesin yang sama.'
+  "id": "G087",
+  "title": "Vなくてもいいです · Menyatakan bahwa tindakan tidak wajib",
+  "heading": "Saat satu langkah boleh dilewati",
+  "definition": "Di meja pendaftaran, kamu hendak mengisi kolom nama. Petugas menunjukkan bahwa untuk pendaftaran kali ini, kamu boleh menyerahkan formulir dengan kolom nama kosong.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "今回[こんかい]は",
+        "label": "Batas situasi"
       },
-      reading: { label: '3 · Bacaan singkat — rencana akhir pekan', ja: '土曜日[どようび]は学校[がっこう]へ行[い]かなくてもいいです。日曜日[にちようび]も、宿題[しゅくだい]をしなくてもいいです。ゆっくり休[やす]んでください。', translation: 'Hari Sabtu tidak wajib pergi ke sekolah. Hari Minggu juga tidak wajib mengerjakan PR. Tolong istirahat dengan tenang.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Kamu menyatakan tidak ada kewajiban melakukan sesuatu? Kalau menyatakan harus → G088.',
-        'Ambil bentuk ない dari kata kerjanya.',
-        'Ubah ない menjadi なくて, lalu tempel もいいです.',
-        'Periksa: kalimatmu membebaskan, bukan melarang dan bukan memerintah.'
-      ],
-      borderlineTitle: 'Kasus batas: tidak wajib vs dilarang',
-      borderline: 'なくてもいいです (“tidak wajib, boleh tidak melakukan”) sering tertukar dengan てはいけません (“dilarang”). 行[い]かなくてもいいです berarti pergi boleh, tidak pergi pun tidak apa-apa — tidak ada hukuman. 行[い]ってはいけません berarti pergi itu dilarang — ada aturan yang dilanggar. Kalau kamu salah memilih, “tidak wajib” berubah menjadi “dilarang” dan sebaliknya.'
-    },
-    comparison: {
-      heading: 'なくてもいいです vs てはいけません — tidak wajib vs dilarang.', leftLabel: '〜なくてもいいです', rightLabel: '〜てはいけません',
-      rows: [
-        { aspect: 'Makna', left: 'Tidak wajib — boleh tidak melakukan', right: 'Dilarang — tidak boleh melakukan' },
-        { aspect: 'Apakah boleh melakukan?', left: 'Boleh — melakukan pun tidak apa-apa', right: 'Tidak boleh — melakukan itu melanggar aturan' },
-        { aspect: 'Contoh', left: '行[い]かなくてもいいです。 tidak wajib pergi', right: '行[い]ってはいけません。 dilarang pergi' }
-      ],
-      note: 'Keduanya bicara soal “tidak melakukan”, tetapi dari arah yang berlawanan. なくてもいいです membebaskan; てはいけません melarang.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '行[い]かないもいいです。', right: '行[い]かなくてもいいです。', reason: 'ない harus berubah menjadi なくて sebelum もいいです. 行[い]かない → 行[い]かなくて → 行[い]かなくてもいいです.' },
-        { wrong: '行[い]かなくてもいいです（saat maksudmu “dilarang pergi”）。', right: '行[い]ってはいけません。', reason: '“Dilarang” memakai てはいけません (G086). なくてもいいです justru membebaskan: tidak pergi pun tidak apa-apa.' },
-        { wrong: '行[い]ってもいいです（saat maksudmu “tidak wajib pergi”）。', right: '行[い]かなくてもいいです。', reason: 'てもいいです berarti “boleh pergi”. “Tidak wajib pergi” memakai なくてもいいです (G087) — mesinnya dari bentuk ない, bukan bentuk te.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        '〜なくてもいいです = “tidak wajib”: bentuk ない → なくて ＋ もいいです.',
-        'Pasangan wajibnya adalah 〜なければなりません (G088): harus vs tidak wajib.',
-        '“Dilarang” bukan なくてもいいです, melainkan 〜てはいけません (G086).'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Katakan dua hal yang tidak wajib dilakukan akhir pekan ini: tidak wajib pergi ke sekolah dan tidak wajib mengerjakan PR.' }
+      {
+        "form": "名前[なまえ]を",
+        "label": "Yang ditulis"
+      },
+      {
+        "form": "書[か]かなくてもいいです",
+        "label": "Tindakan yang tidak wajib"
+      }
+    ],
+    "caption": "Situasi · Objek · Tindakan yang tidak wajib",
+    "example": {
+      "ja": "今回[こんかい]は名前[なまえ]を書[か]かなくてもいいです。",
+      "translation": "Kali ini, kamu tidak perlu menulis nama."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “tidak wajib” atau “tidak perlu” sebelum kata kerja. Bahasa Jepang membangun maknanya dari bentuk ない: 行[い]かない menjadi 行[い]かなくてもいいです. Perhatikan: kata “tidak” di sini bukan sekadar meniadakan kata kerja — ia berubah bentuk menjadi なくて sebelum bertemu もいいです. Ini langkah yang tidak ada padanannya dalam bahasa Indonesia.',
-  meaning: 'なくてもいいです menyatakan bahwa tidak ada kewajiban melakukan sesuatu: tidak melakukannya pun tidak apa-apa. Pembentukannya berawal dari bentuk ない — 行[い]きます menjadi 行[い]かない — lalu ない berubah menjadi なくて dan ditambah もいいです. Langkah ない → なくて inilah yang paling sering terlewat oleh pemula.\n\nPola ini adalah pasangan berlawanan dari kewajiban なければなりません (G088). なければなりません menuntut tindakan (“harus pergi”), なくてもいいです membebaskan dari tuntutan itu (“tidak wajib pergi”). Keduanya berakar pada bentuk ない yang sama, tetapi ujung kalimatnya menentukan apakah ada kewajiban atau tidak.\n\nJangan tertukar dengan larangan てはいけません (G086). なくてもいいです berarti melakukan boleh, tidak melakukan pun boleh — tidak ada yang dilanggar. てはいけません berarti melakukan itu melanggar aturan. Salah memilih mengubah “bebas” menjadi “dilarang”.',
-  visual: { kind: 'formation', caption: 'Ubah ない menjadi なくて, baru tempel もいいです.', items: [
-    { label: 'Bentuk sopan awal', form: '行[い]きます', description: 'Pergi sebagai kegiatan.' },
-    { label: 'Bentuk ない', form: '行[い]かない', description: 'Tidak pergi.' },
-    { label: 'Tidak wajib', form: '行[い]かなくてもいいです', description: 'Tidak wajib pergi.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah kamu menyatakan tidak ada kewajiban.',
-    'Pastikan maksudmu membebaskan, bukan melarang.',
-    'Ambil bentuk ない dari kata kerjanya.',
-    'Ubah ない menjadi なくて, lalu tempel もいいです.'
-  ], borderline: { situation: 'Besok hari libur dan temanmu bertanya apakah ia harus datang ke sekolah. Kamu tahu tidak ada kewajiban datang.', choice: '明日[あした]は学校[がっこう]へ行[い]かなくてもいいです。', reason: 'Tidak ada kewajiban, dan datang pun tidak dilarang — jadi bukan てはいけません (G086). Kalimat ini membebaskan temanmu dari kewajiban.' } },
-  comparison: { title: 'Tidak wajib atau wajib', leftLabel: '行[い]かなくてもいいです。', rightLabel: '行[い]かなければなりません。', rows: [
-    { aspect: 'Isi utama', left: 'Tidak wajib pergi.', right: 'Harus pergi.' },
-    { aspect: 'Apakah boleh tidak pergi?', left: 'Boleh — tidak ada kewajiban.', right: 'Tidak boleh — ada kewajiban.' },
-    { aspect: 'Akar bentuk', left: 'Bentuk ない → なくて.', right: 'Bentuk ない → なければ.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Besok hari libur dan kamu menjelaskan jadwal kepada teman.', ja: '明日[あした]は休[やす]みですから、早[はや]く起[お]きなくてもいいです。', translation: 'Besok libur, jadi tidak wajib bangun pagi.', note: '起[お]きなくてもいいです menyatakan tidak ada kewajiban bangun pagi.' },
-    { kind: 'dialogue', context: 'Seorang murid bertanya kepada guru tentang PR.', ja: 'A：先生[せんせい]、この宿題[しゅくだい]をしなくてもいいですか。\nB：はい、しなくてもいいですよ。', translation: 'A: Pak/Bu Guru, bolehkah saya tidak mengerjakan PR ini?\nB: Ya, tidak wajib mengerjakannya.', note: 'Pertanyaan (なくてもいいですか) dan jawaban (なくてもいいです) memakai mesin yang sama.' },
-    { kind: 'reading', context: 'Kamu menulis rencana akhir pekan di buku catatan.', ja: '土曜日[どようび]は学校[がっこう]へ行[い]かなくてもいいです。日曜日[にちようび]も、宿題[しゅくだい]をしなくてもいいです。ゆっくり休[やす]んでください。', translation: 'Hari Sabtu tidak wajib pergi ke sekolah. Hari Minggu juga tidak wajib mengerjakan PR. Tolong istirahat dengan tenang.', note: 'Dua kalimat tidak wajib (なくてもいいです) dan satu permintaan (てください, G082).' }
+  "verbPages": {
+    "formation": {
+      "heading": "Ubah ない menjadi なくて",
+      "pattern": "Vない → Vなくて → Vなくてもいいです",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "書[か]く",
+          "stem": "書[か]かない",
+          "result": "書[か]かなくてもいいです"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "買[か]う",
+          "stem": "買[か]わない",
+          "result": "買[か]わなくてもいいです"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "持[も]つ",
+          "stem": "持[も]たない",
+          "result": "持[も]たなくてもいいです"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べない",
+          "result": "食[た]べなくてもいいです"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "閉[し]める",
+          "stem": "閉[し]めない",
+          "result": "閉[し]めなくてもいいです"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "しない",
+          "result": "しなくてもいいです"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[こ]ない",
+          "result": "来[こ]なくてもいいです"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Prosedur · Panitia menerima pendaftaran lewat ponsel",
+          "ja": "紙[かみ]を使[つか]わなくてもいいです。",
+          "translation": "Kamu tidak perlu menggunakan kertas."
+        },
+        {
+          "use": "Jadwal · Panitia sudah punya cukup orang untuk persiapan hari ini",
+          "ja": "今日[きょう]は来[こ]なくてもいいです。",
+          "translation": "Hari ini kamu tidak perlu datang."
+        }
+      ],
+      "note": "Ubah ujung ない terlebih dahulu, baru tambahkan もいいです. Pada 買[か]わない, わ tetap ada pada 買[か]わなくて. Pada 来[こ]ない, bacaan こ tetap sama pada 来[こ]なくて."
+    },
+    "examples": {
+      "heading": "Cari alasan langkah boleh dilewati",
+      "sentence": {
+        "label": "Tiket sudah tersedia",
+        "ja": "切符[きっぷ]を買[か]わなくてもいいです。",
+        "translation": "Kamu tidak perlu membeli tiket."
+      },
+      "dialogue": {
+        "label": "Meja informasi",
+        "turns": [
+          {
+            "ja": "A: 予約[よやく]は？",
+            "translation": "A: Bagaimana dengan reservasinya?"
+          },
+          {
+            "ja": "B: 予約[よやく]をしなくてもいいです。",
+            "translation": "B: Kamu tidak perlu melakukan reservasi."
+          }
+        ],
+        "note": "Pertanyaan pendek 予約[よやく]は？ mengangkat topik reservasi. Petugas menjelaskan lewat しなくてもいいです bahwa peserta boleh mengikuti kegiatan tanpa reservasi."
+      },
+      "reading": {
+        "label": "Perlengkapan di lokasi acara",
+        "ja": "ペンは会場[かいじょう]にあります。\n自分[じぶん]のペンは持[も]たなくてもいいです。",
+        "translation": "Pena tersedia di lokasi acara.\nKamu tidak perlu membawa pena sendiri."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan langkah yang boleh dilewati",
+      "steps": [
+        "Sebutkan langkah yang dimaksud, seperti menulis nama, membuat reservasi, atau datang untuk membantu.",
+        "Cari petunjuk dalam situasinya, misalnya panitia memberi tahu bahwa pengunjung bisa langsung masuk.",
+        "Sebutkan waktu atau kegiatan jika aturan bisa berbeda pada kesempatan lain. 今日[きょう]は membatasi keterangan pada hari ini.",
+        "Cari bentuk ない, ubah い terakhir menjadi くて, lalu tambahkan もいいです."
+      ],
+      "borderlineTitle": "Jika jadwal yang disebut hanya hari ini",
+      "borderline": "Panitia menjelaskan jadwal hari ini. Peserta juga ingin tahu apakah perlu datang besok. 明日[あした] berarti “besok”.\n\n今日[きょう]は来[こ]なくてもいいです。 — Hari ini kamu tidak perlu datang.\n\n今日[きょう]は menyebut hari yang dibicarakan. Status kehadiran besok perlu dikonfirmasi dari jadwal atau keterangan lain. Jika hari yang dimaksud sudah jelas bagi keduanya, 来[こ]なくてもいいです。 juga wajar."
+    },
+    "comparison": {
+      "heading": "Kolom opsional dan lembar anonim",
+      "leftLabel": "Vなくてもいいです",
+      "rightLabel": "Vてはいけません",
+      "rows": [
+        {
+          "aspect": "Contoh",
+          "left": "名前[なまえ]を書[か]かなくてもいいです。",
+          "right": "名前[なまえ]を書[か]いてはいけません。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Kamu tidak perlu menulis nama.",
+          "right": "Kamu tidak boleh menulis nama."
+        },
+        {
+          "aspect": "Pilihan pada lembar ini",
+          "left": "Nama boleh ditulis atau dikosongkan.",
+          "right": "Nama harus dikosongkan agar lembar tetap anonim."
+        },
+        {
+          "aspect": "Bentuk kata kerja",
+          "left": "書[か]かなくて + もいいです",
+          "right": "書[か]いて + はいけません"
+        }
+      ],
+      "note": "Pada formulir pertama, kalimatnya mengizinkan pengunjung melewati langkah menulis nama. Pada lembar anonim, kalimatnya melarang pengunjung menulis nama.",
+      "mistakesHeading": "Periksa bentuk dan maksud kalimat",
+      "mistakes": [
+        {
+          "wrong": "書[か]かないてもいいです",
+          "right": "書[か]かなくてもいいです",
+          "reason": "Bentuk 書[か]かないてもいいです keliru. Ganti い terakhir pada 書[か]かない dengan くて, lalu tambahkan もいいです."
+        },
+        {
+          "kind": "alternative",
+          "wrong": "書[か]いてはいけません",
+          "right": "書[か]かなくてもいいです",
+          "reason": "書[か]いてはいけません benar secara tata bahasa untuk menyatakan larangan, misalnya pada lembar anonim. Jika nama boleh diisi atau dikosongkan, pakai 書[か]かなくてもいいです."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca tiap situasi sebelum memilih. Perhatikan tindakan yang dibicarakan dan batas berlakunya keterangan."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Vなくてもいいです menyatakan bahwa suatu tindakan **boleh dilewati**.",
+        "Dari bentuk ない, ganti い terakhir dengan くて, lalu tambahkan もいいです.",
+        "Perhatikan batas seperti 今回[こんかい]は atau 今日[きょう]は. Untuk kesempatan lain, ikuti keterangan yang berlaku saat itu.\n\nSaat pendaftaran, panitia menawarkan selembar kertas untuk catatan pribadi. Kertasnya bersifat opsional.\n紙[かみ]を使[つか]わなくてもいいです。 — Kamu tidak perlu menggunakan kertas."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Sebagai panitia, tulis satu kalimat untuk masing-masing situasi terpisah berikut.\n\n1. Persiapan besok. Beri tahu seorang peserta bahwa ia tidak perlu datang besok untuk membantu persiapan.\n2. Hari acara. Beri tahu peserta bahwa mereka tidak perlu membawa pena karena pena sudah disediakan."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "今回[こんかい]は membatasi keterangan pada pendaftaran kali ini. 名前[なまえ]を menunjukkan apa yang bisa ditulis. 書[か]かなくてもいいです menyatakan bahwa formulir boleh diserahkan tanpa menulis nama.",
+        "conclusion": "Dalam situasi ini, kolom nama opsional. Pengunjung boleh mengisi atau mengosongkannya.",
+        "note": {
+          "heading": "Baca apa yang boleh dilewati",
+          "body": "今回[こんかい] berarti “kali ini”, 名前[なまえ] berarti “nama”, dan 書[か]く berarti “menulis”.\n\nUcapan petugas menjelaskan bahwa menulis nama **tidak wajib**. Pilihan yang akhirnya diambil pengunjung baru diketahui dari apa yang ia lakukan."
+        }
+      },
+      "formation": {
+        "intro": "Mulailah dari bentuk ない. Ganti い terakhir dengan くて, lalu tambahkan もいいです. Bagian ない menjadi dasar untuk menyatakan tindakan yang boleh dilewati. Untuk meninjau cara mendapatkan bentuk ない dari bentuk kamus, lihat kembali pelajaran bentuk ない.\n\n買[か]う berarti “membeli”, 持[も]つ “membawa” atau “memegang”, 食[た]べる “makan”, 閉[し]める “menutup”, する “melakukan”, dan 来[く]る “datang”.\n\n紙[かみ] berarti “kertas”, 使[つか]う “menggunakan”, dan 今日[きょう] “hari ini”.",
+        "worked": [
+          {
+            "form": "書[か]く",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "書[か]かない",
+            "label": "Bentuk ない"
+          },
+          {
+            "form": "書[か]かなくて",
+            "label": "Bentuk なくて"
+          },
+          {
+            "form": "書[か]かなくてもいいです",
+            "label": "Bentuk akhir"
+          },
+          {
+            "form": "今回[こんかい]は名前[なまえ]を書[か]かなくてもいいです。",
+            "label": "Kalimat utuh"
+          }
+        ],
+        "translation": "Kali ini, kamu tidak perlu menulis nama.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk ない · Bentuk akhir",
+        "rows": [
+          {
+            "verb": "書[か]く",
+            "stem": "書[か]かない",
+            "result": "書[か]かなくてもいいです"
+          },
+          {
+            "verb": "買[か]う",
+            "stem": "買[か]わない",
+            "result": "買[か]わなくてもいいです"
+          },
+          {
+            "verb": "持[も]つ",
+            "stem": "持[も]たない",
+            "result": "持[も]たなくてもいいです"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べない",
+            "result": "食[た]べなくてもいいです"
+          },
+          {
+            "verb": "閉[し]める",
+            "stem": "閉[し]めない",
+            "result": "閉[し]めなくてもいいです"
+          },
+          {
+            "verb": "する",
+            "stem": "しない",
+            "result": "しなくてもいいです"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[こ]ない",
+            "result": "来[こ]なくてもいいです"
+          }
+        ],
+        "variantsHeading": "Langkah yang boleh dilewati dalam situasi sehari-hari",
+        "noteHeading": "Periksa perubahan ない menjadi なくて"
+      },
+      "examples": {
+        "intro": "Saat membaca tiap contoh, cari petunjuk yang menjelaskan mengapa satu langkah boleh dilewati.",
+        "sentenceNote": "Tindakan yang boleh dilewati adalah membeli tiket. Peserta tetap bisa naik kereta mini karena panitia sudah menyediakan tiketnya.",
+        "readingNote": "会場[かいじょう]にあります memberi tahu bahwa pena tersedia di lokasi acara. Karena itu, peserta boleh datang tanpa membawa pena sendiri. 持[も]たなくてもいいです menyebut langkah persiapan yang boleh dilewati.",
+        "sentenceContext": "Di sebuah festival, panitia sudah menyediakan tiket kereta mini untuk setiap peserta. 切符[きっぷ] berarti “tiket”.",
+        "dialogueContext": "Seorang peserta (A) menanyakan reservasi kepada petugas (B). 予約[よやく] berarti “reservasi” dan 予約[よやく]をする berarti “melakukan reservasi”.",
+        "readingContext": "Panitia menuliskan pengumuman tentang perlengkapan. ペン berarti “pena”, 会場[かいじょう] “lokasi acara”, dan 自分[じぶん]のペン “pena sendiri”."
+      },
+      "usage": {
+        "intro": "Pakai pola ini ketika kamu tahu suatu langkah boleh dilewati. Misalnya, panitia bisa memakai pola ini untuk memberi tahu bahwa pengunjung tetap bisa ikut meski melewati satu langkah pendaftaran.",
+        "titles": [
+          "Tindakan apa yang semula dianggap wajib?",
+          "Apa petunjuk bahwa tindakan itu boleh dilewati?",
+          "Kapan atau dalam situasi apa keterangan ini berlaku?",
+          "Bagaimana cara membentuk kata kerjanya?"
+        ],
+        "examplesHeading": "Prosedur pendaftaran dan jadwal",
+        "examples": [
+          {
+            "label": "Reservasi — Panitia membuka stan untuk kunjungan langsung. Pengunjung boleh masuk dengan atau tanpa reservasi.",
+            "ja": "今回[こんかい]は予約[よやく]をしなくてもいいです。",
+            "translation": "Kali ini, kamu tidak perlu melakukan reservasi."
+          },
+          {
+            "label": "Kehadiran — Tugas persiapan hari ini sudah dibagi. Panitia membebaskan seorang peserta dari jadwal hari ini.",
+            "ja": "今日[きょう]は来[こ]なくてもいいです。",
+            "translation": "Hari ini kamu tidak perlu datang."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Bayangkan dua lembar dengan aturan berbeda. Pada formulir pertama, pengunjung bebas mengisi kolom nama. Pada lembar kedua, panitia menjaga anonimitas dengan melarang pengunjung menulis nama.",
+        "closing": "Di luar contoh ini, izin untuk tetap melakukan tindakan bergantung pada situasi dan aturan lain yang berlaku."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G087-Q4",
+            "heading": "Kartu peserta"
+          },
+          {
+            "questionId": "G087-Q5",
+            "heading": "Jadwal persiapan"
+          },
+          {
+            "questionId": "G087-Q6",
+            "heading": "Pengumuman jamuan"
+          },
+          {
+            "questionId": "G087-Q7",
+            "heading": "Kunjungan singkat"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "明日[あした]",
+            "translation": "besok"
+          },
+          {
+            "ja": "来[く]る",
+            "translation": "datang"
+          },
+          {
+            "ja": "ペン",
+            "translation": "pena"
+          },
+          {
+            "ja": "持[も]つ",
+            "translation": "membawa dalam konteks perlengkapan"
+          }
+        ],
+        "rubric": [
+          "Kedua kalimat menyatakan bahwa tindakan boleh dilewati.",
+          "Kalimat pertama menyebut datang besok. Kalimat kedua menyebut membawa pena untuk situasi hari acara.",
+          "Kedua kata kerja memakai なくて dari bentuk ない yang benar, lalu diikuti もいいです."
+        ],
+        "writingHint": "Pada situasi pertama, sebutkan waktunya. Pada situasi kedua, sebutkan benda yang tidak perlu dibawa."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “tidak perlu” datang sebelum tindakan. Dalam bahasa Jepang, ubah kata kerjanya menjadi bentuk なくて, lalu tambahkan もいいです untuk menyatakan bahwa tindakan boleh dilewati.",
+  "meaning": "Di meja pendaftaran, kamu hendak mengisi kolom nama. Petugas menunjukkan bahwa untuk pendaftaran kali ini, kamu boleh menyerahkan formulir dengan kolom nama kosong.\n\n今回[こんかい]は名前[なまえ]を書[か]かなくてもいいです。 — Kali ini, kamu tidak perlu menulis nama.\n\n今回[こんかい] berarti “kali ini”, 名前[なまえ] berarti “nama”, dan 書[か]く berarti “menulis”.\n\n今回[こんかい]は membatasi keterangan pada pendaftaran kali ini. 名前[なまえ]を menunjukkan apa yang bisa ditulis. 書[か]かなくてもいいです menyatakan bahwa formulir boleh diserahkan tanpa menulis nama.\n\nDalam situasi ini, kolom nama opsional. Pengunjung boleh mengisi atau mengosongkannya.\n\nUcapan petugas menjelaskan bahwa menulis nama **tidak wajib**. Pilihan yang akhirnya diambil pengunjung baru diketahui dari apa yang ia lakukan.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Ubah ない menjadi なくて",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "書[か]く",
+        "description": "Mulai dari kata kerja yang berarti “menulis”."
+      },
+      {
+        "label": "Bentuk ない",
+        "form": "書[か]かない",
+        "description": "Bentuk ない dari 書[か]く adalah 書[か]かない."
+      },
+      {
+        "label": "Bentuk なくて",
+        "form": "書[か]かなくて",
+        "description": "Ganti い terakhir dengan くて. Bagian 書[か]かな tetap sama."
+      },
+      {
+        "label": "Bentuk akhir",
+        "form": "書[か]かなくてもいいです",
+        "description": "Tambahkan もいいです setelah 書[か]かなくて."
+      },
+      {
+        "label": "Kalimat utuh",
+        "form": "今回[こんかい]は名前[なまえ]を書[か]かなくてもいいです。",
+        "description": "Tambahkan 今回[こんかい]は untuk situasi dan 名前[なまえ]を untuk hal yang ditulis."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Tindakan apa yang semula dianggap wajib? Sebutkan langkah yang dimaksud, seperti menulis nama, membuat reservasi, atau datang untuk membantu.",
+      "Apa petunjuk bahwa tindakan itu boleh dilewati? Cari petunjuk dalam situasinya, misalnya panitia memberi tahu bahwa pengunjung bisa langsung masuk.",
+      "Kapan atau dalam situasi apa keterangan ini berlaku? Sebutkan waktu atau kegiatan jika aturan bisa berbeda pada kesempatan lain. 今日[きょう]は membatasi keterangan pada hari ini.",
+      "Bagaimana cara membentuk kata kerjanya? Cari bentuk ない, ubah い terakhir menjadi くて, lalu tambahkan もいいです."
+    ],
+    "borderline": {
+      "situation": "Panitia menjelaskan jadwal hari ini. Peserta juga ingin tahu apakah perlu datang besok. 明日[あした] berarti “besok”.",
+      "choice": "今日[きょう]は来[こ]なくてもいいです。",
+      "reason": "今日[きょう]は menyebut hari yang dibicarakan. Status kehadiran besok perlu dikonfirmasi dari jadwal atau keterangan lain. Jika hari yang dimaksud sudah jelas bagi keduanya, 来[こ]なくてもいいです。 juga wajar."
+    }
+  },
+  "comparison": {
+    "title": "Kolom opsional dan lembar anonim",
+    "leftLabel": "Vなくてもいいです",
+    "rightLabel": "Vてはいけません",
+    "rows": [
+      {
+        "aspect": "Contoh",
+        "left": "名前[なまえ]を書[か]かなくてもいいです。",
+        "right": "名前[なまえ]を書[か]いてはいけません。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Kamu tidak perlu menulis nama.",
+        "right": "Kamu tidak boleh menulis nama."
+      },
+      {
+        "aspect": "Pilihan pada lembar ini",
+        "left": "Nama boleh ditulis atau dikosongkan.",
+        "right": "Nama harus dikosongkan agar lembar tetap anonim."
+      },
+      {
+        "aspect": "Bentuk kata kerja",
+        "left": "書[か]かなくて + もいいです",
+        "right": "書[か]いて + はいけません"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Di sebuah festival, panitia sudah menyediakan tiket kereta mini untuk setiap peserta. 切符[きっぷ] berarti “tiket”.",
+      "ja": "切符[きっぷ]を買[か]わなくてもいいです。",
+      "translation": "Kamu tidak perlu membeli tiket.",
+      "note": "Tindakan yang boleh dilewati adalah membeli tiket. Peserta tetap bisa naik kereta mini karena panitia sudah menyediakan tiketnya."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Seorang peserta (A) menanyakan reservasi kepada petugas (B). 予約[よやく] berarti “reservasi” dan 予約[よやく]をする berarti “melakukan reservasi”.",
+      "ja": "A: 予約[よやく]は？\nB: 予約[よやく]をしなくてもいいです。",
+      "translation": "A: Bagaimana dengan reservasinya?\nB: Kamu tidak perlu melakukan reservasi.",
+      "note": "Pertanyaan pendek 予約[よやく]は？ mengangkat topik reservasi. Petugas menjelaskan lewat しなくてもいいです bahwa peserta boleh mengikuti kegiatan tanpa reservasi."
+    },
+    {
+      "kind": "reading",
+      "context": "Panitia menuliskan pengumuman tentang perlengkapan. ペン berarti “pena”, 会場[かいじょう] “lokasi acara”, dan 自分[じぶん]のペン “pena sendiri”.",
+      "ja": "ペンは会場[かいじょう]にあります。\n自分[じぶん]のペンは持[も]たなくてもいいです。",
+      "translation": "Pena tersedia di lokasi acara.\nKamu tidak perlu membawa pena sendiri.",
+      "note": "会場[かいじょう]にあります memberi tahu bahwa pena tersedia di lokasi acara. Karena itu, peserta boleh datang tanpa membawa pena sendiri. 持[も]たなくてもいいです menyebut langkah persiapan yang boleh dilewati."
+    }
   ],
-  production: { prompt: 'Katakan dua hal yang tidak wajib dilakukan akhir pekan ini: tidak wajib pergi ke sekolah dan tidak wajib mengerjakan PR.', given: ['土曜日[どようび] — hari Sabtu', '学校[がっこう]へ行[い]きます — pergi ke sekolah', '宿題[しゅくだい]をします — mengerjakan PR'], rubric: ['Kedua kalimat memakai bentuk ない → なくて ＋ もいいです.', 'Bentuk ない dari 行[い]きます dan します benar.', 'Waktu (Sabtu) disebut dengan benar.'], sample: '土曜日[どようび]は学校[がっこう]へ行[い]かなくてもいいです。宿題[しゅくだい]をしなくてもいいです。', translation: 'Hari Sabtu tidak wajib pergi ke sekolah. Tidak wajib mengerjakan PR.', note: 'Nilai apakah kedua kalimatmu membebaskan dari kewajiban, bukan melarang.' },
-  questions: [
-    { prompt: 'Besok hari libur dan temanmu bertanya apakah ia harus datang ke sekolah. Kamu tahu tidak ada kewajiban. Pilih kalimat yang tepat.', stem: '', options: ['明日[あした]は学校[がっこう]へ行[い]ってはいけません。', '明日[あした]は学校[がっこう]へ行[い]かなくてもいいです。', '明日[あした]は学校[がっこう]へ行[い]かなければなりません。', '明日[あした]は学校[がっこう]へ行[い]ってください。'], answer: 1, feedback: ['Bentuk ini melarang pergi — bukan membebaskan dari kewajiban.', 'Tepat. 行[い]かなくてもいいです menyatakan tidak ada kewajiban pergi.', 'Bentuk ini menyatakan wajib pergi — kebalikan dari yang dimaksud.', 'Bentuk ini meminta teman pergi — bukan menyatakan tidak wajib.'] },
-    { prompt: 'Apa yang dinyatakan oleh kalimat berikut?', stem: 'この本[ほん]を読[よ]まなくてもいいです。', options: ['Membaca buku ini dilarang.', 'Membaca buku ini wajib.', 'Tidak wajib membaca buku ini.', 'Pembicara meminta izin membaca buku ini.'], answer: 2, feedback: ['Larangan memakai 〜てはいけません (G086).', 'Kewajiban memakai 〜なければなりません (G088).', 'Tepat. 読[よ]まなくてもいいです menyatakan tidak ada kewajiban membaca.', 'Meminta izin memakai 〜てもいいですか (G085).'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '行[い]かないもいいです。', options: ['行[い]かなくてもいいです。', '行[い]ってもいいです。', '行[い]かないでください。', '行[い]ってはいけません。'], answer: 0, feedback: ['Tepat. ない harus berubah menjadi なくて: 行[い]かなくてもいいです.', 'Bentuk ini berarti “boleh pergi” — bukan “tidak wajib pergi”.', 'Bentuk ini meminta jangan pergi — bukan menyatakan tidak wajib.', 'Bentuk ini melarang pergi — bukan menyatakan tidak wajib.'] },
-    { prompt: 'Lihat situasi: Guru berkata kepada murid, “PR ini tidak wajib dikerjakan.” Pilih kalimat guru yang sesuai.', stem: '', options: ['この宿題[しゅくだい]をしなければなりません。', 'この宿題[しゅくだい]をしてはいけません。', 'この宿題[しゅくだい]をしなくてもいいです。', 'この宿題[しゅくだい]をしてください。'], answer: 2, feedback: ['Bentuk ini menyatakan wajib mengerjakan — kebalikan dari yang dimaksud.', 'Bentuk ini melarang mengerjakan — bukan membebaskan.', 'Tepat. しなくてもいいです menyatakan tidak ada kewajiban mengerjakan.', 'Bentuk ini meminta murid mengerjakan — bukan menyatakan tidak wajib.'] }
+  "production": {
+    "prompt": "Sebagai panitia, tulis satu kalimat untuk masing-masing situasi terpisah berikut.\n\n1. Persiapan besok. Beri tahu seorang peserta bahwa ia tidak perlu datang besok untuk membantu persiapan.\n2. Hari acara. Beri tahu peserta bahwa mereka tidak perlu membawa pena karena pena sudah disediakan.",
+    "given": [
+      "明日[あした] — besok",
+      "来[く]る — datang",
+      "ペン — pena",
+      "持[も]つ — membawa dalam konteks perlengkapan"
+    ],
+    "rubric": [
+      "Kedua kalimat menyatakan bahwa tindakan boleh dilewati.",
+      "Kalimat pertama menyebut datang besok. Kalimat kedua menyebut membawa pena untuk situasi hari acara.",
+      "Kedua kata kerja memakai なくて dari bentuk ない yang benar, lalu diikuti もいいです."
+    ],
+    "sample": "明日[あした]は来[こ]なくてもいいです。\nペンを持[も]たなくてもいいです。",
+    "translation": "Besok kamu tidak perlu datang.\nKamu tidak perlu membawa pena.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Pada sebuah acara, nama pada kartu peserta boleh diisi atau dikosongkan. Ucapan mana yang bisa dipakai panitia untuk menjelaskan bahwa kartu dengan kolom nama kosong tetap diterima?",
+      "stem": "",
+      "options": [
+        "名前[なまえ]を書[か]いてはいけません。",
+        "名前[なまえ]を書[か]きません。",
+        "名前[なまえ]を書[か]かなくてもいいです。",
+        "名前[なまえ]を書[か]かないてもいいです。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "Kalimat ini gramatikal dan melarang peserta menulis nama. Pada kartu ini, peserta boleh mengisi nama.",
+        "書[か]きません mengatakan bahwa seseorang tidak menulis nama. Panitia perlu menjelaskan bahwa peserta boleh melewati pengisian nama.",
+        "書[か]かなくてもいいです menyatakan bahwa peserta boleh melewati langkah menulis nama. Ini sesuai dengan ketentuan bahwa kolom nama boleh dikosongkan.",
+        "Bentuk ini keliru karena てもいいです ditempel langsung pada 書[か]かない. Bentuk antaranya adalah 書[か]かなくて."
+      ]
+    },
+    {
+      "prompt": "Panitia mengirim pesan berikut tentang persiapan acara. Kesimpulan mana yang didukung oleh pesan itu?",
+      "stem": "今日[きょう]は来[こ]なくてもいいです。",
+      "options": [
+        "Hari ini kamu tidak perlu datang. Jadwal besok belum disebutkan.",
+        "Hari ini kamu dilarang datang. Jadwal besok belum disebutkan.",
+        "Hari ini dan besok kamu sama-sama tidak perlu datang.",
+        "Hari ini kamu tidak perlu datang. Besok kamu wajib datang."
+      ],
+      "answer": 0,
+      "feedback": [
+        "今日[きょう]は membatasi keterangan pada hari ini. 来[こ]なくてもいいです menyatakan bahwa datang hari ini tidak wajib. Jadwal besok membutuhkan informasi lain.",
+        "来[こ]なくてもいいです memberi tahu bahwa kamu boleh melewatkan kehadiran. Untuk menyimpulkan bahwa datang dilarang, perlu ada keterangan larangan.",
+        "今日[きょう]は menunjuk hari ini. Belum ada keterangan yang membebaskan kamu dari jadwal besok.",
+        "Panitia membebaskan kamu dari kehadiran hari ini. Kewajiban besok hanya bisa diketahui dari keterangan lain."
+      ]
+    },
+    {
+      "prompt": "Panitia ingin memberi tahu bahwa hidangan boleh dimakan atau dilewati. Perbaiki kalimat pada pengumuman ini agar sesuai dengan maksudnya.",
+      "stem": "食[た]べないてもいいです。",
+      "options": [
+        "食[た]べないくてもいいです。",
+        "食[た]べてはいけません。",
+        "食[た]べなくでもいいです。",
+        "食[た]べなくてもいいです。"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Akhiran い pada 食[た]べない masih terbawa. Bentuk antaranya diperoleh dengan mengganti い itu dengan くて.",
+        "Bentuk ini benar untuk melarang orang makan. Dalam pengumuman ini, orang masih boleh makan.",
+        "Akhiran くで keliru. Dari 食[た]べない, bentuk antaranya adalah 食[た]べなくて dengan て.",
+        "食[た]べない berubah menjadi 食[た]べなくて, lalu ditambah もいいです. Hasilnya menyatakan bahwa peserta tidak perlu makan hidangan itu."
+      ]
+    },
+    {
+      "prompt": "Pintu stan boleh dibiarkan terbuka atau ditutup. Petugas ingin memberi tahu pengunjung bahwa pintu boleh dibiarkan terbuka. Pilih pelengkap kalimatnya. ドア berarti “pintu”.",
+      "stem": "ドアを＿＿＿。",
+      "options": [
+        "閉[し]めてはいけません",
+        "閉[し]めなくてもいいです",
+        "閉[し]めないてもいいです",
+        "閉[し]めません"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Ungkapan ini gramatikal dan melarang pengunjung menutup pintu. Dalam situasi ini, pengunjung masih boleh menutupnya.",
+        "閉[し]めなくてもいいです menyatakan bahwa pengunjung boleh melewati tindakan menutup pintu. Bentuk ini berasal dari 閉[し]めない → 閉[し]めなくて.",
+        "Bentuk ini keliru karena い pada 閉[し]めない belum diubah menjadi くて.",
+        "閉[し]めません menyatakan bahwa seseorang tidak menutup pintu. Kalimat yang dibutuhkan perlu menjelaskan bahwa menutup pintu bukan kewajiban."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '行[い]きます', to: '行[い]かない → 行[い]かなくて → 行[い]かなくてもいいです。', note: 'Ubah ke bentuk ない, ubah ない menjadi なくて, lalu tempel もいいです.' }], rows: [
-    { base: '起[お]きます', formed: '起[お]きなくてもいいです。', note: 'Bentuk ない-nya 起[お]きない.' },
-    { base: '食[た]べます', formed: '食[た]べなくてもいいです。', note: 'Bentuk ない-nya 食[た]べない.' },
-    { base: 'します', formed: 'しなくてもいいです。', note: 'Bentuk ない-nya しない.' },
-    { base: '来[き]ます', formed: '来[こ]なくてもいいです。', note: 'Bentuk ない-nya 来[こ]ない.' }
-  ], note: 'Langkah kuncinya adalah ない → なくて; tanpa perubahan ini polanya tidak terbentuk.' },
-  mistakes: [{ wrong: '行[い]かないもいいです。', right: '行[い]かなくてもいいです。', reason: 'ない harus berubah menjadi なくて sebelum もいいです. 行[い]かない → 行[い]かなくて → 行[い]かなくてもいいです.' }]
+  "formation": {
+    "steps": [
+      {
+        "from": "書[か]く",
+        "to": "書[か]かない",
+        "note": "Bentuk ない dari 書[か]く adalah 書[か]かない."
+      },
+      {
+        "from": "書[か]かない",
+        "to": "書[か]かなくて",
+        "note": "Ganti い terakhir dengan くて. Bagian 書[か]かな tetap sama."
+      },
+      {
+        "from": "書[か]かなくて",
+        "to": "書[か]かなくてもいいです",
+        "note": "Tambahkan もいいです setelah 書[か]かなくて."
+      },
+      {
+        "from": "書[か]かなくてもいいです",
+        "to": "今回[こんかい]は名前[なまえ]を書[か]かなくてもいいです。",
+        "note": "Tambahkan 今回[こんかい]は untuk situasi dan 名前[なまえ]を untuk hal yang ditulis."
+      }
+    ],
+    "rows": [
+      {
+        "base": "書[か]かない",
+        "formed": "書[か]かなくてもいいです",
+        "note": "Ubah 書[か]かない menjadi 書[か]かなくて, lalu tambahkan もいいです."
+      },
+      {
+        "base": "買[か]わない",
+        "formed": "買[か]わなくてもいいです",
+        "note": "Ubah 買[か]わない menjadi 買[か]わなくて, lalu tambahkan もいいです."
+      },
+      {
+        "base": "持[も]たない",
+        "formed": "持[も]たなくてもいいです",
+        "note": "Ubah 持[も]たない menjadi 持[も]たなくて, lalu tambahkan もいいです."
+      },
+      {
+        "base": "食[た]べない",
+        "formed": "食[た]べなくてもいいです",
+        "note": "Ubah 食[た]べない menjadi 食[た]べなくて, lalu tambahkan もいいです."
+      },
+      {
+        "base": "閉[し]めない",
+        "formed": "閉[し]めなくてもいいです",
+        "note": "Ubah 閉[し]めない menjadi 閉[し]めなくて, lalu tambahkan もいいです."
+      },
+      {
+        "base": "しない",
+        "formed": "しなくてもいいです",
+        "note": "Ubah しない menjadi しなくて, lalu tambahkan もいいです."
+      },
+      {
+        "base": "来[こ]ない",
+        "formed": "来[こ]なくてもいいです",
+        "note": "Ubah 来[こ]ない menjadi 来[こ]なくて, lalu tambahkan もいいです."
+      }
+    ],
+    "note": "Ubah ujung ない terlebih dahulu, baru tambahkan もいいです. Pada 買[か]わない, わ tetap ada pada 買[か]わなくて. Pada 来[こ]ない, bacaan こ tetap sama pada 来[こ]なくて."
+  },
+  "mistakes": [
+    {
+      "wrong": "書[か]かないてもいいです",
+      "right": "書[か]かなくてもいいです",
+      "reason": "Bentuk 書[か]かないてもいいです keliru. Ganti い terakhir pada 書[か]かない dengan くて, lalu tambahkan もいいです."
+    },
+    {
+      "wrong": "書[か]いてはいけません",
+      "right": "書[か]かなくてもいいです",
+      "reason": "書[か]いてはいけません benar secara tata bahasa untuk menyatakan larangan, misalnya pada lembar anonim. Jika nama boleh diisi atau dikosongkan, pakai 書[か]かなくてもいいです."
+    }
+  ]
 };

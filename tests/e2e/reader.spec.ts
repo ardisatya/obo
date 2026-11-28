@@ -35,10 +35,10 @@ test('library, EPUB normalization, real dictionary, settings, selection and rest
   await sentence.evaluate(el=>{const range=document.createRange();range.selectNodeContents(el);const selection=window.getSelection()!;selection.removeAllRanges();selection.addRange(range);el.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:100,clientY:200}));});
   await expect(page.getByRole('button',{name:'Jelaskan dengan AI',exact:true})).toBeVisible();
   await page.keyboard.press('Escape');
-  await page.getByRole('button',{name:'Buka panel belajar',exact:true}).click();
+  await page.getByRole('button',{name:'Buka panel penjelasan AI',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Pahami lebih dalam'})).toBeVisible();
   await page.screenshot({path:'test-results/reader-panel.png'});
-  await page.getByRole('button',{name:'Tutup panel belajar',exact:true}).first().click();
+  await page.getByRole('button',{name:'Tutup panel penjelasan AI',exact:true}).first().click();
   await page.getByRole('button',{name:'Atur tipografi'}).click();
   await page.getByRole('slider',{name:'Ukuran teks'}).fill('26');
   await page.keyboard.press('Escape');

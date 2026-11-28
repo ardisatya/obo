@@ -1,0 +1,224 @@
+const trainSchedule =
+  '港町[みなとまち]行[い]きの普通列車[ふつうれっしゃ]は、三十分[さんじゅっぷん]おきに出発[しゅっぱつ]します。';
+const alternateDayFerry =
+  'このフェリーは一日[いちにち]おきに運航[うんこう]します。';
+const dailyFerry =
+  'このフェリーは一日[いちにち]ごとに運航[うんこう]します。';
+const journeyDuration = '港町[みなとまち]まで四十五分[よんじゅうごふん]かかります。';
+
+export default {
+  lesson: {
+    id: 'G096',
+    // Localizer acuan memakai unit dan prasyarat U01. Saat integrasi, baca unitId dan prerequisite dari entri ini.
+    unitId: 'U14',
+    pattern: '〜おきに',
+    objectiveEn: 'At regular intervals',
+    strand: 'Time, Aspect & Change',
+    track: 'core', // N4 course core
+    prerequisite: 'Plain, polite, negative and past forms, て-form, adjective types and particles',
+    title: ['Kejadian yang berulang dengan interval teratur', 'Things that happen at regular intervals'],
+    formation: '数[かず] ＋ 単位[たんい] ＋ おきに',
+    explanation: [
+      'Pakai 〜おきに untuk menyebut interval teratur, misalnya antara dua keberangkatan atau antara dua lampu yang berdekatan.',
+      'Use 〜おきに to describe a regular interval, such as the time between departures or the distance between lights.',
+    ],
+    pitfalls: [
+      [
+        'Baca angka dan satuannya sebagai satu ungkapan. Pada 三十分[さんじゅっぷん]おきに, tiga puluh menit adalah selang antara satu keberangkatan dan keberangkatan berikutnya.',
+        'Read the number and its unit together. In 三十分[さんじゅっぷん]おきに, thirty minutes is the gap from one departure to the next.',
+      ],
+      [
+        'Saat membaca jadwal berdasarkan hari, cocokkan polanya dengan hari yang tertera. 一日[いちにち]おきに pada jadwal feri menunjukkan satu hari yang disela.',
+        'For a schedule given in days, match the pattern to the days shown. On the ferry schedule, 一日[いちにち]おきに leaves one day in between sailings.',
+      ],
+    ],
+    teaching: {
+      goal: [
+        'Sebutkan interval teratur dan gunakan titik awal pada jadwal untuk menghitung kejadian berikutnya.',
+        'Describe a regular interval and use a starting time on a schedule to work out when the next event happens.',
+      ],
+      situation: [
+        'Dua teman merencanakan perjalanan kereta ke kota pelabuhan. Pada jadwal contoh, mereka melihat keberangkatan pukul 09.00, 09.30, dan 10.00.',
+        'Two friends are planning a train trip to a harbor town. The sample timetable shows departures at 9:00, 9:30, and 10:00 a.m.',
+      ],
+      meaning: [
+        trainSchedule +
+          '\nKereta lokal menuju kota pelabuhan berangkat setiap 30 menit.\n\nJadwal contoh memberi jam keberangkatan. 三十分[さんじゅっぷん]おきに menyatakan selangnya. Dari pukul 09.00 ke 09.30 ada 30 menit, dan dari pukul 09.30 ke 10.00 juga ada 30 menit.',
+        trainSchedule +
+          '\nLocal trains to the harbor town depart every 30 minutes.\n\nThe sample timetable gives the departure times. 三十分[さんじゅっぷん]おきに gives the interval. It is 30 minutes from 9:00 to 9:30 and another 30 minutes from 9:30 to 10:00.',
+      ],
+      formation: {
+        steps: [
+          ['五分[ごふん]', '五分[ごふん]おきに', [
+            'Tambahkan おきに langsung sesudah angka dan satuannya.',
+            'Put おきに directly after the number and unit.',
+          ]],
+          ['五分[ごふん]おきに', '五分[ごふん]おきにベルが鳴[な]る。', [
+            'Sebutkan kejadian yang berulang. Bel berbunyi setiap lima menit.',
+            'Say what repeats. The bell rings every five minutes.',
+          ]],
+        ],
+        rows: [
+          ['五分[ごふん] → 五分[ごふん]おきに', '五分[ごふん]おきにベルが鳴[な]る。', [
+            'Bel berbunyi setiap lima menit. Selangnya diukur dalam menit.',
+            'A bell rings every five minutes. The interval is measured in minutes.',
+          ]],
+          ['三十分[さんじゅっぷん] → 三十分[さんじゅっぷん]おきに', '三十分[さんじゅっぷん]おきに電車[でんしゃ]が出発[しゅっぱつ]します。', [
+            'Kereta berangkat setiap 30 menit. Hitung dari satu keberangkatan ke keberangkatan berikutnya.',
+            'A train departs every 30 minutes. Count from one departure to the next.',
+          ]],
+          ['十[じゅう]メートル → 十[じゅう]メートルおきに', '十[じゅう]メートルおきにライトがある。', [
+            'Ada lampu setiap sepuluh meter. Ukur jarak dari satu lampu ke lampu berikutnya di jalur itu.',
+            'There is a light every ten meters. Measure the distance from one light to the next along the path.',
+          ]],
+        ],
+        note: [
+          'Sambungkan angka dan satuannya dulu, lalu tambahkan おきに. Predikat yang menyebut kejadian berulang bisa berbentuk biasa, seperti 出発[しゅっぱつ]する, atau sopan, seperti 出発[しゅっぱつ]します.',
+          'Put the number and unit together, then add おきに. The predicate describing what repeats can be plain, as in 出発[しゅっぱつ]する, or polite, as in 出発[しゅっぱつ]します.',
+        ],
+      },
+      examples: [
+        [
+          'この停留所[ていりゅうじょ]には、送迎[そうげい]バスが十五分[じゅうごふん]おきに来[き]ます。',
+          ['Seorang petugas menjelaskan jadwal bus antar-jemput.', 'An attendant explains the shuttle bus schedule.'],
+          ['Bus antar-jemput datang ke halte ini setiap 15 menit.', 'A shuttle bus comes to this stop every 15 minutes.'],
+          ['Yang berulang adalah kedatangan bus di halte ini. Jika satu bus datang pukul 08.00, bus berikutnya datang pukul 08.15.', 'A bus arrives at this stop each time. If one bus comes at 8:00 a.m., the next comes at 8:15 a.m.'],
+        ],
+        [
+          'A：このフェリーは明日[あした]も運航[うんこう]しますか。\nB：いいえ。一日[いちにち]おきに運航[うんこう]します。今日[きょう]は月曜日[げつようび]ですから、次[つぎ]は水曜日[すいようび]です。',
+          ['Hari ini Senin dan ferinya beroperasi. Seorang wisatawan bertanya kepada petugas apakah besok juga ada feri.', 'It is Monday and the ferry is running. A visitor asks an attendant whether it also runs the next day.'],
+          ['A: Apakah feri ini beroperasi besok juga?\nB: Tidak. Feri ini beroperasi selang sehari. Hari ini Senin, jadi jadwal berikutnya Rabu.', 'A: Does this ferry run tomorrow too?\nB: No. It runs every other day. Today is Monday, so the next sailing day is Wednesday.'],
+          ['Yang berulang adalah hari operasi. Di antara Senin dan Rabu, ada satu hari yang disela, yaitu Selasa.', 'The sailing days repeat. Tuesday is the one day in between Monday and Wednesday.'],
+        ],
+        [
+          '港[みなと]のそばの遊歩道[ゆうほどう]には、十[じゅう]メートルおきにライトがあります。夜[よる]も足元[あしもと]がよく見[み]えます。',
+          ['Panduan wisata menjelaskan penerangan di jalur pejalan kaki tepi pelabuhan.', 'A visitor guide describes the lighting along a harbor path.'],
+          ['Di jalur pejalan kaki dekat pelabuhan, ada lampu setiap 10 meter. Pada malam hari pun, pijakan terlihat jelas.', 'Along the path by the harbor, there is a light every 10 meters. You can see where you are stepping even at night.'],
+          ['Posisi lampu berulang sepanjang jalur. Ukur 10 meter dari satu lampu ke lampu berikutnya.', 'The lights are spaced along the path. Measure 10 meters from one light to the next.'],
+        ],
+      ],
+      usage: {
+        when: [
+          'Di jadwal siang, keberangkatan pertama pukul 13.10, lalu kereta berangkat setiap 30 menit. Kapan dua keberangkatan berikutnya? Tambahkan 30 menit untuk mendapat pukul 13.40, lalu tambahkan 30 menit lagi untuk mendapat pukul 14.10. Lama perjalanan disebut terpisah.\n\n' +
+            journeyDuration + '\nPerjalanan ke kota pelabuhan memakan waktu 45 menit.',
+          'In the afternoon timetable, the first train leaves at 1:10 p.m. and trains then depart every 30 minutes. When are the next two departures? Add 30 minutes to get 1:40 p.m., then add 30 more minutes to get 2:10 p.m. The travel time is given separately.\n\n' +
+            journeyDuration + '\nIt takes 45 minutes to get to the harbor town.',
+        ],
+        nuance: [
+          'Baca interval sesuai satuan dan jadwalnya. Untuk feri yang beroperasi 一日[いちにち]おきに mulai Senin, urutannya Senin → Rabu → Jumat. Feri tidak beroperasi pada Selasa dan Kamis. Ada satu hari yang disela di antara dua hari operasi.',
+          'Read the interval in the context of its unit and schedule. If a ferry runs 一日[いちにち]おきに starting Monday, the sequence is Monday → Wednesday → Friday. It does not run on Tuesday or Thursday. There is one day in between each pair of sailing days.',
+        ],
+      },
+      mistakes: [
+        [
+          dailyFerry,
+          alternateDayFerry,
+          [
+            'Jika feri beroperasi pada Senin, Rabu, dan Jumat, ada satu hari yang disela antara dua hari operasi. Pakai 一日[いちにち]おきに untuk menyatakan “selang sehari”.',
+            'If the ferry runs on Monday, Wednesday, and Friday, there is one day in between sailing days. Use 一日[いちにち]おきに to say “every other day.”',
+          ],
+        ],
+      ],
+      contrast: {
+        title: ['Feri selang sehari atau setiap hari?', 'Does the ferry run every other day or every day?'],
+        left: [
+          alternateDayFerry,
+          ['Feri ini beroperasi selang sehari.', 'This ferry runs every other day.'],
+          ['G096. Jika mulai Senin, jadwalnya Senin → Rabu → Jumat. Selasa dan Kamis adalah hari yang disela.', 'G096. Starting on Monday, the timetable goes Monday → Wednesday → Friday. Tuesday and Thursday are the days in between.'],
+        ],
+        right: [
+          dailyFerry,
+          ['Feri ini beroperasi setiap hari.', 'This ferry runs every day.'],
+          ['G097. Jika mulai Senin, jadwalnya Senin → Selasa → Rabu. Feri beroperasi pada masing-masing hari itu.', 'G097. Starting on Monday, the timetable goes Monday → Tuesday → Wednesday. The ferry runs on each of those days.'],
+        ],
+        takeaway: [
+          'Pada contoh hari, 一日[いちにち]おきに berarti selang sehari dan 一日[いちにち]ごとに berarti setiap hari. Pada jadwal kereta, 三十分[さんじゅっぷん]おきに dan 三十分[さんじゅっぷん]ごとに sama-sama bisa merujuk pada keberangkatan pukul 09.00, 09.30, dan 10.00.',
+          'In the day-based examples, 一日[いちにち]おきに means every other day and 一日[いちにち]ごとに means every day. In the train timetable, 三十分[さんじゅっぷん]おきに and 三十分[さんじゅっぷん]ごとに can both describe departures at 9:00, 9:30, and 10:00 a.m.',
+        ],
+      },
+      summary: [
+        ['〜おきに menunjukkan interval teratur antara kejadian atau penempatan yang berulang.', '〜おきに describes regular spacing between repeated events or positions.'],
+        ['Letakkan おきに langsung setelah angka dan satuannya, lalu sebutkan apa yang berulang.', 'Put おきに directly after the number and unit, then say what repeats.'],
+        ['Pada jadwal feri, 一日[いちにち]おきに menyisakan satu hari di antaranya. 一日[いちにち]ごとに menunjukkan jadwal setiap hari.', 'In the ferry timetable, 一日[いちにち]おきに leaves one day in between. 一日[いちにち]ごとに gives a daily schedule.'],
+      ],
+      production: {
+        prompt: ['Kereta berangkat pukul 08.05, 08.30, dan 08.55. Tulis satu kalimat dengan おきに untuk menyatakan interval keberangkatannya.', 'Trains leave at 8:05, 8:30, and 8:55 a.m. Write one sentence with おきに to give the departure interval.'],
+        sample: '電車[でんしゃ]は二十五分[にじゅうごふん]おきに出発[しゅっぱつ]します。',
+        translation: ['Kereta berangkat setiap 25 menit.', 'Trains depart every 25 minutes.'],
+        note: ['Hitung jarak dari keberangkatan pertama ke kedua dan dari kedua ke ketiga. Cocokkan kedua hasilnya dengan angka sebelum おきに.', 'Calculate the gap from the first departure to the second, then from the second to the third. Check that both gaps match the number before おきに.'],
+      },
+    },
+    questions: [
+      {
+        number: 1, skill: 'form', correctOptionId: 'd',
+        prompt: ['Ada rambu setiap 20 meter di jalur ini. Pilih bentuk yang menyambungkan angka dan satuan yang tepat ke おきに.', 'There is a sign every 20 meters along this path. Choose the form that joins the correct number and unit to おきに.'],
+        stem: 'この道[みち]には、＿＿標識[ひょうしき]があります。',
+        choices: [
+          ['二十分[にじゅっぷん]おきに', ['Bentuk ini menyatakan setiap 20 menit. Soal memakai meter untuk mengukur jarak antar-rambu.', 'This means every 20 minutes. The prompt uses meters to measure the distance between signs.']],
+          ['二十[にじゅう]メートルのおきに', ['Angka dan satuannya sudah tepat. Sambungkan おきに langsung ke 二十[にじゅう]メートル dengan melepas の.', 'The number and unit are correct. Drop の and put おきに directly after 二十[にじゅう]メートル.']],
+          ['二十[にじゅう]おきにメートル', ['メートル perlu langsung mengikuti 二十[にじゅう] agar ukuran jaraknya lengkap sebelum おきに.', 'メートル needs to follow 二十[にじゅう] directly so the distance expression is complete before おきに.']],
+          ['二十[にじゅう]メートルおきに', ['二十[にじゅう]メートル menyatakan jarak 20 meter dan langsung diikuti おきに. Ini cocok dengan jarak antar-rambu.', '二十[にじゅう]メートル gives the distance of 20 meters and is followed directly by おきに. It matches the spacing between signs.']],
+        ],
+      },
+      {
+        number: 2, skill: 'meaning', correctOptionId: 'c',
+        prompt: ['Bus pertama berangkat pukul 10.45. Baca interval pada jadwal, lalu pilih jam keberangkatan tepat setelah bus pertama.', 'The first bus leaves at 10:45 a.m. Read the interval on the schedule, then choose the departure immediately after the first bus.'],
+        stem: 'バスは二十分[にじゅっぷん]おきに出発[しゅっぱつ]します。',
+        choices: [
+          ['10:55', ['Pukul 10.55 berjarak 10 menit dari 10.45. 二十分[にじゅっぷん] pada jadwal berarti 20 menit.', '10:55 is 10 minutes after 10:45. 二十分[にじゅっぷん] on the schedule means 20 minutes.']],
+          ['11:00', ['Pukul 11.00 berjarak 15 menit dari 10.45. Tambahkan lima menit lagi agar selangnya 20 menit.', '11:00 is 15 minutes after 10:45. Add five more minutes to get a 20-minute gap.']],
+          ['11:05', ['Pukul 10.45 ditambah 20 menit menjadi 11.05. Itu keberangkatan berikutnya.', 'Adding 20 minutes to 10:45 gives 11:05. That is the next departure.']],
+          ['11:25', ['Pukul 11.25 berjarak 40 menit dari 10.45, yaitu dua interval. Soal meminta satu interval setelah 10.45.', '11:25 is 40 minutes after 10:45, which is two intervals. The prompt asks for one interval after 10:45.']],
+        ],
+      },
+      {
+        number: 3, skill: 'application', correctOptionId: 'a',
+        prompt: ['Empat hari operasi feri berikutnya adalah Senin, Rabu, Jumat, dan Minggu. Pada hari-hari di antaranya feri tidak beroperasi. Pilih pola yang cocok dengan jadwal itu.', 'The next four sailing days are Monday, Wednesday, Friday, and Sunday. The ferry does not run on the days in between. Choose the pattern that fits the schedule.'],
+        stem: 'このフェリーは＿＿運航[うんこう]します。',
+        choices: [
+          ['一日[いちにち]おきに', ['Pola ini menyisakan satu hari. Feri beroperasi Senin dan Rabu, dengan Selasa sebagai hari yang disela.', 'This leaves one day in between. The ferry runs on Monday and Wednesday, with Tuesday in between.']],
+          ['一日[いちにち]ごとに', ['Pola ini memberi jadwal setiap hari, termasuk Selasa. Soal menyebut feri tidak beroperasi pada Selasa.', 'This gives a daily schedule, including Tuesday. The prompt says the ferry does not run on Tuesday.']],
+          ['一週間[いっしゅうかん]ごとに', ['Pola ini memberi jadwal mingguan. Jika dimulai Senin, jadwal berikutnya Senin depan. Pada soal, setelah Senin jadwalnya Rabu.', 'This gives a weekly schedule. If it starts Monday, the next sailing day is the following Monday. In the prompt, Wednesday comes after Monday.']],
+          ['二日[ふつか]おきに', ['Pola ini menyisakan dua hari. Jika dimulai Senin, hari berikutnya Kamis. Soal menunjukkan Rabu sebagai hari berikutnya.', 'This leaves two days in between. If it starts Monday, the next sailing day is Thursday. The prompt gives Wednesday as the next day.']],
+        ],
+      },
+      {
+        number: 4, skill: 'correction', correctOptionId: 'b',
+        prompt: ['Jadwal mencantumkan keberangkatan pukul 14.00, 14.40, dan 15.20. Perbaiki keterangan interval dalam kurung.', 'The timetable lists departures at 2:00, 2:40, and 3:20 p.m. Correct the interval in parentheses.'],
+        stem: '電車[でんしゃ]は（二十分[にじゅっぷん]おきに）出発[しゅっぱつ]します。',
+        choices: [
+          ['二十分[にじゅっぷん]おきに', ['Jika intervalnya 20 menit, setelah pukul 14.00 jadwal berikutnya 14.20. Pada jadwal, keberangkatan berikutnya pukul 14.40.', 'With a 20-minute interval, the departure after 2:00 p.m. would be at 2:20 p.m. The timetable gives 2:40 p.m.']],
+          ['四十分[よんじゅっぷん]おきに', ['Pukul 14.00 ke 14.40 berjarak 40 menit. Pukul 14.40 ke 15.20 juga berjarak 40 menit. Jadi kereta berangkat setiap 40 menit.', 'It is 40 minutes from 2:00 to 2:40 p.m. and another 40 minutes from 2:40 to 3:20 p.m. The trains depart every 40 minutes.']],
+          ['一時間[いちじかん]おきに', ['Satu jam setelah pukul 14.00 adalah pukul 15.00. Keberangkatan kedua pada jadwal adalah pukul 14.40.', 'One hour after 2:00 p.m. is 3:00 p.m. The timetable gives 2:40 p.m. as the second departure.']],
+          ['八十分[はちじゅっぷん]おきに', ['Delapan puluh menit adalah jarak dari pukul 14.00 ke 15.20. Ada keberangkatan pukul 14.40 di antaranya, sehingga rentang itu mencakup dua interval.', 'Eighty minutes is the gap from 2:00 to 3:20 p.m. There is a departure at 2:40 p.m. in between, so that span covers two intervals.']],
+        ],
+      },
+    ],
+  },
+  timeAspect: {
+    heading: ['Selang antar-keberangkatan kereta lokal', 'Time between local train departures'],
+    focus: 1,
+    phases: [
+      [
+        '午前[ごぜん]九時[くじ]に出発[しゅっぱつ]する。',
+        ['Berangkat pukul 09.00', 'Departs at 9:00 a.m.'],
+        ['Keberangkatan pukul 09.00 menjadi titik awal pada bagian jadwal ini.', 'The 9:00 a.m. departure is the starting point for this part of the timetable.'],
+      ],
+      [
+        '午前[ごぜん]九時半[くじはん]にまた出発[しゅっぱつ]する。',
+        ['Berangkat lagi pukul 09.30', 'Departs again at 9:30 a.m.'],
+        ['Kereta berikutnya berangkat 30 menit setelah kereta pukul 09.00.', 'The next train leaves 30 minutes after the 9:00 a.m. train.'],
+      ],
+      [
+        '午前[ごぜん]十時[じゅうじ]にまた出発[しゅっぱつ]する。',
+        ['Berangkat lagi pukul 10.00', 'Departs again at 10:00 a.m.'],
+        ['Dari pukul 09.30 ke 10.00, intervalnya juga 30 menit.', 'From 9:30 to 10:00 a.m., the interval is another 30 minutes.'],
+      ],
+    ],
+    comparisonFocus: 0,
+    comparison: [
+      [['G096 · Selang sehari', 'G096 · Every other day']],
+      [['G097 · Setiap hari', 'G097 · Every day']],
+    ],
+  },
+};

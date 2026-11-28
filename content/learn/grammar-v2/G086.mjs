@@ -1,118 +1,585 @@
 export default {
-  id: 'G086',
-  title: 'Menyatakan larangan dengan Vてはいけません',
-  heading: '“Dilarang...” — larangan keras yang harus ditaati.',
-  definition: 'Bahasa Indonesia memakai “dilarang” atau “tidak boleh” untuk larangan. Bahasa Jepang memakai bentuk te dari kata kerja ditambah はいけません: ここでタバコを吸[す]ってはいけません — “Dilarang merokok di sini.” Ini larangan keras, berbeda dari permintaan sopan “tolong jangan” (ないでください, G083).',
-  meaningPage: {
-    layout: 'verb-forms',
-    parts: [
-      { form: '吸[す]って', label: 'BENTUK TE', note: '吸[す]います → 吸[す]って (U12)' },
-      { form: 'は', label: 'PENANDA KONTRAST', note: 'は menegaskan “hal ini tidak boleh”' },
-      { form: 'いけません', label: 'TIDAK BOLEH', note: 'いけない = tidak baik / tidak boleh' }
-    ],
-    caption: '吸[す]ってはいけません — “Dilarang merokok.” Larangan resmi yang tidak bisa ditawar.',
-    example: { ja: '図書館[としょかん]では、大[おお]きい声[こえ]で話[はな]してはいけません。', translation: 'Di perpustakaan, dilarang berbicara dengan suara keras.' }
-  },
-  verbPages: {
-    formation: {
-      heading: 'Bentuk te, tempel はいけません.', pattern: 'V te-form ＋ はいけません',
-      groups: [
-        { group: 'V1 (godan)', verb: '吸[す]います', stem: '吸[す]って', result: '吸[す]ってはいけません' },
-        { group: 'V2 (ichidan)', verb: '食[た]べます', stem: '食[た]べて', result: '食[た]べてはいけません' },
-        { group: 'V3 (tidak beraturan)', verb: 'します / 来[き]ます', stem: 'して / 来[き]て', result: 'してはいけません / 来[き]てはいけません' }
-      ],
-      variants: [
-        { use: 'Dengan tempat', ja: 'ここで写真[しゃしん]を撮[と]ってはいけません。', translation: 'Dilarang mengambil foto di sini.' },
-        { use: 'Dengan waktu', ja: '夜[よる]、大[おお]きい声[こえ]で話[はな]してはいけません。', translation: 'Di malam hari, dilarang berbicara dengan suara keras.' },
-        { use: 'Permintaan sopan — bukan di sini', ja: 'ここで写真[しゃしん]を撮[と]らないでください。', translation: 'Tolong jangan mengambil foto di sini. (G083 — permintaan, bukan larangan)' }
-      ],
-      note: 'Yang tidak boleh dilakukan: jangan memakai はいけません untuk meminta dengan sopan kepada teman. Kepada teman, pakai ないでください (G083). はいけません adalah suara aturan — papan pengumuman, guru, atau peraturan resmi.'
-    },
-    examples: {
-      heading: 'Tiga situasi larangan.',
-      sentence: { label: '1 · Kalimat tunggal — di perpustakaan', ja: '図書館[としょかん]では、大[おお]きい声[こえ]で話[はな]してはいけません。', translation: 'Di perpustakaan, dilarang berbicara dengan suara keras.' },
-      dialogue: {
-        label: '2 · Dialog — di museum',
-        turns: [
-          { ja: 'A：ここで写真[しゃしん]を撮[と]ってもいいですか。', translation: 'Bolehkah saya mengambil foto di sini?' },
-          { ja: 'B：すみません、撮[と]ってはいけません。', translation: 'Maaf, dilarang mengambil foto.' }
-        ],
-        note: 'B menolak izin dengan larangan. Perhatikan pasangannya: pertanyaan izin (G085) dijawab dengan larangan (G086) — bukan dengan ないでください.'
+  "id": "G086",
+  "title": "Vてはいけません · Menyatakan larangan",
+  "heading": "Tidak boleh mengambil foto di ruangan ini",
+  "definition": "Kamu sampai di pintu ruang pamer dan membaca papan peraturan sebelum masuk. Aturan yang kamu baca menyebut pemotretan. 規則[きそく] berarti “peraturan”.",
+  "meaningPage": {
+    "layout": "verb-forms",
+    "parts": [
+      {
+        "form": "この部屋[へや]で",
+        "label": "Tempat · di ruangan ini"
       },
-      reading: { label: '3 · Bacaan singkat — peraturan sekolah', ja: '学校[がっこう]では、タバコを吸[す]ってはいけません。教室[きょうしつ]で食[た]べ物[もの]を食[た]べてはいけません。携帯電話[けいたいでんわ]を使[つか]ってもいいです。', translation: 'Di sekolah, dilarang merokok. Dilarang makan makanan di kelas. Boleh memakai ponsel.' }
-    },
-    usage: {
-      heading: 'Cara memilih dalam 4 langkah.',
-      steps: [
-        'Apakah ini aturan yang harus ditaati semua orang? Kalau hanya permintaan antar orang → ないでください (G083).',
-        'Ambil bentuk te dari kata kerjanya (U12).',
-        'Tempel はいけません di belakang bentuk te.',
-        'Periksa: kalimatmu melarang, bukan memberi izin atau menyatakan kewajiban.'
-      ],
-      borderlineTitle: 'Kasus batas: larangan vs permintaan jangan',
-      borderline: 'てはいけません adalah larangan keras dari aturan — papan pengumuman, peraturan sekolah, atau guru yang menegakkan aturan. ないでください adalah permintaan sopan antar orang. “Tolong jangan berisik ya” kepada teman memakai ないでください; “Dilarang berisik” di papan perpustakaan memakai てはいけません. Memakai はいけません kepada teman terdengar seperti kamu menghakimi atau menegakkan aturan.'
-    },
-    comparison: {
-      heading: 'てはいけません vs なければなりません — dilarang vs wajib.', leftLabel: '〜てはいけません', rightLabel: '〜なければなりません',
-      rows: [
-        { aspect: 'Makna', left: 'Dilarang melakukan — tidak boleh', right: 'Wajib melakukan — harus' },
-        { aspect: 'Arah aturan', left: 'Tindakan itu dilarang', right: 'Tindakan itu diwajibkan' },
-        { aspect: 'Contoh', left: 'ここで吸[す]ってはいけません。 dilarang merokok di sini', right: '宿題[しゅくだい]をしなければなりません。 harus mengerjakan PR' }
-      ],
-      note: 'Keduanya aturan, tetapi berlawanan arah. てはいけません menutup pintu: jangan lakukan. なければなりません membuka kewajiban: harus lakukan. Keduanya memakai bentuk dasar yang berbeda — bentuk te vs bentuk ない.',
-      mistakesHeading: 'Kesalahan yang paling sering muncul',
-      mistakes: [
-        { wrong: '吸[す]わないでいけません。', right: '吸[す]ってはいけません。', reason: 'はいけません menempel ke bentuk te, bukan ke bentuk ない. 吸[す]います → 吸[す]って → 吸[す]ってはいけません.' },
-        { wrong: '吸[す]ってはいけません（saat meminta teman dengan sopan agar tidak merokok）。', right: 'タバコを吸[す]わないでください。', reason: 'Kepada teman, permintaan sopan memakai ないでください (G083). はいけません adalah larangan resmi.' },
-        { wrong: 'ここで食[た]べてもいいです（saat maksudmu “dilarang makan di sini”）。', right: 'ここで食[た]べてはいけません。', reason: 'てもいいです berarti “boleh” — kebalikan dari larangan. Larangan memakai てはいけません.' }
-      ]
-    },
-    practice: { heading: 'Cek pemahamanmu.', intro: 'Empat soal pilihan mengikuti kode template: L1 pilih konteks, L2 makna/nuansa, L3 koreksi, L5 gaya JLPT — tanpa petunjuk pola. Soal L4 (produksi terikat) ada di bagian Ringkasan.' },
-    summary: {
-      heading: 'Yang perlu diingat.',
-      points: [
-        '〜てはいけません = “dilarang”: bentuk te ＋ はいけません, untuk larangan keras dari aturan.',
-        'Permintaan sopan “tolong jangan” memakai mesin lain: 〜ないでください (G083).',
-        'Kebalikannya — “harus” — adalah 〜なければなりません (G088), bukan てはいけません.'
-      ],
-      production: { heading: 'Produksi terikat (L4)', prompt: 'Tulis dua larangan di sekolah: dilarang merokok dan dilarang makan di kelas.' }
+      {
+        "form": "写真[しゃしん]を",
+        "label": "Objek kata kerja · foto"
+      },
+      {
+        "form": "撮[と]ってはいけません",
+        "label": "Larangan · tidak boleh mengambil"
+      }
+    ],
+    "caption": "Tempat · Objek · Larangan",
+    "example": {
+      "ja": "この部屋[へや]で写真[しゃしん]を撮[と]ってはいけません。",
+      "translation": "Tidak boleh mengambil foto di ruangan ini."
     }
   },
-  indonesianContrast: 'Bahasa Indonesia memakai “dilarang” atau “tidak boleh” untuk larangan. Bahasa Jepang menempelkan はいけません pada bentuk te kata kerja: “dilarang merokok” menjadi 吸[す]ってはいけません. Perhatikan juga: bahasa Indonesia tidak selalu membedakan “tolong jangan” dan “dilarang”, sedangkan bahasa Jepang membedakannya dengan tegas — ないでください untuk permintaan, てはいけません untuk larangan (G083).',
-  meaning: 'てはいけません menyatakan larangan keras: suatu tindakan tidak boleh dilakukan karena aturan. Kata kerjanya diubah dulu ke bentuk te: 吸[す]います menjadi 吸[す]って, lalu ditambah はいけません. Kalimat seperti ini biasa muncul di papan pengumuman, peraturan sekolah, dan jawaban penolakan izin.\n\nJangan memakai pola ini untuk meminta dengan sopan kepada teman. Kalau temanmu merokok di dekatmu dan kamu ingin memintanya berhenti dengan sopan, pakai ないでください (G083). Memakai はいけません kepada teman terdengar seperti kamu menegakkan aturan atas namanya — nadanya terlalu keras untuk percakapan antar teman.\n\nPola ini juga pasangan berlawanan dari kewajiban なければなりません (G088). てはいけません menutup tindakan, なければなりません menuntut tindakan. Keduanya aturan, tetapi arahnya berlawanan.',
-  visual: { kind: 'formation', caption: 'Ubah ke bentuk te dulu, baru tempel はいけません.', items: [
-    { label: 'Bentuk sopan awal', form: '吸[す]います', description: 'Merokok sebagai kegiatan.' },
-    { label: 'Bentuk te', form: '吸[す]って', description: 'Bentuk penghubung dari U12.' },
-    { label: 'Larangan keras', form: '吸[す]ってはいけません', description: 'Dilarang merokok.' }
-  ] },
-  decisions: { steps: [
-    'Tentukan apakah ini aturan yang melarang suatu tindakan.',
-    'Pastikan larangan ini berlaku umum, bukan sekadar permintaan pribadi.',
-    'Ambil bentuk te dari kata kerjanya.',
-    'Tempel はいけません dan periksa bahwa kalimatmu melarang, bukan meminta.'
-  ], borderline: { situation: 'Di museum ada papan “dilarang mengambil foto”. Temanmu hendak memotret dan kamu ingin mengingatkannya.', choice: 'ここで写真[しゃしん]を撮[と]ってはいけません。', reason: 'Ini aturan museum, bukan permintaan pribadimu. Karena larangannya berasal dari aturan resmi, てはいけません tepat. Kalau ini hanya keinginanmu sendiri, pakai ないでください (G083).' } },
-  comparison: { title: 'Larangan keras atau permintaan jangan', leftLabel: '撮[と]ってはいけません。', rightLabel: '撮[と]らないでください。', rows: [
-    { aspect: 'Isi utama', left: 'Dilarang mengambil foto.', right: 'Tolong jangan mengambil foto.' },
-    { aspect: 'Bentuk yang ditempel', left: 'Bentuk te ＋ はいけません.', right: 'Bentuk ない ＋ でください.' },
-    { aspect: 'Siapa yang bicara', left: 'Aturan atau pengumuman resmi.', right: 'Seseorang meminta kepada orang lain.' }
-  ] },
-  examples: [
-    { kind: 'sentence', context: 'Di perpustakaan, ada papan peraturan tentang suara.', ja: '図書館[としょかん]では、大[おお]きい声[こえ]で話[はな]してはいけません。', translation: 'Di perpustakaan, dilarang berbicara dengan suara keras.', note: '話[はな]してはいけません menyatakan larangan dari peraturan perpustakaan.' },
-    { kind: 'dialogue', context: 'Di museum, seorang pengunjung bertanya apakah boleh memotret.', ja: 'A：ここで写真[しゃしん]を撮[と]ってもいいですか。\nB：すみません、撮[と]ってはいけません。', translation: 'A: Bolehkah saya mengambil foto di sini?\nB: Maaf, dilarang mengambil foto.', note: 'Pertanyaan izin (G085) dijawab dengan larangan (G086).' },
-    { kind: 'reading', context: 'Kamu membaca peraturan sekolah yang ditempel di dinding.', ja: '学校[がっこう]では、タバコを吸[す]ってはいけません。教室[きょうしつ]で食[た]べ物[もの]を食[た]べてはいけません。携帯電話[けいたいでんわ]を使[つか]ってもいいです。', translation: 'Di sekolah, dilarang merokok. Dilarang makan makanan di kelas. Boleh memakai ponsel.', note: 'Dua larangan (てはいけません) dan satu izin (てもいいです, G084) dalam satu peraturan.' }
+  "verbPages": {
+    "formation": {
+      "heading": "Tambahkan はいけません setelah bentuk て",
+      "pattern": "V bentuk て + は + いけません",
+      "groups": [
+        {
+          "group": "Grup 1",
+          "verb": "撮[と]る",
+          "stem": "撮[と]って",
+          "result": "撮[と]ってはいけません"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "使[つか]う",
+          "stem": "使[つか]って",
+          "result": "使[つか]ってはいけません"
+        },
+        {
+          "group": "Grup 1",
+          "verb": "飲[の]む",
+          "stem": "飲[の]んで",
+          "result": "飲[の]んではいけません"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "開[あ]ける",
+          "stem": "開[あ]けて",
+          "result": "開[あ]けてはいけません"
+        },
+        {
+          "group": "Grup 2",
+          "verb": "食[た]べる",
+          "stem": "食[た]べて",
+          "result": "食[た]べてはいけません"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "する",
+          "stem": "して",
+          "result": "してはいけません"
+        },
+        {
+          "group": "Grup 3",
+          "verb": "来[く]る",
+          "stem": "来[き]て",
+          "result": "来[き]てはいけません"
+        }
+      ],
+      "variants": [
+        {
+          "use": "Larangan menelepon di ruang baca",
+          "ja": "この部屋[へや]で電話[でんわ]をしてはいけません。",
+          "translation": "Tidak boleh menelepon di ruangan ini."
+        },
+        {
+          "use": "Larangan minum di dekat komputer",
+          "ja": "パソコンの近[ちか]くで水[みず]を飲[の]んではいけません。",
+          "translation": "Tidak boleh minum air di dekat komputer."
+        }
+      ],
+      "note": "飲[の]んではいけません terbentuk dari 飲[の]んで + は + いけません. Bunyi で sudah menjadi bagian dari bentuk て kata kerja 飲[の]む, jadi pertahankan で. Untuk konjugasi verba lain, tinjau kembali pelajaran bentuk て."
+    },
+    "examples": {
+      "heading": "Kenali tindakan yang dilarang",
+      "sentence": {
+        "label": "Aturan di koridor",
+        "ja": "廊下[ろうか]を走[はし]ってはいけません。",
+        "translation": "Tidak boleh berlari di koridor."
+      },
+      "dialogue": {
+        "label": "Petugas menjelaskan aturan ponsel",
+        "turns": [
+          {
+            "ja": "A: ここで携帯電話[けいたいでんわ]を使[つか]ってもいいですか？",
+            "translation": "Boleh saya menggunakan ponsel di sini?"
+          },
+          {
+            "ja": "B: いいえ。この部屋[へや]で携帯電話[けいたいでんわ]を使[つか]ってはいけません。",
+            "translation": "Tidak. Anda tidak boleh menggunakan ponsel di sini."
+          }
+        ],
+        "note": "B menolak permintaan A dengan menyampaikan aturan. 携帯電話[けいたいでんわ]を使[つか]ってはいけません menyebut larangan penggunaan ponsel, dan この部屋[へや]で menunjukkan bahwa aturan itu berlaku di ruang pamer tersebut."
+      },
+      "reading": {
+        "label": "Pengumuman di ruang koleksi",
+        "ja": "ここは資料室[しりょうしつ]です。\nこの部屋[へや]で飲[の]み物[もの]を飲[の]んではいけません。",
+        "translation": "Ini ruang koleksi. Tidak boleh minum di ruangan ini."
+      }
+    },
+    "usage": {
+      "heading": "Tentukan aturan dan cakupannya",
+      "steps": [
+        "Pola ini cocok saat kamu menyebut apa yang tidak diperbolehkan, seperti pada papan peraturan atau penjelasan petugas.",
+        "Pilih kata kerja yang tepat. Sertakan objeknya jika perlu, misalnya ponsel ketika aturannya membatasi penggunaan ponsel.",
+        "Gunakan situasi untuk mengenali orang yang dituju. Sebutkan tempat atau waktu bila batasnya perlu dinyatakan.",
+        "Gunakan bentuk て yang utuh sebelum はいけません, termasuk jika bentuk itu berakhir dengan で."
+      ],
+      "borderlineTitle": "Jika ruangannya sudah jelas",
+      "borderline": "Di dalam ruang pamer, pemandu menunjuk papan aturan. Rombongan sudah tahu bahwa pemandu sedang menjelaskan aturan untuk ruangan itu.\n\n写真[しゃしん]を撮[と]ってはいけません。 — Tidak boleh mengambil foto.\n\nDalam situasi ini, ruangan yang dimaksud sudah jelas dari percakapan. Jika rombongan sedang membahas beberapa ruangan, sebutkan tempatnya dengan この部屋[へや]で写真[しゃしん]を撮[と]ってはいけません。 Untuk mengetahui aturan ruang lain, cari informasi tentang ruang tersebut."
+    },
+    "comparison": {
+      "heading": "Menyatakan larangan dan meminta orang menahan diri",
+      "leftLabel": "Vてはいけません",
+      "rightLabel": "Vないでください",
+      "rows": [
+        {
+          "aspect": "Cara menyampaikan aturan",
+          "left": "Menyatakan bahwa penggunaan ponsel tidak diperbolehkan.",
+          "right": "Meminta pengunjung untuk tidak menggunakan ponsel."
+        },
+        {
+          "aspect": "Bentuk kata kerja",
+          "left": "使[つか]って + はいけません",
+          "right": "使[つか]わない + でください"
+        },
+        {
+          "aspect": "Contoh",
+          "left": "ここで携帯電話[けいたいでんわ]を使[つか]ってはいけません。",
+          "right": "ここで携帯電話[けいたいでんわ]を使[つか]わないでください。"
+        },
+        {
+          "aspect": "Terjemahan",
+          "left": "Anda tidak boleh menggunakan ponsel di sini.",
+          "right": "Tolong jangan gunakan ponsel di sini."
+        }
+      ],
+      "note": "Kedua ucapan bisa dipakai oleh petugas di ruangan yang sama. Yang pertama menyebut status tindakan menurut aturan. Yang kedua menyampaikan aturan itu sebagai permintaan kepada pengunjung.",
+      "mistakesHeading": "Periksa kata kerja sebelum はいけません",
+      "mistakes": [
+        {
+          "wrong": "撮[と]るはいけません",
+          "right": "撮[と]ってはいけません",
+          "reason": "撮[と]る masih berbentuk kamus. Kata kerja grup 1 ini berubah menjadi 撮[と]って dalam bentuk て. Pakai bentuk itu sebelum はいけません."
+        },
+        {
+          "wrong": "飲[の]んてはいけません",
+          "right": "飲[の]んではいけません",
+          "reason": "Akhiran む pada 飲[の]む menjadi んで dalam bentuk て. Pertahankan で pada 飲[の]んで saat menambahkan はいけません."
+        }
+      ]
+    },
+    "practice": {
+      "heading": "Cek pemahamanmu",
+      "intro": "Baca situasi dan kalimatnya. Periksa tindakan yang dilarang dan batas aturan yang disebutkan."
+    },
+    "summary": {
+      "heading": "Yang perlu kamu ingat",
+      "points": [
+        "Gunakan Vてはいけません untuk menyatakan bahwa suatu tindakan tidak diperbolehkan.",
+        "Tambahkan はいけません pada bentuk て yang utuh, termasuk bentuk berakhiran で. Dalam pola ini, は dibaca わ.",
+        "Tentukan cakupan larangan dari tempat, waktu, orang yang dituju, atau situasi yang sedang dibicarakan.\n\nPada sebuah pintu, petugas memasang tanda larangan masuk. 入[はい]る berarti “masuk”.\nここに入[はい]ってはいけません。 — Tidak boleh masuk ke sini."
+      ],
+      "production": {
+        "heading": "Latihan mandiri · tidak dinilai otomatis.",
+        "prompt": "Tulis dua kalimat aturan untuk pengunjung. Pertama, nyatakan bahwa pengunjung tidak boleh makan di ruangan ini. Kedua, nyatakan bahwa pengunjung tidak boleh menelepon di area yang ditunjuk."
+      }
+    },
+    "tutor": {
+      "meaning": {
+        "explanation": "この部屋[へや]で menyebut tempat aturan itu berlaku. 写真[しゃしん]を menunjukkan objeknya. Bagian 撮[と]ってはいけません menyatakan bahwa tindakan mengambil foto dilarang.",
+        "conclusion": "Papan itu ditujukan kepada pengunjung ruang pamer. Jika kamu masuk, aturan itu berlaku juga untukmu.",
+        "note": {
+          "heading": "Baca cakupan tempatnya",
+          "body": "この berarti “ini” sebelum kata benda, 部屋[へや] “ruangan”, 写真[しゃしん] “foto”, dan 撮[と]る “memotret” dalam konteks ini.\n\nUntuk mengetahui aturan memotret di ruang pamer lain, cari keterangan untuk ruangan itu."
+        }
+      },
+      "formation": {
+        "intro": "Mulailah dari bentuk て kata kerja. Pertahankan bentuk itu secara utuh dan tambahkan はいけません. Dalam pola larangan ini, は tetap ditulis は dan dibaca わ. Pahami はいけません sebagai bagian dari pola yang menyatakan larangan.\n\n使[つか]う berarti “menggunakan”, 飲[の]む “minum”, 開[あ]ける “membuka”, 食[た]べる “makan”, する “melakukan”, dan 来[く]る “datang”.\n\n電話[でんわ]をする berarti “menelepon”, パソコンの近[ちか]くで “di dekat komputer”, dan 水[みず] “air”.",
+        "worked": [
+          {
+            "form": "撮[と]る",
+            "label": "Bentuk kamus"
+          },
+          {
+            "form": "撮[と]って",
+            "label": "Bentuk て"
+          },
+          {
+            "form": "撮[と]ってはいけません",
+            "label": "Bentuk larangan"
+          },
+          {
+            "form": "この部屋[へや]で写真[しゃしん]を撮[と]ってはいけません。",
+            "label": "Kalimat lengkap dengan tempat dan objek"
+          }
+        ],
+        "translation": "Tidak boleh mengambil foto di ruangan ini.",
+        "rowsHeading": "Kelompok · Bentuk kamus · Bentuk て · Bentuk larangan",
+        "rows": [
+          {
+            "verb": "撮[と]る",
+            "stem": "撮[と]って",
+            "result": "撮[と]ってはいけません"
+          },
+          {
+            "verb": "使[つか]う",
+            "stem": "使[つか]って",
+            "result": "使[つか]ってはいけません"
+          },
+          {
+            "verb": "飲[の]む",
+            "stem": "飲[の]んで",
+            "result": "飲[の]んではいけません"
+          },
+          {
+            "verb": "開[あ]ける",
+            "stem": "開[あ]けて",
+            "result": "開[あ]けてはいけません"
+          },
+          {
+            "verb": "食[た]べる",
+            "stem": "食[た]べて",
+            "result": "食[た]べてはいけません"
+          },
+          {
+            "verb": "する",
+            "stem": "して",
+            "result": "してはいけません"
+          },
+          {
+            "verb": "来[く]る",
+            "stem": "来[き]て",
+            "result": "来[き]てはいけません"
+          }
+        ],
+        "variantsHeading": "Larangan dalam situasi sehari-hari",
+        "noteHeading": "Pertahankan akhiran bentuk て"
+      },
+      "examples": {
+        "intro": "Perhatikan tindakan yang dilarang dan keterangan yang membatasi aturannya.",
+        "sentenceNote": "Larangan ini berlaku bagi orang yang melewati koridor. Pada 廊下[ろうか]を, を menandai jalur yang dilalui saat berlari.",
+        "readingNote": "Kalimat pertama mengenalkan ruangan. Kalimat kedua menyebut bahwa pengunjung dilarang minum dan membatasi aturannya dengan この部屋[へや]で.",
+        "sentenceContext": "Di koridor gedung, pengunjung melihat papan yang memuat aturan untuk orang yang lewat. 廊下[ろうか] berarti “koridor” dan 走[はし]る “berlari”.",
+        "dialogueContext": "Pengunjung A ingin memakai ponsel di ruang pamer. Ia meminta izin kepada petugas B. ここ berarti “di sini”, 携帯電話[けいたいでんわ] “ponsel”, dan いいえ “tidak” sebagai jawaban.",
+        "readingContext": "Pengelola menempel pengumuman di ruang koleksi. 資料室[しりょうしつ] berarti “ruang koleksi” di sini, dan 飲[の]み物[もの] berarti “minuman”."
+      },
+      "usage": {
+        "intro": "Gunakan pola ini untuk menyebut tindakan yang dilarang menurut aturan yang berlaku. Jika kamu memakai pola ini untuk menegur seseorang secara langsung, kesannya bisa tegas. Pertimbangkan peranmu dan situasinya, seperti saat petugas menegakkan aturan di ruang pamer.",
+        "titles": [
+          "Apakah kamu sedang menyampaikan aturan?",
+          "Tindakan apa yang dilarang?",
+          "Untuk siapa, di mana, atau kapan aturan berlaku?",
+          "Sudah tepatkah bentuk kata kerjanya?"
+        ],
+        "examplesHeading": "Aturan di tempat atau waktu tertentu",
+        "examples": [
+          {
+            "label": "Aturan tertulis pada pintu — Pengelola menempel peraturan pada sebuah pintu yang perlu tetap tertutup. ドア berarti “pintu”.",
+            "ja": "このドアを開[あ]けてはいけません。",
+            "translation": "Tidak boleh membuka pintu ini."
+          },
+          {
+            "label": "Aturan selama penjelasan — Pemandu menjelaskan aturan kepada peserta sebelum pengarahan dimulai. 説明中[せつめいちゅう]は berarti “selama penjelasan berlangsung”.",
+            "ja": "説明中[せつめいちゅう]は、電話[でんわ]をしてはいけません。",
+            "translation": "Tidak boleh menelepon selama penjelasan berlangsung."
+          }
+        ]
+      },
+      "comparison": {
+        "intro": "Seorang petugas mengingatkan pengunjung tentang penggunaan ponsel di ruang pamer. Ia bisa menyampaikan aturan yang berlaku atau meminta pengunjung untuk tidak menggunakan ponselnya.",
+        "closing": "Dalam percakapan, situasi dan cara petugas mengucapkannya ikut menentukan kesan yang diterima pengunjung."
+      },
+      "practice": {
+        "headings": [
+          {
+            "questionId": "G086-Q4",
+            "heading": "Aturan di ruang koleksi"
+          },
+          {
+            "questionId": "G086-Q5",
+            "heading": "Arahan sebelum kegiatan"
+          },
+          {
+            "questionId": "G086-Q6",
+            "heading": "Menyunting peraturan"
+          },
+          {
+            "questionId": "G086-Q7",
+            "heading": "Di dekat pajangan"
+          }
+        ]
+      },
+      "summary": {
+        "given": [
+          {
+            "ja": "この部屋[へや]で",
+            "translation": "di ruangan ini"
+          },
+          {
+            "ja": "食[た]べる",
+            "translation": "makan"
+          },
+          {
+            "ja": "ここで",
+            "translation": "di sini"
+          },
+          {
+            "ja": "電話[でんわ]をする",
+            "translation": "menelepon"
+          }
+        ],
+        "rubric": [
+          "Kalimat pertama melarang makan. Kalimat kedua melarang menelepon.",
+          "Sebutkan ruangan ini pada kalimat pertama dan area yang ditunjuk pada kalimat kedua.",
+          "Gunakan bentuk て yang tepat dan sambungkan dengan はいけません pada kedua kalimat."
+        ],
+        "writingHint": "Tulis tempatnya terlebih dahulu, lalu tindakan yang dilarang dalam bentuk yang sesuai."
+      }
+    }
+  },
+  "indonesianContrast": "Dalam bahasa Indonesia, “tidak boleh” biasanya muncul sebelum tindakan yang dilarang. Pada pola Jepang ini, はいけません datang setelah bentuk て kata kerja.",
+  "meaning": "Kamu sampai di pintu ruang pamer dan membaca papan peraturan sebelum masuk. Aturan yang kamu baca menyebut pemotretan. 規則[きそく] berarti “peraturan”.\n\nこの部屋[へや]で写真[しゃしん]を撮[と]ってはいけません。 — Tidak boleh mengambil foto di ruangan ini.\n\nこの berarti “ini” sebelum kata benda, 部屋[へや] “ruangan”, 写真[しゃしん] “foto”, dan 撮[と]る “memotret” dalam konteks ini.\n\nこの部屋[へや]で menyebut tempat aturan itu berlaku. 写真[しゃしん]を menunjukkan objeknya. Bagian 撮[と]ってはいけません menyatakan bahwa tindakan mengambil foto dilarang.\n\nPapan itu ditujukan kepada pengunjung ruang pamer. Jika kamu masuk, aturan itu berlaku juga untukmu.\n\nUntuk mengetahui aturan memotret di ruang pamer lain, cari keterangan untuk ruangan itu.",
+  "visual": {
+    "kind": "formation",
+    "caption": "Tambahkan はいけません setelah bentuk て",
+    "items": [
+      {
+        "label": "Bentuk kamus",
+        "form": "撮[と]る",
+        "description": "Mulai dari kata kerja untuk menyebut tindakan."
+      },
+      {
+        "label": "Bentuk て",
+        "form": "撮[と]って",
+        "description": "Gunakan bentuk て dari 撮[と]る."
+      },
+      {
+        "label": "Bentuk larangan",
+        "form": "撮[と]ってはいけません",
+        "description": "Tambahkan は dan いけません setelah 撮[と]って."
+      },
+      {
+        "label": "Kalimat lengkap dengan tempat dan objek",
+        "form": "この部屋[へや]で写真[しゃしん]を撮[と]ってはいけません。",
+        "description": "Letakkan この部屋[へや]で dan 写真[しゃしん]を di depan untuk menyebut tempat dan objeknya."
+      }
+    ]
+  },
+  "decisions": {
+    "steps": [
+      "Apakah kamu sedang menyampaikan aturan? Pola ini cocok saat kamu menyebut apa yang tidak diperbolehkan, seperti pada papan peraturan atau penjelasan petugas.",
+      "Tindakan apa yang dilarang? Pilih kata kerja yang tepat. Sertakan objeknya jika perlu, misalnya ponsel ketika aturannya membatasi penggunaan ponsel.",
+      "Untuk siapa, di mana, atau kapan aturan berlaku? Gunakan situasi untuk mengenali orang yang dituju. Sebutkan tempat atau waktu bila batasnya perlu dinyatakan.",
+      "Sudah tepatkah bentuk kata kerjanya? Gunakan bentuk て yang utuh sebelum はいけません, termasuk jika bentuk itu berakhir dengan で."
+    ],
+    "borderline": {
+      "situation": "Di dalam ruang pamer, pemandu menunjuk papan aturan. Rombongan sudah tahu bahwa pemandu sedang menjelaskan aturan untuk ruangan itu.",
+      "choice": "写真[しゃしん]を撮[と]ってはいけません。",
+      "reason": "Dalam situasi ini, ruangan yang dimaksud sudah jelas dari percakapan. Jika rombongan sedang membahas beberapa ruangan, sebutkan tempatnya dengan この部屋[へや]で写真[しゃしん]を撮[と]ってはいけません。 Untuk mengetahui aturan ruang lain, cari informasi tentang ruang tersebut."
+    }
+  },
+  "comparison": {
+    "title": "Menyatakan larangan dan meminta orang menahan diri",
+    "leftLabel": "Vてはいけません",
+    "rightLabel": "Vないでください",
+    "rows": [
+      {
+        "aspect": "Cara menyampaikan aturan",
+        "left": "Menyatakan bahwa penggunaan ponsel tidak diperbolehkan.",
+        "right": "Meminta pengunjung untuk tidak menggunakan ponsel."
+      },
+      {
+        "aspect": "Bentuk kata kerja",
+        "left": "使[つか]って + はいけません",
+        "right": "使[つか]わない + でください"
+      },
+      {
+        "aspect": "Contoh",
+        "left": "ここで携帯電話[けいたいでんわ]を使[つか]ってはいけません。",
+        "right": "ここで携帯電話[けいたいでんわ]を使[つか]わないでください。"
+      },
+      {
+        "aspect": "Terjemahan",
+        "left": "Anda tidak boleh menggunakan ponsel di sini.",
+        "right": "Tolong jangan gunakan ponsel di sini."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "kind": "sentence",
+      "context": "Di koridor gedung, pengunjung melihat papan yang memuat aturan untuk orang yang lewat. 廊下[ろうか] berarti “koridor” dan 走[はし]る “berlari”.",
+      "ja": "廊下[ろうか]を走[はし]ってはいけません。",
+      "translation": "Tidak boleh berlari di koridor.",
+      "note": "Larangan ini berlaku bagi orang yang melewati koridor. Pada 廊下[ろうか]を, を menandai jalur yang dilalui saat berlari."
+    },
+    {
+      "kind": "dialogue",
+      "context": "Pengunjung A ingin memakai ponsel di ruang pamer. Ia meminta izin kepada petugas B. ここ berarti “di sini”, 携帯電話[けいたいでんわ] “ponsel”, dan いいえ “tidak” sebagai jawaban.",
+      "ja": "A: ここで携帯電話[けいたいでんわ]を使[つか]ってもいいですか？\nB: いいえ。この部屋[へや]で携帯電話[けいたいでんわ]を使[つか]ってはいけません。",
+      "translation": "A: Boleh saya menggunakan ponsel di sini?\nB: Tidak. Anda tidak boleh menggunakan ponsel di sini.",
+      "note": "B menolak permintaan A dengan menyampaikan aturan. 携帯電話[けいたいでんわ]を使[つか]ってはいけません menyebut larangan penggunaan ponsel, dan この部屋[へや]で menunjukkan bahwa aturan itu berlaku di ruang pamer tersebut."
+    },
+    {
+      "kind": "reading",
+      "context": "Pengelola menempel pengumuman di ruang koleksi. 資料室[しりょうしつ] berarti “ruang koleksi” di sini, dan 飲[の]み物[もの] berarti “minuman”.",
+      "ja": "ここは資料室[しりょうしつ]です。\nこの部屋[へや]で飲[の]み物[もの]を飲[の]んではいけません。",
+      "translation": "Ini ruang koleksi. Tidak boleh minum di ruangan ini.",
+      "note": "Kalimat pertama mengenalkan ruangan. Kalimat kedua menyebut bahwa pengunjung dilarang minum dan membatasi aturannya dengan この部屋[へや]で."
+    }
   ],
-  production: { prompt: 'Tulis dua larangan di sekolah: dilarang merokok dan dilarang makan di kelas.', given: ['学校[がっこう] — sekolah', 'タバコを吸[す]います — merokok', '食[た]べます — makan'], rubric: ['Kedua larangan memakai bentuk te ＋ はいけません.', 'Bentuk te dari 吸[す]います dan 食[た]べます benar.', 'Tempatnya (sekolah / kelas) disebut dengan benar.'], sample: '学校[がっこう]では、タバコを吸[す]ってはいけません。教室[きょうしつ]で食[た]べ物[もの]を食[た]べてはいけません。', translation: 'Di sekolah, dilarang merokok. Dilarang makan makanan di kelas.', note: 'Nilai apakah kedua kalimatmu menyatakan larangan resmi, bukan permintaan sopan.' },
-  questions: [
-    { prompt: 'Di papan perpustakaan tertulis larangan berbicara keras. Pilih kalimat yang menyatakan larangan itu.', stem: '', options: ['図書館[としょかん]で話[はな]さないでください。', '図書館[としょかん]で話[はな]してはいけません。', '図書館[としょかん]で話[はな]してもいいです。', '図書館[としょかん]で話[はな]さなくてもいいです。'], answer: 1, feedback: ['Bentuk ini permintaan sopan antar orang — bukan larangan resmi di papan.', 'Tepat. 話[はな]してはいけません menyatakan larangan keras dari peraturan.', 'Bentuk ini menyatakan boleh berbicara — kebalikan dari larangan.', 'Bentuk ini menyatakan tidak wajib berbicara — bukan larangan.'] },
-    { prompt: 'Apa yang dinyatakan oleh kalimat berikut?', stem: 'ここでタバコを吸[す]ってはいけません。', options: ['Merokok di sini diperbolehkan.', 'Merokok di sini dilarang.', 'Pembicara meminta izin merokok di sini.', 'Pembicara meminta pendengar merokok di sini.'], answer: 1, feedback: ['Izin memakai 〜てもいいです (G084).', 'Tepat. 吸[す]ってはいけません menyatakan larangan merokok.', 'Meminta izin memakai 〜てもいいですか (G085).', 'Meminta orang lain bertindak memakai 〜てください (G082).'] },
-    { prompt: 'Seorang pemula menulis kalimat di bawah. Pilih perbaikannya.', stem: '吸[す]わないでいけません。', options: ['吸[す]わないでください。', '吸[す]ってはいけません。', '吸[す]ってもいいです。', '吸[す]わなくてもいいです。'], answer: 1, feedback: ['Bentuk ini permintaan sopan “tolong jangan” — bukan larangan keras yang dimaksud.', 'Tepat. はいけません menempel ke bentuk te: 吸[す]ってはいけません.', 'Bentuk ini menyatakan boleh merokok — kebalikan dari larangan.', 'Bentuk ini menyatakan tidak wajib merokok — bukan larangan.'] },
-    { prompt: 'Lihat situasi: Di museum, pengunjung bertanya “ここで写真[しゃしん]を撮[と]ってもいいですか。” Petugas menjawab bahwa memotret dilarang. Pilih jawaban petugas.', stem: '', options: ['はい、撮[と]ってください。', 'すみません、撮[と]ってはいけません。', 'はい、撮[と]ってもいいですよ。', 'すみません、撮[と]らないでくださいね。'], answer: 1, feedback: ['Bentuk ini meminta pengunjung memotret — kebalikan dari larangan.', 'Tepat. 撮[と]ってはいけません menolak izin dengan larangan resmi.', 'Bentuk ini memberi izin memotret.', 'Bentuk ini permintaan sopan, bukan jawaban resmi atas pertanyaan izin di museum.'] }
+  "production": {
+    "prompt": "Tulis dua kalimat aturan untuk pengunjung. Pertama, nyatakan bahwa pengunjung tidak boleh makan di ruangan ini. Kedua, nyatakan bahwa pengunjung tidak boleh menelepon di area yang ditunjuk.",
+    "given": [
+      "この部屋[へや]で — di ruangan ini",
+      "食[た]べる — makan",
+      "ここで — di sini",
+      "電話[でんわ]をする — menelepon"
+    ],
+    "rubric": [
+      "Kalimat pertama melarang makan. Kalimat kedua melarang menelepon.",
+      "Sebutkan ruangan ini pada kalimat pertama dan area yang ditunjuk pada kalimat kedua.",
+      "Gunakan bentuk て yang tepat dan sambungkan dengan はいけません pada kedua kalimat."
+    ],
+    "sample": "この部屋[へや]で食[た]べてはいけません。\nここで電話[でんわ]をしてはいけません。",
+    "translation": "Tidak boleh makan di ruangan ini.\nTidak boleh menelepon di sini.",
+    "note": "Latihan mandiri · tidak dinilai otomatis."
+  },
+  "questions": [
+    {
+      "prompt": "Pengelola akan menempel aturan pada jendela ruang koleksi agar pengunjung membiarkannya tertutup. 窓[まど] berarti “jendela”. Pilih kalimat yang menyatakan larangan itu.",
+      "stem": "",
+      "options": [
+        "窓[まど]を開[あ]けます。",
+        "ドアを開[あ]けてはいけません。",
+        "窓[まど]を開[あ]けてはいけません。",
+        "窓[まど]を開[あ]けるはいけません。"
+      ],
+      "answer": 2,
+      "feedback": [
+        "開[あ]けます bisa menyatakan bahwa seseorang membuka jendela atau akan membukanya. Untuk menuliskan larangan, gunakan 開[あ]けてはいけません.",
+        "Bentuk larangannya benar. ドア berarti “pintu”, sedangkan pengelola sedang mengatur pembukaan jendela.",
+        "窓[まど]を menunjukkan jendela. 開[あ]けてはいけません menyatakan bahwa tindakan membukanya dilarang.",
+        "開[あ]ける masih berbentuk kamus. Gunakan bentuk て 開[あ]けて sebelum はいけません."
+      ]
+    },
+    {
+      "prompt": "Sebelum pengarahan, pemandu menyampaikan aturan berikut. Apa yang dapat kamu pahami dari ucapannya?",
+      "stem": "説明中[せつめいちゅう]は、写真[しゃしん]を撮[と]ってはいけません。",
+      "options": [
+        "Memotret dilarang selama penjelasan. Aturan sesudahnya belum disebut.",
+        "Memotret dilarang selama penjelasan. Aturan itu pasti berlanjut sesudahnya.",
+        "Memotret dilarang sesudah penjelasan. Aturan saat penjelasan belum disebut.",
+        "Memotret dilarang selama penjelasan di seluruh gedung."
+      ],
+      "answer": 0,
+      "feedback": [
+        "説明中[せつめいちゅう]は menetapkan batas waktu selama penjelasan. Untuk aturan sesudahnya, kamu perlu informasi tambahan.",
+        "Bagian “selama penjelasan” sudah tepat. Aturan setelah penjelasan perlu dikonfirmasi tersendiri.",
+        "説明中[せつめいちゅう]は menunjuk waktu ketika penjelasan sedang berlangsung. Pada waktu itulah pemotretan dilarang.",
+        "Kalimat menyebut batas waktu selama penjelasan. Cakupan tempat seperti seluruh gedung memerlukan keterangan tambahan."
+      ]
+    },
+    {
+      "prompt": "Pengelola ingin menulis aturan bahwa pengunjung tidak boleh minum teh di ruangan ini. お茶[ちゃ] berarti “teh”. Pilih pengganti untuk bagian yang keliru.",
+      "stem": "この部屋[へや]でお茶[ちゃ]を飲[の]みますはいけません。",
+      "options": [
+        "飲[の]んてはいけません",
+        "飲[の]むはいけません",
+        "飲[の]まないはいけません",
+        "飲[の]んではいけません"
+      ],
+      "answer": 3,
+      "feedback": [
+        "Akhiran bentuk て dari 飲[の]む adalah んで. Gunakan 飲[の]んで sebelum はいけません.",
+        "飲[の]む adalah bentuk kamus. Ubah dulu menjadi 飲[の]んで.",
+        "飲[の]まない adalah bentuk ない. Pola larangan ini memerlukan bentuk て dari 飲[の]む.",
+        "飲[の]んで adalah bentuk て yang tepat. Tambahkan はいけません untuk menyatakan larangan."
+      ]
+    },
+    {
+      "prompt": "Di dekat patung ada papan peraturan. Lengkapi kalimat yang menyatakan bahwa menyentuh patung ini dilarang. 像[ぞう] berarti “patung”, dan bentuk て dari 触[さわ]る (“menyentuh”) adalah 触[さわ]って.",
+      "stem": "この像[ぞう]に（　）。",
+      "options": [
+        "触[さわ]ってはいけます",
+        "触[さわ]ってはいけません",
+        "触[さわ]るはいけません",
+        "触[さわ]ります"
+      ],
+      "answer": 1,
+      "feedback": [
+        "Bentuk て-nya sudah tepat. Untuk menyatakan larangan, gunakan rangkaian はいけません secara utuh.",
+        "触[さわ]って diikuti はいけません. Kalimat ini melarang pengunjung menyentuh patung tersebut.",
+        "触[さわ]る masih berbentuk kamus. Pakai bentuk て 触[さわ]って sebelum はいけません.",
+        "触[さわ]ります gramatikal sebagai pernyataan tentang tindakan menyentuh. Papan peraturan perlu menyatakan bahwa tindakan itu dilarang."
+      ]
+    }
   ],
-  formation: { steps: [{ from: '吸[す]います', to: '吸[す]って → 吸[す]ってはいけません。', note: 'Ubah ke bentuk te (U12), lalu tempel はいけません.' }], rows: [
-    { base: '話[はな]します', formed: '話[はな]してはいけません。', note: 'Bentuk te-nya 話[はな]して.' },
-    { base: '食[た]べます', formed: '食[た]べてはいけません。', note: 'Bentuk te-nya 食[た]べて.' },
-    { base: 'します', formed: 'してはいけません。', note: 'Bentuk te-nya して.' },
-    { base: '来[き]ます', formed: '来[き]てはいけません。', note: 'Bentuk te-nya 来[き]て.' }
-  ], note: 'Mulai dari bentuk te yang benar (U12); jangan menempelkan はいけません pada bentuk ない.' },
-  mistakes: [{ wrong: '吸[す]わないでいけません。', right: '吸[す]ってはいけません。', reason: 'はいけません menempel ke bentuk te. 吸[す]います harus diubah dulu menjadi 吸[す]って.' }]
+  "formation": {
+    "steps": [
+      {
+        "from": "撮[と]る",
+        "to": "撮[と]って",
+        "note": "Gunakan bentuk て dari 撮[と]る."
+      },
+      {
+        "from": "撮[と]って",
+        "to": "撮[と]ってはいけません",
+        "note": "Tambahkan は dan いけません setelah 撮[と]って."
+      },
+      {
+        "from": "撮[と]ってはいけません",
+        "to": "この部屋[へや]で写真[しゃしん]を撮[と]ってはいけません。",
+        "note": "Letakkan この部屋[へや]で dan 写真[しゃしん]を di depan untuk menyebut tempat dan objeknya."
+      }
+    ],
+    "rows": [
+      {
+        "base": "撮[と]って",
+        "formed": "撮[と]ってはいけません",
+        "note": "Tambahkan はいけません setelah 撮[と]って."
+      },
+      {
+        "base": "使[つか]って",
+        "formed": "使[つか]ってはいけません",
+        "note": "Tambahkan はいけません setelah 使[つか]って."
+      },
+      {
+        "base": "飲[の]んで",
+        "formed": "飲[の]んではいけません",
+        "note": "Tambahkan はいけません setelah 飲[の]んで."
+      },
+      {
+        "base": "開[あ]けて",
+        "formed": "開[あ]けてはいけません",
+        "note": "Tambahkan はいけません setelah 開[あ]けて."
+      },
+      {
+        "base": "食[た]べて",
+        "formed": "食[た]べてはいけません",
+        "note": "Tambahkan はいけません setelah 食[た]べて."
+      },
+      {
+        "base": "して",
+        "formed": "してはいけません",
+        "note": "Tambahkan はいけません setelah して."
+      },
+      {
+        "base": "来[き]て",
+        "formed": "来[き]てはいけません",
+        "note": "Tambahkan はいけません setelah 来[き]て."
+      }
+    ],
+    "note": "飲[の]んではいけません terbentuk dari 飲[の]んで + は + いけません. Bunyi で sudah menjadi bagian dari bentuk て kata kerja 飲[の]む, jadi pertahankan で. Untuk konjugasi verba lain, tinjau kembali pelajaran bentuk て."
+  },
+  "mistakes": [
+    {
+      "wrong": "撮[と]るはいけません",
+      "right": "撮[と]ってはいけません",
+      "reason": "撮[と]る masih berbentuk kamus. Kata kerja grup 1 ini berubah menjadi 撮[と]って dalam bentuk て. Pakai bentuk itu sebelum はいけません."
+    },
+    {
+      "wrong": "飲[の]んてはいけません",
+      "right": "飲[の]んではいけません",
+      "reason": "Akhiran む pada 飲[の]む menjadi んで dalam bentuk て. Pertahankan で pada 飲[の]んで saat menambahkan はいけません."
+    }
+  ]
 };
