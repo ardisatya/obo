@@ -1,0 +1,150 @@
+/* Opening launch transition curtain — inherits Airy Focus tokens (light & dark). */
+.launch-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--canvas);
+  color: var(--ink);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 380ms var(--ease-fluid), transform 380ms var(--ease-fluid);
+}
+
+.launch-curtain::before {
+  content: '';
+  position: absolute;
+  top: -160px;
+  left: -120px;
+  width: 780px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--sky) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.launch-curtain::after {
+  content: '';
+  position: absolute;
+  right: -140px;
+  bottom: -180px;
+  width: 760px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--mint) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.launch-curtain-glass {
+  position: absolute;
+  inset: 26px 34px;
+  border-radius: var(--radius-panel);
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  background: color-mix(in srgb, var(--surface) 38%, transparent);
+  backdrop-filter: blur(18px);
+  z-index: 1;
+}
+
+.launch-curtain-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+  animation: obo-launch-enter 340ms var(--ease-fluid) both;
+}
+
+.launch-emblem-halo {
+  width: 126px;
+  height: 126px;
+  border-radius: 36px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--mint) 85%, transparent) 0%, transparent 74%);
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+}
+
+.launch-emblem {
+  width: 88px;
+  height: 88px;
+  border-radius: 25px;
+  display: block;
+  box-shadow: 0 20px 44px rgba(23, 35, 45, 0.14), 0 4px 12px rgba(23, 35, 45, 0.06);
+}
+
+.launch-wordmark {
+  font-size: 46px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.launch-tagline-ja {
+  font-family: var(--font-japanese);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.launch-tagline-sub {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 42ch;
+  line-height: 1.6;
+}
+
+.launch-hairline {
+  margin-top: 30px;
+  width: 132px;
+  height: 2.5px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--focus) 18%, transparent);
+  overflow: hidden;
+}
+
+.launch-hairline-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--focus) 0%, color-mix(in srgb, var(--focus) 60%, var(--mint)) 100%);
+  transform-origin: left center;
+  animation: obo-launch-hairline 540ms var(--ease-fluid) both;
+}
+
+.launch-curtain.is-leaving {
+  opacity: 0;
+  transform: translateY(-10px) scale(1.012);
+}
+
+@keyframes obo-launch-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes obo-launch-hairline {
+  from { transform: scaleX(0.12); }
+  to { transform: scaleX(1); }
+}
+
+@media (max-width: 800px) {
+  .launch-curtain-glass { inset: 16px; }
+  .launch-emblem { width: 72px; height: 72px; border-radius: 20px; }
+  .launch-emblem-halo { width: 104px; height: 104px; margin-bottom: 14px; }
+  .launch-wordmark { font-size: 38px; }
+  .launch-tagline-ja { font-size: 16px; }
+}

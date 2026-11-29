@@ -24,6 +24,7 @@ test.afterAll(async () => {
 });
 
 test('dark-mode EPUB chapter turns embed theme styles, apply directional attributes, and settle ready without white flash', async () => {
+  await expect(page.locator('.launch-curtain')).toHaveCount(0);
   await expect(page.locator('.app')).toHaveAttribute('data-scene', 'library');
   await page.getByRole('button', { name: 'Tema gelap', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

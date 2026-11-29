@@ -2,7 +2,7 @@ import { useLanguage } from './language';
 import { localizeMessage, readMessage } from './language-messages';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { BookOpen, FolderOpen, Plus, Search, MoreHorizontal, Play, Trash2, ArrowRight, LoaderCircle } from 'lucide-react';
+import { BookOpen, Plus, Search, MoreHorizontal, Play, Trash2, ArrowRight, LoaderCircle } from 'lucide-react';
 import type { Book } from './shared';
 import { StudyDialog } from './Study';
 import { useExitPulse } from './motion';
@@ -21,7 +21,7 @@ export default function Library({books,importing,onImport,onOpen,onRemoved}:Prop
   const { t, language } = useLanguage();
   const readingPosition=(book:Book)=>book.currentChapter ? t(`Bab ${book.currentChapter} dari ${book.chapterCount}`, `Chapter ${book.currentChapter} of ${book.chapterCount}`) : book.progress ? t('Posisi baca tersimpan', 'Reading position saved') : t('Belum dibaca', 'Unread');
   const shortDate=(value?:string)=>value ? new Date(value).toLocaleDateString(language==='id'?'id-ID':'en-US',{day:'numeric',month:'short'}) : '—';
-  const [filter,setFilter]=useState(''),[selectedId,setSelectedId]=useState<string|null>(null),[menuId,setMenuId]=useState<string|null>(null);
+  const [filter,setFilter]=useState(''),[selectedId,setSelectedId]=useState<string|null>(null),[menuId,setMenuId]=useState<string|null>(null),[dragActive,setDragActive]=useState(false);
   const [deleting,setDeleting]=useState<Book|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[menuPosition,setMenuPosition]=useState({top:0,left:0});
   const deleteExiting=useExitPulse(!!deleting,160);
   const menu=useRef<HTMLDivElement>(null), trigger=useRef<HTMLButtonElement|null>(null), alive=useRef(true),lock=useRef(false);
@@ -52,18 +52,69 @@ export default function Library({books,importing,onImport,onOpen,onRemoved}:Prop
     catch(e){if(alive.current)setError(readMessage(e));}
     finally{lock.current=false;if(alive.current)setBusy(false);}
   }
-  if(!books.length)return <section className="focus-landing" aria-label={t('Perpustakaan', 'Library')}>
-    <div className="focus-landing-content">
-      <div className="focus-book-mark" aria-hidden="true"><BookOpen size={62} strokeWidth={1.35}/></div>
-      <h1>{t('Mulai dari', 'Start with')}<br/>{t('satu halaman.', 'one page.')}</h1>
-      <p className="focus-landing-intro">{t('Buka EPUB pertamamu. Kosakata yang kamu simpan akan menemanimu di Hafalan.', 'Open your first EPUB. The words you save will be waiting for you in Study.')}</p>
-      <section className="focus-dropzone" aria-label={t('Buka EPUB', 'Open EPUB')}>
-        <FolderOpen size={40} strokeWidth={1.4} aria-hidden="true"/>
-        <h2>{t('Bawa bacaanmu ke sini', 'Bring your books here')}</h2>
-        <button className="primary-button" disabled={importing} onClick={()=>onImport()}>{importing?<LoaderCircle size={17} className="spin"/>:null}{t('Pilih file EPUB', 'Choose an EPUB file')}</button>
-        <p>{t('atau tarik file EPUB ke sini', 'or drag an EPUB file here')}</p>
-      </section>
-      <button className="text-button focus-sample-link" disabled={importing} onClick={()=>onImport('obo:sample')}>{t('Coba dengan bacaan pendek', 'Try a short sample')}<ArrowRight size={16}/></button>
+  if(!books.length)return <section
+    className={`focus-landing editorial-library${dragActive?' is-drag-active':''}`}
+    aria-label={t('Perpustakaan', 'Library')}
+    onDragEnter={e=>{if(e.dataTransfer.types.includes('Files'))setDragActive(true);}}
+    onDragOver={e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();if(!dragActive)setDragActive(true);}}}
+    onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setDragActive(false);}}
+    onDrop={()=>setDragActive(false)}
+  >
+    <div className="editorial-panel">
+      <div className="editorial-invite">
+        <div className="editorial-main">
+          <div className="editorial-eyebrow"><span className="editorial-eyebrow-bar" aria-hidden="true"/>{t('Perpustakaan', 'Library')}</div>
+          <h1>{t('Buka satu cerita, pahami setiap katanya.', 'Open a story, understand every word.')}</h1>
+          <p className="editorial-lead">{t('Impor buku EPUB Jepang milikmu dan baca tanpa berpindah aplikasi. Klik kata untuk melihat kamus offline, atau simpan langsung ke Hafalan.', 'Import your Japanese EPUB books and read in one calm place. Click any word for the offline dictionary, or save it straight to Study.')}</p>
+          <div className="editorial-actions">
+            <div className="editorial-cta-row">
+              <button type="button" className="primary-button" disabled={importing} onClick={()=>onImport()}>
+                {importing?<LoaderCircle size={17} className="spin"/>:<Plus size={17}/>}
+                {t('Pilih file EPUB', 'Choose an EPUB file')}
+              </button>
+              <button type="button" className="secondary-button editorial-sample-btn" aria-label={t('Coba dengan bacaan pendek', 'Try a short sample')} disabled={importing} onClick={()=>onImport('obo:sample')}>
+                <span>{t('Coba', 'Try')} <span lang="ja" className="editorial-sample-ja">森の帰り道</span></span>
+                <ArrowRight size={15} aria-hidden="true"/>
+              </button>
+            </div>
+            <p className="editorial-drag-note">
+              {dragActive
+                ? <strong>{t('Lepaskan file .epub untuk membuka pratinjau impor.', 'Drop your .epub file to open the import preview.')}</strong>
+                : <>{t('Atau cukup ', 'Or simply ')}<strong>{t('tarik file .epub', 'drag an .epub file')}</strong>{t(' langsung ke jendela ini.', ' directly into this window.')}</>}
+            </p>
+          </div>
+        </div>
+        <footer className="editorial-foot">
+          <span>{t('File aslimu tidak pernah diubah · 100% lokal', 'Original files stay untouched · 100% local')}</span>
+          <span>{t('EPUB tanpa DRM', 'DRM-free EPUB')}</span>
+        </footer>
+      </div>
+
+      <div className="editorial-stage" aria-hidden="true">
+        <span className="editorial-stage-tag">{t('Pratinjau Pengalaman Baca', 'Reading Preview')}</span>
+        <div className="editorial-paper">
+          <div className="editorial-paper-head">
+            <span lang="ja">森の帰り道</span>
+            <span>{t('Bab 1 · Halaman 1', 'Chapter 1 · Page 1')}</span>
+          </div>
+          <div className="editorial-paper-chapter" lang="ja">一、森の入り口</div>
+          <div className="editorial-paper-body" lang="ja">
+            <p><mark className="editorial-word-hl">夕暮れ</mark>の風が、木々の間を静かに通り抜けていった。</p>
+            <p>小道の向こうには、いつもより少し明るい空が広がっている。</p>
+          </div>
+          <div className="editorial-dict-float">
+            <div className="editorial-dict-head">
+              <span className="editorial-dict-term" lang="ja">夕暮れ</span>
+              <span className="editorial-dict-reading" lang="ja">ゆうぐれ</span>
+            </div>
+            <p className="editorial-dict-gloss">{t('Senja, waktu menjelang malam saat matahari terbenam.', 'Evening, dusk, the hour just before nightfall.')}</p>
+            <div className="editorial-dict-actions">
+              <span className="editorial-dict-save">{t('+ Simpan ke Hafalan', '+ Save to Study')}</span>
+              <span className="editorial-dict-src">JMdict · Offline</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>;
   return <div className={`library-workspace${selected?' has-selection':''}`}>

@@ -71,7 +71,7 @@ test('cumulative review has its own resumable attempt; history and vocabulary su
  const progress=await answerAll('R01');expect(progress.reviews.R01.completed).toBe(true);expect(progress.complete).toBe(false);
  await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();await page.getByRole('button',{name:'Learn',exact:true}).click();const review=page.locator('.curriculum-review');await expect(review).toContainText('Selesai');await review.getByRole('button',{name:'Buka review',exact:true}).click();await expect(page.locator('.learn-practice-header')).toContainText('20 / 20 dijawab');expect((await page.evaluate(()=>window.obo.learn.startPractice('jlpt-n5','R01'))).id).toBe(old.session.id);
  await page.getByRole('button',{name:'Hafalan',exact:true}).click();await expect(page.getByRole('heading',{name:'Kosakata lama',exact:true})).toBeVisible();
- await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();await expect(page.getByRole('heading',{name:'Mulai dari satu halaman.'})).toBeVisible();
+ await page.getByRole('button',{name:'Perpustakaan',exact:true}).click();await expect(page.getByRole('heading',{name:'Buka satu cerita, pahami setiap katanya.'})).toBeVisible();
 });
 test('main validates course/context/session/option identities and never trusts renderer grading',async()=>{
  const errors=await page.evaluate(async()=>{const errors:string[]=[];for(const run of [()=>window.obo.learn.lesson('../file','G001'),()=>window.obo.learn.unit('jlpt-n5','../'),()=>window.obo.learn.startPractice('jlpt-n5','G999'),()=>window.obo.learn.answer({sessionId:'invalid',questionId:'G001-Q1',optionId:'correct',submissionId:crypto.randomUUID()})])try{await run();}catch(e){errors.push(String(e));}return errors;});expect(errors).toHaveLength(4);

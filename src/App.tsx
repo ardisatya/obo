@@ -11,6 +11,7 @@ import Library from './Library';
 import SaveVocabularyDialog from './SaveVocabularyDialog';
 import SettingsPage from './SettingsPage';
 import ImportBookDialog from './ImportBookDialog';
+import LaunchCurtain from './LaunchCurtain';
 import type { ImportPreview, ImportResult } from './shared';
 import './focus-switch.css';
 import type { VocabularyDraft, SavedVocabularyMark, CourseCardSource } from './study-shared';
@@ -23,7 +24,7 @@ const errorMessage=(e:unknown)=>String(e instanceof Error?e.message:e).replace(/
 export default function App(){
   const speakingApi=__OBO_SPEAKING__?window.obo.speaking:undefined;
   const [view,setView]=useState<'library'|'reader'|'study'|'learn'|'speaking'>('library'),[navDir,setNavDir]=useState<SlideDirection>('fade'),[draft,setDraft]=useState<VocabularyDraft|null>(null),[marks,setMarks]=useState<SavedVocabularyMark[]>([]),[marksVersion,setMarksVersion]=useState(0);
-  const [books,setBooks]=useState<Book[]>([]),[settings,setSettings]=useState<Settings|null>(null),[book,setBook]=useState<BookDetail|null>(null),[chapter,setChapter]=useState<Chapter|null>(null),[chapterDirection,setChapterDirection]=useState<'next'|'prev'|'none'>('none');
+  const [books,setBooks]=useState<Book[]>([]),[settings,setSettings]=useState<Settings|null>(null),[hydrated,setHydrated]=useState(false),[book,setBook]=useState<BookDetail|null>(null),[chapter,setChapter]=useState<Chapter|null>(null),[chapterDirection,setChapterDirection]=useState<'next'|'prev'|'none'>('none');
   const {language,locale,t}=translations(settings?.language??'id');
   const [error,setError]=useState(''),[notice,setNotice]=useState(''),[importing,setImporting]=useState(false),[loading,setLoading]=useState(false),[showSettings,setShowSettings]=useState(false),[leftOpen,setLeftOpen]=useState(false),[rightOpen,setRightOpen]=useState(false),[typography,setTypography]=useState(false),[action,setAction]=useState<TextAction|null>(null),[target,setTarget]=useState<Locator|undefined>();
   const [importPreview,setImportPreview]=useState<Extract<ImportPreview,{duplicate:false}>|null>(null);
@@ -44,7 +45,7 @@ export default function App(){
   const currentBook=useRef<string|null>(null),request=useRef<string|null>(null),lastInput=useRef<{range:TextRange;kind:'sentence'|'word'}|null>(null),openSequence=useRef(0);
   useSlidingIndicator(panelTabsRef,panelPillRef,rightOpen?tab:null);
   const fail=(e:unknown)=>setError(errorMessage(e));
-  useEffect(()=>{Promise.all([window.obo.books(),window.obo.settings()]).then(([b,s])=>{setBooks(b);setSettings(s);}).catch(fail);},[]);
+  useEffect(()=>{Promise.all([window.obo.books(),window.obo.settings()]).then(([b,s])=>{setBooks(b);setSettings(s);}).catch(fail).finally(()=>setHydrated(true));},[]);
   useEffect(()=>{document.documentElement.dataset.theme=settings?.theme??'light';},[settings?.theme]);
   useEffect(()=>{document.documentElement.lang=language;},[language]);
   useEffect(()=>{const close=(event:KeyboardEvent)=>{if(event.key==='Escape'){setAction(null);setTypography(false);setShowSettings(false);setLeftOpen(false);}};window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);},[]);
@@ -124,6 +125,6 @@ export default function App(){
     {(showLoadingIndicator||importing)&&<div className="busy-indicator" role="status"><LoaderCircle size={17} className="spin"/>{importing?t('Membuka EPUB…','Opening EPUB…'):t('Membuka bacaan…','Opening book…')}</div>}
     {error&&<div className="toast error-toast" role="alert"><AlertCircle size={18}/><span>{error}</span><IconButton label={t("Tutup pesan","Close message")} onClick={()=>setError('')}><X size={16}/></IconButton></div>}
     {notice&&<div className="toast" role="status"><Check size={18}/>{notice}</div>}
-  </div>{importPreview&&<ImportBookDialog preview={importPreview} returnFocus={importTrigger.current} onClose={()=>{setImportPreview(null);importLock.current=false;}} onImported={result=>{setImportPreview(null);importLock.current=false;void imported(result).catch(fail);}}/>}</LanguageProvider>;
+  </div>{importPreview&&<ImportBookDialog preview={importPreview} returnFocus={importTrigger.current} onClose={()=>{setImportPreview(null);importLock.current=false;}} onImported={result=>{setImportPreview(null);importLock.current=false;void imported(result).catch(fail);}}/>}<LaunchCurtain ready={hydrated}/></LanguageProvider>;
 }
 function PanelEmpty({icon,title,text}:{icon:ReactNode;title:string;text:string}){return <div className="panel-empty">{icon}<h3>{title}</h3><p>{text}</p></div>;}

@@ -8,7 +8,8 @@ async function launch(){app=await electron.launch({executablePath:process.env.OB
 test.beforeAll(async()=>{dataPath=await mkdtemp(path.join(os.tmpdir(),'obo-e2e-'));await launch();});
 test.afterAll(async()=>{await app?.close();await rm(dataPath,{recursive:true,force:true});});
 test('library, EPUB normalization, real dictionary, settings, selection and restore',async()=>{
-  await expect(page.getByRole('heading',{name:'Mulai dari satu halaman.'})).toBeVisible();
+  await expect(page.locator('.launch-curtain')).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'Buka satu cerita, pahami setiap katanya.'})).toBeVisible();
   await page.screenshot({path:'test-results/library.png'});
   await page.getByRole('button',{name:'Coba dengan bacaan pendek'}).click();
   const frame=page.frameLocator('iframe[title="Teks EPUB"]');

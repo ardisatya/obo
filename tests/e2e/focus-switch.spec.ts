@@ -15,15 +15,15 @@ test.beforeAll(async()=>{dataPath=await mkdtemp(path.join(os.tmpdir(),'obo-focus
 test.afterAll(async()=>{await app?.close();await rm(dataPath,{recursive:true,force:true});});
 
 test('Focus Switch landing, destinations and library actions work in light, dark and minimum window',async()=>{
- await size(1460,940);await expect(page.getByRole('heading',{name:'Mulai dari satu halaman.'})).toBeVisible();
+ await size(1460,940);await expect(page.locator('.launch-curtain')).toHaveCount(0);await expect(page.getByRole('heading',{name:'Buka satu cerita, pahami setiap katanya.'})).toBeVisible();
  await expect(page.getByRole('button',{name:'Pilih file EPUB'})).toHaveCount(1);
  const library=page.getByRole('button',{name:'Perpustakaan',exact:true}),study=page.getByRole('button',{name:'Hafalan',exact:true});
  await expect(library).toHaveAttribute('aria-current','page');
  await expect(page.getByRole('button',{name:'Menu perpustakaan',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'Lihat perpustakaan',exact:true})).toHaveCount(0);await expect(page.getByRole('navigation',{name:'Navigasi aplikasi'}).getByRole('button',{name:'Buka EPUB',exact:true})).toHaveCount(0);await expect(page.locator('#library-menu')).toHaveCount(0);
  await page.screenshot({path:'.impeccable/review/focus-switch-desktop.png',animations:'disabled'});
  await study.click();await expect(study).toHaveAttribute('aria-current','page');await expect(page.getByRole('button',{name:'Buat dek',exact:true})).toBeVisible();
- await library.click();await expect(page.getByRole('heading',{name:'Mulai dari satu halaman.'})).toBeVisible();
- await page.getByRole('button',{name:'Learn',exact:true}).click();await expect(page.getByRole('heading',{name:'Grammar Jepang',exact:true})).toBeVisible();await library.focus();await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:'Mulai dari satu halaman.'})).toBeVisible();await expect(library).toHaveAttribute('aria-current','page');
+ await library.click();await expect(page.getByRole('heading',{name:'Buka satu cerita, pahami setiap katanya.'})).toBeVisible();
+ await page.getByRole('button',{name:'Learn',exact:true}).click();await expect(page.getByRole('heading',{name:'Grammar Jepang',exact:true})).toBeVisible();await library.focus();await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:'Buka satu cerita, pahami setiap katanya.'})).toBeVisible();await expect(library).toHaveAttribute('aria-current','page');
  await page.getByRole('button',{name:'Tema gelap'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await size(760,620);
  await expect(page.getByRole('button',{name:'Coba dengan bacaan pendek'})).toBeInViewport();await expect(study).toBeInViewport();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
