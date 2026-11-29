@@ -65,7 +65,7 @@ export default function Library({books,importing,onImport,onOpen,onRemoved}:Prop
         <div className="editorial-main">
           <div className="editorial-eyebrow"><span className="editorial-eyebrow-bar" aria-hidden="true"/>{t('Perpustakaan', 'Library')}</div>
           <h1>{t('Buka satu cerita, pahami setiap katanya.', 'Open a story, understand every word.')}</h1>
-          <p className="editorial-lead">{t('Impor buku EPUB Jepang milikmu dan baca tanpa berpindah aplikasi. Klik kata untuk melihat kamus offline, atau simpan langsung ke Hafalan.', 'Import your Japanese EPUB books and read in one calm place. Click any word for the offline dictionary, or save it straight to Study.')}</p>
+          <p className="editorial-lead">{t('Baca buku Jepang favoritmu dengan lebih tenang. Klik kata apa saja untuk melihat artinya secara offline, lalu simpan ke Hafalan dalam sekali tekan.', 'Read your favorite Japanese books at your own pace. Click any word for instant offline definitions, and save new vocabulary straight to Study.')}</p>
           <div className="editorial-actions">
             <div className="editorial-cta-row">
               <button type="button" className="primary-button" disabled={importing} onClick={()=>onImport()}>
@@ -84,10 +84,6 @@ export default function Library({books,importing,onImport,onOpen,onRemoved}:Prop
             </p>
           </div>
         </div>
-        <footer className="editorial-foot">
-          <span>{t('File aslimu tidak pernah diubah · 100% lokal', 'Original files stay untouched · 100% local')}</span>
-          <span>{t('EPUB tanpa DRM', 'DRM-free EPUB')}</span>
-        </footer>
       </div>
 
       <div className="editorial-stage" aria-hidden="true">
