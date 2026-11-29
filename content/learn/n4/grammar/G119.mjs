@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan berikut. Apa nuansa utama dari pilihan bentuk kata kerja yang digunakan B?",
-        "Read the conversation below. What is the main nuance conveyed by B’s verb choice?"
+        "Susun empat potongan berikut untuk menyatakan rasa terima kasih karena teman membantumu memperbaiki sepeda.",
+        "Arrange the four pieces to express gratitude that a friend repaired your bicycle."
       ],
-      "stem": "A: 駅[えき]からここまで遠[とお]かったでしょう。\nB: いいえ、先輩[せんぱい]に車[くるま]で送[おく]ってもらったんです。",
+      "stem": "",
+      "starOrder": {
+        "before": "パンクしたとき、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          ["B terpaksa naik mobil senior walaupun sebenarnya ingin berjalan kaki.","B had to ride in the senior colleague’s car even though B wanted to walk."],
+          "直[なお]して",
           [
-            "送[おく]ってもらった menunjukkan bantuan yang diterima dengan senang hati, bukan paksaan.",
-            "送[おく]ってもらった expresses welcome help rather than being forced."
+            "Tepat. Urutannya パンクしたとき、友達[ともだち]に自転車[じてんしゃ]を直[なお]してもらいました。",
+            "Correct. The order is パンクしたとき、友達[ともだち]に自転車[じてんしゃ]を直[なお]してもらいました。"
           ]
         ],
         [
-          ["B yang menyetir mobil untuk mengantar senior dari stasiun.","B drove to pick up the senior colleague from the station."],
+          "自転車[じてんしゃ]を",
           [
-            "先輩[せんぱい]に menandai senior sebagai pemberi bantuan, jadi seniorlah yang mengantar B.",
-            "先輩[せんぱい]に marks the senior as the helper, so the senior drove B."
+            "自転車[じてんしゃ]を adalah objek langsung di slot kedua.",
+            "自転車[じてんしゃ]を is the direct object in slot 2."
           ]
         ],
         [
-          ["B hanya melaporkan jadwal mobil tanpa tahu siapa pengemudinya.","B is only reporting the car’s schedule and does not know who was driving."],
+          "もらいました",
           [
-            "Kalimat jelas menyebut 先輩[せんぱい]に dan memakai 〜てもらった untuk menekankan kebaikan senior.",
-            "The sentence explicitly names 先輩[せんぱい]に and uses 〜てもらった to highlight the senior’s kindness."
+            "もらいました menutup penerimaan bantuan penuh syukur di slot terakhir.",
+            "もらいました closes the gratefully received favor in the final slot."
           ]
         ],
         [
-          ["B merasa terbantu karena senior mengantarnya dengan mobil dari stasiun.","B appreciated that the senior colleague gave them a ride from the station."],
+          "友達[ともだち]に",
           [
-            "Tepat. 〜てもらった menonjolkan bahwa tumpangan dari 先輩[せんぱい] adalah bantuan yang sangat memudahkan B.",
-            "Correct. 〜てもらった highlights that the ride from 先輩[せんぱい] was welcome help that made the trip easy for B."
+            "友達[ともだち]に menyebut pemberi bantuan di slot pertama.",
+            "友達[ともだち]に names the helper in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata dengan rasa terima kasih bahwa tetangganya membantu membawakan koper yang berat, tetapi memakai bentuk pasif. Pilih perbaikan yang lebih alami.",
-        "A learner wants to say gratefully that a neighbor helped carry a heavy suitcase, but used the passive form. Choose the more natural correction."
+        "Lengkapi kalimat berikut: saya meminta senior mengajari cara memakai mesin (terima bantuan).",
+        "Complete this sentence: I had a senior teach me how to use the machine (favor received)."
       ],
-      "stem": "スーツケースが重[おも]かったので、近所[きんじょ]の人[ひと]に（運[はこ]ばれました）。",
-      "choices": [
-        [
-          "運[はこ]びました",
+      "stem": "",
+      "explanation": [
+        "Menerima bantuan yang disyukuri memakai Vて + もらいました: 教[おし]えてもらいました.",
+        "Receiving a helpful favor uses Vて + もらいました: 教[おし]えてもらいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "機械[きかい]の使[つか]い方[かた]が分[わ]からなかったので、先輩[せんぱい]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "運[はこ]びました adalah bentuk aktif (saya sendiri yang membawa), tidak cocok dengan 近所[きんじょ]の人[ひと]に.",
-            "運[はこ]びました is active (I carried it myself) and conflicts with 近所[きんじょ]の人[ひと]に."
+            "diajari dengan terima kasih (教[おし]える + てもらう · lampau) · sopan",
+            "had them teach me (教[おし]える + てもらう · past) · polite"
           ]
         ],
-        [
-          "運[はこ]んでもらいました",
+        "accepted": [
           [
-            "Tepat. 運[はこ]んでもらいました menonjolkan bahwa pembicara menerima pertolongan berharga dari tetangga.",
-            "Correct. 運[はこ]んでもらいました highlights that the speaker gratefully received helpful assistance from the neighbor."
+            "教[おし]えてもらいました"
+          ],
+          [
+            "おしえてもらいました"
           ]
         ],
-        [
-          "運[はこ]ぶもらいました",
-          [
-            "もらう harus disambungkan ke bentuk て (運[はこ]んで), bukan bentuk kamus 運[はこ]ぶ.",
-            "もらう must attach to the て-form (運[はこ]んで), not the dictionary form 運[はこ]ぶ."
-          ]
-        ],
-        [
-          "運[はこ]ばれませんでした",
-          [
-            "運[はこ]ばれませんでした berarti koper tidak diangkut, bertentangan dengan cerita bahwa tetangga membantu membawanya.",
-            "運[はこ]ばれませんでした means it was not carried, contradicting the story that the neighbor helped."
-          ]
+        "sample": "機械[きかい]の使[つか]い方[かた]が分[わ]からなかったので、先輩[せんぱい]に教[おし]えてもらいました。",
+        "traps": [
+          {
+            "patterns": [
+              "教[おし]えられました",
+              "おしえられました"
+            ],
+            "feedback": [
+              "Untuk bantuan yang disyukuri dari senior, gunakan 教[おし]えてもらいました (bukan pasif).",
+              "For a welcome favor from a senior, use 教[おし]えてもらいました (not passive)."
+            ]
+          },
+          {
+            "patterns": [
+              "教[おし]えてあげました",
+              "おしえてあげました"
+            ],
+            "feedback": [
+              "あげました berarti kamu yang mengajari; kamu menerima bantuan jadi pakai 教[おし]えてもらいました.",
+              "あげました means you taught them; you received help so use 教[おし]えてもらいました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: di tengah jalan saya kehujanan (dampak tidak menyenangkan → pasif).",
+        "Complete this sentence: I got caught in the rain on the way home (unwanted impact → passive)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kejadian alam/orang lain yang menyusahkan memakai pasif 降[ふ]られました, bukan てもらう.",
+        "An unwelcome event uses passive 降[ふ]られました, never てもらう."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "傘[かさ]を持[も]っていなかったので、帰[かえ]り道[みち]で雨[あめ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kehujanan (降[ふ]る · pasif lampau) · sopan",
+            "got rained on (降[ふ]る · past passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "降[ふ]られました"
+          ],
+          [
+            "ふられました"
+          ]
+        ],
+        "sample": "傘[かさ]を持[も]っていなかったので、帰[かえ]り道[みち]で雨[あめ]に降[ふ]られました。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]ってもらいました",
+              "ふってもらいました"
+            ],
+            "feedback": [
+              "てもらいました hanya untuk bantuan yang diinginkan; kehujanan tanpa payung memakai pasif 降[ふ]られました.",
+              "てもらいました is only for welcome favors; getting rained on without an umbrella uses passive 降[ふ]られました."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]りました",
+              "ふりました"
+            ],
+            "feedback": [
+              "Dengan 雨[あめ]に (mengalami dampak hujan), gunakan pasif 降[ふ]られました.",
+              "With 雨[あめ]に (adversely affected by rain), use passive 降[ふ]られました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana kamu bisa cepat sampai di stasiun dengan koper berat. Jawab bahwa kamu diantar ayah dengan mobil (terima bantuan).",
+        "Your friend asks how you carried your heavy suitcase to the station. Reply that your father drove you there (favor received)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bantuan yang disyukuri dari ayah memakai 送[おく]ってもらいました.",
+        "A welcome favor from your father uses 送[おく]ってもらいました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "重[おも]いスーツケース、どうやって駅[えき]まで運[はこ]んだんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "父[ちち]に車[くるま]で駅[えき]まで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "diantar (送[おく]る + てもらう · lampau) · sopan",
+            "had him drive me (送[おく]る + てもらう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "送[おく]ってもらいました"
+          ],
+          [
+            "おくってもらいました"
+          ]
+        ],
+        "sample": "父[ちち]に車[くるま]で駅[えき]まで送[おく]ってもらいました。",
+        "traps": [
+          {
+            "patterns": [
+              "送[おく]られました",
+              "おくられました"
+            ],
+            "feedback": [
+              "Diantar ayah dengan mobil adalah bantuan yang disyukuri, jadi pakai 送[おく]ってもらいました.",
+              "Getting a ride from your father is a welcome favor, so use 送[おく]ってもらいました."
+            ]
+          },
+          {
+            "patterns": [
+              "送[おく]ってあげました",
+              "おくってあげました"
+            ],
+            "feedback": [
+              "Ayah yang mengantarmu (父[ちち]に), jadi gunakan 送[おく]ってもらいました.",
+              "Your father drove you (父[ちち]に), so use 送[おく]ってもらいました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -290,28 +290,40 @@ export default {
       "stem": "佐藤[さとう]さんが来月[らいげつ]会社[かいしゃ]を辞[や]めるということを、さっき部長[ぶちょう]から聞[き]きました。",
       "choices": [
         [
-          ["Pembicara baru mendengar fakta bahwa Sato akan berhenti dari perusahaan bulan depan.","The speaker has just heard that Sato is leaving the company next month."],
+          [
+            "Pembicara baru mendengar fakta bahwa Sato akan berhenti dari perusahaan bulan depan.",
+            "The speaker has just heard that Sato is leaving the company next month."
+          ],
           [
             "Tepat. ということ mengemas seluruh pernyataan 佐藤[さとう]さんが来月[らいげつ]会社[かいしゃ]を辞[や]める sebagai satu fakta yang didengar dari kepala bagian.",
             "Correct. ということ packages the entire statement 佐藤[さとう]さんが来月[らいげつ]会社[かいしゃ]を辞[や]める as one fact heard from the department head."
           ]
         ],
         [
-          ["Pembicara sendiri yang meminta Sato agar berhenti bekerja pada bulan depan.","The speaker personally asked Sato to leave the company next month."],
+          [
+            "Pembicara sendiri yang meminta Sato agar berhenti bekerja pada bulan depan.",
+            "The speaker personally asked Sato to leave the company next month."
+          ],
           [
             "Kalimat ini melaporkan informasi yang didengar dari 部長[ぶちょう] (聞[き]きました), bukan permintaan dari pembicara.",
             "This sentence reports information heard from 部長[ぶちょう] (聞[き]きました), not a request made by the speaker."
           ]
         ],
         [
-          ["Kepala bagian ragu apakah Sato sudah berhenti bekerja sejak bulan lalu.","The manager is unsure whether Sato left the company last month."],
+          [
+            "Kepala bagian ragu apakah Sato sudah berhenti bekerja sejak bulan lalu.",
+            "The manager is unsure whether Sato left the company last month."
+          ],
           [
             "来月[らいげつ]辞[や]める merujuk pada rencana bulan depan yang disampaikan sebagai fakta, bukan keraguan tentang bulan lalu.",
             "来月[らいげつ]辞[や]める refers to next month’s departure presented as a fact, not doubt about last month."
           ]
         ],
         [
-          ["Pembicara belum yakin apakah ia mendengar ucapan kepala bagian dengan jelas.","The speaker is unsure whether they heard the manager clearly."],
+          [
+            "Pembicara belum yakin apakah ia mendengar ucapan kepala bagian dengan jelas.",
+            "The speaker is unsure whether they heard the manager clearly."
+          ],
           [
             "〜ということ menandai fakta yang diterima, bukan ketidakpastian seperti 〜かどうか.",
             "〜ということ frames a proposition as a fact rather than uncertainty like 〜かどうか."
@@ -321,83 +333,231 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Resepsionis menjelaskan bahwa formulir hanya bisa diserahkan sampai pukul empat sore. Lengkapi ucapanmu untuk memastikan kesimpulan maksudnya.",
-        "The receptionist explains that forms can only be submitted until four in the afternoon. Complete your sentence confirming what that means."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu baru tahu toko itu sudah tutup.",
+        "Arrange the four pieces to say you just found out that the shop had closed."
       ],
-      "stem": "A：申込書[もうしこみしょ]の受付[うけつけ]は午後[ごご]四時[よじ]までになっております。\nB：つまり、四時[よじ]を過[す]ぎると出[だ]せない＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "さっき",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "という知[し]らせです",
+          "閉[し]まった",
           [
-            "という知[し]らせです merujuk pada pemberitahuan tertulis, tidak pas dengan つまり untuk menyimpulkan konsekuensi aturan.",
-            "という知[し]らせです refers to a notice itself and does not fit つまり for drawing a logical conclusion."
+            "閉[し]まった adalah isi fakta dalam bentuk biasa di slot kedua.",
+            "閉[し]まった is the plain-form fact in slot 2."
           ]
         ],
         [
-          "かどうかですか",
+          "知[し]りました",
           [
-            "かどうかですか dipakai untuk pertanyaan ya-tidak yang masih terbuka, bertentangan dengan kata penyimpul つまり.",
-            "かどうかですか embeds an open yes-or-no question, clashing with the summarizing cue つまり."
+            "知[し]りました menutup penemuan fakta di slot terakhir.",
+            "知[し]りました closes learning the fact in the final slot."
           ]
         ],
         [
-          "と思[おも]い出[だ]します",
+          "ということを",
           [
-            "と思[おも]い出[だ]します berarti teringat kembali, tidak berfungsi memastikan makna aturan yang baru dijelaskan.",
-            "と思[おも]い出[だ]します means to recall something and does not confirm the meaning of the rule just explained."
+            "Tepat. Urutannya さっきあのお店[みせ]が閉[し]まったということを知[し]りました。",
+            "Correct. The order is さっきあのお店[みせ]が閉[し]まったということを知[し]りました。"
           ]
         ],
         [
-          "ということですね",
+          "あのお店[みせ]が",
           [
-            "Tepat. つまり + klausa bentuk biasa + ということですね secara alami memastikan kesimpulan atau implikasi dari penjelasan lawan bicara.",
-            "Correct. つまり + plain clause + ということですね naturally confirms the takeaway or implication of what the other person explained."
+            "あのお店[みせ]が membuka klausa fakta di slot pertama.",
+            "あのお店[みせ]が opens the fact clause in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya baru mengetahui bahwa waktu keberangkatan bus berubah”, tetapi salah memakai bentuk sopan di depan ということ. Pilih perbaikan yang benar.",
-        "A learner wants to say “I found out that the bus departure time is changing,” but mistakenly used the polite form before ということ. Choose the correct revision."
+        "Lengkapi kalimat berikut: saya mendengar kabar bahwa kelas besok libur (休[やす]み).",
+        "Complete this sentence: I heard the news that tomorrow’s class is canceled (休[やす]み)."
       ],
-      "stem": "バスの出発[しゅっぱつ]時間[じかん]が変[か]わりますということが分[わ]かりました。",
-      "choices": [
-        [
-          "バスの出発[しゅっぱつ]時間[じかん]が変[か]わりますことが分[わ]かりました。",
+      "stem": "",
+      "explanation": [
+        "Nomina memerlukan だ sebelum ということ: 休[やす]みだということ.",
+        "Nouns require だ before ということ: 休[やす]みだということ."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]の授業[じゅぎょう]が",
+            "after": "を友達[ともだち]から聞[き]きました。"
+          }
+        ],
+        "cues": [
           [
-            "Kalimat ini masih salah memakai bentuk sopan 変[か]わります di depan こと dan juga menghilangkan という.",
-            "This still incorrectly uses polite 変[か]わります before こと and also drops という."
+            "fakta bahwa libur (休[やす]み + ということ)",
+            "the fact that it is off (休[やす]み + ということ)"
           ]
         ],
-        [
-          "バスの出発[しゅっぱつ]時間[じかん]が変[か]わるということが分[わ]かりました。",
+        "accepted": [
           [
-            "Tepat. Verba sebelum ということ diubah ke bentuk biasa 変[か]わる, sementara bentuk sopan cukup di akhir kalimat (分[わ]かりました).",
-            "Correct. The verb before ということ is changed to plain 変[か]わる, leaving the polite ending on 分[わ]かりました."
+            "休[やす]みだということ"
+          ],
+          [
+            "やすみだということ"
           ]
         ],
-        [
-          "バスの出発[しゅっぱつ]時間[じかん]が変[か]わるをいうことが分[わ]かりました。",
-          [
-            "Partikel penghubung sebelum いうこと wajib と (という), bukan を.",
-            "The linking particle before いうこと must be と (という), never を."
-          ]
-        ],
-        [
-          "バスの出発[しゅっぱつ]時間[じかん]が変[か]わるだということが分[わ]かりました。",
-          [
-            "だ hanya ditambahkan setelah nomina atau adjektiva な, tidak pernah ditambahkan setelah verba 変[か]わる.",
-            "だ is added only after nouns or な-adjectives, never after a verb like 変[か]わる."
-          ]
+        "sample": "明日[あした]の授業[じゅぎょう]が休[やす]みだということを友達[ともだち]から聞[き]きました。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]みということ",
+              "やすみということ"
+            ],
+            "feedback": [
+              "Sebelum ということ, nomina afirmatif non-lampau memakai だ: 休[やす]みだということ.",
+              "Before ということ, affirmative non-past nouns take だ: 休[やす]みだということ."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]みですということ",
+              "やすみですということ"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa だ bukan です sebelum ということ: 休[やす]みだということ.",
+              "Use plain だ instead of です before ということ: 休[やす]みだということ."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: tanda ini berarti “dilarang masuk”.",
+        "Complete this sentence: this sign means “do not enter.”"
+      ],
+      "stem": "",
+      "explanation": [
+        "Mendefinisikan makna kalimat/tanda memakai Klausa + ということです: 入[はい]ってはいけないということです.",
+        "Defining what a sign means uses Clause + ということです: 入[はい]ってはいけないということです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このマークは、ここへ入[はい]ってはいけない",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "berarti (ということ + です)",
+            "means that (ということ + です)"
+          ]
+        ],
+        "accepted": [
+          [
+            "ということです"
+          ]
+        ],
+        "sample": "このマークは、ここへ入[はい]ってはいけないということです。",
+        "traps": [
+          {
+            "patterns": [
+              "と思[おも]います"
+            ],
+            "feedback": [
+              "Untuk menerangkan makna tanda secara objektif, gunakan ということです.",
+              "To define a sign’s meaning objectively, use ということです."
+            ]
+          },
+          {
+            "patterns": [
+              "というニュースです"
+            ],
+            "feedback": [
+              "Ini penjelasan makna tanda, bukan berita: pakai ということです.",
+              "This defines a sign’s meaning, not news: use ということです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu melihat tanda “満席[まんせき]” di depan restoran dan bertanya artinya. Jelaskan bahwa artinya “tidak ada kursi kosong”.",
+        "Your friend sees “満席[まんせき]” at a restaurant and asks what it means. Explain it means “there are no open seats.”"
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa ない + ということです: 席[せき]が空[あ]いていないということです.",
+        "Plain ない + ということです: 席[せき]が空[あ]いていないということです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "入口[いりぐち]の「満席[まんせき]」はどういう意味[いみ]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "今[いま]、空[あ]いている席[せき]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "artinya tidak ada (ない + ということ) · sopan",
+            "means there are none (ない + ということ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "ないということです"
+          ]
+        ],
+        "sample": "今[いま]、空[あ]いている席[せき]がないということです。",
+        "traps": [
+          {
+            "patterns": [
+              "ありませんということです"
+            ],
+            "feedback": [
+              "Sebelum ということです gunakan bentuk biasa ない, bukan ありません.",
+              "Before ということです use plain ない, not ありません."
+            ]
+          },
+          {
+            "patterns": [
+              "ないということ"
+            ],
+            "feedback": [
+              "Tutup penjelasan kepada teman dengan sopan: ないということです.",
+              "Close the explanation politely with ないということです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

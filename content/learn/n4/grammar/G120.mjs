@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pelatih sepak bola meminta para pemain berlari mengelilingi lapangan. Pilih pasangan partikel dan bentuk kausatif yang benar untuk kata kerja intransitif 走[はし]る.",
-        "The soccer coach has the players run around the field. Choose the right particle and causative form for the intransitive verb 走[はし]る."
+        "Susun empat potongan berikut untuk menyatakan bahwa guru menyuruh siswa membaca teks dengan lantang.",
+        "Arrange the four pieces to say the teacher had the students read the text aloud."
       ],
-      "stem": "コーチは選手[せんしゅ]＿＿グラウンドを＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "先生[せんせい]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
       "choices": [
         [
-          "に・走[はし]らせました",
+          "声[こえ]を出[だ]して",
           [
-            "Tepat. Karena グラウンドを sudah memakai を sebagai jalur gerak, pelaku 選手[せんしゅ] memakai に dan 走[はし]る (Kelompok 1) menjadi 走[はし]らせました.",
-            "Correct. Because グラウンドを already uses を for the route, the players take に and Group 1 走[はし]る becomes 走[はし]らせました."
+            "Tepat. Urutannya 先生[せんせい]は学生[がくせい]に本文[ほんぶん]を声[こえ]を出[だ]して読[よ]ませました。",
+            "Correct. The order is 先生[せんせい]は学生[がくせい]に本文[ほんぶん]を声[こえ]を出[だ]して読[よ]ませました。"
           ]
         ],
         [
-          "に・走[はし]させました",
+          "読[よ]ませました",
           [
-            "走[はし]る adalah verba Kelompok 1 (godan), bukan ichidan, sehingga bentuk kausatifnya 走[はし]らせる bukan 走[はし]させる.",
-            "走[はし]る is a Group 1 (godan) verb, not ichidan, so its causative is 走[はし]らせる rather than 走[はし]させる."
+            "読[よ]ませました menutup verba kausatif di slot terakhir.",
+            "読[よ]ませました closes the causative verb in the final slot."
           ]
         ],
         [
-          "を・走[はし]られました",
+          "学生[がくせい]に",
           [
-            "走[はし]られました adalah bentuk pasif, dan memakai dua を dalam satu klausa tidak alami.",
-            "走[はし]られました is passive, and using two を particles in one clause is ungrammatical here."
+            "学生[がくせい]に menandai pihak yang disuruh di slot pertama.",
+            "学生[がくせい]に marks the person made to act in slot 1."
           ]
         ],
         [
-          "が・走[はし]りました",
+          "本文[ほんぶん]を",
           [
-            "走[はし]りました adalah bentuk aktif biasa yang tidak menyatakan pelatih yang mengarahkan pemain.",
-            "走[はし]りました is plain active and does not express the coach directing the players."
+            "本文[ほんぶん]を adalah objek langsung di slot kedua.",
+            "本文[ほんぶん]を is the direct object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata \"Kakak membiarkan adik makan puding\", tetapi salah membentuk kausatif verba Kelompok 2 食[た]べる. Pilih perbaikan yang tepat.",
-        "A learner wants to say “My older sibling let my younger brother eat the pudding,” but misformed the causative of Group 2 verb 食[た]べる. Choose the right correction."
+        "Lengkapi kalimat kausatif berikut: ibu menyuruh adik makan sayur.",
+        "Complete this causative sentence: Mom made my younger brother eat vegetables."
       ],
-      "stem": "姉[あね]は弟[おとうと]にプリンを（食[た]べせました）。",
-      "choices": [
-        [
-          "食[た]べられました",
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 2 食[た]べる membuang る + させる: 食[た]べさせました.",
+        "Group 2 食[た]べる drops る + させる: 食[た]べさせました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "母[はは]は弟[おとうと]に野菜[やさい]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "食[た]べられました adalah bentuk pasif (dimakan), bukan kausatif (mengizinkan makan).",
-            "食[た]べられました is passive (was eaten), not causative (let someone eat)."
+            "menyuruh makan (食[た]べる · kausatif lampau) · sopan",
+            "made him eat (食[た]べる · past causative) · polite"
           ]
         ],
-        [
-          "食[た]べるさせました",
+        "accepted": [
           [
-            "Pada verba Kelompok 2 食[た]べる, akhiran る harus dilepas dulu sebelum menambah させる.",
-            "For the Group 2 verb 食[た]べる, the final る must be dropped before adding させる."
+            "食[た]べさせました"
+          ],
+          [
+            "たべさせました"
           ]
         ],
-        [
-          "食[た]べさせました",
-          [
-            "Tepat. Verba ichidan 食[た]べる mengganti る dengan させる menjadi 食[た]べさせる, lalu sopan lampau 食[た]べさせました.",
-            "Correct. Ichidan 食[た]べる replaces る with させる to form 食[た]べさせる, and polite past 食[た]べさせました."
-          ]
-        ],
-        [
-          "食[た]ばせました",
-          [
-            "食[た]べる adalah verba Kelompok 2, bukan godan, sehingga tidak berubah menjadi 食[た]ばせる.",
-            "食[た]べる is Group 2, not godan, so it does not change to 食[た]ばせる."
-          ]
+        "sample": "母[はは]は弟[おとうと]に野菜[やさい]を食[た]べさせました。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べせました",
+              "たべせました"
+            ],
+            "feedback": [
+              "Golongan 2 食[た]べる memakai させる, bukan せる: 食[た]べさせました.",
+              "Group 2 食[た]べる takes させる, not せる: 食[た]べさせました."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べられました",
+              "たべられました"
+            ],
+            "feedback": [
+              "食[た]べられました adalah pasif; ibu yang menyuruh adik makan memakai kausatif 食[た]べさせました.",
+              "食[た]べられました is passive; Mom making him eat uses causative 食[た]べさせました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat kausatif berikut: pelatih menyuruh pemain berlari mengelilingi lapangan.",
+        "Complete this causative sentence: the coach made the players run around the field."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 1 走[はし]る mengubah る → らせる: 走[はし]らせました.",
+        "Group 1 走[はし]る changes る → らせる: 走[はし]らせました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "コーチは選手[せんしゅ]をグラウンドで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menyuruh berlari (走[はし]る · kausatif lampau) · sopan",
+            "made them run (走[はし]る · past causative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "走[はし]らせました"
+          ],
+          [
+            "はしらせました"
+          ]
+        ],
+        "sample": "コーチは選手[せんしゅ]をグラウンドで走[はし]らせました。",
+        "traps": [
+          {
+            "patterns": [
+              "走[はし]りさせました",
+              "はしりさせました"
+            ],
+            "feedback": [
+              "走[はし]る adalah Golongan 1 (る → らせる): 走[はし]らせました.",
+              "走[はし]る is Group 1 (る → らせる): 走[はし]らせました."
+            ]
+          },
+          {
+            "patterns": [
+              "走[はし]られました",
+              "はしられました"
+            ],
+            "feedback": [
+              "走[はし]られました adalah pasif; pelatih menyuruh pemain berlari memakai 走[はし]らせました.",
+              "走[はし]られました is passive; the coach making them run uses 走[はし]らせました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya siapa yang menyiapkan minuman untuk acara. Jawab bahwa kamu meminta/menyuruh adik yang membelinya (買[か]う).",
+        "Your friend asks who got the drinks. Reply that you had your younger brother buy them (買[か]う)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 1 買[か]う mengubah う → わせる: 買[か]わせました.",
+        "Group 1 買[か]う changes う → わせる: 買[か]わせました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "パーティーのジュース、もう用意[ようい]できましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、さっき弟[おとうと]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menyuruh membeli (買[か]う · kausatif lampau) · sopan",
+            "had him buy (買[か]う · past causative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "買[か]わせました"
+          ],
+          [
+            "かわせました"
+          ]
+        ],
+        "sample": "はい、さっき弟[おとうと]に買[か]わせました。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]あせました",
+              "かあせました"
+            ],
+            "feedback": [
+              "Golongan 1 berakhiran う berubah ke わ + せる: 買[か]わせました.",
+              "Group 1 verbs ending in う shift to わ + せる: 買[か]わせました."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]いさせました",
+              "かいさせました"
+            ],
+            "feedback": [
+              "Jangan memakai akar ます 買[か]い sebelum させる: pakai 買[か]わせました.",
+              "Do not use ます-stem 買[か]い before させる: use 買[か]わせました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

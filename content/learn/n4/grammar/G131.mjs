@@ -318,83 +318,253 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang klien menelepon menanyakan apakah pesan untuk kepala bagian bisa disampaikan. Sebagai staf, kamu menyatakan dengan rendah hati bahwa kamu akan menyampaikannya (伝[つた]える).",
-        "A client calls asking whether a message can be passed on to your manager. As staff, you humbly say you will relay it using 伝[つた]える."
+        "Susun empat potongan berikut untuk menawarkan dengan rendah hati membawa barang tamu.",
+        "Arrange the four pieces to humbly offer to carry the guest’s luggage."
       ],
-      "stem": "かしこまりました。戻[もど]り次第[しだい]、課長[かちょう]に＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "重[おも]そうですね。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ],
       "choices": [
         [
-          "お伝[つた]えします",
+          "お荷物[にもつ]を",
           [
-            "Tepat. お伝[つた]えします memakai pangkal 伝[つた]え + します untuk merendahkan tindakan staf menyampaikan pesan.",
-            "Correct. お伝[つた]えします uses the stem 伝[つた]え + します to humble the staff member’s act of relaying the message."
+            "お荷物[にもつ]を adalah objek langsung di slot kedua.",
+            "お荷物[にもつ]を is the direct object in slot 2."
           ]
         ],
         [
-          "お伝[つた]えください",
+          "私[わたし]が",
           [
-            "お伝[つた]えください meminta klien yang menyampaikan pesan, berlawanan dengan peran staf penerima telepon.",
-            "お伝[つた]えください asks the caller to relay the message, the opposite of the receptionist’s role."
+            "私[わたし]が menyebut pelaku pembicara di slot pertama.",
+            "私[わたし]が names the speaker in slot 1."
           ]
         ],
         [
-          "お伝[つた]えになります",
+          "お持[も]ち",
           [
-            "お伝[つた]えになります meninggikan pelaku yang menyampaikan pesan, tidak boleh dipakai untuk tindakan staf sendiri.",
-            "お伝[つた]えになります elevates the person relaying the message and cannot be used for your own action."
+            "Tepat. Urutannya 重[おも]そうですね。私[わたし]がお荷物[にもつ]をお持[も]ちします。",
+            "Correct. The order is 重[おも]そうですね。私[わたし]がお荷物[にもつ]をお持[も]ちします。"
           ]
         ],
         [
-          "ご伝[つた]えします",
+          "します",
           [
-            "伝[つた]える adalah verba asli Jepang, sehingga awalan yang benar adalah お, bukan ご.",
-            "伝[つた]える is a native Japanese verb, so the proper prefix is お, not ご."
+            "します menutup bentuk rendah hati お〜する di slot terakhir.",
+            "します closes the humble お〜する form in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pembawa acara ingin memperkenalkan pembicara tamu dengan rendah hati memakai 紹介[しょうかい]する, tetapi salah memilih pola keigo. Pilih perbaikan yang benar.",
-        "An event host wants to humbly introduce a guest speaker using 紹介[しょうかい]する, but chose the wrong keigo form. Choose the correct sentence."
+        "Lengkapi kalimat rendah hati berikut: saya akan segera memanggil kepala bagian.",
+        "Complete this humble sentence: I will call the department head right away."
       ],
-      "stem": "それでは、本日[ほんじつ]の講師[こうし]を私[わたし]から（ご紹介[しょうかい]になります）。",
-      "choices": [
-        [
-          "お紹介[しょうかい]します",
+      "stem": "",
+      "explanation": [
+        "お + akar ます 呼[よ]び + します: お呼[よ]びします.",
+        "お + ます-stem 呼[よ]び + します: お呼[よ]びします."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "少々[しょうしょう]お待[ま]ちください。すぐ部長[ぶちょう]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "紹介[しょうかい] adalah nomina serapan Tionghoa yang memakai awalan ご, bukan お.",
-            "紹介[しょうかい] is a Sino-Japanese noun that takes the prefix ご, not お."
+            "akan memanggil (呼[よ]ぶ · お〜する) · sopan",
+            "will call (呼[よ]ぶ · お〜する) · polite"
           ]
         ],
-        [
-          "ご紹介[しょうかい]ください",
+        "accepted": [
           [
-            "ご紹介[しょうかい]ください meminta pendengar yang memperkenalkan, tidak cocok dengan 私[わたし]から.",
-            "ご紹介[しょうかい]ください asks the audience to introduce the speaker, clashing with 私[わたし]から."
+            "お呼[よ]びします"
+          ],
+          [
+            "およびします"
           ]
         ],
-        [
-          "ご紹介[しょうかい]します",
-          [
-            "Tepat. Dengan subjek 私[わたし]から dan nomina serapan 紹介[しょうかい], bentuk rendah hati yang benar adalah ご紹介[しょうかい]します.",
-            "Correct. With 私[わたし]から and the Sino-Japanese noun 紹介[しょうかい], the right humble form is ご紹介[しょうかい]します."
-          ]
-        ],
-        [
-          "紹介[しょうかい]されます",
-          [
-            "紹介[しょうかい]されます adalah bentuk hormat atau pasif untuk orang lain, bukan tindakan rendah hati dari pembawa acara.",
-            "紹介[しょうかい]されます is a respectful or passive form for someone else, not the host’s own humble action."
-          ]
+        "sample": "少々[しょうしょう]お待[ま]ちください。すぐ部長[ぶちょう]をお呼[よ]びします。",
+        "traps": [
+          {
+            "patterns": [
+              "お呼[よ]びになります",
+              "およびになります"
+            ],
+            "feedback": [
+              "お〜になる adalah bahasa hormat untuk orang lain; di sini kamu sendiri yang memanggil, jadi pakai お呼[よ]びします.",
+              "お〜になる honors someone else; here you do the calling, so use humble お呼[よ]びします."
+            ]
+          },
+          {
+            "patterns": [
+              "お呼[よ]んでします",
+              "およんでします"
+            ],
+            "feedback": [
+              "Setelah お pakai akar ます 呼[よ]び, bukan bentuk て: お呼[よ]びします.",
+              "After お use ます-stem 呼[よ]び, not て-form: お呼[よ]びします."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat rendah hati berikut dengan kata kango: sekarang saya akan memandu (案内[あんない]) Anda ke ruang rapat.",
+        "Complete this humble sentence with a Sino-Japanese noun: I will now guide (案内[あんない]) you to the meeting room."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata kango memakai ご + Nomina + します: ご案内[あんない]します.",
+        "Sino-Japanese nouns take ご + Noun + します: ご案内[あんない]します."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "こちらへどうぞ。会議室[かいぎしつ]まで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan memandu (案内[あんない] · ご〜する) · sopan",
+            "will guide you (案内[あんない] · ご〜する) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "ご案内[あんない]します"
+          ],
+          [
+            "ごあんないします"
+          ],
+          [
+            "ご案内[あんない]いたします"
+          ],
+          [
+            "ごあんないいたします"
+          ]
+        ],
+        "sample": "こちらへどうぞ。会議室[かいぎしつ]までご案内[あんない]します。",
+        "traps": [
+          {
+            "patterns": [
+              "お案内[あんない]します",
+              "おあんないします"
+            ],
+            "feedback": [
+              "案内[あんない] adalah kango, jadi memakai awalan ご: ご案内[あんない]します.",
+              "案内[あんない] is Sino-Japanese, so it takes ご: ご案内[あんない]します."
+            ]
+          },
+          {
+            "patterns": [
+              "ご案内[あんない]になります",
+              "ごあんないになります"
+            ],
+            "feedback": [
+              "Kamu sendiri yang memandu tamu, jadi pakai bentuk rendah hati ご案内[あんない]します.",
+              "You are guiding the guest, so use humble ご案内[あんない]します."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Tamu meminta kamu meminjamkan pena sebentar. Jawab dengan rendah hati bahwa kamu akan meminjamkannya (貸[か]す).",
+        "A guest asks to borrow a pen. Humbly reply that you will lend one (貸[か]す)."
+      ],
+      "stem": "",
+      "explanation": [
+        "お + akar ます 貸[か]し + します: お貸[か]しします.",
+        "お + ます-stem 貸[か]し + します: お貸[か]しします."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、ペンを一本[いっぽん]借[か]りてもよろしいでしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、すぐ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan meminjamkan (貸[か]す · お〜する) · sopan",
+            "will lend it (貸[か]す · お〜する) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "お貸[か]しします"
+          ],
+          [
+            "おかしします"
+          ],
+          [
+            "お貸[か]しいたします"
+          ],
+          [
+            "おかしいたします"
+          ]
+        ],
+        "sample": "はい、すぐお貸[か]しします。",
+        "traps": [
+          {
+            "patterns": [
+              "お貸[か]しになります",
+              "おかしになります"
+            ],
+            "feedback": [
+              "Tindakan meminjamkan adalah tindakanmu sendiri, jadi gunakan rendah hati お貸[か]しします.",
+              "Lending is your own action, so use humble お貸[か]しします."
+            ]
+          },
+          {
+            "patterns": [
+              "お貸[か]してします",
+              "おかしてします"
+            ],
+            "feedback": [
+              "Pakai akar ます 貸[か]し bukan bentuk て: お貸[か]しします.",
+              "Use ます-stem 貸[か]し not て-form: お貸[か]しします."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -321,83 +321,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog berikut, lalu pilih pernyataan yang paling akurat sesuai percakapan tersebut.",
-        "Read the dialogue below and choose the statement that most accurately matches the conversation."
+        "Susun empat potongan berikut untuk menanyakan jam berapa kereta terakhir berangkat.",
+        "Arrange the four pieces to ask what time the last train leaves."
       ],
-      "stem": "A：この機械[きかい]、どうやって使[つか]うか知[し]っていますか。\nB：すみません、私[わたし]もよく分[わ]からないんです。説明書[せつめいしょ]を見[み]ましょうか。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          ["A bertanya apakah mesin ini masih berfungsi atau sudah rusak.","A asks whether the machine still works or is broken."],
+          "教[おし]えてください",
           [
-            "どうやって使[つか]うか menanyakan cara menggunakan mesin, bukan apakah mesin itu rusak atau tidak.",
-            "どうやって使[つか]うか asks how to operate the machine, not whether it is broken."
+            "教[おし]えてください menutup permintaan informasi di slot terakhir.",
+            "教[おし]えてください closes the request in the final slot."
           ]
         ],
         [
-          ["A menanyakan apakah B tahu cara memakai mesin itu, tetapi B juga tidak tahu dan menawarkan melihat buku petunjuk.","A asks whether B knows how to use the machine. B is also unsure and suggests checking the manual."],
+          "終電[しゅうでん]が",
           [
-            "Tepat. どうやって使[つか]うか menyematkan pertanyaan cara pemakaian sebelum 知[し]っていますか, dan B menjawab belum paham.",
-            "Correct. どうやって使[つか]うか embeds the question about how to use it before 知[し]っていますか, and B does not know either."
+            "終電[しゅうでん]が adalah subjek pertanyaan sisipan di slot pertama.",
+            "終電[しゅうでん]が is the embedded subject in slot 1."
           ]
         ],
         [
-          ["A meminta B membelikan buku petunjuk baru karena buku lama hilang.","A asks B to buy a new manual because the old one was lost."],
+          "出[で]るか",
           [
-            "B sendiri yang menawarkan melihat buku petunjuk (見[み]ましょうか), tidak ada cerita buku itu hilang.",
-            "B offers to look at the manual together (見[み]ましょうか); nobody mentions a lost manual."
+            "Tepat. Urutannya すみません、終電[しゅうでん]が何時[なんじ]に出[で]るか教[おし]えてください。",
+            "Correct. The order is すみません、終電[しゅうでん]が何時[なんじ]に出[で]るか教[おし]えてください。"
           ]
         ],
         [
-          ["B sudah tahu cara memakai mesin itu dan langsung mengajarkannya kepada A.","B already knows how to use the machine and immediately shows A how."],
+          "何時[なんじ]に",
           [
-            "B secara jelas mengatakan 私[わたし]もよく分[わ]からないんです (saya juga kurang tahu).",
-            "B explicitly says 私[わたし]もよく分[わ]からないんです (I don’t really know either)."
+            "何時[なんじ]に adalah kata tanya di slot kedua.",
+            "何時[なんじ]に is the question word in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya lupa kapan batas pengumpulan formulirnya”, tetapi menggabungkan kata tanya いつ dengan かどうか. Pilih perbaikan yang tepat.",
-        "A learner wants to say “I forgot when the form submission deadline is,” but combined いつ with かどうか. Choose the correct revision."
+        "Lengkapi kalimat berikut: saya lupa di mana saya meletakkan kunci.",
+        "Complete this sentence: I forgot where I put my key."
       ],
-      "stem": "申込書[もうしこみしょ]をいつまでに出[だ]すかどうか忘[わ]れてしまいました。",
-      "choices": [
-        [
-          "申込書[もうしこみしょ]をいつまでに出[だ]しますか忘[わ]れてしまいました。",
+      "stem": "",
+      "explanation": [
+        "Kata tanya どこに + bentuk biasa lampau 置[お]いた + か: どこに置[お]いたか.",
+        "Question word どこに + plain past 置[お]いた + か: どこに置[お]いたか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "かぎを",
+            "after": "忘[わす]れてしまいました。"
+          }
+        ],
+        "cues": [
           [
-            "Menghapus どうか sudah tepat, tetapi bentuk sopan 出[だ]します harus diubah ke bentuk biasa 出[だ]す.",
-            "Removing どうか is right, but polite 出[だ]します must change to plain form 出[だ]す."
+            "di mana meletakkan (どこ + 置[お]く · lampau + か)",
+            "where I put it (どこ + 置[お]く · past + か)"
           ]
         ],
-        [
-          "申込書[もうしこみしょ]をいつまでに出[だ]すだか忘[わ]れてしまいました。",
+        "accepted": [
           [
-            "Kata kerja 出[だ]す tidak pernah diikuti kopula だ sebelum か.",
-            "The verb 出[だ]す never takes the copula だ before か."
+            "どこに置[お]いたか"
+          ],
+          [
+            "どこにおいたか"
           ]
         ],
-        [
-          "申込書[もうしこみしょ]をいつまでに出[だ]すか忘[わ]れてしまいました。",
-          [
-            "Tepat. Dengan kata tanya いつまでに, gunakan bentuk biasa 出[だ]す diikuti か saja tanpa どうか.",
-            "Correct. With question word いつまでに, use plain 出[だ]す followed by か alone without どうか."
-          ]
-        ],
-        [
-          "申込書[もうしこみしょ]をいつまでに出[だ]すと忘[わ]れてしまいました。",
-          [
-            "Partikel と tidak dipakai untuk menyematkan pertanyaan sebelum 忘[わ]れてしまいました; gunakan か.",
-            "Particle と does not embed a question before 忘[わ]れてしまいました; use か."
-          ]
+        "sample": "かぎをどこに置[お]いたか忘[わす]れてしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "どこに置[お]きましたか",
+              "どこにおきましたか"
+            ],
+            "feedback": [
+              "Dalam pertanyaan sisipan, pakai bentuk biasa 置[お]いたか, bukan ましたか.",
+              "In an embedded question, use plain 置[お]いたか, not ましたか."
+            ]
+          },
+          {
+            "patterns": [
+              "どこに置[お]いたかどうか",
+              "どこにおいたかどうか"
+            ],
+            "feedback": [
+              "Karena sudah ada kata tanya どこ, gunakan か saja (bukan かどうか): どこに置[お]いたか.",
+              "With a question word どこ, use か only (not かどうか): どこに置[お]いたか."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: tolong beri tahu berapa biaya tiket masuknya.",
+        "Complete this sentence: please tell me how much the admission fee is."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina/kata tanya いくら membuang だ sebelum か: いくらか.",
+        "Question word いくら drops だ before か: いくらか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "入場料[にゅうじょうりょう]が",
+            "after": "知[し]っていますか。"
+          }
+        ],
+        "cues": [
+          [
+            "berapa harganya (いくら + か)",
+            "how much it is (いくら + か)"
+          ]
+        ],
+        "accepted": [
+          [
+            "いくらか"
+          ]
+        ],
+        "sample": "入場料[にゅうじょうりょう]がいくらか知[し]っていますか。",
+        "traps": [
+          {
+            "patterns": [
+              "いくらだか"
+            ],
+            "feedback": [
+              "Buang だ sebelum か: いくらか.",
+              "Drop だ before か: いくらか."
+            ]
+          },
+          {
+            "patterns": [
+              "いくらですか"
+            ],
+            "feedback": [
+              "Dalam klausa sisipan jangan memakai です: pakai いくらか.",
+              "Do not use です inside an embedded clause: use いくらか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu tahu kapan ujian berikutnya dimulai. Jawab bahwa kamu tidak tahu kapan mulainya.",
+        "Your friend asks if you know when the next exam starts. Reply that you do not know when it starts."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata tanya いつ + bentuk biasa 始[はじ]まる + か: いつ始[はじ]まるか.",
+        "Question word いつ + plain 始[はじ]まる + か: いつ始[はじ]まるか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "次[つぎ]のテストはいつ始[はじ]まりますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、",
+            "after": "分[わ]かりません。"
+          }
+        ],
+        "cues": [
+          [
+            "kapan dimulai (いつ + 始[はじ]まる + か)",
+            "when it starts (いつ + 始[はじ]まる + か)"
+          ]
+        ],
+        "accepted": [
+          [
+            "いつ始[はじ]まるか"
+          ],
+          [
+            "いつはじまるか"
+          ]
+        ],
+        "sample": "すみません、いつ始[はじ]まるか分[わ]かりません。",
+        "traps": [
+          {
+            "patterns": [
+              "いつ始[はじ]まりますか",
+              "いつはじまりますか"
+            ],
+            "feedback": [
+              "Ubah 始[はじ]まります ke bentuk biasa 始[はじ]まる sebelum か: いつ始[はじ]まるか.",
+              "Change 始[はじ]まります to plain 始[はじ]まる before か: いつ始[はじ]まるか."
+            ]
+          },
+          {
+            "patterns": [
+              "いつ始[はじ]まるかどうか",
+              "いつはじまるかどうか"
+            ],
+            "feedback": [
+              "Sudah ada kata tanya いつ, jadi jangan tambah どうか: いつ始[はじ]まるか.",
+              "With question word いつ, do not add どうか: いつ始[はじ]まるか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

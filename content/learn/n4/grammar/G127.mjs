@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang resepsionis, rekanmu (A) bertanya apakah ketua komite sudah tiba di ruang rapat. Lengkapi pertanyaan A memakai bentuk hormat dari 来[く]る.",
-        "At reception, your coworker (A) asks if the committee chair has arrived at the meeting room. Complete A’s question with the respectful form of 来[く]る."
+        "Susun empat potongan berikut untuk menyatakan dengan hormat bahwa profesor sudah pulang pukul lima.",
+        "Arrange the four pieces to respectfully say the professor went home at five."
       ],
-      "stem": "A：委員長[いいんちょう]はもう会議室[かいぎしつ]に＿＿か。\nB：はい、五分[ごふん]前[まえ]に席[せき]に着[つ]かれました。",
+      "stem": "",
+      "starOrder": {
+        "before": "教授[きょうじゅ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "来[こ]られました",
+          "五時[ごじ]に",
           [
-            "Tepat. Bentuk hormat 〜(ら)れる dari verba tak beraturan 来[く]る adalah 来[こ]られる, dan bentuk lampau sopannya 来[こ]られました.",
-            "Correct. The respectful 〜(ら)れる form of irregular 来[く]る is 来[こ]られる, giving polite past 来[こ]られました."
+            "五時[ごじ]に menyebut jam pulang di slot kedua.",
+            "五時[ごじ]に gives the time in slot 2."
           ]
         ],
         [
-          "来[く]るられました",
+          "帰[かえ]られました",
           [
-            "Akhiran られる tidak menempel pada bentuk kamus 来[く]る secara utuh. Bentuk hormatnya adalah 来[こ]られる, dengan bacaan pangkal こ.",
-            "Do not attach られる to the full dictionary form 来[く]る. The respectful form is 来[こ]られる, with the stem reading こ."
+            "帰[かえ]られました menutup verba hormat 〜(ら)れる di slot terakhir.",
+            "帰[かえ]られました closes the respectful 〜(ら)れる verb in the final slot."
           ]
         ],
         [
-          "来[こ]させられました",
+          "もう",
           [
-            "来[こ]させられました berarti “dipaksa datang”. Rekanmu hanya ingin mengecek apakah ketua sudah tiba.",
-            "来[こ]させられました means “was made to come.” Your coworker only wants to know whether the chair has arrived."
+            "Tepat. Urutannya 教授[きょうじゅ]は今日[きょう]五時[ごじ]にもう帰[かえ]られました。",
+            "Correct. The order is 教授[きょうじゅ]は今日[きょう]五時[ごじ]にもう帰[かえ]られました。"
           ]
         ],
         [
-          "来[き]てくれました",
+          "今日[きょう]",
           [
-            "来[き]てくれました mengungkapkan bahwa kedatangan seseorang membantu penutur. Pertanyaan ini meminta bentuk hormat untuk mengecek kedatangan ketua.",
-            "来[き]てくれました presents coming as a favor to the speaker. The question asks for a respectful form to check whether the chair has arrived."
+            "今日[きょう] menyebut hari ini di slot pertama.",
+            "今日[きょう] states today in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar ingin melaporkan dengan hormat bahwa profesor berbicara dalam rapat, tetapi keliru menumpuk dua bentuk hormat (二重敬語[にじゅうけいご]). Pilih perbaikan yang tepat.",
-        "A learner wants to report respectfully that the professor spoke at the meeting, but accidentally stacked double honorifics (二重敬語[にじゅうけいご]). Choose the correct revision."
+        "Lengkapi kalimat hormat berikut: kepala bagian besok akan berangkat ke Osaka.",
+        "Complete this respectful sentence: the department head will go to Osaka tomorrow."
       ],
-      "stem": "教授[きょうじゅ]は会議[かいぎ]で新[あたら]しい計画[けいかく]について（お話[はな]しになられました）。",
-      "choices": [
-        [
-          "話[はな]させられました",
+      "stem": "",
+      "explanation": [
+        "Bentuk hormat 〜(ら)れる dari 出張[しゅっちょう]する adalah 出張[しゅっちょう]されます.",
+        "Respectful 〜(ら)れる of 出張[しゅっちょう]する is 出張[しゅっちょう]されます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "部長[ぶちょう]は明日[あした]、大阪[おおさか]へ",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "話[はな]させられました adalah pasif-kausatif yang berarti profesor dipaksa berbicara, bukan bentuk hormat.",
-            "話[はな]させられました is causative passive meaning the professor was forced to speak, not respectful."
+            "akan dinas (出張[しゅっちょう]する · hormat られる) · sopan",
+            "will travel for business (出張[しゅっちょう]する · respectful られる) · polite"
           ]
         ],
-        [
-          "話[はな]せました",
+        "accepted": [
           [
-            "話[はな]せました adalah bentuk potensial (“bisa berbicara”), bukan bentuk hormat 尊敬語[そんけいご].",
-            "話[はな]せました is the potential form (“was able to speak”), not a respectful honorific."
+            "出張[しゅっちょう]されます"
+          ],
+          [
+            "しゅっちょうされます"
           ]
         ],
-        [
-          "お話[はな]ししました",
-          [
-            "お話[はな]ししました adalah bentuk rendah hati untuk tindakan pembicara sendiri, tidak boleh dipakai untuk subjek 教授[きょうじゅ]は.",
-            "お話[はな]ししました is humble and used for the speaker’s own action, never for the subject 教授[きょうじゅ]は."
-          ]
-        ],
-        [
-          "話[はな]されました",
-          [
-            "Tepat. Cukup gunakan satu bentuk hormat saja: 話[はな]されました (atau お話[はな]しになりました), jangan menggabungkan keduanya menjadi お話[はな]しになられました.",
-            "Correct. Use just one honorific form—話[はな]されました (or お話[はな]しになりました)—instead of stacking both into お話[はな]しになられました."
-          ]
+        "sample": "部長[ぶちょう]は明日[あした]、大阪[おおさか]へ出張[しゅっちょう]されます。",
+        "traps": [
+          {
+            "patterns": [
+              "出張[しゅっちょう]させます",
+              "しゅっちょうさせます"
+            ],
+            "feedback": [
+              "させます adalah kausatif (“menyuruh dinas”); bentuk hormat memakai 出張[しゅっちょう]されます.",
+              "させます is causative (“make someone go”); respectful form uses 出張[しゅっちょう]されます."
+            ]
+          },
+          {
+            "patterns": [
+              "出張[しゅっちょう]しられます",
+              "しゅっちょうしられます"
+            ],
+            "feedback": [
+              "Bentuk hormat 〜(ら)れる dari する adalah される: 出張[しゅっちょう]されます.",
+              "Respectful 〜(ら)れる of する is される: 出張[しゅっちょう]されます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat hormat berikut: apakah guru sudah membaca email tadi?",
+        "Complete this respectful sentence: did the teacher read the email earlier?"
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 読[よ]む → 読[よ]まれました.",
+        "Group 1 読[よ]む → 読[よ]まれました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "先生[せんせい]はさっきのメールをもう",
+            "after": "か。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah membaca (読[よ]む · hormat られる · lampau) · sopan",
+            "read (読[よ]む · respectful られる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "読[よ]まれました"
+          ],
+          [
+            "よまれました"
+          ]
+        ],
+        "sample": "先生[せんせい]はさっきのメールをもう読[よ]まれましたか。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]ませました",
+              "よませました"
+            ],
+            "feedback": [
+              "読[よ]ませました adalah kausatif; untuk menghormati tindakan guru, pakai 読[よ]まれました.",
+              "読[よ]ませました is causative; to show respect to the teacher, use 読[よ]まれました."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]みられました",
+              "よみられました"
+            ],
+            "feedback": [
+              "Golongan 1 読[よ]む berubah む → まれる: 読[よ]まれました.",
+              "Group 1 読[よ]む shifts む → まれる: 読[よ]まれました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekanmu bertanya jam berapa direktur tiba di kantor pagi ini. Jawab dengan hormat bahwa beliau tiba pukul delapan.",
+        "Your coworker asks when the president arrived this morning. Respectfully reply that they arrived at eight."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 着[つ]く → 着[つ]かれました.",
+        "Group 1 着[つ]く → 着[つ]かれました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "社長[しゃちょう]は今朝[けさ]何時[なんじ]ごろ会社[かいしゃ]にいらっしゃいましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "八時[はちじ]ごろ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tiba (着[つ]く · hormat られる · lampau) · sopan",
+            "arrived (着[つ]く · respectful られる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "着[つ]かれました"
+          ],
+          [
+            "つかれました"
+          ]
+        ],
+        "sample": "八時[はちじ]ごろ着[つ]かれました。",
+        "traps": [
+          {
+            "patterns": [
+              "着[つ]きました",
+              "つきました"
+            ],
+            "feedback": [
+              "Untuk tindakan direktur, tingkatkan ke bentuk hormat 着[つ]かれました.",
+              "For the president’s action, elevate to respectful 着[つ]かれました."
+            ]
+          },
+          {
+            "patterns": [
+              "着[つ]かせました",
+              "つかせました"
+            ],
+            "feedback": [
+              "着[つ]かせました adalah kausatif; bentuk hormat adalah 着[つ]かれました.",
+              "着[つ]かせました is causative; the respectful form is 着[つ]かれました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

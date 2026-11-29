@@ -321,83 +321,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca kalimat berikut, lalu pilih pernyataan yang paling akurat menjelaskan maknanya.",
-        "Read the sentence below and choose the statement that most accurately captures its meaning."
+        "Susun empat potongan berikut untuk menyampaikan pendapat bahwa kelas hari ini sangat bermanfaat.",
+        "Arrange the four pieces to share your opinion that today’s class was very useful."
       ],
-      "stem": "ケンさんは、もう駅[えき]に着[つ]いたと思[おも]います。",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]の授業[じゅぎょう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "c",
+        "d",
+        "a"
+      ],
       "choices": [
         [
-          ["Pembicara menduga bahwa Ken sekarang sudah tiba di stasiun.","The speaker thinks Ken has already arrived at the station."],
+          "と思[おも]います",
           [
-            "Tepat. Bentuk lampau 着[つ]いた di depan と思[おも]います menyatakan perkiraan pembicara tentang kejadian yang sudah selesai.",
-            "Correct. Past plain 着[つ]いた before と思[おも]います expresses the speaker’s inference about a completed event."
+            "と思[おも]います menutup pendapat pribadi di slot terakhir.",
+            "と思[おも]います closes the personal opinion in the final slot."
           ]
         ],
         [
-          ["Ken berkata langsung kepada pembicara bahwa ia baru berangkat ke stasiun.","Ken told the speaker directly that he had just left for the station."],
+          "とても",
           [
-            "思[おも]います menyatakan dugaan pembicara sendiri, bukan laporan ucapan Ken, dan 着[つ]いた berarti sudah tiba.",
-            "思[おも]います gives the speaker’s own guess rather than Ken’s quote, and 着[つ]いた means already arrived."
+            "とても menguatkan kata sifat di slot pertama.",
+            "とても intensifies the adjective in slot 1."
           ]
         ],
         [
-          ["Pembicara berniat pergi menyusul Ken ke stasiun sebentar lagi.","The speaker plans to catch up with Ken at the station soon."],
+          "役[やく]に",
           [
-            "Niat diri sendiri memakai bentuk volisional (行[い]こうと思[おも]います), bukan bentuk lampau 着[つ]いたと思[おも]います.",
-            "Personal intention uses the volitional form (行[い]こうと思[おも]います), not past plain 着[つ]いたと思[おも]います."
+            "役[やく]に membuka ungkapan bermanfaat di slot kedua.",
+            "役[やく]に opens the useful expression in slot 2."
           ]
         ],
         [
-          ["Ken sendiri berpikir bahwa pembicara belum sampai di stasiun.","Ken thinks the speaker has not arrived at the station yet."],
+          "立[た]った",
           [
-            "Topik ケンさんは menjadi subjek klausa dugaan 着[つ]いた, sedangkan yang berpikir (と思[おも]います) adalah pembicara.",
-            "ケンさんは is the subject of 着[つ]いた, while the thinker of と思[おも]います is the speaker."
+            "Tepat. Urutannya 今日[きょう]の授業[じゅぎょう]はとても役[やく]に立[た]ったと思[おも]います。",
+            "Correct. The order is 今日[きょう]の授業[じゅぎょう]はとても役[やく]に立[た]ったと思[おも]います。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Menurut saya tas ini agak mahal”, tetapi menambahkan だ setelah adjektiva い 高[たか]い. Pilih perbaikan yang benar.",
-        "A learner wants to say “I think this bag is a little expensive,” but inserted だ after the い-adjective 高[たか]い. Choose the correct revision."
+        "Lengkapi kalimat pendapat berikut: menurut saya, harga tas ini agak mahal.",
+        "Complete this opinion sentence: I think this bag is a bit expensive."
       ],
-      "stem": "このかばんは少[すこ]し高[たか]いだと思[おも]います。",
-      "choices": [
-        [
-          "このかばんは少[すこ]し高[たか]いですと思[おも]います。",
+      "stem": "",
+      "explanation": [
+        "Kata sifat い tetap dalam bentuk biasa sebelum と思[おも]います: 高[たか]いと思[おも]います.",
+        "い-adjectives stay in plain form before と思[おも]います: 高[たか]いと思[おも]います."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このかばんは少[すこ]し",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Bentuk sopan です tidak boleh muncul sebelum partikel kutip と pada と思[おも]います.",
-            "Polite です cannot appear before the quotation particle と in と思[おも]います."
+            "saya pikir mahal (高[たか]い + と思[おも]う) · sopan",
+            "think it is expensive (高[たか]い + と思[おも]う) · polite"
           ]
         ],
-        [
-          "このかばんは少[すこ]し高[たか]いと思[おも]うです。",
+        "accepted": [
           [
-            "Kata kerja 思[おも]う tidak langsung diikuti です; bentuk sopannya adalah 思[おも]います.",
-            "The verb 思[おも]う does not take です directly; its polite form is 思[おも]います."
+            "高[たか]いと思[おも]います"
+          ],
+          [
+            "たかいとおもいます"
           ]
         ],
-        [
-          "このかばんは少[すこ]し高[たか]いと思[おも]います。",
-          [
-            "Tepat. Adjektiva い 高[たか]い langsung menyambung ke と思[おも]います tanpa kopula だ.",
-            "Correct. The い-adjective 高[たか]い connects directly to と思[おも]います without the copula だ."
-          ]
-        ],
-        [
-          "このかばんは少[すこ]し高[たか]いだと言[い]います。",
-          [
-            "Selain masih keliru menaruh だ setelah 高[たか]い, 言[い]います mengubah makna dari berpendapat menjadi berkata.",
-            "Besides keeping the incorrect だ after 高[たか]い, 言[い]います changes the meaning from thinking to saying."
-          ]
+        "sample": "このかばんは少[すこ]し高[たか]いと思[おも]います。",
+        "traps": [
+          {
+            "patterns": [
+              "高[たか]いですと思[おも]います",
+              "たかいですとおもいます"
+            ],
+            "feedback": [
+              "Jangan memakai です sebelum と思[おも]います: pakai bentuk biasa 高[たか]いと思[おも]います.",
+              "Do not use です before と思[おも]います: use plain 高[たか]いと思[おも]います."
+            ]
+          },
+          {
+            "patterns": [
+              "高[たか]いだと思[おも]います",
+              "たかいだとおもいます"
+            ],
+            "feedback": [
+              "Kata sifat い tidak memakai だ sebelum と思[おも]います: 高[たか]いと思[おも]います.",
+              "い-adjectives never take だ before と思[おも]います: 高[たか]いと思[おも]います."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat pendapat berikut dengan kata sifat な: saya rasa metode ini sangat praktis.",
+        "Complete this opinion with a な-adjective: I think this method is very convenient."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な afirmatif wajib memakai だ sebelum と思[おも]います: 便利[べんり]だと思[おも]います.",
+        "Affirmative な-adjectives require だ before と思[おも]います: 便利[べんり]だと思[おも]います."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このアプリはとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "saya rasa praktis (便利[べんり] + と思[おも]う) · sopan",
+            "think it is convenient (便利[べんり] + と思[おも]う) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "便利[べんり]だと思[おも]います"
+          ],
+          [
+            "べんりだとおもいます"
+          ]
+        ],
+        "sample": "このアプリはとても便利[べんり]だと思[おも]います。",
+        "traps": [
+          {
+            "patterns": [
+              "便利[べんり]と思[おも]います",
+              "べんりとおもいます"
+            ],
+            "feedback": [
+              "Kata sifat な memerlukan だ sebelum と: 便利[べんり]だと思[おも]います.",
+              "な-adjectives need だ before と: 便利[べんり]だと思[おも]います."
+            ]
+          },
+          {
+            "patterns": [
+              "便利[べんり]ですと思[おも]います",
+              "べんりですとおもいます"
+            ],
+            "feedback": [
+              "Ubah です ke bentuk biasa だ sebelum と思[おも]います: 便利[べんり]だと思[おも]います.",
+              "Change です to plain だ before と思[おも]います: 便利[べんり]だと思[おも]います."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah besok akan turun hujan. Jawab bahwa menurutmu hujan tidak akan turun.",
+        "Your friend asks if it will rain tomorrow. Reply that you think it will not rain."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pakai bentuk biasa negatif 降[ふ]らない sebelum と思[おも]います.",
+        "Use plain negative 降[ふ]らない before と思[おも]います."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]、雨[あめ]が降[ふ]るでしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、たぶん",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "saya pikir tidak turun hujan (降[ふ]る · negatif + と思[おも]う) · sopan",
+            "think it will not rain (降[ふ]る · negative + と思[おも]う) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "降[ふ]らないと思[おも]います"
+          ],
+          [
+            "ふらないとおもいます"
+          ]
+        ],
+        "sample": "いいえ、たぶん降[ふ]らないと思[おも]います。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]りませんと思[おも]います",
+              "ふりませんとおもいます"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa 降[ふ]らない, bukan ません, sebelum と思[おも]います.",
+              "Use plain 降[ふ]らない, not ません, before と思[おも]います."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]ると思[おも]いません",
+              "ふるとおもいません"
+            ],
+            "feedback": [
+              "Untuk “saya rasa tidak turun”, negasinya ditaruh di dalam klausa: 降[ふ]らないと思[おも]います.",
+              "To say “I think it will not rain,” negate the inner clause: 降[ふ]らないと思[おも]います."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

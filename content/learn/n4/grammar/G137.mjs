@@ -290,28 +290,40 @@ export default {
       "stem": "ゼミの発表[はっぴょう]のために、環境問題[かんきょうもんだい]について調[しら]べました。",
       "choices": [
         [
-          ["Masalah lingkungan adalah topik yang diteliti pembicara demi presentasi seminar.","The speaker researched environmental issues as the topic of the seminar presentation."],
+          [
+            "Masalah lingkungan adalah topik yang diteliti pembicara demi presentasi seminar.",
+            "The speaker researched environmental issues as the topic of the seminar presentation."
+          ],
           [
             "Tepat. 環境問題[かんきょうもんだい]について menandai masalah lingkungan sebagai pokok bahasan yang diteliti (調[しら]べました).",
             "Correct. 環境問題[かんきょうもんだい]について marks environmental issues as the subject matter researched (調[しら]べました)."
           ]
         ],
         [
-          ["Masalah lingkungan adalah sumber berita yang melaporkan jadwal presentasi seminar.","Environmental issues are the source that announced the presentation schedule."],
+          [
+            "Masalah lingkungan adalah sumber berita yang melaporkan jadwal presentasi seminar.",
+            "Environmental issues are the source that announced the presentation schedule."
+          ],
           [
             "〜について menandai topik kajian, bukan sumber berita; untuk sumber berita dipakai 〜によると.",
             "〜について marks a study topic rather than a news source; citing a source uses 〜によると."
           ]
         ],
         [
-          ["Presentasi seminar dibatalkan akibat masalah lingkungan yang terjadi mendadak.","The seminar presentation was canceled because of a sudden environmental problem."],
+          [
+            "Presentasi seminar dibatalkan akibat masalah lingkungan yang terjadi mendadak.",
+            "The seminar presentation was canceled because of a sudden environmental problem."
+          ],
           [
             "〜について tidak menyatakan sebab pembatalan; verba utamanya adalah 調[しら]べました (meneliti).",
             "〜について does not state a cause of cancellation; the main verb is 調[しら]べました (researched)."
           ]
         ],
         [
-          ["Cara presentasi seminar berbeda-beda tergantung pada jenis masalah lingkungannya.","The presentation method changes depending on the type of environmental issue."],
+          [
+            "Cara presentasi seminar berbeda-beda tergantung pada jenis masalah lingkungannya.",
+            "The presentation method changes depending on the type of environmental issue."
+          ],
           [
             "Makna “tergantung pada” dinyatakan dengan 〜によって, bukan 〜について.",
             "The meaning “depending on” is expressed by 〜によって, not 〜について."
@@ -321,83 +333,231 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pada rapat klub, semua anggota berdiskusi membahas aturan baru bersama-sama. Pilih ungkapan yang tepat untuk menandai topik diskusi tersebut.",
-        "At the club meeting, all members discussed the new rules together. Choose the right expression to mark the topic of discussion."
+        "Susun empat potongan berikut untuk memperkenalkan topik presentasi tentang budaya Jepang.",
+        "Arrange the four pieces to introduce a presentation topic about Japanese culture."
       ],
-      "stem": "今日[きょう]の会議[かいぎ]で、新[あたら]しいルール＿＿みんなで意見[いけん]を話[はな]し合[あ]いました。",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          "によると",
+          "発表[はっぴょう]します",
           [
-            "によると menyebut sumber informasi dan menuntut akhiran laporan seperti 〜そうです, tidak cocok sebelum 意見[いけん]を話[はな]し合[あ]いました.",
-            "によると cites an information source and pairs with a report ending like 〜そうです, not with 意見[いけん]を話[はな]し合[あ]いました."
+            "発表[はっぴょう]します menutup tindakan presentasi di slot terakhir.",
+            "発表[はっぴょう]します closes the presentation in the final slot."
           ]
         ],
         [
-          "によって",
+          "日本[にほん]の",
           [
-            "によって menyatakan pelaku, cara, sebab, atau variasi (“tergantung pada”), bukan topik yang didiskusikan.",
-            "によって marks an agent, means, cause, or variation (“depending on”), not the topic being discussed."
+            "日本[にほん]の menerangkan budaya di slot pertama.",
+            "日本[にほん]の modifies culture in slot 1."
           ]
         ],
         [
           "について",
           [
-            "Tepat. 新[あたら]しいルールについて menandai aturan baru sebagai topik yang dibahas bersama lewat 話[はな]し合[あ]いました.",
-            "Correct. 新[あたら]しいルールについて identifies the new rules as the topic discussed together with 話[はな]し合[あ]いました."
+            "Tepat. Urutannya 今日[きょう]は日本[にほん]の食文化[しょくぶんか]について発表[はっぴょう]します。",
+            "Correct. The order is 今日[きょう]は日本[にほん]の食文化[しょくぶんか]について発表[はっぴょう]します。"
           ]
         ],
         [
-          "のはずで",
+          "食文化[しょくぶんか]",
           [
-            "のはずで menyatakan perkiraan logis dan tidak berfungsi memperkenalkan topik diskusi rapat.",
-            "のはずで relates to logical expectation and cannot introduce a meeting discussion topic."
+            "食文化[しょくぶんか] menyebut topik budaya makan di slot kedua.",
+            "食文化[しょくぶんか] names food culture in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya menulis laporan tentang budaya makanan Jepang”, tetapi menyisipkan partikel yang salah sebelum について. Pilih perbaikan yang benar.",
-        "A learner wants to say “I wrote a report about Japanese food culture,” but inserted an incorrect particle before について. Choose the correct revision."
+        "Lengkapi kalimat berikut: di perpustakaan saya membaca buku tentang sejarah kota ini.",
+        "Complete this sentence: at the library I read a book about this town’s history."
       ],
-      "stem": "日本[にほん]の食文化[しょくぶんか]をについてレポートを書[か]きました。",
-      "choices": [
-        [
-          "日本[にほん]の食文化[しょくぶんか]のについてレポートを書[か]きました。",
+      "stem": "",
+      "explanation": [
+        "Ketika menerangkan nomina 本[ほん], について berubah menjadi についての: 歴史[れきし]についての本[ほん].",
+        "When modifying a noun 本[ほん], について becomes についての: 歴史[れきし]についての本[ほん]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "図書館[としょかん]でこの町[まち]の歴史[れきし]",
+            "after": "本[ほん]を読[よ]みました。"
+          }
+        ],
+        "cues": [
           [
-            "Partikel の juga tidak boleh diletakkan di depan について; tempelkan について langsung pada nomina.",
-            "The particle の cannot precede について either; attach について straight to the noun."
+            "tentang (sebelum nomina · について + の)",
+            "about (before a noun · について + の)"
           ]
         ],
-        [
-          "日本[にほん]の食文化[しょくぶんか]についてをレポートを書[か]きました。",
+        "accepted": [
           [
-            "Partikel を tidak dipakai setelah について, apalagi objek レポート sudah ditandai を.",
-            "The particle を does not follow について, and the object レポート is already marked with を."
+            "についての"
           ]
         ],
-        [
-          "日本[にほん]の食文化[しょくぶんか]によるとレポートを書[か]きました。",
-          [
-            "によると mengubah peran 食文化[しょくぶんか] menjadi sumber kabar, bukan topik laporan yang ditulis.",
-            "によると turns 食文化[しょくぶんか] into an information source rather than the topic of the report."
-          ]
-        ],
-        [
-          "日本[にほん]の食文化[しょくぶんか]についてレポートを書[か]きました。",
-          [
-            "Tepat. Hapus を di depan について agar nomina 食文化[しょくぶんか] langsung tersambung ke について.",
-            "Correct. Remove を before について so the noun 食文化[しょくぶんか] attaches directly to について."
-          ]
+        "sample": "図書館[としょかん]でこの町[まち]の歴史[れきし]についての本[ほん]を読[よ]みました。",
+        "traps": [
+          {
+            "patterns": [
+              "について"
+            ],
+            "feedback": [
+              "Karena diikuti langsung oleh nomina 本[ほん], tambahkan の: についての.",
+              "Because noun 本[ほん] follows directly, add の: についての."
+            ]
+          },
+          {
+            "patterns": [
+              "によっての"
+            ],
+            "feedback": [
+              "によって berarti “oleh/tergantung”; topik pembahasan memakai についての.",
+              "によって means “by/depending on”; a topic uses についての."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: saya ingin bertanya sedikit tentang cara mendaftar kelas.",
+        "Complete this sentence: I would like to ask a little about how to apply for the class."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina topik + について + verba 聞[き]く／質問[しつもん]する.",
+        "Topic noun + について + verb 聞[き]く / 質問[しつもん]する."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "申[もう]し込[こ]みの方法[ほうほう]",
+            "after": "少[すこ]し質問[しつもん]してもいいですか。"
+          }
+        ],
+        "cues": [
+          [
+            "tentang (について)",
+            "about (について)"
+          ]
+        ],
+        "accepted": [
+          [
+            "について"
+          ]
+        ],
+        "sample": "申[もう]し込[こ]みの方法[ほうほう]について少[すこ]し質問[しつもん]してもいいですか。",
+        "traps": [
+          {
+            "patterns": [
+              "についての"
+            ],
+            "feedback": [
+              "Di sini diikuti verba bukan nomina, jadi pakai について tanpa の.",
+              "Here a verb follows rather than a noun, so use について without の."
+            ]
+          },
+          {
+            "patterns": [
+              "によると"
+            ],
+            "feedback": [
+              "によると menyebut sumber kabar; topik pertanyaan memakai について.",
+              "によると cites a source; a question topic uses について."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Dosen bertanya apa tema laporanmu bulan depan. Jawab bahwa kamu akan menulis tentang energi terbarukan (環境[かんきょう]).",
+        "Your professor asks what your report topic is. Reply that you will write about the environment (環境[かんきょう])."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina 環境[かんきょう] + について + 書[か]く.",
+        "Noun 環境[かんきょう] + について + 書[か]く."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "来月[らいげつ]のレポート、テーマは何[なに]に決[き]めましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "日本[にほん]の",
+            "after": "書[か]こうと思[おも]っています。"
+          }
+        ],
+        "cues": [
+          [
+            "tentang lingkungan (環境[かんきょう] + について)",
+            "about the environment (環境[かんきょう] + について)"
+          ]
+        ],
+        "accepted": [
+          [
+            "環境[かんきょう]について"
+          ],
+          [
+            "かんきょうについて"
+          ]
+        ],
+        "sample": "日本[にほん]の環境[かんきょう]について書[か]こうと思[おも]っています。",
+        "traps": [
+          {
+            "patterns": [
+              "環境[かんきょう]についての",
+              "かんきょうについての"
+            ],
+            "feedback": [
+              "Diikuti verba 書[か]こうと思[おも]っています, jadi jangan pakai の: 環境[かんきょう]について.",
+              "Followed by verb 書[か]こうと思[おも]っています, so drop の: 環境[かんきょう]について."
+            ]
+          },
+          {
+            "patterns": [
+              "環境[かんきょう]によって",
+              "かんきょうによって"
+            ],
+            "feedback": [
+              "によって berarti “tergantung lingkungan”; topik tulisan memakai 環境[かんきょう]について.",
+              "によって means “depending on the environment”; the essay topic uses 環境[かんきょう]について."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

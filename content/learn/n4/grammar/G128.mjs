@@ -287,28 +287,40 @@ export default {
       "stem": "佐藤[さとう]様[さま]は三階[さんがい]のラウンジでお休[やす]みになっています。",
       "choices": [
         [
-          ["Petugas hotel meminta Pak Sato agar segera pergi beristirahat di lantai tiga.","The hotel clerk asks Mr. Sato to go rest on the third floor right away."],
+          [
+            "Petugas hotel meminta Pak Sato agar segera pergi beristirahat di lantai tiga.",
+            "The hotel clerk asks Mr. Sato to go rest on the third floor right away."
+          ],
           [
             "Untuk meminta atau mempersilakan tamu beristirahat, akhirannya adalah お休[やす]みください, bukan お休[やす]みになっています.",
             "Inviting the guest to rest would end in お休[やす]みください, not お休[やす]みになっています."
           ]
         ],
         [
-          ["Petugas hotel sendiri sedang beristirahat di ruang santai lantai tiga.","The hotel clerk is resting in the third-floor lounge."],
+          [
+            "Petugas hotel sendiri sedang beristirahat di ruang santai lantai tiga.",
+            "The hotel clerk is resting in the third-floor lounge."
+          ],
           [
             "お休[やす]みになっています adalah bentuk hormat untuk subjek 佐藤[さとう]様[さま], bukan tindakan petugas sendiri.",
             "お休[やす]みになっています is a respectful form honoring the subject 佐藤[さとう]様[さま], not the clerk’s own rest."
           ]
         ],
         [
-          ["Pak Sato sudah keluar meninggalkan hotel dari lantai tiga.","Mr. Sato has already left the hotel from the third floor."],
+          [
+            "Pak Sato sudah keluar meninggalkan hotel dari lantai tiga.",
+            "Mr. Sato has already left the hotel from the third floor."
+          ],
           [
             "お休[やす]みになっています berasal dari 休[やす]む (beristirahat) dalam bentuk sedang berlangsung, bukan meninggalkan hotel.",
             "お休[やす]みになっています comes from 休[やす]む (to rest) in ongoing state, not leaving the hotel."
           ]
         ],
         [
-          ["Pak Sato saat ini sedang beristirahat di ruang santai lantai tiga (disampaikan dengan bentuk hormat).","Mr. Sato is resting in the third-floor lounge, described using an honorific."],
+          [
+            "Pak Sato saat ini sedang beristirahat di ruang santai lantai tiga (disampaikan dengan bentuk hormat).",
+            "Mr. Sato is resting in the third-floor lounge, described using an honorific."
+          ],
           [
             "Tepat. お休[やす]みになっています memakai お＋Vます-stem＋になっている untuk melaporkan dengan hormat bahwa Pak Sato sedang beristirahat.",
             "Correct. お休[やす]みになっています uses お＋ます-stem＋になっている to respectfully report that Mr. Sato is currently resting."
@@ -318,83 +330,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di seminar, pembawa acara bertanya dengan hormat kepada para hadirin apakah mereka akan memakai layanan bus antar-jemput. Pilih bentuk yang tepat untuk verba majemuk 利用[りよう]する.",
-        "At a seminar, the host respectfully asks guests whether they will use the shuttle bus. Choose the right respectful form for the compound verb 利用[りよう]する."
+        "Susun empat potongan berikut untuk menyatakan dengan hormat bahwa direktur sedang menunggu di ruang tamu.",
+        "Arrange the four pieces to respectfully say the president is waiting in the reception room."
       ],
-      "stem": "お帰[かえ]りの際[さい]、送迎[そうげい]バスを＿＿か。",
+      "stem": "",
+      "starOrder": {
+        "before": "社長[しゃちょう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ],
       "choices": [
         [
-          "お利用[りよう]しになります",
+          "応接室[おうせつしつ]で",
           [
-            "Verba majemuk serapan Tionghoa seperti 利用[りよう]する tidak memakai お maupun し sebelum になる.",
-            "Sino-Japanese compound verbs like 利用[りよう]する do not take お or し before になる."
+            "応接室[おうせつしつ]で menyebut ruang tamu di slot pertama.",
+            "応接室[おうせつしつ]で names the reception room in slot 1."
           ]
         ],
         [
-          "ご利用[りよう]します",
+          "になって",
           [
-            "ご利用[りよう]します adalah bentuk rendah hati untuk tindakan pihak pembicara sendiri, bukan untuk tamu.",
-            "ご利用[りよう]します is humble and refers to the speaker’s own use, not the guests’."
+            "Tepat. Urutannya 社長[しゃちょう]は応接室[おうせつしつ]でお待[ま]ちになっています。",
+            "Correct. The order is 社長[しゃちょう]は応接室[おうせつしつ]でお待[ま]ちになっています。"
           ]
         ],
         [
-          "ご利用[りよう]になります",
+          "お待[ま]ち",
           [
-            "Tepat. Verba Sino-Jepang seperti 利用[りよう]する memakai pola hormat ご＋N＋になる menjadi ご利用[りよう]になります.",
-            "Correct. Sino-Japanese verbs like 利用[りよう]する use the respectful pattern ご＋N＋になる, giving ご利用[りよう]になります."
+            "お待[ま]ち adalah お + akar ます di slot kedua.",
+            "お待[ま]ち is お + ます-stem in slot 2."
           ]
         ],
         [
-          "お利用[りよう]ください",
+          "います",
           [
-            "Selain awalan ご yang lebih tepat untuk 利用[りよう], ください adalah bentuk permintaan sehingga tidak cocok dengan partikel tanya か.",
-            "Besides ご being the right prefix for 利用[りよう], ください is a request and cannot end with the question particle か."
+            "います menutup keadaan sedang menunggu di slot terakhir.",
+            "います closes the ongoing waiting state in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin bertanya dengan hormat “Apakah Pak Guru sudah melihat berita hari ini?”, tetapi keliru memasukkan verba 見[み]る yang pangkal ます-nya satu mora ke pola お〜になる. Pilih perbaikan yang benar.",
-        "A learner wants to ask respectfully “Have you seen today’s news, Professor?”, but mistakenly put the verb with a one-mora ます-stem 見[み]る into お〜になる. Choose the correct revision."
+        "Lengkapi kalimat hormat berikut: apakah Bapak/Ibu sudah membaca surat kemarin?",
+        "Complete this respectful sentence: have you already read yesterday’s letter?"
       ],
-      "stem": "先生[せんせい]、今日[きょう]のニュースはもう（お見[み]になりました）か。",
-      "choices": [
-        [
-          "拝見[はいけん]しました",
+      "stem": "",
+      "explanation": [
+        "Pola hormat お + akar ます 読[よ]み + になりました: お読[よ]みになりました.",
+        "Respectful お + ます-stem 読[よ]み + になりました: お読[よ]みになりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]お送[おく]りした手紙[てがみ]は、もう",
+            "after": "か。"
+          }
+        ],
+        "cues": [
           [
-            "拝見[はいけん]しました adalah verba rendah hati untuk tindakan melihat oleh pembicara sendiri, bukan untuk 先生[せんせい].",
-            "拝見[はいけん]しました is a humble verb for the speaker’s own viewing, never for 先生[せんせい]."
+            "sudah membaca (読[よ]む · お〜になる · lampau) · sopan",
+            "have read (読[よ]む · お〜になる · past) · polite"
           ]
         ],
-        [
-          "ご覧[らん]になりました",
+        "accepted": [
           [
-            "Tepat. Karena pangkal 見[み] hanya satu mora dan tidak bisa menjadi お見[み]になる, gunakan bentuk hormat khusus ご覧[らん]になりました.",
-            "Correct. Because the stem 見[み] has only one mora and cannot form お見[み]になる, use the dedicated respectful form ご覧[らん]になりました."
+            "お読[よ]みになりました"
+          ],
+          [
+            "およみになりました"
           ]
         ],
-        [
-          "お見[み]せになりました",
-          [
-            "お見[み]せになりました berasal dari 見[み]せる (memperlihatkan), sehingga mengubah arti kalimat menjadi apakah guru memperlihatkan berita.",
-            "お見[み]せになりました comes from 見[み]せる (to show), changing the meaning to whether the teacher showed the news."
-          ]
-        ],
-        [
-          "お見[み]になられました",
-          [
-            "お見[み]になられました tetap keliru karena 見[み]る tidak bisa memakai お見[み]になる sekaligus menumpuk 二重敬語[にじゅうけいご].",
-            "お見[み]になられました is doubly wrong: 見[み]る cannot take お見[み]になる, and it also stacks a double honorific."
-          ]
+        "sample": "昨日[きのう]お送[おく]りした手紙[てがみ]は、もうお読[よ]みになりましたか。",
+        "traps": [
+          {
+            "patterns": [
+              "お読[よ]みしました",
+              "およみしました"
+            ],
+            "feedback": [
+              "お〜する adalah bahasa rendah hati untuk dirimu sendiri; untuk menghormati lawan bicara, pakai お読[よ]みになりました.",
+              "お〜する is humble for your own action; to honor the listener, use お読[よ]みになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "お読[よ]んでになりました",
+              "およんでになりました"
+            ],
+            "feedback": [
+              "Setelah お gunakan akar ます 読[よ]み, bukan bentuk て: お読[よ]みになりました.",
+              "After お use ます-stem 読[よ]み, not て-form: お読[よ]みになりました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat hormat berikut: pelanggan itu sudah pulang sepuluh menit lalu.",
+        "Complete this respectful sentence: the guest already went home ten minutes ago."
+      ],
+      "stem": "",
+      "explanation": [
+        "お + akar ます 帰[かえ]り + になりました: お帰[かえ]りになりました.",
+        "お + ます-stem 帰[かえ]り + になりました: お帰[かえ]りになりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "さっきのお客様[きゃくさま]は十分[じゅっぷん]前[まえ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah pulang (帰[かえ]る · お〜になる · lampau) · sopan",
+            "already left (帰[かえ]る · お〜になる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "お帰[かえ]りになりました"
+          ],
+          [
+            "おかえりになりました"
+          ]
+        ],
+        "sample": "さっきのお客様[きゃくさま]は十分[じゅっぷん]前[まえ]にお帰[かえ]りになりました。",
+        "traps": [
+          {
+            "patterns": [
+              "お帰[かえ]りしました",
+              "おかえりしました"
+            ],
+            "feedback": [
+              "お帰[かえ]りしました adalah bentuk rendah hati; untuk tamu, gunakan お帰[かえ]りになりました.",
+              "お帰[かえ]りしました is humble; for a guest, use お帰[かえ]りになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "お帰[かえ]るになりました",
+              "おかえるになりました"
+            ],
+            "feedback": [
+              "Ubah 帰[かえ]る ke akar ます 帰[かえ]り: お帰[かえ]りになりました.",
+              "Change 帰[かえ]る to ます-stem 帰[かえ]り: お帰[かえ]りになりました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Resepsionis bertanya apakah pelanggan mencari sesuatu. Tanyakan dengan hormat menggunakan お〜になる (探[さが]す).",
+        "A clerk asks a customer if they are looking for something. Ask respectfully using お〜になる (探[さが]す)."
+      ],
+      "stem": "",
+      "explanation": [
+        "お + akar ます 探[さが]し + になっていますか (atau ですか).",
+        "お + ます-stem 探[さが]し + になっていますか (or ですか)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、ちょっと聞[き]きたいんですが。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、何[なに]か",
+            "after": "か。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang mencari (探[さが]す · お〜になっている) · sopan",
+            "are looking for (探[さが]す · お〜になっている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "お探[さが]しになっています"
+          ],
+          [
+            "おさがしになっています"
+          ],
+          [
+            "お探[さが]しです"
+          ],
+          [
+            "おさがしです"
+          ]
+        ],
+        "sample": "はい、何[なに]かお探[さが]しになっていますか。",
+        "traps": [
+          {
+            "patterns": [
+              "お探[さが]ししています",
+              "おさがししています"
+            ],
+            "feedback": [
+              "お〜する merendahkan tindakan sendiri; untuk tindakan pelanggan, pakai お探[さが]しになっています.",
+              "お〜する lowers your own action; for the customer, use お探[さが]しになっています."
+            ]
+          },
+          {
+            "patterns": [
+              "お探[さが]してになっています",
+              "おさがしてになっています"
+            ],
+            "feedback": [
+              "Pakai akar ます 探[さが]し bukan bentuk て: お探[さが]しになっています.",
+              "Use ます-stem 探[さが]し not て-form: お探[さが]しになっています."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

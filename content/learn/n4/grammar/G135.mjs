@@ -290,28 +290,40 @@ export default {
       "stem": "山田[やまだ]さんは先週[せんしゅう]から入院[にゅういん]しているので、今日[きょう]の大会[たいかい]に出[で]るはずがありません。",
       "choices": [
         [
-          ["Pembicara berharap Yamada tidak ikut bertanding agar tidak kelelahan.","The speaker hopes Yamada stays out of the tournament to avoid getting tired."],
+          [
+            "Pembicara berharap Yamada tidak ikut bertanding agar tidak kelelahan.",
+            "The speaker hopes Yamada stays out of the tournament to avoid getting tired."
+          ],
           [
             "はずがありません bukan harapan pribadi, melainkan kesimpulan logis dari fakta bahwa Yamada sedang dirawat inap.",
             "はずがありません is not a personal wish, but a logical conclusion from the fact that Yamada is hospitalized."
           ]
         ],
         [
-          ["Berdasarkan fakta bahwa Yamada dirawat di rumah sakit sejak minggu lalu, tidak mungkin ia tampil di turnamen hari ini.","Since Yamada has been in the hospital since last week, the speaker is sure Yamada cannot compete today."],
+          [
+            "Berdasarkan fakta bahwa Yamada dirawat di rumah sakit sejak minggu lalu, tidak mungkin ia tampil di turnamen hari ini.",
+            "Since Yamada has been in the hospital since last week, the speaker is sure Yamada cannot compete today."
+          ],
           [
             "Tepat. 入院[にゅういん]しているので menjadi bukti kuat yang membuat kemungkinan tampil (出[で]る) ditolak sepenuhnya lewat はずがありません.",
             "Correct. 入院[にゅういん]しているので gives strong evidence that completely rules out competing (出[で]る) via はずがありません."
           ]
         ],
         [
-          ["Yamada sudah sembuh sejak minggu lalu, tetapi mungkin ia ragu untuk ikut turnamen.","Yamada recovered last week but may still be unsure whether to compete."],
+          [
+            "Yamada sudah sembuh sejak minggu lalu, tetapi mungkin ia ragu untuk ikut turnamen.",
+            "Yamada recovered last week but may still be unsure whether to compete."
+          ],
           [
             "先週[せんしゅう]から入院[にゅういん]している berarti ia masih dirawat sejak minggu lalu, bukan sudah sembuh.",
             "先週[せんしゅう]から入院[にゅういん]している means Yamada has been in the hospital since last week, not recovered."
           ]
         ],
         [
-          ["Panitia melarang Yamada mengikuti turnamen karena ia terlambat mendaftar.","The organizers barred Yamada from competing because they registered late."],
+          [
+            "Panitia melarang Yamada mengikuti turnamen karena ia terlambat mendaftar.",
+            "The organizers barred Yamada from competing because they registered late."
+          ],
           [
             "Tidak ada keterangan tentang larangan panitia atau keterlambatan pendaftaran dalam kalimat tersebut.",
             "There is no mention of an organizer ban or late registration in the sentence."
@@ -321,83 +333,243 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Atasanmu bertanya apakah laporan panjang ini bisa diselesaikan dalam sepuluh menit, padahal menurutmu waktunya terlalu singkat. Pilih jawaban yang paling sopan dan tepat kepada atasan.",
-        "Your boss asks whether this long report can be finished in ten minutes, even though you know the time is too short. Choose the most polite and appropriate reply to your superior."
+        "Susun empat potongan berikut untuk menolak kemungkinan bahwa Tanaka lupa jadwal rapat.",
+        "Arrange the four pieces to reject the possibility that Tanaka forgot the meeting."
       ],
-      "stem": "A：この報告書[ほうこくしょ]、あと十分[じゅっぷん]で終[お]わるかな。\nB：すみません、十分[じゅっぷん]では＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "メモを取[と]っていたから、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "少[すこ]し難[むずか]しいと思[おも]います",
+          "忘[わす]れる",
           [
-            "Tepat. Kepada atasan, hindari penolakan keras 〜はずがありません; gunakan ungkapan halus seperti 少[すこ]し難[むずか]しいと思[おも]います.",
-            "Correct. With a superior, avoid blunt 〜はずがありません; use a diplomatic phrasing such as 少[すこ]し難[むずか]しいと思[おも]います."
+            "Tepat. Urutannya メモを取[と]っていたから、田中[たなか]さんが時間[じかん]を忘[わす]れるはずがありません。",
+            "Correct. The order is メモを取[と]っていたから、田中[たなか]さんが時間[じかん]を忘[わす]れるはずがありません。"
           ]
         ],
         [
-          "終[お]わるはずがありません",
+          "田中[たなか]さんが",
           [
-            "Mengucapkan 終[お]わるはずがありません secara langsung kepada atasan terdengar terlalu keras, membantah, dan kurang sopan.",
-            "Saying 終[お]わるはずがありません directly to a boss sounds blunt, confrontational, and impolite."
+            "田中[たなか]さんが adalah subjek di slot pertama.",
+            "田中[たなか]さんが is the subject in slot 1."
           ]
         ],
         [
-          "終[お]わるはずです",
+          "はずがありません",
           [
-            "終[お]わるはずです justru berarti seharusnya bisa selesai dalam sepuluh menit, berlawanan dengan maksudmu.",
-            "終[お]わるはずです means it should finish in ten minutes, the opposite of what you want to convey."
+            "はずがありません menutup penolakan tegas di slot terakhir.",
+            "はずがありません closes the strong denial in the final slot."
           ]
         ],
         [
-          "終[お]わるはずないよ",
+          "時間[じかん]を",
           [
-            "Selain terlalu keras secara makna, bentuk santai はずないよ juga melanggar kesopanan saat berbicara kepada atasan.",
-            "Besides being blunt in tone, casual はずないよ violates politeness standards when addressing a boss."
+            "時間[じかん]を adalah objek langsung di slot kedua.",
+            "時間[じかん]を is the direct object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Karena ia lemah dalam bahasa Inggris, tidak mungkin buku ini mudah baginya”, tetapi salah menyambungkan adjektiva な 簡単[かんたん]. Pilih perbaikan yang tepat.",
-        "A learner wants to say “Because they are weak at English, there’s no way this book is easy for them,” but linked the な-adjective 簡単[かんたん] wrongly. Choose the correct revision."
+        "Lengkapi kalimat penolakan berikut: karena kunci sudah saya masukkan ke tas, mustahil kunci itu tidak ada (ない).",
+        "Complete this strong denial: I put the key in my bag, so there is no way it is missing (ない)."
       ],
-      "stem": "彼[かれ]は英語[えいご]が苦手[にがて]だから、この本[ほん]が簡単[かんたん]だはずがありません。",
-      "choices": [
-        [
-          "彼[かれ]は英語[えいご]が苦手[にがて]だから、この本[ほん]が簡単[かんたん]のはずがありません。",
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa ない + はずがありません: ないはずがありません.",
+        "Plain ない + はずがありません: ないはずがありません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "さっきかばんに入[い]れたから、かぎが",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Partikel の dipakai untuk nomina di depan はず, sedangkan 簡単[かんたん] adalah adjektiva な sehingga membutuhkan な.",
-            "の links nouns before はず, whereas 簡単[かんたん] is a な-adjective and needs な."
+            "mustahil tidak ada (ない + はずがない) · sopan",
+            "cannot be missing (ない + はずがない) · polite"
           ]
         ],
-        [
-          "彼[かれ]は英語[えいご]が苦手[にがて]だから、この本[ほん]が簡単[かんたん]ですはずがありません。",
+        "accepted": [
           [
-            "Bentuk sopan です tidak boleh muncul di depan はずがありません.",
-            "Polite です cannot appear before はずがありません."
+            "ないはずがありません"
+          ],
+          [
+            "ないはずがないです"
           ]
         ],
-        [
-          "彼[かれ]は英語[えいご]が苦手[にがて]だから、この本[ほん]が簡単[かんたん]なはずがありません。",
-          [
-            "Tepat. Adjektiva な sebelum はずがありません wajib memakai な sehingga menjadi 簡単[かんたん]なはずがありません.",
-            "Correct. A な-adjective before はずがありません must take な, giving 簡単[かんたん]なはずがありません."
-          ]
-        ],
-        [
-          "彼[かれ]は英語[えいご]が苦手[にがて]だから、この本[ほん]が簡単[かんたん]なはずです。",
-          [
-            "Mengganti はずがありません menjadi はずです membalik makna kalimat menjadi “seharusnya buku ini mudah baginya”.",
-            "Changing はずがありません to はずです reverses the meaning to “this book should be easy for him.”"
-          ]
+        "sample": "さっきかばんに入[い]れたから、かぎがないはずがありません。",
+        "traps": [
+          {
+            "patterns": [
+              "ありませんはずがありません"
+            ],
+            "feedback": [
+              "Sebelum はずがありません pakai bentuk biasa ない, bukan ありません.",
+              "Before はずがありません use plain ない, not ありません."
+            ]
+          },
+          {
+            "patterns": [
+              "ないはずです"
+            ],
+            "feedback": [
+              "はずがありません menolak kemungkinan; ないはずです justru berarti “seharusnya tidak ada”.",
+              "はずがありません rejects the possibility; ないはずです means “should not be there.”"
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena toko itu sangat terkenal, mustahil rasanya tidak enak (まずい).",
+        "Complete this sentence: that shop is so famous, so there is no way the food is bad (まずい)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い まずい + はずがありません.",
+        "い-adjective まずい + はずがありません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "いつも行列[ぎょうれつ]ができている店[みせ]だから、料理[りょうり]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mustahil tidak enak (まずい + はずがない) · sopan",
+            "cannot taste bad (まずい + はずがない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "まずいはずがありません"
+          ],
+          [
+            "まずいはずがないです"
+          ]
+        ],
+        "sample": "いつも行列[ぎょうれつ]ができている店[みせ]だから、料理[りょうり]がまずいはずがありません。",
+        "traps": [
+          {
+            "patterns": [
+              "まずいなはずがありません"
+            ],
+            "feedback": [
+              "Kata sifat い menempel langsung tanpa な: まずいはずがありません.",
+              "い-adjectives attach directly without な: まずいはずがありません."
+            ]
+          },
+          {
+            "patterns": [
+              "まずいですはずがありません"
+            ],
+            "feedback": [
+              "Buang です sebelum はずがありません: まずいはずがありません.",
+              "Drop です before はずがありません: まずいはずがありません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu khawatir apakah tas itu terlalu mahal untuk anak sekolah. Jawab tegas bahwa karena harganya 300 yen, mustahil barang itu asli (本物[ほんもの]).",
+        "Your friend wonders if the cheap watch is genuine. Firmly reply that at 300 yen, there is no way it is genuine (本物[ほんもの])."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina memakai の sebelum はずがありません: 本物[ほんもの]のはずがありません.",
+        "Nouns take の before はずがありません: 本物[ほんもの]のはずがありません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "三百円[さんびゃくえん]のブランド時計[どけい]、本物[ほんもの]でしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "三百円[さんびゃくえん]ですよ。",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mustahil asli (本物[ほんもの] + はずがない) · sopan",
+            "cannot be genuine (本物[ほんもの] + はずがない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "本物[ほんもの]のはずがありません"
+          ],
+          [
+            "ほんもののはずがありません"
+          ],
+          [
+            "本物[ほんもの]のはずがないです"
+          ],
+          [
+            "ほんもののはずがないです"
+          ]
+        ],
+        "sample": "三百円[さんびゃくえん]ですよ。本物[ほんもの]のはずがありません。",
+        "traps": [
+          {
+            "patterns": [
+              "本物[ほんもの]はずがありません",
+              "ほんものはすがありません"
+            ],
+            "feedback": [
+              "Nomina memerlukan の sebelum はずがありません: 本物[ほんもの]のはずがありません.",
+              "Nouns require の before はずがありません: 本物[ほんもの]のはずがありません."
+            ]
+          },
+          {
+            "patterns": [
+              "本物[ほんもの]なはずがありません",
+              "ほんものなはずがありません"
+            ],
+            "feedback": [
+              "本物[ほんもの] adalah nomina, jadi pakai の bukan な: 本物[ほんもの]のはずがありません.",
+              "本物[ほんもの] is a noun, so use の not な: 本物[ほんもの]のはずがありません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

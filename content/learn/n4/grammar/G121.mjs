@@ -287,28 +287,40 @@ export default {
       "stem": "息子[むすこ]が音楽[おんがく]を習[なら]いたがっていたので、父[ちち]は好[す]きな教室[きょうしつ]に通[かよ]わせることにした。",
       "choices": [
         [
-          ["Ayah memaksa putranya masuk les musik walaupun putranya menolak.","The father forced his son to take music lessons even though the son refused."],
+          [
+            "Ayah memaksa putranya masuk les musik walaupun putranya menolak.",
+            "The father forced his son to take music lessons even though the son refused."
+          ],
           [
             "習[なら]いたがっていた dan 好[す]きな教室[きょうしつ] menunjukkan sang anak sendiri yang ingin belajar musik.",
             "習[なら]いたがっていた and 好[す]きな教室[きょうしつ] show the son himself wanted to study music."
           ]
         ],
         [
-          ["Ayah sendiri yang memutuskan ikut kelas musik kesukaannya.","The father decided to take his favorite music class himself."],
+          [
+            "Ayah sendiri yang memutuskan ikut kelas musik kesukaannya.",
+            "The father decided to take his favorite music class himself."
+          ],
           [
             "通[かよ]わせる adalah bentuk kausatif, jadi putranyalah yang menghadiri kelas musik atas izin ayah.",
             "通[かよ]わせる is causative, so the son is the one attending the class with the father’s approval."
           ]
         ],
         [
-          ["Ayah memutuskan untuk mengizinkan putranya mengikuti kelas musik yang ia sukai.","The father decided to let his son attend the music school or class he liked."],
+          [
+            "Ayah memutuskan untuk mengizinkan putranya mengikuti kelas musik yang ia sukai.",
+            "The father decided to let his son attend the music school or class he liked."
+          ],
           [
             "Tepat. Petunjuk keinginan 習[なら]いたがっていた dan 好[す]きな membuat 通[かよ]わせる bermakna mengizinkan.",
             "Correct. The desire clues 習[なら]いたがっていた and 好[す]きな give 通[かよ]わせる the permission meaning."
           ]
         ],
         [
-          ["Putra melarang ayahnya memilih tempat les musik untuknya.","The son forbade his father from choosing a music school for him."],
+          [
+            "Putra melarang ayahnya memilih tempat les musik untuknya.",
+            "The son forbade his father from choosing a music school for him."
+          ],
           [
             "父[ちち]は adalah pihak yang mengambil keputusan untuk mengizinkan putranya, bukan sebaliknya.",
             "父[ちち]は is the one deciding to allow his son to attend, not the other way around."
@@ -318,83 +330,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Manakah dari keempat kalimat kausatif berikut yang paling jelas bermakna \"memberi izin\" alih-alih \"menyuruh melakukan tugas\"?",
-        "Which of the four causative sentences below most clearly conveys “giving permission” rather than “assigning a required task”?"
+        "Susun empat potongan berikut untuk menyatakan bahwa orang tua membiarkan anak bermain dengan bebas di taman.",
+        "Arrange the four pieces to say the parents let the child play freely in the park."
       ],
-      "stem": "許可[きょか]（させる）の意味[いみ]が最[もっと]もはっきりしている文[ぶん]を選[えら]びなさい。",
+      "stem": "",
+      "starOrder": {
+        "before": "休[やす]みの日[ひ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          "先生[せんせい]は忘[わす]れ物[もの]をした生徒[せいと]に黒板[こくばん]を消[け]させた。",
+          "遊[あそ]ばせています",
           [
-            "Menghapus papan tulis karena lupa membawa barang merupakan penugasan atau hukuman ringan, bukan izin.",
-            "Erasing the board for forgetting an item is an assigned duty or penalty, not permission."
+            "遊[あそ]ばせています menutup kausatif izin di slot terakhir.",
+            "遊[あそ]ばせています closes the permissive causative in the final slot."
           ]
         ],
         [
-          "母[はは]は試験[しけん]が終[お]わった娘[むすめ]に好[す]きな映画[えいが]を見[み]させた。",
+          "公園[こうえん]で",
           [
-            "Tepat. 試験[しけん]が終[お]わった dan 好[す]きな映画[えいが] menandai hal yang diinginkan anak sehingga 見[み]させた jelas berarti mengizinkan.",
-            "Correct. 試験[しけん]が終[お]わった and 好[す]きな映画[えいが] signal something the daughter enjoys, clearly marking permission."
+            "公園[こうえん]で menyebut lokasi bermain di slot kedua.",
+            "公園[こうえん]で names the park in slot 2."
           ]
         ],
         [
-          "店長[てんちょう]はアルバイトに閉店後[へいてんご]の掃除[そうじ]をさせた。",
+          "自由[じゆう]に",
           [
-            "Membersihkan toko setelah tutup oleh perintah manajer merupakan tugas kerja, bukan pemberian izin.",
-            "Cleaning the shop after closing at the manager’s direction is a work duty, not permission."
+            "Tepat. Urutannya 休[やす]みの日[ひ]は子[こ]どもを公園[こうえん]で自由[じゆう]に遊[あそ]ばせています。",
+            "Correct. The order is 休[やす]みの日[ひ]は子[こ]どもを公園[こうえん]で自由[じゆう]に遊[あそ]ばせています。"
           ]
         ],
         [
-          "コーチは遅刻[ちこく]した選手[せんしゅ]をグラウンドで十周[じっしゅう]走[はし]らせた。",
+          "子[こ]どもを",
           [
-            "Berlari sepuluh putaran karena terlambat jelas merupakan instruksi disiplin, bukan izin.",
-            "Running ten laps for being late is clearly a disciplinary instruction, not permission."
+            "子[こ]どもを menandai anak yang diberi kebebasan di slot pertama.",
+            "子[こ]どもを marks the child given freedom in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Kamu ingin menceritakan dengan rasa syukur bahwa guru mengizinkanmu memilih topik presentasi sendiri. Perbaiki bagian dalam kurung agar nuansa menerima izin terasa alami.",
-        "You want to say gratefully that your teacher let you choose your own presentation topic. Correct the part in parentheses so the nuance of receiving welcome permission sounds natural."
+        "Lengkapi kalimat izin kausatif berikut: karena anak ingin belajar ke luar negeri, orang tuanya mengizinkannya pergi.",
+        "Complete this permissive causative sentence: because she wanted to study abroad, her parents let her go."
       ],
-      "stem": "先生[せんせい]は私[わたし]に発表[はっぴょう]のテーマを自由[じゆう]に（選[えら]ばせられました）。",
-      "choices": [
-        [
-          "選[えら]びました",
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 1 行[い]く → 行[い]かせました.",
+        "Group 1 行[い]く → 行[い]かせました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "娘[むすめ]が留学[りゅうがく]したがったので、来年[らいねん]日本[にほん]へ",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "選[えら]びました adalah bentuk aktif yang tidak cocok dengan topik 先生[せんせい]は dan 私[わたし]に.",
-            "選[えら]びました is active and conflicts with the topic 先生[せんせい]は and 私[わたし]に."
+            "mengizinkan pergi (行[い]く · kausatif) · sopan",
+            "will let her go (行[い]く · causative) · polite"
           ]
         ],
-        [
-          "選[えら]ばれました",
+        "accepted": [
           [
-            "選[えら]ばれました adalah bentuk pasif (dipilih) yang tidak sesuai dengan subjek guru memberi izin memilih.",
-            "選[えら]ばれました is passive (was chosen) and does not match the teacher letting you choose."
+            "行[い]かせます"
+          ],
+          [
+            "いかせます"
+          ],
+          [
+            "行[い]かせることにしました"
+          ],
+          [
+            "いかせることにしました"
           ]
         ],
-        [
-          "選[えら]ぶさせてくれました",
-          [
-            "選[えら]ぶ adalah verba Kelompok 1 sehingga bentuk kausatifnya 選[えら]ばせて, bukan 選[えら]ぶさせて.",
-            "選[えら]ぶ is a Group 1 verb, so its causative て-form is 選[えら]ばせて, not 選[えら]ぶさせて."
-          ]
-        ],
-        [
-          "選[えら]ばせてくれました",
-          [
-            "Tepat. 選[えら]ばせられました bernuansa dipaksa, sedangkan 選[えら]ばせてくれました menyatakan guru berbaik hati memberi izin memilih.",
-            "Correct. 選[えら]ばせられました sounds forced, whereas 選[えら]ばせてくれました expresses that the teacher kindly let you choose."
-          ]
+        "sample": "娘[むすめ]が留学[りゅうがく]したがったので、来年[らいねん]日本[にほん]へ行[い]かせます。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きさせます",
+              "いきさせます"
+            ],
+            "feedback": [
+              "Golongan 1 行[い]く berubah く → かせる: 行[い]かせます.",
+              "Group 1 行[い]く changes く → かせる: 行[い]かせます."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]かれます",
+              "いかれます"
+            ],
+            "feedback": [
+              "行[い]かれます adalah pasif, bukan mengizinkan anak pergi: pakai 行[い]かせます.",
+              "行[い]かれます is passive, not letting her go: use 行[い]かせます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat izin kausatif berikut: karena kucing ingin keluar ke kebun, saya membiarkannya keluar.",
+        "Complete this permissive causative sentence: the cat wanted to go out, so I let it out into the yard."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 2 出[で]る membuang る + させる: 出[で]させました.",
+        "Group 2 出[で]る drops る + させる: 出[で]させました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "猫[ねこ]が外[そと]を見[み]て鳴[な]いたので、少[すこ]し庭[にわ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "membiarkan keluar (出[で]る · kausatif lampau) · sopan",
+            "let it go out (出[で]る · past causative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "出[で]させました"
+          ],
+          [
+            "でさせました"
+          ]
+        ],
+        "sample": "猫[ねこ]が外[そと]を見[み]て鳴[な]いたので、少[すこ]し庭[にわ]に出[で]させました。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]せました",
+              "でせました"
+            ],
+            "feedback": [
+              "Golongan 2 出[で]る memakai させる: 出[で]させました.",
+              "Group 2 出[で]る takes させる: 出[で]させました."
+            ]
+          },
+          {
+            "patterns": [
+              "出[で]られました",
+              "でられました"
+            ],
+            "feedback": [
+              "出[で]られました adalah pasif/potensial; membiarkan keluar memakai 出[で]させました.",
+              "出[で]られました is passive/potential; letting it out uses 出[で]させました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah anakmu memilih sendiri jurusan kuliahnya. Jawab bahwa kamu membiarkannya memilih (選[えら]ぶ) hal yang ia sukai.",
+        "Your friend asks if your child chose their own major. Reply that you let them choose (選[えら]ぶ) what they like."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 1 選[えら]ぶ → 選[えら]ばせました.",
+        "Group 1 選[えら]ぶ → 選[えら]ばせました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お子[こ]さんの大学[だいがく]の学部[がくぶ]、どうやって決[き]めましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "本人[ほんにん]の好[す]きな分野[ぶんや]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "membiarkan memilih (選[えら]ぶ · kausatif lampau) · sopan",
+            "let them choose (選[えら]ぶ · past causative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "選[えら]ばせました"
+          ],
+          [
+            "えらばせました"
+          ]
+        ],
+        "sample": "本人[ほんにん]の好[す]きな分野[ぶんや]を選[えら]ばせました。",
+        "traps": [
+          {
+            "patterns": [
+              "選[えら]びさせました",
+              "えらびさせました"
+            ],
+            "feedback": [
+              "Golongan 1 選[えら]ぶ berubah ぶ → ばせる: 選[えら]ばせました.",
+              "Group 1 選[えら]ぶ changes ぶ → ばせる: 選[えら]ばせました."
+            ]
+          },
+          {
+            "patterns": [
+              "選[えら]ばれました",
+              "えらばれました"
+            ],
+            "feedback": [
+              "選[えら]ばれました adalah pasif (“dipilih”); membiarkan memilih memakai 選[えら]ばせました.",
+              "選[えら]ばれました is passive (“was chosen”); letting them choose uses 選[えら]ばせました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -321,83 +321,251 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca kalimat berikut, lalu pilih penjelasan yang paling tepat mengenai siapa yang berbicara dan apa isinya.",
-        "Read the sentence below and choose the explanation that best matches who spoke and what they said."
+        "Susun empat potongan berikut untuk mengutip bahwa guru berkata ujian dimulai pukul sembilan.",
+        "Arrange the four pieces to quote the teacher saying the exam starts at nine."
       ],
-      "stem": "兄[あに]は「明日[あした]は早[はや]く起[お]きます」と言[い]って、九時[くじ]に寝[ね]ました。",
+      "stem": "",
+      "starOrder": {
+        "before": "先生[せんせい]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
       "choices": [
         [
-          ["Pembicara berjanji kepada kakaknya untuk bangun pagi besok dan tidur pukul sembilan.","The speaker promised their older brother that they would get up early tomorrow and go to bed at nine."],
+          "始[はじ]まる",
           [
-            "Subjek 兄[あに]は adalah pelaku kedua tindakan: kakaklah yang berbicara dan kakak pula yang tidur pukul sembilan.",
-            "The subject 兄[あに]は performs both actions: the older brother both spoke and went to bed at nine."
+            "Tepat. Urutannya 先生[せんせい]はテストは九時[くじ]に始[はじ]まると言[い]いました。",
+            "Correct. The order is 先生[せんせい]はテストは九時[くじ]に始[はじ]まると言[い]いました。"
           ]
         ],
         [
-          ["Kakak laki-laki berkata bahwa ia akan bangun pagi besok, lalu ia tidur pukul sembilan.","The older brother said he would get up early tomorrow, then went to bed at nine."],
+          "と言[い]いました",
           [
-            "Tepat. 兄[あに]は「…」と言[い]って mengutip ucapan kakak secara langsung sebelum tindakan berikutnya 寝[ね]ました.",
-            "Correct. 兄[あに]は「…」と言[い]って directly quotes what the older brother said before going to bed at nine."
+            "と言[い]いました menutup kutipan ucapan di slot terakhir.",
+            "と言[い]いました closes the quoted speech in the final slot."
           ]
         ],
         [
-          ["Pembicara menduga kakaknya mungkin akan bangun pagi besok karena tidur lebih awal.","The speaker guesses their brother might get up early tomorrow because he went to bed early."],
+          "テストは",
           [
-            "Kalimat memakai 言[い]って (berkata), bukan 思[おも]って (menduga), sehingga kakak benar-benar mengucapkan hal itu.",
-            "The sentence uses 言[い]って (said) rather than 思[おも]って (thought), so the brother actually stated it aloud."
+            "テストは membuka isi pengumuman di slot pertama.",
+            "テストは opens the quoted topic in slot 1."
           ]
         ],
         [
-          ["Kakak laki-laki menyuruh pembicara agar tidur pukul sembilan malam ini.","The older brother told the speaker to go to bed at nine tonight."],
+          "九時[くじ]に",
           [
-            "Isi kutipan 「明日[あした]は早[はや]く起[お]きます」 adalah rencana kakak bangun pagi, bukan perintah untuk tidur pukul sembilan.",
-            "The quote 「明日[あした]は早[はや]く起[お]きます」 states the brother’s plan to wake early, not an order to sleep at nine."
+            "九時[くじ]に menyebut jam mulai di slot kedua.",
+            "九時[くじ]に states the start time in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin menulis kutipan tak langsung “Sato mengatakan bahwa bukunya menarik”, tetapi salah memakai partikel dan bentuk sopan. Pilih perbaikan yang benar.",
-        "A learner wants to write the indirect quote “Sato said that the book was interesting,” but used the wrong particle and polite form. Choose the correct revision."
+        "Lengkapi kutipan tak langsung berikut: teman saya berkata besok dia tidak bisa datang.",
+        "Complete this indirect quote: my friend said they cannot come tomorrow."
       ],
-      "stem": "佐藤[さとう]さんはその本[ほん]が面白[おもしろ]かったですを言[い]いました。",
-      "choices": [
-        [
-          "佐藤[さとう]さんはその本[ほん]が面白[おもしろ]かったですと言[い]いました。",
+      "stem": "",
+      "explanation": [
+        "Kutipan tak langsung memakai bentuk biasa 来[こ]られない sebelum と言[い]いました.",
+        "Indirect quotes use plain 来[こ]られない before と言[い]いました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "友達[ともだち]は明日[あした]",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Partikel と sudah benar, tetapi tanpa 「」 bentuk sopan 面白[おもしろ]かったです harus diubah ke bentuk biasa 面白[おもしろ]かった.",
-            "The particle と is right, but without 「」 polite 面白[おもしろ]かったです must become plain 面白[おもしろ]かった."
+            "berkata tidak bisa datang (来[こ]られない + と言[い]う · lampau) · sopan",
+            "said they cannot come (来[こ]られない + と言[い]う · past) · polite"
           ]
         ],
-        [
-          "佐藤[さとう]さんはその本[ほん]が面白[おもしろ]かっただと言[い]いました。",
+        "accepted": [
           [
-            "Adjektiva い bentuk lampau (面白[おもしろ]かった) tidak pernah diikuti だ sebelum と言[い]いました.",
-            "A past い-adjective (面白[おもしろ]かった) never takes だ before と言[い]いました."
+            "来[こ]られないと言[い]いました"
+          ],
+          [
+            "こられないといいました"
           ]
         ],
-        [
-          "佐藤[さとう]さんはその本[ほん]が面白[おもしろ]かったと言[い]いました。",
-          [
-            "Tepat. Kutipan tak langsung memakai bentuk biasa 面白[おもしろ]かった dan partikel kutip と sebelum 言[い]いました.",
-            "Correct. The indirect quote uses plain past 面白[おもしろ]かった and quotation particle と before 言[い]いました."
-          ]
-        ],
-        [
-          "佐藤[さとう]さんはその本[ほん]が面白[おもしろ]かったと思[おも]いました。",
-          [
-            "思[おも]いました mengubah makna menjadi 'berpikir' alih-alih melaporkan apa yang dikatakan Sato.",
-            "思[おも]いました changes the meaning to 'thought' instead of reporting what Sato said."
-          ]
+        "sample": "友達[ともだち]は明日[あした]来[こ]られないと言[い]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "来[こ]られませんと言[い]いました",
+              "こられませんといいました"
+            ],
+            "feedback": [
+              "Dalam kutipan tak langsung, gunakan bentuk biasa 来[こ]られない sebelum と言[い]いました.",
+              "In indirect speech, use plain 来[こ]られない before と言[い]いました."
+            ]
+          },
+          {
+            "patterns": [
+              "来[こ]られない言[い]いました",
+              "こられないいいました"
+            ],
+            "feedback": [
+              "Jangan hilangkan partikel kutipan と: 来[こ]られないと言[い]いました.",
+              "Do not omit quotation particle と: 来[こ]られないと言[い]いました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: di Jepang, sebelum makan orang mengucapkan 「いただきます」.",
+        "Complete this sentence: in Japan, people say 「いただきます」 before eating."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kutipan ucapan tetap memakai 「…」と言[い]います.",
+        "Direct set phrases use 「…」と言[い]います."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "日本[にほん]では、ごはんを食[た]べる前[まえ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mengucapkan 「いただきます」 (「いただきます」 + と言[い]う) · sopan",
+            "say 「いただきます」 (「いただきます」 + と言[い]う) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "「いただきます」と言[い]います"
+          ],
+          [
+            "「いただきます」といいます"
+          ],
+          [
+            "いただきますと言[い]います"
+          ],
+          [
+            "いただきますといいます"
+          ]
+        ],
+        "sample": "日本[にほん]では、ごはんを食[た]べる前[まえ]に「いただきます」と言[い]います。",
+        "traps": [
+          {
+            "patterns": [
+              "「いただきます」言[い]います",
+              "いただきますいいました"
+            ],
+            "feedback": [
+              "Sisipkan partikel kutipan と sebelum 言[い]います: 「いただきます」と言[い]います.",
+              "Insert quotation particle と before 言[い]います: 「いただきます」と言[い]います."
+            ]
+          },
+          {
+            "patterns": [
+              "「いただきます」と思[おも]います"
+            ],
+            "feedback": [
+              "Ini ucapan yang diucapkan lantang, jadi gunakan と言[い]います bukan と思[おも]います.",
+              "This is spoken aloud, so use と言[い]います instead of と思[おも]います."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apa ucapan yang kamu katakan saat berangkat dari rumah. Jawab bahwa kamu mengucapkan 「いってきます」.",
+        "Your friend asks what you say when leaving home. Reply that you say 「いってきます」."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan kutipan langsung 「いってきます」と言[い]います.",
+        "Use direct quotation 「いってきます」と言[い]います."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "朝[あさ]、家[いえ]を出[で]るとき何[なん]と言[い]いますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "家族[かぞく]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mengucapkan 「いってきます」 (「いってきます」 + と言[い]う) · sopan",
+            "say 「いってきます」 (「いってきます」 + と言[い]う) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "「いってきます」と言[い]います"
+          ],
+          [
+            "「いってきます」といいます"
+          ],
+          [
+            "いってきますと言[い]います"
+          ],
+          [
+            "いってきますといいます"
+          ]
+        ],
+        "sample": "家族[かぞく]に「いってきます」と言[い]います。",
+        "traps": [
+          {
+            "patterns": [
+              "「いってきます」言[い]います",
+              "いってきますいいます"
+            ],
+            "feedback": [
+              "Tambahkan partikel kutipan と sebelum 言[い]います: 「いってきます」と言[い]います.",
+              "Add quotation particle と before 言[い]います: 「いってきます」と言[い]います."
+            ]
+          },
+          {
+            "patterns": [
+              "「いってきます」と思[おも]います"
+            ],
+            "feedback": [
+              "Mengucapkan salam memakai と言[い]います, bukan と思[おも]います.",
+              "Saying a greeting uses と言[い]います, not と思[おも]います."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

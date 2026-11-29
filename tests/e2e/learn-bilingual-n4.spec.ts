@@ -166,6 +166,19 @@ test('applies the decision map to all seven Ability, Plans & Intentions pages',a
  }finally{await app.close();await rm(dataPath,{recursive:true,force:true});}
 });
 
+async function submitMultiFormatRest(page:Page,panel:ReturnType<Page['locator']>,starOrder:readonly string[],productions:readonly string[]){
+ await page.getByRole('button',{name:'Next question',exact:true}).click();
+ for(const id of starOrder)await panel.locator(`.star-order-tray button[data-option-id="${id}"]`).click();
+ await panel.locator('.star-order .primary-button').click();
+ await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
+ for(const answer of productions){
+  await page.getByRole('button',{name:'Next question',exact:true}).click();
+  await panel.locator('.production-input').first().fill(answer);
+  await panel.locator('button[type="submit"]').click();
+  await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
+ }
+}
+
 test('opens G035 through Unit 06 and applies the parallel scale to all seven pages',async()=>{
  const dataPath=await mkdtemp(path.join(os.tmpdir(),'obo-n4-parallel-scale-'));
  const app=await electron.launch({args:['.'],env:{...process.env,OBO_LEARN_PREVIEW:'1',OBO_DATA_DIR:dataPath}});
@@ -200,12 +213,10 @@ test('opens G035 through Unit 06 and applies the parallel scale to all seven pag
   await expect(answer).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Next question',exact:true}).click();
   await expect(panel.locator('.comparison-scale')).toContainText('7,000 yen');
-  for(const [index,option] of ['b','c','b'].entries()){
-   if(index>0)await expect(panel.locator('.comparison-scale')).toHaveCount(0);
-   await panel.locator(`[data-option-id="${option}"]`).click();
-   await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
-   if(index<2)await page.getByRole('button',{name:'Next question',exact:true}).click();
-  }
+  await panel.locator('[data-option-id="b"]').click();
+  await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
+  await submitMultiFormatRest(page,panel,['c','a','b','d'],['布のかばんのほうが軽いです','歩くほうが早いです','黒いほうが暖かいです']);
+  await expect(panel.locator('.comparison-scale')).toHaveCount(0);
   await expect(panel.locator('.learn-practice-result')).toContainText('100%');
   await page.getByRole('button',{name:'Continue to Summary',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Your sentence',exact:true})).toHaveValue('バスより電車のほうが早く着きます。');
@@ -254,13 +265,12 @@ test('opens G043 from Unit 07 and keeps the clause-pair navigation at the left',
   await expect(page.locator('html')).toHaveAttribute('lang','en');
   await page.keyboard.press('Escape');
   await expect(panel.locator('[data-option-id="b"]')).toHaveAttribute('aria-pressed','true');
-  for(const [index,option] of ['b','b','b'].entries()){
-   await page.getByRole('button',{name:'Next question',exact:true}).click();
-   await expect(panel.locator('.clause-answer-detail')).toHaveCount(0);
-   await panel.locator(`[data-option-id="${option}"]`).click();
-   await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
-   if(index===0)await expect(panel.locator('.clause-answer-detail')).toContainText('雨が降ったら');
-  }
+  await page.getByRole('button',{name:'Next question',exact:true}).click();
+  await expect(panel.locator('.clause-answer-detail')).toHaveCount(0);
+  await panel.locator('[data-option-id="b"]').click();
+  await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
+  await expect(panel.locator('.clause-answer-detail')).toContainText('雨が降ったら');
+  await submitMultiFormatRest(page,panel,['a','b','d','c'],['降ったら','分からなかったら','終わったら']);
   await expect(panel.locator('.learn-practice-result')).toContainText('100%');
   await page.getByRole('button',{name:'Continue to Summary',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Your sentence',exact:true})).toHaveValue('雨が降ったら、家で勉強しましょう。');
@@ -321,14 +331,13 @@ test('applies the word-change mockup and annotates only the submitted option in 
   await expect(panel.locator('.strand-practice-prompt')).toContainText('Mika’s usual reaction');
   await expect(panel.locator('.word-change-answer')).toContainText('Parts of your selected answer');
   await expect(panel.locator('[data-option-id="a"]')).toHaveAttribute('aria-pressed','true');
-  for(const option of ['d','a','c']){
-   await page.getByRole('button',{name:'Next question',exact:true}).click();
-   await expect(panel.locator('.word-change-answer')).toHaveCount(0);
-   await panel.locator(`[data-option-id="${option}"]`).click();
-   await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
-   await expect(panel.locator('.word-change-answer mark[data-role="focus"]')).toBeVisible();
-  }
-  await expect(panel.locator('.learn-practice-result')).toContainText('75%');
+  await page.getByRole('button',{name:'Next question',exact:true}).click();
+  await expect(panel.locator('.word-change-answer')).toHaveCount(0);
+  await panel.locator('[data-option-id="d"]').click();
+  await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
+  await expect(panel.locator('.word-change-answer mark[data-role="focus"]')).toBeVisible();
+  await submitMultiFormatRest(page,panel,['b','a','d','c'],['怖がります','恥ずかしがります','嫌がります']);
+  await expect(panel.locator('.learn-practice-result')).toContainText('83%');
   await page.getByRole('button',{name:'Continue to Summary',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Your sentence',exact:true})).toHaveValue('友達は犬を怖がります。');
   await page.getByRole('navigation',{name:'Lesson section navigation'}).getByRole('button',{name:'Back to unit',exact:true}).click();
@@ -387,15 +396,14 @@ test('applies all seven source-trace pages to G079 and traces submitted reports'
   await page.keyboard.press('Escape');
   await expect(panel.locator('.strand-practice-prompt')).toContainText('reports it will rain this afternoon');
   await expect(panel.locator('[data-option-id="a"]')).toHaveAttribute('aria-pressed','true');
-  for(const [option,clause] of [['d','明日は休みだ'],['a','明日は雨が降らない'],['c','明日の授業はオンラインだ']]){
-   await page.getByRole('button',{name:'Next question',exact:true}).click();
-   await expect(panel.locator('.source-trace-answer')).toHaveCount(0);
-   await panel.locator(`[data-option-id="${option}"]`).click();
-   await expect(panel.locator('.source-trace-flow li')).toHaveCount(3);
-   await expect(panel.locator('.source-trace-flow li').nth(1).locator('.learn-japanese')).toHaveText(clause);
-   await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
-  }
-  await expect(panel.locator('.learn-practice-result')).toContainText('75%');
+  await page.getByRole('button',{name:'Next question',exact:true}).click();
+  await expect(panel.locator('.source-trace-answer')).toHaveCount(0);
+  await panel.locator('[data-option-id="d"]').click();
+  await expect(panel.locator('.source-trace-flow li')).toHaveCount(3);
+  await expect(panel.locator('.source-trace-flow li').nth(1).locator('.learn-japanese')).toHaveText('明日は休みだ');
+  await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
+  await submitMultiFormatRest(page,panel,['d','a','b','c'],['止まっているそうです','おいしいそうです','休みだそうです']);
+  await expect(panel.locator('.learn-practice-result')).toContainText('83%');
   await page.getByRole('button',{name:'Continue to Summary',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Your sentence',exact:true})).toHaveValue('明日、図書館は休みだそうです。');
   await page.getByRole('navigation',{name:'Lesson section navigation'}).getByRole('button',{name:'Back to unit',exact:true}).click();
@@ -454,19 +462,14 @@ test('compares register across all seven G139 pages and reviews real answers',as
   await expect(panel.locator('.strand-practice-prompt')).toContainText('Choose the polite request');
   await expect(panel.locator('.politeness-answer')).toContainText('Why it fits');
   await expect(panel.locator('[data-option-id="b"]')).toHaveAttribute('aria-pressed','true');
-  for(const [option,correct,purpose] of [
-   ['a',false,'Ask the organizers to send the materials.'],
-   ['d',true,'Ask the instructor to explain one more time.'],
-   ['a',true,'Identify who is being asked to write a name.'],
-  ] as const){
-   await page.getByRole('button',{name:'Next question',exact:true}).click();
-   await expect(panel.locator('.politeness-answer')).toHaveCount(0);
-   await panel.locator(`[data-option-id="${option}"]`).click();
-   await expect(panel.locator('.politeness-answer')).toContainText(purpose);
-   await expect(panel.locator('.politeness-answer')).toContainText(correct?'Why it fits':'Clues to the situation');
-   await expect(panel.locator('.learn-feedback')).toContainText(correct?'Correct.':'Incorrect.');
-  }
-  await expect(panel.locator('.learn-practice-result')).toContainText('75%');
+  await page.getByRole('button',{name:'Next question',exact:true}).click();
+  await expect(panel.locator('.politeness-answer')).toHaveCount(0);
+  await panel.locator('[data-option-id="a"]').click();
+  await expect(panel.locator('.politeness-answer')).toContainText('Ask the organizers to send the materials.');
+  await expect(panel.locator('.politeness-answer')).toContainText('Clues to the situation');
+  await expect(panel.locator('.learn-feedback')).toContainText('Incorrect.');
+  await submitMultiFormatRest(page,panel,['c','d','a','b'],['書いていただけませんか','確認していただけませんか','教えていただけませんか']);
+  await expect(panel.locator('.learn-practice-result')).toContainText('83%');
   await page.getByRole('button',{name:'Continue to Summary',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Your sentence',exact:true})).toHaveValue(sentence);
   await page.getByRole('navigation',{name:'Lesson section navigation'}).getByRole('button',{name:'Back to unit',exact:true}).click();
@@ -528,19 +531,14 @@ test('mixes two perspectives with the six transformation pages for G114',async()
   await page.keyboard.press('Escape');
   await expect(panel.locator('.strand-practice-prompt')).toContainText('Choose the passive sentence with Mika');
   await expect(panel.locator('[data-option-id="a"]')).toHaveAttribute('aria-pressed','true');
-  for(const [option,verb,label] of [
-   ['c','呼ばれました','Polite past passive'],
-   ['d','選ばれました','Polite past passive'],
-   ['a','ほめられます','Polite nonpast passive'],
-  ]){
-   await page.getByRole('button',{name:'Next question',exact:true}).click();
-   await expect(panel.locator('.passive-answer')).toHaveCount(0);
-   await panel.locator(`[data-option-id="${option}"]`).click();
-   await expect(panel.locator('.passive-form-flow li').last()).toContainText(label);
-   await expect(panel.locator('.passive-form-flow li').last().locator('.learn-japanese')).toHaveText(verb);
-   await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
-  }
-  await expect(panel.locator('.learn-practice-result')).toContainText('75%');
+  await page.getByRole('button',{name:'Next question',exact:true}).click();
+  await expect(panel.locator('.passive-answer')).toHaveCount(0);
+  await panel.locator('[data-option-id="c"]').click();
+  await expect(panel.locator('.passive-form-flow li').last()).toContainText('Polite past passive');
+  await expect(panel.locator('.passive-form-flow li').last().locator('.learn-japanese')).toHaveText('呼ばれました');
+  await expect(panel.locator('.learn-feedback')).toContainText('Correct.');
+  await submitMultiFormatRest(page,panel,['c','d','b','a'],['招待されました','ほめられます','呼ばれました']);
+  await expect(panel.locator('.learn-practice-result')).toContainText('83%');
   await page.getByRole('button',{name:'Continue to Summary',exact:true}).click();
   await expect(page.getByRole('textbox',{name:'Your sentence',exact:true})).toHaveValue(sentence);
   await page.getByRole('navigation',{name:'Lesson section navigation'}).getByRole('button',{name:'Back to unit',exact:true}).click();

@@ -290,28 +290,40 @@ export default {
       "stem": "この温泉[おんせん]のお湯[ゆ]は、入[はい]ると疲[つか]れがよく取[と]れると言[い]われています。",
       "choices": [
         [
-          ["Pembicara baru saja mendengar keluhan satu tamu bahwa air panas ini terlalu panas.","The speaker has just heard one guest complain that the water is too hot."],
+          [
+            "Pembicara baru saja mendengar keluhan satu tamu bahwa air panas ini terlalu panas.",
+            "The speaker has just heard one guest complain that the water is too hot."
+          ],
           [
             "疲[つか]れがよく取[と]れる berarti rasa lelah hilang dengan baik, bukan keluhan bahwa airnya terlalu panas.",
             "疲[つか]れがよく取[と]れる means fatigue melts away well, not a complaint about the water being too hot."
           ]
         ],
         [
-          ["Pemilik penginapan melarang pengunjung berendam terlalu lama di pemandian ini.","The innkeeper forbids guests to soak in the bath for too long."],
+          [
+            "Pemilik penginapan melarang pengunjung berendam terlalu lama di pemandian ini.",
+            "The innkeeper forbids guests to soak in the bath for too long."
+          ],
           [
             "Tidak ada ungkapan larangan dalam kalimat ini; polanya menyampaikan reputasi positif air panas tersebut.",
             "There is no prohibition in this sentence; it reports a positive reputation about the hot spring."
           ]
         ],
         [
-          ["Pembicara yakin seratus persen karena ia sendiri yang meneliti kandungan airnya di laboratorium.","The speaker is completely certain because they tested the water in a lab themselves."],
+          [
+            "Pembicara yakin seratus persen karena ia sendiri yang meneliti kandungan airnya di laboratorium.",
+            "The speaker is completely certain because they tested the water in a lab themselves."
+          ],
           [
             "と言[い]われています merujuk pada anggapan umum yang beredar, bukan klaim hasil penelitian pribadi pembicara.",
             "と言[い]われています attributes the claim to general reputation rather than the speaker’s own lab research."
           ]
         ],
         [
-          ["Menurut anggapan umum yang beredar, berendam di air panas ini dipercaya ampuh menghilangkan lelah.","People generally believe that soaking in this hot water relieves fatigue."],
+          [
+            "Menurut anggapan umum yang beredar, berendam di air panas ini dipercaya ampuh menghilangkan lelah.",
+            "People generally believe that soaking in this hot water relieves fatigue."
+          ],
           [
             "Tepat. 〜と言[い]われています menunjukkan bahwa khasiat air panas tersebut dikenal luas oleh banyak orang tanpa menyebut satu penutur spesifik.",
             "Correct. 〜と言[い]われています indicates that this soothing effect is widely talked about without naming a single speaker."
@@ -321,83 +333,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu ingin meneruskan ucapan spesifik dari manajer toko yang tadi pagi memberi tahu bahwa toko akan tutup lebih awal hari ini. Pilih akhiran yang paling tepat.",
-        "You want to pass on a specific remark from the store manager, who said earlier this morning that the shop will close early today. Choose the most appropriate ending."
+        "Susun empat potongan berikut untuk menyatakan anggapan umum bahwa olahraga teratur baik bagi tubuh.",
+        "Arrange the four pieces to state the common saying that regular exercise is good for the body."
       ],
-      "stem": "今朝[けさ]、店長[てんちょう]が今日[きょう]は五時[ごじ]に店[みせ]を閉[し]める＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "毎日[まいにち]歩[ある]くことは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "と言[い]っていました",
+          "いい",
           [
-            "Tepat. Karena sumbernya adalah penutur spesifik (店長[てんちょう]が) pada waktu tertentu (今朝[けさ]), gunakan bentuk aktif と言[い]っていました.",
-            "Correct. Because a specific speaker (店長[てんちょう]が) made the remark at a specific time (今朝[けさ]), use active と言[い]っていました."
+            "いい adalah kata sifat biasa sebelum と di slot kedua.",
+            "いい is the plain adjective before と in slot 2."
           ]
         ],
         [
-          "と言[い]われています",
+          "と言[い]われて",
           [
-            "と言[い]われています dipakai untuk anggapan umum tanpa penutur tunggal, bukan untuk meneruskan ucapan spesifik manajer tadi pagi.",
-            "と言[い]われています is for general beliefs without a named speaker, not for relaying the manager’s specific remark this morning."
+            "Tepat. Urutannya 毎日[まいにち]歩[ある]くことは体[からだ]にいいと言[い]われています。",
+            "Correct. The order is 毎日[まいにち]歩[ある]くことは体[からだ]にいいと言[い]われています。"
           ]
         ],
         [
-          "と言[い]われました",
+          "います",
           [
-            "と言[い]われました memakai bentuk pasif yang justru mengacaukan peran 店長[てんちょう]が sebagai orang yang berbicara.",
-            "と言[い]われました is passive and clashes with 店長[てんちょう]が being the speaker who made the announcement."
+            "います menutup anggapan umum yang terus berlaku di slot terakhir.",
+            "います closes the ongoing common belief in the final slot."
           ]
         ],
         [
-          "と言[い]われているはずです",
+          "体[からだ]に",
           [
-            "Bentuk ini menyatakan perkiraan tentang anggapan umum, tidak cocok untuk melaporkan ucapan langsung manajer tadi pagi.",
-            "This expresses an expectation about a general rumor rather than directly relaying what the manager said this morning."
+            "体[からだ]に menyebut sasaran “bagi tubuh” di slot pertama.",
+            "体[からだ]に names “for the body” in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Konon festival kota ini dimulai dua ratus tahun lalu”, tetapi salah membentuk pasif dari 言[い]う. Pilih perbaikan yang benar.",
-        "A learner wants to say “This town’s festival is said to have started two hundred years ago,” but misformed the passive of 言[い]う. Choose the correct revision."
+        "Lengkapi kalimat berikut: secara umum dikatakan bahwa sarapan itu penting (大切[たいせつ]).",
+        "Complete this sentence: it is generally said that eating breakfast is important (大切[たいせつ])."
       ],
-      "stem": "この町[まち]の祭[まつ]りは二百年前[にひゃくねんまえ]に始[はじ]まったと言[い]いられています。",
-      "choices": [
-        [
-          "この町[まち]の祭[まつ]りは二百年前[にひゃくねんまえ]に始[はじ]まったと言[い]うれています。",
+      "stem": "",
+      "explanation": [
+        "Kata sifat な memakai だ sebelum と言[い]われています: 大切[たいせつ]だと言[い]われています.",
+        "な-adjectives take だ before と言[い]われています: 大切[たいせつ]だと言[い]われています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "朝[あさ]ごはんを食[た]べることはとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "言[い]うれています masih keliru; akhiran う pada verba golongan 1 berubah menjadi わ sebelum れる.",
-            "言[い]うれています is still wrong; a Group 1 う-ending changes to わ before れる."
+            "dikatakan penting (大切[たいせつ] + と言[い]われている) · sopan",
+            "is said to be important (大切[たいせつ] + と言[い]われている) · polite"
           ]
         ],
-        [
-          "この町[まち]の祭[まつ]りは二百年前[にひゃくねんまえ]に始[はじ]まりましたと言[い]われています。",
+        "accepted": [
           [
-            "Meskipun 言[い]われています sudah benar, klausa di depan と tidak boleh memakai bentuk sopan 始[はじ]まりました.",
-            "Although 言[い]われています is fixed, the clause before と cannot use polite 始[はじ]まりました."
+            "大切[たいせつ]だと言[い]われています"
+          ],
+          [
+            "たいせつだといわれています"
           ]
         ],
-        [
-          "この町[まち]の祭[まつ]りは二百年前[にひゃくねんまえ]に始[はじ]まったと言[い]われています。",
-          [
-            "Tepat. Bentuk pasif yang benar dari 言[い]う adalah 言[い]われる, sehingga menjadi 始[はじ]まったと言[い]われています.",
-            "Correct. The proper passive of 言[い]う is 言[い]われる, yielding 始[はじ]まったと言[い]われています."
-          ]
-        ],
-        [
-          "この町[まち]の祭[まつ]りは二百年前[にひゃくねんまえ]に始[はじ]まったと言[い]っています。",
-          [
-            "言[い]っています adalah bentuk aktif yang memerlukan orang sebagai subjek, tidak cocok untuk subjek festival (祭[まつ]り).",
-            "言[い]っています is active and requires a speaking subject, which cannot be the festival (祭[まつ]り)."
-          ]
+        "sample": "朝[あさ]ごはんを食[た]べることはとても大切[たいせつ]だと言[い]われています。",
+        "traps": [
+          {
+            "patterns": [
+              "大切[たいせつ]と言[い]われています",
+              "たいせつといわれています"
+            ],
+            "feedback": [
+              "Kata sifat な memerlukan だ sebelum と: 大切[たいせつ]だと言[い]われています.",
+              "な-adjectives need だ before と: 大切[たいせつ]だと言[い]われています."
+            ]
+          },
+          {
+            "patterns": [
+              "大切[たいせつ]ですと言[い]われています",
+              "たいせつですといわれています"
+            ],
+            "feedback": [
+              "Ubah です ke bentuk biasa だ sebelum と言[い]われています.",
+              "Change です to plain だ before と言[い]われています."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: konon kuil ini dibangun sekitar 500 tahun yang lalu.",
+        "Complete this sentence: it is said that this temple was built 500 years ago."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa lampau 建[た]てられた + と言[い]われています.",
+        "Plain past 建[た]てられた + と言[い]われています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このお寺[てら]は五百年[ごひゃくねん]前[まえ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "konon dibangun (建[た]てられた + と言[い]われている) · sopan",
+            "is said to have been built (建[た]てられた + と言[い]われている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "建[た]てられたと言[い]われています"
+          ],
+          [
+            "たてられたといわれています"
+          ]
+        ],
+        "sample": "このお寺[てら]は五百年[ごひゃくねん]前[まえ]に建[た]てられたと言[い]われています。",
+        "traps": [
+          {
+            "patterns": [
+              "建[た]てられましたと言[い]われています",
+              "たてられましたといわれています"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa 建[た]てられた sebelum と言[い]われています.",
+              "Use plain 建[た]てられた before と言[い]われています."
+            ]
+          },
+          {
+            "patterns": [
+              "建[た]てられたと言[い]いました",
+              "たてられたといいました"
+            ],
+            "feedback": [
+              "Anggapan/tradisi umum tanpa pelaku khusus memakai と言[い]われています.",
+              "General tradition without a specific speaker uses と言[い]われています."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Wisatawan bertanya mengapa orang suka minum teh hijau di Jepang. Jawab bahwa teh hijau dikatakan baik untuk kesehatan.",
+        "A tourist asks why green tea is popular. Reply that it is said to be good for health."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い いい + と言[い]われています: 健康[けんこう]にいいと言[い]われています.",
+        "Plain い-adjective いい + と言[い]われています: 健康[けんこう]にいいと言[い]われています."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "どうして日本[にほん]では緑茶[りょくちゃ]がよく飲[の]まれるのですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "緑茶[りょくちゃ]は健康[けんこう]に",
+            "after": "からですよ。"
+          }
+        ],
+        "cues": [
+          [
+            "dikatakan baik (いい + と言[い]われている) · sopan",
+            "is said to be good (いい + と言[い]われている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "いいと言[い]われています"
+          ],
+          [
+            "いいといわれています"
+          ],
+          [
+            "よいと言[い]われています"
+          ],
+          [
+            "よいといわれています"
+          ]
+        ],
+        "sample": "緑茶[りょくちゃ]は健康[けんこう]にいいと言[い]われていますからですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "いいだと言[い]われています",
+              "いいだといわれています"
+            ],
+            "feedback": [
+              "Kata sifat い tidak memakai だ sebelum と: いいと言[い]われています.",
+              "い-adjectives do not take だ before と: いいと言[い]われています."
+            ]
+          },
+          {
+            "patterns": [
+              "いいと言[い]いました",
+              "いいといいました"
+            ],
+            "feedback": [
+              "Untuk pandangan umum yang beredar luas, gunakan pasif いいと言[い]われています.",
+              "For a widely held view, use passive いいと言[い]われています."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

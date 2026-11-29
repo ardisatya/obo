@@ -287,28 +287,40 @@ export default {
       "stem": "先月[せんげつ]は貴社[きしゃ]の工場[こうじょう]を見学[けんがく]させていただき、ありがとうございました。",
       "choices": [
         [
-          ["Peserta magang mengundang manajer mengunjungi pabrik miliknya bulan lalu.","The intern invited the manager to visit their factory last month."],
+          [
+            "Peserta magang mengundang manajer mengunjungi pabrik miliknya bulan lalu.",
+            "The intern invited the manager to visit their factory last month."
+          ],
           [
             "貴社[きしゃ]の工場[こうじょう] berarti pabrik milik perusahaan lawan bicara, dan peserta maganglah yang berkunjung.",
             "貴社[きしゃ]の工場[こうじょう] means the listener’s company factory, and the intern was the one who toured it."
           ]
         ],
         [
-          ["Peserta magang berterima kasih dengan rendah hati karena bulan lalu diberi izin meninjau pabrik perusahaan tersebut.","The intern politely thanks the manager for letting them tour the company’s factory last month."],
+          [
+            "Peserta magang berterima kasih dengan rendah hati karena bulan lalu diberi izin meninjau pabrik perusahaan tersebut.",
+            "The intern politely thanks the manager for letting them tour the company’s factory last month."
+          ],
           [
             "Tepat. 見学[けんがく]させていただき menyampaikan rasa syukur secara resmi karena pembicara diizinkan meninjau pabrik lawan bicara.",
             "Correct. 見学[けんがく]させていただき formally thanks the company for kindly allowing the speaker to tour their factory."
           ]
         ],
         [
-          ["Peserta magang meminta manajer meninjau laporan pabriknya bulan depan.","The intern asks the manager to review their factory report next month."],
+          [
+            "Peserta magang meminta manajer meninjau laporan pabriknya bulan depan.",
+            "The intern asks the manager to review their factory report next month."
+          ],
           [
             "Kalimat merujuk pada bulan lalu (先月[せんげつ]) dan memakai bentuk kausatif sehingga pembicara sendiri yang meninjau pabrik.",
             "The sentence refers to last month (先月[せんげつ]) and uses the causative so the speaker did the touring."
           ]
         ],
         [
-          ["Peserta magang menolak undangan kunjungan pabrik bulan lalu karena sibuk.","The intern declined an invitation to tour the factory last month because they were busy."],
+          [
+            "Peserta magang menolak undangan kunjungan pabrik bulan lalu karena sibuk.",
+            "The intern declined an invitation to tour the factory last month because they were busy."
+          ],
           [
             "Kalimat berterima kasih atas kunjungan yang sudah terlaksana, tidak ada unsur penolakan.",
             "The sentence expresses thanks for a tour that took place and contains no refusal."
@@ -318,83 +330,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Saat rapat dengan klien, kamu ingin meminta izin dengan sangat sopan untuk merekam audio agar tidak ada catatan yang terlewat. Lengkapi kalimatmu.",
-        "During a client meeting, you want to ask very politely for permission to record audio so no notes are missed. Complete your sentence."
+        "Susun empat potongan berikut untuk meminta izin dengan sangat formal memeriksa berkas terlebih dulu.",
+        "Arrange the four pieces to formally ask permission to check the document first."
       ],
-      "stem": "記録[きろく]のため、本日[ほんじつ]のお打[う]ち合[あ]わせを録音[ろくおん]＿＿か。",
+      "stem": "",
+      "starOrder": {
+        "before": "恐縮[きょうしゅく]ですが、",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "させていただけます",
+          "内容[ないよう]を",
           [
-            "Tepat. 録音[ろくおん]させていただけますか memohon izin merekam kepada klien dengan sikap sangat sopan dan rendah hati.",
-            "Correct. 録音[ろくおん]させていただけますか humbly and very politely asks the client for permission to record."
+            "内容[ないよう]を adalah objek langsung di slot kedua.",
+            "内容[ないよう]を is the direct object in slot 2."
           ]
         ],
         [
-          "していただけます",
+          "確認[かくにん]させて",
           [
-            "録音[ろくおん]していただけますか justru meminta klien yang merekam rapat bagi pembicara, bukan meminta izin merekam sendiri.",
-            "録音[ろくおん]していただけますか asks the client to record the meeting for you rather than asking permission to record it yourself."
+            "Tepat. Urutannya 恐縮[きょうしゅく]ですが、まず内容[ないよう]を確認[かくにん]させていただけますか。",
+            "Correct. The order is 恐縮[きょうしゅく]ですが、まず内容[ないよう]を確認[かくにん]させていただけますか。"
           ]
         ],
         [
-          "させてください",
+          "いただけます",
           [
-            "録音[ろくおん]させてください tidak berpasangan dengan か di akhir dan terlalu langsung untuk meminta izin rekaman kepada klien.",
-            "録音[ろくおん]させてください cannot take か at the end and is too direct for asking a client to let you record."
+            "いただけます menutup permintaan izin formal sebelum か di slot terakhir.",
+            "いただけます closes the formal permission request before か in the final slot."
           ]
         ],
         [
-          "させてもらいます",
+          "まず",
           [
-            "させてもらいますか kurang resmi untuk klien dan menanyakan kepastian, bukan permohonan rendah hati seperti いただけますか.",
-            "させてもらいますか is not formal enough for a client and lacks the humble potential politeness of いただけますか."
+            "まず membuka urutan langkah “terlebih dulu” di slot pertama.",
+            "まず opens “first” in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "correctOptionId": "c",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Pilih kalimat yang memakai 〜させていただく secara paling tepat dan wajar (ada kaitan izin atau pengertian pihak lain, bukan pemakaian berlebihan).",
-        "Choose the sentence that uses 〜させていただく most naturally (grounded in another party’s permission or consideration, not overused)."
+        "Lengkapi kalimat formal berikut: mulai sekarang saya akan menjelaskan rencana baru kami.",
+        "Complete this formal sentence: I will now explain our new plan."
       ],
-      "stem": "次[つぎ]のうち、「〜させていただく」が自然[しぜん]に使[つか]われている文[ぶん]はどれですか。",
-      "choices": [
-        [
-          "私[わたし]は三年前[さんねんまえ]から横浜[よこはま]に住[す]ませていただいています。",
+      "stem": "",
+      "explanation": [
+        "Pernyataan formal rendah hati memakai Vさせて + いただきます: 説明[せつめい]させていただきます.",
+        "A formal humble statement uses Vさせて + いただきます: 説明[せつめい]させていただきます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "それでは、私[わたし]から新[あたら]しい計画[けいかく]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Tempat tinggal pribadi tidak memerlukan izin lawan bicara, sehingga memakai 〜させていただく di sini terdengar berlebihan; cukup 住[す]んでおります.",
-            "Where you live does not depend on the listener’s permission, so 〜させていただく sounds overused here; plain 住[す]んでおります fits better."
+            "izinkan saya menjelaskan (説明[せつめい]する + させていただく) · sopan",
+            "allow me to explain (説明[せつめい]する + させていただく) · polite"
           ]
         ],
-        [
-          "昨日[きのう]は駅[えき]の前[まえ]でラーメンを食[た]べさせていただきました。",
+        "accepted": [
           [
-            "Makan ramen sendiri di depan stasiun bukan tindakan atas izin lawan bicara; cukup memakai 食[た]べました.",
-            "Eating ramen on your own near the station does not involve the listener’s permission; simply say 食[た]べました."
+            "説明[せつめい]させていただきます"
+          ],
+          [
+            "せつめいさせていただきます"
           ]
         ],
-        [
-          "お客様[きゃくさま]のご了解[りょうかい]を得[え]ましたので、写真[しゃしん]をホームページに掲載[けいさい]させていただきます。",
-          [
-            "Tepat. Karena ada persetujuan nyata dari pelanggan (ご了解[りょうかい]), 掲載[けいさい]させていただきます sangat wajar dan menghormati pelanggan.",
-            "Correct. Backed by the customer’s explicit consent (ご了解[りょうかい]), 掲載[けいさい]させていただきます is natural and properly respectful."
-          ]
-        ],
-        [
-          "今朝[けさ]は七時[しちじ]に起[お]きさせていただきました。",
-          [
-            "Bangun tidur pagi hari tidak bergantung pada izin siapa pun; memakai 〜させていただく justru terdengar janggal.",
-            "Waking up at seven does not rely on anyone’s permission, so using 〜させていただく sounds unnatural."
-          ]
+        "sample": "それでは、私[わたし]から新[あたら]しい計画[けいかく]を説明[せつめい]させていただきます。",
+        "traps": [
+          {
+            "patterns": [
+              "説明[せつめい]していただきます",
+              "せつめいしていただきます"
+            ],
+            "feedback": [
+              "説明[せつめい]していただきます meminta orang lain yang menjelaskan; kamu yang menjelaskan jadi pakai 説明[せつめい]させていただきます.",
+              "説明[せつめい]していただきます asks someone else to explain; when you explain, use 説明[せつめい]させていただきます."
+            ]
+          },
+          {
+            "patterns": [
+              "説明[せつめい]しさせていただきます",
+              "せつめいしさせていただきます"
+            ],
+            "feedback": [
+              "Kausatif する langsung menjadi させる: 説明[せつめい]させていただきます.",
+              "Causative of する is させる: 説明[せつめい]させていただきます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi email formal berikut: mengenai hasilnya, besok kami akan menghubungi Anda kembali.",
+        "Complete this formal email: regarding the result, we will contact you tomorrow."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kausatif 連絡[れんらく]させて + いただきます.",
+        "Causative 連絡[れんらく]させて + いただきます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "結果[けっか]につきましては、明日[あした]メールで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan menghubungi Anda (連絡[れんらく]する + させていただく) · sopan",
+            "will contact you (連絡[れんらく]する + させていただく) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "連絡[れんらく]させていただきます"
+          ],
+          [
+            "れんらくさせていただきます"
+          ],
+          [
+            "ご連絡[れんらく]させていただきます"
+          ],
+          [
+            "ごれんらくさせていただきます"
+          ]
+        ],
+        "sample": "結果[けっか]につきましては、明日[あした]メールで連絡[れんらく]させていただきます。",
+        "traps": [
+          {
+            "patterns": [
+              "連絡[れんらく]していただきます",
+              "れんらくしていただきます"
+            ],
+            "feedback": [
+              "連絡[れんらく]していただきます berarti pihak klien yang menghubungi; kami yang menghubungi jadi pakai 連絡[れんらく]させていただきます.",
+              "連絡[れんらく]していただきます asks the client to contact you; when you contact them, use 連絡[れんらく]させていただきます."
+            ]
+          },
+          {
+            "patterns": [
+              "連絡[れんらく]させてもらいます",
+              "れんらくさせてもらいます"
+            ],
+            "feedback": [
+              "Dalam email bisnis formal (につきましては), gunakan bentuk rendah hati 連絡[れんらく]させていただきます.",
+              "In formal business emails (につきましては), use humble 連絡[れんらく]させていただきます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Klien bertanya kapan kamu akan mengirim perkiraan biaya. Jawab dengan rendah hati bahwa kamu akan mengirimnya sore ini.",
+        "A client asks when you will send the estimate. Humbly reply that you will send it this afternoon."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 送[おく]る → 送[おく]らせていただきます.",
+        "Group 1 送[おく]る → 送[おく]らせていただきます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "見積書[みつもりしょ]はいつごろ届[とど]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "本日[ほんじつ]の午後[ごご]、メールで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan mengirimkan (送[おく]る + させていただく) · sopan",
+            "will humbly send (送[おく]る + させていただく) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "送[おく]らせていただきます"
+          ],
+          [
+            "おくらせていただきます"
+          ]
+        ],
+        "sample": "本日[ほんじつ]の午後[ごご]、メールで送[おく]らせていただきます。",
+        "traps": [
+          {
+            "patterns": [
+              "送[おく]っていただきます",
+              "おくっていただきます"
+            ],
+            "feedback": [
+              "送[おく]っていただきます meminta klien mengirim; kamu yang mengirim jadi pakai 送[おく]らせていただきます.",
+              "送[おく]っていただきます asks the client to send it; when you send it, use 送[おく]らせていただきます."
+            ]
+          },
+          {
+            "patterns": [
+              "送[おく]りさせていただきます",
+              "おくりさせていただきます"
+            ],
+            "feedback": [
+              "Golongan 1 送[おく]る berubah る → らせる: 送[おく]らせていただきます.",
+              "Group 1 送[おく]る shifts る → らせる: 送[おく]らせていただきます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

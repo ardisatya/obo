@@ -318,83 +318,259 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu ingin berkata “Lagu ini sangat disukai dan sering didengarkan di Jepang” dengan menjadikan lagu sebagai topik pasif. Pilih kalimat yang tepat.",
-        "You want to say “This song is loved and often listened to in Japan” with the song as the passive topic. Choose the right sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa festival ini diadakan setiap musim panas.",
+        "Arrange the four pieces to say this festival is held every summer."
       ],
-      "stem": "この歌[うた]は日本[にほん]でよく＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "このお祭[まつ]りは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
       "choices": [
         [
-          "聞[き]かれています",
+          "毎年[まいとし]",
           [
-            "Tepat. 聞[き]かれる adalah bentuk pasif dari 聞[き]く, dan 聞[き]かれています menyatakan keadaan yang lazim didengarkan.",
-            "Correct. 聞[き]かれる is the passive of 聞[き]く, and 聞[き]かれています describes being widely listened to."
+            "毎年[まいとし] menyebut frekuensi tahunan di slot pertama.",
+            "毎年[まいとし] states the yearly frequency in slot 1."
           ]
         ],
         [
-          "聞[き]けます",
+          "開[ひら]かれます",
           [
-            "聞[き]けます adalah bentuk potensial (bisa mendengarkan), bukan pernyataan pasif bahwa lagu itu sering didengarkan.",
-            "聞[き]けます is the potential form (can listen), not a passive statement that the song is often listened to."
+            "開[ひら]かれます menutup kalimat pasif di slot terakhir.",
+            "開[ひら]かれます closes the passive sentence in the final slot."
           ]
         ],
         [
-          "聞[き]こえます",
+          "夏[なつ]に",
           [
-            "聞[き]こえます menyatakan bunyi yang terdengar secara alami ke telinga, bukan lagu yang populer didengarkan orang.",
-            "聞[き]こえます describes a sound naturally reaching your ears, not a song widely listened to by people."
+            "夏[なつ]に menyebut musim di slot kedua.",
+            "夏[なつ]に gives the season in slot 2."
           ]
         ],
         [
-          "聞[き]いています",
+          "公園[こうえん]で",
           [
-            "聞[き]いています adalah bentuk aktif sehingga tidak selaras dengan topik この歌[うた]は sebagai benda yang didengarkan.",
-            "聞[き]いています is active and clashes with この歌[うた]は as the topic being listened to."
+            "Tepat. Urutannya このお祭[まつ]りは毎年[まいとし]夏[なつ]に公園[こうえん]で開[ひら]かれます。",
+            "Correct. The order is このお祭[まつ]りは毎年[まいとし]夏[なつ]に公園[こうえん]で開[ひら]かれます。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Festival musim panas diadakan setiap bulan Agustus”, tetapi salah membentuk pasif dari 開催[かいさい]する. Pilih perbaikan yang tepat.",
-        "A learner wants to say “The summer festival is held every August,” but misformed the passive of 開催[かいさい]する. Choose the right correction."
+        "Lengkapi kalimat pasif berikut: buku ini dibaca di seluruh dunia.",
+        "Complete this passive sentence: this book is read all over the world."
       ],
-      "stem": "夏祭[なつまつ]りは毎年[まいとし]八月[はちがつ]に（開催[かいさい]しれます）。",
-      "choices": [
-        [
-          "開催[かいさい]できます",
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 1 読[よ]む mengubah む → まれる: 読[よ]まれています.",
+        "Group 1 読[よ]む changes む → まれる: 読[よ]まれています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この漫画[まんが]は世界中[せかいじゅう]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "開催[かいさい]できます adalah bentuk potensial (bisa mengadakan), bukan bentuk pasif (diadakan).",
-            "開催[かいさい]できます is the potential form (can hold), not the passive form (is held)."
+            "dibaca (読[よ]む · pasif sopan)",
+            "is read (読[よ]む · polite passive)"
           ]
         ],
-        [
-          "開催[かいさい]すられます",
+        "accepted": [
           [
-            "Verba tak beraturan する tidak memakai bentuk すられる; bentuk pasifnya selalu される.",
-            "The irregular verb する never forms すられる; its passive form is always される."
+            "読[よ]まれています"
+          ],
+          [
+            "よまれています"
+          ],
+          [
+            "読[よ]まれます"
+          ],
+          [
+            "よまれます"
           ]
         ],
-        [
-          "開催[かいさい]されます",
-          [
-            "Tepat. Bentuk pasif tak beraturan dari する adalah される, sehingga 開催[かいさい]する menjadi 開催[かいさい]されます.",
-            "Correct. The irregular passive of する is される, turning 開催[かいさい]する into 開催[かいさい]されます."
-          ]
-        ],
-        [
-          "開催[かいさい]させます",
-          [
-            "開催[かいさい]させます adalah bentuk kausatif (menyuruh mengadakan), bukan bentuk pasif.",
-            "開催[かいさい]させます is the causative form (make someone hold), not the passive form."
-          ]
+        "sample": "この漫画[まんが]は世界中[せかいじゅう]で読[よ]まれています。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]みられます",
+              "よみられます"
+            ],
+            "feedback": [
+              "Golongan 1 読[よ]む berubah ke vokal あ + れる: 読[よ]まれます／読[よ]まれています.",
+              "Group 1 読[よ]む shifts to the あ-stem + れる: 読[よ]まれます / 読[よ]まれています."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]んでいます",
+              "よんでいます"
+            ],
+            "feedback": [
+              "Subjeknya 漫画[まんが] (yang dibaca), jadi pakai pasif 読[よ]まれています.",
+              "The subject is 漫画[まんが] (being read), so use passive 読[よ]まれています."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat pasif berikut: mobil ini dibuat di Jepang.",
+        "Complete this passive sentence: this car is made in Japan."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 1 作[つく]る mengubah る → られる: 作[つく]られています.",
+        "Group 1 作[つく]る changes る → られる: 作[つく]られています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この車[くるま]は日本[にほん]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dibuat (作[つく]る · pasif sopan)",
+            "is made (作[つく]る · polite passive)"
+          ]
+        ],
+        "accepted": [
+          [
+            "作[つく]られています"
+          ],
+          [
+            "つくられています"
+          ],
+          [
+            "作[つく]られます"
+          ],
+          [
+            "つくられます"
+          ]
+        ],
+        "sample": "この車[くるま]は日本[にほん]で作[つく]られています。",
+        "traps": [
+          {
+            "patterns": [
+              "作[つく]ります",
+              "つくります"
+            ],
+            "feedback": [
+              "車[くるま]は adalah objek yang dibuat, bukan pembuat: gunakan pasif 作[つく]られています.",
+              "車[くるま]は is what gets made, so use passive 作[つく]られています."
+            ]
+          },
+          {
+            "patterns": [
+              "作[つく]りられます",
+              "つくりられます"
+            ],
+            "feedback": [
+              "作[つく]る menjadi 作[つく]られる, bukan 作[つく]りられる.",
+              "作[つく]る becomes 作[つく]られる, not 作[つく]りられる."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah bahasa Jepang juga diajarkan di sekolahmu. Jawab bahwa bahasa Jepang diajarkan sejak kelas satu.",
+        "Your friend asks if Japanese is taught at your school. Reply that it is taught there."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 2 教[おし]える membuang る + られる: 教[おし]えられています.",
+        "Group 2 教[おし]える drops る + られる: 教[おし]えられています."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あなたの学校[がっこう]でも日本語[にほんご]が教[おし]えられていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、一年生[いちねんせい]から",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "diajarkan (教[おし]える · pasif sopan)",
+            "is taught (教[おし]える · polite passive)"
+          ]
+        ],
+        "accepted": [
+          [
+            "教[おし]えられています"
+          ],
+          [
+            "おしえられています"
+          ],
+          [
+            "教[おし]えられます"
+          ],
+          [
+            "おしえられます"
+          ]
+        ],
+        "sample": "はい、一年生[いちねんせい]から教[おし]えられています。",
+        "traps": [
+          {
+            "patterns": [
+              "教[おし]えます",
+              "おしえます"
+            ],
+            "feedback": [
+              "Selaraskan dengan kalimat pasif pada pertanyaan: 教[おし]えられています.",
+              "Match the passive voice in the question: 教[おし]えられています."
+            ]
+          },
+          {
+            "patterns": [
+              "教[おし]えれます",
+              "おしえれます"
+            ],
+            "feedback": [
+              "Golongan 2 教[おし]える memakai られる: 教[おし]えられています.",
+              "Group 2 教[おし]える takes られる: 教[おし]えられています."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

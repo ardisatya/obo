@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Manakah situasi di bawah ini yang paling wajar dilaporkan dengan pola kausatif arahan (〜させる)?",
-        "Which situation below is most naturally reported using the directive causative pattern (〜させる)?"
+        "Susun empat potongan berikut untuk menyatakan bahwa kepala bagian menugaskan staf baru menyiapkan materi rapat.",
+        "Arrange the four pieces to say the manager had the new staff prepare the handouts."
       ],
-      "stem": "指示[しじ]の「〜させる」を使[つか]うのが最[もっと]も自然[しぜん]な場面[ばめん]を選[えら]びなさい。",
+      "stem": "",
+      "starOrder": {
+        "before": "部長[ぶちょう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "部長[ぶちょう]が新入社員[しんにゅうしゃいん]に報告書[ほうこくしょ]を書[か]き直[なお]させた。",
+          "新人[しんじん]に",
           [
-            "Tepat. 部長[ぶちょう] memiliki wewenang atas 新入社員[しんにゅうしゃいん] untuk menugaskan perbaikan laporan.",
-            "Correct. 部長[ぶちょう] has authority over 新入社員[しんにゅうしゃいん] to have them rewrite the report."
+            "新人[しんじん]に menandai pihak yang ditugaskan di slot pertama.",
+            "新人[しんじん]に marks the person assigned in slot 1."
           ]
         ],
         [
-          "私[わたし]が社長[しゃちょう]に荷物[にもつ]を運[はこ]ばせた。",
+          "準備[じゅんび]",
           [
-            "Memakai kausatif arahan terhadap 社長[しゃちょう] (direktur) tidak sopan karena menyiratkan kamu berkuasa atas atasan.",
-            "Using the directive causative toward 社長[しゃちょう] (the president) is impolite because it implies authority over a superior."
+            "Tepat. Urutannya 部長[ぶちょう]は新人[しんじん]に会議[かいぎ]の資料[しりょう]を準備[じゅんび]させました。",
+            "Correct. The order is 部長[ぶちょう]は新人[しんじん]に会議[かいぎ]の資料[しりょう]を準備[じゅんび]させました。"
           ]
         ],
         [
-          "お客[きゃく]さまにアンケートの紙[かみ]を今[いま]すぐ書[か]かせます。",
+          "させました",
           [
-            "Kepada tamu atau pelanggan (お客[きゃく]さま), gunakan permintaan hormat seperti ご記入[きにゅう]いただく, bukan kausatif arahan.",
-            "Toward customers (お客[きゃく]さま), use polite request expressions like ご記入[きにゅう]いただく rather than a directive causative."
+            "させました menutup verba kausatif する di slot terakhir.",
+            "させました closes the する causative verb in the final slot."
           ]
         ],
         [
-          "母[はは]が誕生[たんじょう]日[び]の弟[おとうと]に好[す]きなケーキを選[えら]ばせた。",
+          "会議[かいぎ]の資料[しりょう]を",
           [
-            "好[す]きなケーキ pada hari ulang tahun menandakan kebebasan memilih (izin), bukan penugasan atau aturan wajib.",
-            "好[す]きなケーキ on a birthday signals free choice (permission), not an assigned duty or rule."
+            "会議[かいぎ]の資料[しりょう]を adalah objek langsung di slot kedua.",
+            "会議[かいぎ]の資料[しりょう]を is the direct object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar ingin melaporkan bahwa pelatih menyuruh para anggota membersihkan ruang latihan setelah berlatih, tetapi partikelnya keliru. Pilih perbaikan yang benar.",
-        "A learner wants to report that the coach had the club members clean the practice room after training, but used the wrong particle. Choose the correct sentence."
+        "Lengkapi kalimat penugasan berikut: guru menyuruh siswa menulis karangan tentang liburan.",
+        "Complete this instruction sentence: the teacher had the students write an essay about their vacation."
       ],
-      "stem": "練習後[れんしゅうご]、コーチは部員[ぶいん]を練習室[れんしゅうしつ]を掃除[そうじ]させました。",
-      "choices": [
-        [
-          "練習後[れんしゅうご]、コーチは部員[ぶいん]が練習室[れんしゅうしつ]に掃除[そうじ]させました。",
+      "stem": "",
+      "explanation": [
+        "Golongan 1 書[か]く → 書[か]かせました.",
+        "Group 1 書[か]く → 書[か]かせました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "先生[せんせい]は学生[がくせい]に夏休[なつやす]みの作文[さくぶん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Partikel が dan に tertukar: ruang latihan adalah objek yang dibersihkan (を), dan anggota klub adalah pelakunya (に).",
-            "が and に are misassigned: the room is the object cleaned (を) and the members are the doers (に)."
+            "menyuruh menulis (書[か]く · kausatif lampau) · sopan",
+            "made them write (書[か]く · past causative) · polite"
           ]
         ],
-        [
-          "練習後[れんしゅうご]、コーチに部員[ぶいん]は練習室[れんしゅうしつ]を掃除[そうじ]させました。",
+        "accepted": [
           [
-            "Urutan ini terbalik menjadi anggota klub yang menyuruh pelatih membersihkan ruangan.",
-            "This reverses the roles so that the club members made the coach clean the room."
+            "書[か]かせました"
+          ],
+          [
+            "かかせました"
           ]
         ],
-        [
-          "練習後[れんしゅうご]、コーチは部員[ぶいん]に練習室[れんしゅうしつ]を掃除[そうじ]しました。",
-          [
-            "掃除[そうじ]しました adalah bentuk aktif biasa, sehingga kehilangan makna bahwa pelatih menugaskan anggota.",
-            "掃除[そうじ]しました is plain active, losing the meaning that the coach had the members clean."
-          ]
-        ],
-        [
-          "練習後[れんしゅうご]、コーチは部員[ぶいん]に練習室[れんしゅうしつ]を掃除[そうじ]させました。",
-          [
-            "Tepat. Karena 練習室[れんしゅうしつ]を sudah memakai を, pelaksana tugas 部員[ぶいん] ditandai dengan に bersama kausatif 掃除[そうじ]させました.",
-            "Correct. Because 練習室[れんしゅうしつ]を already takes を, the doers 部員[ぶいん] take に with causative 掃除[そうじ]させました."
-          ]
+        "sample": "先生[せんせい]は学生[がくせい]に夏休[なつやす]みの作文[さくぶん]を書[か]かせました。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]きさせました",
+              "かきさせました"
+            ],
+            "feedback": [
+              "Golongan 1 書[か]く berubah く → かせる: 書[か]かせました.",
+              "Group 1 書[か]く shifts く → かせる: 書[か]かせました."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]かれました",
+              "かかれました"
+            ],
+            "feedback": [
+              "書[か]かれました adalah pasif; menyuruh menulis memakai 書[か]かせました.",
+              "書[か]かれました is passive; having them write uses 書[か]かせました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena hujan deras, guru menyuruh anak-anak menunggu di dalam kelas.",
+        "Complete this sentence: because of heavy rain, the teacher had the children wait inside the classroom."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 待[ま]つ mengubah つ → たせる: 待[ま]たせました.",
+        "Group 1 待[ま]つ changes つ → たせる: 待[ま]たせました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "大雨[おおあめ]だったので、先生[せんせい]は子[こ]どもたちを教室[きょうしつ]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menyuruh menunggu (待[ま]つ · kausatif lampau) · sopan",
+            "had them wait (待[ま]つ · past causative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "待[ま]たせました"
+          ],
+          [
+            "またせました"
+          ]
+        ],
+        "sample": "大雨[おおあめ]だったので、先生[せんせい]は子[こ]どもたちを教室[きょうしつ]で待[ま]たせました。",
+        "traps": [
+          {
+            "patterns": [
+              "待[ま]ちさせました",
+              "まちさせました"
+            ],
+            "feedback": [
+              "Golongan 1 待[ま]つ berubah つ → たせる: 待[ま]たせました.",
+              "Group 1 待[ま]つ shifts つ → たせる: 待[ま]たせました."
+            ]
+          },
+          {
+            "patterns": [
+              "待[ま]つさせました",
+              "まつさせました"
+            ],
+            "feedback": [
+              "Ubah つ ke た + せる: 待[ま]たせました.",
+              "Change つ to た + せる: 待[ま]たせました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekanmu bertanya bagaimana kamu melatih anak magang soal layanan telepon. Jawab bahwa kamu menyuruhnya berlatih (練習[れんしゅう]する) berulang kali.",
+        "Your coworker asks how you trained the intern. Reply that you had them practice (練習[れんしゅう]する) repeatedly."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba tidak beraturan する → させる: 練習[れんしゅう]させました.",
+        "Irregular する → させる: 練習[れんしゅう]させました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "新人[しんじん]の電話対応[でんわたいおう]、どうやって指導[しどう]しましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "何[なん]度[ど]も声[こえ]に出[だ]して",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menyuruh berlatih (練習[れんしゅう]する · kausatif lampau) · sopan",
+            "had them practice (練習[れんしゅう]する · past causative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "練習[れんしゅう]させました"
+          ],
+          [
+            "れんしゅうさせました"
+          ]
+        ],
+        "sample": "何[なん]度[ど]も声[こえ]に出[だ]して練習[れんしゅう]させました。",
+        "traps": [
+          {
+            "patterns": [
+              "練習[れんしゅう]しさせました",
+              "れんしゅうしさせました"
+            ],
+            "feedback": [
+              "Kausatif する langsung menjadi させる: 練習[れんしゅう]させました.",
+              "Causative of する is directly させる: 練習[れんしゅう]させました."
+            ]
+          },
+          {
+            "patterns": [
+              "練習[れんしゅう]されました",
+              "れんしゅうされました"
+            ],
+            "feedback": [
+              "練習[れんしゅう]されました adalah pasif/hormat; menugaskan latihan memakai 練習[れんしゅう]させました.",
+              "練習[れんしゅう]されました is passive/respectful; instructing them to practice uses 練習[れんしゅう]させました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -287,28 +287,40 @@ export default {
       "stem": "来月[らいげつ]の発表会[はっぴょうかい]の司会[しかい]は、ぜひ私[わたし]にやらせてください。",
       "choices": [
         [
-          ["Pembicara sendiri ingin menjadi pembawa acara dan meminta izin agar diberi kesempatan itu.","The speaker wants to host the event and asks permission to do so."],
+          [
+            "Pembicara sendiri ingin menjadi pembawa acara dan meminta izin agar diberi kesempatan itu.",
+            "The speaker wants to host the event and asks permission to do so."
+          ],
           [
             "Tepat. やらせてください (dari やる) menunjukkan pembicara dengan antusias memohon izin untuk bertugas sebagai pembawa acara.",
             "Correct. やらせてください (from やる) shows the speaker enthusiastically asking for permission to serve as the emcee."
           ]
         ],
         [
-          ["Pembicara meminta lawan bicara yang menjadi pembawa acara bulan depan.","The speaker asks the listener to host next month’s event."],
+          [
+            "Pembicara meminta lawan bicara yang menjadi pembawa acara bulan depan.",
+            "The speaker asks the listener to host next month’s event."
+          ],
           [
             "Jika meminta lawan bicara yang bertugas, kalimatnya memakai やってください, bukan 私[わたし]にやらせてください.",
             "Asking the listener to do the job would use やってください, not 私[わたし]にやらせてください."
           ]
         ],
         [
-          ["Pembicara mengeluh karena terpaksa menjadi pembawa acara tanpa persetujuannya.","The speaker complains that they were made to host the event against their wishes."],
+          [
+            "Pembicara mengeluh karena terpaksa menjadi pembawa acara tanpa persetujuannya.",
+            "The speaker complains that they were made to host the event against their wishes."
+          ],
           [
             "Kata ぜひ dan pola 〜させてください menunjukkan keinginan sukarela pembicara, bukan paksaan (やらされました).",
             "ぜひ and 〜させてください show the speaker’s eager willingness, not being forced (やらされました)."
           ]
         ],
         [
-          ["Pembicara melaporkan bahwa ia sudah selesai menjadi pembawa acara bulan lalu.","The speaker reports that they already finished hosting last month’s event."],
+          [
+            "Pembicara melaporkan bahwa ia sudah selesai menjadi pembawa acara bulan lalu.",
+            "The speaker reports that they already finished hosting last month’s event."
+          ],
           [
             "Kalimat membahas acara bulan depan (来月[らいげつ]) dan berbentuk permintaan izin sekarang, bukan laporan masa lalu.",
             "The sentence refers to next month’s event (来月[らいげつ]) and makes a present request, not a past report."
@@ -318,83 +330,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu sedang berpikir serius sebelum mengambil keputusan pindah divisi dan ingin meminta waktu semalam kepada seniormu. Pilih ungkapan yang tepat dari 考[かんが]える.",
-        "You are thinking carefully before deciding on a team transfer and want to ask your senior for one night to think. Choose the right form of 考[かんが]える."
+        "Susun empat potongan berikut untuk meminta izin pulang lebih awal karena badan tidak enak.",
+        "Arrange the four pieces to ask permission to go home early because you feel unwell."
       ],
-      "stem": "大切[たいせつ]なことなので、一晩[ひとばん]＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "気分[きぶん]が悪[わる]いので、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "考[かんが]えてください",
+          "帰[かえ]らせて",
           [
-            "考[かんが]えてください meminta senior yang berpikir semalaman, bukan meminta waktu bagi pembicara untuk berpikir.",
-            "考[かんが]えてください asks your senior to think overnight instead of asking for time to think yourself."
+            "Tepat. Urutannya 気分[きぶん]が悪[わる]いので、今日[きょう]は早[はや]く帰[かえ]らせてください。",
+            "Correct. The order is 気分[きぶん]が悪[わる]いので、今日[きょう]は早[はや]く帰[かえ]らせてください。"
           ]
         ],
         [
-          "考[かんが]わせてください",
+          "今日[きょう]は",
           [
-            "考[かんが]える adalah verba golongan 2 (ichidan), sehingga kausatifnya adalah 考[かんが]えさせる, bukan 考[かんが]わせる.",
-            "考[かんが]える is a Group 2 (ichidan) verb, so its causative is 考[かんが]えさせる, not 考[かんが]わせる."
+            "今日[きょう]は menetapkan waktu hari ini di slot pertama.",
+            "今日[きょう]は sets today in slot 1."
           ]
         ],
         [
-          "考[かんが]えられました",
+          "ください",
           [
-            "考[かんが]えられました adalah bentuk lampau potensial atau pasif, bukan permintaan izin untuk berpikir.",
-            "考[かんが]えられました is a past potential or passive form, not a request for permission to think."
+            "ください menutup permintaan izin di slot terakhir.",
+            "ください closes the permission request in the final slot."
           ]
         ],
         [
-          "考[かんが]えさせてください",
+          "早[はや]く",
           [
-            "Tepat. Verba golongan 2 考[かんが]える melepas る lalu menyambung させてください menjadi 考[かんが]えさせてください.",
-            "Correct. Group 2 verb 考[かんが]える drops る and attaches させてください to form 考[かんが]えさせてください."
+            "早[はや]く menerangkan pulang lebih awal di slot kedua.",
+            "早[はや]く specifies leaving early in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata kepada staf ruang pamer “Izinkan saya mengecek jadwalnya dulu”, tetapi salah mengubah 確認[かくにん]する. Pilih perbaikan yang tepat.",
-        "A learner wants to tell an exhibition staff member “Please let me check the schedule first,” but misformed 確認[かくにん]する. Choose the correct wording."
+        "Lengkapi permintaan izin berikut: karena sedikit lelah, izinkan saya beristirahat sebentar.",
+        "Complete this permission request: since I am a bit tired, please let me rest for a moment."
       ],
-      "stem": "まず私[わたし]にスケジュールを（確認[かくにん]しさせてください）。",
-      "choices": [
-        [
-          "確認[かくにん]してください",
+      "stem": "",
+      "explanation": [
+        "Kausatif bentuk て 休[やす]ませて + ください: 休[やす]ませてください.",
+        "Causative て-form 休[やす]ませて + ください: 休[やす]ませてください."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "少[すこ]し疲[つか]れたので、ここで十分[じゅっぷん]",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "確認[かくにん]してください meminta lawan bicara yang mengecek jadwal, padahal pelakunya adalah 私[わたし].",
-            "確認[かくにん]してください asks the listener to check the schedule, even though 私[わたし] is the actor."
+            "izinkan saya istirahat (休[やす]む + させてください)",
+            "please let me rest (休[やす]む + させてください)"
           ]
         ],
-        [
-          "確認[かくにん]させてください",
+        "accepted": [
           [
-            "Tepat. Pada verba majemuk 〜する, seluruh する diganti menjadi させてください sehingga menjadi 確認[かくにん]させてください.",
-            "Correct. In compound 〜する verbs, する is replaced entirely with させてください, giving 確認[かくにん]させてください."
+            "休[やす]ませてください"
+          ],
+          [
+            "やすませてください"
           ]
         ],
-        [
-          "確認[かくにん]されさせてください",
-          [
-            "確認[かくにん]されさせてください menggabungkan pasif dan kausatif secara keliru; cukup ganti する dengan させてください.",
-            "確認[かくにん]されさせてください wrongly mixes passive and causative; simply replace する with させてください."
-          ]
-        ],
-        [
-          "確認[かくにん]すさせてください",
-          [
-            "Verba tak beraturan する tidak memakai bentuk すさせる; bentuk kausatif bakunya langsung させる.",
-            "Irregular する does not form すさせる; its standard causative is directly させる."
-          ]
+        "sample": "少[すこ]し疲[つか]れたので、ここで十分[じゅっぷん]休[やす]ませてください。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]んでください",
+              "やすんでください"
+            ],
+            "feedback": [
+              "休[やす]んでください berarti menyuruh lawan bicara istirahat; agar kamu yang diizinkan istirahat, pakai 休[やす]ませてください.",
+              "休[やす]んでください tells the listener to rest; to ask for yourself to rest, use 休[やす]ませてください."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]みさせてください",
+              "やすみさせてください"
+            ],
+            "feedback": [
+              "Golongan 1 休[やす]む berubah む → ませる: 休[やす]ませてください.",
+              "Group 1 休[やす]む shifts む → ませる: 休[やす]ませてください."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi permintaan izin berikut: tolong izinkan saya berpikir satu hari sebelum menjawab.",
+        "Complete this permission request: please let me think it over for one day."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 2 考[かんが]える → 考[かんが]えさせてください.",
+        "Group 2 考[かんが]える → 考[かんが]えさせてください."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "大切[たいせつ]なことなので、一日[いちにち]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "izinkan saya berpikir (考[かんが]える + させてください)",
+            "please let me think (考[かんが]える + させてください)"
+          ]
+        ],
+        "accepted": [
+          [
+            "考[かんが]えさせてください"
+          ],
+          [
+            "かんがえさせてください"
+          ]
+        ],
+        "sample": "大切[たいせつ]なことなので、一日[いちにち]考[かんが]えさせてください。",
+        "traps": [
+          {
+            "patterns": [
+              "考[かんが]えてください",
+              "かんがえてください"
+            ],
+            "feedback": [
+              "考[かんが]えてください meminta lawan bicara berpikir; kamu yang ingin berpikir jadi pakai 考[かんが]えさせてください.",
+              "考[かんが]えてください asks the listener to think; for yourself, use 考[かんが]えさせてください."
+            ]
+          },
+          {
+            "patterns": [
+              "考[かんが]えせてください",
+              "かんがえせてください"
+            ],
+            "feedback": [
+              "Golongan 2 考[かんが]える memakai させて: 考[かんが]えさせてください.",
+              "Group 2 考[かんが]える takes させて: 考[かんが]えさせてください."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekanmu bertanya apakah kamu ingin mencoba alat baru itu. Minta izin dengan antusias untuk mencobanya (使[つか]う).",
+        "Your coworker asks if you want to try the new camera. Politely ask to be allowed to use it (使[つか]う)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 使[つか]う → 使[つか]わせてください.",
+        "Group 1 使[つか]う → 使[つか]わせてください."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "新[あたら]しいカメラ、試[ため]してみますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、ぜひ私[わたし]にも",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "izinkan saya memakai (使[つか]う + させてください)",
+            "please let me use it (使[つか]う + させてください)"
+          ]
+        ],
+        "accepted": [
+          [
+            "使[つか]わせてください"
+          ],
+          [
+            "つかわせてください"
+          ]
+        ],
+        "sample": "はい、ぜひ私[わたし]にも使[つか]わせてください。",
+        "traps": [
+          {
+            "patterns": [
+              "使[つか]ってください",
+              "つかってください"
+            ],
+            "feedback": [
+              "使[つか]ってください menyuruh lawan bicara memakai; untuk meminta izin memakai sendiri, pakai 使[つか]わせてください.",
+              "使[つか]ってください tells the listener to use it; to ask to use it yourself, use 使[つか]わせてください."
+            ]
+          },
+          {
+            "patterns": [
+              "使[つか]いさせてください",
+              "つかいさせてください"
+            ],
+            "feedback": [
+              "Golongan 1 使[つか]う berubah う → わせる: 使[つか]わせてください.",
+              "Group 1 使[つか]う shifts う → わせる: 使[つか]わせてください."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

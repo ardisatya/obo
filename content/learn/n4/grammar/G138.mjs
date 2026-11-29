@@ -290,28 +290,40 @@ export default {
       "stem": "先生[せんせい]の話[はなし]によると、今週[こんしゅう]のテストの範囲[はんい]は第五課[だいごか]までらしいです。",
       "choices": [
         [
-          ["Pembicara ingin bertanya kepada guru tentang materi ujian minggu ini.","The speaker wants to ask the teacher what is on this week’s test."],
+          [
+            "Pembicara ingin bertanya kepada guru tentang materi ujian minggu ini.",
+            "The speaker wants to ask the teacher what is on this week’s test."
+          ],
           [
             "Kalimat ini meneruskan informasi yang sudah didapat dari keterangan guru, bukan mengajukan pertanyaan.",
             "This sentence relays information already obtained from the teacher’s account, rather than asking a question."
           ]
         ],
         [
-          ["Pembicara sedang membicarakan topik cerita guru mengenai pelajaran kelima.","The speaker is discussing the topic of the teacher’s story about lesson five."],
+          [
+            "Pembicara sedang membicarakan topik cerita guru mengenai pelajaran kelima.",
+            "The speaker is discussing the topic of the teacher’s story about lesson five."
+          ],
           [
             "によると menandai keterangan guru sebagai sumber informasi ujian, bukan topik obrolan (yang memakai について).",
             "によると cites the teacher’s account as the source of the test info, not a discussion topic (which uses について)."
           ]
         ],
         [
-          ["Ujian minggu ini kemungkinan dibatalkan sampai pelajaran kelima selesai.","This week’s test will probably be canceled until lesson five is over."],
+          [
+            "Ujian minggu ini kemungkinan dibatalkan sampai pelajaran kelima selesai.",
+            "This week’s test will probably be canceled until lesson five is over."
+          ],
           [
             "範囲[はんい]は第五課[だいごか]まで berarti cakupan materi ujian adalah sampai Bab 5, bukan pembatalan ujian.",
             "範囲[はんい]は第五課[だいごか]まで means the test covers up through Lesson 5, not that it is canceled."
           ]
         ],
         [
-          ["Menurut keterangan guru, materi ujian minggu ini kabarnya mencakup hingga Bab 5.","According to the teacher, this week’s test apparently covers up to and including lesson five."],
+          [
+            "Menurut keterangan guru, materi ujian minggu ini kabarnya mencakup hingga Bab 5.",
+            "According to the teacher, this week’s test apparently covers up to and including lesson five."
+          ],
           [
             "Tepat. 先生[せんせい]の話[はなし]によると menyebut guru sebagai sumber kabar, dan らしいです menandai informasi yang diteruskan tersebut.",
             "Correct. 先生[せんせい]の話[はなし]によると cites the teacher’s remarks as the source, and らしいです marks the relayed report."
@@ -321,83 +333,226 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu ingin menyampaikan hasil survei bahwa banyak mahasiswa makan sarapan setiap pagi. Pilih penghubung yang tepat untuk menandai survei sebagai sumber informasi.",
-        "You want to report a survey finding that many university students eat breakfast every morning. Choose the right connector to mark the survey as the information source."
+        "Susun empat potongan berikut untuk mengutip prakiraan cuaca bahwa besok akan turun salju.",
+        "Arrange the four pieces to cite the weather forecast saying it will snow tomorrow."
       ],
-      "stem": "アンケート調査[ちょうさ]＿＿、多[おお]くの学生[がくせい]が毎朝[まいあさ]ご飯[はん]を食[た]べているそうです。",
+      "stem": "",
+      "starOrder": {
+        "before": "今朝[けさ]の",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "によると",
+          "によると、",
           [
-            "Tepat. N sumber + によると memperkenalkan hasil survei sebagai sumber informasi yang ditutup dengan laporan 食[た]べているそうです.",
-            "Correct. Source noun + によると introduces the survey as the source of the reported finding ending in 食[た]べているそうです."
+            "によると、 menandai sumber berita di slot kedua.",
+            "によると、 marks the information source in slot 2."
           ]
         ],
         [
-          "について",
+          "雪[ゆき]が降[ふ]る",
           [
-            "について menandai topik yang dibicarakan atau diteliti, bukan sumber data yang menjadi rujukan laporan 〜そうです.",
-            "について marks a topic of discussion or study rather than the data source cited before 〜そうです."
+            "Tepat. Urutannya 今朝[けさ]の天気予報[てんきよほう]によると、雪[ゆき]が降[ふ]るそうです。",
+            "Correct. The order is 今朝[けさ]の天気予報[てんきよほう]によると、雪[ゆき]が降[ふ]るそうです。"
           ]
         ],
         [
-          "によって",
+          "そうです",
           [
-            "によって menyatakan cara, sebab, pelaku, atau variasi (“tergantung pada”), tidak berpasangan dengan 〜そうです untuk mengutip sumber.",
-            "によって marks means, cause, agent, or variation (“depending on”), not an information source paired with 〜そうです."
+            "そうです menutup laporan sumber di slot terakhir.",
+            "そうです closes the hearsay report in the final slot."
           ]
         ],
         [
-          "のはずで",
+          "天気予報[てんきよほう]",
           [
-            "のはずで tidak dipakai untuk menandai sumber informasi di awal kalimat laporan.",
-            "のはずで is not used to cite an information source at the beginning of a report."
+            "天気予報[てんきよほう] menyebut sumber ramalan cuaca di slot pertama.",
+            "天気予報[てんきよほう] names the weather forecast in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Ubahlah kalimat tentang kenaikan tarif kereta agar kabar dari berita pagi itu ditandai secara eksplisit dengan そうです.",
-        "Rewrite the statement about the fare increase to explicitly mark the information from the morning news with the hearsay ending そうです."
+        "Lengkapi kalimat pengutipan sumber berikut: menurut laporan berita, kereta akan kembali beroperasi pukul tiga.",
+        "Complete this source-citation sentence: according to the news, trains will resume at three."
       ],
-      "stem": "今朝[けさ]のニュースによると、来月[らいげつ]から電車[でんしゃ]の運賃[うんちん]が上[あ]がります。",
-      "choices": [
-        [
-          "今朝[けさ]のニュースをよると、来月[らいげつ]から電車[でんしゃ]の運賃[うんちん]が上[あ]がります。",
+      "stem": "",
+      "explanation": [
+        "Sumber informasi + によると, berpasangan dengan そうです／らしいです di akhir kalimat.",
+        "Information source + によると pairs with そうです / らしいです at the end."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ニュース",
+            "after": "、三時[さんじ]に電車[でんしゃ]が動[うご]き始[はじ]めるそうです。"
+          }
+        ],
+        "cues": [
           [
-            "Gunakan によると untuk menyebut sumber. Opsi ini juga tidak memakai そうです yang diminta soal.",
-            "Use によると to introduce the source. This option also omits the そうです requested in the exercise."
+            "menurut (penanda sumber informasi · によると)",
+            "according to (information source marker · によると)"
           ]
         ],
-        [
-          "今朝[けさ]のニュースによると、来月[らいげつ]から電車[でんしゃ]の運賃[うんちん]が上[あ]がるそうです。",
+        "accepted": [
           [
-            "Tepat. Akhiran pernyataan polos 上[あ]がります diubah menjadi bentuk laporan 上[あ]がるそうです untuk menandai kabar secara eksplisit.",
-            "Correct. The bare statement 上[あ]がります is changed to the hearsay form 上[あ]がるそうです to mark the information explicitly as hearsay."
+            "によると"
           ]
         ],
-        [
-          "今朝[けさ]のニュースについて、来月[らいげつ]から電車[でんしゃ]の運賃[うんちん]が上[あ]がります。",
-          [
-            "ニュースについて mengubah berita menjadi topik, bukan sumber informasi tentang kenaikan tarif kereta.",
-            "ニュースについて turns the news into a topic rather than citing it as the source of the fare hike."
-          ]
-        ],
-        [
-          "今朝[けさ]のニュースによると、来月[らいげつ]から電車[でんしゃ]の運賃[うんちん]が上[あ]がりますそうです。",
-          [
-            "Sebelum penanda kabar そうです, verba wajib berbentuk biasa (上[あ]がるそうです), bukan bentuk sopan 上[あ]がります.",
-            "Before hearsay そうです, the verb must be in plain form (上[あ]がるそうです), not polite 上[あ]がります."
-          ]
+        "sample": "ニュースによると、三時[さんじ]に電車[でんしゃ]が動[うご]き始[はじ]めるそうです。",
+        "traps": [
+          {
+            "patterns": [
+              "について"
+            ],
+            "feedback": [
+              "について berarti “tentang”; untuk mengutip sumber berita pakai によると.",
+              "について means “about”; citing a news source uses によると."
+            ]
+          },
+          {
+            "patterns": [
+              "によって"
+            ],
+            "feedback": [
+              "によって berarti “oleh/tergantung”; sumber informasi memakai によると.",
+              "によって means “by/depending on”; an information source uses によると."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: menurut hasil survei, banyak siswa belajar menggunakan ponsel.",
+        "Complete this sentence: according to the survey, many students study on their phones."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina アンケート + によると + akhir そうです／ということです.",
+        "Noun アンケート + によると + hearsay ending そうです / ということです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "最新[さいしん]のアンケート",
+            "after": "、学生[がくせい]の多[おお]くがスマホで勉強[べんきょう]しているらしいです。"
+          }
+        ],
+        "cues": [
+          [
+            "menurut (によると)",
+            "according to (によると)"
+          ]
+        ],
+        "accepted": [
+          [
+            "によると"
+          ]
+        ],
+        "sample": "最新[さいしん]のアンケートによると、学生[がくせい]の多[おお]くがスマホで勉強[べんきょう]しているらしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "によれば"
+            ],
+            "feedback": [
+              "Untuk pola inti N4 di sini gunakan によると.",
+              "For the core N4 pattern here use によると."
+            ]
+          },
+          {
+            "patterns": [
+              "について"
+            ],
+            "feedback": [
+              "Untuk menyebut sumber hasil survei, gunakan によると bukan について.",
+              "To cite the survey as the source, use によると not について."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya dari mana kamu tahu restoran itu tutup hari Rabu. Jawab bahwa menurut buku panduan (ガイドブック), hari Rabu tutup.",
+        "Your friend asks how you know the shop closes on Wednesdays. Reply that according to the guidebook (ガイドブック), it is closed."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina ガイドブック + によると.",
+        "Noun ガイドブック + によると."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あのお店[みせ]が水曜日[すいようび]に休[やす]みだって、どうして知[し]っているんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "、水曜日[すいようび]は定休[ていきゅう]日[び]だそうです。"
+          }
+        ],
+        "cues": [
+          [
+            "menurut buku panduan (ガイドブック + によると)",
+            "according to the guidebook (ガイドブック + によると)"
+          ]
+        ],
+        "accepted": [
+          [
+            "ガイドブックによると"
+          ]
+        ],
+        "sample": "ガイドブックによると、水曜日[すいようび]は定休[ていきゅう]日[び]だそうです。",
+        "traps": [
+          {
+            "patterns": [
+              "ガイドブックについて"
+            ],
+            "feedback": [
+              "ガイドブック adalah sumber informasi, jadi pakai ガイドブックによると.",
+              "ガイドブック is the information source, so use ガイドブックによると."
+            ]
+          },
+          {
+            "patterns": [
+              "ガイドブックによって"
+            ],
+            "feedback": [
+              "Untuk “menurut buku panduan”, pakai ガイドブックによると bukan によって.",
+              "For “according to the guidebook,” use ガイドブックによると not によって."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

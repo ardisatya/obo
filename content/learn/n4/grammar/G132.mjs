@@ -318,83 +318,246 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang resepsi, kamu menyerahkan kartu nama dan ingin memperkenalkan diri sebagai Suzuki dari bagian penjualan. Pilih verba yang tepat.",
-        "At a reception desk, you hand over your business card and want to introduce yourself as Suzuki from the sales department. Choose the right verb."
+        "Susun empat potongan berikut untuk menyatakan dengan rendah hati bahwa kamu akan berkunjung ke kantor klien besok.",
+        "Arrange the four pieces to humbly say you will visit the client’s office tomorrow."
       ],
-      "stem": "はじめまして、営業部[えいぎょうぶ]の鈴木[すずき]と＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "c",
+        "b",
+        "a"
+      ],
       "choices": [
         [
-          "おっしゃいます",
+          "伺[うかが]います",
           [
-            "おっしゃいます adalah verba hormat untuk ucapan orang lain, salah jika dipakai untuk nama sendiri.",
-            "おっしゃいます is a respectful verb for another person’s speech and is wrong for your own name."
+            "伺[うかが]います adalah verba rendah hati khusus 行[い]く di slot terakhir.",
+            "伺[うかが]います is the special humble verb for 行[い]く in the final slot."
           ]
         ],
         [
-          "なさいます",
+          "御社[おんしゃ]へ",
           [
-            "なさいます adalah verba hormat untuk する (melakukan), bukan untuk memperkenalkan nama.",
-            "なさいます is the respectful verb for する (do), not for introducing a name."
+            "Tepat. Urutannya 明日[あした]、午後[ごご]三時[さんじ]に御社[おんしゃ]へ伺[うかが]います。",
+            "Correct. The order is 明日[あした]、午後[ごご]三時[さんじ]に御社[おんしゃ]へ伺[うかが]います。"
           ]
         ],
         [
-          "いただきます",
+          "三時[さんじ]に",
           [
-            "いただきます berarti menerima, makan, atau minum secara rendah hati, tidak dipakai bersama と untuk nama.",
-            "いただきます humbly means receive, eat, or drink and does not pair with と for stating a name."
+            "三時[さんじ]に menyebut jam kunjungan di slot kedua.",
+            "三時[さんじ]に states the visit time in slot 2."
           ]
         ],
         [
-          "申[もう]します",
+          "午後[ごご]",
           [
-            "Tepat. 〜と申[もう]します adalah verba rendah hati khusus yang baku untuk memperkenalkan nama sendiri.",
-            "Correct. 〜と申[もう]します is the standard special humble verb for introducing your own name."
+            "午後[ごご] menyebut waktu siang/sore di slot pertama.",
+            "午後[ごご] states the afternoon in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang karyawan ingin berkata dengan sopan bahwa ia menerima oleh-oleh dari kepala bagian kemarin, tetapi salah memilih arah verba. Pilih perbaikan yang benar.",
-        "An employee wants to say politely that they received a souvenir from their manager yesterday, but chose the wrong honorific direction. Choose the correct sentence."
+        "Lengkapi perkenalan rendah hati berikut: nama saya Tanaka.",
+        "Complete this humble self-introduction: my name is Tanaka."
       ],
-      "stem": "昨日[きのう]、私[わたし]は部長[ぶちょう]にお土産[みやげ]を（くださいました）。",
-      "choices": [
-        [
-          "昨日[きのう]、私[わたし]は部長[ぶちょう]にお土産[みやげ]を参[まい]りました。",
+      "stem": "",
+      "explanation": [
+        "Verba rendah hati khusus untuk 言[い]う (menyebut nama) adalah 申[もう]す: 申[もう]します.",
+        "The special humble verb for 言[い]う (stating your name) is 申[もう]す: 申[もう]します."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "はじめまして、田中[たなか]と",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "参[まい]りました adalah verba rendah hati untuk pergi/datang, bukan menerima pemberian.",
-            "参[まい]りました is the humble verb for going or coming, not receiving a gift."
+            "bernama (言[い]う · rendah hati khusus) · sopan",
+            "am called (言[い]う · special humble) · polite"
           ]
         ],
-        [
-          "昨日[きのう]、私[わたし]は部長[ぶちょう]にお土産[みやげ]をいただきました。",
+        "accepted": [
           [
-            "Tepat. Dengan subjek 私[わたし]は dan pemberi 部長[ぶちょう]に, verba rendah hati untuk menerima (もらう) adalah いただきました.",
-            "Correct. With 私[わたし]は as subject and 部長[ぶちょう]に as giver, the humble verb for receiving (もらう) is いただきました."
+            "申[もう]します"
+          ],
+          [
+            "もうします"
           ]
         ],
-        [
-          "昨日[きのう]、私[わたし]は部長[ぶちょう]にお土産[みやげ]をいたしました。",
-          [
-            "いたしました adalah verba rendah hati untuk する (melakukan), bukan menerima barang.",
-            "いたしました is the humble verb for する (do), not receiving an item."
-          ]
-        ],
-        [
-          "昨日[きのう]、私[わたし]は部長[ぶちょう]にお土産[みやげ]を拝見[はいけん]しました。",
-          [
-            "拝見[はいけん]しました berarti melihat atau membaca secara rendah hati, bukan menerima oleh-oleh.",
-            "拝見[はいけん]しました humbly means viewing or reading, not receiving a souvenir."
-          ]
+        "sample": "はじめまして、田中[たなか]と申[もう]します。",
+        "traps": [
+          {
+            "patterns": [
+              "おっしゃいます"
+            ],
+            "feedback": [
+              "おっしゃいます adalah bahasa hormat untuk ucapan orang lain; menyebut nama sendiri memakai 申[もう]します.",
+              "おっしゃいます is respectful for others; stating your own name uses humble 申[もう]します."
+            ]
+          },
+          {
+            "patterns": [
+              "言[い]います",
+              "いいます"
+            ],
+            "feedback": [
+              "Dalam perkenalan formal, gunakan bentuk rendah hati 申[もう]します.",
+              "In a formal introduction, use humble 申[もう]します."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat rendah hati berikut: foto perjalanan itu sudah saya lihat dengan senang hati.",
+        "Complete this humble sentence: I have gladly looked at your travel photos."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba rendah hati khusus untuk 見[み]る adalah 拝見[はいけん]する: 拝見[はいけん]しました.",
+        "The special humble verb for 見[み]る is 拝見[はいけん]する: 拝見[はいけん]しました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "先日[せんじつ]の旅行[りょこう]の写真[しゃしん]、",
+            "after": "。とても素敵[すてき]ですね。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah melihat (見[み]る · rendah hati khusus · lampau) · sopan",
+            "humbly looked at (見[み]る · special humble · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "拝見[はいけん]しました"
+          ],
+          [
+            "はいけんしました"
+          ],
+          [
+            "拝見[はいけん]いたしました"
+          ],
+          [
+            "はいけんいたしました"
+          ]
+        ],
+        "sample": "先日[せんじつ]の旅行[りょこう]の写真[しゃしん]、拝見[はいけん]しました。とても素敵[すてき]ですね。",
+        "traps": [
+          {
+            "patterns": [
+              "ご覧[らん]になりました",
+              "ごらんになりました"
+            ],
+            "feedback": [
+              "ご覧[らん]になる adalah bentuk hormat untuk orang lain; tindakan melihatmu sendiri memakai 拝見[はいけん]しました.",
+              "ご覧[らん]になる is respectful for others; your own viewing uses humble 拝見[はいけん]しました."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]ました",
+              "みました"
+            ],
+            "feedback": [
+              "Tingkatkan ke verba rendah hati khusus untuk menghormati pemilik foto: 拝見[はいけん]しました.",
+              "Use the special humble verb to show respect: 拝見[はいけん]しました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Tuan rumah menyuguhkan teh dan kue. Jawab dengan rendah hati bahwa kamu akan menikmatinya (いただく).",
+        "A host offers tea and sweets. Humbly accept that you will have them (いただく)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba rendah hati khusus untuk 食[た]べる／飲[の]む adalah いただく: いただきます.",
+        "The special humble verb for 食[た]べる / 飲[の]む is いただく: いただきます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "どうぞ、こちらのお茶[ちゃ]をお飲[の]みください。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ありがとうございます。ありがたく",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan minum/menerima (飲[の]む · rendah hati khusus) · sopan",
+            "will humbly have it (飲[の]む · special humble) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "いただきます"
+          ],
+          [
+            "頂[いただ]きます"
+          ]
+        ],
+        "sample": "ありがとうございます。ありがたくいただきます。",
+        "traps": [
+          {
+            "patterns": [
+              "召[め]し上[あ]がります",
+              "めしあがります"
+            ],
+            "feedback": [
+              "召[め]し上[あ]がる adalah bentuk hormat untuk lawan bicara; untuk diri sendiri pakai いただきます.",
+              "召[め]し上[あ]がる is respectful for others; for yourself use humble いただきます."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]みます",
+              "のみます"
+            ],
+            "feedback": [
+              "Dalam situasi formal bersama tuan rumah, gunakan bentuk rendah hati いただきます.",
+              "In a formal setting with a host, use humble いただきます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

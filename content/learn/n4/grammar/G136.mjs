@@ -656,83 +656,242 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di formulir sekolah, kamu ingin menetapkan aturan agar siswa melapor apabila alamat rumah mereka berubah. Pilih kalimat Jepang yang tepat.",
-        "On a school form, you want to state the rule that students must notify the school if their home address changes. Choose the right Japanese sentence."
+        "Susun empat potongan berikut untuk aturan resmi jika terlambat mengikuti ujian.",
+        "Arrange the four pieces for an official rule about arriving late to an exam."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "試験[しけん]に",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "d",
+        "b"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "遅刻[ちこく]した",
           [
-            "Belum tepat. Kalimat ini menggunakan いくら〜ても tentang pencarian folder yang terus gagal ditemukan.",
-            "Not quite. This sentence uses いくら〜ても about searching repeatedly for a folder without finding it."
+            "遅刻[ちこく]した adalah bentuk た sebelum 場合[ばあい]は di slot pertama.",
+            "遅刻[ちこく]した is the た-form before 場合[ばあい]は in slot 1."
           ]
         ],
         [
-          "住所[じゅうしょ]が変[か]わった場合[ばあい]は、学校[がっこう]に知[し]らせてください。",
+          "入[はい]れません",
           [
-            "Tepat. Bentuk lampau 変[か]わった＋場合[ばあい]は tepat untuk prosedur resmi yang berlaku setelah perubahan alamat terjadi.",
-            "Correct. Past-tense 変[か]わった＋場合[ばあい]は accurately states the official procedure that applies once an address changes."
+            "入[はい]れません menutup aturan larangan masuk di slot terakhir.",
+            "入[はい]れません closes the rule in the final slot."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "場合[ばあい]は、",
           [
-            "Belum tepat. Kalimat ini memakai 〜ので untuk menjelaskan alasan pindah ke perpustakaan, bukan aturan perubahan alamat.",
-            "Not quite. This sentence uses 〜ので to explain moving to the library rather than an address-change policy."
+            "場合[ばあい]は、 menetapkan kondisi kasus resmi di slot kedua.",
+            "場合[ばあい]は、 sets the official case condition in slot 2."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "教室[きょうしつ]に",
           [
-            "Belum tepat. Kalimat ini memakai 〜のに untuk mengeluhkan ruang belajar yang sudah dipesan tetapi tak bisa dipakai.",
-            "Not quite. This sentence uses 〜のに to complain that a booked study room cannot be used."
+            "Tepat. Urutannya 試験[しけん]に遅刻[ちこく]した場合[ばあい]は、教室[きょうしつ]に入[はい]れません。",
+            "Correct. The order is 試験[しけん]に遅刻[ちこく]した場合[ばあい]は、教室[きょうしつ]に入[はい]れません。"
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "d"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Pilih kalimat yang merumuskan kasus tertentu beserta prosedur resmi yang berlaku dalam bentuk pengumuman atau panduan.",
-        "Choose the sentence that frames a defined case together with its official procedure in a notice or guideline style."
+        "Lengkapi aturan resmi berikut: apabila terjadi gempa (地震[じしん]), mohon gunakan tangga.",
+        "Complete this official rule: in the event of an earthquake (地震[じしん]), please use the stairs."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Nomina wajib memakai の sebelum 場合[ばあい]は: 地震[じしん]の場合[ばあい]は.",
+        "Nouns require の before 場合[ばあい]は: 地震[じしん]の場合[ばあい]は."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、エレベーターを使[つか]わないでください。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. 工事[こうじ]のため menyatakan sebab penutupan ruang belajar, bukan prosedur bersyarat untuk suatu kasus.",
-            "Not quite. 工事[こうじ]のため states a cause for closing the room rather than a conditional procedure for a specific case."
+            "apabila terjadi gempa (地震[じしん] + 場合[ばあい]は)",
+            "in case of an earthquake (地震[じしん] + 場合[ばあい]は)"
           ]
         ],
-        [
-          "申[もう]し込[こ]めない場合[ばあい]は、受付[うけつけ]に連絡[れんらく]してください。",
+        "accepted": [
           [
-            "Tepat. 〜場合[ばあい]は menandai skenario pengecualian secara resmi lalu memadukannya dengan instruksi prosedur 受付[うけつけ]に連絡[れんらく]してください.",
-            "Correct. 〜場合[ばあい]は formally defines an exception case and pairs it with the procedure 受付[うけつけ]に連絡[れんらく]してください."
+            "地震[じしん]の場合[ばあい]は"
+          ],
+          [
+            "じしんのばあいは"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. Pola 〜ように menyatakan tujuan merapikan ruangan agar semua orang bisa belajar.",
-            "Not quite. 〜ように expresses the purpose of tidying the room so everyone can study."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. Pola 〜おかげで menyatakan rasa terima kasih atas bantuan teman, bukan prosedur bersyarat.",
-            "Not quite. 〜おかげで expresses gratitude for a friend’s help rather than a conditional procedure."
-          ]
+        "sample": "地震[じしん]の場合[ばあい]は、エレベーターを使[つか]わないでください。",
+        "traps": [
+          {
+            "patterns": [
+              "地震[じしん]場合[ばあい]は",
+              "じしんばあいは"
+            ],
+            "feedback": [
+              "Nomina memerlukan の sebelum 場合[ばあい]は: 地震[じしん]の場合[ばあい]は.",
+              "Nouns need の before 場合[ばあい]は: 地震[じしん]の場合[ばあい]は."
+            ]
+          },
+          {
+            "patterns": [
+              "地震[じしん]の場所[ばしょ]は",
+              "じしんのばしょは"
+            ],
+            "feedback": [
+              "場所[ばしょ] berarti tempat; untuk kasus/keadaan pakai 地震[じしん]の場合[ばあい]は.",
+              "場所[ばしょ] means place; for a case/event use 地震[じしん]の場合[ばあい]は."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi pemberitahuan berikut: apabila tidak bisa menghadiri rapat (参加[さんか]できない), harap hubungi sebelumnya.",
+        "Complete this notice: in case you cannot attend (参加[さんか]できない), please contact us in advance."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa negatif 参加[さんか]できない + 場合[ばあい]は.",
+        "Plain negative 参加[さんか]できない + 場合[ばあい]は."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "会議[かいぎ]に",
+            "after": "、前日[ぜんじつ]までに連絡[れんらく]してください。"
+          }
+        ],
+        "cues": [
+          [
+            "jika tidak bisa ikut (参加[さんか]できない + 場合[ばあい]は)",
+            "if unable to attend (参加[さんか]できない + 場合[ばあい]は)"
+          ]
+        ],
+        "accepted": [
+          [
+            "参加[さんか]できない場合[ばあい]は"
+          ],
+          [
+            "さんかできないばあいは"
+          ]
+        ],
+        "sample": "会議[かいぎ]に参加[さんか]できない場合[ばあい]は、前日[ぜんじつ]までに連絡[れんらく]してください。",
+        "traps": [
+          {
+            "patterns": [
+              "参加[さんか]できません場合[ばあい]は",
+              "さんかできませんばあいは"
+            ],
+            "feedback": [
+              "Sebelum 場合[ばあい]は gunakan bentuk biasa 参加[さんか]できない, bukan ません.",
+              "Before 場合[ばあい]は use plain 参加[さんか]できない, not ません."
+            ]
+          },
+          {
+            "patterns": [
+              "参加[さんか]できない場所[ばしょ]は",
+              "さんかできないばしょは"
+            ],
+            "feedback": [
+              "Jangan tertukar 場所[ばしょ] (tempat) dengan 場合[ばあい] (kasus): 参加[さんか]できない場合[ばあい]は.",
+              "Do not confuse 場所[ばしょ] (place) with 場合[ばあい] (case): 参加[さんか]できない場合[ばあい]は."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Pengunjung bertanya apa yang harus dilakukan jika kartu anggotanya hilang. Jelaskan bahwa apabila hilang (なくす · た), harap lapor ke loket.",
+        "A visitor asks what to do if they lose their card. Explain that in case it is lost (なくす · た), please tell the counter."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kejadian yang sudah muncul sebelum prosedur memakai bentuk た + 場合[ばあい]は: なくした場合[ばあい]は.",
+        "An event triggering a procedure uses た-form + 場合[ばあい]は: なくした場合[ばあい]は."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "もし会員証[かいいんしょう]をなくしたら、どうすればいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "カードを",
+            "after": "、すぐ受付[うけつけ]にお知[し]らせください。"
+          }
+        ],
+        "cues": [
+          [
+            "jika menghilangkan (なくす · た + 場合[ばあい]は)",
+            "in case you lose it (なくす · た + 場合[ばあい]は)"
+          ]
+        ],
+        "accepted": [
+          [
+            "なくした場合[ばあい]は"
+          ],
+          [
+            "なくしたばあいは"
+          ],
+          [
+            "無[な]くした場合[ばあい]は"
+          ]
+        ],
+        "sample": "カードをなくした場合[ばあい]は、すぐ受付[うけつけ]にお知[し]らせください。",
+        "traps": [
+          {
+            "patterns": [
+              "なくしました場合[ばあい]は"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa なくした sebelum 場合[ばあい]は: なくした場合[ばあい]は.",
+              "Use plain なくした before 場合[ばあい]は: なくした場合[ばあい]は."
+            ]
+          },
+          {
+            "patterns": [
+              "なくした場所[ばしょ]は"
+            ],
+            "feedback": [
+              "Gunakan 場合[ばあい]は (apabila kasus itu terjadi), bukan 場所[ばしょ]は.",
+              "Use 場合[ばあい]は (in that case), not 場所[ばしょ]は."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

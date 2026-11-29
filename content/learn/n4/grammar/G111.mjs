@@ -321,83 +321,256 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca kalimat berikut, lalu pilih penjelasan yang paling tepat mengenai fungsi 〜という di dalamnya.",
-        "Read the sentence below and choose the explanation that best describes the role of 〜という here."
+        "Susun empat potongan berikut untuk memperkenalkan nama kota asal bernama Bandung.",
+        "Arrange the four pieces to introduce a town named Bandung."
       ],
-      "stem": "来月[らいげつ]、駅[えき]の前[まえ]に大[おお]きい図書館[としょかん]ができるというニュースを聞[き]きました。",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]のふるさとには",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          ["Menjelaskan isi berita yang didengar, yaitu bahwa bulan depan akan dibuka perpustakaan besar di depan stasiun.","It specifies the content of the news: a large library is opening in front of the station next month."],
+          "という",
           [
-            "Tepat. Klausa 大[おお]きい図書館[としょかん]ができる sebelum というニュース menjelaskan isi spesifik dari berita tersebut.",
-            "Correct. The clause 大[おお]きい図書館[としょかん]ができる before というニュース defines the exact content of the news."
+            "という menyambungkan nama dengan nomina di slot kedua.",
+            "という links the name to the noun in slot 2."
           ]
         ],
         [
-          ["Memperkenalkan nama seorang wartawan bernama Toshokan yang membacakan berita.","It introduces a newsreader named Toshokan."],
+          "バンドン",
           [
-            "図書館[としょかん] bukan nama orang, melainkan bagian dari isi berita bahwa akan berdiri perpustakaan besar.",
-            "図書館[としょかん] is not a person’s name; it is part of the news content about a large library opening."
+            "バンドン menyebut nama kota di slot pertama.",
+            "バンドン names the city in slot 1."
           ]
         ],
         [
-          ["Menyatakan keraguan pembicara apakah stasiun itu benar-benar akan ditutup bulan depan.","It expresses doubt about whether the station will actually close next month."],
+          "あります",
           [
-            "Kalimat tidak memakai かどうか maupun menyebut penutupan stasiun, melainkan berita berdirinya perpustakaan baru.",
-            "The sentence uses neither かどうか nor any mention of a station closing; it reports a new library opening."
+            "あります menutup kalimat keberadaan di slot terakhir.",
+            "あります closes the existence sentence in the final slot."
           ]
         ],
         [
-          ["Melaporkan bahwa petugas perpustakaan menyuruh pembicara mendengarkan berita bulan depan.","It reports that the library staff told the speaker to listen to the news next month."],
+          "町[まち]が",
           [
-            "Subjek yang mendengar berita (聞[き]きました) adalah pembicara sendiri, bukan perintah dari petugas perpustakaan.",
-            "The speaker is the one who heard the news (聞[き]きました), not receiving an order from library staff."
+            "Tepat. Urutannya 私[わたし]のふるさとにはバンドンという町[まち]があります。",
+            "Correct. The order is 私[わたし]のふるさとにはバンドンという町[まち]があります。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya membaca sebuah buku berjudul Mori no Ie”, tetapi memakai partikel dan akhiran yang keliru. Pilih perbaikan yang tepat.",
-        "A learner wants to say “I read a book called Mori no Ie,” but used the wrong particle and ending. Choose the correct revision."
+        "Lengkapi kalimat berikut: di dekat stasiun ada kafe bernama 「さくら」.",
+        "Complete this sentence: near the station there is a cafe called 「さくら」."
       ],
-      "stem": "「森[もり]の家[いえ]」を言[い]います本[ほん]を読[よ]みました。",
-      "choices": [
-        [
-          "「森[もり]の家[いえ]」と言[い]います本[ほん]を読[よ]みました。",
+      "stem": "",
+      "explanation": [
+        "Memperkenalkan nama benda/tempat memakai Nama + という + Nomina: 「さくら」というカフェ.",
+        "Introducing a name uses Name + という + Noun: 「さくら」というカフェ."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "駅[えき]の近[ちか]くに",
+            "after": "があります。"
+          }
+        ],
+        "cues": [
           [
-            "Partikel と sudah benar, tetapi bentuk sopan 言[い]います tidak boleh menerangkan nomina 本[ほん]; gunakan という.",
-            "The particle と is right, but polite 言[い]います cannot modify the noun 本[ほん]; use という."
+            "kafe bernama さくら (さくら + という + カフェ)",
+            "a cafe called さくら (さくら + という + カフェ)"
           ]
         ],
-        [
-          "「森[もり]の家[いえ]」をいう本[ほん]を読[よ]みました。",
+        "accepted": [
           [
-            "Bentuk kamus いう sudah tepat, tetapi partikel penghubungnya wajib と, bukan を.",
-            "Plain いう is right, but the linking particle must be と rather than を."
+            "さくらというカフェ"
+          ],
+          [
+            "「さくら」というカフェ"
           ]
         ],
-        [
-          "「森[もり]の家[いえ]」という本[ほん]を読[よ]みました。",
-          [
-            "Tepat. Judul buku dihubungkan ke nomina 本[ほん] menggunakan という dalam bentuk biasa.",
-            "Correct. The book title connects to the noun 本[ほん] using plain という."
-          ]
-        ],
-        [
-          "「森[もり]の家[いえ]」という本[ほん]と言[い]いました。",
-          [
-            "Mengganti を読[よ]みました menjadi と言[い]いました menghilangkan makna 'membaca buku' yang dimaksud kalimat asli.",
-            "Replacing を読[よ]みました with と言[い]いました loses the intended meaning of 'read a book.'"
-          ]
+        "sample": "駅[えき]の近[ちか]くにさくらというカフェがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "さくらのカフェ"
+            ],
+            "feedback": [
+              "Untuk memperkenalkan nama yang belum dikenal pendengar, gunakan さくらというカフェ.",
+              "To introduce an unfamiliar name to the listener, use さくらというカフェ."
+            ]
+          },
+          {
+            "patterns": [
+              "さくらっていうカフェ"
+            ],
+            "feedback": [
+              "Dalam ragam tulis/sopan standar N4, gunakan bentuk penuh さくらというカフェ.",
+              "In standard polite N4 usage, use the full form さくらというカフェ."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: tadi ada berita bahwa besok angin kencang.",
+        "Complete this sentence: there was news that tomorrow will be windy."
+      ],
+      "stem": "",
+      "explanation": [
+        "Klausa isi + という + ニュース: 風[かぜ]が強[つよ]いというニュース.",
+        "Content clause + という + ニュース: 風[かぜ]が強[つよ]いというニュース."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]は風[かぜ]が",
+            "after": "を聞[き]きました。"
+          }
+        ],
+        "cues": [
+          [
+            "berita bahwa kuat (強[つよ]い + という + ニュース)",
+            "news that it is strong (強[つよ]い + という + ニュース)"
+          ]
+        ],
+        "accepted": [
+          [
+            "強[つよ]いというニュース"
+          ],
+          [
+            "つよいというニュース"
+          ]
+        ],
+        "sample": "明日[あした]は風[かぜ]が強[つよ]いというニュースを聞[き]きました。",
+        "traps": [
+          {
+            "patterns": [
+              "強[つよ]いですというニュース",
+              "つよいですというニュース"
+            ],
+            "feedback": [
+              "Sebelum という pakai bentuk biasa 強[つよ]い, bukan です.",
+              "Before という use plain 強[つよ]い, not です."
+            ]
+          },
+          {
+            "patterns": [
+              "強[つよ]いのニュース",
+              "つよいのニュース"
+            ],
+            "feedback": [
+              "Untuk menerangkan isi nomina ニュース, gunakan という: 強[つよ]いというニュース.",
+              "To state the content of ニュース, use という: 強[つよ]いというニュース."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya siapa orang yang menelepon tadi. Jawab bahwa ada telepon dari orang bernama Sato.",
+        "Your friend asks who called earlier. Reply that a person named Sato called."
+      ],
+      "stem": "",
+      "explanation": [
+        "Memperkenalkan nama orang memakai Nama + という + 人[ひと]／方[かた]: 佐藤[さとう]という人[ひと].",
+        "Introducing a person’s name uses Name + という + 人[ひと]/方[かた]: 佐藤[さとう]という人[ひと]."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "さっき誰[だれ]から電話[でんわ]がありましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "から電話[でんわ]がありましたよ。"
+          }
+        ],
+        "cues": [
+          [
+            "orang bernama Sato (佐藤[さとう] + という + 人[ひと]／方[かた])",
+            "a person named Sato (佐藤[さとう] + という + 人[ひと] / 方[かた])"
+          ]
+        ],
+        "accepted": [
+          [
+            "佐藤[さとう]という人[ひと]"
+          ],
+          [
+            "さとうというひと"
+          ],
+          [
+            "佐藤[さとう]という方[かた]"
+          ],
+          [
+            "さとうというかた"
+          ],
+          [
+            "佐藤[さとう]さんという人[ひと]"
+          ],
+          [
+            "さとうさんというひと"
+          ],
+          [
+            "佐藤[さとう]さんという方[かた]"
+          ],
+          [
+            "さとうさんというかた"
+          ]
+        ],
+        "sample": "佐藤[さとう]という方[かた]から電話[でんわ]がありましたよ。",
+        "traps": [
+          {
+            "patterns": [
+              "佐藤[さとう]の人[ひと]",
+              "さとうのひと"
+            ],
+            "feedback": [
+              "Untuk menyebut orang bernama Sato yang mungkin belum dikenal, pakai 佐藤[さとう]という人[ひと]／方[かた].",
+              "To identify someone named Sato, use 佐藤[さとう]という人[ひと] / 方[かた]."
+            ]
+          },
+          {
+            "patterns": [
+              "佐藤[さとう]と言[い]う人[ひと]"
+            ],
+            "feedback": [
+              "Biasanya pola pengenal nama ditulis dengan hiragana という: 佐藤[さとう]という人[ひと].",
+              "The naming pattern is normally written in hiragana という: 佐藤[さとう]という人[ひと]."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

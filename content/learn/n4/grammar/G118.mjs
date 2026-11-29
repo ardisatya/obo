@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Dalam rapat kemarin, usulan baru dari timmu akhirnya diterima dan dipakai. Lengkapi laporan sopan kepada atasan dengan bentuk pasif lampau yang tepat.",
-        "At yesterday’s meeting, your team’s new proposal was finally adopted. Complete the polite report to your manager with the right past passive form."
+        "Susun empat potongan berikut untuk menyatakan bahwa surat itu akhirnya tidak dikirim kemarin.",
+        "Arrange the four pieces to say the package was not delivered yesterday."
       ],
-      "stem": "昨日[きのう]の会議[かいぎ]で、私[わたし]たちの案[あん]が正式[せいしき]に＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "雪[ゆき]のため、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "選[えら]びました",
+          "荷物[にもつ]は",
           [
-            "選[えら]びました adalah bentuk aktif; tidak cocok dengan subjek 案[あん]が yang merupakan hal yang dipilih.",
-            "選[えら]びました is active and clashes with the subject 案[あん]が, which is the item being selected."
+            "荷物[にもつ]は adalah topik kiriman di slot pertama.",
+            "荷物[にもつ]は is the package topic in slot 1."
           ]
         ],
         [
-          "選[えら]ばれませんでした",
+          "届[とど]けられ",
           [
-            "選[えら]ばれませんでした bermakna tidak terpilih, bertolak belakang dengan situasi bahwa usulan diterima.",
-            "選[えら]ばれませんでした means was not selected, contradicting the scenario where the proposal was adopted."
+            "Tepat. Urutannya 雪[ゆき]のため、荷物[にもつ]は昨日[きのう]届[とど]けられませんでした。",
+            "Correct. The order is 雪[ゆき]のため、荷物[にもつ]は昨日[きのう]届[とど]けられませんでした。"
           ]
         ],
         [
-          "選[えら]ばれます",
+          "ませんでした",
           [
-            "選[えら]ばれます adalah bentuk nonlampau, kurang cocok karena rapat sudah terjadi kemarin (昨日[きのう]).",
-            "選[えら]ばれます is nonpast and does not match the finished meeting from yesterday (昨日[きのう])."
+            "ませんでした menutup bentuk pasif negatif lampau di slot terakhir.",
+            "ませんでした closes the past negative passive in the final slot."
           ]
         ],
         [
-          "選[えら]ばれました",
+          "昨日[きのう]",
           [
-            "Tepat. 選[えら]ばれました adalah pasif afirmatif lampau sopan yang sesuai dengan 昨日[きのう] dan subjek 案[あん]が.",
-            "Correct. 選[えら]ばれました is the polite past affirmative passive matching 昨日[きのう] and the subject 案[あん]が."
+            "昨日[きのう] menetapkan waktu kemarin di slot kedua.",
+            "昨日[きのう] sets yesterday in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata \"Aturan lama itu sekarang sudah tidak dipakai lagi\", tetapi salah menyambungkan akhiran negatif pasif. Pilih perbaikan yang tepat.",
-        "A learner wants to say “That old rule is no longer used today,” but attached the negative ending to the passive incorrectly. Choose the right correction."
+        "Lengkapi kalimat pasif negatif berikut: bahasa ini sekarang tidak lagi digunakan.",
+        "Complete this negative passive sentence: this room is not used today."
       ],
-      "stem": "その古[ふる]い規則[きそく]は、今[いま]はもう（使[つか]われるない）。",
-      "choices": [
-        [
-          "使[つか]わなかった",
+      "stem": "",
+      "explanation": [
+        "Pasif 使[つか]われる berkonjugasi seperti Golongan 2: 使[つか]われません.",
+        "Passive 使[つか]われる conjugates like Group 2: 使[つか]われません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この教室[きょうしつ]は今日[きょう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "使[つか]わなかった adalah bentuk aktif lampau (tidak memakai), bukan pasif nonlampau untuk kondisi sekarang.",
-            "使[つか]わなかった is past active (did not use), not a nonpast passive for a current state."
+            "tidak dipakai (使[つか]う · pasif negatif) · sopan",
+            "is not used (使[つか]う · negative passive) · polite"
           ]
         ],
-        [
-          "使[つか]われました",
+        "accepted": [
           [
-            "使[つか]われました adalah pasif lampau afirmatif (dulu dipakai), tidak sesuai dengan 今[いま]はもう yang menyangkal pemakaian sekarang.",
-            "使[つか]われました is past affirmative passive (was used), which clashes with 今[いま]はもう negating current use."
+            "使[つか]われません"
+          ],
+          [
+            "つかわれません"
+          ],
+          [
+            "使[つか]われていません"
+          ],
+          [
+            "つかわれていません"
           ]
         ],
-        [
-          "使[つか]われない",
-          [
-            "Tepat. Lepaskan る dari bentuk pasif 使[つか]われる lalu tambahkan ない untuk menyatakan pasif negatif sekarang.",
-            "Correct. Drop る from passive 使[つか]われる and add ない to form the present negative passive."
-          ]
-        ],
-        [
-          "使[つか]わない",
-          [
-            "使[つか]わない adalah bentuk aktif; karena topiknya 規則[きそく] (aturan), diperlukan bentuk pasif 使[つか]われない.",
-            "使[つか]わない is active; since the topic is 規則[きそく] (the rule), the passive 使[つか]われない is required."
-          ]
+        "sample": "この教室[きょうしつ]は今日[きょう]は使[つか]われません。",
+        "traps": [
+          {
+            "patterns": [
+              "使[つか]いません",
+              "つかいません"
+            ],
+            "feedback": [
+              "Subjeknya この教室[きょうしつ]は (ruangan), jadi pakai pasif negatif 使[つか]われません.",
+              "With subject この教室[きょうしつ]は, use negative passive 使[つか]われません."
+            ]
+          },
+          {
+            "patterns": [
+              "使[つか]わりません",
+              "つかわりません"
+            ],
+            "feedback": [
+              "Verba pasif 使[つか]われる mengikuti konjugasi Golongan 2: 使[つか]われません.",
+              "Passive verbs like 使[つか]われる follow Group 2 conjugation: 使[つか]われません."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat pasif negatif lampau berikut: meskipun saya salah, saya tidak dimarahi oleh guru.",
+        "Complete this past negative passive sentence: I was not scolded by the teacher."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pasif lampau negatif しかる → しかられませんでした.",
+        "Past negative passive of しかる is しかられませんでした."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "遅刻[ちこく]しましたが、先生[せんせい]には",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak dimarahi (しかる · pasif negatif lampau) · sopan",
+            "was not scolded (しかる · past negative passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "しかられませんでした"
+          ],
+          [
+            "叱[しか]られませんでした"
+          ]
+        ],
+        "sample": "遅刻[ちこく]しましたが、先生[せんせい]にはしかられませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "しかりませんでした",
+              "叱[しか]りませんでした"
+            ],
+            "feedback": [
+              "先生[せんせい]には menandai guru sebagai pelaku, jadi gunakan pasif しかられませんでした.",
+              "先生[せんせい]には marks the teacher as actor, so use passive しかられませんでした."
+            ]
+          },
+          {
+            "patterns": [
+              "しかられません",
+              "叱[しか]られません"
+            ],
+            "feedback": [
+              "Selaraskan kala lampau dengan 遅刻[ちこく]しました: しかられませんでした.",
+              "Match past tense 遅刻[ちこく]しました: しかられませんでした."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah pertemuan minggu lalu dibuka untuk umum. Jawab bahwa pertemuan itu tidak dibuka (開[ひら]く) karena topan.",
+        "Your friend asks if last week’s event was held. Reply that it was not held (開[ひら]く) due to rain."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pasif lampau negatif 開[ひら]く → 開[ひら]かれませんでした.",
+        "Past negative passive of 開[ひら]く is 開[ひら]かれませんでした."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "先週[せんしゅう]のイベントは予定[よてい]どおり開[ひら]かれましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、雨[あめ]のため",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak diadakan (開[ひら]く · pasif negatif lampau) · sopan",
+            "was not held (開[ひら]く · past negative passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "開[ひら]かれませんでした"
+          ],
+          [
+            "ひらかれませんでした"
+          ]
+        ],
+        "sample": "いいえ、雨[あめ]のため開[ひら]かれませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "開[ひら]きませんでした",
+              "ひらきませんでした"
+            ],
+            "feedback": [
+              "Selaraskan dengan bentuk pasif pertanyaan 開[ひら]かれましたか: 開[ひら]かれませんでした.",
+              "Match the question’s passive 開[ひら]かれましたか: 開[ひら]かれませんでした."
+            ]
+          },
+          {
+            "patterns": [
+              "開[ひら]かれません",
+              "ひらかれません"
+            ],
+            "feedback": [
+              "Acara itu minggu lalu (先週[せんしゅう]), jadi pakai lampau 開[ひら]かれませんでした.",
+              "The event was last week (先週[せんしゅう]), so use past 開[ひら]かれませんでした."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

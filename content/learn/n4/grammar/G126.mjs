@@ -287,28 +287,40 @@ export default {
       "stem": "風邪[かぜ]をひいたとき、祖母[そぼ]に苦[にが]い薬[くすり]を飲[の]まされました。",
       "choices": [
         [
-          ["Saat masuk angin, nenek membuat pembicara meminum obat yang pahit meskipun pembicara tidak suka.","When the speaker had a cold, their grandmother made them take bitter medicine against their wishes."],
+          [
+            "Saat masuk angin, nenek membuat pembicara meminum obat yang pahit meskipun pembicara tidak suka.",
+            "When the speaker had a cold, their grandmother made them take bitter medicine against their wishes."
+          ],
           [
             "Tepat. 飲[の]まされました (dari 飲[の]む) menyoroti bahwa pembicara terpaksa meminum obat pahit karena disuruh 祖母[そぼ].",
             "Correct. 飲[の]まされました (from 飲[の]む) highlights that the speaker had to drink bitter medicine at 祖母[そぼ]’s insistence."
           ]
         ],
         [
-          ["Nenek diam-diam meminum obat pahit milik pembicara sampai habis.","The grandmother secretly drank all of the speaker’s bitter medicine."],
+          [
+            "Nenek diam-diam meminum obat pahit milik pembicara sampai habis.",
+            "The grandmother secretly drank all of the speaker’s bitter medicine."
+          ],
           [
             "Makna \"obatku diminum nenek\" adalah pasif biasa 飲[の]まれました, bukan pasif-kausatif 飲[の]まされました.",
             "“My grandmother drank my medicine” would be plain passive 飲[の]まれました, not causative passive 飲[の]まされました."
           ]
         ],
         [
-          ["Pembicara memaksa neneknya meminum obat pahit saat nenek sakit.","The speaker made their grandmother take bitter medicine when she was ill."],
+          [
+            "Pembicara memaksa neneknya meminum obat pahit saat nenek sakit.",
+            "The speaker made their grandmother take bitter medicine when she was ill."
+          ],
           [
             "祖母[そぼ]に menandai nenek sebagai pihak yang menyuruh, bukan yang disuruh minum obat.",
             "祖母[そぼ]に marks the grandmother as the one making the speaker drink, not the reverse."
           ]
         ],
         [
-          ["Pembicara meminta izin kepada nenek agar boleh mencoba obat pahit itu.","The speaker asked their grandmother’s permission to try the bitter medicine."],
+          [
+            "Pembicara meminta izin kepada nenek agar boleh mencoba obat pahit itu.",
+            "The speaker asked their grandmother’s permission to try the bitter medicine."
+          ],
           [
             "苦[にが]い薬[くすり] dan pasif-kausatif 飲[の]まされました membawa nuansa terpaksa, bukan meminta izin.",
             "苦[にが]い薬[くすり] and causative passive 飲[の]まされました convey reluctance, not asking permission."
@@ -318,83 +330,253 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Temanmu mengeluh karena kemarin hujan turun dan ia harus menunggu di luar stasiun selama satu jam sampai temannya datang. Pilih kalimat yang paling menonjolkan beban menunggu dari sudut pandangnya.",
-        "Your friend complains that yesterday it rained and they had to wait outside the station for an hour until their friend showed up. Choose the sentence that best foregrounds the burden of waiting from their viewpoint."
+        "Susun empat potongan berikut untuk mengeluhkan bahwa kamu disuruh menunggu lama di rumah sakit.",
+        "Arrange the four pieces to complain that you were made to wait a long time at the hospital."
       ],
-      "stem": "雨[あめ]の中[なか]、私[わたし]は友達[ともだち]に駅[えき]の前[まえ]で一時間[いちじかん]も＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]は病院[びょういん]で",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "待[ま]たせました",
+          "二時間[にじかん]も",
           [
-            "待[ま]たせました berarti pembicara yang membuat temannya menunggu, kebalikan dari cerita.",
-            "待[ま]たせました means the speaker kept their friend waiting, the opposite of the scenario."
+            "二時間[にじかん]も menekankan durasi yang lama di slot pertama.",
+            "二時間[にじかん]も emphasizes the long two hours in slot 1."
           ]
         ],
         [
-          "待[ま]たせてもらいました",
+          "待[ま]たされ",
           [
-            "待[ま]たせてもらいました menyiratkan pembicara bersyukur diizinkan menunggu, tidak cocok dengan keluhan kehujanan.",
-            "待[ま]たせてもらいました implies being grateful to be allowed to wait, clashing with waiting in the rain."
+            "Tepat. Urutannya 昨日[きのう]は病院[びょういん]で二時間[にじかん]もずっと待[ま]たされました。",
+            "Correct. The order is 昨日[きのう]は病院[びょういん]で二時間[にじかん]もずっと待[ま]たされました。"
           ]
         ],
         [
-          "待[ま]ちました",
+          "ました",
           [
-            "待[ま]ちました adalah bentuk aktif biasa yang tidak cocok dipasangkan dengan pelaku 友達[ともだち]に.",
-            "待[ま]ちました is plain active and does not fit the agent phrase 友達[ともだち]に."
+            "ました menutup pasif-kausatif lampau di slot terakhir.",
+            "ました closes the past causative-passive in the final slot."
           ]
         ],
         [
-          "待[ま]たせられました",
+          "ずっと",
           [
-            "Tepat. 待[ま]たせられました menonjolkan pembicara sebagai pihak yang terpaksa menunggu lama akibat temannya.",
-            "Correct. 待[ま]たせられました highlights the speaker as the person stuck waiting a long time because of their friend."
+            "ずっと menguatkan menunggu terus-menerus di slot kedua.",
+            "ずっと emphasizes waiting nonstop in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata \"Saya disuruh guru berbicara selama lima menit di depan kelas\", tetapi keliru memakai bentuk pasif biasa dari 話[はな]す. Pilih perbaikan yang tepat.",
-        "A learner wants to say “I was made by the teacher to speak for five minutes in front of the class,” but used the plain passive of the す-verb 話[はな]す in place of the causative passive. Choose the right correction."
+        "Lengkapi kalimat pasif-kausatif berikut: waktu kecil, saya dipaksa ibu makan sayur yang tidak saya suka.",
+        "Complete this causative-passive sentence: as a child, my mother made me eat vegetables I disliked."
       ],
-      "stem": "先生[せんせい]にクラスの前[まえ]で五分間[ごふんかん]（話[はな]されました）。",
-      "choices": [
-        [
-          "話[はな]させました",
+      "stem": "",
+      "explanation": [
+        "Golongan 2 食[た]べる → 食[た]べさせられました.",
+        "Group 2 食[た]べる → 食[た]べさせられました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "子[こ]どものころ、母[はは]に嫌[きら]いな野菜[やさい]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "話[はな]させました adalah kausatif aktif yang berarti pembicara menyuruh guru berbicara.",
-            "話[はな]させました is active causative, meaning the speaker made the teacher speak."
+            "dipaksa makan (食[た]べる · pasif-kausatif lampau) · sopan",
+            "was made to eat (食[た]べる · past causative-passive) · polite"
           ]
         ],
-        [
-          "話[はな]させられました",
+        "accepted": [
           [
-            "Tepat. Kata kerja Kelompok 1 berakhiran す seperti 話[はな]す memakai bentuk pasif-kausatif penuh 話[はな]させられました.",
-            "Correct. Group 1 verbs ending in す like 話[はな]す use the full causative-passive 話[はな]させられました. 話[はな]される is a plain passive."
+            "食[た]べさせられました"
+          ],
+          [
+            "たべさせられました"
           ]
         ],
-        [
-          "話[はな]れさせられました",
-          [
-            "話[はな]れさせられました bukan bentuk yang valid dari 話[はな]す; kausatif dari 話[はな]す adalah 話[はな]させる.",
-            "話[はな]れさせられました is not a valid form of 話[はな]す; the causative of 話[はな]す is 話[はな]させる."
-          ]
-        ],
-        [
-          "話[はな]してもらいました",
-          [
-            "話[はな]してもらいました berarti pembicara meminta guru yang berbicara sebagai bantuan, bukan pembicara yang disuruh berbicara.",
-            "話[はな]してもらいました means the speaker got the teacher to speak as a favor, rather than being made to speak."
-          ]
+        "sample": "子[こ]どものころ、母[はは]に嫌[きら]いな野菜[やさい]を食[た]べさせられました。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べられました",
+              "たべられました"
+            ],
+            "feedback": [
+              "食[た]べられました berarti sayurnya dimakan ibu; kamu yang dipaksa memakannya jadi pakai 食[た]べさせられました.",
+              "食[た]べられました means Mom ate them; you being made to eat them uses 食[た]べさせられました."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べさせました",
+              "たべさせました"
+            ],
+            "feedback": [
+              "食[た]べさせました berarti kamu yang menyuruh ibu; ibu yang memaksamu memakai 食[た]べさせられました.",
+              "食[た]べさせました means you made Mom eat; Mom making you eat uses 食[た]べさせられました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat pasif-kausatif berikut: kemarin di klub olahraga, saya dipaksa berlari sepuluh putaran.",
+        "Complete this causative-passive sentence: at club practice, I was made to run ten laps."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 走[はし]る → 走[はし]らされました (atau 走[はし]らせられました).",
+        "Group 1 走[はし]る → 走[はし]らされました (or 走[はし]らせられました)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "部活[ぶかつ]で先輩[せんぱい]にグラウンドを十周[じっしゅう]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dipaksa berlari (走[はし]る · pasif-kausatif lampau) · sopan",
+            "was made to run (走[はし]る · past causative-passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "走[はし]らされました"
+          ],
+          [
+            "はしらされました"
+          ],
+          [
+            "走[はし]らせられました"
+          ],
+          [
+            "はしらせられました"
+          ]
+        ],
+        "sample": "部活[ぶかつ]で先輩[せんぱい]にグラウンドを十周[じっしゅう]走[はし]らされました。",
+        "traps": [
+          {
+            "patterns": [
+              "走[はし]らせました",
+              "はしらせました"
+            ],
+            "feedback": [
+              "先輩[せんぱい]に menandai senior yang menyuruhmu, jadi pakai pasif-kausatif 走[はし]らされました.",
+              "先輩[せんぱい]に marks the senior making you run, so use causative-passive 走[はし]らされました."
+            ]
+          },
+          {
+            "patterns": [
+              "走[はし]られました",
+              "はしられました"
+            ],
+            "feedback": [
+              "Untuk terpaksa berlari atas suruhan senior, pakai 走[はし]らされました.",
+              "For being made to run by a senior, use 走[はし]らされました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa kamu tampak sangat lelah. Keluhkan bahwa kamu disuruh menulis banyak laporan oleh atasan.",
+        "Your friend asks why you look tired. Complain that your boss made you write many reports."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 書[か]く → 書[か]かされました (atau 書[か]かせられました).",
+        "Group 1 書[か]く → 書[か]かされました (or 書[か]かせられました)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ずいぶん疲[つか]れているみたいですね。どうしたんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "上司[じょうし]にレポートを五本[ごほん]も",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dipaksa menulis (書[か]く · pasif-kausatif lampau) · sopan",
+            "was made to write (書[か]く · past causative-passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "書[か]かされました"
+          ],
+          [
+            "かかされました"
+          ],
+          [
+            "書[か]かせられました"
+          ],
+          [
+            "かかせられました"
+          ]
+        ],
+        "sample": "上司[じょうし]にレポートを五本[ごほん]も書[か]かされました。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]かせました",
+              "かかせました"
+            ],
+            "feedback": [
+              "上司[じょうし]に menandai atasan yang menyuruhmu menulis: pakai 書[か]かされました.",
+              "上司[じょうし]に marks the boss making you write: use 書[か]かされました."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]かれました",
+              "かかれました"
+            ],
+            "feedback": [
+              "書[か]かれました adalah pasif biasa; kamu yang dipaksa menulis memakai 書[か]かされました.",
+              "書[か]かれました is plain passive; being made to write uses 書[か]かされました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

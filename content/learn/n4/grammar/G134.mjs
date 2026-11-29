@@ -290,28 +290,40 @@ export default {
       "stem": "田中[たなか]さんは日本[にほん]に五年[ごねん]住[す]んでいたので、日本語[にほんご]が上手[じょうず]なはずです。",
       "choices": [
         [
-          ["Pembicara menyarankan agar Tanaka belajar bahasa Jepang selama lima tahun lagi.","The speaker suggests that Tanaka study Japanese for five more years."],
+          [
+            "Pembicara menyarankan agar Tanaka belajar bahasa Jepang selama lima tahun lagi.",
+            "The speaker suggests that Tanaka study Japanese for five more years."
+          ],
           [
             "〜はずです bukan saran atau kewajiban, melainkan perkiraan logis berdasarkan fakta 住[す]んでいた.",
             "〜はずです is not advice or obligation, but a logical expectation drawn from 住[す]んでいた."
           ]
         ],
         [
-          ["Pembicara mendengar Tanaka berkata bahwa bahasa Jepangnya tidak terlalu bagus.","The speaker heard Tanaka say that their Japanese is not very good."],
+          [
+            "Pembicara mendengar Tanaka berkata bahwa bahasa Jepangnya tidak terlalu bagus.",
+            "The speaker heard Tanaka say that their Japanese is not very good."
+          ],
           [
             "Kalimat ini justru memperkirakan bahasa Jepang Tanaka mahir (上手[じょうず]), bukan kurang bagus.",
             "The sentence expects Tanaka’s Japanese to be skilled (上手[じょうず]), not weak."
           ]
         ],
         [
-          ["Berdasarkan pengalaman Tanaka tinggal lima tahun di Jepang, pembicara memperkirakan bahasa Jepangnya mestinya mahir.","The speaker expects Tanaka to be good at Japanese because Tanaka lived in Japan for five years."],
+          [
+            "Berdasarkan pengalaman Tanaka tinggal lima tahun di Jepang, pembicara memperkirakan bahasa Jepangnya mestinya mahir.",
+            "The speaker expects Tanaka to be good at Japanese because Tanaka lived in Japan for five years."
+          ],
           [
             "Tepat. 住[す]んでいたので menjadi dasar logis, dan 上手[じょうず]なはずです menyatakan perkiraan wajar yang ditarik dari fakta tersebut.",
             "Correct. 住[す]んでいたので gives the logical basis, and 上手[じょうず]なはずです expresses the reasonable expectation drawn from it."
           ]
         ],
         [
-          ["Pembicara berharap suatu hari nanti Tanaka bisa tinggal di Jepang selama lima tahun.","The speaker hopes Tanaka can live in Japan for five years someday."],
+          [
+            "Pembicara berharap suatu hari nanti Tanaka bisa tinggal di Jepang selama lima tahun.",
+            "The speaker hopes Tanaka can live in Japan for five years someday."
+          ],
           [
             "住[す]んでいた berbentuk lampau (pernah tinggal) dan はずです tidak dipakai untuk menyatakan harapan kosong.",
             "住[す]んでいた is past tense (lived there) and はずです is not used for mere wishes."
@@ -321,83 +333,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu tahu persis bahwa kemarin kamu sudah memasukkan kunci cadangan ke dalam saku tas ini. Pilih ungkapan yang paling sesuai untuk menyatakan keyakinan beralasan tersebut.",
-        "You clearly remember putting the spare key in this bag pocket yesterday. Choose the expression that best expresses that grounded expectation."
+        "Susun empat potongan berikut untuk menyatakan perkiraan logis bahwa paket akan tiba besok sore.",
+        "Arrange the four pieces to state the logical expectation that the package should arrive tomorrow afternoon."
       ],
-      "stem": "昨日[きのう]このポケットに入[い]れたから、鍵[かぎ]はここにある＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]送[おく]ったので、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "ほうがいいです",
+          "荷物[にもつ]は",
           [
-            "ほうがいいです dipakai untuk memberi saran, tidak masuk akal untuk memperkirakan letak kunci.",
-            "ほうがいいです is used for advice and makes no sense for deducing where a key is."
+            "荷物[にもつ]は membuka topik kiriman di slot pertama.",
+            "荷物[にもつ]は opens the package topic in slot 1."
           ]
         ],
         [
-          "なければなりません",
+          "届[とど]く",
           [
-            "なければなりません menyatakan keharusan atau kewajiban, bukan perkiraan logis berdasarkan ingatan.",
-            "なければなりません states a requirement or obligation rather than a logical deduction from memory."
-          ]
-        ],
-        [
-          "と言[い]われています",
-          [
-            "と言[い]われています melaporkan anggapan umum di masyarakat, tidak cocok untuk ingatan pribadi tentang kuncimu sendiri.",
-            "と言[い]われています reports a general public belief and does not fit your personal memory about your own key."
+            "Tepat. Urutannya 昨日[きのう]送[おく]ったので、荷物[にもつ]は明日[あした]届[とど]くはずです。",
+            "Correct. The order is 昨日[きのう]送[おく]ったので、荷物[にもつ]は明日[あした]届[とど]くはずです。"
           ]
         ],
         [
           "はずです",
           [
-            "Tepat. Karena ada dasar jelas (昨日[きのう]このポケットに入[い]れたから), 〜はずです menyatakan bahwa kuncinya semestinya ada di sana.",
-            "Correct. Backed by clear grounds (昨日[きのう]このポケットに入[い]れたから), 〜はずです expresses that the key should be there."
+            "はずです menutup perkiraan logis di slot terakhir.",
+            "はずです closes the logical expectation in the final slot."
+          ]
+        ],
+        [
+          "明日[あした]",
+          [
+            "明日[あした] menyebut hari tiba di slot kedua.",
+            "明日[あした] names tomorrow in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Paketnya seharusnya tiba besok pagi”, tetapi memakai bentuk sopan di depan はずです. Pilih perbaikan yang benar.",
-        "A learner wants to say “The package should arrive tomorrow morning,” but used the polite form before はずです. Choose the correct revision."
+        "Lengkapi perkiraan logis berikut: karena sekarang hari Minggu, bank seharusnya tutup (休[やす]み).",
+        "Complete this logical expectation: since today is Sunday, the bank should be closed (休[やす]み)."
       ],
-      "stem": "荷物[にもつ]は明日[あした]の午前中[ごぜんちゅう]に着[つ]きますはずです。",
-      "choices": [
-        [
-          "荷物[にもつ]は明日[あした]の午前中[ごぜんちゅう]に着[つ]くのはずです。",
+      "stem": "",
+      "explanation": [
+        "Nomina memerlukan の sebelum はずです: 休[やす]みのはずです.",
+        "Nouns require の before はずです: 休[やす]みのはずです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今日[きょう]は日曜日[にちようび]だから、銀行[ぎんこう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Verba bentuk biasa 着[つ]く langsung diikuti はずです tanpa menyisipkan partikel の.",
-            "The plain verb 着[つ]く connects directly to はずです without inserting の."
+            "seharusnya tutup (休[やす]み + はずだ) · sopan",
+            "should be closed (休[やす]み + はずだ) · polite"
           ]
         ],
-        [
-          "荷物[にもつ]は明日[あした]の午前中[ごぜんちゅう]に着[つ]くはずです。",
+        "accepted": [
           [
-            "Tepat. Ubah 着[つ]きます menjadi bentuk biasa 着[つ]く di depan はず, sedangkan bentuk sopan cukup pada です di akhir.",
-            "Correct. Change 着[つ]きます to plain 着[つ]く before はず, leaving politeness on the final です."
+            "休[やす]みのはずです"
+          ],
+          [
+            "やすみのはずです"
           ]
         ],
-        [
-          "荷物[にもつ]は明日[あした]の午前中[ごぜんちゅう]に着[つ]いてはずです。",
-          [
-            "Bentuk て (着[つ]いて) tidak dapat langsung disambung ke はず tanpa いる.",
-            "The て-form (着[つ]いて) cannot attach directly to はず without いる."
-          ]
-        ],
-        [
-          "荷物[にもつ]は明日[あした]の午前中[ごぜんちゅう]に着[つ]きはずです。",
-          [
-            "Pangkal ます (着[つ]き) tidak bisa langsung diikuti はず; gunakan bentuk biasa 着[つ]く.",
-            "The ます-stem (着[つ]き) cannot precede はず; use the plain form 着[つ]く."
-          ]
+        "sample": "今日[きょう]は日曜日[にちようび]だから、銀行[ぎんこう]は休[やす]みのはずです。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]みはずです",
+              "やすみはずです"
+            ],
+            "feedback": [
+              "Nomina wajib memakai の sebelum はずです: 休[やす]みのはずです.",
+              "Nouns require の before はずです: 休[やす]みのはずです."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]みなはずです",
+              "やすみなはずです"
+            ],
+            "feedback": [
+              "休[やす]み adalah nomina (bukan kata sifat な), jadi pakai の: 休[やす]みのはずです.",
+              "休[やす]み is a noun (not a な-adjective), so use の: 休[やす]みのはずです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena sudah berlatih setiap hari, seharusnya dia bisa lulus ujian.",
+        "Complete this sentence: since she practiced every day, she should pass the exam."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba bentuk kamus 合格[ごうかく]する + はずです.",
+        "Dictionary-form 合格[ごうかく]する + はずです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎日[まいにち]一生懸命[いっしょうけんめい]勉強[べんきょう]したから、試験[しけん]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "seharusnya lulus (合格[ごうかく]する + はずだ) · sopan",
+            "should pass (合格[ごうかく]する + はずだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "合格[ごうかく]するはずです"
+          ],
+          [
+            "ごうかくするはずです"
+          ]
+        ],
+        "sample": "毎日[まいにち]一生懸命[いっしょうけんめい]勉強[べんきょう]したから、試験[しけん]に合格[ごうかく]するはずです。",
+        "traps": [
+          {
+            "patterns": [
+              "合格[ごうかく]しますはずです",
+              "ごうかくしますはずです"
+            ],
+            "feedback": [
+              "Sebelum はずです pakai bentuk biasa kamus 合格[ごうかく]する, bukan ます.",
+              "Before はずです use plain dictionary-form 合格[ごうかく]する, not ます."
+            ]
+          },
+          {
+            "patterns": [
+              "合格[ごうかく]するのはずです",
+              "ごうかくするのはずです"
+            ],
+            "feedback": [
+              "Verba langsung diikuti はずです tanpa の: 合格[ごうかく]するはずです.",
+              "Verbs attach directly to はずです without の: 合格[ごうかく]するはずです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah ruang kelas itu sepi sekarang. Jawab bahwa karena kelas sudah selesai, ruangannya seharusnya tenang (静[しず]か).",
+        "Your friend asks if the classroom is quiet now. Reply that since class ended, it should be quiet (静[しず]か)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な memakai な sebelum はずです: 静[しず]かなはずです.",
+        "な-adjectives take な before はずです: 静[しず]かなはずです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "三階[さんがい]の教室[きょうしつ]、今[いま]使[つか]えますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "もう授業[じゅぎょう]が終[お]わったので、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "seharusnya tenang (静[しず]か + はずだ) · sopan",
+            "should be quiet (静[しず]か + はずだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "静[しず]かなはずです"
+          ],
+          [
+            "しずかなはずです"
+          ]
+        ],
+        "sample": "もう授業[じゅぎょう]が終[お]わったので、静[しず]かなはずです。",
+        "traps": [
+          {
+            "patterns": [
+              "静[しず]かはずです",
+              "しずかはずです"
+            ],
+            "feedback": [
+              "Kata sifat な memerlukan な sebelum はずです: 静[しず]かなはずです.",
+              "な-adjectives need な before はずです: 静[しず]かなはずです."
+            ]
+          },
+          {
+            "patterns": [
+              "静[しず]かのはずです",
+              "しずかのはずです"
+            ],
+            "feedback": [
+              "静[しず]か adalah kata sifat な, jadi pakai な bukan の: 静[しず]かなはずです.",
+              "静[しず]か is a な-adjective, so use な not の: 静[しず]かなはずです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

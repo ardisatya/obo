@@ -318,83 +318,226 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang klien menelepon menanyakan staf bernama Sato. Kamu ingin memberi tahu dengan sopan bahwa rekan sekantormu itu sedang rapat sekarang.",
-        "A client calls asking for your coworker Sato. You want to state formally that your colleague is currently in a meeting."
+        "Susun empat potongan berikut untuk menjawab dengan sopan resmi bahwa toilet ada di sebelah sana.",
+        "Arrange the four pieces to formally reply that the restroom is over there."
       ],
-      "stem": "申[もう]し訳[わけ]ございません。佐藤[さとう]はただいま会議中[かいぎちゅう]で、席[せき]を外[はず]して＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "お手洗[てあら]いは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
       "choices": [
         [
-          "いらっしゃいます",
+          "階段[かいだん]の",
           [
-            "Saat berbicara kepada klien luar mengenai rekan satu perusahaan sendiri, jangan memakai bentuk hormat いらっしゃいます.",
-            "When speaking to an outside client about your own coworker, do not use the respectful form いらっしゃいます."
+            "階段[かいだん]の menyebut patokan tangga di slot pertama.",
+            "階段[かいだん]の names the stairs landmark in slot 1."
           ]
         ],
         [
           "ございます",
           [
-            "ございます tidak digabungkan langsung dengan bentuk て (外[はず]して) untuk menyatakan tindakan orang yang sedang berlangsung.",
-            "ございます does not attach directly to a て-form (外[はず]して) to express a person’s ongoing state."
+            "ございます menutup ragam sopan resmi di slot terakhir.",
+            "ございます closes the formal polite expression in the final slot."
           ]
         ],
         [
-          "くださいます",
+          "右[みぎ]に",
           [
-            "くださいます adalah verba hormat untuk memberi kepada pembicara, tidak cocok untuk keberadaan staf.",
-            "くださいます is a respectful verb for giving to the speaker and does not fit staff availability."
+            "右[みぎ]に menyebut posisi di kanan di slot kedua.",
+            "右[みぎ]に states to the right in slot 2."
           ]
         ],
         [
-          "おります",
+          "すぐ",
           [
-            "Tepat. 〜ております adalah bentuk rendah hati-resmi dari 〜ています yang tepat bagi rekan satu perusahaan di hadapan klien luar.",
-            "Correct. 〜ております is the formal humble counterpart of 〜ています, fitting a colleague from your own company when addressing an outside client."
+            "Tepat. Urutannya お手洗[てあら]いは階段[かいだん]の右[みぎ]にすぐございます。",
+            "Correct. The order is お手洗[てあら]いは階段[かいだん]の右[みぎ]にすぐございます。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Seorang peserta pelatihan resepsi ingin berkata “Apabila ada pertanyaan, silakan beri tahu saya”, tetapi keliru memakai おります untuk 質問[しつもん]. Pilih perbaikan yang tepat.",
-        "A reception trainee wants to say “If you have any questions, please let me know,” but mistakenly used おります for 質問[しつもん]. Choose the correct sentence."
+        "Lengkapi kalimat sopan resmi berikut: nama saya adalah Sato dari Bagian Penjualan.",
+        "Complete this formal sentence: I am Sato from the Sales Department."
       ],
-      "stem": "何[なに]かご質問[しつもん]が（おりましたら）、お知[し]らせください。",
-      "choices": [
-        [
-          "何[なに]かご質問[しつもん]がございましたら、お知[し]らせください。",
+      "stem": "",
+      "explanation": [
+        "Bentuk sopan resmi dari です adalah でございます.",
+        "The formal polite equivalent of です is でございます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "営業部[えいぎょうぶ]の佐藤[さとう]",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Tepat. 質問[しつもん] adalah hal abstrak (bukan manusia), sehingga padanan resmi dari あれば／あったら adalah ございましたら.",
-            "Correct. 質問[しつもん] is non-animate, so the formal polite equivalent of あれば／あったら is ございましたら."
+            "adalah (です · sopan resmi)",
+            "am (です · formal polite)"
           ]
         ],
-        [
-          "何[なに]かご質問[しつもん]がいらっしゃいましたら、お知[し]らせください。",
+        "accepted": [
           [
-            "いらっしゃいます khusus untuk keberadaan atau pergerakan manusia yang dihormati, bukan untuk nomina 質問[しつもん].",
-            "いらっしゃいます is strictly for an honored person’s presence or movement, not for the noun 質問[しつもん]."
+            "でございます"
           ]
         ],
-        [
-          "何[なに]かご質問[しつもん]でございましたら、お知[し]らせください。",
-          [
-            "でございましたら berarti 'apabila itu adalah pertanyaan' (identifikasi), bukan menyatakan apakah tamu memiliki pertanyaan (があれば).",
-            "でございましたら means 'if it is a question' (identification) rather than 'if there are any questions' (があれば)."
-          ]
-        ],
-        [
-          "何[なに]かご質問[しつもん]がいたしましたら、お知[し]らせください。",
-          [
-            "いたします adalah bentuk rendah hati dari する (melakukan), bukan kata kerja keberadaan untuk 質問[しつもん]が.",
-            "いたします is the humble form of する (do), not a verb of existence for 質問[しつもん]が."
-          ]
+        "sample": "営業部[えいぎょうぶ]の佐藤[さとう]でございます。",
+        "traps": [
+          {
+            "patterns": [
+              "がございます"
+            ],
+            "feedback": [
+              "Untuk “adalah” (pengganti です), pakai でございます bukan がございます.",
+              "For “am/is” (replacing です), use でございます instead of がございます."
+            ]
+          },
+          {
+            "patterns": [
+              "でおります"
+            ],
+            "feedback": [
+              "Pengganti resmi です adalah でございます, bukan でおります.",
+              "The formal replacement for です is でございます, not でおります."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi ucapan staf toko berikut: jika ada pertanyaan, silakan beri tahu saya.",
+        "Complete this shop staff sentence: if you have any questions, please let me know."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk sopan resmi dari あります adalah ございます.",
+        "The formal polite equivalent of あります is ございます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "何[なに]かご質問[しつもん]が",
+            "after": "たら、お声[こえ]をかけください。"
+          }
+        ],
+        "cues": [
+          [
+            "ada (ある · sopan resmi · bentuk biasa sebelum たら)",
+            "exist (ある · formal polite · before たら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "ございまし"
+          ]
+        ],
+        "sample": "何[なに]かご質問[しつもん]がございましたら、お声[こえ]をかけください。",
+        "traps": [
+          {
+            "patterns": [
+              "でございまし"
+            ],
+            "feedback": [
+              "Pengganti ある adalah ございます → ございましたら (tanpa で).",
+              "The equivalent of ある is ございます → ございましたら (without で)."
+            ]
+          },
+          {
+            "patterns": [
+              "おりまし"
+            ],
+            "feedback": [
+              "質問[しつもん] adalah benda tak hidup (ある), jadi pakai ございましたら bukan おりましたら.",
+              "質問[しつもん] is inanimate (ある), so use ございましたら not おりましたら."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Tamu bertanya apakah kamu sedang menunggu di dekat resepsionis. Jawab dengan sopan resmi bahwa kamu sedang menunggu (おります).",
+        "A caller asks if you are waiting at the reception desk. Formally reply that you are waiting here (おります)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk rendah hati resmi untuk ている adalah おります: 待[ま]っております.",
+        "The formal humble equivalent of ている is おります: 待[ま]っております."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "受付[うけつけ]の前[まえ]でお待[ま]ちしていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、入口[いりぐち]の近[ちか]くで待[ま]って",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang menunggu (いる · sopan resmi rendah hati)",
+            "am waiting (いる · formal humble polite)"
+          ]
+        ],
+        "accepted": [
+          [
+            "おります"
+          ]
+        ],
+        "sample": "はい、入口[いりぐち]の近[ちか]くで待[ま]っております。",
+        "traps": [
+          {
+            "patterns": [
+              "いらっしゃいます"
+            ],
+            "feedback": [
+              "いらっしゃいます adalah bentuk hormat untuk orang lain; untuk dirimu sendiri pakai おります.",
+              "いらっしゃいます is respectful for others; for yourself use humble おります."
+            ]
+          },
+          {
+            "patterns": [
+              "ございます"
+            ],
+            "feedback": [
+              "Untuk keberadaan/keadaan sedang berlangsung orang (ている), gunakan おります.",
+              "For a person’s ongoing state (ている), use おります."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

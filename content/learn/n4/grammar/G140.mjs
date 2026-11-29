@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang seminar, suara pengeras suara agak pelan. Kamu meminta panitia dengan sopan agar berbicara sedikit lebih keras menggunakan pola 〜てくださいませんか.",
-        "In a seminar hall, the microphone volume is a bit low. Politely ask the organizer to speak a little louder using 〜てくださいませんか."
+        "Susun empat potongan berikut untuk meminta petugas dengan hormat mengulangi penjelasan sekali lagi.",
+        "Arrange the four pieces to respectfully ask the staff member to say that once more."
       ],
-      "stem": "すみません、少[すこ]し聞[き]こえにくいので、もう少[すこ]し大[おお]きい声[こえ]で話[はな]して＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "あげませんか",
+          "言[い]って",
           [
-            "てあげませんか berarti menawarkan tindakan kepada orang lain, bukan meminta panitia berbicara lebih keras.",
-            "てあげませんか offers to do something for someone else rather than asking the organizer to speak louder."
+            "Tepat. Urutannya すみません、もう一度[いちど]ゆっくり言[い]ってくださいませんか。",
+            "Correct. The order is すみません、もう一度[いちど]ゆっくり言[い]ってくださいませんか。"
           ]
         ],
         [
-          "くださいませんか",
+          "もう一度[いちど]",
           [
-            "Tepat. 話[はな]してくださいませんか memakai bentuk て + tanya negatif くださる untuk meminta dengan sopan.",
-            "Correct. 話[はな]してくださいませんか combines the て-form with the negative question of くださる for a respectful request."
-          ]
-        ],
-        [
-          "おりますか",
-          [
-            "ておりますか menanyakan keadaan yang sedang berlangsung, bukan meminta seseorang berbicara lebih keras.",
-            "ておりますか asks about an ongoing state rather than requesting someone to speak louder."
+            "もう一度[いちど] meminta pengulangan di slot pertama.",
+            "もう一度[いちど] asks for repetition in slot 1."
           ]
         ],
         [
           "くださいません",
           [
-            "Tanpa partikel tanya か, 話[はな]してくださいません berarti beliau tidak mau berbicara lebih keras, bukan permintaan.",
-            "Without the question particle か, 話[はな]してくださいません states they will not speak louder, rather than making a request."
+            "くださいません menutup permintaan hormat sebelum か di slot terakhir.",
+            "くださいません closes the respectful request before か in the final slot."
+          ]
+        ],
+        [
+          "ゆっくり",
+          [
+            "ゆっくり meminta pengucapan perlahan di slot kedua.",
+            "ゆっくり asks for slower speech in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar ingin meminta resepsionis mengecek ejaan namanya dengan sopan, tetapi keliru menuliskan akhir kalimat. Pilih perbaikan yang benar.",
-        "A learner wants to politely ask a receptionist to check the spelling of their name, but misformed the end of the request. Choose the correct sentence."
+        "Lengkapi permintaan hormat berikut: bersediakah Anda membungkus (包[つつ]む) barang ini sebagai kado?",
+        "Complete this respectful request: would you kindly wrap (包[つつ]む) this as a gift?"
       ],
-      "stem": "すみません、名前[なまえ]の書[か]き方[かた]を確認[かくにん]（するくださいませんか）。",
-      "choices": [
-        [
-          "すみません、名前[なまえ]の書[か]き方[かた]を確認[かくにん]しくださいませんか。",
+      "stem": "",
+      "explanation": [
+        "Golongan 1 包[つつ]む → bentuk て 包[つつ]んで + くださいませんか.",
+        "Group 1 包[つつ]む → て-form 包[つつ]んで + くださいませんか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、これをプレゼント用[よう]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Pangkal ます (確認[かくにん]し) tidak bisa langsung diikuti くださいませんか; gunakan bentuk て.",
-            "The ます-stem (確認[かくにん]し) cannot attach directly to くださいませんか; use the て-form."
+            "bersediakah Anda membungkus (包[つつ]む + てくださいませんか)",
+            "would you kindly wrap (包[つつ]む + てくださいませんか)"
           ]
         ],
-        [
-          "すみません、名前[なまえ]の書[か]き方[かた]を確認[かくにん]してくださいません。",
+        "accepted": [
           [
-            "Bentuk て sudah benar, tetapi tanpa partikel か kalimat ini tidak berfungsi sebagai permintaan.",
-            "The て-form is right, but without the particle か this sentence does not work as a request."
+            "包[つつ]んでくださいませんか"
+          ],
+          [
+            "つつんでくださいませんか"
           ]
         ],
-        [
-          "すみません、名前[なまえ]の書[か]き方[かた]を確認[かくにん]したくださいませんか。",
-          [
-            "Bentuk lampau た (確認[かくにん]した) tidak pernah diletakkan di depan くださいませんか.",
-            "The past た-form (確認[かくにん]した) never precedes くださいませんか."
-          ]
-        ],
-        [
-          "すみません、名前[なまえ]の書[か]き方[かた]を確認[かくにん]してくださいませんか。",
-          [
-            "Tepat. Verba golongan 3 確認[かくにん]する diubah menjadi bentuk て (確認[かくにん]して) lalu ditutup dengan くださいませんか.",
-            "Correct. The Group 3 verb 確認[かくにん]する changes to the て-form (確認[かくにん]して) and ends with くださいませんか."
-          ]
+        "sample": "すみません、これをプレゼント用[よう]に包[つつ]んでくださいませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "包[つつ]むくださいませんか",
+              "つつむくださいませんか"
+            ],
+            "feedback": [
+              "Ubah 包[つつ]む ke bentuk て 包[つつ]んで sebelum くださいませんか.",
+              "Change 包[つつ]む to て-form 包[つつ]んで before くださいませんか."
+            ]
+          },
+          {
+            "patterns": [
+              "包[つつ]んでくださいません",
+              "つつんでくださいません"
+            ],
+            "feedback": [
+              "Partikel tanya か wajib hadir agar bermakna permintaan: 包[つつ]んでくださいませんか.",
+              "Question particle か is required to make it a request: 包[つつ]んでくださいませんか."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: bersediakah Anda menunggu (待[ま]つ) sebentar di sini?",
+        "Complete this sentence: would you kindly wait (待[ま]つ) a moment here?"
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 待[ま]つ → 待[ま]ってくださいませんか.",
+        "Group 1 待[ま]つ → 待[ま]ってくださいませんか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "確認[かくにん]してまいりますので、少々[しょうしょう]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bersediakah Anda menunggu (待[ま]つ + てくださいませんか)",
+            "would you kindly wait (待[ま]つ + てくださいませんか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "待[ま]ってくださいませんか"
+          ],
+          [
+            "まってくださいませんか"
+          ]
+        ],
+        "sample": "確認[かくにん]してまいりますので、少々[しょうしょう]待[ま]ってくださいませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "待[ま]ちくださいませんか",
+              "まちくださいませんか"
+            ],
+            "feedback": [
+              "Sebelum くださいませんか pakai bentuk て 待[ま]って (bukan akar ます 待[ま]ち).",
+              "Before くださいませんか use て-form 待[ま]って (not ます-stem 待[ま]ち)."
+            ]
+          },
+          {
+            "patterns": [
+              "待[ま]ってくださいません",
+              "まってくださいません"
+            ],
+            "feedback": [
+              "Tambahkan か di akhir: 待[ま]ってくださいませんか.",
+              "Add か at the end: 待[ま]ってくださいませんか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Kamu ingin meminta petugas mengambilkan foto bersama temanmu. Ajukan permintaan sopan dengan 撮[と]る + てくださいませんか.",
+        "You want to ask a staff member to take a photo of you and your friend. Ask politely with 撮[と]る + てくださいませんか."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 撮[と]る → 撮[と]ってくださいませんか.",
+        "Group 1 撮[と]る → 撮[と]ってくださいませんか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "はい、何[なに]かお手伝[てつだ]いしましょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、ここで一枚[いちまい]写真[しゃしん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bersediakah Anda memotretkan (撮[と]る + てくださいませんか)",
+            "would you kindly take a photo (撮[と]る + てくださいませんか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "撮[と]ってくださいませんか"
+          ],
+          [
+            "とってくださいませんか"
+          ]
+        ],
+        "sample": "すみません、ここで一枚[いちまい]写真[しゃしん]を撮[と]ってくださいませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "撮[と]るくださいませんか",
+              "とるくださいませんか"
+            ],
+            "feedback": [
+              "Ubah 撮[と]る ke bentuk て 撮[と]って sebelum くださいませんか.",
+              "Change 撮[と]る to て-form 撮[と]って before くださいませんか."
+            ]
+          },
+          {
+            "patterns": [
+              "撮[と]ってあげませんか",
+              "とってあげませんか"
+            ],
+            "feedback": [
+              "あげませんか berarti menawarkan memotret; meminta petugas memotretkan memakai 撮[と]ってくださいませんか.",
+              "あげませんか offers to take a photo; asking the clerk uses 撮[と]ってくださいませんか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

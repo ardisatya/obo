@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N4-U16-P1",
+  "title": [
+    "Persiapan piknik akhir pekan",
+    "Planning a weekend picnic"
+  ],
+  "segments": [
+    "昨日[きのう]、友達[ともだち]のサキさんは週末[しゅうまつ]に公園[こうえん]へ行[い]こう",
+    {
+      "blank": 1
+    },
+    "。天気[てんき]が少[すこ]し心配[しんぱい]ですが、午後[ごご]には晴[は]れる",
+    {
+      "blank": 2
+    },
+    "。公園[こうえん]の近[ちか]くに「みどり」",
+    {
+      "blank": 3
+    },
+    "パン屋[や]さんがあるそうです。日曜日[にちようび]に開[あ]いている",
+    {
+      "blank": 4
+    },
+    "、今[いま]から電話[でんわ]で聞[き]いてみます。"
+  ]
+};
+
 export default {
   "id": "U16-MR",
   "unitId": "U16",
@@ -9,105 +36,105 @@ export default {
     {
       "id": "U16-MR-Q1",
       "objectiveId": "G106",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Melihat awan gelap di langit, kamu menyampaikan pendapat pribadimu bahwa malam ini kemungkinan akan turun hujan. Pilih ungkapan yang paling tepat.",
-        "Seeing dark clouds in the sky, you give your own opinion that it will probably rain tonight. Choose the best expression."
+        "Pilih bentuk biasa yang tepat untuk menyampaikan pendapat pribadi.",
+        "Choose the right plain form to express a personal opinion."
       ],
-      "stem": "雲[くも]が多[おお]いから、今夜[こんや]は雨[あめ]が＿＿。",
+      "stem": "日本語[にほんご]の漢字[かんじ]は少[すこ]し＿＿と思[おも]います。",
       "options": [
-        "降[ふ]るかどうかです",
-        "降[ふ]るというのです",
-        "降[ふ]ると思[おも]います",
-        "降[ふ]ると言[い]っていました"
+        "複雑[ふくざつ]だ",
+        "複雑[ふくざつ]",
+        "複雑[ふくざつ]です",
+        "複雑[ふくざつ]な"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "降[ふ]るかどうか hanya menyematkan pertanyaan ya-tidak dan belum lengkap sebagai pendapat penutur.",
-          "降[ふ]るかどうか embeds a yes-or-no question and does not express the speaker’s opinion."
+          "Tepat. Kata sifat な memerlukan だ sebelum と思[おも]います.",
+          "Correct. な-adjectives require だ before と思[おも]います."
         ],
         [
-          "降[ふ]るというのです mengemas pernyataan sebagai penjelasan atau kutipan, bukan penilaian pribadi penutur.",
-          "降[ふ]るというのです frames a statement as an explanation or quote rather than a personal judgment."
+          "Jangan hilangkan だ untuk kata sifat な sebelum と思[おも]います.",
+          "Do not drop だ for a な-adjective before と思[おも]います."
         ],
         [
-          "Tepat. Klausa bentuk biasa + と思[おも]います menyampaikan penilaian atau perkiraan pribadi penutur.",
-          "Correct. Plain clause + と思[おも]います expresses the speaker’s own opinion or judgment."
+          "Gunakan bentuk biasa だ bukan です sebelum と思[おも]います.",
+          "Use plain だ instead of です before と思[おも]います."
         ],
         [
-          "降[ふ]ると言[い]っていました meneruskan ucapan orang lain sebelumnya, bukan pendapatmu sendiri dari melihat awan.",
-          "降[ふ]ると言[い]っていました relays what someone else said earlier, not your own judgment from the clouds."
+          "な dipakai sebelum nomina, bukan sebelum と思[おも]います.",
+          "な is used before nouns, not before と思[おも]います."
         ]
       ]
     },
     {
       "id": "U16-MR-Q2",
-      "objectiveId": "G108",
-      "skill": "nuance",
+      "objectiveId": "G107",
+      "skill": "context",
       "prompt": [
-        "Kemarin Tanaka memberi tahu bahwa ia akan cuti pada Senin depan, dan sekarang kamu meneruskan informasi itu kepada rekan kerjamu. Pilih bentuk yang paling tepat.",
-        "Yesterday Tanaka mentioned he will take next Monday off, and now you are passing that message on to a coworker. Choose the best form."
+        "Pilih bentuk yang tepat untuk mengutip salam perpisahan secara langsung.",
+        "Choose the right form to quote a farewell greeting directly."
       ],
-      "stem": "田中[たなか]さんは来週[らいしゅう]の月曜日[げつようび]に休[やす]む＿＿。",
+      "stem": "別[わか]れるとき、「また来週[らいしゅう]」＿＿。",
       "options": [
-        "と思[おも]います",
-        "と言[い]っていました",
-        "かどうかです",
-        "ということです"
+        "と言[い]いました",
+        "と思[おも]いました",
+        "と言[い]われました",
+        "というのです"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "と思[おも]います menyatakan dugaan pribadimu, bukan meneruskan ucapan Tanaka kemarin.",
-          "と思[おも]います gives your own guess rather than relaying what Tanaka said earlier."
+          "Tepat. Kutipan langsung memakai 「…」と言[い]いました.",
+          "Correct. Direct speech uses 「…」と言[い]いました."
         ],
         [
-          "Tepat. Klausa bentuk biasa + と言[い]っていました dipakai untuk meneruskan ucapan seseorang yang didengar sebelumnya.",
-          "Correct. Plain clause + と言[い]っていました passes on what someone said on an earlier occasion."
+          "と思[おも]いました berarti hanya berpikir di dalam hati.",
+          "と思[おも]いました means only thinking silently."
         ],
         [
-          "かどうか menyematkan pertanyaan ya-tidak, tidak cocok untuk meneruskan kabar pasti dari Tanaka.",
-          "かどうか embeds a yes-or-no question and does not report what Tanaka told you."
+          "と言[い]われました adalah pasif (dikatakan kepada pembicara).",
+          "と言[い]われました is passive (was told)."
         ],
         [
-          "ということです merangkum makna atau kesimpulan umum, bukan meneruskan ucapan langsung seseorang sebelumnya.",
-          "ということです summarizes a meaning or proposition rather than relaying someone’s earlier remark."
+          "というのです bukan bentuk mengutip ucapan saat berpisah.",
+          "というのです does not quote someone saying goodbye."
         ]
       ]
     },
     {
       "id": "U16-MR-Q3",
       "objectiveId": "G109",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Kamu ingin mengecek apakah museum seni buka besok atau tidak. Pilih penghubung yang tepat untuk menyematkan pertanyaan ya-tidak tersebut.",
-        "You want to check whether the art museum is open tomorrow or not. Choose the right connector to embed that yes-or-no question."
+        "Pilih bentuk yang tepat untuk menyematkan pertanyaan ya/tidak dengan kata sifat な.",
+        "Choose the right form to embed a yes/no question with a な-adjective."
       ],
-      "stem": "明日[あした]、美術館[びじゅつかん]が開[あ]いている＿＿調[しら]べます。",
+      "stem": "明日[あした]、彼[かれ]が＿＿分[わ]かりません。",
       "options": [
-        "かどうか",
-        "いつ",
-        "という",
-        "と思[おも]って"
+        "暇[ひま]かどうか",
+        "暇[ひま]だかどうか",
+        "暇[ひま]なかどうか",
+        "暇[ひま]ですかどうか"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Klausa bentuk biasa + かどうか menyematkan pertanyaan ya-tidak sebelum verba 調[しら]べます.",
-          "Correct. Plain clause + かどうか embeds a yes-or-no question before the main verb 調[しら]べます."
+          "Tepat. Kata sifat な membuang だ sebelum かどうか: 暇[ひま]かどうか.",
+          "Correct. な-adjectives drop だ before かどうか: 暇[ひま]かどうか."
         ],
         [
-          "いつ adalah kata tanya yang diletakkan di dalam klausa, bukan penghubung di akhir klausa pertanyaan ya-tidak.",
-          "いつ is a question word placed inside a clause, not a connector at the end of a yes-or-no clause."
+          "だ harus dibuang sebelum かどうか.",
+          "だ must be dropped before かどうか."
         ],
         [
-          "という dipakai di depan nomina untuk memperkenalkan nama atau isi, bukan sebelum verba 調[しら]べます.",
-          "という introduces a name or content before a noun, not before the verb 調[しら]べます."
+          "Jangan memakai な sebelum かどうか.",
+          "Do not use な before かどうか."
         ],
         [
-          "と思[おも]って berarti karena berpikir demikian, bukan mengecek apakah museum buka atau tidak.",
-          "と思[おも]って means thinking that it is open, rather than checking whether it is open."
+          "Bentuk sopan です tidak masuk di depan かどうか.",
+          "Polite です does not precede かどうか."
         ]
       ]
     },
@@ -116,257 +143,550 @@ export default {
       "objectiveId": "G110",
       "skill": "form",
       "prompt": [
-        "Kamu lupa di mana meletakkan kunci. Pilih penanda batas pertanyaan yang tepat ketika klausa sudah memiliki kata tanya どこ.",
-        "You forgot where you put the key. Choose the right question boundary marker when the embedded clause already has the question word どこ."
+        "Pilih bentuk pertanyaan sisipan yang tepat ketika sudah ada kata tanya 誰[だれ].",
+        "Choose the right embedded question when a question word 誰[だれ] is present."
       ],
-      "stem": "鍵[かぎ]をどこに置[お]いた＿＿分[わ]かりません。",
+      "stem": "この傘[かさ]は誰[だれ]の＿＿知[し]っていますか。",
       "options": [
+        "か",
+        "だか",
         "かどうか",
-        "と",
-        "ということ",
-        "か"
+        "ですか"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "かどうか hanya untuk pertanyaan ya-tidak dan tidak dipakai bersama kata tanya seperti どこ.",
-          "かどうか is for yes-or-no questions only and cannot be combined with a question word like どこ."
+          "Tepat. Setelah kata tanya + nomina/の, buang だ dan pakai か: 誰[だれ]のか.",
+          "Correct. After a question word + の, drop だ and use か: 誰[だれ]のか."
         ],
         [
-          "と dipakai untuk kutipan atau pendapat sebelum 言[い]う atau 思[おも]う, bukan pertanyaan sisipan sebelum 分[わ]かりません.",
-          "と marks quotes or opinions before 言[い]う or 思[おも]う, not an embedded question before 分[わ]かりません."
+          "だ dibuang sebelum か dalam pertanyaan sisipan.",
+          "だ is dropped before か in embedded questions."
         ],
         [
-          "ということ mengubah pernyataan menjadi satu gagasan, bukan menandai pertanyaan dengan kata tanya どこ.",
-          "ということ packages a statement as one idea rather than marking a question-word clause with どこ."
+          "Jangan memakai かどうか ketika sudah ada kata tanya 誰[だれ].",
+          "Do not use かどうか when question word 誰[だれ] is present."
         ],
         [
-          "Tepat. Jika sudah ada kata tanya seperti どこ, akhiri klausa bentuk biasa dengan か saja sebelum verba utama.",
-          "Correct. When a question word like どこ is present, close the plain clause with か alone before the main verb."
+          "Jangan memakai bentuk sopan です di dalam klausa sisipan.",
+          "Do not use polite です inside an embedded clause."
         ]
       ]
     },
     {
       "id": "U16-MR-Q5",
-      "objectiveId": "G111",
-      "skill": "nuance",
+      "objectiveId": "G112",
+      "skill": "meaning",
       "prompt": [
-        "Kamu memberi tahu teman bahwa di dekat stasiun ada toko buku bernama Midori. Pilih bentuk yang tepat untuk memperkenalkan nama tersebut di depan nomina.",
-        "You tell a friend that there is a bookstore called Midori near the station. Choose the right form to introduce that name before a noun."
+        "Pilih pola yang tepat untuk mengemas suatu fakta sebagai objek 知[し]りませんでした.",
+        "Choose the right pattern to package a fact as the object of 知[し]りませんでした."
       ],
-      "stem": "駅[えき]の近[ちか]くに「みどり」＿＿本屋[ほんや]があります。",
+      "stem": "彼[かれ]が来月[らいげつ]引[ひ]っ越[こ]す＿＿を今[いま]知[し]りました。",
       "options": [
-        "と",
-        "という",
         "ということ",
-        "かどうか"
+        "かどうか",
+        "と言[い]っていた",
+        "と思[おも]う"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "と saja tidak bisa langsung menerangkan nomina 本屋[ほんや]; diperlukan という.",
-          "と alone cannot modify the noun 本屋[ほんや]; you need という."
+          "Tepat. ということ mengubah klausa fakta menjadi frasa nomina sebelum を知[し]りました.",
+          "Correct. ということ turns the fact clause into a noun phrase before を知[し]りました."
         ],
         [
-          "Tepat. Nama + という + nomina memperkenalkan nama khusus yang menjelaskan nomina di belakangnya.",
-          "Correct. Name + という + noun introduces the specific name modifying the following noun."
+          "かどうか berarti “apakah atau tidak”, bukan fakta yang sudah pasti.",
+          "かどうか means “whether or not,” not an established fact."
         ],
         [
-          "ということ sudah mengandung nomina こと sehingga tidak diletakkan langsung di depan 本屋[ほんや].",
-          "ということ already contains the noun こと and cannot sit directly in front of 本屋[ほんや]."
+          "と言[い]っていた tidak diikuti langsung oleh partikel を.",
+          "と言[い]っていた cannot be followed directly by を."
         ],
         [
-          "かどうか menyematkan pertanyaan ya-tidak, bukan memperkenalkan nama tempat.",
-          "かどうか embeds a yes-or-no question rather than introducing a place name."
+          "と思[おも]う tidak langsung diikuti を知[し]りました.",
+          "と思[おも]う cannot directly take を知[し]りました."
         ]
       ]
     },
     {
       "id": "U16-MR-Q6",
-      "objectiveId": "G107",
-      "skill": "context",
+      "objectiveId": "G108",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog singkat berikut, lalu lengkapi jawaban B untuk menyebut ungkapan yang diucapkan sebelum makan di Jepang.",
-        "Read the short dialogue and complete B’s reply quoting what people say before eating in Japan."
+        "Susun empat potongan berikut untuk meneruskan ucapan teman bahwa ramen di sana enak.",
+        "Arrange the four pieces to pass on your friend’s remark that the ramen there is tasty."
       ],
-      "stem": "A: 日本[にほん]ではご飯[はん]を食[た]べる前[まえ]に何[なん]と言[い]いますか。\nB: 「いただきます」＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "友達[ともだち]は",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "と思[おも]います",
-        "かどうかです",
-        "と言[い]います",
-        "ということですか"
+        "おいしい",
+        "と言[い]って",
+        "あの店[みせ]のラーメンは",
+        "いました"
       ],
-      "answer": 2,
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
+      "answer": 1,
       "feedback": [
         [
-          "と思[おも]います berarti berpikir demikian, tidak menjawab pertanyaan tentang ungkapan yang diucapkan.",
-          "と思[おも]います means think so, which does not answer what expression people say."
+          "おいしい adalah predikat biasa di slot kedua.",
+          "おいしい is the plain predicate in slot 2."
         ],
         [
-          "かどうかです menyematkan pertanyaan ya-tidak dan tidak cocok untuk mengutip frasa tetap.",
-          "かどうかです embeds a yes-or-no question and cannot quote a set phrase."
+          "Tepat. Urutannya 友達[ともだち]はあの店[みせ]のラーメンはおいしいと言[い]っていました。",
+          "Correct. The order is 友達[ともだち]はあの店[みせ]のラーメンはおいしいと言[い]っていました。"
         ],
         [
-          "Tepat. 「kutipan」 + と言[い]います dipakai untuk menyebut kata-kata yang diucapkan secara langsung.",
-          "Correct. 「quote」 + と言[い]います directly quotes the words people say."
+          "あの店[みせ]のラーメンは membuka topik yang dikutip di slot pertama.",
+          "あの店[みせ]のラーメンは opens the quoted topic in slot 1."
         ],
         [
-          "ということですか berbentuk pertanyaan balik untuk memastikan maksud, bukan menjawab pertanyaan A.",
-          "ということですか asks a clarifying question instead of answering A’s question."
+          "いました menutup laporan ucapan lampau di slot terakhir.",
+          "いました closes the reported speech in the final slot."
         ]
       ]
     },
     {
       "id": "U16-MR-Q7",
-      "objectiveId": "G112",
-      "skill": "context",
+      "objectiveId": "G110",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan di depan perpustakaan berikut, lalu pilih bentuk yang merangkum isi pemberitahuan sebagai satu kesimpulan.",
-        "Read the conversation outside the library and choose the form that sums up the notice’s meaning as one conclusion."
+        "Susun empat potongan berikut untuk menanyakan berapa lama perjalanan ke bandara.",
+        "Arrange the four pieces to ask how long it takes to reach the airport."
       ],
-      "stem": "A: 貼[は]り紙[がみ]に「本日[ほんじつ]は五時[ごじ]まで」とありますよ。\nB: つまり、今夜[こんや]は本[ほん]が借[か]りられない＿＿ですね。",
+      "stem": "",
+      "starOrder": {
+        "before": "空港[くうこう]まで",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "ということ",
-        "かどうか",
-        "と思[おも]う",
-        "と言[い]っていた"
+        "かかるか",
+        "調[しら]べておきます",
+        "どのくらい",
+        "時間[じかん]が"
+      ],
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Klausa bentuk biasa + ということ merangkum implikasi atau makna tanda tersebut sebagai satu gagasan.",
-          "Correct. Plain clause + ということ packages the implication of the sign as a single proposition."
+          "Tepat. Urutannya 空港[くうこう]までどのくらい時間[じかん]がかかるか調[しら]べておきます。",
+          "Correct. The order is 空港[くうこう]までどのくらい時間[じかん]がかかるか調[しら]べておきます。"
         ],
         [
-          "かどうか dipakai untuk pertanyaan ya-tidak yang belum pasti, tidak cocok dengan つまり yang menarik kesimpulan.",
-          "かどうか marks an uncertain yes-or-no question and clashes with つまり, which draws a conclusion."
+          "調[しら]べておきます menutup klausa utama di slot terakhir.",
+          "調[しら]べておきます closes the main clause in the final slot."
         ],
         [
-          "と思[おも]う tidak langsung diikuti ですね untuk merangkum arti tanda dengan つまり.",
-          "と思[おも]う does not naturally pair with ですね after つまり to summarize what a sign means."
+          "どのくらい adalah kata tanya durasi di slot pertama.",
+          "どのくらい is the duration question word in slot 1."
         ],
         [
-          "と言[い]っていた meneruskan ucapan orang sebelumnya, bukan merangkum arti pengumuman tertulis.",
-          "と言[い]っていた relays someone’s earlier speech rather than summarizing a written notice."
+          "時間[じかん]が adalah subjek pertanyaan sisipan di slot kedua.",
+          "時間[じかん]が is the embedded subject in slot 2."
         ]
       ]
     },
     {
       "id": "U16-MR-Q8",
-      "objectiveId": "G106",
-      "skill": "correction",
+      "objectiveId": "G111",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya pikir kota ini tenang”, tetapi memakai bentuk sopan di depan と思[おも]います. Pilih perbaikan yang benar.",
-        "A learner wants to say “I think this town is quiet,” but used the polite form before と思[おも]います. Choose the correct sentence."
+        "Susun empat potongan berikut untuk memperkenalkan film berjudul 「星[ほし]の旅[たび]」.",
+        "Arrange the four pieces to introduce a movie called 「星[ほし]の旅[たび]」."
       ],
-      "stem": "この町[まち]は静[しず]かですと思[おも]います。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "この町[まち]は静[しず]かと思[おも]います。",
-        "この町[まち]は静[しず]かなと思[おも]います。",
-        "この町[まち]は静[しず]かだと言[い]います。",
-        "この町[まち]は静[しず]かだと思[おも]います。"
+        "という",
+        "「星[ほし]の旅[たび]」",
+        "見[み]ました",
+        "映画[えいが]を"
+      ],
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
       ],
       "answer": 3,
       "feedback": [
         [
-          "Adjektiva な di depan と思[おも]います memerlukan kopula bentuk biasa だ, tidak boleh dihilangkan.",
-          "A な-adjective before と思[おも]います requires the plain copula だ and cannot drop it."
+          "という menghubungkan judul dengan nomina di slot kedua.",
+          "という connects the title to the noun in slot 2."
         ],
         [
-          "な hanya dipakai saat adjektiva な menerangkan nomina, bukan sebelum partikel kutip と.",
-          "な is used when modifying a noun, not before the quotation particle と."
+          "「星[ほし]の旅[たび]」 menyebut judul film di slot pertama.",
+          "「星[ほし]の旅[たび]」 names the movie title in slot 1."
         ],
         [
-          "と言[い]います mengubah makna menjadi berkata atau menyebut, bukan menyampaikan pendapat pribadi.",
-          "と言[い]います changes the meaning to say rather than express an opinion."
+          "見[み]ました menutup kalimat di slot terakhir.",
+          "見[み]ました closes the sentence in the final slot."
         ],
         [
-          "Tepat. Sebelum と思[おも]います, adjektiva な memakai bentuk biasa 静[しず]かだ, sedangkan kesopanan diletakkan di akhir kalimat.",
-          "Correct. Before と思[おも]います, a な-adjective takes plain 静[しず]かだ while politeness goes at the end."
+          "Tepat. Urutannya 昨日[きのう]、「星[ほし]の旅[たび]」という映画[えいが]を見[み]ました。",
+          "Correct. The order is 昨日[きのう]、「星[ほし]の旅[たび]」という映画[えいが]を見[み]ました。"
         ]
       ]
     },
     {
       "id": "U16-MR-Q9",
-      "objectiveId": "G109",
-      "skill": "correction",
+      "objectiveId": "G108",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya tidak tahu apakah Sato luang besok”, tetapi menambahkan だ sebelum かどうか. Pilih perbaikan yang benar.",
-        "A learner wants to say “I don’t know whether Sato is free tomorrow,” but inserted だ before かどうか. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk meneruskan ajakan yang diucapkan Saki kemarin.",
+        "Choose the best option for blank (1) to report what Saki said yesterday."
       ],
-      "stem": "佐藤[さとう]さんが明日[あした]暇[ひま]だかどうか分[わ]かりません。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "佐藤[さとう]さんが明日[あした]暇[ひま]ですかどうか分[わ]かりません。",
-        "佐藤[さとう]さんが明日[あした]暇[ひま]かどうか分[わ]かりません。",
-        "佐藤[さとう]さんが明日[あした]暇[ひま]なかどうか分[わ]かりません。",
-        "佐藤[さとう]さんが明日[あした]暇[ひま]だか分[わ]かりません。"
+        "と言[い]っていました",
+        "かどうか",
+        "という",
+        "ということ"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk sopan です tidak dipakai di depan かどうか dalam pertanyaan sisipan.",
-          "Polite です is not used before かどうか in an embedded question."
+          "Tepat. 行[い]こうと言[い]っていました meneruskan ucapan Saki kemarin.",
+          "Correct. 行[い]こうと言[い]っていました reports what Saki said yesterday."
         ],
         [
-          "Tepat. Untuk adjektiva な dan nomina, hilangkan だ sebelum かどうか sehingga menjadi 暇[ひま]かどうか.",
-          "Correct. For な-adjectives and nouns, drop だ before かどうか to form 暇[ひま]かどうか."
+          "かどうか untuk pertanyaan ya/tidak, bukan kutipan ucapan.",
+          "かどうか embeds a yes/no question, not reported speech."
         ],
         [
-          "な tidak dipakai di depan かどうか; sambungkan pangkal 暇[ひま] secara langsung.",
-          "な does not connect before かどうか; attach the stem 暇[ひま] directly."
+          "という perlu diikuti langsung oleh nomina.",
+          "という must be followed directly by a noun."
         ],
         [
-          "Selain masih memakai だ yang keliru sebelum か, pertanyaan ya-tidak tanpa kata tanya memerlukan かどうか.",
-          "Besides keeping the incorrect だ before か, a yes-or-no embedded question calls for かどうか."
+          "ということ tidak menutup kalimat tanpa predikat.",
+          "ということ cannot end the sentence without a predicate."
         ]
       ]
     },
     {
       "id": "U16-MR-Q10",
-      "objectiveId": "G110",
-      "skill": "exam",
+      "objectiveId": "G106",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca pesan singkat dari rekan kerja berikut, lalu pilih pernyataan yang paling sesuai dengan isinya.",
-        "Read the short message from a coworker below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk dugaan pribadi penulis bahwa sore akan cerah.",
+        "Choose the best option for blank (2) for the writer’s guess that it will clear up in the afternoon."
       ],
-      "stem": "受付[うけつけ]の人[ひと]が、会議[かいぎ]が何時[なんじ]に始[はじ]まるかまだ決[き]まっていないと言[い]っていました。決[き]まったら「さくら」という部屋[へや]の前[まえ]に貼[は]るそうです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Rapat sudah pasti dimulai pukul tiga di ruangan bernama Sakura.",
-          "The meeting is confirmed to start at three in the room called Sakura."
-        ],
-        [
-          "Resepsionis belum tahu apakah ruangan Sakura boleh dipakai atau tidak.",
-          "The receptionist does not know whether the Sakura room may be used."
-        ],
-        [
-          "Jam mulai rapat belum diputuskan, dan infonya akan ditempel di depan ruangan bernama Sakura setelah ditentukan.",
-          "The meeting’s start time has not been decided yet, and once decided it will be posted outside the room called Sakura."
-        ],
-        [
-          "Penulis berpendapat bahwa rapat sebaiknya dipindahkan ke ruangan lain.",
-          "The writer thinks the meeting should be moved to another room."
-        ]
+        "と思[おも]います",
+        "と言[い]いました",
+        "かどうか",
+        "という"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "何時[なんじ]に始[はじ]まるかまだ決[き]まっていない menyatakan jam mulainya belum diputuskan.",
-          "何時[なんじ]に始[はじ]まるかまだ決[き]まっていない explicitly says the start time is not decided yet."
+          "Tepat. 晴[は]れると思[おも]います menyampaikan dugaan pribadi penulis.",
+          "Correct. 晴[は]れると思[おも]います gives the writer’s personal guess."
         ],
         [
-          "Yang belum diputuskan adalah jam mulai rapat (何時[なんじ]に始[はじ]まるか), bukan izin memakai ruangan.",
-          "What remains undecided is when the meeting starts (何時[なんじ]に始[はじ]まるか), not whether the room is available."
+          "と言[い]いました berarti seseorang mengucapkan hal itu, tanpa penyebutan pembicara.",
+          "と言[い]いました implies someone spoke it aloud without a speaker stated."
         ],
         [
-          "Tepat. Pesan memadukan pertanyaan sisipan 何時[なんじ]に始[はじ]まるか, ucapan yang diteruskan と言[い]っていました, dan nama tempat 「さくら」という部屋[へや].",
-          "Correct. The message combines the embedded question 何時[なんじ]に始[はじ]まるか, relayed speech と言[い]っていました, and the named room 「さくら」という部屋[へや]."
+          "かどうか tidak menutup kalimat pendapat di sini.",
+          "かどうか does not finish an opinion statement here."
         ],
         [
-          "Teks tidak memuat pendapat penulis tentang pemindahan ruangan rapat.",
-          "The text does not express any opinion from the writer about moving the meeting room."
+          "という perlu diikuti nomina.",
+          "という requires a following noun."
         ]
       ]
+    },
+    {
+      "id": "U16-MR-Q11",
+      "objectiveId": "G111",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk memperkenalkan nama toko roti 「みどり」.",
+        "Choose the best option for blank (3) introducing the bakery name 「みどり」."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "という",
+        "ということ",
+        "かどうか",
+        "と思[おも]う"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 「みどり」というパン屋[や]さん memperkenalkan nama toko roti.",
+          "Correct. 「みどり」というパン屋[や]さん introduces the bakery’s name."
+        ],
+        [
+          "ということ tidak diikuti nomina パン屋[や]さん.",
+          "ということ cannot directly modify パン屋[や]さん."
+        ],
+        [
+          "かどうか tidak menyambung nama toko ke nomina.",
+          "かどうか does not link a shop name to a noun."
+        ],
+        [
+          "と思[おも]う tidak menerangkan nama toko.",
+          "と思[おも]う does not name a shop."
+        ]
+      ]
+    },
+    {
+      "id": "U16-MR-Q12",
+      "objectiveId": "G109",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk menanyakan apakah toko roti buka pada hari Minggu.",
+        "Choose the best option for blank (4) asking whether the bakery is open on Sunday."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "かどうか",
+        "ということ",
+        "と言[い]う",
+        "と思[おも]う"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 開[あ]いているかどうか menyematkan pertanyaan ya/tidak sebelum 聞[き]いてみます.",
+          "Correct. 開[あ]いているかどうか embeds the yes/no question before 聞[き]いてみます."
+        ],
+        [
+          "ということ mengemas fakta pasti, bukan sesuatu yang mau ditanyakan.",
+          "ということ packages a known fact, not a question to ask."
+        ],
+        [
+          "と言[い]う tidak membentuk klausa tanya sebelum 聞[き]いてみます.",
+          "と言[い]う does not form a question clause before 聞[き]いてみます."
+        ],
+        [
+          "と思[おも]う tidak cocok sebelum 電話[でんわ]で聞[き]いてみます.",
+          "と思[おも]う does not fit before 電話[でんわ]で聞[き]いてみます."
+        ]
+      ]
+    },
+    {
+      "id": "U16-MR-Q13",
+      "objectiveId": "G106",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat pendapat berikut: menurut saya, belajar setiap hari sedikit demi sedikit itu penting.",
+        "Complete this opinion sentence: I think studying a little every day is important."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な memakai だ sebelum と思[おも]います: 大切[たいせつ]だと思[おも]います.",
+        "な-adjectives take だ before と思[おも]います: 大切[たいせつ]だと思[おも]います."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎日[まいにち]少[すこ]しずつ勉強[べんきょう]するのは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "saya pikir penting (大切[たいせつ] + と思[おも]う) · sopan",
+            "think it is important (大切[たいせつ] + と思[おも]う) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "大切[たいせつ]だと思[おも]います"
+          ],
+          [
+            "たいせつだとおもいます"
+          ]
+        ],
+        "sample": "毎日[まいにち]少[すこ]しずつ勉強[べんきょう]するのは大切[たいせつ]だと思[おも]います。",
+        "traps": [
+          {
+            "patterns": [
+              "大切[たいせつ]と思[おも]います",
+              "たいせつとおもいます"
+            ],
+            "feedback": [
+              "Tambahkan だ untuk kata sifat な sebelum と: 大切[たいせつ]だと思[おも]います.",
+              "Add だ for a な-adjective before と: 大切[たいせつ]だと思[おも]います."
+            ]
+          },
+          {
+            "patterns": [
+              "大切[たいせつ]ですと思[おも]います",
+              "たいせつですとおもいます"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa だ bukan です sebelum と思[おも]います.",
+              "Use plain だ instead of です before と思[おも]います."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U16-MR-Q14",
+      "objectiveId": "G110",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu tahu di mana toko buku berada. Jawab bahwa kamu tidak tahu di mana letaknya.",
+        "Your friend asks if you know where the bookstore is. Reply that you do not know where it is."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata tanya どこ + に + ある + か: どこにあるか分[わ]かりません.",
+        "Question word どこ + に + ある + か: どこにあるか分[わ]かりません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この近[ちか]くの本屋[ほんや]はどこにありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、",
+            "after": "知[し]りません。"
+          }
+        ],
+        "cues": [
+          [
+            "di mana berada (どこ + ある + か)",
+            "where it is (どこ + ある + か)"
+          ]
+        ],
+        "accepted": [
+          [
+            "どこにあるか"
+          ]
+        ],
+        "sample": "すみません、どこにあるか知[し]りません。",
+        "traps": [
+          {
+            "patterns": [
+              "どこにありますか"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa ある di dalam klausa sisipan: どこにあるか.",
+              "Use plain ある inside the embedded clause: どこにあるか."
+            ]
+          },
+          {
+            "patterns": [
+              "どこにあるかどうか"
+            ],
+            "feedback": [
+              "Karena ada kata tanya どこ, jangan pakai どうか: どこにあるか.",
+              "With question word どこ, do not add どうか: どこにあるか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U16-MR-Q15",
+      "objectiveId": "G112",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: tanda “禁煙[きんえん]” berarti tidak boleh merokok di sini.",
+        "Complete this sentence: the sign “禁煙[きんえん]” means you must not smoke here."
+      ],
+      "stem": "",
+      "explanation": [
+        "Mendefinisikan arti tanda memakai Klausa + ということです.",
+        "Defining a sign’s meaning uses Clause + ということです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "「禁煙[きんえん]」は、ここでたばこを吸[す]ってはいけない",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "artinya (ということ + です)",
+            "means that (ということ + です)"
+          ]
+        ],
+        "accepted": [
+          [
+            "ということです"
+          ]
+        ],
+        "sample": "「禁煙[きんえん]」は、ここでたばこを吸[す]ってはいけないということです。",
+        "traps": [
+          {
+            "patterns": [
+              "と言[い]っています"
+            ],
+            "feedback": [
+              "Untuk menjelaskan definisi istilah/tanda, gunakan ということです.",
+              "To define a term or sign, use ということです."
+            ]
+          },
+          {
+            "patterns": [
+              "かどうかです"
+            ],
+            "feedback": [
+              "Ini pernyataan definisi pasti, bukan pertanyaan ya/tidak: ということです.",
+              "This is a clear definition, not a yes/no question: ということです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

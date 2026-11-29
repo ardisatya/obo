@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N4-U18-P1",
+  "title": [
+    "Hari pertama magang di perusahaan",
+    "First day of a company internship"
+  ],
+  "segments": [
+    "今日[きょう]から会社[かいしゃ]のインターンが始[はじ]まりました。午前中[ごぜんちゅう]、部長[ぶちょう]は私[わたし]に簡単[かんたん]な資料[しりょう]を",
+    {
+      "blank": 1
+    },
+    "。緊張[きんちょう]しましたが、社員[しゃいん]のみなさんが会議[かいぎ]を見学[けんがく]",
+    {
+      "blank": 2
+    },
+    "ので、とても勉強[べんきょう]になりました。発表[はっぴょう]のあと、少[すこ]し質問[しつもん]を",
+    {
+      "blank": 3
+    },
+    "と言[い]うと、丁寧[ていねい]に答[こた]えてくれました。帰[かえ]る前[まえ]に、先輩[せんぱい]に長[なが]い報告書[ほうこくしょ]を書[か]か",
+    {
+      "blank": 4
+    },
+    "が、いい経験[けいけん]でした。"
+  ]
+};
+
 export default {
   "id": "U18-MR",
   "unitId": "U18",
   "title": [
     "Mini-review Unit 18 · Bentuk kausatif dan instruksi",
-    "Unit 18 Mini-review · Causatives and instructions"
+    "Unit 18 Mini-review · Causative voice and permissions"
   ],
   "questions": [
     {
@@ -11,33 +38,33 @@ export default {
       "objectiveId": "G120",
       "skill": "form",
       "prompt": [
-        "Guru meminta para siswa menghafal kosakata baru sebelum ujian. Pilih bentuk kausatif yang benar dari kata kerja 覚[おぼ]える.",
-        "The teacher has the students memorize new words before the test. Choose the correct causative form of the verb 覚[おぼ]える."
+        "Pilih bentuk kausatif yang tepat dari verba Golongan 1 読[よ]む.",
+        "Choose the right causative form of Group 1 verb 読[よ]む."
       ],
-      "stem": "先生[せんせい]は学生[がくせい]に新[あたら]しい言葉[ことば]を＿＿。",
+      "stem": "先生[せんせい]は学生[がくせい]に新[あたら]しい単語[たんご]を＿＿。",
       "options": [
-        "覚[おぼ]えかせます",
-        "覚[おぼ]えます",
-        "覚[おぼ]えさせます",
-        "覚[おぼ]えられます"
+        "読[よ]ませました",
+        "読[よ]みさせました",
+        "読[よ]まれました",
+        "読[よ]めました"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "覚[おぼ]える adalah verba ichidan; akhiran kausatifnya adalah させる, bukan かせる.",
-          "覚[おぼ]える is an ichidan verb; its causative ending is させる, not かせる."
+          "Tepat. Golongan 1 読[よ]む mengubah む → ませる: 読[よ]ませました.",
+          "Correct. Group 1 読[よ]む shifts む → ませる: 読[よ]ませました."
         ],
         [
-          "覚[おぼ]えます adalah bentuk biasa aktif, sehingga artinya guru sendiri yang menghafal.",
-          "覚[おぼ]えます is plain active, which would mean the teacher is memorizing the words."
+          "Jangan pakai akar ます 読[よ]み sebelum させる.",
+          "Do not use ます-stem 読[よ]み before させる."
         ],
         [
-          "Tepat. Untuk verba ichidan, ganti る dengan させる sehingga 覚[おぼ]える menjadi 覚[おぼ]えさせます.",
-          "Correct. For an ichidan verb, replace る with させる so 覚[おぼ]える becomes 覚[おぼ]えさせます."
+          "読[よ]まれました adalah bentuk pasif atau hormat, bukan menyuruh siswa membaca.",
+          "読[よ]まれました is passive/respectful, not having students read."
         ],
         [
-          "覚[おぼ]えられます adalah bentuk potensial atau pasif, bukan kausatif.",
-          "覚[おぼ]えられます is the potential or passive form, not the causative."
+          "読[よ]めました adalah bentuk potensial.",
+          "読[よ]めました is potential."
         ]
       ]
     },
@@ -46,339 +73,630 @@ export default {
       "objectiveId": "G121",
       "skill": "nuance",
       "prompt": [
-        "Baca kalimat berikut yang memakai bentuk kausatif, lalu pilih penafsiran yang paling tepat sesuai konteks keinginan sang anak.",
-        "Read the causative sentence below and choose the interpretation that best matches the daughter’s wish."
+        "Pilih bentuk kausatif izin yang tepat ketika orang tua membiarkan anak memilih sendiri.",
+        "Choose the right permissive causative when parents let a child choose freely."
       ],
-      "stem": "両親[りょうしん]は、留学[りゅうがく]したいと言[い]った娘[むすめ]を日本[にほん]へ行[い]かせました。",
+      "stem": "父[ちち]は私[わたし]の好[す]きなクラブに入[はい]るのを許[ゆる]し、自由[じゆう]に活動[かつどう]＿＿。",
       "options": [
-        [
-          "Orang tua mengizinkan putrinya pergi ke Jepang sesuai keinginannya.",
-          "The parents let their daughter go to Japan as she wished."
-        ],
-        [
-          "Orang tua memaksa putrinya pergi ke Jepang meskipun ia menolak.",
-          "The parents forced their daughter to go to Japan even though she refused."
-        ],
-        [
-          "Putrinya menyuruh orang tuanya pergi ke Jepang.",
-          "The daughter made her parents go to Japan."
-        ],
-        [
-          "Orang tua sendiri pergi ke Jepang tanpa putrinya.",
-          "The parents themselves went to Japan without their daughter."
-        ]
+        "させました",
+        "されました",
+        "させられました",
+        "しました"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Karena sang anak sendiri ingin belajar di luar negeri (留学[りゅうがく]したい), kausatif 行[い]かせました bermakna memberi izin.",
-          "Correct. Because the daughter wanted to study abroad (留学[りゅうがく]したい), causative 行[い]かせました expresses giving permission."
+          "Tepat. 活動[かつどう]させました menyatakan orang tua membiarkan/mengizinkan anak beraktivitas.",
+          "Correct. 活動[かつどう]させました states the father let the speaker participate freely."
         ],
         [
-          "留学[りゅうがく]したいと言[い]った menunjukkan putrinya memang ingin pergi, jadi tafsirnya izin, bukan paksaan.",
-          "留学[りゅうがく]したいと言[い]った shows she wanted to go, so the causative means allowing, not forcing."
+          "されました adalah pasif/hormat.",
+          "されました is passive/respectful."
         ],
         [
-          "Subjek 両親[りょうしん]は adalah pihak yang memberi izin, sedangkan 娘[むすめ]を adalah orang yang pergi ke Jepang.",
-          "The topic 両親[りょうしん]は is the one granting permission, and 娘[むすめ]を is the one going to Japan."
+          "させられました adalah pasif-kausatif (“dipaksa”).",
+          "させられました is causative-passive (“was forced”)."
         ],
         [
-          "Bentuk kausatif 行[い]かせました menyatakan orang tua membiarkan putrinya pergi, bukan mereka sendiri yang pergi.",
-          "Causative 行[い]かせました means the parents let their daughter go, not that they went themselves."
+          "しました berarti ayah sendiri yang beraktivitas.",
+          "しました means the father himself participated."
         ]
       ]
     },
     {
       "id": "U18-MR-Q3",
-      "objectiveId": "G122",
-      "skill": "nuance",
+      "objectiveId": "G123",
+      "skill": "context",
       "prompt": [
-        "Di kelas memasak, instruktur mengarahkan para peserta untuk mencuci sayuran terlebih dahulu. Pilih bentuk kausatif arahan yang tepat.",
-        "In a cooking class, the instructor directs the participants to wash the vegetables first. Choose the right causative form for giving instructions."
+        "Pilih bentuk yang tepat untuk meminta izin melakukan tugas itu sendiri.",
+        "Choose the right form to ask permission to do the task yourself."
       ],
-      "stem": "先生[せんせい]は参加者[さんかしゃ]に、まず野菜[やさい]を＿＿。",
+      "stem": "その仕事[しごと]、ぜひ私[わたし]に＿＿。",
       "options": [
-        "洗[あら]ってくださいました",
-        "洗[あら]わせていただきました",
-        "洗[あら]われました",
-        "洗[あら]わせました"
+        "やらせてください",
+        "やってください",
+        "やられました",
+        "やらせられました"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "洗[あら]ってくださいました berarti guru yang berbaik hati mencuci sayuran untuk pembicara, bukan mengarahkan peserta.",
-          "洗[あら]ってくださいました means the teacher kindly washed the vegetables for the speaker, not instructed participants."
+          "Tepat. やらせてください meminta izin agar pembicara yang mengerjakannya.",
+          "Correct. やらせてください asks permission for the speaker to do it."
         ],
         [
-          "洗[あら]わせていただきました menyatakan penutur sendiri yang mendapat izin untuk mencuci dengan rendah hati.",
-          "洗[あら]わせていただきました humbly states that the speaker themselves received permission to wash."
+          "やってください menyuruh lawan bicara mengerjakannya.",
+          "やってください asks the listener to do it."
         ],
         [
-          "洗[あら]われました adalah bentuk pasif, tidak sesuai ketika subjeknya 先生[せんせい]は yang memberi instruksi.",
-          "洗[あら]われました is passive and does not fit 先生[せんせい]は giving an instruction."
+          "やられました adalah bentuk pasif lampau.",
+          "やられました is past passive."
         ],
         [
-          "Tepat. Dalam konteks tugas kelas, kausatif 洗[あら]わせました (dari 洗[あら]う) menyatakan guru mengarahkan peserta melakukan tindakan itu.",
-          "Correct. In a class task context, causative 洗[あら]わせました (from 洗[あら]う) expresses having the participants do the action."
+          "やらせられました berarti terpaksa disuruh mengerjakan.",
+          "やらせられました means was forced to do it."
         ]
       ]
     },
     {
       "id": "U18-MR-Q4",
-      "objectiveId": "G123",
+      "objectiveId": "G125",
       "skill": "nuance",
       "prompt": [
-        "Di rapat, kamu ingin meminta izin agar kamu sendiri boleh menjelaskan idemu sekali lagi. Pilih ungkapan yang paling tepat.",
-        "In a meeting, you want to ask permission to explain your idea one more time yourself. Choose the best expression."
+        "Pilih ungkapan paling formal untuk mengabarkan bahwa kamu akan menghubungi klien besok.",
+        "Choose the most formal humble phrase to say you will contact a client tomorrow."
       ],
-      "stem": "もう一度[いちど]、私[わたし]に説明[せつめい]＿＿。",
+      "stem": "詳[くわ]しい予定[よてい]は、明日[あした]改[あらた]めてご案内[あんない]＿＿。",
       "options": [
-        "してください",
+        "させていただきます",
+        "していただきます",
         "させてください",
-        "させられました",
-        "させました"
+        "させられました"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "説明[せつめい]してください meminta lawan bicara yang menjelaskan, bukan meminta izin agar pembicara yang menjelaskan.",
-          "説明[せつめい]してください asks the listener to explain, rather than asking permission to explain yourself."
+          "Tepat. ご案内[あんない]させていただきます adalah bentuk formal rendah hati untuk tindakan pembicara.",
+          "Correct. ご案内[あんない]させていただきます is the formal humble phrasing for the speaker’s action."
         ],
         [
-          "Tepat. V使役形[しえきけい]て + ください (説明[せつめい]させてください) meminta lawan bicara mengizinkan penutur melakukan tindakan.",
-          "Correct. Causative て-form + ください (説明[せつめい]させてください) asks the listener to let the speaker act."
+          "していただきます berarti pihak klien yang memandu.",
+          "していただきます implies the client is guiding you."
         ],
         [
-          "させられました adalah pasif-kausatif lampau yang berarti dipaksa menjelaskan, bukan meminta izin.",
-          "させられました is past causative passive meaning was made to explain, not a request for permission."
+          "させてください terlalu langsung untuk email bisnis formal.",
+          "させてください is too direct for a formal business email."
         ],
         [
-          "させました menyatakan kamu menyuruh orang lain menjelaskan, bukan meminta izin.",
-          "させました states that you made someone else explain, not a request for permission."
+          "させられました berarti terpaksa disuruh.",
+          "させられました means was forced to do it."
         ]
       ]
     },
     {
       "id": "U18-MR-Q5",
       "objectiveId": "G126",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Waktu kecil, Yuta setiap hari dipaksa kakaknya membersihkan kamar padahal ia tidak mau. Pilih bentuk pasif-kausatif yang tepat.",
-        "When he was a child, Yuta was made by his older brother to clean the room every day even though he didn’t want to. Choose the right causative-passive form."
+        "Pilih bentuk pasif-kausatif yang tepat untuk menyatakan terpaksa berdiri di kereta.",
+        "Choose the right causative-passive form to say you were forced to stand."
       ],
-      "stem": "子供[こども]のころ、毎日[まいにち]兄[あに]に部屋[へや]を掃除[そうじ]＿＿。",
+      "stem": "席[せき]がなかったので、一時間[いちじかん]も＿＿。",
       "options": [
-        "させました",
-        "させてもらいました",
-        "させられました",
-        "させてくださいました"
+        "立[た]たされました",
+        "立[た]たせました",
+        "立[た]たれました",
+        "立[た]ちました"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "させました berarti pembicara yang menyuruh kakaknya membersihkan kamar, kebalikan dari konteks.",
-          "させました means the speaker made the older brother clean the room, the opposite of the situation."
+          "Tepat. 立[た]たされました (Golongan 1 立[た]つ) menyatakan terpaksa berdiri lama.",
+          "Correct. 立[た]たされました (Group 1 立[た]つ) expresses being made to stand for an hour."
         ],
         [
-          "させてもらいました bernuansa mendapat izin yang diinginkan, tidak cocok untuk perasaan terpaksa.",
-          "させてもらいました conveys welcomed permission, which clashes with feeling forced."
+          "立[た]たせました adalah kausatif aktif (“menyuruh berdiri”).",
+          "立[た]たせました is active causative (“made someone stand”)."
         ],
         [
-          "Tepat. Pasif-kausatif 掃除[そうじ]させられました menempatkan penutur sebagai pihak yang dibuat melakukan sesuatu dengan nuansa terpaksa.",
-          "Correct. Causative passive 掃除[そうじ]させられました expresses being made to do something, often reluctantly."
+          "立[た]たれました adalah pasif biasa, bukan pasif-kausatif.",
+          "立[た]たれました is plain passive, not causative-passive."
         ],
         [
-          "させてくださいました menyampaikan rasa syukur karena kakak berbaik hati memberi izin, bukan paksaan.",
-          "させてくださいました expresses gratitude for the brother kindly granting permission, not being forced."
+          "立[た]ちました sekadar berdiri tanpa nuansa terpaksa.",
+          "立[た]ちました simply means stood without feeling forced."
         ]
       ]
     },
     {
       "id": "U18-MR-Q6",
-      "objectiveId": "G124",
-      "skill": "context",
+      "objectiveId": "G122",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog di kantor berikut, lalu lengkapi jawaban B yang menyatakan bahwa ia sudah mendapat izin pulang lebih awal dari kepala bagian.",
-        "Read the office dialogue and complete B’s reply stating they received permission from the manager to leave early."
+        "Susun empat potongan berikut untuk menyatakan bahwa guru menyuruh siswa menulis kanji lima kali.",
+        "Arrange the four pieces to say the teacher had the students write the kanji five times."
       ],
-      "stem": "A: 今日[きょう]、早[はや]く帰[かえ]ってもいいんですか。\nB: ええ、病院[びょういん]へ行[い]くので、部長[ぶちょう]に早[はや]く＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "先生[せんせい]は",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "帰[かえ]らせてもらいました",
-        "帰[かえ]らせられました",
-        "帰[かえ]らせました",
-        "帰[かえ]らせてください"
+        "書[か]かせました",
+        "五回[ごかい]ずつ",
+        "学生[がくせい]に",
+        "漢字[かんじ]を"
       ],
-      "answer": 0,
+      "correctOrder": [
+        "c",
+        "d",
+        "b",
+        "a"
+      ],
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. 帰[かえ]らせてもらいました menyatakan pembicara telah menerima izin pulang lebih awal dari 部長[ぶちょう].",
-          "Correct. 帰[かえ]らせてもらいました reports that the speaker received permission from 部長[ぶちょう] to go home early."
+          "書[か]かせました menutup verba kausatif di slot terakhir.",
+          "書[か]かせました closes the causative verb in the final slot."
         ],
         [
-          "帰[かえ]らせられました memberi nuansa dipaksa pulang, tidak cocok saat B memang perlu ke rumah sakit.",
-          "帰[かえ]らせられました sounds like being forced to go home, which does not match asking to visit the hospital."
+          "Tepat. Urutannya 先生[せんせい]は学生[がくせい]に漢字[かんじ]を五回[ごかい]ずつ書[か]かせました。",
+          "Correct. The order is 先生[せんせい]は学生[がくせい]に漢字[かんじ]を五回[ごかい]ずつ書[か]かせました。"
         ],
         [
-          "帰[かえ]らせました berarti B yang menyuruh kepala bagian pulang lebih awal.",
-          "帰[かえ]らせました would mean B made the manager go home early."
+          "学生[がくせい]に menandai pihak yang disuruh di slot pertama.",
+          "学生[がくせい]に marks the students in slot 1."
         ],
         [
-          "帰[かえ]らせてください adalah permintaan izin kepada A, bukan laporan bahwa izin sudah diberikan 部長[ぶちょう].",
-          "帰[かえ]らせてください asks A for permission rather than reporting permission already granted by 部長[ぶちょう]."
+          "漢字[かんじ]を adalah objek langsung di slot kedua.",
+          "漢字[かんじ]を is the direct object in slot 2."
         ]
       ]
     },
     {
       "id": "U18-MR-Q7",
-      "objectiveId": "G125",
-      "skill": "context",
+      "objectiveId": "G124",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di awal presentasi resmi di depan klien, kamu ingin berkata dengan rendah hati “Izinkan saya memulai penjelasan hari ini.” Pilih bentuk yang paling tepat.",
-        "At the start of a formal presentation to clients, you want to say humbly, “Allow me to begin today’s explanation.” Choose the best form."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu diizinkan memakai dapur oleh ibu angkat.",
+        "Arrange the four pieces to say your host mother let you use the kitchen."
       ],
-      "stem": "それでは、今日[きょう]の説明[せつめい]を始[はじ]め＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "ホストマザーに",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "させます",
-        "させられます",
-        "させてくださいました",
-        "させていただきます"
+        "もらいました",
+        "台所[だいどころ]を",
+        "使[つか]わせて",
+        "自由[じゆう]に"
       ],
-      "answer": 3,
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
+      "answer": 2,
       "feedback": [
         [
-          "始[はじ]めさせます berarti menyuruh orang lain memulai penjelasan, bukan pembicara sendiri.",
-          "始[はじ]めさせます means making someone else start the explanation, not the speaker."
+          "もらいました menutup penerimaan izin di slot terakhir.",
+          "もらいました closes receiving permission in the final slot."
         ],
         [
-          "始[はじ]めさせられます berarti dipaksa memulai, tidak sopan dan tidak sesuai konteks presentasi.",
-          "始[はじ]めさせられます means being forced to start, which is unsuitable for opening a presentation."
+          "台所[だいどころ]を adalah objek langsung di slot pertama.",
+          "台所[だいどころ]を is the direct object in slot 1."
         ],
         [
-          "させてくださいました berbentuk lampau (seseorang tadi mengizinkan), bukan ungkapan memulai sekarang.",
-          "させてくださいました is past tense (someone kindly let me), not an opening statement right now."
+          "Tepat. Urutannya ホストマザーに台所[だいどころ]を自由[じゆう]に使[つか]わせてもらいました。",
+          "Correct. The order is ホストマザーに台所[だいどころ]を自由[じゆう]に使[つか]わせてもらいました。"
         ],
         [
-          "Tepat. V使役形[しえきけい]て + いただきます menyampaikan tindakan penutur dengan rendah hati seolah menerima izin pendengar.",
-          "Correct. Causative て-form + いただきます humbly frames the speaker’s action as proceeding with the audience’s permission."
+          "自由[じゆう]に menerangkan cara memakai di slot kedua.",
+          "自由[じゆう]に describes freely in slot 2."
         ]
       ]
     },
     {
       "id": "U18-MR-Q8",
-      "objectiveId": "G120",
-      "skill": "correction",
+      "objectiveId": "G126",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Manajer toko menyuruh pegawai baru datang lebih awal ke toko”, tetapi salah membentuk kausatif dari 来[く]る. Pilih perbaikan yang benar.",
-        "A learner wants to say “The store manager had the new clerk come to the shop early,” but misformed the causative of 来[く]る. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu dipaksa menyanyi di depan kelas.",
+        "Arrange the four pieces to say you were made to sing in front of the class."
       ],
-      "stem": "店長[てんちょう]は新[あたら]しい店員[てんいん]を早[はや]く店[みせ]にきさせました。",
+      "stem": "",
+      "starOrder": {
+        "before": "授業[じゅぎょう]で",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "店長[てんちょう]は新[あたら]しい店員[てんいん]を早[はや]く店[みせ]に来[く]るさせました。",
-        "店長[てんちょう]は新[あたら]しい店員[てんいん]を早[はや]く店[みせ]に来[こ]させました。",
-        "店長[てんちょう]は新[あたら]しい店員[てんいん]を早[はや]く店[みせ]に来[こ]られました。",
-        "店長[てんちょう]は新[あたら]しい店員[てんいん]を早[はや]く店[みせ]に来[き]ました。"
+        "歌[うた]わされ",
+        "みんなの前[まえ]で",
+        "先生[せんせい]に",
+        "ました"
       ],
-      "answer": 1,
+      "correctOrder": [
+        "c",
+        "b",
+        "a",
+        "d"
+      ],
+      "answer": 0,
       "feedback": [
         [
-          "Akhiran させる tidak menempel pada bentuk kamus 来[く]る secara utuh. Untuk membentuk kausatifnya, sambungkan こ dengan させる.",
-          "Do not attach させる to the full dictionary form 来[く]る. Combine こ with させる to form the causative."
+          "Tepat. Urutannya 授業[じゅぎょう]で先生[せんせい]にみんなの前[まえ]で歌[うた]わされました。",
+          "Correct. The order is 授業[じゅぎょう]で先生[せんせい]にみんなの前[まえ]で歌[うた]わされました。"
         ],
         [
-          "Tepat. Kata kerja tidak beraturan 来[く]る berubah menjadi 来[こ]させる, lalu menjadi 来[こ]させました.",
-          "Correct. Irregular 来[く]る forms the causative 来[こ]させる, giving 来[こ]させました."
+          "みんなの前[まえ]で menyebut tempat di slot kedua.",
+          "みんなの前[まえ]で gives the place in slot 2."
         ],
         [
-          "来[こ]られました adalah bentuk pasif, bukan kausatif.",
-          "来[こ]られました is passive, not causative."
+          "先生[せんせい]に menandai pelaku penyuruh di slot pertama.",
+          "先生[せんせい]に marks the person who made you sing in slot 1."
         ],
         [
-          "来[き]ました adalah bentuk aktif biasa yang tidak cocok dengan objek 新[あたら]しい店員[てんいん]を.",
-          "来[き]ました is plain active and cannot take 新[あたら]しい店員[てんいん]を as an object."
+          "ました menutup pasif-kausatif lampau di slot terakhir.",
+          "ました closes the past causative-passive in the final slot."
         ]
       ]
     },
     {
       "id": "U18-MR-Q9",
-      "objectiveId": "G126",
-      "skill": "correction",
+      "objectiveId": "G122",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya dipaksa ibu memakan sayur yang tidak saya sukai”, tetapi salah membentuk pasif-kausatif dari 食[た]べる. Pilih kalimat yang benar.",
-        "A learner wants to say “I was made by my mother to eat vegetables I disliked,” but misformed the causative passive of 食[た]べる. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk menyatakan kepala bagian menugaskan penulis membuat bahan ringkas.",
+        "Choose the best option for blank (1) saying the manager had the writer make a simple handout."
       ],
-      "stem": "母[はは]に嫌[きら]いな野菜[やさい]を食[た]べらせられました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "母[はは]に嫌[きら]いな野菜[やさい]を食[た]べられました。",
-        "母[はは]に嫌[きら]いな野菜[やさい]を食[た]べさせました。",
-        "母[はは]に嫌[きら]いな野菜[やさい]を食[た]べさせられました。",
-        "母[はは]に嫌[きら]いな野菜[やさい]を食[た]べかせられました。"
+        "作[つく]らせました",
+        "作[つく]られました",
+        "作[つく]らせられました",
+        "作[つく]りました"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "食[た]べられました adalah pasif biasa yang berarti sayur pembicara dimakan oleh ibu.",
-          "食[た]べられました is plain passive, meaning the mother ate the speaker’s vegetables."
+          "Tepat. 部長[ぶちょう]は私[わたし]に資料[しりょう]を作[つく]らせました adalah kausatif penugasan.",
+          "Correct. 部長[ぶちょう]は私[わたし]に資料[しりょう]を作[つく]らせました is the causative assignment."
         ],
         [
-          "食[た]べさせました adalah kausatif aktif yang berarti pembicara memaksa ibu makan sayur.",
-          "食[た]べさせました is active causative, meaning the speaker made the mother eat the vegetables."
+          "作[つく]られました berarti kepala bagian mengalami pembuatan, salah subjek.",
+          "作[つく]られました reverses the subject role."
         ],
         [
-          "Tepat. Verba ichidan 食[た]べる menjadi kausatif 食[た]べさせる, lalu pasif-kausatif 食[た]べさせられる (食[た]べさせられました).",
-          "Correct. Ichidan 食[た]べる becomes causative 食[た]べさせる and then causative passive 食[た]べさせられる (食[た]べさせられました)."
+          "作[つく]らせられました berarti kepala bagian yang dipaksa membuat.",
+          "作[つく]らせられました means the manager was forced to make it."
         ],
         [
-          "食[た]べかせられました salah memakai akhiran godan かせ pada verba ichidan 食[た]べる.",
-          "食[た]べかせられました wrongly uses a godan-style かせ ending on the ichidan verb 食[た]べる."
+          "作[つく]りました tidak cocok dengan 私[わたし]に.",
+          "作[つく]りました clashes with 私[わたし]に."
         ]
       ]
     },
     {
       "id": "U18-MR-Q10",
-      "objectiveId": "G125",
-      "skill": "exam",
+      "objectiveId": "G124",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca pemberitahuan singkat dari pengelola toko berikut, lalu pilih pernyataan yang paling tepat.",
-        "Read the short notice from a shop manager below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk menyatakan para karyawan mengizinkan penulis mengamati rapat.",
+        "Choose the best option for blank (2) saying the staff kindly let the writer observe the meeting."
       ],
-      "stem": "来週[らいしゅう]の展示会[てんじかい]についてご連絡[れんらく]します。準備[じゅんび]のため、木曜日[もくようび]は午後[ごご]三時[さんじ]で店[みせ]を閉[し]めさせていただきます。なお、当日[とうじつ]はアルバイトにも受付[うけつけ]を手伝[てつだ]わせる予定[よてい]です。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Toko akan ditutup pukul tiga sore hari Kamis untuk persiapan, dan pekerja paruh waktu akan ditugaskan membantu di resepsionis pada hari acara.",
-          "The shop will close at three in the afternoon on Thursday for preparations, and part-time staff will be assigned to help at reception on the day of the event."
-        ],
-        [
-          "Pekerja paruh waktu terpaksa menutup toko pukul tiga sore karena pameran dibatalkan.",
-          "The part-time staff were forced to close the shop at three because the exhibition was canceled."
-        ],
-        [
-          "Pengunjung diminta membantu menjaga meja resepsionis mulai Kamis pukul tiga sore.",
-          "Visitors are asked to help staff the reception desk starting Thursday at three."
-        ],
-        [
-          "Toko tetap buka seperti biasa pada hari Kamis, tetapi tutup pada hari pameran.",
-          "The shop will stay open as usual on Thursday but close on the day of the exhibition."
-        ]
+        "させてくれた",
+        "させられた",
+        "してくれた",
+        "させたかった"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. 閉[し]めさせていただきます menyampaikan penutupan toko secara rendah hati, sedangkan 手伝[てつだ]わせる予定[よてい] menyatakan rencana penugasan pekerja paruh waktu.",
-          "Correct. 閉[し]めさせていただきます humbly announces closing the shop, and 手伝[てつだ]わせる予定[よてい] states the plan to assign part-time staff to help."
+          "Tepat. 社員[しゃいん]のみなさんが見学[けんがく]させてくれたので berarti para karyawan bermurah hati mengizinkan penulis mengamati.",
+          "Correct. 社員[しゃいん]のみなさんが見学[けんがく]させてくれたので means the staff kindly let the writer observe."
         ],
         [
-          "Pameran tidak dibatalkan; penutupan hari Kamis dilakukan untuk persiapan (準備[じゅんび]のため).",
-          "The exhibition is not canceled; Thursday’s early closing is for preparations (準備[じゅんび]のため)."
+          "させられた berarti para karyawan yang dipaksa mengamati.",
+          "させられた means the staff were forced to observe."
         ],
         [
-          "Yang ditugaskan membantu di resepsionis adalah pekerja paruh waktu (アルバイト), bukan pengunjung.",
-          "It is part-time staff (アルバイト) who will help at reception, not visitors."
+          "してくれた berarti para karyawan yang mengamati demi penulis.",
+          "してくれた means the staff observed on the writer’s behalf."
         ],
         [
-          "Teks justru menyatakan toko ditutup pukul tiga sore pada hari Kamis.",
-          "The notice explicitly says the shop will close at 3 p.m. on Thursday."
+          "させたかった hanya keinginan, bukan izin yang benar terjadi.",
+          "させたかった only states desire, not actual permission."
         ]
       ]
+    },
+    {
+      "id": "U18-MR-Q11",
+      "objectiveId": "G125",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk permintaan izin sopan mengajukan pertanyaan.",
+        "Choose the best option for blank (3) politely asking permission to ask a question."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "させていただけますか",
+        "していただけますか",
+        "させられましたか",
+        "させますか"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 質問[しつもん]をさせていただけますか adalah cara sopan formal meminta izin bertanya.",
+          "Correct. 質問[しつもん]をさせていただけますか formally asks permission to ask a question."
+        ],
+        [
+          "していただけますか meminta lawan bicara yang bertanya.",
+          "していただけますか asks the listener to ask a question."
+        ],
+        [
+          "させられましたか menanyakan apakah kamu dipaksa bertanya.",
+          "させられましたか asks whether you were forced to ask."
+        ],
+        [
+          "させますか terdengar kasar karena menyuruh/mengizinkan lawan bicara.",
+          "させますか sounds unnatural as a permission request."
+        ]
+      ]
+    },
+    {
+      "id": "U18-MR-Q12",
+      "objectiveId": "G126",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk menyatakan disuruh menulis laporan panjang oleh senior.",
+        "Choose the best option for blank (4) saying the writer was made to write a long report by a senior."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "されました",
+        "せました",
+        "れました",
+        "せてもらいました"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 書[か]かされました adalah pasif-kausatif yang menyatu dengan kontras が、いい経験[けいけん]でした.",
+          "Correct. 書[か]かされました is causative-passive matching the contrast が、いい経験[けいけん]でした."
+        ],
+        [
+          "書[か]かせました berarti penulis yang menyuruh senior.",
+          "書[か]かせました means the writer made the senior write it."
+        ],
+        [
+          "書[か]かれました adalah pasif biasa dan tidak cocok dengan struktur ini.",
+          "書[か]かれました is plain passive and clashes with this structure."
+        ],
+        [
+          "書[か]かせてもらいました bernuansa senang diberi izin, kurang cocok dengan kontras が.",
+          "書[か]かせてもらいました expresses glad permission, clashing with が."
+        ]
+      ]
+    },
+    {
+      "id": "U18-MR-Q13",
+      "objectiveId": "G123",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi permintaan izin berikut: karena dingin, tolong izinkan saya menutup jendela.",
+        "Complete this permission request: since it is cold, please let me close the window."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 2 閉[し]める → 閉[し]めさせてください.",
+        "Group 2 閉[し]める → 閉[し]めさせてください."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "少[すこ]し寒[さむ]いので、窓[まど]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "izinkan saya menutup (閉[し]める + させてください)",
+            "please let me close (閉[し]める + させてください)"
+          ]
+        ],
+        "accepted": [
+          [
+            "閉[し]めさせてください"
+          ],
+          [
+            "しめさせてください"
+          ]
+        ],
+        "sample": "少[すこ]し寒[さむ]いので、窓[まど]を閉[し]めさせてください。",
+        "traps": [
+          {
+            "patterns": [
+              "閉[し]めてください",
+              "しめてください"
+            ],
+            "feedback": [
+              "閉[し]めてください menyuruh lawan bicara menutup; minta izin menutup sendiri memakai 閉[し]めさせてください.",
+              "閉[し]めてください asks the listener to close it; asking to do it yourself uses 閉[し]めさせてください."
+            ]
+          },
+          {
+            "patterns": [
+              "閉[し]めせてください",
+              "しめせてください"
+            ],
+            "feedback": [
+              "Golongan 2 閉[し]める memakai させて: 閉[し]めさせてください.",
+              "Group 2 閉[し]める takes させて: 閉[し]めさせてください."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U18-MR-Q14",
+      "objectiveId": "G125",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Klien bertanya apakah kamu sudah siap memulai presentasi. Jawab dengan rendah hati formal bahwa kamu akan memulainya sekarang (始[はじ]める).",
+        "A client asks if you are ready to start the presentation. Formally reply that you will begin now (始[はじ]める)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 2 始[はじ]める → 始[はじ]めさせていただきます.",
+        "Group 2 始[はじ]める → 始[はじ]めさせていただきます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "そろそろ発表[はっぴょう]の準備[じゅんび]はよろしいでしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、ただいまから",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "izinkan saya memulai (始[はじ]める + させていただく) · sopan",
+            "allow me to start (始[はじ]める + させていただく) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "始[はじ]めさせていただきます"
+          ],
+          [
+            "はじめさせていただきます"
+          ]
+        ],
+        "sample": "はい、ただいまから始[はじ]めさせていただきます。",
+        "traps": [
+          {
+            "patterns": [
+              "始[はじ]めていただきます",
+              "はじめていただきます"
+            ],
+            "feedback": [
+              "始[はじ]めていただきます meminta klien yang memulai; kamu yang memulai jadi pakai 始[はじ]めさせていただきます.",
+              "始[はじ]めていただきます asks the client to start; when you start, use 始[はじ]めさせていただきます."
+            ]
+          },
+          {
+            "patterns": [
+              "始[はじ]めせていただきます",
+              "はじめせていただきます"
+            ],
+            "feedback": [
+              "Golongan 2 始[はじ]める memakai させて: 始[はじ]めさせていただきます.",
+              "Group 2 始[はじ]める takes させて: 始[はじ]めさせていただきます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U18-MR-Q15",
+      "objectiveId": "G120",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat kausatif berikut: ibu menyuruh anak-anak menggosok gigi sebelum tidur.",
+        "Complete this causative sentence: Mom had the children brush their teeth before bed."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 磨[みが]く → 磨[みが]かせました.",
+        "Group 1 磨[みが]く → 磨[みが]かせました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "寝[ね]る前[まえ]に、母[はは]は子[こ]どもに歯[は]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menyuruh menggosok (磨[みが]く · kausatif lampau) · sopan",
+            "made them brush (磨[みが]く · past causative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "磨[みが]かせました"
+          ],
+          [
+            "みがかせました"
+          ]
+        ],
+        "sample": "寝[ね]る前[まえ]に、母[はは]は子[こ]どもに歯[は]を磨[みが]かせました。",
+        "traps": [
+          {
+            "patterns": [
+              "磨[みが]きさせました",
+              "みがきさせました"
+            ],
+            "feedback": [
+              "Golongan 1 磨[みが]く berubah く → かせる: 磨[みが]かせました.",
+              "Group 1 磨[みが]く shifts く → かせる: 磨[みが]かせました."
+            ]
+          },
+          {
+            "patterns": [
+              "磨[みが]かれました",
+              "みがかれました"
+            ],
+            "feedback": [
+              "磨[みが]かれました adalah pasif; ibu yang menyuruh anak memakai 磨[みが]かせました.",
+              "磨[みが]かれました is passive; Mom having the child brush uses 磨[みが]かせました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

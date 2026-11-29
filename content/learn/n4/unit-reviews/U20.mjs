@@ -1,43 +1,70 @@
+const passage = {
+  "id": "N4-U20-P1",
+  "title": [
+    "Pemberitahuan seminar akhir pekan",
+    "Weekend seminar announcement"
+  ],
+  "segments": [
+    "市民[しみん]センターのお知[し]らせ",
+    {
+      "blank": 1
+    },
+    "、今週[こんしゅう]の日曜日[にちようび]に防災[ぼうさい]",
+    {
+      "blank": 2
+    },
+    "の講演会[こうえんかい]が開[ひら]かれるそうです。参加[さんか]を希望[きぼう]する",
+    {
+      "blank": 3
+    },
+    "、前日[ぜんじつ]までに申込書[もうしこみしょ]を提出[ていしゅつ]してください。定員[ていいん]は百名[ひゃくめい]なので、まだ席[せき]が空[あ]いている",
+    {
+      "blank": 4
+    },
+    "。詳[くわ]しい案内[あんない]が必要[ひつよう]な方[かた]は、受付[うけつけ]までお声[こえ]をかけください。"
+  ]
+};
+
 export default {
   "id": "U20-MR",
   "unitId": "U20",
   "title": [
     "Mini-review Unit 20 · Pengumuman dan bahasa Jepang praktis",
-    "Unit 20 Mini-review · Notices and practical Japanese"
+    "Unit 20 Mini-review · Announcements and practical Japanese"
   ],
   "questions": [
     {
       "id": "U20-MR-Q1",
       "objectiveId": "G134",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Kereta berangkat tepat waktu dan biasanya tiba dalam dua puluh menit, jadi menurut perhitunganmu kereta seharusnya sudah tiba sekarang. Pilih ungkapan yang paling tepat.",
-        "The train left on time and normally arrives in twenty minutes, so by your reasoning it should have arrived by now. Choose the best expression."
+        "Pilih penghubung yang tepat sebelum はずです untuk nomina 休[やす]み.",
+        "Choose the right connector before はずです for the noun 休[やす]み."
       ],
-      "stem": "電車[でんしゃ]は時間[じかん]どおりに出[で]たから、もう着[つ]いている＿＿。",
+      "stem": "今日[きょう]は祝日[しゅくじつ]だから、市役所[しやくしょ]は＿＿はずです。",
       "options": [
-        "はずです",
-        "はずがありません",
-        "場合[ばあい]は",
-        "についてです"
+        "休[やす]みの",
+        "休[やす]みな",
+        "休[やす]み",
+        "休[やす]みだ"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. 〜はずです menyatakan perkiraan yang beralasan kuat berdasarkan jadwal atau fakta yang diketahui.",
-          "Correct. 〜はずです expresses a well-grounded expectation based on a known schedule or facts."
+          "Tepat. Nomina memakai の sebelum はずです: 休[やす]みのはずです.",
+          "Correct. Nouns take の before はずです: 休[やす]みのはずです."
         ],
         [
-          "はずがありません justru menolak kemungkinan (tidak mungkin sudah tiba), berlawanan dengan alasan di awal kalimat.",
-          "はずがありません rejects the possibility (cannot possibly have arrived), contradicting the first clause."
+          "休[やす]み adalah nomina, bukan kata sifat な.",
+          "休[やす]み is a noun, not a な-adjective."
         ],
         [
-          "場合[ばあい]は menandai kondisi untuk aturan di klausa berikutnya, bukan penutup kalimat perkiraan.",
-          "場合[ばあい]は sets up a conditional case for a following clause rather than ending an expectation."
+          "Jangan hilangkan の antara nomina dan はずです.",
+          "Do not omit の between a noun and はずです."
         ],
         [
-          "について menandai topik pembahasan di belakang nomina, tidak bisa mengikuti verba 着[つ]いている.",
-          "について marks a discussion topic after a noun and cannot follow the verb 着[つ]いている."
+          "だ tidak dipakai sebelum はずです.",
+          "だ is not used before はずです."
         ]
       ]
     },
@@ -46,327 +73,630 @@ export default {
       "objectiveId": "G135",
       "skill": "nuance",
       "prompt": [
-        "Ken tidak kuat makan pedas, jadi berdasarkan hal yang kamu ketahui, tidak mungkin ia memesan kari ekstra pedas. Pilih ungkapan yang paling tepat.",
-        "Ken cannot handle spicy food, so based on what you know, there is no way he would order extra-spicy curry. Choose the best expression."
+        "Pilih akhir kalimat yang paling tepat untuk menolak kemungkinan secara tegas berdasarkan fakta.",
+        "Choose the best ending to firmly reject a possibility based on facts."
       ],
-      "stem": "ケンさんは辛[から]い物[もの]が苦手[にがて]だから、激辛[げきから]カレーを頼[たの]む＿＿。",
+      "stem": "彼[かれ]は昨日[きのう]ずっと大阪[おおさか]にいたので、東京[とうきょう]の店[みせ]にいた＿＿。",
       "options": [
-        "はずです",
-        "はずでした",
         "はずがありません",
-        "つもりです"
+        "はずです",
+        "場合[ばあい]は",
+        "によると"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "はずです berarti seharusnya ia memesan, bertentangan dengan fakta bahwa ia tidak tahan pedas.",
-          "はずです means he should order it, contradicting the fact that he dislikes spicy food."
+          "Tepat. はずがありません menolak kemungkinan bahwa dia ada di Tokyo kemarin.",
+          "Correct. はずがありません firmly rejects the possibility that he was in Tokyo yesterday."
         ],
         [
-          "はずでした berarti tadinya diperkirakan akan memesan, bukan menolak kemungkinan sekarang.",
-          "はずでした means he was supposed to order it, rather than ruling out the possibility."
+          "はずです berarti “seharusnya ada di sana”, bertentangan dengan fakta Osaka.",
+          "はずです means “should have been there,” contradicting the Osaka fact."
         ],
         [
-          "Tepat. 〜はずがありません menolak suatu kemungkinan secara tegas karena ada alasan kuat yang diketahui penutur.",
-          "Correct. 〜はずがありません strongly rejects a possibility on solid grounds known to the speaker."
+          "場合[ばあい]は menetapkan syarat kasus, tidak menutup kalimat.",
+          "場合[ばあい]は sets a condition and does not close the sentence."
         ],
         [
-          "つもりです menyatakan niat, biasanya untuk diri sendiri dan bertentangan dengan alasan 苦手[にがて]だから.",
-          "つもりです states an intention and contradicts the reason 苦手[にがて]だから."
+          "によると mengutip sumber berita, tidak menutup kalimat.",
+          "によると cites a source and does not close the sentence."
         ]
       ]
     },
     {
       "id": "U20-MR-Q3",
       "objectiveId": "G136",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Pengumuman sekolah menetapkan prosedur khusus apabila turun hujan lebat pada hari acara. Pilih ungkapan yang tepat untuk menandai kategori kasus tersebut.",
-        "A school notice sets out the procedure in the event of heavy rain on the day of the event. Choose the right expression to mark that conditional case."
+        "Pilih penghubung yang tepat sebelum 場合[ばあい]は untuk kata sifat な 必要[ひつよう].",
+        "Choose the right connector before 場合[ばあい]は for な-adjective 必要[ひつよう]."
       ],
-      "stem": "当日[とうじつ]、大雨[おおあめ]が降[ふ]った＿＿、体育館[たいいくかん]で行[おこな]います。",
+      "stem": "領収書[りょうしゅうしょ]が＿＿場合[ばあい]は、受付[うけつけ]でお申[もう]し出[で]ください。",
       "options": [
-        "について",
-        "場合[ばあい]は",
-        "によると",
-        "はずは"
+        "必要[ひつよう]な",
+        "必要[ひつよう]の",
+        "必要[ひつよう]だ",
+        "必要[ひつよう]"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "について dipakai setelah nomina untuk menandai topik pembicaraan, bukan situasi bersyarat.",
-          "について follows a noun to mark a topic, not a conditional situation."
+          "Tepat. Kata sifat な memakai な sebelum 場合[ばあい]は: 必要[ひつよう]な場合[ばあい]は.",
+          "Correct. な-adjectives take な before 場合[ばあい]は: 必要[ひつよう]な場合[ばあい]は."
         ],
         [
-          "Tepat. 〜場合[ばあい]は menandai situasi tertentu pada pengumuman lalu menetapkan prosedur yang berlaku jika itu terjadi.",
-          "Correct. 〜場合[ばあい]は marks a specific case in a notice and states the procedure that applies if it occurs."
+          "の dipakai untuk nomina, sedangkan 必要[ひつよう] adalah kata sifat な.",
+          "の is for nouns, whereas 必要[ひつよう] is a な-adjective."
         ],
         [
-          "によると dipakai setelah nomina sumber informasi, bukan setelah klausa kejadian.",
-          "によると follows a noun naming an information source, not an event clause."
+          "だ tidak dipakai sebelum 場合[ばあい]は.",
+          "だ is not used before 場合[ばあい]は."
         ],
         [
-          "はずは tidak dipakai sebagai penghubung kondisi untuk aturan pengumuman.",
-          "はずは is not used as a conditional connector for rules in a notice."
+          "Kata sifat な memerlukan な sebelum nomina 場合[ばあい].",
+          "な-adjectives require な before the noun 場合[ばあい]."
         ]
       ]
     },
     {
       "id": "U20-MR-Q4",
-      "objectiveId": "G137",
-      "skill": "nuance",
+      "objectiveId": "G139",
+      "skill": "form",
       "prompt": [
-        "Kamu sedang membaca buku tentang sejarah teh Jepang. Pilih bentuk yang tepat untuk menandai topik yang menerangkan nomina 本[ほん].",
-        "You are reading a book about the history of Japanese tea. Choose the right form to mark the topic modifying the noun 本[ほん]."
+        "Pilih bentuk verba yang tepat sebelum いただけませんか untuk permintaan sopan.",
+        "Choose the right verb form before いただけませんか for a polite request."
       ],
-      "stem": "日本[にほん]のお茶[ちゃ]の歴史[れきし]＿＿本[ほん]を読[よ]んでいます。",
+      "stem": "すみません、こちらの書類[しょるい]を＿＿いただけませんか。",
       "options": [
-        "によると",
-        "場合[ばあい]の",
-        "はずの",
-        "についての"
+        "確認[かくにん]して",
+        "確認[かくにん]し",
+        "確認[かくにん]する",
+        "確認[かくにん]します"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "によると menyebut sumber informasi dan tidak dihubungkan langsung di depan nomina 本[ほん].",
-          "によると identifies an information source and cannot modify the noun 本[ほん] directly."
+          "Tepat. Selalu gunakan bentuk て sebelum いただけませんか: 確認[かくにん]していただけませんか.",
+          "Correct. Always use the て-form before いただけませんか: 確認[かくにん]していただけませんか."
         ],
         [
-          "場合[ばあい]の menyatakan kasus atau kondisi, bukan topik isi buku.",
-          "場合[ばあい]の refers to a case or condition rather than the subject matter of a book."
+          "Akar ます dipakai pada ご確認[かくにん]ください, bukan sebelum いただけませんか.",
+          "The ます-stem is for ご確認[かくにん]ください, not before いただけませんか."
         ],
         [
-          "はずの menyatakan perkiraan beralasan, bukan topik pembahasan.",
-          "はずの expresses a grounded expectation rather than a topic."
+          "Bentuk kamus tidak dapat langsung diikuti いただけませんか.",
+          "The dictionary form cannot attach directly to いただけませんか."
         ],
         [
-          "Tepat. N + についての + N dipakai untuk menerangkan nomina (本[ほん]) dengan topik yang dibahas di dalamnya.",
-          "Correct. N + についての + N modifies a noun (本[ほん]) with the topic it covers."
+          "Bentuk ます tidak dipakai sebelum いただけませんか.",
+          "The ます-form cannot precede いただけませんか."
         ]
       ]
     },
     {
       "id": "U20-MR-Q5",
-      "objectiveId": "G138",
-      "skill": "nuance",
+      "objectiveId": "G140",
+      "skill": "context",
       "prompt": [
-        "Kamu ingin menyampaikan bahwa menurut prakiraan cuaca pagi ini, angin akan menjadi kencang pada sore hari. Pilih penanda sumber informasi yang tepat.",
-        "You want to report that according to this morning’s weather forecast, the wind will get strong in the afternoon. Choose the right source marker."
+        "Pilih bentuk permintaan hormat yang lengkap dan tepat kepada petugas.",
+        "Choose the complete, accurate respectful request to a clerk."
       ],
-      "stem": "今朝[けさ]の天気予報[てんきよほう]＿＿、午後[ごご]は風[かぜ]が強[つよ]くなるそうです。",
+      "stem": "すみません、駅[えき]までの行[い]き方[かた]を＿＿。",
       "options": [
-        "によると",
-        "について",
-        "の場合[ばあい]は",
-        "のはずで"
+        "教[おし]えてくださいませんか",
+        "教[おし]えてくださいません",
+        "教[おし]えくださいませんか",
+        "教[おし]えてあげませんか"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. N sumber + によると menempatkan sumber informasi di awal laporan sebelum isi berita (〜そうです).",
-          "Correct. Source noun + によると introduces the source of information at the start before the reported content (〜そうです)."
+          "Tepat. Bentuk て + くださいませんか (dengan か) adalah permintaan hormat yang benar.",
+          "Correct. て-form + くださいませんか (with か) is the proper respectful request."
         ],
         [
-          "について menandai topik yang dibicarakan, bukan sumber tempat informasi diperoleh.",
-          "について marks a topic of discussion rather than the source of information."
+          "Tanpa か, kalimat berubah menjadi pernyataan negatif bukan permintaan.",
+          "Without か, it becomes a negative statement instead of a request."
         ],
         [
-          "の場合[ばあい]は berarti dalam kasus prakiraan cuaca, tidak sesuai untuk mengutip sumber berita.",
-          "の場合[ばあい]は means in the case of the forecast, which does not cite it as a source."
+          "Sebelum くださいませんか wajib bentuk て 教[おし]えて.",
+          "Before くださいませんか you must use て-form 教[おし]えて."
         ],
         [
-          "のはずで bukan pola untuk menyebut sumber laporan.",
-          "のはずで is not a pattern for citing an information source."
+          "あげませんか berarti menawarkan bantuan, salah arah.",
+          "あげませんか offers help instead of requesting it."
         ]
       ]
     },
     {
       "id": "U20-MR-Q6",
-      "objectiveId": "G139",
-      "skill": "context",
+      "objectiveId": "G135",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog singkat berikut, lalu lengkapi permintaan bantuan yang sopan dari A dengan posisi pembicara sebagai penerima bantuan.",
-        "Read the short dialogue and complete A’s polite request for help framed from the speaker’s side as receiver."
+        "Susun empat potongan berikut untuk menolak kemungkinan bahwa surat penting itu dibuang.",
+        "Arrange the four pieces to reject the possibility that the important letter was thrown away."
       ],
-      "stem": "A: すみません、少[すこ]しよろしいでしょうか。この地図[ちず]の見方[みかた]を教[おし]え＿＿。\nB: ええ、いいですよ。",
+      "stem": "",
+      "starOrder": {
+        "before": "大切[たいせつ]な手紙[てがみ]だから、",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "てあげませんか",
-        "ていけませんか",
-        "ていただけませんか",
-        "てありませんか"
+        "捨[す]てた",
+        "母[はは]が",
+        "はずが",
+        "ありません"
+      ],
+      "correctOrder": [
+        "b",
+        "a",
+        "c",
+        "d"
       ],
       "answer": 2,
       "feedback": [
         [
-          "てあげませんか berarti menawarkan bantuan kepada orang lain, bukan meminta bantuan.",
-          "てあげませんか offers to do something for someone else rather than asking for help."
+          "捨[す]てた adalah bentuk biasa lampau di slot kedua.",
+          "捨[す]てた is the plain past verb in slot 2."
         ],
         [
-          "ていけませんか bukan ungkapan permintaan sopan.",
-          "ていけませんか is not a polite request expression."
+          "母[はは]が adalah subjek di slot pertama.",
+          "母[はは]が is the subject in slot 1."
         ],
         [
-          "Tepat. Vて + いただけませんか meminta bantuan lawan bicara dengan sopan dari sudut pandang penutur sebagai penerima.",
-          "Correct. て-form + いただけませんか politely asks for help while positioning the speaker as the receiver."
+          "Tepat. Urutannya 大切[たいせつ]な手紙[てがみ]だから、母[はは]が捨[す]てたはずがありません。",
+          "Correct. The order is 大切[たいせつ]な手紙[てがみ]だから、母[はは]が捨[す]てたはずがありません。"
         ],
         [
-          "てありませんか menanyakan keadaan hasil persiapan, bukan meminta seseorang mengajarkan sesuatu.",
-          "てありませんか asks about a prepared state rather than requesting someone to teach you."
+          "ありません menutup penolakan tegas di slot terakhir.",
+          "ありません closes the strong denial in the final slot."
         ]
       ]
     },
     {
       "id": "U20-MR-Q7",
-      "objectiveId": "G140",
-      "skill": "context",
+      "objectiveId": "G137",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di toko buku, kamu meminta staf dengan sopan untuk membungkus buku sebagai hadiah menggunakan pola てくださいませんか. Pilih bentuk yang tepat.",
-        "At a bookstore, you politely ask a clerk to wrap a book as a gift using the てくださいませんか pattern. Choose the right form."
+        "Susun empat potongan berikut untuk menyatakan kamu ingin berdiskusi tentang rencana perjalanan.",
+        "Arrange the four pieces to say you want to discuss the trip schedule."
       ],
-      "stem": "A: これはプレゼントなので、紙[かみ]で包[つつ]ん＿＿。\nB: かしこまりました。",
+      "stem": "",
+      "starOrder": {
+        "before": "みんなで",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "でくださいました",
-        "でくださいませんか",
-        "でくださいます",
-        "でくださいません"
+        "について",
+        "話[はな]し合[あ]いましょう",
+        "旅行[りょこう]の",
+        "予定[よてい]"
       ],
-      "answer": 1,
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
+      "answer": 0,
       "feedback": [
         [
-          "でくださいました adalah bentuk lampau yang menyatakan staf sudah membungkusnya, bukan permintaan.",
-          "でくださいました is past tense stating the clerk already wrapped it, not a request."
+          "Tepat. Urutannya みんなで旅行[りょこう]の予定[よてい]について話[はな]し合[あ]いましょう。",
+          "Correct. The order is みんなで旅行[りょこう]の予定[よてい]について話[はな]し合[あ]いましょう。"
         ],
         [
-          "Tepat. Vて + くださいませんか (包[つつ]んでくださいませんか) memakai tanya negatif くださる untuk meminta tindakan lawan bicara secara sopan.",
-          "Correct. て-form + くださいませんか (包[つつ]んでくださいませんか) uses the negative question of くださる to make a respectful request."
+          "話[はな]し合[あ]いましょう menutup ajakan diskusi di slot terakhir.",
+          "話[はな]し合[あ]いましょう closes the discussion in the final slot."
         ],
         [
-          "でくださいます adalah kalimat berita, bukan bentuk permintaan.",
-          "でくださいます is a statement rather than a polite request."
+          "旅行[りょこう]の menerangkan jadwal di slot pertama.",
+          "旅行[りょこう]の modifies schedule in slot 1."
         ],
         [
-          "Tanpa partikel tanya か, でくださいません justru berarti lawan bicara tidak mau membungkusnya.",
-          "Without the question particle か, でくださいません states that the listener will not wrap it."
+          "予定[よてい] menyebut topik rencana di slot kedua.",
+          "予定[よてい] names the schedule in slot 2."
         ]
       ]
     },
     {
       "id": "U20-MR-Q8",
-      "objectiveId": "G134",
-      "skill": "correction",
+      "objectiveId": "G138",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Besok seharusnya hari libur nasional”, tetapi salah menyambungkan nomina sebelum はずです. Pilih perbaikan yang tepat.",
-        "A learner wants to say “Tomorrow should be a national holiday,” but connected the noun incorrectly before はずです. Choose the correct sentence."
+        "Susun empat potongan berikut untuk mengutip koran bahwa jembatan baru akan selesai tahun depan.",
+        "Arrange the four pieces to cite the newspaper saying a new bridge will be completed next year."
       ],
-      "stem": "明日[あした]は祝日[しゅくじつ]だはずです。",
+      "stem": "",
+      "starOrder": {
+        "before": "今朝[けさ]の",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "明日[あした]は祝日[しゅくじつ]なはずです。",
-        "明日[あした]は祝日[しゅくじつ]はずです。",
-        "明日[あした]は祝日[しゅくじつ]にはずです。",
-        "明日[あした]は祝日[しゅくじつ]のはずです。"
+        "新[あたら]しい橋[はし]が",
+        "によると、",
+        "できるそうです",
+        "新聞[しんぶん]"
       ],
-      "answer": 3,
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
+      "answer": 0,
       "feedback": [
         [
-          "な dipakai untuk adjektiva な di depan はず, sedangkan 祝日[しゅくじつ] adalah nomina sehingga memerlukan の.",
-          "な is for な-adjectives before はず, whereas 祝日[しゅくじつ] is a noun and requires の."
+          "Tepat. Urutannya 今朝[けさ]の新聞[しんぶん]によると、新[あたら]しい橋[はし]ができるそうです。",
+          "Correct. The order is 今朝[けさ]の新聞[しんぶん]によると、新[あたら]しい橋[はし]ができるそうです。"
         ],
         [
-          "Nomina tidak dapat langsung ditempelkan ke はず tanpa partikel penghubung の.",
-          "A noun cannot attach directly to はず without the linking particle の."
+          "によると、 menandai sumber berita di slot kedua.",
+          "によると、 marks the news source in slot 2."
         ],
         [
-          "Partikel に tidak dipakai untuk menyambungkan nomina dengan はず.",
-          "The particle に is not used to link a noun to はず."
+          "できるそうです menutup laporan kabar di slot terakhir.",
+          "できるそうです closes the hearsay report in the final slot."
         ],
         [
-          "Tepat. Nomina sebelum はずだ disambungkan dengan の sehingga menjadi 祝日[しゅくじつ]のはずです.",
-          "Correct. A noun connects to はずだ with の, giving 祝日[しゅくじつ]のはずです."
+          "新聞[しんぶん] menyebut sumber koran di slot pertama.",
+          "新聞[しんぶん] names the newspaper in slot 1."
         ]
       ]
     },
     {
       "id": "U20-MR-Q9",
-      "objectiveId": "G139",
-      "skill": "correction",
+      "objectiveId": "G138",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin meminta lawan bicara berbicara sedikit lebih pelan dengan sopan, tetapi memakai bentuk kamus sebelum いただけませんか. Pilih perbaikan yang benar.",
-        "A learner wants to politely ask someone to speak a little more slowly, but used the dictionary form before いただけませんか. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk mengutip pengumuman pusat warga sebagai sumber informasi.",
+        "Choose the best option for blank (1) citing the civic center’s notice as the source."
       ],
-      "stem": "もう少[すこ]しゆっくり話[はな]すいただけませんか。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "もう少[すこ]しゆっくり話[はな]していただけませんか。",
-        "もう少[すこ]しゆっくり話[はな]しいただけませんか。",
-        "もう少[すこ]しゆっくり話[はな]したいただけませんか。",
-        "もう少[すこ]しゆっくり話[はな]さないいただけませんか。"
+        "によると",
+        "について",
+        "によって",
+        "の場合[ばあい]は"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Sebelum いただけませんか, verba harus diubah ke bentuk て (話[はな]して).",
-          "Correct. Before いただけませんか, the verb must be in the て-form (話[はな]して)."
+          "Tepat. お知[し]らせによると berpasangan dengan 開[ひら]かれるそうです di akhir kalimat.",
+          "Correct. お知[し]らせによると pairs with 開[ひら]かれるそうです at the end."
         ],
         [
-          "Pangkal bentuk ます (話[はな]し) tidak bisa langsung diikuti いただけませんか.",
-          "The ます-stem (話[はな]し) cannot connect directly to いただけませんか."
+          "について berarti “tentang”, tidak mengutip sumber.",
+          "について means “about,” not citing a source."
         ],
         [
-          "Bentuk lampau た (話[はな]した) tidak dipakai di depan いただけませんか.",
-          "The past た-form (話[はな]した) cannot appear before いただけませんか."
+          "によって berarti “oleh/tergantung”, tidak cocok dengan そうです.",
+          "によって means “by/depending on,” not pairing with そうです."
         ],
         [
-          "Bentuk ない saja tidak bisa langsung diikuti いただけませんか, dan maknanya juga bertolak belakang.",
-          "Plain negative ない cannot attach directly to いただけませんか, and it reverses the meaning."
+          "の場合[ばあい]は berarti “apabila kasus…”.",
+          "の場合[ばあい]は means “in the case of…”."
         ]
       ]
     },
     {
       "id": "U20-MR-Q10",
-      "objectiveId": "G136",
-      "skill": "exam",
+      "objectiveId": "G137",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca pesan pemberitahuan dari pengurus apartemen berikut, lalu pilih pernyataan yang paling sesuai dengan isinya.",
-        "Read the notice message from the building manager below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk menyebut topik seminar tentang penanggulangan bencana.",
+        "Choose the best option for blank (2) naming the seminar topic of disaster preparedness."
       ],
-      "stem": "管理人[かんりにん]さんからの連絡[れんらく]によると、今週[こんしゅう]の土曜日[どようび]は電気[でんき]の点検[てんけん]があるそうです。点検[てんけん]について質問[しつもん]がある場合[ばあい]は、金曜日[きんようび]までにメールで連絡[れんらく]してくださいませんか。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Semua penghuni wajib mengirim email paling lambat hari Jumat meskipun tidak punya pertanyaan.",
-          "All residents must send an email by Friday even if they have no questions."
-        ],
-        [
-          "Menurut pemberitahuan pengurus, ada pemeriksaan listrik hari Sabtu, dan jika ada pertanyaan mengenainya, mohon hubungi lewat email paling lambat hari Jumat.",
-          "According to the manager’s message, there is an electrical inspection on Saturday, and if you have questions about it, please contact them by email by Friday."
-        ],
-        [
-          "Pemeriksaan listrik tidak mungkin dilaksanakan pada hari Sabtu minggu ini.",
-          "The electrical inspection cannot possibly take place this Saturday."
-        ],
-        [
-          "Pengurus meminta penghuni mengirim email baru setelah pemeriksaan hari Sabtu selesai.",
-          "The manager asks residents to send an email only after Saturday’s inspection finishes."
-        ]
+        "について",
+        "によると",
+        "によって",
+        "はず"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "質問[しつもん]がある場合[ばあい]は membatasi prosedur email hanya bagi yang memiliki pertanyaan.",
-          "質問[しつもん]がある場合[ばあい]は restricts the email procedure to those who actually have questions."
+          "Tepat. 防災[ぼうさい]についての講演会[こうえんかい] berarti seminar tentang penanggulangan bencana.",
+          "Correct. 防災[ぼうさい]についての講演会[こうえんかい] means a lecture about disaster preparedness."
         ],
         [
-          "Tepat. Pesan memadukan sumber によると, topik 点検[てんけん]について, syarat khusus 場合[ばあい]は, dan permintaan sopan してくださいませんか.",
-          "Correct. The message combines source によると, topic 点検[てんけん]について, conditional case 場合[ばあい]は, and polite request してくださいませんか."
+          "によると tidak diikuti の講演会[こうえんかい].",
+          "によると cannot precede の講演会[こうえんかい]."
         ],
         [
-          "Teks menyatakan pemeriksaan listrik dijadwalkan ada pada hari Sabtu (点検[てんけん]があるそうです).",
-          "The message states that the electrical inspection is scheduled for Saturday (点検[てんけん]があるそうです)."
+          "によって tidak menyatakan topik pembahasan seminar.",
+          "によって does not introduce a lecture topic."
         ],
         [
-          "金曜日[きんようび]までに berarti paling lambat hari Jumat, sebelum pemeriksaan hari Sabtu.",
-          "金曜日[きんようび]までに means by Friday, before Saturday’s inspection."
+          "はず tidak menyambung topik ke nomina.",
+          "はず does not link a topic to a noun."
         ]
       ]
+    },
+    {
+      "id": "U20-MR-Q11",
+      "objectiveId": "G136",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menetapkan aturan bagi pihak yang ingin ikut serta.",
+        "Choose the best option for blank (3) setting the rule for those who wish to attend."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "場合[ばあい]は",
+        "場所[ばしょ]は",
+        "はずは",
+        "によると"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 参加[さんか]を希望[きぼう]する場合[ばあい]は menetapkan prosedur bagi pendaftar.",
+          "Correct. 参加[さんか]を希望[きぼう]する場合[ばあい]は states the procedure for applicants."
+        ],
+        [
+          "場所[ばしょ]は berarti “tempat”, bukan “apabila ingin ikut”.",
+          "場所[ばしょ]は means “place,” not “in case you wish to attend.”"
+        ],
+        [
+          "はずは tidak menetapkan prosedur pengumuman.",
+          "はずは does not set an announcement rule."
+        ],
+        [
+          "によると menandai sumber berita, bukan syarat pendaftaran.",
+          "によると cites a source, not a registration condition."
+        ]
+      ]
+    },
+    {
+      "id": "U20-MR-Q12",
+      "objectiveId": "G134",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk perkiraan logis berdasarkan kapasitas 100 orang.",
+        "Choose the best option for blank (4) expressing a logical expectation based on the 100-seat capacity."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "はずです",
+        "はずがありません",
+        "場合[ばあい]は",
+        "について"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 定員[ていいん]は百名[ひゃくめい]なので、まだ席[せき]が空[あ]いているはずです adalah perkiraan logis.",
+          "Correct. 定員[ていいん]は百名[ひゃくめい]なので、まだ席[せき]が空[あ]いているはずです is a logical expectation."
+        ],
+        [
+          "はずがありません justru berarti mustahil masih ada kursi kosong.",
+          "はずがありません means there cannot be any open seats."
+        ],
+        [
+          "場合[ばあい]は tidak dapat menutup kalimat di sini.",
+          "場合[ばあい]は cannot end the sentence here."
+        ],
+        [
+          "について tidak dapat menutup kalimat di sini.",
+          "について cannot end the sentence here."
+        ]
+      ]
+    },
+    {
+      "id": "U20-MR-Q13",
+      "objectiveId": "G136",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi pengumuman resmi berikut: apabila hujan (雨[あめ]), acara akan dibatalkan.",
+        "Complete this official notice: in case of rain (雨[あめ]), the event will be canceled."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina memakai の sebelum 場合[ばあい]は: 雨[あめ]の場合[ばあい]は.",
+        "Nouns take の before 場合[ばあい]は: 雨[あめ]の場合[ばあい]は."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、運動会[うんどうかい]は中止[ちゅうし]になります。"
+          }
+        ],
+        "cues": [
+          [
+            "apabila hujan (雨[あめ] + 場合[ばあい]は)",
+            "in case of rain (雨[あめ] + 場合[ばあい]は)"
+          ]
+        ],
+        "accepted": [
+          [
+            "雨[あめ]の場合[ばあい]は"
+          ],
+          [
+            "あめのばあいは"
+          ]
+        ],
+        "sample": "雨[あめ]の場合[ばあい]は、運動会[うんどうかい]は中止[ちゅうし]になります。",
+        "traps": [
+          {
+            "patterns": [
+              "雨[あめ]場合[ばあい]は",
+              "あめばあいは"
+            ],
+            "feedback": [
+              "Nomina 雨[あめ] memerlukan の sebelum 場合[ばあい]は: 雨[あめ]の場合[ばあい]は.",
+              "Noun 雨[あめ] requires の before 場合[ばあい]は: 雨[あめ]の場合[ばあい]は."
+            ]
+          },
+          {
+            "patterns": [
+              "雨[あめ]の場所[ばしょ]は",
+              "あめのばしょは"
+            ],
+            "feedback": [
+              "Pakai 場合[ばあい]は (kasus/keadaan), bukan 場所[ばしょ]は (tempat).",
+              "Use 場合[ばあい]は (case), not 場所[ばしょ]は (place)."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U20-MR-Q14",
+      "objectiveId": "G139",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Kamu mengirim pesan sopan kepada panitia agar mereka mengirim denah lokasi lewat email (送[おく]る + ていただけませんか).",
+        "You message the organizers to politely ask them to email the venue map (送[おく]る + ていただけませんか)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 送[おく]る → 送[おく]っていただけませんか.",
+        "Group 1 送[おく]る → 送[おく]っていただけませんか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "会場[かいじょう]の地図[ちず]がご必要[ひつよう]でしたらお知[し]らせください。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、メールで地図[ちず]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bisakah Anda mengirimkan (送[おく]る + ていただけませんか)",
+            "could you please send (送[おく]る + ていただけませんか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "送[おく]っていただけませんか"
+          ],
+          [
+            "おくっていただけませんか"
+          ]
+        ],
+        "sample": "すみません、メールで地図[ちず]を送[おく]っていただけませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "送[おく]るいただけませんか",
+              "おくるいただけませんか"
+            ],
+            "feedback": [
+              "Ubah 送[おく]る ke bentuk て 送[おく]って sebelum いただけませんか.",
+              "Change 送[おく]る to て-form 送[おく]って before いただけませんか."
+            ]
+          },
+          {
+            "patterns": [
+              "送[おく]っていただけません",
+              "おくっていただけません"
+            ],
+            "feedback": [
+              "Tambahkan partikel tanya か di akhir permintaan: 送[おく]っていただけませんか.",
+              "Add question particle か at the end: 送[おく]っていただけませんか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U20-MR-Q15",
+      "objectiveId": "G140",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi permintaan hormat kepada guru: bersediakah Anda memeriksa esai ini (見[み]る + てくださいませんか)?",
+        "Complete this respectful request to a teacher: would you kindly look over this essay (見[み]る + てくださいませんか)?"
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 2 見[み]る → 見[み]てくださいませんか.",
+        "Group 2 見[み]る → 見[み]てくださいませんか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "先生[せんせい]、こちらの作文[さくぶん]を少[すこ]し",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bersediakah Anda melihat (見[み]る + てくださいませんか)",
+            "would you kindly look at (見[み]る + てくださいませんか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "見[み]てくださいませんか"
+          ],
+          [
+            "みてくださいませんか"
+          ]
+        ],
+        "sample": "先生[せんせい]、こちらの作文[さくぶん]を少[すこ]し見[み]てくださいませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]るくださいませんか",
+              "みるくださいませんか"
+            ],
+            "feedback": [
+              "Ubah 見[み]る ke bentuk て 見[み]て sebelum くださいませんか.",
+              "Change 見[み]る to て-form 見[み]て before くださいませんか."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]てくださいません",
+              "みてくださいません"
+            ],
+            "feedback": [
+              "Tambahkan か di akhir agar menjadi permintaan: 見[み]てくださいませんか.",
+              "Add か at the end to make it a request: 見[み]てくださいませんか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

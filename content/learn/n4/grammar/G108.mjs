@@ -321,83 +321,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog singkat di kantor berikut, lalu pilih kesimpulan yang paling sesuai.",
-        "Read the short office dialogue below and choose the conclusion that fits best."
+        "Susun empat potongan berikut untuk meneruskan pesan bahwa Tanaka bilang dia akan sedikit terlambat.",
+        "Arrange the four pieces to pass on that Tanaka said he would be a little late."
       ],
-      "stem": "A：高橋[たかはし]さん、まだ会議室[かいぎしつ]にいませんね。\nB：さっき電話[でんわ]があって、電車[でんしゃ]が遅[おく]れているから十分[じゅっぷん]ほど遅[おく]れると言[い]っていました。",
+      "stem": "",
+      "starOrder": {
+        "before": "田中[たなか]さんは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          ["Takahashi tadi menelepon B dan mengabari bahwa ia akan terlambat sekitar sepuluh menit karena kereta terlambat.","Takahashi called B earlier to say they would be about ten minutes late because the train was delayed."],
+          "少[すこ]し",
           [
-            "Tepat. B meneruskan isi telepon Takahashi sebelumnya (遅[おく]れると言[い]っていました) beserta alasan keterlambatannya.",
-            "Correct. B relays Takahashi’s earlier phone call (遅[おく]れると言[い]っていました) along with the train delay reason."
+            "少[すこ]し menyebut kadar keterlambatan di slot pertama.",
+            "少[すこ]し states the degree of delay in slot 1."
           ]
         ],
         [
-          ["B menebak sendiri bahwa Takahashi mungkin naik kereta yang berbeda hari ini.","B guesses that Takahashi might have taken a different train today."],
+          "遅[おく]れる",
           [
-            "B tidak menebak, melainkan meneruskan kabar langsung dari telepon Takahashi (電話[でんわ]があって...と言[い]っていました).",
-            "B is not guessing; B is relaying direct information from Takahashi’s phone call (電話[でんわ]があって...と言[い]っていました)."
+            "遅[おく]れる adalah bentuk biasa kamus di slot kedua.",
+            "遅[おく]れる is the plain dictionary form in slot 2."
           ]
         ],
         [
-          ["Takahashi sudah tiba di ruang rapat sepuluh menit yang lalu.","Takahashi arrived in the meeting room ten minutes ago."],
+          "いました",
           [
-            "A menyebut Takahashi belum ada di ruang rapat, dan B menjelaskan bahwa Takahashi akan terlambat sekitar sepuluh menit.",
-            "A notes Takahashi is not in the meeting room yet, and B explains he will be about ten minutes late."
+            "いました menutup laporan ucapan lampau di slot terakhir.",
+            "いました closes the reported speech in the final slot."
           ]
         ],
         [
-          ["Rapat hari ini dibatalkan karena kereta tidak beroperasi sama sekali.","Today’s meeting was canceled because the trains are not running at all."],
+          "と言[い]って",
           [
-            "Pesan hanya menyebut Takahashi terlambat sekitar sepuluh menit, tidak ada pernyataan pembatalan rapat.",
-            "The message only says Takahashi will be about ten minutes late, with no mention of canceling the meeting."
+            "Tepat. Urutannya 田中[たなか]さんは少[すこ]し遅[おく]れると言[い]っていました。",
+            "Correct. The order is 田中[たなか]さんは少[すこ]し遅[おく]れると言[い]っていました。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar ingin meneruskan ucapan adiknya tadi pagi bahwa ia akan membuat kue hari Minggu nanti, tetapi memakai kata kerja yang salah dan kala yang keliru. Pilih perbaikan yang tepat.",
-        "A learner wants to relay what their younger sister said this morning—that she will bake a cake this Sunday—but used the wrong verb and tense. Choose the correct revision."
+        "Lengkapi laporan ucapan berikut: ibu tadi bilang besok akan dingin.",
+        "Complete this reported speech: Mom said earlier that tomorrow will be cold."
       ],
-      "stem": "妹[いもうと]は日曜日[にちようび]にケーキを作[つく]ったと聞[き]っていました。",
-      "choices": [
-        [
-          "妹[いもうと]は日曜日[にちようび]にケーキを作[つく]ると聞[き]っていました。",
+      "stem": "",
+      "explanation": [
+        "Meneruskan ucapan yang didengar sebelumnya memakai bentuk biasa + と言[い]っていました: 寒[さむ]くなると言[い]っていました.",
+        "Relaying something heard earlier uses plain form + と言[い]っていました: 寒[さむ]くなると言[い]っていました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "母[はは]は明日[あした]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "聞[き]っていました bukan bentuk yang benar dalam bahasa Jepang untuk melaporkan ucapan seseorang; gunakan 言[い]っていました.",
-            "聞[き]っていました is not a valid form for reporting what someone said; use 言[い]っていました."
+            "tadi bilang akan dingin (寒[さむ]い + と言[い]っていた) · sopan",
+            "said it will be cold (寒[さむ]い + と言[い]っていた) · polite"
           ]
         ],
-        [
-          "妹[いもうと]は日曜日[にちようび]にケーキを作[つく]ったと言[い]っていました。",
+        "accepted": [
           [
-            "作[つく]った berarti adik mengatakan sudah membuat kue di masa lalu, padahal rencananya untuk hari Minggu nanti.",
-            "作[つく]った means she said she had already baked it in the past, whereas the plan is for upcoming Sunday."
+            "寒[さむ]いと言[い]っていました"
+          ],
+          [
+            "さむいといっていました"
           ]
         ],
-        [
-          "妹[いもうと]は日曜日[にちようび]にケーキを作[つく]りますと言[い]っていました。",
-          [
-            "Tanpa tanda kutip langsung 「」, verba sebelum と言[い]っていました wajib berbentuk biasa 作[つく]る, bukan 作[つく]ります.",
-            "Without direct quotation marks 「」, the verb before と言[い]っていました must be plain 作[つく]る rather than 作[つく]ります."
-          ]
-        ],
-        [
-          "妹[いもうと]は日曜日[にちようび]にケーキを作[つく]ると言[い]っていました。",
-          [
-            "Tepat. Verba biasa nonlampau 作[つく]る menjaga makna rencana hari Minggu, dan 言[い]っていました meneruskan ucapan adik dengan benar.",
-            "Correct. Nonpast plain 作[つく]る preserves Sunday’s plan, and 言[い]っていました properly relays the sister’s remark."
-          ]
+        "sample": "母[はは]は明日[あした]は寒[さむ]いと言[い]っていました。",
+        "traps": [
+          {
+            "patterns": [
+              "寒[さむ]いですと言[い]っていました",
+              "さむいですといっていました"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa 寒[さむ]い sebelum と言[い]っていました.",
+              "Use plain 寒[さむ]い before と言[い]っていました."
+            ]
+          },
+          {
+            "patterns": [
+              "寒[さむ]いだと言[い]っていました",
+              "さむいだといっていました"
+            ],
+            "feedback": [
+              "Kata sifat い tidak memakai だ sebelum と: 寒[さむ]いと言[い]っていました.",
+              "い-adjectives do not take だ before と: 寒[さむ]いと言[い]っていました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: adik bilang ujian minggu depan mudah (簡単[かんたん]).",
+        "Complete this sentence: my younger brother said next week’s test is easy (簡単[かんたん])."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な memerlukan だ sebelum と言[い]っていました: 簡単[かんたん]だと言[い]っていました.",
+        "な-adjectives need だ before と言[い]っていました: 簡単[かんたん]だと言[い]っていました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "弟[おとうと]は来週[らいしゅう]のテストは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bilang mudah (簡単[かんたん] + と言[い]っていた) · sopan",
+            "said it is easy (簡単[かんたん] + と言[い]っていた) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "簡単[かんたん]だと言[い]っていました"
+          ],
+          [
+            "かんたんだといっていました"
+          ]
+        ],
+        "sample": "弟[おとうと]は来週[らいしゅう]のテストは簡単[かんたん]だと言[い]っていました。",
+        "traps": [
+          {
+            "patterns": [
+              "簡単[かんたん]と言[い]っていました",
+              "かんたんといっていました"
+            ],
+            "feedback": [
+              "Jangan lupa だ untuk kata sifat な sebelum と: 簡単[かんたん]だと言[い]っていました.",
+              "Do not forget だ for な-adjectives before と: 簡単[かんたん]だと言[い]っていました."
+            ]
+          },
+          {
+            "patterns": [
+              "簡単[かんたん]ですと言[い]っていました",
+              "かんたんですといっていました"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa だ bukan です sebelum と言[い]っていました.",
+              "Use plain だ instead of です before と言[い]っていました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekan kerja menanyakan apakah Yamada bisa hadir di pesta besok. Teruskan ucapan Yamada bahwa dia akan ikut hadir.",
+        "A coworker asks if Yamada is joining tomorrow’s party. Relay that Yamada said he will attend."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa kamus 行[い]く (atau 参加[さんか]する) + と言[い]っていました.",
+        "Plain dictionary-form 行[い]く (or 参加[さんか]する) + と言[い]っていました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "山田[やまだ]さんは明日[あした]のパーティーに来[き]ますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、昨日[きのう]ぜひ",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "bilang akan pergi/ikut (行[い]く／参加[さんか]する + と言[い]っていた) · sopan",
+            "said he will go/attend (行[い]く / 参加[さんか]する + と言[い]っていた) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]くと言[い]っていました"
+          ],
+          [
+            "いくといっていました"
+          ],
+          [
+            "参加[さんか]すると言[い]っていました"
+          ],
+          [
+            "さんかするといっていました"
+          ]
+        ],
+        "sample": "はい、昨日[きのう]ぜひ行[い]くと言[い]っていましたよ。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きますと言[い]っていました",
+              "いきますといっていました"
+            ],
+            "feedback": [
+              "Sebelum と言[い]っていました gunakan bentuk biasa 行[い]く.",
+              "Before と言[い]っていました use plain 行[い]く."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]ったと言[い]っていました",
+              "いったといっていました"
+            ],
+            "feedback": [
+              "Pestanya besok, jadi gunakan non-lampau 行[い]くと言[い]っていました.",
+              "The party is tomorrow, so use non-past 行[い]くと言[い]っていました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

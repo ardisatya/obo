@@ -287,28 +287,40 @@ export default {
       "stem": "料理[りょうり]教室[きょうしつ]で先生[せんせい]に包丁[ほうちょう]を使[つか]わせてもらいました。",
       "choices": [
         [
-          ["Guru menggunakan pisau untuk memotongkan bahan bagi pembicara.","The instructor used a knife to cut the ingredients for the speaker."],
+          [
+            "Guru menggunakan pisau untuk memotongkan bahan bagi pembicara.",
+            "The instructor used a knife to cut the ingredients for the speaker."
+          ],
           [
             "Makna tersebut memakai 使[つか]ってもらいました (tanpa kausatif), bukan 使[つか]わせてもらいました.",
             "That meaning would use 使[つか]ってもらいました (without causative), not 使[つか]わせてもらいました."
           ]
         ],
         [
-          ["Pembicara menyuruh guru memakai pisau miliknya selama kelas berlangsung.","The speaker told the instructor to use their knife during the class."],
+          [
+            "Pembicara menyuruh guru memakai pisau miliknya selama kelas berlangsung.",
+            "The speaker told the instructor to use their knife during the class."
+          ],
           [
             "先生[せんせい]に adalah pihak pemberi izin, bukan pihak yang disuruh oleh pembicara.",
             "先生[せんせい]に is the person granting permission, not someone being told what to do by the speaker."
           ]
         ],
         [
-          ["Pembicara mendapat izin dari guru untuk memakai pisau di kelas memasak.","The instructor let the speaker use a knife in the cooking class."],
+          [
+            "Pembicara mendapat izin dari guru untuk memakai pisau di kelas memasak.",
+            "The instructor let the speaker use a knife in the cooking class."
+          ],
           [
             "Tepat. 使[つか]わせてもらいました menyatakan pembicara menerima izin dari guru sehingga pembicara sendiri yang memakai pisau.",
             "Correct. 使[つか]わせてもらいました expresses that the speaker received permission from the teacher to use the knife themselves."
           ]
         ],
         [
-          ["Pembicara dilarang memakai pisau di kelas memasak oleh guru.","The instructor forbade the speaker to use a knife in the cooking class."],
+          [
+            "Pembicara dilarang memakai pisau di kelas memasak oleh guru.",
+            "The instructor forbade the speaker to use a knife in the cooking class."
+          ],
           [
             "Kalimat berbentuk positif mendapat izin, tidak mengandung larangan sama sekali.",
             "The sentence is affirmative permission received and contains no prohibition at all."
@@ -318,83 +330,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu ingin meminta izin dengan halus kepada rekan sekantor untuk melihat catatan rapatnya sebentar. Lengkapi dialog berikut.",
-        "You want to politely ask a coworker to let you look at their meeting notebook for a moment. Complete the dialogue."
+        "Susun empat potongan berikut untuk meminta izin dengan halus memarkir sepeda di sini.",
+        "Arrange the four pieces to gently ask permission to park your bicycle here."
       ],
-      "stem": "A：すみません、昨日[きのう]の会議[かいぎ]のノートを少[すこ]し＿＿か。\nB：いいですよ、どうぞ。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
       "choices": [
         [
-          "見[み]てもらえます",
+          "ここに",
           [
-            "見[み]てもらえますか meminta rekan kerja yang melihat catatan, bukan meminta izin agar pembicara melihatnya.",
-            "見[み]てもらえますか asks the coworker to look at the notebook rather than asking permission to look at it yourself."
+            "ここに menyebut lokasi parkir di slot pertama.",
+            "ここに names the parking spot in slot 1."
           ]
         ],
         [
-          "見[み]させられました",
+          "もらえます",
           [
-            "見[み]させられました adalah bentuk pasif-kausatif lampau (dipaksa melihat), bukan permintaan izin.",
-            "見[み]させられました is past causative passive (was forced to look), not a permission request."
+            "もらえます menutup permintaan izin halus sebelum か di slot terakhir.",
+            "もらえます closes the gentle permission request before か in the final slot."
           ]
         ],
         [
-          "見[み]らせてもらえます",
+          "自転車[じてんしゃ]を",
           [
-            "Verba golongan 2 見[み]る bentuk kausatifnya adalah 見[み]させる, bukan 見[み]らせる.",
-            "The causative of Group 2 verb 見[み]る is 見[み]させる, not 見[み]らせる."
+            "自転車[じてんしゃ]を adalah objek langsung di slot kedua.",
+            "自転車[じてんしゃ]を is the direct object in slot 2."
           ]
         ],
         [
-          "見[み]させてもらえます",
+          "止[と]めさせて",
           [
-            "Tepat. 見[み]させてもらえますか adalah cara ramah dan halus untuk meminta izin melihat catatan milik rekan.",
-            "Correct. 見[み]させてもらえますか is a friendly, soft way to ask permission to look at a coworker’s notes."
+            "Tepat. Urutannya すみません、ここに自転車[じてんしゃ]を止[と]めさせてもらえますか。",
+            "Correct. The order is すみません、ここに自転車[じてんしゃ]を止[と]めさせてもらえますか。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "correctOptionId": "b",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Pilih kalimat yang paling tepat memakai 〜させてもらう (bukan situasi paksaan yang seharusnya memakai 〜させられる).",
-        "Choose the sentence that uses 〜させてもらう appropriately (rather than a forced situation that should use 〜させられる)."
+        "Lengkapi kalimat berikut: kemarin saya diizinkan teman mencoba kimono tradisional.",
+        "Complete this sentence: yesterday my friend let me try on a kimono."
       ],
-      "stem": "次[つぎ]のうち、「〜させてもらう」の使[つか]い方[かた]として最[もっと]も自然[しぜん]な文[ぶん]はどれですか。",
-      "choices": [
-        [
-          "遅刻[ちこく]したので、先生[せんせい]に廊下[ろうか]で三十分[さんじゅっぷん]立[た]たせてもらいました。",
+      "stem": "",
+      "explanation": [
+        "Menerima izin dari teman memakai Vさせて + もらいました: 着[き]させてもらいました.",
+        "Receiving permission from a friend uses Vさせて + もらいました: 着[き]させてもらいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]、友達[ともだち]に着物[きもの]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Dihukum berdiri di lorong karena terlambat adalah pengalaman tidak diinginkan; seharusnya memakai 立[た]たされました.",
-            "Being made to stand in the hallway for being late is unwelcome; it should use 立[た]たされました."
+            "diizinkan memakai (着[き]る + させてもらう · lampau) · sopan",
+            "was allowed to wear (着[き]る + させてもらう · past) · polite"
           ]
         ],
-        [
-          "ずっと興味[きょうみ]があったので、先輩[せんぱい]にチームの練習[れんしゅう]に参加[さんか]させてもらいました。",
+        "accepted": [
           [
-            "Tepat. Pembicara memang tertarik ikut berlatih dan bersyukur diberi kesempatan bergabung, sehingga 参加[さんか]させてもらいました sangat alami.",
-            "Correct. The speaker wanted to join practice and appreciates being allowed in, making 参加[さんか]させてもらいました completely natural."
+            "着[き]させてもらいました"
+          ],
+          [
+            "きさせてもらいました"
           ]
         ],
-        [
-          "いやだったのに、友達[ともだち]に辛[から]い料理[りょうり]を全部[ぜんぶ]食[た]べさせてもらいました。",
-          [
-            "Frasa いやだったのに (padahal tidak mau) bertentangan dengan rasa syukur pada 〜させてもらいました; seharusnya 食[た]べさせられました.",
-            "いやだったのに (even though I hated it) clashes with the gratitude of 〜させてもらいました; use 食[た]べさせられました."
-          ]
-        ],
-        [
-          "風邪[かぜ]なのに、上司[じょうし]に夜[よる]おそくまで残業[ざんぎょう]させてもらいました。",
-          [
-            "Disuruh lembur larut malam saat sedang sakit adalah beban terpaksa, bukan izin yang disyukuri; seharusnya 残業[ざんぎょう]させられました.",
-            "Being made to work late while sick is an unwelcome burden, not a appreciated favor; use 残業[ざんぎょう]させられました."
-          ]
+        "sample": "昨日[きのう]、友達[ともだち]に着物[きもの]を着[き]させてもらいました。",
+        "traps": [
+          {
+            "patterns": [
+              "着[き]せてもらいました",
+              "きせてもらいました"
+            ],
+            "feedback": [
+              "着[き]る adalah Golongan 2: bentuk kausatifnya 着[き]させる → 着[き]させてもらいました.",
+              "着[き]る is Group 2: its causative is 着[き]させる → 着[き]させてもらいました."
+            ]
+          },
+          {
+            "patterns": [
+              "着[き]てもらいました",
+              "きてもらいました"
+            ],
+            "feedback": [
+              "着[き]てもらいました berarti teman yang memakainya; agar kamu yang diizinkan memakai, pakai 着[き]させてもらいました.",
+              "着[き]てもらいました means your friend wore it; for you being allowed to wear it, use 着[き]させてもらいました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: bolehkah saya mengambil foto di ruangan ini?",
+        "Complete this sentence: may I take a photo in this room?"
+      ],
+      "stem": "",
+      "explanation": [
+        "Kausatif 撮[と]らせて + もらえますか (lebih halus daripada 撮[と]らせてください).",
+        "Causative 撮[と]らせて + もらえますか (softer than 撮[と]らせてください)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、ここで写真[しゃしん]を",
+            "after": "か。"
+          }
+        ],
+        "cues": [
+          [
+            "bolehkah saya memotret (撮[と]る + させてもらえる) · sopan",
+            "may I take a photo (撮[と]る + させてもらえる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "撮[と]らせてもらえます"
+          ],
+          [
+            "とらせてもらえます"
+          ],
+          [
+            "撮[と]らせてもらえません"
+          ],
+          [
+            "とらせてもらえません"
+          ]
+        ],
+        "sample": "すみません、ここで写真[しゃしん]を撮[と]らせてもらえますか。",
+        "traps": [
+          {
+            "patterns": [
+              "撮[と]ってもらえます",
+              "とってもらえます"
+            ],
+            "feedback": [
+              "撮[と]ってもらえますか meminta orang lain memotretkan; kamu yang ingin memotret sendiri jadi pakai 撮[と]らせてもらえますか.",
+              "撮[と]ってもらえますか asks them to take the photo; for you to take it yourself, use 撮[と]らせてもらえますか."
+            ]
+          },
+          {
+            "patterns": [
+              "撮[と]りさせてもらえます",
+              "とりさせてもらえます"
+            ],
+            "feedback": [
+              "Golongan 1 撮[と]る berubah る → らせる: 撮[と]らせてもらえます.",
+              "Group 1 撮[と]る shifts る → らせる: 撮[と]らせてもらえます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekan senior bertanya apakah kamu akan ikut menghadiri seminar besok. Jawab dengan halus bahwa kamu ikut berpartisipasi.",
+        "A senior coworker asks if you will attend tomorrow’s seminar. Politely reply that you will be joining."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kausatif 参加[さんか]させて + もらいます menyatakan keikutsertaan dengan rendah hati/halus.",
+        "Causative 参加[さんか]させて + もらいます humbly states your participation."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]の勉強会[べんきょうかい]、参加[さんか]しますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、ぜひ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mohon izin ikut serta (参加[さんか]する + させてもらう) · sopan",
+            "would like to participate (参加[さんか]する + させてもらう) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "参加[さんか]させてもらいます"
+          ],
+          [
+            "さんかさせてもらいます"
+          ]
+        ],
+        "sample": "はい、ぜひ参加[さんか]させてもらいます。",
+        "traps": [
+          {
+            "patterns": [
+              "参加[さんか]してもらいます",
+              "さんかしてもらいます"
+            ],
+            "feedback": [
+              "参加[さんか]してもらいます meminta orang lain yang ikut; untuk dirimu sendiri, pakai 参加[さんか]させてもらいます.",
+              "参加[さんか]してもらいます asks someone else to join; for yourself, use 参加[さんか]させてもらいます."
+            ]
+          },
+          {
+            "patterns": [
+              "参加[さんか]しさせてもらいます",
+              "さんかしさせてもらいます"
+            ],
+            "feedback": [
+              "Kausatif する adalah させる: 参加[さんか]させてもらいます.",
+              "Causative of する is させる: 参加[さんか]させてもらいます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

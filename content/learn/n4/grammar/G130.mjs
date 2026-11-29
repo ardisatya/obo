@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang rapat, staf menanyakan dengan hormat jenis minuman yang dipilih oleh tamu menggunakan padanan hormat dari する. Pilih ungkapan yang tepat.",
-        "In a meeting room, a staff member respectfully asks which drink the guest chooses using the respectful equivalent of する. Choose the right form."
+        "Susun empat potongan berikut untuk menanyakan dengan hormat kapan guru datang ke universitas ini.",
+        "Arrange the four pieces to respectfully ask when the teacher came to this university."
       ],
-      "stem": "お飲[の]み物[もの]はお茶[ちゃ]とコーヒー、どちらに＿＿か。",
+      "stem": "",
+      "starOrder": {
+        "before": "先生[せんせい]は",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "いたします",
+          "いつ",
           [
-            "いたします adalah verba rendah hati untuk tindakan pembicara sendiri, bukan untuk pilihan tamu.",
-            "いたします is a humble verb for the speaker’s own action, not for the guest’s choice."
+            "いつ adalah kata tanya waktu di slot pertama.",
+            "いつ is the time question word in slot 1."
           ]
         ],
         [
-          "なさります",
+          "いらっしゃいました",
           [
-            "Bentuk sopan baku dari なさる menghilangkan bunyi り menjadi なさいます, bukan なさります.",
-            "The standard polite form of なさる drops り to become なさいます, not なさります."
+            "いらっしゃいました adalah bentuk hormat khusus 来[く]る di slot terakhir.",
+            "いらっしゃいました is the special respectful form of 来[く]る in the final slot."
           ]
         ],
         [
-          "くださいます",
+          "大学[だいがく]へ",
           [
-            "くださいます berarti memberi kepada pihak pembicara, bukan memilih minuman (〜にする).",
-            "くださいます means to give to the speaker’s side, not to decide on a drink (〜にする)."
+            "Tepat. Urutannya 先生[せんせい]はいつこの大学[だいがく]へいらっしゃいましたか。",
+            "Correct. The order is 先生[せんせい]はいつこの大学[だいがく]へいらっしゃいましたか。"
           ]
         ],
         [
-          "なさいます",
+          "この",
           [
-            "Tepat. どちらになさいますか menggunakan bentuk sopan baku dari なさる untuk menghormati pilihan tamu.",
-            "Correct. どちらになさいますか uses the standard polite form of なさる to honor the guest’s choice."
+            "この menunjuk universitas di slot kedua.",
+            "この points to this university in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang mahasiswa ingin mengucapkan terima kasih karena Profesor Sato telah memberinya surat rekomendasi, tetapi keliru memilih verba. Pilih perbaikan yang tepat.",
-        "A student wants to report respectfully that Professor Sato gave them a letter of recommendation, but used the wrong verb. Choose the correct sentence."
+        "Lengkapi kalimat hormat berikut: apakah Bapak/Ibu sudah makan siang?",
+        "Complete this respectful sentence: have you eaten lunch yet?"
       ],
-      "stem": "佐藤[さとう]先生[せんせい]が推薦状[すいせんじょう]を（おっしゃいました）。",
-      "choices": [
-        [
-          "佐藤[さとう]先生[せんせい]が推薦状[すいせんじょう]をいただきました。",
+      "stem": "",
+      "explanation": [
+        "Verba hormat khusus untuk 食[た]べる／飲[の]む adalah 召[め]し上[あ]がる: 召[め]し上[あ]がりました.",
+        "The special respectful verb for 食[た]べる / 飲[の]む is 召[め]し上[あ]がる: 召[め]し上[あ]がりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "お客様[きゃくさま]、お昼[ひる]ごはんはもう",
+            "after": "か。"
+          }
+        ],
+        "cues": [
           [
-            "いただきました adalah bentuk rendah hati untuk menerima (もらう) yang subjeknya seharusnya 私[わたし], bukan 先生[せんせい]が.",
-            "いただきました is the humble verb for receiving (もらう) and would take 私[わたし] as subject, not 先生[せんせい]が."
+            "sudah makan (食[た]べる · hormat khusus · lampau) · sopan",
+            "have eaten (食[た]べる · special respectful · past) · polite"
           ]
         ],
-        [
-          "佐藤[さとう]先生[せんせい]が推薦状[すいせんじょう]をくださいました。",
+        "accepted": [
           [
-            "Tepat. Karena 佐藤[さとう]先生[せんせい]が adalah pemberi kepada pembicara, verba hormat khusus yang tepat adalah くださいました.",
-            "Correct. Because 佐藤[さとう]先生[せんせい]が is the giver to the speaker, the right special respectful verb is くださいました."
+            "召[め]し上[あ]がりました"
+          ],
+          [
+            "めしあがりました"
           ]
         ],
-        [
-          "佐藤[さとう]先生[せんせい]が推薦状[すいせんじょう]を参[まい]りました。",
-          [
-            "参[まい]りました adalah verba rendah hati untuk pergi/datang milik pembicara, salah arti sekaligus salah arah.",
-            "参[まい]りました is the humble verb for the speaker’s going or coming—wrong in both meaning and direction."
-          ]
-        ],
-        [
-          "佐藤[さとう]先生[せんせい]が推薦状[すいせんじょう]をくださりました。",
-          [
-            "Makna pemberinya benar, tetapi bentuk sopan lampau baku dari くださる adalah くださいました, bukan くださりました.",
-            "The verb meaning is right, but the standard polite past of くださる is くださいました, not くださりました."
-          ]
+        "sample": "お客様[きゃくさま]、お昼[ひる]ごはんはもう召[め]し上[あ]がりましたか。",
+        "traps": [
+          {
+            "patterns": [
+              "いただきました"
+            ],
+            "feedback": [
+              "いただきました adalah bahasa rendah hati untuk makan sendiri; untuk tamu, pakai 召[め]し上[あ]がりました.",
+              "いただきました is humble for your own eating; for a guest, use 召[め]し上[あ]がりました."
+            ]
+          },
+          {
+            "patterns": [
+              "お食[た]べになりました",
+              "おたべになりました"
+            ],
+            "feedback": [
+              "食[た]べる memiliki verba hormat khusus 召[め]し上[あ]がりました.",
+              "食[た]べる uses the special respectful verb 召[め]し上[あ]がりました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat hormat berikut: kepala bagian saat ini sedang berada di ruang rapat.",
+        "Complete this respectful sentence: the manager is currently in the meeting room."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba hormat khusus untuk いる adalah いらっしゃる: いらっしゃいます.",
+        "The special respectful verb for いる is いらっしゃる: いらっしゃいます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "部長[ぶちょう]は今[いま]、会議室[かいぎしつ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang berada (いる · hormat khusus) · sopan",
+            "is present (いる · special respectful) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "いらっしゃいます"
+          ]
+        ],
+        "sample": "部長[ぶちょう]は今[いま]、会議室[かいぎしつ]にいらっしゃいます。",
+        "traps": [
+          {
+            "patterns": [
+              "おります"
+            ],
+            "feedback": [
+              "おります adalah bahasa rendah hati untuk diri sendiri/pihak dalam; untuk atasan langsung kepada rekan, pakai いらっしゃいます.",
+              "おります is humble; to honor the manager directly, use いらっしゃいます."
+            ]
+          },
+          {
+            "patterns": [
+              "おいでします"
+            ],
+            "feedback": [
+              "Bentuk hormat standar untuk berada adalah いらっしゃいます.",
+              "The standard respectful form for being present is いらっしゃいます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Resepsionis menanyakan apakah tamu mengetahui nomor ruang rapat hari ini. Tanyakan dengan verba hormat khusus 知[し]っている.",
+        "Ask a guest respectfully if they know today’s meeting room number using the special respectful form of 知[し]っている."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba hormat khusus untuk 知[し]っている adalah ご存[ぞん]じです.",
+        "The special respectful expression for 知[し]っている is ご存[ぞん]じです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "三階[さんがい]の会議室[かいぎしつ]へ向[む]かいますね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "会議室[かいぎしつ]の番号[ばんごう]は",
+            "after": "か。"
+          }
+        ],
+        "cues": [
+          [
+            "mengetahui (知[し]っている · hormat khusus) · sopan",
+            "know (知[し]っている · special respectful) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "ご存[ぞん]じです"
+          ],
+          [
+            "ごぞんじです"
+          ],
+          [
+            "ご存[ぞん]じでしょう"
+          ],
+          [
+            "ごぞんじでしょう"
+          ]
+        ],
+        "sample": "会議室[かいぎしつ]の番号[ばんごう]はご存[ぞん]じですか。",
+        "traps": [
+          {
+            "patterns": [
+              "存[ぞん]じております",
+              "ぞんじております"
+            ],
+            "feedback": [
+              "存[ぞん]じております adalah bahasa rendah hati untuk diri sendiri; untuk tamu, pakai ご存[ぞん]じですか.",
+              "存[ぞん]じております is humble for yourself; for a guest, use ご存[ぞん]じですか."
+            ]
+          },
+          {
+            "patterns": [
+              "お知[し]りになっています",
+              "おしりになっています"
+            ],
+            "feedback": [
+              "知[し]っている memakai bentuk hormat khusus ご存[ぞん]じですか.",
+              "知[し]っている takes the special respectful form ご存[ぞん]じですか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

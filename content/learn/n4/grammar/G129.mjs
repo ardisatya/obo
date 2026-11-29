@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Dalam pengumuman kereta sebelum tiba di stasiun akhir, penumpang diminta memeriksa kembali barang bawaannya menggunakan 確認[かくにん]する. Pilih bentuk yang tepat.",
-        "In a train announcement before the terminal station, passengers are asked to check their belongings using 確認[かくにん]する. Choose the right form."
+        "Susun empat potongan berikut untuk mempersilakan tamu duduk dengan sangat sopan.",
+        "Arrange the four pieces to politely invite a guest to take a seat."
       ],
-      "stem": "お忘[わす]れ物[もの]がないか、もう一度[いちど]＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "どうぞ、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "ご確認[かくにん]ください",
+          "こちらの",
           [
-            "Tepat. 確認[かくにん] adalah kata serapan Tionghoa, sehingga memakai ご dan melepas する menjadi ご確認[かくにん]ください.",
-            "Correct. 確認[かくにん] is a Sino-Japanese noun, so it takes ご and drops する to become ご確認[かくにん]ください."
+            "こちらの menunjuk kursi di sini dengan sopan di slot pertama.",
+            "こちらの politely indicates this seat in slot 1."
           ]
         ],
         [
-          "お確認[かくにん]ください",
+          "ください",
           [
-            "Nomina Sino-Jepang seperti 確認[かくにん] lazim memakai awalan ご, bukan お.",
-            "Two-kanji Sino-Japanese nouns like 確認[かくにん] take the prefix ご rather than お."
+            "ください menutup permintaan hormat di slot terakhir.",
+            "ください closes the respectful request in the final slot."
           ]
         ],
         [
-          "ご確認[かくにん]します",
+          "おかけ",
           [
-            "ご確認[かくにん]します merendahkan tindakan pembicara (saya akan memeriksa), bukan meminta penumpang memeriksa.",
-            "ご確認[かくにん]します humbles the speaker’s action (I will check) rather than asking passengers to check."
+            "Tepat. Urutannya どうぞ、こちらの椅子[いす]におかけください。",
+            "Correct. The order is どうぞ、こちらの椅子[いす]におかけください。"
           ]
         ],
         [
-          "ご確認[かくにん]になります",
+          "椅子[いす]に",
           [
-            "ご確認[かくにん]になります adalah pernyataan hormat bahwa seseorang memeriksa, bukan instruksi kepada penumpang.",
-            "ご確認[かくにん]になります is a respectful statement that someone checks, not an instruction to passengers."
+            "椅子[いす]に menyebut kursi tujuan di slot kedua.",
+            "椅子[いす]に names the chair in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "correctOptionId": "c",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Staf lobi hotel ingin mempersilakan tamu duduk di sofa sambil menunggu kunci kamar disiapkan. Pilih ucapan yang sesuai arah kesopanannya.",
-        "A hotel lobby attendant wants to invite a guest to sit on the sofa while the room key is prepared. Choose the expression with the right honorific direction."
+        "Lengkapi pengumuman sopan berikut: silakan tunggu sebentar di ruang tunggu.",
+        "Complete this polite announcement: please wait a moment in the lobby."
       ],
-      "stem": "鍵[かぎ]を用意[ようい]いたしますので、どうぞこちらのソファに＿＿。",
-      "choices": [
-        [
-          "お座[すわ]りします",
+      "stem": "",
+      "explanation": [
+        "お + akar ます 待[ま]ち + ください: お待[ま]ちください.",
+        "お + ます-stem 待[ま]ち + ください: お待[ま]ちください."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ロビーで少々[しょうしょう]",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "お座[すわ]りします berarti staf sendiri yang akan duduk secara rendah hati, bukan mempersilakan tamu.",
-            "お座[すわ]りします means the staff member will humbly sit down, not inviting the guest."
+            "silakan menunggu (待[ま]つ · お〜ください)",
+            "please wait (待[ま]つ · お〜ください)"
           ]
         ],
-        [
-          "お座[すわ]りになりました",
+        "accepted": [
           [
-            "お座[すわ]りになりました melaporkan secara lampau bahwa tamu sudah duduk, tidak cocok dengan どうぞ.",
-            "お座[すわ]りになりました reports in the past tense that the guest already sat down, clashing with どうぞ."
+            "お待[ま]ちください"
+          ],
+          [
+            "おまちください"
           ]
         ],
-        [
-          "お座[すわ]りください",
-          [
-            "Tepat. Setelah どうぞ, お座[すわ]りください dengan halus mempersilakan tamu duduk sambil menunggu.",
-            "Correct. Following どうぞ, お座[すわ]りください courteously invites the guest to take a seat while waiting."
-          ]
-        ],
-        [
-          "座[すわ]っております",
-          [
-            "座[すわ]っております menyatakan pihak pembicara sedang duduk dengan rendah hati, bukan meminta tamu duduk.",
-            "座[すわ]っております humbly states that someone on the speaker’s side is sitting, not inviting the guest."
-          ]
+        "sample": "ロビーで少々[しょうしょう]お待[ま]ちください。",
+        "traps": [
+          {
+            "patterns": [
+              "お待[ま]ってください",
+              "おまってください"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て setelah お; pakai akar ます 待[ま]ち: お待[ま]ちください.",
+              "Never use て-form after お; use ます-stem 待[ま]ち: お待[ま]ちください."
+            ]
+          },
+          {
+            "patterns": [
+              "ご待[ま]ちください",
+              "ごまちください"
+            ],
+            "feedback": [
+              "Verba asli Jepang 待[ま]つ memakai awalan お, bukan ご: お待[ま]ちください.",
+              "Native Japanese verb 待[ま]つ takes お, not ご: お待[ま]ちください."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi pemberitahuan berikut dengan kata serapan Tiongkok: harap berhati-hati (注意[ちゅうい]) agar tidak ada barang tertinggal.",
+        "Complete this notice with a Sino-Japanese noun: please be careful (注意[ちゅうい]) not to leave belongings behind."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata benda suru (kango) memakai ご + Nomina + ください: ご注意[ちゅうい]ください.",
+        "Sino-Japanese suru nouns take ご + Noun + ください: ご注意[ちゅうい]ください."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "お忘[わす]れ物[もの]のないよう、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harap berhati-hati (注意[ちゅうい] · ご〜ください)",
+            "please be careful (注意[ちゅうい] · ご〜ください)"
+          ]
+        ],
+        "accepted": [
+          [
+            "ご注意[ちゅうい]ください"
+          ],
+          [
+            "ごちゅういください"
+          ]
+        ],
+        "sample": "お忘[わす]れ物[もの]のないよう、ご注意[ちゅうい]ください。",
+        "traps": [
+          {
+            "patterns": [
+              "お注意[ちゅうい]ください",
+              "おちゅういください"
+            ],
+            "feedback": [
+              "注意[ちゅうい] adalah kango, jadi memakai awalan ご: ご注意[ちゅうい]ください.",
+              "注意[ちゅうい] is Sino-Japanese, so it takes ご: ご注意[ちゅうい]ください."
+            ]
+          },
+          {
+            "patterns": [
+              "ご注意[ちゅうい]してください",
+              "ごちゅういしてください"
+            ],
+            "feedback": [
+              "Langsung ご注意[ちゅうい]ください tanpa して.",
+              "Use ご注意[ちゅうい]ください directly without して."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Pengunjung bertanya apakah boleh masuk ke ruang pameran sekarang. Persilakan masuk dengan sopan (入[はい]る).",
+        "A visitor asks if they may enter the hall now. Respectfully invite them in (入[はい]る)."
+      ],
+      "stem": "",
+      "explanation": [
+        "お + akar ます 入[はい]り + ください: お入[はい]りください.",
+        "お + ます-stem 入[はい]り + ください: お入[はい]りください."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "もう会場[かいじょう]に入[はい]ってもよろしいでしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、どうぞ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "silakan masuk (入[はい]る · お〜ください)",
+            "please enter (入[はい]る · お〜ください)"
+          ]
+        ],
+        "accepted": [
+          [
+            "お入[はい]りください"
+          ],
+          [
+            "おはいりください"
+          ]
+        ],
+        "sample": "はい、どうぞお入[はい]りください。",
+        "traps": [
+          {
+            "patterns": [
+              "お入[はい]ってください",
+              "おはいってください"
+            ],
+            "feedback": [
+              "Pakai akar ます 入[はい]り bukan bentuk て: お入[はい]りください.",
+              "Use ます-stem 入[はい]り not て-form: お入[はい]りください."
+            ]
+          },
+          {
+            "patterns": [
+              "ご入[はい]りください",
+              "ごはいりください"
+            ],
+            "feedback": [
+              "入[はい]る adalah verba asli Jepang, jadi memakai お: お入[はい]りください.",
+              "入[はい]る is a native verb, so it takes お: お入[はい]りください."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

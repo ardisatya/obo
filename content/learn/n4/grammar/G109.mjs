@@ -321,83 +321,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca kalimat berikut, lalu pilih pernyataan yang paling tepat menjelaskan maksud pembicara.",
-        "Read the sentence below and choose the statement that accurately reflects the speaker’s meaning."
+        "Susun empat potongan berikut untuk menyatakan kamu belum tahu apakah besok cuaca cerah atau tidak.",
+        "Arrange the four pieces to say you do not know whether tomorrow will be sunny."
       ],
-      "stem": "駅[えき]のそばに駐車場[ちゅうしゃじょう]があるかどうか、まだ調[しら]べていません。",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          ["Pembicara sudah memastikan bahwa tidak ada tempat parkir di dekat stasiun.","The speaker has confirmed that there is no parking near the station."],
+          "晴[は]れる",
           [
-            "Kalimat menyatakan pembicara belum mengecek (まだ調[しら]べていません), bukan sudah memastikan ketiadaannya.",
-            "The sentence says the speaker has not checked yet (まだ調[しら]べていません), not that they confirmed there is none."
+            "晴[は]れる adalah bentuk biasa sebelum かどうか di slot pertama.",
+            "晴[は]れる is the plain form before かどうか in slot 1."
           ]
         ],
         [
-          ["Pembicara ingin tahu berapa tarif tempat parkir di dekat stasiun.","The speaker wants to know how much it costs to park near the station."],
+          "まだ",
           [
-            "Klausa 駐車場[ちゅうしゃじょう]があるかどうか menanyakan ada atau tidaknya tempat parkir, bukan harganya.",
-            "駐車場[ちゅうしゃじょう]があるかどうか asks whether a parking lot exists, not how much it costs."
+            "Tepat. Urutannya 明日[あした]、晴[は]れるかどうかまだ分[わ]かりません。",
+            "Correct. The order is 明日[あした]、晴[は]れるかどうかまだ分[わ]かりません。"
           ]
         ],
         [
-          ["Pembicara lupa di mana letak pintu masuk tempat parkir stasiun.","The speaker forgot where the entrance to the station parking lot is."],
+          "分[わ]かりません",
           [
-            "Tidak ada kata tanya どこ; yang belum diperiksa adalah ada tidaknya tempat parkir di dekat stasiun.",
-            "There is no question word どこ; what remains unchecked is whether parking is available near the station."
+            "分[わ]かりません menutup ketidaktahuan di slot terakhir.",
+            "分[わ]かりません closes the uncertainty in the final slot."
           ]
         ],
         [
-          ["Pembicara belum mengecek apakah ada tempat parkir di dekat stasiun atau tidak.","The speaker has not checked whether there is a parking lot near the station."],
+          "かどうか",
           [
-            "Tepat. あるかどうか menyematkan pertanyaan ya-tidak tentang keberadaan tempat parkir sebelum まだ調[しら]べていません.",
-            "Correct. あるかどうか embeds the yes-or-no question about whether parking exists before まだ調[しら]べていません."
+            "かどうか menyematkan pertanyaan ya/tidak di slot kedua.",
+            "かどうか embeds the yes/no question in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya belum tahu apakah tempat ini aman di malam hari”, tetapi keliru memakai だ sebelum かどうか. Pilih perbaikan yang benar.",
-        "A learner wants to say “I don’t know yet whether this area is safe at night,” but mistakenly used だ before かどうか. Choose the correct revision."
+        "Lengkapi kalimat berikut: tolong periksa apakah toko itu buka hari Minggu.",
+        "Complete this sentence: please check whether that shop is open on Sunday."
       ],
-      "stem": "この辺[あた]りは夜[よる]安全[あんぜん]だかどうか、まだ分[わ]かりません。",
-      "choices": [
-        [
-          "この辺[あた]りは夜[よる]安全[あんぜん]なかどうか、まだ分[わ]かりません。",
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa 開[あ]いている + かどうか tanpa ます: 開[あ]いているかどうか.",
+        "Plain form 開[あ]いている + かどうか without ます: 開[あ]いているかどうか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あのお店[みせ]が日曜日[にちようび]も",
+            "after": "調[しら]べてください。"
+          }
+        ],
+        "cues": [
           [
-            "Adjektiva な tidak menambahkan な di depan かどうか; sambungkan pangkal 安全[あんぜん] secara langsung.",
-            "A な-adjective does not take な before かどうか; attach the stem 安全[あんぜん] directly."
+            "apakah buka atau tidak (開[あ]いている + かどうか)",
+            "whether it is open (開[あ]いている + かどうか)"
           ]
         ],
-        [
-          "この辺[あた]りは夜[よる]安全[あんぜん]かどうか、まだ分[わ]かりません。",
+        "accepted": [
           [
-            "Tepat. Menghapus だ setelah adjektiva な 安全[あんぜん] menghasilkan bentuk baku 安全[あんぜん]かどうか.",
-            "Correct. Dropping だ after the な-adjective 安全[あんぜん] gives the standard form 安全[あんぜん]かどうか."
+            "開[あ]いているかどうか"
+          ],
+          [
+            "あいているかどうか"
           ]
         ],
-        [
-          "この辺[あた]りは夜[よる]安全[あんぜん]ですかどうか、まだ分[わ]かりません。",
-          [
-            "Bentuk sopan です tidak boleh berada sebelum かどうか dalam klausa pertanyaan sisipan.",
-            "Polite です cannot appear before かどうか in an embedded question clause."
-          ]
-        ],
-        [
-          "この辺[あた]りは夜[よる]いつ安全[あんぜん]かどうか、まだ分[わ]かりません。",
-          [
-            "Menambahkan kata tanya いつ sekaligus mempertahankan かどうか justru menimbulkan kesalahan baru.",
-            "Adding the question word いつ while keeping かどうか introduces a new grammatical error."
-          ]
+        "sample": "あのお店[みせ]が日曜日[にちようび]も開[あ]いているかどうか調[しら]べてください。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]いていますかどうか",
+              "あいていますかどうか"
+            ],
+            "feedback": [
+              "Sebelum かどうか gunakan bentuk biasa 開[あ]いている, bukan ます.",
+              "Before かどうか use plain 開[あ]いている, not ます."
+            ]
+          },
+          {
+            "patterns": [
+              "開[あ]いているか",
+              "あいているか"
+            ],
+            "feedback": [
+              "Untuk pertanyaan ya/tidak tanpa kata tanya, gunakan bentuk lengkap 開[あ]いているかどうか.",
+              "For a yes/no clause without a question word, use the full 開[あ]いているかどうか."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan kata sifat な: saya tidak tahu apakah jalan itu aman (安全[あんぜん]) pada malam hari.",
+        "Complete this sentence with a な-adjective: I do not know whether that road is safe (安全[あんぜん]) at night."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な dan nomina membuang だ sebelum かどうか: 安全[あんぜん]かどうか.",
+        "な-adjectives and nouns drop だ before かどうか: 安全[あんぜん]かどうか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夜[よる]、あの道[みち]が",
+            "after": "分[わ]かりません。"
+          }
+        ],
+        "cues": [
+          [
+            "apakah aman atau tidak (安全[あんぜん] + かどうか)",
+            "whether it is safe (安全[あんぜん] + かどうか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "安全[あんぜん]かどうか"
+          ],
+          [
+            "あんぜんかどうか"
+          ]
+        ],
+        "sample": "夜[よる]、あの道[みち]が安全[あんぜん]かどうか分[わ]かりません。",
+        "traps": [
+          {
+            "patterns": [
+              "安全[あんぜん]だかどうか",
+              "あんぜんだかどうか"
+            ],
+            "feedback": [
+              "Buang だ sebelum かどうか: 安全[あんぜん]かどうか.",
+              "Drop だ before かどうか: 安全[あんぜん]かどうか."
+            ]
+          },
+          {
+            "patterns": [
+              "安全[あんぜん]なかどうか",
+              "あんぜんなかどうか"
+            ],
+            "feedback": [
+              "Jangan pakai な sebelum かどうか: langsung 安全[あんぜん]かどうか.",
+              "Do not add な before かどうか: just 安全[あんぜん]かどうか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekanmu bertanya apakah kamu tahu rapat sore ini jadi diadakan atau tidak. Jawab bahwa kamu belum tahu apakah rapatnya ada.",
+        "Your coworker asks if today’s meeting is happening. Reply that you do not know whether there is a meeting."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa ある + かどうか: あるかどうか分[わ]かりません.",
+        "Plain ある + かどうか: あるかどうか分[わ]かりません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "午後[ごご]の会議[かいぎ]、今日[きょう]はありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、今日[きょう]会議[かいぎ]が",
+            "after": "分[わ]かりません。"
+          }
+        ],
+        "cues": [
+          [
+            "apakah ada atau tidak (ある + かどうか)",
+            "whether there is one (ある + かどうか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "あるかどうか"
+          ]
+        ],
+        "sample": "すみません、今日[きょう]会議[かいぎ]があるかどうか分[わ]かりません。",
+        "traps": [
+          {
+            "patterns": [
+              "ありますかどうか"
+            ],
+            "feedback": [
+              "Ubah あります ke bentuk biasa ある sebelum かどうか: あるかどうか.",
+              "Change あります to plain ある before かどうか: あるかどうか."
+            ]
+          },
+          {
+            "patterns": [
+              "あるだかどうか"
+            ],
+            "feedback": [
+              "Verba langsung diikuti かどうか tanpa だ: あるかどうか.",
+              "Verbs attach directly to かどうか without だ: あるかどうか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

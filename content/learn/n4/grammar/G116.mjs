@@ -310,83 +310,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Bandingkan dua kalimat pasif tentang pujian guru dan penemuan obat. Mana penggunaan penanda pelaku yang paling alami untuk cerita seseorang dipuji guru?",
-        "Compare passive sentences about a teacher’s praise and a discovery. Which sentence uses the most natural agent marker for being praised by a teacher?"
+        "Susun empat potongan berikut untuk menyatakan bahwa lagu ini diciptakan oleh musisi terkenal.",
+        "Arrange the four pieces to say this song was created by a famous musician."
       ],
-      "stem": "テストでいい点[てん]を取[と]って、＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "この曲[きょく]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "先生[せんせい]によって褒[ほ]められました",
+          "有名[ゆうめい]な",
           [
-            "によって terlalu kaku untuk peristiwa interpersonal biasa seperti dipuji guru; gunakan に.",
-            "によって is too stiff for an ordinary interpersonal event like being praised by a teacher; use に."
+            "有名[ゆうめい]な menerangkan musisi di slot pertama.",
+            "有名[ゆうめい]な modifies the musician in slot 1."
           ]
         ],
         [
-          "先生[せんせい]に褒[ほ]められました",
+          "によって",
           [
-            "Tepat. Untuk tindakan antarpribadi seperti dipuji guru, partikel に adalah penanda pelaku yang alami.",
-            "Correct. For an interpersonal action like being praised by a teacher, the particle に is the natural agent marker."
+            "Tepat. Urutannya この曲[きょく]は有名[ゆうめい]な音楽家[おんがくか]によって作[つく]られました。",
+            "Correct. The order is この曲[きょく]は有名[ゆうめい]な音楽家[おんがくか]によって作[つく]られました。"
           ]
         ],
         [
-          "先生[せんせい]によって褒[ほ]めました",
+          "作[つく]られました",
           [
-            "Selain によって tidak cocok untuk pujian, 褒[ほ]めました juga masih berbentuk aktif, bukan pasif.",
-            "Not only does によって clash with praise, 褒[ほ]めました is also active rather than passive."
+            "作[つく]られました menutup kalimat pasif penciptaan di slot terakhir.",
+            "作[つく]られました closes the creation passive in the final slot."
           ]
         ],
         [
-          "先生[せんせい]を褒[ほ]められました",
+          "音楽家[おんがくか]",
           [
-            "Partikel を menandai objek, bukan pelaku yang memberikan pujian dalam kalimat pasif.",
-            "The particle を marks a direct object, not the person giving praise in a passive sentence."
+            "音楽家[おんがくか] menyebut pencipta di slot kedua.",
+            "音楽家[おんがくか] names the creator in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar menulis kalimat presentasi “Obat baru ini ditemukan oleh tim peneliti muda”, tetapi kata kerjanya masih aktif. Pilih perbaikan yang benar.",
-        "A learner wrote a presentation slide saying “This new medicine was discovered by a young research team,” but left the verb active. Choose the right correction."
+        "Lengkapi kalimat berikut: telepon diciptakan (発明[はつめい]する) oleh Bell.",
+        "Complete this sentence: the telephone was invented (発明[はつめい]する) by Bell."
       ],
-      "stem": "この新[あたら]しい薬[くすり]は、若[わか]い研究[けんきゅう]チームによって（発見[はっけん]しました）。",
-      "choices": [
-        [
-          "発見[はっけん]できました",
+      "stem": "",
+      "explanation": [
+        "Menyebut penemu/pencipta dalam kalimat pasif memakai によって: ベルによって発明[はつめい]されました.",
+        "Naming an inventor in a passive sentence uses によって: ベルによって発明[はつめい]されました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "電話[でんわ]はベル",
+            "after": "発明[はつめい]されました。"
+          }
+        ],
+        "cues": [
           [
-            "発見[はっけん]できました adalah bentuk potensial (berhasil bisa menemukan), bukan bentuk pasif.",
-            "発見[はっけん]できました is the potential form (was able to discover), not the passive form."
+            "oleh (penanda pencipta/penemu · によって)",
+            "by (creator/inventor marker · によって)"
           ]
         ],
-        [
-          "発見[はっけん]させました",
+        "accepted": [
           [
-            "発見[はっけん]させました adalah bentuk kausatif (membuat orang menemukan), tidak sesuai dengan topik obat.",
-            "発見[はっけん]させました is the causative form (made someone discover), which clashes with the medicine topic."
+            "によって"
           ]
         ],
-        [
-          "発見[はっけん]しられました",
-          [
-            "Bentuk pasif tak beraturan dari する adalah される, bukan しられる.",
-            "The irregular passive form of する is される, not しられる."
-          ]
-        ],
-        [
-          "発見[はっけん]されました",
-          [
-            "Tepat. Dengan この新[あたら]しい薬[くすり]は sebagai topik dan によって sebagai penanda pelaku, 発見[はっけん]する berubah menjadi pasif lampau sopan 発見[はっけん]されました.",
-            "Correct. With この新[あたら]しい薬[くすり]は as the topic and によって marking the agent, 発見[はっけん]する becomes the polite past passive 発見[はっけん]されました."
-          ]
+        "sample": "電話[でんわ]はベルによって発明[はつめい]されました。",
+        "traps": [
+          {
+            "patterns": [
+              "に"
+            ],
+            "feedback": [
+              "Untuk karya, penemuan, atau bangunan penting, gunakan によって untuk menandai pencipta/penemu.",
+              "For works, inventions, or landmarks, use によって to mark the creator/inventor."
+            ]
+          },
+          {
+            "patterns": [
+              "によると"
+            ],
+            "feedback": [
+              "によると berarti “menurut sumber berita”; penanda pencipta adalah によって.",
+              "によると means “according to a source”; the creator marker is によって."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: lukisan ini dilukis oleh pelukis Jepang pada abad ke-19.",
+        "Complete this sentence: this painting was painted by a Japanese painter."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan によって + pasif lampau 描[か]かれました.",
+        "Use によって + past passive 描[か]かれました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この絵[え]は日本[にほん]の画家[がか]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dilukis oleh (によって + 描[か]く · pasif lampau) · sopan",
+            "was painted by (によって + 描[か]く · past passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "によって描[か]かれました"
+          ],
+          [
+            "によってかかれました"
+          ]
+        ],
+        "sample": "この絵[え]は日本[にほん]の画家[がか]によって描[か]かれました。",
+        "traps": [
+          {
+            "patterns": [
+              "によると描[か]かれました",
+              "によるとかかれました"
+            ],
+            "feedback": [
+              "Untuk pencipta karya, pakai によって bukan によると: によって描[か]かれました.",
+              "For a work’s creator, use によって not によると: によって描[か]かれました."
+            ]
+          },
+          {
+            "patterns": [
+              "によって描[か]きました",
+              "によってかきました"
+            ],
+            "feedback": [
+              "Subjeknya この絵[え]は, jadi pakai verba pasif 描[か]かれました.",
+              "With subject この絵[え]は, use passive 描[か]かれました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Pengunjung museum bertanya siapa penulis buku lama ini. Jawab bahwa buku ini ditulis oleh penulis terkenal.",
+        "A museum visitor asks who wrote this old book. Reply that it was written by a famous author."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gabungkan によって + 書[か]かれました.",
+        "Combine によって + 書[か]かれました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この古[ふる]い本[ほん]は誰[だれ]が書[か]いたのですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "百年[ひゃくねん]前[まえ]に有名[ゆうめい]な作家[さっか]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "ditulis oleh (によって + 書[か]く · pasif lampau) · sopan",
+            "was written by (によって + 書[か]く · past passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "によって書[か]かれました"
+          ],
+          [
+            "によってかかれました"
+          ]
+        ],
+        "sample": "百年[ひゃくねん]前[まえ]に有名[ゆうめい]な作家[さっか]によって書[か]かれました。",
+        "traps": [
+          {
+            "patterns": [
+              "によって書[か]きました",
+              "によってかきました"
+            ],
+            "feedback": [
+              "Kalimat ini bertopik buku tersebut, jadi gunakan pasif によって書[か]かれました.",
+              "The implicit topic is the book, so use passive によって書[か]かれました."
+            ]
+          },
+          {
+            "patterns": [
+              "によると書[か]かれました",
+              "によるとかかれました"
+            ],
+            "feedback": [
+              "Gunakan によって (oleh pencipta), bukan によると.",
+              "Use によって (by the creator), not によると."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

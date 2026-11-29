@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N4-U17-P1",
+  "title": [
+    "Kunjungan ke museum lokal",
+    "A visit to the local museum"
+  ],
+  "segments": [
+    "先週[せんしゅう]、古[ふる]い資料館[しりょうかん]を見学[けんがく]しました。この建物[たてもの]は百年[ひゃくねん]前[まえ]に有名[ゆうめい]な大工[だいく]",
+    {
+      "blank": 1
+    },
+    "建[た]てられました。館内[かんない]の特別[とくべつ]な部屋[へや]はふだん",
+    {
+      "blank": 2
+    },
+    "が、今月[こんげつ]だけ公開[こうかい]されています。この町[まち]の伝統[でんとう]料理[りょうり]は体[からだ]にいい",
+    {
+      "blank": 3
+    },
+    "そうです。帰[かえ]りに道[みち]に迷[まよ]いましたが、親切[しんせつ]な人[ひと]に駅[えき]まで案内[あんない]して",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U17-MR",
   "unitId": "U17",
   "title": [
     "Mini-review Unit 17 · Bentuk pasif dan kejadian",
-    "Unit 17 Mini-review · Passive forms and events"
+    "Unit 17 Mini-review · Passive voice and events"
   ],
   "questions": [
     {
@@ -11,68 +38,68 @@ export default {
       "objectiveId": "G113",
       "skill": "form",
       "prompt": [
-        "Ruangan ini dipakai oleh para mahasiswa setiap hari. Pilih bentuk pasif yang benar untuk kata kerja 使[つか]う.",
-        "This room is used by students every day. Choose the correct passive form of the verb 使[つか]う."
+        "Pilih bentuk pasif yang benar dari verba Golongan 1 使[つか]う.",
+        "Choose the correct passive form of Group 1 verb 使[つか]う."
       ],
-      "stem": "この部屋[へや]は毎日[まいにち]学生[がくせい]に＿＿。",
+      "stem": "このホールはコンサートによく＿＿。",
       "options": [
-        "使[つか]あれています",
-        "使[つか]われています",
-        "使[つか]いられています",
-        "使[つか]うれています"
+        "使[つか]われます",
+        "使[つか]います",
+        "使[つか]いられます",
+        "使[つか]えます"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Kata kerja godan berakhiran う berubah menjadi わ sebelum れる, bukan あ.",
-          "Godan verbs ending in う change to わ before れる, not あ."
+          "Tepat. Golongan 1 使[つか]う mengubah う → われる: 使[つか]われます.",
+          "Correct. Group 1 使[つか]う changes う → われる: 使[つか]われます."
         ],
         [
-          "Tepat. 使[つか]う berubah menjadi bentuk pasif 使[つか]われる, lalu menjadi 使[つか]われています untuk keadaan rutin.",
-          "Correct. 使[つか]う forms the passive 使[つか]われる, giving 使[つか]われています for regular use."
+          "使[つか]います adalah bentuk aktif.",
+          "使[つか]います is the active form."
         ],
         [
-          "られ dipakai untuk verba ichidan; 使[つか]う adalah verba godan sehingga tidak memakai pangkal ます + られる.",
-          "られる is for ichidan verbs; 使[つか]う is a godan verb and does not attach られる to the ます-stem."
+          "使[つか]いられます salah bentuk karena mengambil akar ます.",
+          "使[つか]いられます is invalid because it uses the ます-stem."
         ],
         [
-          "Bentuk kamus 使[つか]う tidak bisa langsung ditempeli れています.",
-          "The dictionary form 使[つか]う cannot attach れています directly."
+          "使[つか]えます adalah bentuk potensial (“bisa dipakai”).",
+          "使[つか]えます is potential (“can use”)."
         ]
       ]
     },
     {
       "id": "U17-MR-Q2",
       "objectiveId": "G114",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Setelah presentasi, kamu dipuji oleh guru. Pilih kelanjutan kalimat pasif langsung dengan penanda pelaku yang tepat.",
-        "After your presentation, you were praised by your teacher. Choose the direct passive continuation with the right agent marker."
+        "Pilih partikel penanda pelaku yang tepat dalam kalimat pasif berikut.",
+        "Choose the right actor marker in this passive sentence."
       ],
-      "stem": "発表[はっぴょう]のあと、私[わたし]は先生[せんせい]＿＿。",
+      "stem": "弟[おとうと]は母[はは]＿＿部屋[へや]を片[かた]づけるように注意[ちゅうい]されました。",
       "options": [
-        "にほめられました",
-        "をほめられました",
-        "にほめました",
-        "がほめました"
+        "に",
+        "を",
+        "で",
+        "へ"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Dalam pola pasif AはBにVられる, partikel に menandai pelaku (先生[せんせい]) yang melakukan tindakan.",
-          "Correct. In the passive pattern AはBにVられる, に marks the agent (先生[せんせい]) performing the action."
+          "Tepat. Pelaku tindakan dalam kalimat pasif ditandai dengan partikel に.",
+          "Correct. The actor in a passive sentence is marked with に."
         ],
         [
-          "Partikel を menandai objek, bukan pelaku tindakan pada kalimat pasif.",
-          "The particle を marks a direct object, not the agent in a passive sentence."
+          "を menandai objek langsung, bukan pelaku.",
+          "を marks a direct object, not the actor."
         ],
         [
-          "ほめました adalah bentuk aktif, sehingga tidak cocok dengan penanda pelaku に dan makna dipuji.",
-          "ほめました is active, so it clashes with the agent marker に and the meaning of being praised."
+          "で menandai tempat atau alat, bukan pelaku orang.",
+          "で marks a place or tool, not a human actor."
         ],
         [
-          "先生[せんせい]がほめました tidak cocok setelah topik 私[わたし]は jika tidak jelas siapa yang dipuji.",
-          "先生[せんせい]がほめました uses the active form and breaks the passive framing centered on 私[わたし]は."
+          "へ menandai arah tujuan.",
+          "へ marks direction."
         ]
       ]
     },
@@ -81,68 +108,68 @@ export default {
       "objectiveId": "G115",
       "skill": "nuance",
       "prompt": [
-        "Di dalam kereta yang penuh sesak, kakimu terinjak oleh orang tak dikenal dan itu membuatmu kesal. Pilih bentuk pasif terdampak yang tepat.",
-        "On a packed train, a stranger stepped on your foot and it bothered you. Choose the right affected-person passive form."
+        "Pilih bentuk yang tepat untuk pasif terdampak ketika barang milik pembicara dikenai tindakan.",
+        "Choose the right affected-passive form when the speaker’s item is acted on."
       ],
-      "stem": "満員電車[まんいんでんしゃ]で、知[し]らない人[ひと]に足[あし]を＿＿。",
+      "stem": "昨日[きのう]、弟[おとうと]に大切[たいせつ]な漫画[まんが]を＿＿。",
       "options": [
-        "踏[ふ]みました",
-        "踏[ふ]んでもらいました",
-        "踏[ふ]まれました",
-        "踏[ふ]まないでいました"
+        "汚[よご]されました",
+        "汚[よご]しました",
+        "汚[よご]してあげました",
+        "汚[よご]してもらいました"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "踏[ふ]みました adalah bentuk aktif yang berarti pembicara yang menginjak, bukan terkena dampak.",
-          "踏[ふ]みました is active and would mean the speaker stepped on someone, not suffered the action."
+          "Tepat. 弟[おとうと]に漫画[まんが]を汚[よご]されました menyatakan ketidaknyamanan karena komik dikotori adik.",
+          "Correct. 弟[おとうと]に漫画[まんが]を汚[よご]されました expresses annoyance that your comic got dirtied."
         ],
         [
-          "踏[ふ]んでもらいました menyiratkan pembicara menerima bantuan atau manfaat, berlawanan dengan situasi terinjak.",
-          "踏[ふ]んでもらいました implies receiving a welcome favor, the opposite of getting stepped on."
+          "汚[よご]しました adalah aktif yang berarti kamu sendiri mengotorinya.",
+          "汚[よご]しました is active, meaning you dirtied it yourself."
         ],
         [
-          "Tepat. Pola Bに 物[もの]を V受身形[うけみけい] (足[あし]を踏[ふ]まれました) menyoroti dampak negatif yang dialami pembicara.",
-          "Correct. The pattern Bに objectを passive (足[あし]を踏[ふ]まれました) highlights the unwanted effect on the speaker."
+          "あげました berarti memberi bantuan, tidak masuk akal di sini.",
+          "あげました means doing a favor, which makes no sense here."
         ],
         [
-          "踏[ふ]まないでいました berarti tetap tidak menginjak, tidak sesuai dengan konteks kejadian.",
-          "踏[ふ]まないでいました means refrained from stepping, which does not fit the event."
+          "もらいました untuk hal yang disyukuri, bukan barang dikotori.",
+          "もらいました is for welcome favors, not getting an item dirtied."
         ]
       ]
     },
     {
       "id": "U17-MR-Q4",
-      "objectiveId": "G116",
-      "skill": "nuance",
+      "objectiveId": "G118",
+      "skill": "form",
       "prompt": [
-        "Jembatan ini dirancang seratus tahun lalu oleh seorang arsitek terkenal. Pilih penanda pelaku yang lazim untuk karya atau rancangan.",
-        "This bridge was designed a hundred years ago by a famous architect. Choose the agent marker typically used for creations or designs."
+        "Pilih bentuk pasif negatif lampau yang tepat.",
+        "Choose the right past negative passive form."
       ],
-      "stem": "この橋[はし]は百年前[ひゃくねんまえ]に有名[ゆうめい]な建築家[けんちくか]＿＿設計[せっけい]されました。",
+      "stem": "その計画[けいかく]は反対[はんたい]が多[おお]くて、去年[きょねん]は＿＿。",
       "options": [
-        "を",
-        "から",
-        "まで",
-        "によって"
+        "選[えら]ばれませんでした",
+        "選[えら]びませんでした",
+        "選[えら]ばれません",
+        "選[えら]ばりませんでした"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "Partikel を tidak dipakai untuk menyebut pencipta atau perancang dalam kalimat pasif.",
-          "The particle を cannot mark the creator or designer in a passive sentence."
+          "Tepat. 選[えら]ばれませんでした adalah bentuk pasif negatif lampau untuk 去年[きょねん].",
+          "Correct. 選[えら]ばれませんでした is the past negative passive matching 去年[きょねん]."
         ],
         [
-          "から menyatakan titik asal atau pemberi, bukan pencipta suatu rancangan arsitektur.",
-          "から indicates a starting point or source rather than the creator of an architectural design."
+          "選[えら]びませんでした adalah bentuk aktif.",
+          "選[えら]びませんでした is active."
         ],
         [
-          "まで menyatakan batas waktu atau tempat, bukan pelaku tindakan pasif.",
-          "まで marks a limit in time or space, not the agent of a passive verb."
+          "選[えら]ばれません adalah non-lampau, tidak cocok dengan 去年[きょねん].",
+          "選[えら]ばれません is non-past, clashing with 去年[きょねん]."
         ],
         [
-          "Tepat. 〜によって dipakai dalam kalimat pasif untuk menyebut pelaku penciptaan, penemuan, atau rancangan seperti 設計[せっけい]されました.",
-          "Correct. 〜によって names the agent in passive sentences describing creations, discoveries, or designs such as 設計[せっけい]されました."
+          "選[えら]ばりませんでした bukan konjugasi pasif yang valid.",
+          "選[えら]ばりませんでした is not a valid passive conjugation."
         ]
       ]
     },
@@ -151,222 +178,537 @@ export default {
       "objectiveId": "G119",
       "skill": "nuance",
       "prompt": [
-        "Komputermu rusak, lalu temanmu berbaik hati memperbaikinya untukmu. Kamu ingin menekankan bahwa kamu menerima bantuan darinya. Pilih ungkapan yang tepat.",
-        "Your computer broke, and your friend kindly fixed it for you. You want to highlight receiving that favor. Choose the best expression."
+        "Pilih bentuk yang paling alami ketika kamu bersyukur dibantu teman mengoreksi esai.",
+        "Choose the most natural form when grateful that a friend checked your essay."
       ],
-      "stem": "パソコンが壊[こわ]れたので、友達[ともだち]に＿＿。",
+      "stem": "日本語[にほんご]のメールを友達[ともだち]に＿＿。",
       "options": [
-        "直[なお]されました",
-        "直[なお]してもらいました",
-        "直[なお]しました",
-        "直[なお]されませんでした"
+        "見[み]てもらいました",
+        "見[み]られました",
+        "見[み]ました",
+        "見[み]てあげました"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Pasif 直[なお]されました terdengar netral atau justru terkesan terganggu, tidak menonjolkan rasa terima kasih atas bantuan.",
-          "Passive 直[なお]されました sounds neutral or even mildly inconvenienced, rather than expressing gratitude for help."
+          "Tepat. Bantuan yang disyukuri dari teman memakai 見[み]てもらいました.",
+          "Correct. A welcome favor from a friend uses 見[み]てもらいました."
         ],
         [
-          "Tepat. 〜てもらいました menyatakan bahwa pembicara menerima bantuan atau manfaat dari tindakan teman.",
-          "Correct. 〜てもらいました shows that the speaker gratefully received a favor from their friend."
+          "見[み]られました bernuansa emailmu ketahuan/dilihat tanpa izin.",
+          "見[み]られました implies someone saw your email unexpectedly or intrusively."
         ],
         [
-          "直[なお]しました adalah bentuk aktif sehingga berarti pembicara sendiri yang memperbaiki, tidak cocok dengan 友達[ともだち]に.",
-          "直[なお]しました is active and implies the speaker fixed it themselves, clashing with 友達[ともだち]に."
+          "見[み]ました adalah aktif, tidak cocok dengan 友達[ともだち]に.",
+          "見[み]ました is active and clashes with 友達[ともだち]に."
         ],
         [
-          "直[なお]されませんでした adalah pasif negatif yang tidak menyatakan penerimaan bantuan.",
-          "直[なお]されませんでした is a negative passive and does not express receiving help."
+          "見[み]てあげました berarti kamu yang memeriksa email teman.",
+          "見[み]てあげました means you checked your friend’s email."
         ]
       ]
     },
     {
       "id": "U17-MR-Q6",
-      "objectiveId": "G117",
-      "skill": "context",
+      "objectiveId": "G114",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog di depan kuil berikut, lalu lengkapi ucapan B yang menyampaikan cerita umum yang beredar di masyarakat.",
-        "Read the dialogue outside a shrine and complete B’s reply reporting what is generally said."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu dipuji oleh atasan di rapat.",
+        "Arrange the four pieces to say you were praised by your boss at the meeting."
       ],
-      "stem": "A: あの神社[じんじゃ]の大[おお]きな木[き]は古[ふる]そうですね。\nB: ええ、五百年前[ごひゃくねんまえ]に植[う]えられた＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]の会議[かいぎ]で",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "と言[い]われています",
-        "と言[い]いました",
-        "に言[い]われました",
-        "と言[い]ってもらいました"
+        "ほめられました",
+        "部長[ぶちょう]に",
+        "私[わたし]は",
+        "発表[はっぴょう]を"
       ],
-      "answer": 0,
+      "correctOrder": [
+        "c",
+        "b",
+        "d",
+        "a"
+      ],
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. 〜と言[い]われています menyampaikan informasi yang beredar di masyarakat atau dipercaya secara umum.",
-          "Correct. 〜と言[い]われています reports information generally said or passed down without naming a specific speaker."
+          "ほめられました menutup kalimat pasif di slot terakhir.",
+          "ほめられました closes the passive sentence in the final slot."
         ],
         [
-          "と言[い]いました memerlukan penutur tertentu yang baru saja mengucapkan hal itu, bukan tradisi umum.",
-          "と言[い]いました implies a specific person said it rather than general lore."
+          "部長[ぶちょう]に menandai pelaku dengan に di slot kedua.",
+          "部長[ぶちょう]に marks the actor with に in slot 2."
         ],
         [
-          "に言[い]われました memakai partikel pelaku に yang salah untuk kutipan isi ucapan.",
-          "に言[い]われました uses the agent particle に instead of the quotation particle と."
+          "私[わたし]は menetapkan penerima pujian sebagai topik di slot pertama.",
+          "私[わたし]は sets the topic in slot 1."
         ],
         [
-          "と言[い]ってもらいました berarti seseorang berbaik hati mengucapkan sesuatu untuk kita, tidak sesuai dengan konteks tradisi.",
-          "と言[い]ってもらいました means someone kindly said something for you, which does not fit local tradition."
+          "Tepat. Urutannya 今日[きょう]の会議[かいぎ]で私[わたし]は部長[ぶちょう]に発表[はっぴょう]をほめられました。",
+          "Correct. The order is 今日[きょう]の会議[かいぎ]で私[わたし]は部長[ぶちょう]に発表[はっぴょう]をほめられました。"
         ]
       ]
     },
     {
       "id": "U17-MR-Q7",
-      "objectiveId": "G118",
-      "skill": "context",
+      "objectiveId": "G116",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan tentang lomba mengarang berikut, lalu pilih bentuk pasif lampau negatif yang tepat untuk melengkapi jawaban B.",
-        "Read the conversation about an essay contest and choose the right negative past passive form to complete B’s reply."
+        "Susun empat potongan berikut untuk menyatakan bahwa jembatan ini dirancang oleh arsitek terkenal.",
+        "Arrange the four pieces to say this bridge was designed by a famous architect."
       ],
-      "stem": "A: 作文[さくぶん]コンテスト、どうでしたか。\nB: 残念[ざんねん]ながら、私[わたし]の作文[さくぶん]は＿＿。来年[らいねん]また頑張[がんば]ります。",
+      "stem": "",
+      "starOrder": {
+        "before": "この橋[はし]は",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "選[えら]ばれました",
-        "選[えら]びませんでした",
-        "選[えら]ばれます",
-        "選[えら]ばれませんでした"
+        "建築家[けんちくか]",
+        "有名[ゆうめい]な",
+        "設計[せっけい]されました",
+        "によって"
+      ],
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
       ],
       "answer": 3,
       "feedback": [
         [
-          "選[えら]ばれました adalah bentuk positif (terpilih), bertentangan dengan 残念[ざんねん]ながら dan tekad mencoba lagi tahun depan.",
-          "選[えら]ばれました is affirmative (was selected), contradicting 残念[ざんねん]ながら and trying again next year."
+          "建築家[けんちくか] menyebut perancangnya di slot kedua.",
+          "建築家[けんちくか] names the architect in slot 2."
         ],
         [
-          "選[えら]びませんでした adalah bentuk aktif (tidak memilih), bukan bentuk pasif (tidak terpilih).",
-          "選[えら]びませんでした is active (did not choose), not passive (was not selected)."
+          "有名[ゆうめい]な menerangkan arsitek di slot pertama.",
+          "有名[ゆうめい]な modifies the architect in slot 1."
         ],
         [
-          "選[えら]ばれます adalah bentuk non-lampau positif, tidak sesuai dengan hasil lomba yang sudah lewat.",
-          "選[えら]ばれます is non-past affirmative and does not match the past contest result."
+          "設計[せっけい]されました menutup kalimat pasif di slot terakhir.",
+          "設計[せっけい]されました closes the passive sentence in the final slot."
         ],
         [
-          "Tepat. Bentuk pasif 選[えら]ばれる berkonjugasi seperti verba ichidan menjadi 選[えら]ばれませんでした (tidak terpilih).",
-          "Correct. Passive 選[えら]ばれる conjugates like an ichidan verb to 選[えら]ばれませんでした (was not selected)."
+          "Tepat. Urutannya この橋[はし]は有名[ゆうめい]な建築家[けんちくか]によって設計[せっけい]されました。",
+          "Correct. The order is この橋[はし]は有名[ゆうめい]な建築家[けんちくか]によって設計[せっけい]されました。"
         ]
       ]
     },
     {
       "id": "U17-MR-Q8",
-      "objectiveId": "G113",
-      "skill": "correction",
+      "objectiveId": "G117",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Karena teman datang mendadak, saya jadi tidak bisa belajar”, tetapi salah membentuk pasif kata kerja tidak beraturan 来[く]る. Pilih perbaikan yang benar.",
-        "A learner wants to say “Because a friend came over unexpectedly, I couldn’t study,” but misformed the passive of the irregular verb 来[く]る. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan anggapan umum bahwa tertawa baik bagi kesehatan.",
+        "Arrange the four pieces to state the saying that laughing is good for health."
       ],
-      "stem": "急[きゅう]に友達[ともだち]にくられて、勉強[べんきょう]できませんでした。",
+      "stem": "",
+      "starOrder": {
+        "before": "よく笑[わら]うことは",
+        "after": "。",
+        "starSlot": 2
+      },
       "options": [
-        "急[きゅう]に友達[ともだち]が来[き]て、勉強[べんきょう]できませんでした。",
-        "急[きゅう]に友達[ともだち]に来[こ]れて、勉強[べんきょう]できませんでした。",
-        "急[きゅう]に友達[ともだち]に来[こ]られて、勉強[べんきょう]できませんでした。",
-        "急[きゅう]に友達[ともだち]に来[く]れられて、勉強[べんきょう]できませんでした。"
+        "と言[い]われて",
+        "いい",
+        "健康[けんこう]に",
+        "います"
       ],
-      "answer": 2,
+      "correctOrder": [
+        "c",
+        "b",
+        "a",
+        "d"
+      ],
+      "answer": 0,
       "feedback": [
         [
-          "Kalimat aktif ini wajar dan menyampaikan kejadian yang sama. Tugasnya meminta bentuk pasif yang menonjolkan dampak kedatangan teman pada penutur.",
-          "This active sentence is grammatical and describes the same events. The task asks for the passive, which foregrounds the effect of the friend’s arrival on the speaker."
+          "Tepat. Urutannya よく笑[わら]うことは健康[けんこう]にいいと言[い]われています。",
+          "Correct. The order is よく笑[わら]うことは健康[けんこう]にいいと言[い]われています。"
         ],
         [
-          "来[こ]れて adalah bentuk potensial informal yang disingkat, bukan bentuk pasif.",
-          "来[こ]れて is a shortened informal potential form, not the passive form."
+          "いい melengkapi 健康[けんこう]に di slot kedua.",
+          "いい completes 健康[けんこう]に in slot 2."
         ],
         [
-          "Tepat. Bentuk pasif tidak beraturan dari 来[く]る adalah 来[こ]られる, sehingga bentuk て-nya menjadi 来[こ]られて.",
-          "Correct. The irregular passive of 来[く]る is 来[こ]られる, giving the て-form 来[こ]られて."
+          "健康[けんこう]に menyebut manfaat bagi kesehatan di slot pertama.",
+          "健康[けんこう]に names the benefit to health in slot 1."
         ],
         [
-          "来[く]れられて bukan bentuk pasif yang valid dari 来[く]る.",
-          "来[く]れられて is not a valid passive form of 来[く]る."
+          "います menutup ungkapan anggapan umum di slot terakhir.",
+          "います closes the common belief in the final slot."
         ]
       ]
     },
     {
       "id": "U17-MR-Q9",
-      "objectiveId": "G115",
-      "skill": "correction",
+      "objectiveId": "G116",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Kue saya dimakan oleh adik laki-laki (dan saya kesal)”, tetapi partikel に dan を tertukar. Pilih perbaikan yang benar.",
-        "A learner wants to say “My younger brother ate my cake (to my annoyance),” but swapped the particles に and を. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk menandai pembangun gedung bersejarah ini.",
+        "Choose the best option for blank (1) marking the builder of this historic building."
       ],
-      "stem": "私[わたし]は弟[おとうと]をケーキに食[た]べられました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "私[わたし]は弟[おとうと]にケーキを食[た]べられました。",
-        "私[わたし]は弟[おとうと]がケーキに食[た]べられました。",
-        "私[わたし]は弟[おとうと]にケーキを食[た]べました。",
-        "私[わたし]は弟[おとうと]によってケーキを食[た]べられました。"
+        "によって",
+        "によると",
+        "について",
+        "を"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Dalam pasif terdampak, pelaku (弟[おとうと]) ditandai に dan benda yang dikenai tindakan (ケーキ) ditandai を.",
-          "Correct. In the affected-person passive, the agent (弟[おとうと]) takes に and the object (ケーキ) takes を."
+          "Tepat. 有名[ゆうめい]な大工[だいく]によって建[た]てられました menandai pembuat bangunan.",
+          "Correct. 有名[ゆうめい]な大工[だいく]によって建[た]てられました marks the building’s creator."
         ],
         [
-          "ケーキに justru menjadikan kue sebagai pelaku yang memakan adik, bukan sebaliknya.",
-          "ケーキに makes the cake the agent eating the brother rather than the other way around."
+          "によると berarti “menurut sumber berita”, bukan pelaku pembangunan.",
+          "によると means “according to a source,” not the builder."
         ],
         [
-          "食[た]べました adalah bentuk aktif sehingga tidak selaras dengan pelaku 弟[おとうと]に.",
-          "食[た]べました is active and conflicts with marking 弟[おとうと] with に."
+          "について berarti “tentang”.",
+          "について means “about.”"
         ],
         [
-          "によって dipakai untuk karya, penemuan, atau laporan formal, bukan pasif terdampak dalam kejadian sehari-hari.",
-          "によって is used for creations, discoveries, or formal reports, not everyday affected-person passives."
+          "を menandai objek langsung, bukan pembuat bangunan.",
+          "を marks a direct object, not the builder."
         ]
       ]
     },
     {
       "id": "U17-MR-Q10",
-      "objectiveId": "G116",
-      "skill": "exam",
+      "objectiveId": "G118",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca keterangan pameran museum berikut, lalu pilih kesimpulan yang paling tepat.",
-        "Read the museum exhibit description below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk menyatakan ruangan khusus biasanya tidak digunakan/dibuka.",
+        "Choose the best option for blank (2) saying the special room is normally not used."
       ],
-      "stem": "この人形[にんぎょう]は江戸時代[えどじだい]に京都[きょうと]の職人[しょくにん]によって作[つく]られたと言[い]われています。長年[ながねん]倉庫[そうこ]にあったため、去年[きょねん]までだれにも見[み]つけられませんでした。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Boneka itu baru dibuat oleh pengrajin Kyoto pada tahun lalu.",
-          "The doll was newly made by a Kyoto craftsperson last year."
-        ],
-        [
-          "Boneka itu konon dibuat oleh pengrajin Kyoto pada zaman Edo dan tidak ditemukan siapa pun hingga tahun lalu.",
-          "The doll is said to have been made by a Kyoto craftsperson in the Edo period and was not found by anyone until last year."
-        ],
-        [
-          "Banyak pengunjung melihat boneka itu setiap tahun di dalam gudang.",
-          "Many visitors saw the doll every year inside the storehouse."
-        ],
-        [
-          "Museum meminta pengrajin Kyoto memperbaiki boneka yang rusak di gudang.",
-          "The museum asked a Kyoto craftsperson to repair the damaged doll in the storehouse."
-        ]
+        "使[つか]われません",
+        "使[つか]いました",
+        "使[つか]われました",
+        "使[つか]っています"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "江戸時代[えどじだい]に menunjukkan waktu pembuatannya adalah zaman Edo; 去年[きょねん]まで adalah waktu sebelum ditemukan.",
-          "江戸時代[えどじだい]に gives the Edo period as when it was made; 去年[きょねん]まで refers to when it remained unfound."
+          "Tepat. ふだん使[つか]われませんが cocok dengan 今月[こんげつ]だけ公開[こうかい]されています.",
+          "Correct. ふだん使[つか]われませんが contrasts with 今月[こんげつ]だけ公開[こうかい]されています."
         ],
         [
-          "Tepat. Teks memadukan pelaku によって作[つく]られた, ungkapan umum と言[い]われています, dan pasif lampau negatif 見[み]つけられませんでした.",
-          "Correct. The notice combines the agent marker によって作[つく]られた, general report と言[い]われています, and negative past passive 見[み]つけられませんでした."
+          "使[つか]いました adalah aktif lampau, tidak cocok dengan ふだん dan が.",
+          "使[つか]いました is active past, clashing with ふだん and が."
         ],
         [
-          "だれにも見[み]つけられませんでした berarti tidak ditemukan oleh siapa pun selama bertahun-tahun.",
-          "だれにも見[み]つけられませんでした means no one found it for many years."
+          "使[つか]われました adalah pasif afirmatif lampau, bertentangan dengan が.",
+          "使[つか]われました is past affirmative, clashing with が."
         ],
         [
-          "Tidak ada informasi tentang permintaan perbaikan dalam keterangan tersebut.",
-          "There is no mention of asking anyone to repair the doll."
+          "使[つか]っています adalah aktif, bukan subjek ruangan.",
+          "使[つか]っています is active, not fitting the room as topic."
         ]
       ]
+    },
+    {
+      "id": "U17-MR-Q11",
+      "objectiveId": "G117",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk anggapan umum tentang masakan tradisional kota itu.",
+        "Choose the best option for blank (3) for a common saying about the local traditional food."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "と言[い]われている",
+        "と言[い]った",
+        "と思[おも]っている",
+        "てもらった"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 体[からだ]にいいと言[い]われているそうです menyampaikan anggapan umum yang didengar.",
+          "Correct. 体[からだ]にいいと言[い]われているそうです reports a widely held saying."
+        ],
+        [
+          "と言[い]った memerlukan pembicara tertentu.",
+          "と言[い]った implies a specific speaker."
+        ],
+        [
+          "と思[おも]っている menyatakan pikiran satu orang, bukan anggapan umum.",
+          "と思[おも]っている describes one person’s thought, not common wisdom."
+        ],
+        [
+          "てもらった tidak dapat menempel pada いい.",
+          "てもらった cannot attach to いい."
+        ]
+      ]
+    },
+    {
+      "id": "U17-MR-Q12",
+      "objectiveId": "G119",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk rasa syukur diantar orang baik hati sampai ke stasiun.",
+        "Choose the best option for blank (4) expressing gratitude that a kind person guided the writer to the station."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "もらいました",
+        "られました",
+        "あげました",
+        "おきました"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 案内[あんない]してもらいました menyatakan rasa terima kasih atas bantuan.",
+          "Correct. 案内[あんない]してもらいました expresses gratitude for the help."
+        ],
+        [
+          "案内[あんない]してられました bukan bentuk tata bahasa yang benar.",
+          "案内[あんない]してられました is ungrammatical."
+        ],
+        [
+          "あげました berarti penulis yang mengantar orang itu.",
+          "あげました means the writer guided the other person."
+        ],
+        [
+          "おきました berarti menyiapkan sesuatu sebelumnya.",
+          "おきました means preparing in advance."
+        ]
+      ]
+    },
+    {
+      "id": "U17-MR-Q13",
+      "objectiveId": "G113",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat pasif berikut: teh ini diminum oleh banyak orang di seluruh negeri.",
+        "Complete this passive sentence: this tea is drunk by many people across the country."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pasif Golongan 1 飲[の]む → 飲[の]まれています (atau 飲[の]まれます).",
+        "Group 1 passive of 飲[の]む is 飲[の]まれています (or 飲[の]まれます)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このお茶[ちゃ]はたくさんの人[ひと]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "diminum (飲[の]む · pasif sopan)",
+            "is drunk (飲[の]む · polite passive)"
+          ]
+        ],
+        "accepted": [
+          [
+            "飲[の]まれています"
+          ],
+          [
+            "のまれています"
+          ],
+          [
+            "飲[の]まれます"
+          ],
+          [
+            "のまれます"
+          ]
+        ],
+        "sample": "このお茶[ちゃ]はたくさんの人[ひと]に飲[の]まれています。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]みます",
+              "のみます"
+            ],
+            "feedback": [
+              "Subjeknya このお茶[ちゃ]は, jadi pakai bentuk pasif 飲[の]まれています.",
+              "With topic このお茶[ちゃ]は, use passive 飲[の]まれています."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]みられます",
+              "のみられます"
+            ],
+            "feedback": [
+              "Golongan 1 飲[の]む berubah む → まれる: 飲[の]まれています.",
+              "Group 1 飲[の]む changes む → まれる: 飲[の]まれています."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U17-MR-Q14",
+      "objectiveId": "G115",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa kamu pulang dengan baju basah kuyup. Jawab bahwa kamu kehujanan mendadak di jalan.",
+        "Your friend asks why your clothes are soaked. Reply that you got rained on suddenly on the way home."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pasif terdampak hujan memakai 雨[あめ]に降[ふ]られました.",
+        "Adversative passive for rain uses 雨[あめ]に降[ふ]られました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "うわ、服[ふく]がびしょぬれですね。どうしたんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "駅[えき]からの道[みち]で急[きゅう]に雨[あめ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kehujanan (降[ふ]る · pasif lampau) · sopan",
+            "got rained on (降[ふ]る · past passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "降[ふ]られました"
+          ],
+          [
+            "ふられました"
+          ],
+          [
+            "降[ふ]られてしまいました"
+          ],
+          [
+            "ふられてしまいました"
+          ]
+        ],
+        "sample": "駅[えき]からの道[みち]で急[きゅう]に雨[あめ]に降[ふ]られました。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]りました",
+              "ふりました"
+            ],
+            "feedback": [
+              "Dengan 雨[あめ]に (terdampak hujan), pakai bentuk pasif 降[ふ]られました.",
+              "With 雨[あめ]に (caught in the rain), use passive 降[ふ]られました."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]ってもらいました",
+              "ふってもらいました"
+            ],
+            "feedback": [
+              "Kehujanan tanpa payung adalah hal yang tidak diinginkan, pakai 降[ふ]られました.",
+              "Getting soaked is unwelcome, so use passive 降[ふ]られました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U17-MR-Q15",
+      "objectiveId": "G119",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena foto saya buram, saya minta teman mengambilkan foto lagi (terima bantuan).",
+        "Complete this sentence: I had my friend take a photo for me (favor received)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Menerima bantuan mengambil foto memakai 撮[と]ってもらいました.",
+        "Receiving the favor of taking a photo uses 撮[と]ってもらいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "記念[きねん]に友達[ともだち]に写真[しゃしん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "diambilkan foto (撮[と]る + てもらう · lampau) · sopan",
+            "had them take a photo (撮[と]る + てもらう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "撮[と]ってもらいました"
+          ],
+          [
+            "とってもらいました"
+          ]
+        ],
+        "sample": "記念[きねん]に友達[ともだち]に写真[しゃしん]を撮[と]ってもらいました。",
+        "traps": [
+          {
+            "patterns": [
+              "撮[と]られました",
+              "とられました"
+            ],
+            "feedback": [
+              "撮[と]られました bernuansa difoto diam-diam/tidak disukai; untuk bantuan foto kenangan, pakai 撮[と]ってもらいました.",
+              "撮[と]られました sounds like being photographed without wanting it; for a favor, use 撮[と]ってもらいました."
+            ]
+          },
+          {
+            "patterns": [
+              "撮[と]ってあげました",
+              "とってあげました"
+            ],
+            "feedback": [
+              "友達[ともだち]に menandai teman yang memotret untukmu: pakai 撮[と]ってもらいました.",
+              "友達[ともだち]に marks your friend doing it for you: use 撮[と]ってもらいました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

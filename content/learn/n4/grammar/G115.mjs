@@ -318,83 +318,252 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu merasa kesal karena adikmu membaca buku harianmu diam-diam tanpa izin. Pilih kalimat yang paling tepat dari sudut pandangmu.",
-        "You are annoyed because your younger sister secretly read your diary without asking. Choose the sentence that best expresses your perspective."
+        "Susun empat potongan berikut untuk mengeluhkan bahwa kakimu diinjak orang di dalam kereta penuh.",
+        "Arrange the four pieces to say someone stepped on your foot on a crowded train."
       ],
-      "stem": "きのう、妹[いもうと]に＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "今朝[けさ]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          "日記[にっき]を読[よ]みました",
+          "踏[ふ]まれました",
           [
-            "読[よ]みました adalah bentuk aktif yang berarti kamu yang membaca, bertentangan dengan pelaku 妹[いもうと]に.",
-            "読[よ]みました is active and implies you did the reading, clashing with the agent phrase 妹[いもうと]に."
+            "踏[ふ]まれました menutup pasif terdampak di slot terakhir.",
+            "踏[ふ]まれました closes the affected passive in the final slot."
           ]
         ],
         [
-          "日記[にっき]を読[よ]んでもらいました",
+          "電車[でんしゃ]の中[なか]で",
           [
-            "読[よ]んでもらいました menyiratkan rasa terima kasih atas bantuan membaca, tidak sesuai dengan rasa kesal.",
-            "読[よ]んでもらいました implies gratitude for a favor of reading, which clashes with being annoyed."
+            "電車[でんしゃ]の中[なか]で menyebut tempat di slot pertama.",
+            "電車[でんしゃ]の中[なか]で gives the place in slot 1."
           ]
         ],
         [
-          "日記[にっき]が読[よ]めました",
+          "足[あし]を",
           [
-            "読[よ]めました adalah bentuk potensial (bisa membaca), bukan kejadian buku harian dibaca diam-diam oleh adik.",
-            "読[よ]めました is the potential form (could read), not someone secretly reading your diary."
+            "Tepat. Urutannya 今朝[けさ]、電車[でんしゃ]の中[なか]で隣[となり]の人[ひと]に足[あし]を踏[ふ]まれました。",
+            "Correct. The order is 今朝[けさ]、電車[でんしゃ]の中[なか]で隣[となり]の人[ひと]に足[あし]を踏[ふ]まれました。"
           ]
         ],
         [
-          "日記[にっき]を読[よ]まれました",
+          "隣[となり]の人[ひと]に",
           [
-            "Tepat. 妹[いもうと]に日記[にっき]を読[よ]まれました menyatakan adik membaca buku harianmu dan kamu merasa terganggu.",
-            "Correct. 妹[いもうと]に日記[にっき]を読[よ]まれました states that your sister read your diary to your annoyance."
+            "隣[となり]の人[ひと]に menandai pelaku dengan に di slot kedua.",
+            "隣[となり]の人[ひと]に marks the actor with に in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Dompet Ken dicuri pencopet di stasiun (Ken dirugikan)”, tetapi salah memakai partikel pada benda. Pilih kalimat yang benar.",
-        "A learner wants to say “Ken had his wallet stolen by a pickpocket at the station,” but used the wrong particle on the item. Choose the correct sentence."
+        "Lengkapi kalimat pasif terdampak berikut: kue saya dimakan oleh adik.",
+        "Complete this possessive passive sentence: my cake was eaten by my younger brother."
       ],
-      "stem": "ケンは駅[えき]ですりに財布[さいふ]が盗[ぬす]まれました。",
-      "choices": [
-        [
-          "ケンは駅[えき]ですりを財布[さいふ]に盗[ぬす]まれました。",
+      "stem": "",
+      "explanation": [
+        "Benda milik memakai を, pelaku memakai に, lalu pasif 食[た]べられました.",
+        "The affected possession takes を, the actor takes に, then passive 食[た]べられました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "私[わたし]は弟[おとうと]にケーキを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Partikel を dan に tertukar; すり adalah pelaku sehingga harus memakai に, bukan を.",
-            "The particles を and に are swapped; すり is the actor and must take に, not を."
+            "dimakan (食[た]べる · pasif lampau) · sopan",
+            "had it eaten (食[た]べる · past passive) · polite"
           ]
         ],
-        [
-          "ケンは駅[えき]ですりに財布[さいふ]を盗[ぬす]みました。",
+        "accepted": [
           [
-            "盗[ぬす]みました adalah verba aktif sehingga kalimat ini menjadi tidak gramatikal dengan pelaku すりに.",
-            "盗[ぬす]みました is an active verb, making the sentence ungrammatical with the agent marker すりに."
+            "食[た]べられました"
+          ],
+          [
+            "たべられました"
+          ],
+          [
+            "食[た]べられてしまいました"
+          ],
+          [
+            "たべられてしまいました"
           ]
         ],
-        [
-          "ケンは駅[えき]ですりに財布[さいふ]を盗[ぬす]まれました。",
-          [
-            "Tepat. Dengan ケンは sebagai pihak terdampak, pelaku ditandai に (すりに) dan benda yang dicuri memakai を (財布[さいふ]を).",
-            "Correct. With ケンは as the affected person, the actor takes に (すりに) and the stolen item takes を (財布[さいふ]を)."
-          ]
-        ],
-        [
-          "ケンは駅[えき]ですりによって財布[さいふ]が盗[ぬす]まれました。",
-          [
-            "によって dipakai untuk pencipta karya atau laporan formal, dan 財布[さいふ] tetap perlu を ketika ケンは menjadi topik.",
-            "によって is for creators of works or formal reports, and 財布[さいふ] still needs を when ケンは is the topic."
-          ]
+        "sample": "私[わたし]は弟[おとうと]にケーキを食[た]べられました。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べました",
+              "たべました"
+            ],
+            "feedback": [
+              "Subjeknya 私[わたし]は dan pelakunya 弟[おとうと]に, jadi pakai pasif terdampak 食[た]べられました.",
+              "With topic 私[わたし]は and actor 弟[おとうと]に, use passive 食[た]べられました."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べれました",
+              "たべれました"
+            ],
+            "feedback": [
+              "Golongan 2 食[た]べる memakai られる untuk pasif: 食[た]べられました.",
+              "Group 2 食[た]べる takes られる for passive: 食[た]べられました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: di kereta, dompet saya dicuri oleh pencopet.",
+        "Complete this sentence: my wallet was stolen by a pickpocket on the train."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba 盗[ぬす]む menjadi 盗[ぬす]まれました (benda milik tetap memakai を).",
+        "盗[ぬす]む becomes 盗[ぬす]まれました (the stolen item keeps を)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "旅行中[りょこうちゅう]に、誰[だれ]かに財布[さいふ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dicuri (盗[ぬす]む · pasif lampau) · sopan",
+            "had it stolen (盗[ぬす]む · past passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "盗[ぬす]まれました"
+          ],
+          [
+            "ぬすまれました"
+          ],
+          [
+            "盗[ぬす]まれてしまいました"
+          ],
+          [
+            "ぬすまれてしまいました"
+          ]
+        ],
+        "sample": "旅行中[りょこうちゅう]に、誰[だれ]かに財布[さいふ]を盗[ぬす]まれました。",
+        "traps": [
+          {
+            "patterns": [
+              "盗[ぬす]みました",
+              "ぬすみました"
+            ],
+            "feedback": [
+              "誰[だれ]かに menandai pelaku, jadi pakai bentuk pasif 盗[ぬす]まれました.",
+              "誰[だれ]かに marks the actor, so use passive 盗[ぬす]まれました."
+            ]
+          },
+          {
+            "patterns": [
+              "盗[ぬす]みられました",
+              "ぬすみられました"
+            ],
+            "feedback": [
+              "Golongan 1 盗[ぬす]む mengubah む → まれる: 盗[ぬす]まれました.",
+              "Group 1 盗[ぬす]む changes む → まれる: 盗[ぬす]まれました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa tasmu sedikit robek. Jawab bahwa tasmu kemarin digigit anjing.",
+        "Your friend asks why your bag is slightly torn. Reply that your bag was bitten by a dog yesterday."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba Golongan 1 かむ menjadi かまれました.",
+        "Group 1 かむ becomes かまれました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あれ、かばんが少[すこ]し破[やぶ]れていますね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "昨日[きのう]、犬[いぬ]にかばんを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "digigit (かむ · pasif lampau) · sopan",
+            "had it bitten (かむ · past passive) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "かまれました"
+          ],
+          [
+            "噛[か]まれました"
+          ]
+        ],
+        "sample": "昨日[きのう]、犬[いぬ]にかばんをかまれました。",
+        "traps": [
+          {
+            "patterns": [
+              "かみました",
+              "噛[か]みました"
+            ],
+            "feedback": [
+              "犬[いぬ]に menandai pelaku, jadi gunakan pasif かまれました.",
+              "犬[いぬ]に marks the actor, so use passive かまれました."
+            ]
+          },
+          {
+            "patterns": [
+              "かみられました"
+            ],
+            "feedback": [
+              "Golongan 1 かむ berubah む → まれる: かまれました.",
+              "Group 1 かむ shifts む → まれる: かまれました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };
