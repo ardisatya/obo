@@ -26,29 +26,34 @@ test.afterAll(async()=>{
  await rm(dataPath,{recursive:true,force:true});
 });
 
-test('Choukai (Mendengarkan): 5th Learn tab, all 4 Mondai sets, Clean Situation Card, interactive transcript + EPUB dictionary, N4 Exam Mode 1x lock & Furigana auto-disable',async()=>{
+test('Choukai (Mendengarkan): 5th Learn tab, 8 progressive Mondai sets/level, difficulty badges, new 2x2 SVG choices, Clean Situation Card, interactive transcript + EPUB dictionary, N4 Exam Mode 1x lock & Furigana auto-disable',async()=>{
  await page.getByRole('button',{name:'Learn',exact:true}).click();
  await page.getByRole('tab',{name:'Mendengarkan',exact:true}).click();
 
- // Clean heading without subtitle paragraph, and 4 Mondai sets.
+ // Clean heading and 8 progressive N5 Mondai sets with difficulty badges.
  await expect(page.getByRole('heading',{name:'Mendengarkan Jepang',exact:true})).toBeVisible();
- await expect(page.locator('.listening-card')).toHaveCount(4);
+ await expect(page.locator('.listening-card')).toHaveCount(8);
+ await expect(page.locator('.listening-difficulty-badge').filter({hasText:'Dasar'}).first()).toBeVisible();
+ await expect(page.locator('.listening-difficulty-badge').filter({hasText:'Menengah'}).first()).toBeVisible();
+ await expect(page.locator('.listening-difficulty-badge').filter({hasText:'Lanjutan'}).first()).toBeVisible();
 
- // Filter chips work cleanly.
+ // Filter chips work cleanly (2 sets per Mondai).
  await page.getByRole('button',{name:'発話表現',exact:true}).click();
- await expect(page.locator('.listening-card')).toHaveCount(1);
+ await expect(page.locator('.listening-card')).toHaveCount(2);
  await page.getByRole('button',{name:/^Semua/}).click();
- await expect(page.locator('.listening-card')).toHaveCount(4);
+ await expect(page.locator('.listening-card')).toHaveCount(8);
 
  if(artifactDir)await page.screenshot({path:path.join(artifactDir,'choukai-catalog.png'),animations:'disabled'});
 
- // Open N5-L01 (課題理解 Task Comprehension) to verify 2x2 SVG picture options!
- const taskCard=page.locator('.listening-card').filter({hasText:'Perpustakaan & Piknik'});
- await taskCard.getByRole('button',{name:'Mode Latihan',exact:true}).click();
+ // Open new progressive N5-L05 (課題理解, 3 questions) to verify new 2x2 SVG picture options!
+ const taskAdvCard=page.locator('.listening-card').filter({hasText:'Aturan, Jadwal & Titik Temu'});
+ await taskAdvCard.getByRole('button',{name:'Mode Latihan',exact:true}).click();
+ await expect(page.locator('.listening-options-visual .listening-visual-svg')).toHaveCount(4);
+ if(artifactDir)await page.screenshot({path:path.join(artifactDir,'choukai-n5-l05-visual.png'),animations:'disabled'});
+ await page.getByRole('button',{name:'Soal berikutnya',exact:true}).click();
  await expect(page.locator('.listening-options-visual .listening-visual-svg')).toHaveCount(4);
  await page.getByRole('button',{name:'Soal berikutnya',exact:true}).click();
  await expect(page.locator('.listening-options-visual .listening-visual-svg')).toHaveCount(4);
- if(artifactDir)await page.screenshot({path:path.join(artifactDir,'choukai-visual-task.png'),animations:'disabled'});
  await page.getByRole('button',{name:'Daftar paket',exact:true}).click();
 
  // Open N5-L03 (発話表現 Utterance Expressions) in Practice Mode.
@@ -94,7 +99,15 @@ test('Choukai (Mendengarkan): 5th Learn tab, all 4 Mondai sets, Clean Situation 
  await globalFurigana.check();
  await page.getByRole('button',{name:'N4',exact:true}).click();
  await page.getByRole('tab',{name:'Mendengarkan',exact:true}).click();
- await expect(page.locator('.listening-card')).toHaveCount(4);
+ await expect(page.locator('.listening-card')).toHaveCount(8);
+
+ // Verify new N4-L07 (Keigo Utterance with line-art illustration, 3 questions, no prompt translation).
+ const n4KeigoCard=page.locator('.listening-card').filter({hasText:'Keigo & Etika Kantor/Restoran'});
+ await n4KeigoCard.getByRole('button',{name:'Mode Latihan',exact:true}).click();
+ await expect(page.locator('.listening-situation-illustration img')).toBeVisible();
+ await expect(page.getByRole('button',{name:'Terjemahkan soal',exact:true})).toHaveCount(0);
+ if(artifactDir)await page.screenshot({path:path.join(artifactDir,'choukai-n4-l07-keigo.png'),animations:'disabled'});
+ await page.getByRole('button',{name:'Daftar paket',exact:true}).click();
 
  const responseCard=page.locator('.listening-card').filter({hasText:'Percakapan Alami N4'});
  await responseCard.getByRole('button',{name:'Mode Ujian',exact:true}).click();

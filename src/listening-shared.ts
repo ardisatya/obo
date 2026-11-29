@@ -2,6 +2,7 @@ import type {LearnCourseId,LearnLanguage} from './learn-shared';
 import type {ReadingGlossaryEntry,ReadingGrammarLink,ReadingUnitRange} from './reading-shared';
 
 export type ListeningMondai='task'|'point'|'utterance'|'response';
+export type ListeningDifficulty='foundation'|'intermediate'|'advanced';
 export type ListeningSpeakerRole='narrator'|'male'|'female';
 export type ListeningMode='practice'|'exam';
 export type ListeningTurnSection='intro'|'dialogue'|'question'|'choice';
@@ -62,6 +63,8 @@ export type ListeningSetAuthored={
  id:string;
  courseId:LearnCourseId;
  mondai:ListeningMondai;
+ difficulty?:ListeningDifficulty;
+ audioSpeed?:number;
  unitRange:ReadingUnitRange;
  title:string;
  subtitle:string;
@@ -92,6 +95,7 @@ export type ListeningSetSummary={
  id:string;
  courseId:LearnCourseId;
  mondai:ListeningMondai;
+ difficulty?:ListeningDifficulty;
  unitRange:ReadingUnitRange;
  title:string;
  subtitle:string;

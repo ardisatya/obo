@@ -407,6 +407,176 @@ const VISUALS:Record<string,()=>ReactElement>={
   <circle cx="128" cy="70" r="14" fill="var(--surface)" stroke="var(--focus)" strokeWidth="2"/>
   <path d="M128,63 L128,77 M121,70 L135,70" stroke="var(--focus)" strokeWidth="2.2" strokeLinecap="round"/>
  </>,
+
+ // ===== N5-L05-Q1: Gym Room Required Items =====
+ 'gym-shoes-towel':()=><>
+  {/* Indoor sports shoe */}
+  <path d="M24,68 L28,44 L44,44 L54,56 L78,59 Q84,60 84,68 L84,74 L24,74 Z" fill="var(--sky)" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
+  <line x1="24" y1="70" x2="84" y2="70" stroke="currentColor" strokeWidth="1.8"/>
+  <line x1="46" y1="48" x2="52" y2="54" stroke="var(--surface)" strokeWidth="1.8"/>
+  {/* Folded towel */}
+  <rect x="102" y="40" width="54" height="34" rx="6" fill="var(--mint)" stroke="currentColor" strokeWidth="2"/>
+  <line x1="102" y1="52" x2="156" y2="52" stroke="currentColor" strokeWidth="1.6"/>
+  <line x1="102" y1="62" x2="156" y2="62" stroke="currentColor" strokeWidth="1.6"/>
+ </>,
+ 'gym-shoes-drink':()=><>
+  <path d="M24,68 L28,44 L44,44 L54,56 L78,59 Q84,60 84,68 L84,74 L24,74 Z" fill="var(--sky)" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
+  <line x1="24" y1="70" x2="84" y2="70" stroke="currentColor" strokeWidth="1.8"/>
+  <DrinkBottles x={98} y={6} single/>
+ </>,
+ 'gym-towel-drink':()=><>
+  <rect x="26" y="40" width="54" height="34" rx="6" fill="var(--mint)" stroke="currentColor" strokeWidth="2"/>
+  <line x1="26" y1="52" x2="80" y2="52" stroke="currentColor" strokeWidth="1.6"/>
+  <line x1="26" y1="62" x2="80" y2="62" stroke="currentColor" strokeWidth="1.6"/>
+  <DrinkBottles x={98} y={6} single/>
+ </>,
+ 'gym-shoes-only':()=><>
+  <path d="M56,68 L60,42 L78,42 L90,56 L118,59 Q124,60 124,68 L124,75 L56,75 Z" fill="var(--sky)" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
+  <line x1="56" y1="71" x2="124" y2="71" stroke="currentColor" strokeWidth="1.8"/>
+  <line x1="80" y1="47" x2="86" y2="53" stroke="var(--surface)" strokeWidth="1.8"/>
+ </>,
+
+ // ===== N5-L05-Q2: Additional Clocks (with clock-0900 & clock-0930) =====
+ 'clock-0845':()=><ClockFace hours={8} minutes={45}/>,
+ 'clock-0915':()=><ClockFace hours={9} minutes={15}/>,
+
+ // ===== N5-L05-Q3: Station Meeting Point Map =====
+ 'meetup-north-book':()=><>
+  <rect x="64" y="46" width="52" height="22" rx="4" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.8"/>
+  <text x="90" y="61" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">駅</text>
+  <text x="90" y="18" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--focus)">北口</text>
+  <rect x="120" y="14" width="44" height="24" rx="4" fill="var(--mint)" stroke="var(--focus)" strokeWidth="2"/>
+  <text x="142" y="30" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">本屋</text>
+  <circle cx="114" cy="26" r="5" fill="var(--focus)"/>
+  <text x="90" y="96" textAnchor="middle" fontSize="9" fill="var(--muted)">南口</text>
+ </>,
+ 'meetup-north-cafe':()=><>
+  <rect x="64" y="46" width="52" height="22" rx="4" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.8"/>
+  <text x="90" y="61" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">駅</text>
+  <text x="90" y="18" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--focus)">北口</text>
+  <rect x="16" y="14" width="46" height="24" rx="4" fill="var(--sand)" stroke="var(--focus)" strokeWidth="2"/>
+  <text x="39" y="30" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="currentColor">カフェ</text>
+  <circle cx="68" cy="26" r="5" fill="var(--focus)"/>
+  <text x="90" y="96" textAnchor="middle" fontSize="9" fill="var(--muted)">南口</text>
+ </>,
+ 'meetup-south-book':()=><>
+  <rect x="64" y="40" width="52" height="22" rx="4" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.8"/>
+  <text x="90" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">駅</text>
+  <text x="90" y="20" textAnchor="middle" fontSize="9" fill="var(--muted)">北口</text>
+  <text x="90" y="96" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--focus)">南口</text>
+  <rect x="120" y="70" width="44" height="24" rx="4" fill="var(--mint)" stroke="var(--focus)" strokeWidth="2"/>
+  <text x="142" y="86" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">本屋</text>
+  <circle cx="114" cy="82" r="5" fill="var(--focus)"/>
+ </>,
+ 'meetup-south-cafe':()=><>
+  <rect x="64" y="40" width="52" height="22" rx="4" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.8"/>
+  <text x="90" y="55" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">駅</text>
+  <text x="90" y="20" textAnchor="middle" fontSize="9" fill="var(--muted)">北口</text>
+  <text x="90" y="96" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--focus)">南口</text>
+  <rect x="16" y="70" width="46" height="24" rx="4" fill="var(--sand)" stroke="var(--focus)" strokeWidth="2"/>
+  <text x="39" y="86" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="currentColor">カフェ</text>
+  <circle cx="68" cy="82" r="5" fill="var(--focus)"/>
+ </>,
+
+ // ===== N4-L05-Q1: Meeting Room Prep Sequence (① → ②) =====
+ 'prep-copy-proj':()=><>
+  <rect x="18" y="24" width="56" height="60" rx="6" fill="var(--sky)" stroke="currentColor" strokeWidth="2"/>
+  <text x="28" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">①</text>
+  <text x="46" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">コピー</text>
+  <path d="M80,54 L98,54 M92,48 L98,54 L92,60" fill="none" stroke="var(--focus)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+  <rect x="106" y="24" width="56" height="60" rx="6" fill="var(--mint)" stroke="currentColor" strokeWidth="2"/>
+  <text x="116" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">②</text>
+  <text x="134" y="62" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">投影機</text>
+ </>,
+ 'prep-proj-copy':()=><>
+  <rect x="18" y="24" width="56" height="60" rx="6" fill="var(--mint)" stroke="currentColor" strokeWidth="2"/>
+  <text x="28" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">①</text>
+  <text x="46" y="62" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">投影機</text>
+  <path d="M80,54 L98,54 M92,48 L98,54 L92,60" fill="none" stroke="var(--focus)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+  <rect x="106" y="24" width="56" height="60" rx="6" fill="var(--sky)" stroke="currentColor" strokeWidth="2"/>
+  <text x="116" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">②</text>
+  <text x="134" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">コピー</text>
+ </>,
+ 'prep-copy-water':()=><>
+  <rect x="18" y="24" width="56" height="60" rx="6" fill="var(--sky)" stroke="currentColor" strokeWidth="2"/>
+  <text x="28" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">①</text>
+  <text x="46" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">コピー</text>
+  <path d="M80,54 L98,54 M92,48 L98,54 L92,60" fill="none" stroke="var(--focus)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+  <rect x="106" y="24" width="56" height="60" rx="6" fill="var(--sand)" stroke="currentColor" strokeWidth="2"/>
+  <text x="116" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">②</text>
+  <text x="134" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">お茶</text>
+ </>,
+ 'prep-water-proj':()=><>
+  <rect x="18" y="24" width="56" height="60" rx="6" fill="var(--sand)" stroke="currentColor" strokeWidth="2"/>
+  <text x="28" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">①</text>
+  <text x="46" y="62" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor">お茶</text>
+  <path d="M80,54 L98,54 M92,48 L98,54 L92,60" fill="none" stroke="var(--focus)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
+  <rect x="106" y="24" width="56" height="60" rx="6" fill="var(--mint)" stroke="currentColor" strokeWidth="2"/>
+  <text x="116" y="38" fontSize="10" fontWeight="700" fill="var(--focus)">②</text>
+  <text x="134" y="62" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">投影機</text>
+ </>,
+
+ // ===== N4-L05-Q2: Event Hall Desk Layout =====
+ 'hall-u-shape':()=><>
+  <rect x="52" y="10" width="76" height="12" rx="3" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="90" y="19" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor">前・スクリーン</text>
+  <rect x="34" y="30" width="16" height="54" rx="3" fill="var(--mint)" stroke="currentColor" strokeWidth="1.8"/>
+  <rect x="130" y="30" width="16" height="54" rx="3" fill="var(--mint)" stroke="currentColor" strokeWidth="1.8"/>
+  <rect x="50" y="70" width="80" height="16" rx="3" fill="var(--mint)" stroke="currentColor" strokeWidth="1.8"/>
+ </>,
+ 'hall-rows':()=><>
+  <rect x="52" y="10" width="76" height="12" rx="3" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="90" y="19" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor">前・スクリーン</text>
+  <rect x="36" y="34" width="108" height="14" rx="3" fill="var(--sky)" stroke="currentColor" strokeWidth="1.8"/>
+  <rect x="36" y="62" width="108" height="14" rx="3" fill="var(--sky)" stroke="currentColor" strokeWidth="1.8"/>
+ </>,
+ 'hall-island':()=><>
+  <rect x="52" y="10" width="76" height="12" rx="3" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="90" y="19" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor">前・スクリーン</text>
+  <rect x="32" y="38" width="44" height="36" rx="4" fill="var(--sand)" stroke="currentColor" strokeWidth="1.8"/>
+  <rect x="104" y="38" width="44" height="36" rx="4" fill="var(--sand)" stroke="currentColor" strokeWidth="1.8"/>
+ </>,
+ 'hall-circle':()=><>
+  <rect x="52" y="10" width="76" height="12" rx="3" fill="var(--surface-subtle)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="90" y="19" textAnchor="middle" fontSize="8" fontWeight="700" fill="currentColor">前・スクリーン</text>
+  <circle cx="52" cy="54" r="9" fill="var(--surface)" stroke="currentColor" strokeWidth="1.8"/>
+  <circle cx="72" cy="76" r="9" fill="var(--surface)" stroke="currentColor" strokeWidth="1.8"/>
+  <circle cx="108" cy="76" r="9" fill="var(--surface)" stroke="currentColor" strokeWidth="1.8"/>
+  <circle cx="128" cy="54" r="9" fill="var(--surface)" stroke="currentColor" strokeWidth="1.8"/>
+  <path d="M52,54 Q90,94 128,54" fill="none" stroke="var(--focus)" strokeWidth="1.8" strokeDasharray="4 3"/>
+ </>,
+
+ // ===== N4-L05-Q3: Parcel Shipping Method & Day =====
+ 'ship-thu-cool':()=><>
+  <rect x="26" y="24" width="60" height="58" rx="6" fill="var(--sky)" stroke="currentColor" strokeWidth="2"/>
+  <text x="56" y="50" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">クール</text>
+  <text x="56" y="68" textAnchor="middle" fontSize="14" fill="var(--focus)">❄</text>
+  <rect x="98" y="28" width="56" height="50" rx="6" fill="var(--surface)" stroke="currentColor" strokeWidth="2"/>
+  <rect x="98" y="28" width="56" height="14" rx="4" fill="var(--mint)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="126" y="64" textAnchor="middle" fontSize="16" fontWeight="700" fill="currentColor">木</text>
+ </>,
+ 'ship-thu-std':()=><>
+  <rect x="26" y="24" width="60" height="58" rx="6" fill="var(--sand)" stroke="currentColor" strokeWidth="2"/>
+  <text x="56" y="58" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="currentColor">普通便</text>
+  <rect x="98" y="28" width="56" height="50" rx="6" fill="var(--surface)" stroke="currentColor" strokeWidth="2"/>
+  <rect x="98" y="28" width="56" height="14" rx="4" fill="var(--mint)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="126" y="64" textAnchor="middle" fontSize="16" fontWeight="700" fill="currentColor">木</text>
+ </>,
+ 'ship-fri-cool':()=><>
+  <rect x="26" y="24" width="60" height="58" rx="6" fill="var(--sky)" stroke="currentColor" strokeWidth="2"/>
+  <text x="56" y="50" textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">クール</text>
+  <text x="56" y="68" textAnchor="middle" fontSize="14" fill="var(--focus)">❄</text>
+  <rect x="98" y="28" width="56" height="50" rx="6" fill="var(--surface)" stroke="currentColor" strokeWidth="2"/>
+  <rect x="98" y="28" width="56" height="14" rx="4" fill="var(--sky)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="126" y="64" textAnchor="middle" fontSize="16" fontWeight="700" fill="currentColor">金</text>
+ </>,
+ 'ship-fri-std':()=><>
+  <rect x="26" y="24" width="60" height="58" rx="6" fill="var(--sand)" stroke="currentColor" strokeWidth="2"/>
+  <text x="56" y="58" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="currentColor">普通便</text>
+  <rect x="98" y="28" width="56" height="50" rx="6" fill="var(--surface)" stroke="currentColor" strokeWidth="2"/>
+  <rect x="98" y="28" width="56" height="14" rx="4" fill="var(--sky)" stroke="currentColor" strokeWidth="1.6"/>
+  <text x="126" y="64" textAnchor="middle" fontSize="16" fontWeight="700" fill="currentColor">金</text>
+ </>,
 };
 
 export function hasListeningVisual(visualId?:string):boolean{

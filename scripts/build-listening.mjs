@@ -2,9 +2,10 @@ import {mkdir,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export const LISTENING_CONTENT_VERSION='1.0.0';
+export const LISTENING_CONTENT_VERSION='1.1.0';
 
 const MONDAIS=new Set(['task','point','utterance','response']);
+const DIFFICULTIES=new Set(['foundation','intermediate','advanced']);
 const ROLES=new Set(['narrator','male','female']);
 const SECTIONS=new Set(['intro','dialogue','question','choice']);
 
@@ -38,6 +39,10 @@ function validateAndProjectSet(raw,courseId,maxObjective,lang){
  if(!raw.id.startsWith(prefix)||!/^N[45]-L\d{2}$/.test(raw.id))throw Error(`Invalid listening set id "${raw.id}" for ${courseId}`);
  if(!MONDAIS.has(raw.mondai))throw Error(`${raw.id} invalid mondai "${raw.mondai}"`);
  if(!raw.unitRange||!/^U\d{2}$/.test(raw.unitRange.from)||!/^U\d{2}$/.test(raw.unitRange.to))throw Error(`${raw.id} invalid unitRange`);
+ const toUnit=Number(raw.unitRange.to.slice(1));
+ const difficulty=raw.difficulty??(courseId==='jlpt-n5'?(toUnit<=10?'foundation':toUnit<=15?'intermediate':'advanced'):(toUnit<=15?'intermediate':'advanced'));
+ if(!DIFFICULTIES.has(difficulty))throw Error(`${raw.id} invalid difficulty "${difficulty}"`);
+ if(raw.audioSpeed!==undefined&&(typeof raw.audioSpeed!=='number'||raw.audioSpeed<0.75||raw.audioSpeed>1.2))throw Error(`${raw.id} invalid audioSpeed "${raw.audioSpeed}"`);
  if(!Number.isInteger(raw.estimatedMinutes)||raw.estimatedMinutes<1||raw.estimatedMinutes>20)throw Error(`${raw.id} invalid estimatedMinutes`);
 
  if(!Array.isArray(raw.glossary)||!raw.glossary.length)throw Error(`${raw.id} must include glossary entries`);
@@ -174,6 +179,8 @@ function validateAndProjectSet(raw,courseId,maxObjective,lang){
   id:raw.id,
   courseId,
   mondai:raw.mondai,
+  difficulty,
+  ...(raw.audioSpeed!==undefined?{audioSpeed:raw.audioSpeed}:{}),
   unitRange:{
    from:raw.unitRange.from,
    to:raw.unitRange.to,

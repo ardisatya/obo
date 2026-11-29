@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {BookOpen,Clock,GraduationCap,Headphones,MessageCircle,Sparkles} from 'lucide-react';
-import type {ListeningCatalog,ListeningMode,ListeningMondai,ListeningSetSummary} from '../listening-shared';
+import type {ListeningCatalog,ListeningDifficulty,ListeningMode,ListeningMondai,ListeningSetSummary} from '../listening-shared';
 import {useLanguage} from '../language';
 
 type Props={
@@ -30,6 +30,15 @@ export default function ListeningCatalogView({catalog,busy,onStart}:Props){
    ?<Sparkles size={14} aria-hidden="true"/>
    :<Headphones size={14} aria-hidden="true"/>;
 
+ const difficultyLabel=(difficulty?:ListeningDifficulty)=>{
+  switch(difficulty){
+   case 'foundation':return t('Dasar','Foundation');
+   case 'intermediate':return t('Menengah','Intermediate');
+   case 'advanced':return t('Lanjutan','Advanced');
+   default:return null;
+  }
+ };
+
  const visible=filter==='all'?catalog.sets:catalog.sets.filter(item=>item.mondai===filter);
  const filters:{id:MondaiFilter;label:string}[]=[
   {id:'all',label:t(`Semua (${catalog.sets.length})`,`All (${catalog.sets.length})`)},
@@ -44,9 +53,11 @@ export default function ListeningCatalogView({catalog,busy,onStart}:Props){
   const badge=mondaiBadge(item.mondai);
   const hasPracticeResume=Boolean(progress.activePracticeSessionId);
   const hasExamResume=Boolean(progress.activeExamSessionId);
+  const diffText=difficultyLabel(item.difficulty);
   return <article key={item.id} className={`listening-card${progress.completed?' is-completed':''}`}>
    <div className="listening-card-top">
     <span className={`listening-mondai-badge is-${item.mondai}`}>{mondaiIcon(item.mondai)}<span lang="ja">{badge.ja}</span></span>
+    {diffText&&item.difficulty&&<span className={`listening-difficulty-badge is-${item.difficulty}`}>{diffText}</span>}
     <span className="listening-unit-badge">{item.unitRange.label}</span>
     <span className="listening-meta-pill"><Clock size={13} aria-hidden="true"/>{t(`~${item.estimatedMinutes} menit`,`~${item.estimatedMinutes} min`)}</span>
     <span className="listening-meta-pill">{t(`${item.questionCount} soal`,`${item.questionCount} questions`)}</span>

@@ -274,6 +274,7 @@ export class ListeningStore{
     id:set.id,
     courseId:this.resource.courseId,
     mondai:set.mondai,
+    ...(set.difficulty?{difficulty:set.difficulty}:{}),
     unitRange:set.unitRange,
     title:set.title,
     subtitle:set.subtitle,
