@@ -288,11 +288,15 @@ export default {
           },
           {
             "questionId": "G104-Q6",
-            "heading": "Catatan tentang besok"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G104-Q7",
-            "heading": "Membagi pekerjaan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G104-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -478,38 +482,140 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin menulis “Besok saya tidak ingin menonton film itu.” Pilih perbaikan yang mempertahankan maksud itu.",
-      "stem": "明日[あした]はあの映画[えいが]を見[み]たいないです。",
-      "options": [
-        "明日[あした]はあの映画[えいが]を見[み]たくないです。",
-        "明日[あした]はあの映画[えいが]を見[み]るたくないです。",
-        "明日[あした]はあの映画[えいが]を見[み]たないです。",
-        "明日[あした]はあの映画[えいが]を見[み]ません。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa hari ini kamu tidak ingin keluar rumah.",
+      "stem": "",
+      "starOrder": {
+        "before": "雨[あめ]ですから、",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        0,
+        3,
+        1,
+        2
       ],
-      "answer": 0,
+      "options": [
+        "今日[きょう]は",
+        "外[そと]へ",
+        "出[で]たくない",
+        "あまり"
+      ],
+      "answer": 1,
       "feedback": [
-        "見[み] tetap menjadi pangkalnya. Ganti い pada akhir たい dengan くない untuk mendapatkan 見[み]たくないです.",
-        "見[み]る masih berbentuk kamus. Sebelum たくないです, gunakan pangkal 見[み] dari 見[み]ます.",
-        "Bagian く diperlukan pada akhiran たくない. Perubahan dari たい menghasilkan たくない.",
-        "見[み]ません dapat mengabarkan keputusan untuk tidak menonton film itu besok. Pesan yang diminta menyatakan perasaan penutur."
+        "今日[きょう]は membuka topik waktu di slot pertama.",
+        "Tepat. Urutannya 雨[あめ]ですから、今日[きょう]はあまり外[そと]へ出[で]たくないです。",
+        "出[で]たくない menutup predikat tepat sebelum です.",
+        "あまり melunakkan negasi di slot kedua sebelum 外[そと]へ."
       ]
     },
     {
-      "prompt": "Saat membagi pekerjaan rumah, kamu membicarakan pilihan dengan teman serumah. Lengkapi kalimat untuk mengatakan bahwa kamu tidak ingin bersih-bersih hari ini. 掃除[そうじ]をする berarti “bersih-bersih”.",
-      "stem": "今日[きょう]は掃除[そうじ]を＿＿＿。",
-      "options": [
-        "するたくないです",
-        "したいです",
-        "したくないです",
-        "しません"
-      ],
-      "answer": 2,
-      "feedback": [
-        "する adalah bentuk kamus. Ambil pangkal し dari します sebelum menambahkan たくないです.",
-        "したいです menyatakan bahwa kamu ingin bersih-bersih. Untuk menyatakan keengganan, ubah たい menjadi たくない.",
-        "Pangkal し diikuti たくないです. Hasilnya menyatakan keengganan untuk bersih-bersih dalam obrolan itu.",
-        "しません dapat menyatakan keputusan tidak bersih-bersih hari ini. Situasinya meminta perasaanmu saat membicarakan pembagian pekerjaan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa karena kenyang, kamu tidak ingin makan kue.",
+      "stem": "",
+      "explanation": "Ubah たい menjadi たくない untuk bentuk negatif: 食[た]べたくないです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "おなかがいっぱいですから、ケーキは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak ingin makan (食[た]べる) · sopan"
+        ],
+        "accepted": [
+          [
+            "食[た]べたくないです"
+          ],
+          [
+            "たべたくないです"
+          ],
+          [
+            "食[た]べたくありません"
+          ],
+          [
+            "たべたくありません"
+          ]
+        ],
+        "sample": "おなかがいっぱいですから、ケーキは食[た]べたくないです。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べたいじゃないです",
+              "たべたいじゃないです"
+            ],
+            "feedback": "たい berkonjugasi seperti kata sifat い, jadi bentuk negatifnya 食[た]べたくないです."
+          },
+          {
+            "patterns": [
+              "食[た]べないたいです",
+              "たべないたいです"
+            ],
+            "feedback": "Negasi diletakkan pada たい → たくない, bukan pada akar verba: 食[た]べたくないです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu mengajak minum kopi malam ini, tetapi kamu tidak ingin minum kopi karena nanti sulit tidur. Tolak dengan halus.",
+      "stem": "",
+      "explanation": "Gunakan akar ます 飲[の]み + たくないです: 飲[の]みたくないです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "夜[よる]ですが、コーヒーを飲[の]みますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、眠[ねむ]れなくなりますから、今[いま]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak ingin minum (飲[の]む) · sopan"
+        ],
+        "accepted": [
+          [
+            "飲[の]みたくないです"
+          ],
+          [
+            "のみたくないです"
+          ],
+          [
+            "飲[の]みたくありません"
+          ],
+          [
+            "のみたくありません"
+          ]
+        ],
+        "sample": "いいえ、眠[ねむ]れなくなりますから、今[いま]は飲[の]みたくないです。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]むたくないです",
+              "のむたくないです"
+            ],
+            "feedback": "Gunakan akar ます 飲[の]み sebelum たくないです: 飲[の]みたくないです."
+          },
+          {
+            "patterns": [
+              "飲[の]みたいじゃないです",
+              "のみたいじゃないです"
+            ],
+            "feedback": "Karena たい berpola kata sifat い, pakai 飲[の]みたくないです."
+          }
+        ]
+      }
     }
   ],
   "formation": {

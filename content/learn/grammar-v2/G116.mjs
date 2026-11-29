@@ -140,38 +140,134 @@ export default {
       ]
     },
     {
-      "prompt": "Mei membandingkan panjang pena merah dan pena biru. Ia ingin tahu mana yang lebih pendek. Perbaiki pertanyaan berikut agar Mei bisa menanyakan dengan sopan pena mana yang lebih pendek. Pertahankan kedua benda yang sedang dibandingkan.",
-      "stem": "赤[あか]いペンと青[あお]いペンと、どちらを短[みじか]いですか。",
-      "options": [
-        "赤[あか]いペンと青[あお]いペンと、どちらを短[みじか]いですか。",
-        "赤[あか]いペンと青[あお]いペンと、どちらが短[みじか]いかです。",
-        "赤[あか]いペンと青[あお]いペンと、どちらが長[なが]いですか。",
-        "赤[あか]いペンと青[あお]いペンと、どちらが短[みじか]いですか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan antara teh dan kopi, mana yang lebih kamu sukai.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "ですか。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Kedua pena sudah disebut. Gunakan が setelah どちら untuk menghubungkannya dengan sifat yang ditanyakan.",
-        "どちらが sudah tepat. Letakkan か setelah predikat sopan lengkap 短[みじか]いです.",
-        "Susunannya tepat, tetapi 長[なが]い menanyakan pena yang lebih panjang. Pertahankan 短[みじか]い sesuai maksud Mei.",
-        "Tepat. Kedua pena diikuti と. どちらが memperkenalkan pilihan dan 短[みじか]いですか menanyakan mana yang lebih pendek."
-      ]
-    },
-    {
-      "prompt": "Di kelas, Nao (A) dan Ken (B) membandingkan tinggi meja. Meja yang ada di dekat mereka tingginya 70 cm. Meja yang mereka tunjuk di seberang tingginya 78 cm. Pilih jawaban lengkap Ken dengan のほうが yang mempertahankan sifat “rendah”.",
-      "stem": "A: この机[つくえ]とあの机[つくえ]と、どちらが低[ひく]いですか。",
       "options": [
-        "この机[つくえ]のほうが低[ひく]いです。",
-        "あの机[つくえ]のほうが低[ひく]いです。",
-        "この机[つくえ]です。",
-        "同[おな]じです。"
+        "どちらが",
+        "お茶[ちゃ]と",
+        "好[す]き",
+        "コーヒーと"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. この机[つくえ] adalah meja 70 cm. のほうが低[ひく]いです menyebutnya sebagai sisi yang lebih rendah.",
-        "Bentuk jawabannya sudah lengkap. あの机[つくえ] merujuk pada meja 78 cm, yang lebih tinggi.",
-        "Ini jawaban singkat yang wajar dan menunjuk meja yang benar. Tugas meminta jawaban lengkap dengan のほうが dan sifat yang ditanyakan.",
-        "同[おな]じです tepat ketika dua ukuran setara. Tinggi kedua meja pada soal berbeda."
+        "Tepat. Urutannya すみません、お茶[ちゃ]とコーヒーとどちらが好[す]きですか。",
+        "お茶[ちゃ]と membuka pilihan pertama di slot pertama.",
+        "好[す]き mendahului ですか di slot keempat.",
+        "コーヒーと menyebut pilihan kedua sebelum どちらが."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pertanyaan berikut untuk menanyakan antara bus dan kereta, mana yang lebih dekat.",
+      "stem": "",
+      "explanation": "Gunakan pola AとBとどちらが + kata sifat: どちらが近[ちか]いですか.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "駅[えき]とバス停[てい]と、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "yang mana yang lebih dekat (近[ちか]い) · sopan"
+        ],
+        "accepted": [
+          [
+            "どちらが近[ちか]いですか"
+          ],
+          [
+            "どちらがちかいですか"
+          ]
+        ],
+        "sample": "駅[えき]とバス停[てい]と、どちらが近[ちか]いですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どれが近[ちか]いですか",
+              "どれがちかいですか"
+            ],
+            "feedback": "Untuk memilih dari DUA pilihan, pakai どちらが bukan どれが: どちらが近[ちか]いですか."
+          },
+          {
+            "patterns": [
+              "どちらは近[ちか]いですか",
+              "どちらはちかいですか"
+            ],
+            "feedback": "Kata tanya どちら memakai partikel が, bukan は: どちらが近[ちか]いですか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menceritakan bahwa ia suka gunung dan laut. Tanyakan di antara laut dan gunung, mana yang lebih ia sukai.",
+      "stem": "",
+      "explanation": "Gunakan AとBとどちらが好[す]きですか: 海[うみ]と山[やま]とどちらが好[す]きですか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "休[やす]みの日[ひ]はよく海[うみ]や山[やま]へ行[い]きます。"
+          }
+        ],
+        "template": [
+          {
+            "before": "そうですか。",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "antara laut (海[うみ]) dan gunung (山[やま]), mana yang lebih disukai (好[す]き)"
+        ],
+        "accepted": [
+          [
+            "海[うみ]と山[やま]とどちらが好[す]きですか"
+          ],
+          [
+            "うみとやまとどちらがすきですか"
+          ],
+          [
+            "山[やま]と海[うみ]とどちらが好[す]きですか"
+          ],
+          [
+            "やまとうみとどちらがすきですか"
+          ]
+        ],
+        "sample": "そうですか。海[うみ]と山[やま]とどちらが好[す]きですか。",
+        "traps": [
+          {
+            "patterns": [
+              "海[うみ]と山[やま]とどれが好[す]きですか",
+              "うみとやまとどれがすきですか"
+            ],
+            "feedback": "Karena membandingkan dua pilihan, gunakan どちらが bukan どれが."
+          },
+          {
+            "patterns": [
+              "海[うみ]か山[やま]かどちらが好[す]きですか",
+              "うみかやまかどちらがすきですか"
+            ],
+            "feedback": "Penghubung dua opsi sebelum どちらが adalah と…と: 海[うみ]と山[やま]とどちらが好[す]きですか."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menanyakan hasil perbandingan antara dua hal dan menjawab sesuai data dengan mempertahankan aspeknya.",
@@ -430,11 +526,15 @@ export default {
           },
           {
             "questionId": "G116-Q6",
-            "heading": "Perbaiki susunan pertanyaan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G116-Q7",
-            "heading": "Jawab dari data tinggi meja"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G116-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

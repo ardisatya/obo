@@ -1,78 +1,105 @@
+const passage = {
+  "id": "N5-U20-P1",
+  "title": [
+    "Jalan-jalan di kota kecil",
+    "Strolling through a small town"
+  ],
+  "segments": [
+    "休[やす]みの日[ひ]に「みどり」",
+    {
+      "blank": 1
+    },
+    "喫茶店[きっさてん]へ行[い]きました。駅[えき]から遠[とお]いので、お客[きゃく]さんは",
+    {
+      "blank": 2
+    },
+    "いませんでした。店員[てんいん]さんに「",
+    {
+      "blank": 3
+    },
+    "飲[の]みますか」と聞[き]かれました。おなかは",
+    {
+      "blank": 4
+    },
+    "すいていませんでしたが、紅茶[こうちゃ]を頼[たの]みました。"
+  ]
+};
+
 export default {
   "id": "U20-MR",
   "unitId": "U20",
   "title": [
     "Mini-review Unit 20 · Sehari di Jepang",
-    "Unit 20 Mini-review · A Day in Japan"
+    "Unit 20 Mini-review · A day in Japan"
   ],
   "questions": [
     {
       "id": "U20-MR-Q1",
       "objectiveId": "G127",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Dalam percakapan santai dengan teman akrab, kamu ingin bertanya apakah ia sedang senggang (ひま) besok. Pilih bentuk pertanyaan santai yang alami.",
-        "In a casual conversation with a close friend, you want to ask whether they are free (ひま) tomorrow. Choose the natural casual question form."
+        "Pilih pertanyaan bentuk biasa yang tepat untuk teman dekat.",
+        "Choose the right plain-form question for a close friend."
       ],
-      "stem": "明日[あした]、＿＿？",
+      "stem": "ねえ、明日[あした]のパーティーに＿＿？",
       "options": [
-        "ひま",
-        "ひまだ",
-        "ひまだか",
-        "ひまですか"
+        "来[く]る",
+        "来[き]ますか",
+        "来[く]るだ",
+        "来[く]るですか"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Dalam pertanyaan santai dengan nomina atau kata sifat な seperti ひま, だ dihilangkan dan intonasi naik atau tanda ？ menandai pertanyaan.",
-          "Correct. In a casual question with a noun or な-adjective like ひま, だ is dropped and rising intonation or ？ marks the question."
+          "Tepat. Bentuk biasa kamus 来[く]る？ dipakai dalam pertanyaan santai.",
+          "Correct. Plain dictionary-form 来[く]る？ is used for casual questions."
         ],
         [
-          "Dalam pertanyaan bentuk biasa, だ tidak dipertahankan di belakang kata sifat な ひま.",
-          "In a plain-form question, だ is not kept after the な-adjective ひま."
+          "来[き]ますか adalah bentuk sopan, bukan gaya santai dengan ねえ.",
+          "来[き]ますか is polite, not casual style with ねえ."
         ],
         [
-          "Gabungan だか tidak alami untuk pertanyaan santai sehari-hari.",
-          "The combination だか is not natural for everyday casual questions."
+          "Verba tidak pernah diikuti だ.",
+          "Verbs never take だ."
         ],
         [
-          "ひまですか adalah bentuk sopan, bukan pertanyaan santai kepada teman akrab.",
-          "ひまですか is a polite form, not a casual question to a close friend."
+          "Bentuk biasa verba tidak digabung dengan ですか.",
+          "Plain verbs do not combine with ですか."
         ]
       ]
     },
     {
       "id": "U20-MR-Q2",
       "objectiveId": "G128",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Sora sesekali minum kopi, tetapi tidak sering. Pilih kata keterangan yang tepat untuk menyatakan frekuensi rendah bersama predikat negatif.",
-        "Sora drinks coffee occasionally, just not very often. Choose the right adverb to express low frequency with a negative predicate."
+        "Pilih predikat yang tepat sebagai pasangan kata あまり.",
+        "Choose the right predicate to pair with あまり."
       ],
-      "stem": "ソラさんはコーヒーを＿＿飲[の]みません。",
+      "stem": "この辺[あた]りは夜[よる]あまり＿＿。",
       "options": [
-        "全然[ぜんぜん]",
-        "よく",
-        "いつも",
-        "あまり"
+        "にぎやかです",
+        "にぎやかじゃありません",
+        "にぎやかでした",
+        "にぎやかなです"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "全然[ぜんぜん]〜ません berarti “sama sekali tidak”, padahal Sora masih sesekali minum kopi.",
-          "全然[ぜんぜん]〜ません means “not at all,” whereas Sora still drinks coffee occasionally."
+          "あまり tidak berpasangan dengan bentuk afirmatif.",
+          "あまり does not pair with an affirmative predicate."
         ],
         [
-          "よく dipakai dengan kalimat positif (“sering”), bukan untuk “tidak sering” bersama 飲[の]みません.",
-          "よく pairs with affirmative sentences (“often”), not for “not often” with 飲[の]みません."
+          "Tepat. あまり berpasangan dengan bentuk negatif にぎやかじゃありません.",
+          "Correct. あまり pairs with the negative にぎやかじゃありません."
         ],
         [
-          "いつも (“selalu”) tidak cocok untuk menggambarkan kebiasaan yang jarang dilakukan.",
-          "いつも (“always”) does not fit describing an infrequent habit."
+          "にぎやかでした adalah afirmatif lampau.",
+          "にぎやかでした is affirmative past."
         ],
         [
-          "Tepat. あまり + predikat negatif (飲[の]みません) berarti “tidak terlalu” atau “tidak sering”.",
-          "Correct. あまり + negative predicate (飲[の]みません) means “not very much” or “not often.”"
+          "Kata sifat な tidak memakai な sebelum です.",
+          "な-adjectives do not take な before です."
         ]
       ]
     },
@@ -81,68 +108,68 @@ export default {
       "objectiveId": "G129",
       "skill": "nuance",
       "prompt": [
-        "Pengumuman di stasiun terlalu cepat sehingga Rina sama sekali tidak memahaminya. Pilih kata keterangan yang tepat untuk menguatkan penyangkalan penuh.",
-        "The station announcement was so fast that Rina did not understand it at all. Choose the right adverb to express complete negation."
+        "Pilih kata keterangan yang tepat untuk menyatakan negasi total “sama sekali tidak”.",
+        "Choose the right adverb for total negation “not at all.”"
       ],
-      "stem": "駅[えき]のアナウンスが速[はや]かったですから、＿＿分[わ]かりませんでした。",
+      "stem": "この問題[もんだい]は難[むずか]しくて、＿＿分[わ]かりませんでした。",
       "options": [
-        "よく",
+        "とても",
+        "少[すこ]し",
         "全然[ぜんぜん]",
-        "いつも",
-        "たくさん"
+        "よく"
       ],
-      "answer": 1,
+      "answer": 2,
       "feedback": [
         [
-          "よく分[わ]かりませんでした berarti tidak paham dengan baik, belum menyatakan “sama sekali tidak”.",
-          "よく分[わ]かりませんでした means did not understand well, rather than “not at all.”"
+          "とても tidak dipakai untuk menekankan negasi penuh pada 分[わ]かりませんでした.",
+          "とても is not used for total negation with 分[わ]かりませんでした."
         ],
         [
-          "Tepat. 全然[ぜんぜん] bersama predikat negatif 分[わ]かりませんでした berarti “sama sekali tidak paham”.",
-          "Correct. 全然[ぜんぜん] with the negative predicate 分[わ]かりませんでした means “did not understand at all.”"
+          "少[すこ]し berpasangan dengan bentuk afirmatif (“sedikit mengerti”).",
+          "少[すこ]し pairs with affirmative (“understand a little”)."
         ],
         [
-          "いつも berarti “selalu”, bukan penguat penyangkalan untuk satu kejadian di stasiun.",
-          "いつも means “always,” not a negation intensifier for a single station announcement."
+          "Tepat. 全然[ぜんぜん] + bentuk negatif menyatakan “sama sekali tidak”.",
+          "Correct. 全然[ぜんぜん] + negative means “not at all.”"
         ],
         [
-          "たくさん menyatakan jumlah banyak dan tidak dipakai untuk menguatkan penyangkalan 分[わ]かりませんでした.",
-          "たくさん expresses a large quantity and is not used to intensify the negation 分[わ]かりませんでした."
+          "よく berarti “dengan baik/sering”, tidak menyangkal total.",
+          "よく means “well/often,” not total negation."
         ]
       ]
     },
     {
       "id": "U20-MR-Q4",
       "objectiveId": "G130",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Saat berjalan-jalan bersama teman, kamu ingin bertanya apakah ia mau makan sesuatu. Pilih bentuk kata tanya + か yang tepat.",
-        "While walking with a friend, you want to ask if they want to eat something. Choose the right question-word + か form."
+        "Pilih kata yang tepat untuk menanyakan apakah temanmu ingin pergi ke suatu tempat.",
+        "Choose the right word to ask if your friend wants to go somewhere."
       ],
-      "stem": "おなかがすきましたね。＿＿食[た]べますか。",
+      "stem": "夏休[なつやす]みに＿＿へ行[い]きたいですか。",
       "options": [
+        "どこか",
+        "どこも",
         "何[なに]も",
-        "誰[だれ]も",
-        "何[なに]か",
-        "どこか"
+        "誰[だれ]も"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "何[なに]も harus berpasangan dengan predikat negatif (“tidak apa-apa”), bukan pertanyaan positif 食[た]べますか.",
-          "何[なに]も must pair with a negative predicate (“nothing”), not the affirmative question 食[た]べますか."
+          "Tepat. どこか berarti “ke suatu tempat” dalam kalimat tanya/afirmatif.",
+          "Correct. どこか means “somewhere” in questions and affirmative sentences."
         ],
         [
-          "誰[だれ]も merujuk pada orang dengan predikat negatif, bukan makanan.",
-          "誰[だれ]も refers to people with a negative predicate, not food."
+          "どこも hanya berpasangan dengan bentuk negatif.",
+          "どこも only pairs with negatives."
         ],
         [
-          "Tepat. 何[なに]か berarti “sesuatu” yang belum ditentukan, cocok untuk bertanya apakah ingin makan sesuatu.",
-          "Correct. 何[なに]か means an unspecified “something,” fitting a question about eating something."
+          "何[なに]も berarti “tidak apa-apa” dan dipakai dengan negatif.",
+          "何[なに]も means “nothing” and pairs with negatives."
         ],
         [
-          "どこか berarti “suatu tempat”, sehingga tidak cocok sebagai objek dari 食[た]べますか.",
-          "どこか means “somewhere,” so it does not fit as the object of 食[た]べますか."
+          "誰[だれ]も berarti “tidak seorang pun” dan dipakai dengan negatif.",
+          "誰[だれ]も means “nobody” and pairs with negatives."
         ]
       ]
     },
@@ -151,246 +178,531 @@ export default {
       "objectiveId": "G131",
       "skill": "form",
       "prompt": [
-        "Ari mengintip ke dalam ruang kelas, tetapi tidak ada siapa pun di sana. Pilih bentuk yang tepat untuk melengkapi kalimat negatif ini.",
-        "Ari peeked into the classroom, and nobody was there. Choose the right form to complete this negative sentence."
+        "Pilih ungkapan negasi penuh yang tepat untuk kalimat berikut.",
+        "Choose the right total-negation phrase for this sentence."
       ],
-      "stem": "教室[きょうしつ]には＿＿いませんでした。",
+      "stem": "休[やす]みの日[ひ]でしたから、会社[かいしゃ]には＿＿いませんでした。",
       "options": [
-        "誰[だれ]も",
         "誰[だれ]か",
-        "誰[だれ]もが",
-        "何[なに]も"
+        "誰[だれ]も",
+        "何[なに]か",
+        "どこか"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. 誰[だれ]も + predikat negatif いませんでした berarti “tidak ada siapa pun” tanpa perlu partikel が.",
-          "Correct. 誰[だれ]も + the negative predicate いませんでした means “nobody was there” without needing が."
+          "誰[だれ]か berarti “seseorang”, tidak cocok untuk menyatakan kosong tak berpenghuni.",
+          "誰[だれ]か means “someone,” not “no one.”"
         ],
         [
-          "誰[だれ]か berarti “seseorang” dan biasanya dipakai pada kalimat positif atau tanya, bukan penyangkalan total.",
-          "誰[だれ]か means “someone” and is used in affirmative sentences or questions, not total negation."
+          "Tepat. 誰[だれ]もいませんでした berarti “tidak ada seorang pun”.",
+          "Correct. 誰[だれ]もいませんでした means “there was nobody.”"
         ],
         [
-          "Partikel も sudah menggantikan が, sehingga tidak boleh menambahkan が menjadi 誰[だれ]もが di sini.",
-          "The particle も already replaces が, so do not add が to make 誰[だれ]もが here."
+          "何[なに]か merujuk benda, bukan orang.",
+          "何[なに]か refers to a thing, not people."
         ],
         [
-          "何[なに]も dipakai untuk benda, bukan untuk keberadaan orang dengan いませんでした.",
-          "何[なに]も is used for things, not for the presence of people with いませんでした."
+          "どこか merujuk tempat, bukan orang.",
+          "どこか refers to a place, not people."
         ]
       ]
     },
     {
       "id": "U20-MR-Q6",
       "objectiveId": "G132",
-      "skill": "context",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca catatan singkat berikut. Apakah 「みどり」 itu?",
-        "Read the short note below. What is 「みどり」?"
+        "Susun empat potongan berikut untuk memperkenalkan taman bernama “Hikari”.",
+        "Arrange the four pieces to introduce a park named “Hikari”."
       ],
-      "stem": "駅[えき]の南口[みなみぐち]に「みどり」という喫茶店[きっさてん]があります。そこでコーヒーを飲[の]みました。",
+      "stem": "",
+      "starOrder": {
+        "before": "この近[ちか]くに",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "options": [
-        [
-          "Nama stasiun tempat penulis turun dari kereta.",
-          "The name of the station where the writer got off the train."
-        ],
-        [
-          "Nama jenis kopi yang diminum penulis.",
-          "The name of the type of coffee the writer drank."
-        ],
-        [
-          "Nama pintu keluar selatan di stasiun.",
-          "The name of the south exit at the station."
-        ],
-        [
-          "Nama kedai kopi yang berada di dekat pintu keluar selatan stasiun.",
-          "The name of a coffee shop located near the station’s south exit."
-        ]
+        "という",
+        "あります",
+        "「ひかり」",
+        "公園[こうえん]が"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "駅[えき] tidak berada setelah という; kata yang langsung dijelaskan oleh 「みどり」という adalah 喫茶店[きっさてん].",
-          "駅[えき] is not after という; the noun directly identified by 「みどり」という is 喫茶店[きっさてん]."
+          "Tepat. Urutannya この近[ちか]くに「ひかり」という公園[こうえん]があります。",
+          "Correct. The order is この近[ちか]くに「ひかり」という公園[こうえん]があります。"
         ],
         [
-          "コーヒー baru disebut pada kalimat kedua, bukan nomina yang dihubungkan dengan という.",
-          "コーヒー is only mentioned in the second sentence, not the noun linked by という."
+          "あります menutup kalimat di slot keempat.",
+          "あります closes the sentence in slot 4."
         ],
         [
-          "南口[みなみぐち] hanyalah lokasi tempat kedai kopi itu berada.",
-          "南口[みなみぐち] is only the location where the coffee shop is situated."
+          "「ひかり」 adalah nama taman di slot pertama.",
+          "「ひかり」 is the park name in slot 1."
         ],
         [
-          "Tepat. Pola Nama + という + nomina kategori menghubungkan 「みどり」 dengan 喫茶店[きっさてん] (kedai kopi).",
-          "Correct. The pattern Name + という + category noun links 「みどり」 with 喫茶店[きっさてん] (coffee shop)."
+          "公園[こうえん]が adalah nomina kategori di slot ketiga.",
+          "公園[こうえん]が is the category noun in slot 3."
         ]
       ]
     },
     {
       "id": "U20-MR-Q7",
       "objectiveId": "G128",
-      "skill": "correction",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Masakan di restoran ini tidak terlalu pedas,” tetapi predikatnya tidak sesuai dengan あまり. Pilih perbaikannya.",
-        "The sentence below tries to say “The food at this restaurant is not very spicy,” but the predicate does not match あまり. Choose the correction."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu tidak terlalu suka makanan pedas.",
+        "Arrange the four pieces to say you do not like spicy food very much."
       ],
-      "stem": "この店[みせ]の料理[りょうり]はあまり辛[から]いです。",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "ありません。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "options": [
-        "この店[みせ]の料理[りょうり]はあまり辛[から]いではありません。",
-        "この店[みせ]の料理[りょうり]はあまり辛[から]くないです。",
-        "この店[みせ]の料理[りょうり]は全然[ぜんぜん]辛[から]いです。",
-        "この店[みせ]の料理[りょうり]はあまり辛[から]いでした。"
+        "好[す]きじゃ",
+        "辛[から]い",
+        "あまり",
+        "料理[りょうり]が"
       ],
-      "answer": 1,
+      "answer": 2,
       "feedback": [
         [
-          "辛[から]い adalah kata sifat い; bentuk negatifnya memakai くないです, bukan ではありません.",
-          "辛[から]い is an い-adjective; its negative form uses くないです, not ではありません."
+          "好[す]きじゃ menutup bagian awal predikat negatif di slot keempat.",
+          "好[す]きじゃ starts the negative predicate in slot 4."
         ],
         [
-          "Tepat. あまり harus berpasangan dengan predikat negatif, dan bentuk negatif 辛[から]い adalah 辛[から]くないです.",
-          "Correct. あまり must pair with a negative predicate, and the negative form of 辛[から]い is 辛[から]くないです."
+          "辛[から]い menerangkan 料理[りょうり] di slot pertama.",
+          "辛[から]い modifies 料理[りょうり] in slot 1."
         ],
         [
-          "全然[ぜんぜん] juga membutuhkan predikat negatif, bukan bentuk positif 辛[から]いです.",
-          "全然[ぜんぜん] also requires a negative predicate, not the affirmative 辛[から]いです."
+          "Tepat. Urutannya 私[わたし]は辛[から]い料理[りょうり]があまり好[す]きじゃありません。",
+          "Correct. The order is 私[わたし]は辛[から]い料理[りょうり]があまり好[す]きじゃありません。"
         ],
         [
-          "辛[から]いでした salah secara bentuk dan juga bukan predikat negatif untuk あまり.",
-          "辛[から]いでした is ungrammatical and is not a negative predicate for あまり."
+          "料理[りょうり]が menandai objek yang dibahas di slot kedua.",
+          "料理[りょうり]が marks the topic item in slot 2."
         ]
       ]
     },
     {
       "id": "U20-MR-Q8",
       "objectiveId": "G131",
-      "skill": "correction",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Karena tadi pagi tidak ada waktu, saya tidak makan apa pun,” tetapi predikatnya salah. Pilih perbaikannya.",
-        "The sentence below tries to say “Because I had no time this morning, I did not eat anything,” but the predicate is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menyatakan bahwa pagi ini kamu tidak makan apa pun.",
+        "Arrange the four pieces to say you ate nothing this morning."
       ],
-      "stem": "今朝[けさ]は時間[じかん]がありませんでしたから、何[なに]も食[た]べました。",
+      "stem": "",
+      "starOrder": {
+        "before": "時間[じかん]がなくて、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "今朝[けさ]は時間[じかん]がありませんでしたから、何[なに]もを食[た]べませんでした。",
-        "今朝[けさ]は時間[じかん]がありませんでしたから、何[なに]か食[た]べませんでした。",
-        "今朝[けさ]は時間[じかん]がありませんでしたから、何[なに]も食[た]べませんでした。",
-        "今朝[けさ]は時間[じかん]がありませんでしたから、誰[だれ]も食[た]べませんでした。"
+        "何[なに]も",
+        "今朝[けさ]は",
+        "家[いえ]を出[で]ました",
+        "食[た]べないで"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "Jangan menambahkan partikel を setelah 何[なに]も; も sudah menggantikan を.",
-          "Do not add the particle を after 何[なに]も; も already replaces を."
+          "Tepat. Urutannya 時間[じかん]がなくて、今朝[けさ]は何[なに]も食[た]べないで家[いえ]を出[で]ました。",
+          "Correct. The order is 時間[じかん]がなくて、今朝[けさ]は何[なに]も食[た]べないで家[いえ]を出[で]ました。"
         ],
         [
-          "Untuk menyatakan “tidak makan apa pun”, gunakan 何[なに]も, bukan 何[なに]か.",
-          "To say “did not eat anything,” use 何[なに]も, not 何[なに]か."
+          "今朝[けさ]は membuka waktu kejadian di slot pertama.",
+          "今朝[けさ]は opens the time topic in slot 1."
         ],
         [
-          "Tepat. 何[なに]も harus berpasangan dengan predikat negatif 食[た]べませんでした tanpa partikel を.",
-          "Correct. 何[なに]も must pair with the negative predicate 食[た]べませんでした without the particle を."
+          "家[いえ]を出[で]ました menutup kalimat di slot keempat.",
+          "家[いえ]を出[で]ました closes the sentence in slot 4."
         ],
         [
-          "誰[だれ]も berarti “tidak ada siapa pun”, sehingga mengubah maksud kalimat menjadi tidak ada orang yang makan.",
-          "誰[だれ]も means “nobody,” which changes the meaning to nobody ate."
+          "食[た]べないで menyambungkan negasi “tanpa makan” di slot ketiga.",
+          "食[た]べないで links “without eating” in slot 3."
         ]
       ]
     },
     {
       "id": "U20-MR-Q9",
-      "objectiveId": "G130",
+      "objectiveId": "G132",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca percakapan santai antara dua teman berikut. Apa yang dilakukan B kemarin?",
-        "Read the casual conversation between two friends below. What did B do yesterday?"
+        "Pilih pengisi rumpang (1) untuk menyebut kedai kopi bernama “Midori”.",
+        "Choose the best option for blank (1) to name the cafe “Midori.”"
       ],
-      "stem": "A: 昨日[きのう]の休[やす]み、どこか行[い]った？\nB: うん、駅前[えきまえ]の「あおば」という本屋[ほんや]に行[い]ったよ。でも、何[なに]も買[か]わなかった。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "B pergi ke toko buku bernama “Aoba” di depan stasiun, tetapi tidak membeli apa pun.",
-          "B went to a bookstore called “Aoba” in front of the station, but did not buy anything."
-        ],
-        [
-          "B tidak pergi ke mana-mana karena toko bukunya tutup.",
-          "B did not go anywhere because the bookstore was closed."
-        ],
-        [
-          "B membeli beberapa buku di toko buku “Aoba”.",
-          "B bought several books at the bookstore “Aoba.”"
-        ],
-        [
-          "B bertanya kepada A apakah A pergi ke toko buku kemarin.",
-          "B asked A whether A went to the bookstore yesterday."
-        ]
+        "という",
+        "といる",
+        "のいう",
+        "にいう"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. B menjawab うん lalu menyebut 「あおば」という本屋[ほんや]に行[い]った, tetapi menutup dengan 何[なに]も買[か]わなかった.",
-          "Correct. B replies うん and mentions 「あおば」という本屋[ほんや]に行[い]った, but ends with 何[なに]も買[か]わなかった."
+          "Tepat. 「みどり」という喫茶店[きっさてん] berarti “kedai kopi bernama Midori”.",
+          "Correct. 「みどり」という喫茶店[きっさてん] means “a cafe called Midori.”"
         ],
         [
-          "B justru mengatakan ia pergi ke toko buku (行[い]ったよ), dan teks tidak menyebut toko itu tutup.",
-          "B actually says they went to the bookstore (行[い]ったよ), and the dialogue does not say it was closed."
+          "Bentuk pola nama adalah という, bukan といる.",
+          "The naming pattern is という, not といる."
         ],
         [
-          "何[なに]も買[か]わなかった berarti B tidak membeli apa pun di sana.",
-          "何[なに]も買[か]わなかった means B did not buy anything there."
+          "Gunakan partikel kutip と, bukan の.",
+          "Use quotative と, not の."
         ],
         [
-          "A yang bertanya どこか行[い]った？, sedangkan B yang menjawab ceritanya.",
-          "A is the one who asks どこか行[い]った？, while B answers with what happened."
+          "Gunakan という, bukan にいう.",
+          "Use という, not にいう."
         ]
       ]
     },
     {
       "id": "U20-MR-Q10",
-      "objectiveId": "G129",
-      "skill": "exam",
+      "objectiveId": "G131",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan harian singkat berikut, lalu pilih pernyataan yang sesuai dengan isinya.",
-        "Read the short diary entry below, then choose the statement that matches it."
+        "Pilih pengisi rumpang (2) untuk menyatakan tidak ada satu pun pelanggan lain.",
+        "Choose the best option for blank (2) to say there were no other customers."
       ],
-      "stem": "今日[きょう]、「ひかり」という公園[こうえん]へ行[い]きました。雨[あめ]でしたから、公園[こうえん]には誰[だれ]もいませんでした。とても静[しず]かで、音[おと]が全然[ぜんぜん]聞[き]こえませんでした。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Taman “Hikari” sangat ramai meskipun hari itu hujan.",
-          "“Hikari” Park was very crowded even though it was raining."
-        ],
-        [
-          "Tidak ada siapa pun di Taman “Hikari” karena hujan, dan tidak terdengar suara sama sekali.",
-          "Nobody was in “Hikari” Park because of the rain, and no sound could be heard at all."
-        ],
-        [
-          "Penulis bertemu banyak teman di Taman “Hikari”.",
-          "The writer met many friends at “Hikari” Park."
-        ],
-        [
-          "Suara kendaraan terdengar samar-samar di dalam taman.",
-          "Traffic sounds could be heard faintly inside the park."
-        ]
+        "誰[だれ]か",
+        "誰[だれ]も",
+        "何[なに]も",
+        "どこか"
       ],
       "answer": 1,
       "feedback": [
         [
-          "公園[こうえん]には誰[だれ]もいませんでした berarti taman itu kosong, bukan ramai.",
-          "公園[こうえん]には誰[だれ]もいませんでした means the park was empty, not crowded."
+          "誰[だれ]か dipakai pada kalimat afirmatif/tanya, bukan negasi penuh.",
+          "誰[だれ]か is for affirmative/questions, not total negation."
         ],
         [
-          "Tepat. 誰[だれ]もいませんでした menyatakan tidak ada siapa pun karena hujan, dan 音[おと]が全然[ぜんぜん]聞[き]こえませんでした berarti sama sekali tidak terdengar suara.",
-          "Correct. 誰[だれ]もいませんでした states nobody was there due to the rain, and 音[おと]が全然[ぜんぜん]聞[き]こえませんでした means no sound could be heard at all."
+          "Tepat. お客[きゃく]さんは誰[だれ]もいませんでした berarti tidak ada seorang pun pelanggan.",
+          "Correct. お客[きゃく]さんは誰[だれ]もいませんでした means there were no customers at all."
         ],
         [
-          "Tidak ada siapa pun di taman, jadi penulis tidak bertemu teman di sana.",
-          "Nobody was in the park, so the writer did not meet friends there."
+          "何[なに]も untuk benda, bukan orang (お客[きゃく]さん).",
+          "何[なに]も is for things, not people (お客[きゃく]さん)."
         ],
         [
-          "全然[ぜんぜん]聞[き]こえませんでした berarti sama sekali tidak terdengar suara, bukan samar-samar.",
-          "全然[ぜんぜん]聞[き]こえませんでした means no sound was heard at all, not faintly."
+          "どこか untuk tempat, bukan orang.",
+          "どこか is for places, not people."
         ]
       ]
+    },
+    {
+      "id": "U20-MR-Q11",
+      "objectiveId": "G130",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk pertanyaan pelayan “Apakah mau minum sesuatu?”.",
+        "Choose the best option for blank (3) for “Would you like to drink something?”"
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "何[なに]か",
+        "何[なに]も",
+        "誰[だれ]か",
+        "どこか"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 何[なに]か飲[の]みますか berarti “Apakah ingin minum sesuatu?”.",
+          "Correct. 何[なに]か飲[の]みますか means “Would you like something to drink?”"
+        ],
+        [
+          "何[なに]も hanya dipakai dengan bentuk negatif.",
+          "何[なに]も only pairs with negatives."
+        ],
+        [
+          "誰[だれ]か merujuk orang, bukan minuman.",
+          "誰[だれ]か refers to a person, not a drink."
+        ],
+        [
+          "どこか merujuk tempat, bukan minuman.",
+          "どこか refers to a place, not a drink."
+        ]
+      ]
+    },
+    {
+      "id": "U20-MR-Q12",
+      "objectiveId": "G128",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk menyatakan bahwa perut tidak terlalu lapar.",
+        "Choose the best option for blank (4) to say the writer was not very hungry."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "とても",
+        "あまり",
+        "よく",
+        "いつも"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "とても tidak berpasangan dengan bentuk negatif すいていませんでした.",
+          "とても does not pair with negative すいていませんでした."
+        ],
+        [
+          "Tepat. あまりすいていませんでした berarti “tidak terlalu lapar”.",
+          "Correct. あまりすいていませんでした means “was not very hungry.”"
+        ],
+        [
+          "よく tidak membentuk makna “tidak terlalu lapar”.",
+          "よく does not form “not very hungry.”"
+        ],
+        [
+          "いつも berarti “selalu”, tidak cocok dengan konteks.",
+          "いつも means “always” and does not fit here."
+        ]
+      ]
+    },
+    {
+      "id": "U20-MR-Q13",
+      "objectiveId": "G127",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Teman dekatmu bertanya apakah kamu suka ramen. Balik bertanya kepadanya dengan gaya santai: “Kamu sendiri suka?”",
+        "Your close friend asks if you like ramen. Casually ask back: “Do you like it?”"
+      ],
+      "stem": "",
+      "explanation": [
+        "Untuk kata sifat な dalam pertanyaan santai, hilangkan だ: 好[す]き？",
+        "For a な-adjective in a casual question, omit だ: 好[す]き？"
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ラーメンっておいしいよね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "うん、大好[だいす]き。キミも",
+            "after": "？"
+          }
+        ],
+        "cues": [
+          [
+            "suka? (好[す]き · gaya biasa santai)",
+            "like it? (好[す]き · plain casual)"
+          ]
+        ],
+        "accepted": [
+          [
+            "好[す]き"
+          ],
+          [
+            "すき"
+          ]
+        ],
+        "sample": "うん、大好[だいす]き。キミも好[す]き？",
+        "traps": [
+          {
+            "patterns": [
+              "好[す]きだ",
+              "すきだ"
+            ],
+            "feedback": [
+              "Pada pertanyaan santai kata sifat な, hilangkan だ: cukup 好[す]き.",
+              "In casual な-adjective questions, drop だ: just 好[す]き."
+            ]
+          },
+          {
+            "patterns": [
+              "好[す]きですか",
+              "すきですか"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa santai untuk teman akrab: 好[す]き.",
+              "Use the plain casual form with a close friend: 好[す]き."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U20-MR-Q14",
+      "objectiveId": "G129",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu sama sekali tidak ingat jalan itu.",
+        "Complete this sentence to say you do not remember that road at all."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 全然[ぜんぜん] + 覚[おぼ]えていません untuk negasi total.",
+        "Use 全然[ぜんぜん] + 覚[おぼ]えていません for total negation."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昔[むかし]一度[いちど]行[い]きましたが、道[みち]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sama sekali tidak ingat (覚[おぼ]えている · negatif) · sopan",
+            "do not remember at all (覚[おぼ]えている · negative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "全然[ぜんぜん]覚[おぼ]えていません"
+          ],
+          [
+            "ぜんぜんおぼえていません"
+          ]
+        ],
+        "sample": "昔[むかし]一度[いちど]行[い]きましたが、道[みち]を全然[ぜんぜん]覚[おぼ]えていません。",
+        "traps": [
+          {
+            "patterns": [
+              "全然[ぜんぜん]覚[おぼ]えています",
+              "ぜんぜんおぼえています"
+            ],
+            "feedback": [
+              "全然[ぜんぜん] wajib berpasangan dengan bentuk negatif: 全然[ぜんぜん]覚[おぼ]えていません.",
+              "全然[ぜんぜん] must pair with a negative verb: 全然[ぜんぜん]覚[おぼ]えていません."
+            ]
+          },
+          {
+            "patterns": [
+              "あまり覚[おぼ]えていません",
+              "あまりおぼえていません"
+            ],
+            "feedback": [
+              "Untuk “sama sekali tidak ingat”, gunakan 全然[ぜんぜん]覚[おぼ]えていません.",
+              "For “do not remember at all,” use 全然[ぜんぜん]覚[おぼ]えていません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U20-MR-Q15",
+      "objectiveId": "G132",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk memperkenalkan toko roti bernama “Hana”.",
+        "Complete this sentence to introduce a bakery called “Hana”."
+      ],
+      "stem": "",
+      "explanation": [
+        "Sambungkan nama dan jenis toko dengan という: 「はな」というパン屋[や].",
+        "Link the name and shop type with という: 「はな」というパン屋[や]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "学校[がっこう]の前[まえ]に",
+            "after": "がオープンしました。"
+          }
+        ],
+        "cues": [
+          [
+            "toko roti (パン屋[や]) bernama “Hana” (はな)",
+            "a bakery (パン屋[や]) called “Hana” (はな)"
+          ]
+        ],
+        "accepted": [
+          [
+            "はなというパン屋[や]"
+          ],
+          [
+            "「はな」というパン屋[や]"
+          ],
+          [
+            "はなというパンや"
+          ],
+          [
+            "「はな」というパンや"
+          ]
+        ],
+        "sample": "学校[がっこう]の前[まえ]に「はな」というパン屋[や]がオープンしました。",
+        "traps": [
+          {
+            "patterns": [
+              "はなのパン屋[や]",
+              "はなのパンや"
+            ],
+            "feedback": [
+              "Untuk memperkenalkan nama tempat, gunakan pola という: 「はな」というパン屋[や].",
+              "To introduce a place name, use という: 「はな」というパン屋[や]."
+            ]
+          },
+          {
+            "patterns": [
+              "はなというのパン屋[や]",
+              "はなというのパンや"
+            ],
+            "feedback": [
+              "Jangan sisipkan の setelah という: 「はな」というパン屋[や].",
+              "Do not insert の after という: 「はな」というパン屋[や]."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -292,11 +292,15 @@ export default {
           },
           {
             "questionId": "G109-Q6",
-            "heading": "Catatan untuk istirahat siang"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G109-Q7",
-            "heading": "Meminjam kamus"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G109-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -492,38 +496,134 @@ export default {
       ]
     },
     {
-      "prompt": "Mika ingin memberi label “roti yang akan dimakan saat istirahat siang”. Perbaiki frasa yang ia tulis.",
-      "stem": "昼休[ひるやす]みに食[た]べますパン",
-      "options": [
-        "昼休[ひるやす]みに食[た]べるのパン",
-        "昼休[ひるやす]みに食[た]べますのパン",
-        "昼休[ひるやす]みに食[た]べる人[ひと]",
-        "昼休[ひるやす]みに食[た]べるパン"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut orang yang memakai kacamata.",
+      "stem": "",
+      "starOrder": {
+        "before": "あそこにいる",
+        "after": "先生[せんせい]です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        2,
+        0
       ],
-      "answer": 3,
+      "options": [
+        "は",
+        "めがねを",
+        "人[ひと]",
+        "かける"
+      ],
+      "answer": 2,
       "feedback": [
-        "食[た]べる sudah berbentuk kamus. Setelah klausa, letakkan パン secara langsung dan hilangkan の.",
-        "食[た]べます adalah bentuk sopan. Pada frasa ini, ganti dengan 食[た]べる dan sambungkan langsung ke パン.",
-        "Susunannya benar untuk “orang yang makan saat istirahat siang”. Label yang diminta merujuk pada roti.",
-        "食[た]べる langsung menerangkan パン. 昼休[ひるやす]みに menyebut waktu yang direncanakan untuk makan."
+        "は menandai seluruh frasa nomina sebagai topik di slot keempat.",
+        "めがねを adalah objek verba di slot pertama.",
+        "Tepat. Urutannya あそこにいるめがねをかける人[ひと]は先生[せんせい]です。",
+        "かける (bentuk kamus) langsung menerangkan 人[ひと] di slot kedua."
       ]
     },
     {
-      "prompt": "Guru biasanya menggunakan salah satu kamus di meja. Kamu akan meminjam kamus yang digunakan guru itu. Lengkapi kedua tempat kosong sesuai maksud tersebut. 借[か]りる berarti “meminjam”.",
-      "stem": "先生[せんせい]＿＿使[つか]う辞書[じしょ]＿＿借[か]ります。",
-      "options": [
-        "が ／ が",
-        "が ／ を",
-        "を ／ が",
-        "を ／ を"
-      ],
-      "answer": 1,
-      "feedback": [
-        "が setelah 先生[せんせい] sudah menunjukkan pelaku yang menggunakan kamus. Untuk menandai frasa kamus sebagai benda yang dipinjam, pakai を setelah 辞書[じしょ].",
-        "が di dalam klausa menunjukkan bahwa guru yang menggunakan kamus. を setelah frasa utuh menunjukkan bahwa kamus itu yang kamu pinjam.",
-        "を setelah 先生[せんせい] menjadikan guru sasaran dari 使[つか]う. Frasa kamus juga perlu ditandai dengan を agar menjadi objek dari 借[か]ります.",
-        "を setelah 辞書[じしょ] sudah menandai benda yang dipinjam. Gunakan が setelah 先生[せんせい] untuk menyebut siapa yang memakai kamus."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut dengan frasa “bus yang pergi ke stasiun”.",
+      "stem": "",
+      "explanation": "Gunakan verba bentuk kamus langsung di depan nomina バス tanpa partikel の: 駅[えき]へ行[い]くバス.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "これは",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "bus (バス) yang pergi ke stasiun (駅[えき]へ行[い]く)"
+        ],
+        "accepted": [
+          [
+            "駅[えき]へ行[い]くバス"
+          ],
+          [
+            "えきへいくバス"
+          ],
+          [
+            "駅[えき]に行[い]くバス"
+          ],
+          [
+            "えきにいくバス"
+          ]
+        ],
+        "sample": "これは駅[えき]へ行[い]くバスです。",
+        "traps": [
+          {
+            "patterns": [
+              "駅[えき]へ行[い]きますバス",
+              "えきへいきますバス"
+            ],
+            "feedback": "Sebelum nomina, pakai bentuk biasa kamus, bukan ます: 駅[えき]へ行[い]くバス."
+          },
+          {
+            "patterns": [
+              "駅[えき]へ行[い]くのバス",
+              "えきへいくのバス"
+            ],
+            "feedback": "Verba langsung menempel pada nomina tanpa の: 駅[えき]へ行[い]くバス."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya perpustakaan itu tempat seperti apa. Jawab bahwa itu tempat untuk membaca buku.",
+      "stem": "",
+      "explanation": "Tempatkan bentuk kamus 読[よ]む langsung sebelum 場所[ばしょ]: 本[ほん]を読[よ]む場所[ばしょ]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "図書館[としょかん]はどんな場所[ばしょ]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "本[ほん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tempat (場所[ばしょ]) untuk membaca (読[よ]む) · sopan"
+        ],
+        "accepted": [
+          [
+            "読[よ]む場所[ばしょ]です"
+          ],
+          [
+            "よむばしょです"
+          ]
+        ],
+        "sample": "本[ほん]を読[よ]む場所[ばしょ]です。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]みます場所[ばしょ]です",
+              "よみますばしょです"
+            ],
+            "feedback": "Klausa penerang nomina memakai bentuk biasa 読[よ]む, bukan 読[よ]みます."
+          },
+          {
+            "patterns": [
+              "読[よ]むの場所[ばしょ]です",
+              "よむのばしょです"
+            ],
+            "feedback": "Jangan sisipkan の antara verba dan nomina: 読[よ]む場所[ばしょ]です."
+          }
+        ]
+      }
     }
   ],
   "formation": {

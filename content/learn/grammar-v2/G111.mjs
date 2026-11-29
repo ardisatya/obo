@@ -240,11 +240,15 @@ export default {
           },
           {
             "questionId": "G111-Q6",
-            "heading": "Perbaiki frasa tentang soal."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G111-Q7",
-            "heading": "Lengkapi kalimat tentang tugas."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G111-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -404,38 +408,128 @@ export default {
       ]
     },
     {
-      "prompt": "Siswa ini ingin menulis frasa “soal latihan yang baru”. Perbaiki susunannya dengan mempertahankan 新[あたら]しい dan 練習問題[れんしゅうもんだい].",
-      "stem": "新[あたら]しいの練習問題[れんしゅうもんだい]",
-      "options": [
-        "新[あたら]しいです練習問題[れんしゅうもんだい]",
-        "新[あたら]しい練習問題[れんしゅうもんだい]",
-        "新[あたら]し練習問題[れんしゅうもんだい]",
-        "練習問題[れんしゅうもんだい]は新[あたら]しいです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu membaca buku yang menarik.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3
       ],
-      "answer": 1,
+      "options": [
+        "面白[おもしろ]い",
+        "本[ほん]を",
+        "図書館[としょかん]で",
+        "読[よ]みました"
+      ],
+      "answer": 0,
       "feedback": [
-        "です dapat menutup predikat sopan. Untuk membentuk frasa yang diminta, letakkan 新[あたら]しい langsung sebelum 練習問題[れんしゅうもんだい].",
-        "Hapus の dan pertahankan い terakhir pada 新[あたら]しい. Kata sifat dan nomina langsung berdampingan.",
-        "い terakhir adalah bagian dari bentuk dasar 新[あたら]しい. Bentuk itu tetap utuh sebelum nomina.",
-        "Kalimat ini gramatikal dan menyatakan bahwa soal latihannya baru. Soal meminta frasa untuk menunjuk soal latihan yang baru."
+        "Tepat. Urutannya 昨日[きのう]、図書館[としょかん]で面白[おもしろ]い本[ほん]を読[よ]みました。",
+        "本[ほん]を adalah nomina yang diterangkan 面白[おもしろ]い di slot ketiga.",
+        "図書館[としょかん]で menyebut tempat kegiatan di slot pertama.",
+        "読[よ]みました menutup predikat di slot terakhir."
       ]
     },
     {
-      "prompt": "Kemarin kamu mengerjakan tugas yang sulit. Lengkapi kalimat dengan frasa yang berarti “tugas yang sulit”.",
-      "stem": "昨日[きのう]、＿＿をしました。",
-      "options": [
-        "難[むずか]しい問題[もんだい]",
-        "新[あたら]しい宿題[しゅくだい]",
-        "宿題[しゅくだい]は難[むずか]しいです",
-        "難[むずか]しい宿題[しゅくだい]"
-      ],
-      "answer": 3,
-      "feedback": [
-        "難[むずか]しい問題[もんだい] menyebut soal yang sulit. Kalimat yang diminta menggunakan 宿題[しゅくだい] untuk menyebut tugas.",
-        "新[あたら]しい宿題[しゅくだい] menunjuk tugas yang baru. Soal meminta ciri “sulit”.",
-        "宿題[しゅくだい]は難[むずか]しいです dapat berdiri sebagai pernyataan. Bagian sebelum を di sini harus berupa frasa yang menunjuk tugas yang dikerjakan.",
-        "難[むずか]しい langsung menerangkan 宿題[しゅくだい]. を setelah frasa lengkap menandai tugas yang dikerjakan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut dengan frasa “kamar yang luas”.",
+      "stem": "",
+      "explanation": "Kata sifat い langsung menempel sebelum nomina tanpa な atau の: 広[ひろ]い部屋[へや].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "私[わたし]の寮[りょう]には",
+            "after": "があります。"
+          }
+        ],
+        "cues": [
+          "kamar (部屋[へや]) yang luas (広[ひろ]い)"
+        ],
+        "accepted": [
+          [
+            "広[ひろ]い部屋[へや]"
+          ],
+          [
+            "ひろいへや"
+          ]
+        ],
+        "sample": "私[わたし]の寮[りょう]には広[ひろ]い部屋[へや]があります。",
+        "traps": [
+          {
+            "patterns": [
+              "広[ひろ]いな部屋[へや]",
+              "ひろいなへや"
+            ],
+            "feedback": "広[ひろ]い adalah kata sifat い, jadi langsung diikuti nomina tanpa な: 広[ひろ]い部屋[へや]."
+          },
+          {
+            "patterns": [
+              "広[ひろ]いの部屋[へや]",
+              "ひろいのへや"
+            ],
+            "feedback": "Jangan tambahkan の setelah kata sifat い: 広[ひろ]い部屋[へや]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya tas seperti apa yang kamu cari. Jawab bahwa kamu mencari tas yang ringan.",
+      "stem": "",
+      "explanation": "Tempelkan 軽[かる]い langsung sebelum かばん: 軽[かる]いかばんです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "どんなかばんを探[さが]していますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tas (かばん) yang ringan (軽[かる]い) · sopan"
+        ],
+        "accepted": [
+          [
+            "軽[かる]いかばんです"
+          ],
+          [
+            "かるいかばんです"
+          ]
+        ],
+        "sample": "軽[かる]いかばんです。",
+        "traps": [
+          {
+            "patterns": [
+              "軽[かる]いなかばんです",
+              "かるいなかばんです"
+            ],
+            "feedback": "軽[かる]い adalah kata sifat い, tidak perlu な: 軽[かる]いかばんです."
+          },
+          {
+            "patterns": [
+              "軽[かる]かばんです",
+              "かるかばんです"
+            ],
+            "feedback": "Pertahankan akhiran い sebelum nomina: 軽[かる]いかばんです."
+          }
+        ]
+      }
     }
   ]
 };

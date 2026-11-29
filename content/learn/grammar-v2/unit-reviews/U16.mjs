@@ -1,384 +1,724 @@
+const passage = {
+  "id": "N5-U16-P1",
+  "title": [
+    "Rencana liburan akhir tahun",
+    "Year-end holiday plans"
+  ],
+  "segments": [
+    "冬休[ふゆやす]みに私[わたし]は北海道[ほっかいどう]へ旅行[りょこう]に",
+    {
+      "blank": 1
+    },
+    "。雪[ゆき]がたくさん降[ふ]りますから、暖[あたた]かいコート",
+    {
+      "blank": 2
+    },
+    "。宿[やど]はホテルと旅館[りょかん]がありましたが、温泉[おんせん]に入[はい]りたい",
+    {
+      "blank": 3
+    },
+    "、旅館[りょかん]",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U16-MR",
   "unitId": "U16",
   "title": [
     "Mini-review Unit 16 · Keinginan dan tujuan",
-    "Unit 16 Mini-review · Desire and purpose"
+    "Unit 16 Mini-review · Desires and purposes"
   ],
   "questions": [
     {
       "id": "U16-MR-Q1",
       "objectiveId": "G103",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Setelah seminggu bekerja keras, Ken ingin pergi ke pemandian air panas (温泉[おんせん]) hari Minggu depan. Pilih bentuk yang tepat untuk menyatakan keinginan melakukan suatu tindakan.",
-        "After a hard week of work, Ken wants to go to a hot spring (温泉[おんせん]) next Sunday. Choose the right form to express wanting to do an action."
+        "Pilih bentuk yang tepat untuk menyatakan keinginan mengunjungi museum.",
+        "Choose the right form to say you want to visit a museum."
       ],
-      "stem": "来週[らいしゅう]の日曜日[にちようび]、温泉[おんせん]へ＿＿。",
+      "stem": "明日[あした]は美術館[びじゅつかん]へ＿＿です。",
       "options": [
-        "行[い]くがほしいです",
-        "行[い]きたいです",
-        "行[い]きますたいです",
-        "行[い]きにします"
+        "行[い]きたい",
+        "行[い]くたい",
+        "行[い]きますたい",
+        "行[い]ってたい"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "がほしいです dipakai untuk menginginkan benda (nomina), bukan untuk kata kerja seperti 行[い]く.",
-          "がほしいです is used for wanting things (nouns), not for verbs like 行[い]く."
+          "Tepat. Akar ます 行[い]き + たい membentuk keinginan melakukan tindakan.",
+          "Correct. The ます-stem 行[い]き + たい expresses wanting to do an action."
         ],
         [
-          "Tepat. Pangkal ます dari 行[い]く adalah 行[い]き, lalu ditambah たいです menjadi 行[い]きたいです untuk menyatakan keinginan pergi.",
-          "Correct. The ます stem of 行[い]く is 行[い]き, and adding たいです gives 行[い]きたいです to express wanting to go."
+          "たい tidak ditempelkan pada bentuk kamus 行[い]く.",
+          "たい does not attach to dictionary-form 行[い]く."
         ],
         [
-          "ます harus dilepas dulu sebelum menempelkan たいです; bentuk yang benar adalah 行[い]きたいです.",
-          "ます must be dropped before attaching たいです; the correct form is 行[い]きたいです."
+          "Hapus ます sebelum menambahkan たい.",
+          "Remove ます before adding たい."
         ],
         [
-          "にします dipakai setelah nomina untuk menentukan pilihan, bukan untuk menyatakan keinginan dengan pangkal kata kerja.",
-          "にします follows a noun to state a choice, not a verb stem to express desire."
+          "たい tidak menempel pada bentuk て.",
+          "たい does not attach to the て-form."
         ]
       ]
     },
     {
       "id": "U16-MR-Q2",
-      "objectiveId": "G105",
+      "objectiveId": "G104",
       "skill": "nuance",
       "prompt": [
-        "Laptop Yuta sudah sangat tua. Ia memberi tahu kakaknya bahwa ia menginginkan laptop baru. Pilih pola yang tepat untuk menginginkan benda.",
-        "Yuta’s laptop is already very old. He tells his older sibling that he wants a new laptop. Choose the right pattern for wanting an object."
+        "Pilih kalimat yang tepat saat kamu enggan begadang malam ini.",
+        "Choose the right form when you do not want to stay up late tonight."
       ],
-      "stem": "パソコンが古[ふる]いです。新[あたら]しいパソコン＿＿。",
+      "stem": "明日[あした]早[はや]いですから、今夜[こんや]は遅[おそ]くまで起[お]きて＿＿です。",
       "options": [
-        "をほしいです",
-        "がしたいです",
-        "がほしいです",
-        "にほしいです"
+        "いたい",
+        "いたくない",
+        "いらない",
+        "いないたい"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "ほしいです adalah kata sifat い yang menandai benda yang diinginkan dengan partikel が, bukan を.",
-          "ほしいです is an い-adjective that marks the desired object with the particle が, not を."
+          "いたい berarti ingin tetap bangun, berlawanan dengan alasan besok harus bangun pagi.",
+          "いたい means wanting to stay up, opposing the reason of waking up early."
         ],
         [
-          "がしたいです dipakai untuk tindakan, sedangkan di sini Yuta menginginkan benda (パソコン).",
-          "がしたいです is for actions, whereas here Yuta wants an object (パソコン)."
+          "Tepat. いたくないです menyatakan ketidakinginan tetap terjaga sampai larut.",
+          "Correct. いたくないです states not wanting to stay awake late."
         ],
         [
-          "Tepat. N + がほしいです dipakai untuk menyatakan keinginan memiliki suatu benda secara sopan.",
-          "Correct. N + がほしいです politely expresses wanting to have an object."
+          "いらない berarti tidak perlu, bukan tidak ingin.",
+          "いらない means unnecessary, not unwilling."
         ],
         [
-          "Partikel に tidak dipakai bersama ほしいです untuk menandai benda yang diinginkan.",
-          "The particle に is not used with ほしいです to mark the desired item."
+          "Bentuk negatif たい adalah たくない, bukan ないたい.",
+          "The negative of たい is たくない, not ないたい."
         ]
       ]
     },
     {
       "id": "U16-MR-Q3",
-      "objectiveId": "G106",
-      "skill": "nuance",
+      "objectiveId": "G105",
+      "skill": "form",
       "prompt": [
-        "Di kafe, pelayan menawarkan jus jeruk atau jus apel. Mika memutuskan memilih jus jeruk. Pilih ungkapan yang tepat untuk menyampaikan pilihannya.",
-        "At a cafe, the server offers orange juice or apple juice. Mika decides on orange juice. Choose the right expression to state her selection."
+        "Pilih partikel yang tepat untuk menyatakan keinginan terhadap sebuah benda.",
+        "Choose the right particle to express wanting an object."
       ],
-      "stem": "店員[てんいん]: オレンジジュースとリンゴジュースがあります。どちらにしますか。\nミカ: オレンジジュース＿＿。",
+      "stem": "写真[しゃしん]を撮[と]るのが好[す]きですから、いいカメラ＿＿ほしいです。",
       "options": [
-        "にします",
-        "がほしいです",
-        "をします",
-        "になります"
+        "を",
+        "に",
+        "が",
+        "で"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. N + にします dipakai saat menentukan atau memesan satu pilihan dari beberapa opsi yang tersedia.",
-          "Correct. N + にします is used when deciding on or ordering one choice from available options."
+          "Objek ほしい memakai が, bukan を.",
+          "The object of ほしい takes が, not を."
         ],
         [
-          "がほしいです menyatakan keinginan umum terhadap benda, bukan keputusan pesanan sebagai jawaban atas どちらにしますか.",
-          "がほしいです states a general desire for a thing, not an order decision answering どちらにしますか."
+          "に tidak menandai benda yang diinginkan pada ほしい.",
+          "に does not mark the desired item with ほしい."
         ],
         [
-          "Untuk menyatakan pilihan dari menu, partikelnya harus に (にします), bukan を.",
-          "To state a choice from a menu, the particle must be に (にします), not を."
+          "Tepat. Pola N + がほしいです memakai partikel が.",
+          "Correct. The pattern N + がほしいです uses the particle が."
         ],
         [
-          "になります berarti “menjadi” suatu keadaan, bukan menentukan pilihan pesanan.",
-          "になります means “to become” a state, not making an order choice."
+          "で menandai tempat atau alat, bukan objek ほしい.",
+          "で marks place or tool, not the object of ほしい."
         ]
       ]
     },
     {
       "id": "U16-MR-Q4",
-      "objectiveId": "G104",
-      "skill": "form",
+      "objectiveId": "G106",
+      "skill": "context",
       "prompt": [
-        "Perut Sora sedang sakit, jadi ia tidak ingin minum air dingin. Pilih bentuk negatif dari 飲[の]みたいです yang benar.",
-        "Sora’s stomach hurts, so he does not want to drink cold water. Choose the correct negative form of 飲[の]みたいです."
+        "Di kafe, kamu memutuskan memilih jus jeruk. Pilih bentuk yang paling tepat.",
+        "At a cafe, you settle on orange juice. Choose the best completion."
       ],
-      "stem": "おなかが痛[いた]いですから、冷[つめ]たい水[みず]を＿＿。",
+      "stem": "私[わたし]はオレンジジュース＿＿。",
       "options": [
-        "飲[の]むたくないです",
-        "飲[の]まないたいです",
-        "飲[の]みたいくないです",
-        "飲[の]みたくないです"
+        "をします",
+        "にします",
+        "がします",
+        "でします"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "たくないです ditempelkan pada pangkal ます (飲[の]み), bukan pada bentuk kamus 飲[の]む.",
-          "たくないです attaches to the ます stem (飲[の]み), not to the dictionary form 飲[の]む."
+          "をします tidak dipakai untuk memilih menu.",
+          "をします is not used for deciding on a menu item."
         ],
         [
-          "Jangan mengubah kata kerja ke bentuk ない dulu lalu ditambah たいです; ubah akhiran たい menjadi たくない.",
-          "Do not put the verb into the ない form and add たいです; change the ending たい to たくない."
+          "Tepat. N + にします menyatakan keputusan pilihan pesanan.",
+          "Correct. N + にします states your decided order."
         ],
         [
-          "Seperti kata sifat い, huruf い pada たい harus diganti dengan くない, bukan dibiarkan tetap ada.",
-          "Like an い-adjective, the い in たい must be replaced with くない rather than kept."
+          "がします dipakai untuk sensasi, bukan pilihan.",
+          "がします is for sensations, not choices."
         ],
         [
-          "Tepat. Pangkal ます 飲[の]み ditambah たくないです membentuk 飲[の]みたくないです (“tidak ingin minum”).",
-          "Correct. The ます stem 飲[の]み plus たくないです forms 飲[の]みたくないです (“do not want to drink”)."
+          "でします tidak membentuk pola keputusan.",
+          "でします does not form the decision pattern."
         ]
       ]
     },
     {
       "id": "U16-MR-Q5",
-      "objectiveId": "G107",
-      "skill": "nuance",
+      "objectiveId": "G108",
+      "skill": "context",
       "prompt": [
-        "Mika ingin tidur santai karena hari ini libur. Pilih klausa alasan dengan から yang susunannya benar untuk nomina 休[やす]み.",
-        "Mika wants to sleep in because today is a day off. Choose the reason clause with から that is formed correctly for the noun 休[やす]み."
+        "Pilih kata tanya yang tepat untuk menanyakan alasan temanmu pulang cepat.",
+        "Choose the right question word to ask why your friend is leaving early."
       ],
-      "stem": "＿＿、ゆっくり寝[ね]たいです。",
+      "stem": "A：＿＿今日[きょう]は早[はや]く帰[かえ]るんですか。\nB：病院[びょういん]の予約[よやく]があるからです。",
       "options": [
-        "今日[きょう]は休[やす]みから",
-        "今日[きょう]は休[やす]みのから",
-        "今日[きょう]は休[やす]みですから",
-        "今日[きょう]は休[やす]みにから"
+        "どこ",
+        "いつ",
+        "どうして",
+        "どちら"
       ],
       "answer": 2,
       "feedback": [
         [
-          "Nomina 休[やす]み tidak langsung diikuti から tanpa です atau だ saat menyatakan alasan.",
-          "The noun 休[やす]み cannot take から directly without です or だ when giving a reason."
+          "どこ menanyakan tempat, sedangkan jawabannya memberi alasan dengan からです.",
+          "どこ asks where, while the answer gives a reason with からです."
         ],
         [
-          "Partikel の tidak digunakan di depan から untuk membentuk klausa alasan.",
-          "The particle の is not used before から to form a reason clause."
+          "いつ menanyakan waktu, bukan alasan.",
+          "いつ asks when, not why."
         ],
         [
-          "Tepat. Kalimat alasan sopan dengan nomina memakai です + から (休[やす]みですから) sebelum klausa akibat.",
-          "Correct. A polite reason clause with a noun uses です + から (休[やす]みですから) before the result clause."
+          "Tepat. どうして menanyakan alasan dan dijawab dengan からです.",
+          "Correct. どうして asks for a reason and is answered with からです."
         ],
         [
-          "Partikel に tidak dipakai sebelum から untuk menghubungkan alasan dan akibat.",
-          "The particle に is not used before から to connect a reason and a result."
+          "どちら menanyakan pilihan di antara dua hal.",
+          "どちら asks which of two choices."
         ]
       ]
     },
     {
       "id": "U16-MR-Q6",
-      "objectiveId": "G108",
-      "skill": "context",
+      "objectiveId": "G103",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Lengkapi pertanyaan A agar sesuai dengan jawaban alasan yang diberikan oleh B.",
-        "Complete A’s question so that it matches the reason given by B."
+        "Susun empat potongan berikut untuk menyatakan keinginan belajar bahasa Jepang di Tokyo.",
+        "Arrange the four pieces to say you want to study Japanese in Tokyo."
       ],
-      "stem": "A: ＿＿早[はや]く起[お]きましたか。\nB: 朝[あさ]の電車[でんしゃ]に乗[の]りたいからです。",
+      "stem": "",
+      "starOrder": {
+        "before": "来年[らいねん]、",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "いくら",
-        "どうして",
-        "どちら",
-        "いくつ"
+        "日本語[にほんご]を",
+        "東京[とうきょう]で",
+        "勉強[べんきょう]したい",
+        "大学[だいがく]の"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "いくら dipakai untuk menanyakan harga, bukan alasan bangun pagi.",
-          "いくら asks about price, not the reason for waking up early."
+          "Tepat. Urutannya 来年[らいねん]、東京[とうきょう]で大学[だいがく]の日本語[にほんご]を勉強[べんきょう]したいです。",
+          "Correct. The order is 来年[らいねん]、東京[とうきょう]で大学[だいがく]の日本語[にほんご]を勉強[べんきょう]したいです。"
         ],
         [
-          "Tepat. どうして menanyakan alasan, yang selaras dengan jawaban B yang ditutup dengan からです.",
-          "Correct. どうして asks for a reason, matching B’s answer ending with からです."
+          "東京[とうきょう]で membuka tempat belajar di slot pertama.",
+          "東京[とうきょう]で opens the study location in slot 1."
         ],
         [
-          "どちら menanyakan pilihan di antara dua hal atau arah, bukan alasan.",
-          "どちら asks for a choice between two things or a direction, not a reason."
+          "勉強[べんきょう]したい menutup predikat keinginan sebelum です.",
+          "勉強[べんきょう]したい closes the desire predicate before です."
         ],
         [
-          "いくつ menanyakan jumlah benda atau umur, bukan alasan suatu tindakan.",
-          "いくつ asks about quantity or age, not the reason for an action."
+          "大学[だいがく]の menerangkan 日本語[にほんご] di slot kedua.",
+          "大学[だいがく]の modifies 日本語[にほんご] in slot 2."
         ]
       ]
     },
     {
       "id": "U16-MR-Q7",
-      "objectiveId": "G103",
-      "skill": "correction",
+      "objectiveId": "G107",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Pada liburan musim panas saya ingin berenang di laut,” tetapi bentuk kata kerjanya salah. Pilih perbaikannya.",
-        "The sentence below tries to say “During summer vacation I want to swim in the sea,” but the verb form is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menyatakan alasan membeli payung baru.",
+        "Arrange the four pieces to give the reason for buying a new umbrella."
       ],
-      "stem": "夏休[なつやす]みに海[うみ]で泳[およ]ぐたいです。",
+      "stem": "",
+      "starOrder": {
+        "before": "傘[かさ]が",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "options": [
-        "夏休[なつやす]みに海[うみ]で泳[およ]ぎたいです。",
-        "夏休[なつやす]みに海[うみ]で泳[およ]ぎますたいです。",
-        "夏休[なつやす]みに海[うみ]で泳[およ]ぐがほしいです。",
-        "夏休[なつやす]みに海[うみ]で泳[およ]いでたいです。"
+        "買[か]いました",
+        "壊[こわ]れたから、",
+        "新[あたら]しいのを",
+        "駅[えき]で"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. 泳[およ]ぐ diubah ke pangkal ます yaitu 泳[およ]ぎ, lalu ditambah たいです menjadi 泳[およ]ぎたいです.",
-          "Correct. 泳[およ]ぐ changes to the ます stem 泳[およ]ぎ, and adding たいです gives 泳[およ]ぎたいです."
+          "買[か]いました menutup kalimat di slot terakhir.",
+          "買[か]いました closes the sentence in the last slot."
         ],
         [
-          "ます tidak boleh tetap dipertahankan sebelum たいです.",
-          "ます must not be kept before たいです."
+          "壊[こわ]れたから、 menutup klausa alasan di slot pertama.",
+          "壊[こわ]れたから、 closes the reason clause in slot 1."
         ],
         [
-          "がほしいです hanya dipakai untuk nomina (benda), bukan untuk kata kerja 泳[およ]ぐ.",
-          "がほしいです is only used with nouns (things), not with the verb 泳[およ]ぐ."
+          "新[あたら]しいのを adalah objek di slot ketiga.",
+          "新[あたら]しいのを is the object in slot 3."
         ],
         [
-          "たいです menempel pada pangkal ます, bukan pada bentuk て (泳[およ]いで).",
-          "たいです attaches to the ます stem, not to the て form (泳[およ]いで)."
+          "Tepat. Urutannya 傘[かさ]が壊[こわ]れたから、駅[えき]で新[あたら]しいのを買[か]いました。",
+          "Correct. The order is 傘[かさ]が壊[こわ]れたから、駅[えき]で新[あたら]しいのを買[か]いました。"
         ]
       ]
     },
     {
       "id": "U16-MR-Q8",
-      "objectiveId": "G105",
-      "skill": "correction",
+      "objectiveId": "G106",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Saya ingin jam tangan baru,” tetapi memakai pola yang keliru untuk benda. Pilih kalimat yang benar.",
-        "The sentence below tries to say “I want a new watch,” but it uses the wrong pattern for an object. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa akhirnya kamu memilih nasi kari.",
+        "Arrange the four pieces to say you finally chose curry rice."
       ],
-      "stem": "新[あたら]しい時計[とけい]をたいです。",
+      "stem": "",
+      "starOrder": {
+        "before": "いろいろ迷[まよ]いましたが、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "c",
+        "b"
+      ],
       "options": [
-        "新[あたら]しい時計[とけい]をほしいです。",
-        "新[あたら]しい時計[とけい]がたいです。",
-        "新[あたら]しい時計[とけい]にしますたいです。",
-        "新[あたら]しい時計[とけい]がほしいです。"
+        "昼[ひる]ごはんは",
+        "しました",
+        "カレーライスに",
+        "今日[きょう]の"
       ],
-      "answer": 3,
+      "answer": 2,
       "feedback": [
         [
-          "ほしいです sudah benar untuk benda, tetapi partikelnya harus が, bukan を.",
-          "ほしいです is right for an object, but the particle must be が, not を."
+          "昼[ひる]ごはんは membentuk frasa topik setelah 今日[きょう]の.",
+          "昼[ひる]ごはんは forms the topic phrase after 今日[きょう]の."
         ],
         [
-          "たいです tidak bisa dipakai langsung setelah nomina tanpa kata kerja.",
-          "たいです cannot be used directly after a noun without a verb."
+          "しました menutup keputusan di slot terakhir.",
+          "しました closes the decision in the final slot."
         ],
         [
-          "にします dan たいです tidak boleh digabungkan seperti ini.",
-          "にします and たいです cannot be combined this way."
+          "Tepat. Urutannya いろいろ迷[まよ]いましたが、今日[きょう]の昼[ひる]ごはんはカレーライスにしました。",
+          "Correct. The order is いろいろ迷[まよ]いましたが、今日[きょう]の昼[ひる]ごはんはカレーライスにしました。"
         ],
         [
-          "Tepat. Untuk menginginkan benda seperti 新[あたら]しい時計[とけい], gunakan pola N + がほしいです.",
-          "Correct. To want an object such as 新[あたら]しい時計[とけい], use the pattern N + がほしいです."
+          "今日[きょう]の membuka frasa waktu di slot pertama.",
+          "今日[きょう]の opens the time phrase in slot 1."
         ]
       ]
     },
     {
       "id": "U16-MR-Q9",
-      "objectiveId": "G107",
-      "skill": "exam",
+      "objectiveId": "G103",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan singkat berikut. Mengapa Ari memilih bento untuk makan malam hari ini?",
-        "Read the short note below. Why does Ari choose a bento for dinner today?"
+        "Pilih pengisi rumpang (1) untuk menyatakan keinginan berwisata.",
+        "Choose the best option for blank (1) to express wanting to travel."
       ],
-      "stem": "アリさんは今日[きょう]の夜[よる]、外[そと]で食[た]べたくないです。とても疲[つか]れているからです。だから、晩[ばん]ご飯[はん]は家[いえ]のそばの弁当[べんとう]にします。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "Karena makanan di luar terlalu mahal.",
-          "Because eating out is too expensive."
-        ],
-        [
-          "Karena ia ingin memasak sendiri di rumah.",
-          "Because he wants to cook at home himself."
-        ],
-        [
-          "Karena ia sangat lelah sehingga tidak ingin makan di luar.",
-          "Because he is very tired and does not want to eat out."
-        ],
-        [
-          "Karena ia sudah membeli bento sejak pagi.",
-          "Because he already bought a bento in the morning."
-        ]
+        "行[い]きたいです",
+        "行[い]くたいです",
+        "行[い]きたくないです",
+        "行[い]きました"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "Teks tidak menyebut soal harga makanan di luar.",
-          "The passage does not mention the price of eating out."
+          "Tepat. 旅行[りょこう]に行[い]きたいです menyatakan keinginan berwisata pada liburan musim dingin.",
+          "Correct. 旅行[りょこう]に行[い]きたいです expresses wanting to go on a winter-break trip."
         ],
         [
-          "Ari memutuskan membeli bento di dekat rumah (弁当[べんとう]にします), bukan memasak sendiri.",
-          "Ari decides on a bento near home (弁当[べんとう]にします), not cooking himself."
+          "たい tidak menempel pada bentuk kamus 行[い]く.",
+          "たい does not attach to dictionary-form 行[い]く."
         ],
         [
-          "Tepat. Kalimat とても疲[つか]れているからです menjelaskan alasan mengapa ia tidak ingin makan di luar (外[そと]で食[た]べたくないです).",
-          "Correct. とても疲[つか]れているからです explains why he does not want to eat out (外[そと]で食[た]べたくないです)."
+          "Konteks selanjutnya menyiapkan mantel dan penginapan, berarti penutur ingin pergi.",
+          "Preparing a coat and inn shows the speaker wants to go."
         ],
         [
-          "弁当[べんとう]にします menunjukkan keputusannya untuk makan malam, bukan bahwa ia sudah membelinya pagi tadi.",
-          "弁当[べんとう]にします states his decision for dinner, not that he already bought it in the morning."
+          "Liburan musim dingin adalah rencana keinginan, bukan kejadian selesai.",
+          "Winter break is a desired plan, not a finished event."
         ]
       ]
     },
     {
       "id": "U16-MR-Q10",
-      "objectiveId": "G108",
+      "objectiveId": "G105",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca percakapan singkat berikut. Informasi apa yang disampaikan B dalam jawabannya?",
-        "Read the short conversation below. What information does B convey in the reply?"
+        "Pilih pengisi rumpang (2) untuk menyatakan keinginan memiliki mantel hangat.",
+        "Choose the best option for blank (2) to express wanting a warm coat."
       ],
-      "stem": "A: なぜ今日[きょう]のパーティーに行[い]きませんか。\nB: 明日[あした]、大切[たいせつ]なテストがあるからです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "B mengajak A pergi ke pesta bersama besok.",
-          "B invites A to go to a party together tomorrow."
-        ],
-        [
-          "B menjelaskan alasan tidak pergi ke pesta hari ini karena besok ada ujian penting.",
-          "B explains the reason for not going to today’s party is having an important test tomorrow."
-        ],
-        [
-          "B menanyakan jadwal ujian penting kepada A.",
-          "B asks A about the schedule for an important test."
-        ],
-        [
-          "B memberi tahu bahwa pesta hari ini dipindahkan ke besok.",
-          "B says that today’s party has been moved to tomorrow."
-        ]
+        "をほしいです",
+        "がほしいです",
+        "にしたいです",
+        "がいりますか"
       ],
       "answer": 1,
       "feedback": [
         [
-          "Tidak ada ajakan pergi ke pesta; B sedang menjawab pertanyaan alasan なぜ.",
-          "There is no invitation to a party; B is answering the reason question なぜ."
+          "ほしい memakai partikel が, bukan を.",
+          "ほしい takes が, not を."
         ],
         [
-          "Tepat. Jawaban yang ditutup dengan からです menjawab なぜ dengan alasan adanya ujian penting besok (大切[たいせつ]なテスト).",
-          "Correct. The reply ending in からです answers なぜ with the reason of having an important test tomorrow (大切[たいせつ]なテスト)."
+          "Tepat. 暖[あたた]かいコートがほしいです menyatakan keinginan memiliki mantel hangat.",
+          "Correct. 暖[あたた]かいコートがほしいです states wanting a warm coat."
         ],
         [
-          "Kalimat B diakhiri からです (pernyataan alasan), bukan pertanyaan dengan か.",
-          "B’s sentence ends with からです (a reason statement), not a question with か."
+          "にしたいです tidak tepat untuk menyatakan ingin punya barang.",
+          "にしたいです does not mean wanting to own an item."
         ],
         [
-          "Teks tidak menyatakan bahwa pestanya ditunda; hanya B yang tidak hadir karena ujian.",
-          "The dialogue does not say the party was postponed; only that B is not going because of a test."
+          "Bentuk tanya tidak cocok dengan kalimat pernyataan di bacaan.",
+          "A question form does not fit this declarative diary entry."
         ]
       ]
+    },
+    {
+      "id": "U16-MR-Q11",
+      "objectiveId": "G107",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menghubungkan alasan ingin berendam onsen.",
+        "Choose the best option for blank (3) to link the reason of wanting an onsen."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "が",
+        "から",
+        "を",
+        "まで"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "が menyatakan kontras, sedangkan ingin onsen adalah alasan memilih ryokan.",
+          "が marks contrast, whereas wanting an onsen is the reason for choosing a ryokan."
+        ],
+        [
+          "Tepat. 温泉[おんせん]に入[はい]りたいから menghubungkan alasan dengan pilihan penginapan.",
+          "Correct. 温泉[おんせん]に入[はい]りたいから connects the reason to the lodging choice."
+        ],
+        [
+          "を menandai objek, bukan penghubung alasan.",
+          "を marks an object, not a reason connector."
+        ],
+        [
+          "まで menandai batas waktu atau tempat.",
+          "まで marks a time or place limit."
+        ]
+      ]
+    },
+    {
+      "id": "U16-MR-Q12",
+      "objectiveId": "G106",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk menyatakan keputusan memilih ryokan.",
+        "Choose the best option for blank (4) to state deciding on a ryokan."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "にしました",
+        "をしました",
+        "がほしいです",
+        "でしたか"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 旅館[りょかん]にしました menyatakan bahwa penulis sudah memutuskan memilih ryokan.",
+          "Correct. 旅館[りょかん]にしました states the writer decided on a ryokan."
+        ],
+        [
+          "Pilihan memakai にします, bukan をします.",
+          "Choosing uses にします, not をします."
+        ],
+        [
+          "がほしいです berarti ingin memiliki, bukan memutuskan pilihan akomodasi.",
+          "がほしいです means wanting to own, not deciding on lodging."
+        ],
+        [
+          "Bentuk tanya tidak sesuai dengan alur cerita.",
+          "A question does not fit the narrative."
+        ]
+      ]
+    },
+    {
+      "id": "U16-MR-Q13",
+      "objectiveId": "G104",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu tidak ingin pulang naik taksi.",
+        "Complete this sentence to say you do not want to go home by taxi."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 帰[かえ]ります ke 帰[かえ]りたくないです untuk menyatakan tidak ingin pulang.",
+        "Change 帰[かえ]ります to 帰[かえ]りたくないです to say you do not want to go home that way."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "タクシーは高[たか]いですから、タクシーで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak ingin pulang (帰[かえ]る) · sopan",
+            "do not want to go home (帰[かえ]る) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "帰[かえ]りたくないです"
+          ],
+          [
+            "かえりたくないです"
+          ]
+        ],
+        "sample": "タクシーは高[たか]いですから、タクシーで帰[かえ]りたくないです。",
+        "traps": [
+          {
+            "patterns": [
+              "帰[かえ]るたくないです",
+              "かえるたくないです"
+            ],
+            "feedback": [
+              "Gunakan akar ます 帰[かえ]り sebelum たくないです: 帰[かえ]りたくないです.",
+              "Use ます-stem 帰[かえ]り before たくないです: 帰[かえ]りたくないです."
+            ]
+          },
+          {
+            "patterns": [
+              "帰[かえ]りたいじゃないです",
+              "かえりたいじゃないです"
+            ],
+            "feedback": [
+              "Negatif dari たい adalah たくないです: 帰[かえ]りたくないです.",
+              "The negative of たい is たくないです: 帰[かえ]りたくないです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U16-MR-Q14",
+      "objectiveId": "G107",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa kamu tidak membeli sepatu itu. Jawab bahwa karena harganya mahal.",
+        "Your friend asks why you did not buy those shoes. Reply that it was because they were expensive."
+      ],
+      "stem": "",
+      "explanation": [
+        "Beri alasan dengan 高[たか]かったですから atau 高[たか]いからです.",
+        "Give the reason with 高[たか]かったですから or 高[たか]いからです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "どうしてあの靴[くつ]を買[か]いませんでしたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "karena mahal (高[たか]い) · sopan",
+            "because they are/were expensive (高[たか]い) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "高[たか]かったですから"
+          ],
+          [
+            "たかかったですから"
+          ],
+          [
+            "高[たか]いですから"
+          ],
+          [
+            "たかいですから"
+          ],
+          [
+            "高[たか]かったからです"
+          ],
+          [
+            "たかかったからです"
+          ],
+          [
+            "高[たか]いからです"
+          ],
+          [
+            "たかいからです"
+          ]
+        ],
+        "sample": "高[たか]かったですから。",
+        "traps": [
+          {
+            "patterns": [
+              "高[たか]いだから",
+              "たかいだから"
+            ],
+            "feedback": [
+              "Kata sifat い tidak memakai だ sebelum から: 高[たか]いですから atau 高[たか]いからです.",
+              "い-adjectives do not take だ before から: 高[たか]いですから or 高[たか]いからです."
+            ]
+          },
+          {
+            "patterns": [
+              "高[たか]いです",
+              "たかいです"
+            ],
+            "feedback": [
+              "Tambahkan から untuk menandai alasan jawaban atas どうして.",
+              "Add から to mark the reason answering どうして."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U16-MR-Q15",
+      "objectiveId": "G108",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengatakan ia belajar bahasa Prancis. Tanyakan alasannya dengan sopan.",
+        "Your friend says they study French. Ask why politely."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan どうしてですか atau なぜですか untuk menanyakan alasan.",
+        "Use どうしてですか or なぜですか to ask for the reason."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今[いま]、フランス語[ご]を勉強[べんきょう]しています。"
+          }
+        ],
+        "template": [
+          {
+            "before": "へえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menanyakan “mengapa?” · sopan",
+            "ask “why?” · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "どうしてですか"
+          ],
+          [
+            "なぜですか"
+          ]
+        ],
+        "sample": "へえ、どうしてですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どうですか"
+            ],
+            "feedback": [
+              "どうですか berarti “bagaimana?”. Untuk menanyakan alasan, pakai どうしてですか.",
+              "どうですか means “how is it?”. To ask why, use どうしてですか."
+            ]
+          },
+          {
+            "patterns": [
+              "どこですか"
+            ],
+            "feedback": [
+              "どこですか menanyakan tempat, bukan alasan. Pakai どうしてですか.",
+              "どこですか asks where, not why. Use どうしてですか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

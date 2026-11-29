@@ -22,7 +22,7 @@ test('the counter and event-order lessons use the seven sentence tutor panels',a
    if(step===5){
     await panel.getByRole('button',{name:'Mulai latihan',exact:true}).click();
     await expect(panel.locator(selector)).toHaveText(heading);
-    await expect(panel.locator('.tutor-question-count')).toHaveText('Soal 1 dari 4');
+    await expect(panel.locator('.tutor-question-count')).toHaveText('Soal 1 dari 5');
    }
    await expect(panel.locator(selector)).toBeVisible();
    await expect(panel.locator('.learn-japanese[data-script="kanji"]')).toHaveCount(0);
@@ -80,15 +80,20 @@ test('sentence-pattern reference panels keep focus, Furigana and readable deskto
 
 test('sentence-pattern completion needs all four saved answers and keeps ungraded writing through Settings',async()=>{
  await page.locator('[data-lesson-step="5"]').click();await expect(page.locator('.lesson-practice-start')).toContainText('Tentukan topik, patokan, dan aspek');await page.getByRole('button',{name:'Mulai latihan',exact:true}).click();
- await expect(page.locator('.tutor-question-count')).toHaveText('Soal 1 dari 4');await expect(page.locator('.tutor-question-prompt')).toContainText('Bandingkan dua harga');await expect(page.locator('.learn-options .correct')).toHaveCount(0);await expect(page.locator('.learn-feedback')).toHaveCount(0);await expect(page.getByRole('button',{name:'Soal berikutnya',exact:true})).toBeDisabled();
+ await expect(page.locator('.tutor-question-count')).toHaveText('Soal 1 dari 5');await expect(page.locator('.tutor-question-prompt')).toContainText('Bandingkan dua harga');await expect(page.locator('.learn-options .correct')).toHaveCount(0);await expect(page.locator('.learn-feedback')).toHaveCount(0);await expect(page.getByRole('button',{name:'Soal berikutnya',exact:true})).toBeDisabled();
  for(const [w,h,theme]of [[1536,1024,'light'],[760,620,'dark']]as const){
   await size(w,h);if(await page.locator('html').getAttribute('data-theme')!==theme)await page.getByRole('button',{name:theme==='dark'?'Tema gelap':'Tema terang',exact:true}).click();
   expect(await page.locator('.learn-options').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(w>850?2:1);
   await page.locator('[data-lesson-panel="5"]>h2').evaluate(el=>el.scrollIntoView({block:'start'}));await page.screenshot({path:`.impeccable/review/sentence-tutor-practice-${w}-${theme}.png`,animations:'disabled'});
   await page.locator('.learn-practice-footer').scrollIntoViewIfNeeded();await expect(page.locator('.learn-practice-footer')).toBeInViewport({ratio:0.99});
  }
- const snapshot=await page.evaluate(()=>window.obo.learn.startPractice('jlpt-n5','G115'));expect(snapshot.questions.map(q=>q.id)).toEqual(['G115-Q4','G115-Q5','G115-Q6','G115-Q7']);expect(JSON.stringify(snapshot.questions)).not.toContain('correctOptionId');
- for(let n=0;n<4;n++){await page.locator('.learn-options button').first().click();await expect(page.locator('.learn-feedback')).toBeVisible();expect((await page.evaluate(()=>window.obo.learn.progress('jlpt-n5'))).objectives.G115.completed).toBe(n===3);if(n<3)await page.getByRole('button',{name:'Soal berikutnya',exact:true}).click();}
+ const snapshot=await page.evaluate(()=>window.obo.learn.startPractice('jlpt-n5','G115'));expect(snapshot.questions.map(q=>q.id)).toEqual(['G115-Q4','G115-Q5','G115-Q6','G115-Q7','G115-Q8']);expect(JSON.stringify(snapshot.questions)).not.toContain('correctOptionId');
+ for(let n=0;n<5;n++){
+  if(await page.locator('.learn-options button').count()>0){await page.locator('.learn-options button').first().click();}
+  else if(await page.locator('.star-order-tray button').count()>0){for(let k=0;k<4;k++)await page.locator('.star-order-tray button').nth(k).click();await page.locator('.star-order .primary-button').click();}
+  else{const inputs=page.locator('.production-input');for(let k=0;k<await inputs.count();k++)await inputs.nth(k).fill('はるよりあついです');await page.locator('button[type="submit"]').click();}
+  await expect(page.locator('.learn-feedback')).toBeVisible();expect((await page.evaluate(()=>window.obo.learn.progress('jlpt-n5'))).objectives.G115.completed).toBe(n===4);if(n<4)await page.getByRole('button',{name:'Soal berikutnya',exact:true}).click();
+ }
  await page.getByRole('button',{name:'Lanjut ke Ringkasan',exact:true}).click();await page.getByLabel('Kalimatmu',{exact:true}).fill('電車はバスより速いです。');
  await page.getByRole('button',{name:'Pengaturan',exact:true}).click();await page.keyboard.press('Escape');await expect(page.getByLabel('Kalimatmu',{exact:true})).toHaveValue('電車はバスより速いです。');
  const before=await page.evaluate(()=>window.obo.learn.progress('jlpt-n5'));await expect(page.getByRole('button',{name:'Selesai',exact:true})).toBeEnabled();await page.getByRole('button',{name:'Selesai',exact:true}).click();await expect(page.locator('.guided-lesson')).toHaveCount(0);expect((await page.evaluate(()=>window.obo.learn.progress('jlpt-n5'))).objectives.G115).toEqual(before.objectives.G115);

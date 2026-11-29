@@ -18,7 +18,7 @@ it('composes sentence-pattern reference pages and rejects missing or unannotated
  for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.visual.kind='formation',(x:any)=>x.meaningPage.example.ja='東京は北海道より暑いです。',(x:any)=>x.sentencePages.formation.rows=[],(x:any)=>x.sentencePages.formation.note='',(x:any)=>x.sentencePages.comparison.mistakes[0].right='東京は北海道より暑いです。',(x:any)=>delete x.sentencePages.summary]){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
  }
- expect(lesson.questions.map(q=>q.id)).toEqual(['G115-Q4','G115-Q5','G115-Q6','G115-Q7']);
+ expect(lesson.questions.map(q=>q.id)).toEqual(['G115-Q4','G115-Q5','G115-Q6','G115-Q7','G115-Q8']);
 });
 
 it('composes all verb reference pages and rejects malformed formation tables and nested copy',async()=>{
@@ -33,7 +33,7 @@ it('composes all verb reference pages and rejects malformed formation tables and
  for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.meaningPage.parts=[],(x:any)=>x.meaningPage.example.ja='日本へ行きたいです。',(x:any)=>x.verbPages.formation.groups[0].result='',(x:any)=>x.verbPages.formation.variants[0].ja='行きたくないです。',(x:any)=>x.verbPages.comparison.note='',(x:any)=>delete x.verbPages.summary]){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
  }
- expect(lesson.questions.map(q=>q.id)).toEqual(['G103-Q4','G103-Q5','G103-Q6','G103-Q7']);
+ expect(lesson.questions.map(q=>q.id)).toEqual(['G103-Q4','G103-Q5','G103-Q6','G103-Q7','G103-Q8']);
  for(const damage of [(x:any)=>x.verbPages.tutor.formation.worked=[],(x:any)=>x.verbPages.tutor.meaning.note.body='',(x:any)=>x.verbPages.tutor.usage.titles.pop(),(x:any)=>x.verbPages.tutor.summary.given[0].ja='',(x:any)=>x.verbPages.tutor.formation.rows[0].verb='飲みます',(x:any)=>x.verbPages.usage.steps.push('Langkah tanpa judul.'),(x:any)=>x.verbPages.tutor.practice.headings[0].questionId='G103-Q1',(x:any)=>x.verbPages.tutor.practice.headings[1].questionId='G103-Q4',(x:any)=>x.verbPages.tutor.usage.titles[0]=7,(x:any)=>x.verbPages.tutor.summary.rubric[0]=9]){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
  }

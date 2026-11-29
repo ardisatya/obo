@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N5-U19-P1",
+  "title": [
+    "Catatan kunjungan ke klinik",
+    "Notes from a clinic visit"
+  ],
+  "segments": [
+    "昨日[きのう]の夜[よる]から熱[ねつ]が出[で]たので、今朝[けさ]クリニックへ行[い]きました。このクリニックは",
+    {
+      "blank": 1
+    },
+    "きれいでした。医者[いしゃ]に「ご飯[はん]を",
+    {
+      "blank": 2
+    },
+    "、薬[くすり]を飲[の]んでください」と言[い]われました。食欲[しょくよく]がなくておかゆ",
+    {
+      "blank": 3
+    },
+    "食[た]べましたが、明日[あした]までゆっくり",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U19-MR",
   "unitId": "U19",
@@ -11,33 +38,33 @@ export default {
       "objectiveId": "G121",
       "skill": "form",
       "prompt": [
-        "Klinik di dekat stasiun itu baru dan bersih. Pilih bentuk sambung yang tepat untuk kata sifat い 新[あたら]しい.",
-        "The clinic near the station is new and clean. Choose the right connecting form for the い-adjective 新[あたら]しい."
+        "Pilih bentuk sambung yang tepat untuk kata sifat い 広[ひろ]い.",
+        "Choose the right connecting form for the い-adjective 広[ひろ]い."
       ],
-      "stem": "駅[えき]の近[ちか]くのクリニックは＿＿きれいです。",
+      "stem": "この病室[びょうしつ]は＿＿明[あか]るいです。",
       "options": [
-        "新[あたら]しいで",
-        "新[あたら]しいくて",
-        "新[あたら]しくて",
-        "新[あたら]しで"
+        "広[ひろ]いで",
+        "広[ひろ]くて",
+        "広[ひろ]いな",
+        "広[ひろ]いに"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "で dipakai untuk menyambungkan kata sifat な, bukan kata sifat い seperti 新[あたら]しい.",
-          "で is used to connect な-adjectives, not い-adjectives like 新[あたら]しい."
+          "Kata sifat い memakai くて, bukan で.",
+          "い-adjectives use くて, not で."
         ],
         [
-          "Akhiran い terakhir harus dilepas sebelum menambahkan くて.",
-          "The final い must be dropped before adding くて."
+          "Tepat. 広[ひろ]い berubah menjadi 広[ひろ]くて untuk menyambung dua sifat.",
+          "Correct. 広[ひろ]い changes to 広[ひろ]くて to link two qualities."
         ],
         [
-          "Tepat. Kata sifat い disambungkan dengan mengganti い terakhir menjadi くて: 新[あたら]しくてきれいです.",
-          "Correct. An い-adjective connects by changing its final い to くて: 新[あたら]しくてきれいです."
+          "な tidak dipakai pada kata sifat い.",
+          "な is not used with い-adjectives."
         ],
         [
-          "Kata sifat い tidak menggunakan akhiran で untuk menyambung dua deskripsi.",
-          "An い-adjective does not use the ending で to connect two descriptions."
+          "に tidak menyambung dua kata sifat.",
+          "に does not link two adjectives."
         ]
       ]
     },
@@ -46,33 +73,33 @@ export default {
       "objectiveId": "G122",
       "skill": "form",
       "prompt": [
-        "Mika bercerita bahwa ia pernah pergi ke Hokkaido. Pilih bentuk kata kerja yang benar sebelum ことがあります.",
-        "Mika says that she has been to Hokkaido before. Choose the right verb form before ことがあります."
+        "Pilih bentuk pengalaman yang tepat untuk menyatakan pernah masuk rumah sakit.",
+        "Choose the right experience form for having been hospitalized before."
       ],
-      "stem": "ミカさんは北海道[ほっかいどう]へ＿＿ことがあります。",
+      "stem": "子供[こども]のとき、一度[いちど]だけ入院[にゅういん]＿＿ことがあります。",
       "options": [
-        "行[い]く",
-        "行[い]った",
-        "行[い]って",
-        "行[い]きました"
+        "する",
+        "して",
+        "した",
+        "します"
       ],
-      "answer": 1,
+      "answer": 2,
       "feedback": [
         [
-          "Untuk menyatakan pengalaman yang pernah dilakukan, gunakan bentuk Vた, bukan bentuk kamus 行[い]く.",
-          "To express past experience, use the Vた form, not the dictionary form 行[い]く."
+          "Vることがあります berarti “kadang-kadang”, bukan pengalaman lampau.",
+          "Vることがあります means “sometimes,” not past experience."
         ],
         [
-          "Tepat. Pola pengalaman memakai bentuk biasa lampau Vた + ことがあります (行[い]ったことがあります).",
-          "Correct. The experience pattern uses plain past Vた + ことがあります (行[い]ったことがあります)."
+          "Bentuk て tidak dipakai sebelum ことがあります.",
+          "The て-form is not used before ことがあります."
         ],
         [
-          "Bentuk て (行[い]って) tidak dipakai sebelum ことがあります untuk menyatakan pengalaman.",
-          "The て form (行[い]って) is not used before ことがあります to express experience."
+          "Tepat. 入院[にゅういん]したことがあります menyatakan pengalaman pernah dirawat.",
+          "Correct. 入院[にゅういん]したことがあります states having been hospitalized once."
         ],
         [
-          "Bentuk sopan 行[い]きました tidak diletakkan di depan ことがあります.",
-          "The polite form 行[い]きました is not placed before ことがあります."
+          "Sebelum ことがあります, gunakan bentuk biasa た bukan ます.",
+          "Before ことがあります, use plain た-form, not ます."
         ]
       ]
     },
@@ -81,304 +108,595 @@ export default {
       "objectiveId": "G123",
       "skill": "form",
       "prompt": [
-        "Petugas apotek berpesan agar obat ini diminum setelah makan malam. Pilih bentuk kata kerja yang benar sebelum 後[あと]で.",
-        "The pharmacist advises taking this medicine after eating dinner. Choose the right verb form before 後[あと]で."
+        "Pilih bentuk verba yang tepat sebelum 後[あと]で.",
+        "Choose the right verb form before 後[あと]で."
       ],
-      "stem": "晩[ばん]ご飯[はん]を＿＿後[あと]で、この薬[くすり]を飲[の]んでください。",
+      "stem": "運動[うんどう]を＿＿後[あと]で、シャワーを浴[あ]びます。",
       "options": [
-        "食[た]べた",
-        "食[た]べる",
-        "食[た]べて",
-        "食[た]べます"
+        "する",
+        "した",
+        "して",
+        "します"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Pola “setelah melakukan” memakai bentuk biasa lampau Vた + 後[あと]で (食[た]べた後[あと]で).",
-          "Correct. The “after doing” pattern uses plain past Vた + 後[あと]で (食[た]べた後[あと]で)."
+          "Sebelum 後[あと]で selalu memakai bentuk た, bukan bentuk kamus.",
+          "Before 後[あと]で always takes the た-form, not dictionary form."
         ],
         [
-          "Sebelum 後[あと]で, kata kerja harus berbentuk Vた (食[た]べた), bukan bentuk kamus 食[た]べる.",
-          "Before 後[あと]で, the verb must be in the Vた form (食[た]べた), not dictionary form 食[た]べる."
+          "Tepat. 運動[うんどう]をした後[あと]で berarti “setelah berolahraga”.",
+          "Correct. 運動[うんどう]をした後[あと]で means “after exercising.”"
         ],
         [
-          "食[た]べて adalah bentuk て; pola dengan 後[あと]で membutuhkan Vた.",
-          "食[た]べて is the て form; the pattern with 後[あと]で requires Vた."
+          "Bentuk て tidak menempel pada 後[あと]で.",
+          "The て-form does not attach to 後[あと]で."
         ],
         [
-          "Bentuk sopan 食[た]べます tidak digunakan langsung sebelum 後[あと]で.",
-          "The polite form 食[た]べます is not used directly before 後[あと]で."
+          "Bentuk ます tidak dipakai sebelum 後[あと]で.",
+          "The ます-form is not used before 後[あと]で."
         ]
       ]
     },
     {
       "id": "U19-MR-Q4",
       "objectiveId": "G124",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Ken sudah banyak beristirahat, tetapi ia masih demam. Pilih penghubung yang tepat untuk menyatakan kontras antara dua klausa tersebut.",
-        "Ken has rested a lot, yet he still has a fever. Choose the right connector to express contrast between the two clauses."
+        "Pilih penghubung yang tepat untuk dua klausa yang berlawanan.",
+        "Choose the right connector for two contrasting clauses."
       ],
-      "stem": "たくさん休[やす]みました＿＿、まだ熱[ねつ]があります。",
+      "stem": "薬[くすり]を飲[の]みました＿＿、まだのどが痛[いた]いです。",
       "options": [
         "から",
-        "と",
-        "で",
-        "が"
+        "が",
+        "ので",
+        "と"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "から menyatakan sebab-akibat, padahal banyak istirahat bukan alasan masih demam.",
-          "から expresses cause and effect, whereas resting a lot is not the reason for still having a fever."
+          "から menyatakan alasan, sedangkan sudah minum obat vs masih sakit adalah kontras.",
+          "から marks a reason, whereas taking medicine vs still hurting is a contrast."
         ],
         [
-          "Partikel と dipakai untuk menghubungkan nomina atau kutipan, bukan dua klausa sopan berkontras.",
-          "The particle と links nouns or quotations, not two contrasting polite clauses."
+          "Tepat. が menyatakan kontras (“sudah minum obat, tetapi masih sakit”).",
+          "Correct. が expresses contrast (“took medicine, yet my throat still hurts”)."
         ],
         [
-          "で tidak dipakai langsung setelah predikat 休[やす]みました untuk menghubungkan kontras.",
-          "で is not placed directly after the predicate 休[やす]みました to link a contrast."
+          "ので menyatakan sebab-akibat wajar, bukan kontras.",
+          "ので marks logical cause, not contrast."
         ],
         [
-          "Tepat. が menghubungkan dua klausa yang bertentangan hasil harapannya (“sudah banyak istirahat, tetapi masih demam”).",
-          "Correct. が connects two contrasting clauses (“rested a lot, but still have a fever”)."
+          "と tidak menyambungkan dua klausa sopan yang bertentangan.",
+          "と does not connect two polite contrasting clauses."
         ]
       ]
     },
     {
       "id": "U19-MR-Q5",
-      "objectiveId": "G125",
-      "skill": "nuance",
+      "objectiveId": "G126",
+      "skill": "form",
       "prompt": [
-        "Tadi pagi tenggorokan Hana sakit, sehingga ia hanya minum sup dan tidak makan yang lain. Pilih partikel pembatas yang tepat.",
-        "This morning Hana had a sore throat, so she had only soup and nothing else. Choose the right limiting particle."
+        "Pilih bentuk keharusan yang tepat pada kalimat berikut.",
+        "Choose the right obligation form in this sentence."
       ],
-      "stem": "今朝[けさ]はのどが痛[いた]かったですから、スープ＿＿飲[の]みました。",
+      "stem": "受付[うけつけ]で保険証[ほけんしょう]を＿＿いけません。",
       "options": [
-        "も",
-        "だけ",
-        "まで",
-        "から"
+        "見[み]せるのと",
+        "見[み]せないと",
+        "見[み]せては",
+        "見[み]せなくても"
       ],
       "answer": 1,
       "feedback": [
         [
-          "も berarti “juga”, yang menyiratkan Hana mengonsumsi hal lain selain sup.",
-          "も means “also,” implying Hana consumed something else besides soup."
+          "Keharusan memakai bentuk ない + といけません.",
+          "Obligation requires ない-form + といけません."
         ],
         [
-          "Tepat. だけ membatasi objek pada satu hal saja, yaitu hanya sup (スープだけ).",
-          "Correct. だけ restricts the scope to a single item, meaning only soup (スープだけ)."
+          "Tepat. 見[み]せないといけません berarti wajib menunjukkan kartu asuransi.",
+          "Correct. 見[み]せないといけません means you must show your insurance card."
         ],
         [
-          "まで berarti “sampai”, bukan membatasi jenis makanan pada sup saja.",
-          "まで means “until” or “even,” not restricting the meal to soup alone."
+          "見[み]せてはいけません berarti larangan (“tidak boleh menunjukkan”).",
+          "見[み]せてはいけません means prohibition (“must not show”)."
         ],
         [
-          "から berarti “dari” atau “karena”, bukan pembatas “hanya”.",
-          "から means “from” or “because,” not the limiter “only.”"
+          "見[み]せなくても diikuti いいです (“tidak perlu”), bukan いけません.",
+          "見[み]せなくても pairs with いいです (“don’t have to”), not いけません."
         ]
       ]
     },
     {
       "id": "U19-MR-Q6",
-      "objectiveId": "G126",
-      "skill": "context",
+      "objectiveId": "G121",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Mika demam tinggi. Dokter memberi tahu bahwa hari ini ia harus beristirahat dengan tenang di rumah. Lengkapi saran dokter dengan pola kewajiban yang benar.",
-        "Mika has a high fever. The doctor tells her she must rest quietly at home today. Complete the doctor’s advice with the correct obligation pattern."
+        "Susun empat potongan berikut untuk menggambarkan perawat yang ramah dan ceria.",
+        "Arrange the four pieces to describe a nurse who is kind and cheerful."
       ],
-      "stem": "医者[いしゃ]: 熱[ねつ]が高[たか]いですね。今日[きょう]は家[いえ]でゆっくり＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "あの看護師[かんごし]さんは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "options": [
-        "休[やす]むないといけません",
-        "休[やす]みましたといけません",
-        "休[やす]まないといけません",
-        "休[やす]んでといけません"
+        "明[あか]るくて",
+        "人[ひと]です",
+        "とても",
+        "親切[しんせつ]な"
       ],
-      "answer": 2,
+      "answer": 3,
       "feedback": [
         [
-          "休[やす]む adalah kata kerja golongan 1; bentuk ない-nya adalah 休[やす]まない, bukan 休[やす]むない.",
-          "休[やす]む is a Group 1 verb; its ない form is 休[やす]まない, not 休[やす]むない."
+          "明[あか]るくて menyambungkan kata sifat い di slot kedua.",
+          "明[あか]るくて links the い-adjective in slot 2."
         ],
         [
-          "Pola kewajiban memakai bentuk Vない + といけません, bukan bentuk sopan lampau.",
-          "The obligation pattern uses Vない + といけません, not the polite past form."
+          "人[ひと]です adalah nomina inti + penutup sopan di slot terakhir.",
+          "人[ひと]です is the head noun + polite ending in the last slot."
         ],
         [
-          "Tepat. Bentuk Vない dari 休[やす]む adalah 休[やす]まない, lalu ditambah といけません menjadi 休[やす]まないといけません (“harus beristirahat”).",
-          "Correct. The Vない form of 休[やす]む is 休[やす]まない, and adding といけません gives 休[やす]まないといけません (“must rest”)."
+          "とても menguatkan kata sifat di slot pertama.",
+          "とても intensifies the adjective in slot 1."
         ],
         [
-          "Bentuk て (休[やす]んで) tidak digabungkan langsung dengan といけません untuk menyatakan kewajiban.",
-          "The て form (休[やす]んで) does not combine directly with といけません to express obligation."
+          "Tepat. Urutannya あの看護師[かんごし]さんはとても明[あか]るくて親切[しんせつ]な人[ひと]です。",
+          "Correct. The order is あの看護師[かんごし]さんはとても明[あか]るくて親切[しんせつ]な人[ひと]です。"
         ]
       ]
     },
     {
       "id": "U19-MR-Q7",
-      "objectiveId": "G121",
-      "skill": "correction",
+      "objectiveId": "G122",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Dokter di rumah sakit itu ramah dan baik hati,” tetapi bentuk sambung 親切[しんせつ] salah. Pilih perbaikannya.",
-        "The sentence below tries to say “The doctor at that hospital is kind and gentle,” but the connecting form of 親切[しんせつ] is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menanyakan apakah temanmu pernah makan natto.",
+        "Arrange the four pieces to ask if your friend has ever eaten natto."
       ],
-      "stem": "あの病院[びょういん]の先生[せんせい]は親切[しんせつ]くて優[やさ]しいです。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "あの病院[びょういん]の先生[せんせい]は親切[しんせつ]で優[やさ]しいです。",
-        "あの病院[びょういん]の先生[せんせい]は親切[しんせつ]な優[やさ]しいです。",
-        "あの病院[びょういん]の先生[せんせい]は親切[しんせつ]いくて優[やさ]しいです。",
-        "あの病院[びょういん]の先生[せんせい]は親切[しんせつ]です優[やさ]しいです。"
+        "ことが",
+        "納豆[なっとう]を",
+        "あります",
+        "食[た]べた"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Karena 親切[しんせつ] adalah kata sifat な, bentuk sambungnya memakai で: 親切[しんせつ]で優[やさ]しいです.",
-          "Correct. Because 親切[しんせつ] is a な-adjective, its connecting form uses で: 親切[しんせつ]で優[やさ]しいです."
+          "Tepat. Urutannya すみません、納豆[なっとう]を食[た]べたことがありますか。",
+          "Correct. The order is すみません、納豆[なっとう]を食[た]べたことがありますか。"
         ],
         [
-          "な dipakai sebelum nomina, bukan untuk menyambungkan dua predikat kata sifat.",
-          "な is used before a noun, not to connect two adjective predicates."
+          "納豆[なっとう]を adalah objek langsung di slot pertama.",
+          "納豆[なっとう]を is the direct object in slot 1."
         ],
         [
-          "くて hanya untuk kata sifat い; 親切[しんせつ] bukan kata sifat い.",
-          "くて is only for い-adjectives; 親切[しんせつ] is not an い-adjective."
+          "あります mendahului か di slot terakhir.",
+          "あります precedes か in the last slot."
         ],
         [
-          "Tidak bisa menjejerkan です langsung di depan 優[やさ]しいです tanpa penghubung で.",
-          "You cannot place です directly before 優[やさ]しいです without the connector で."
+          "食[た]べた (bentuk た) menerangkan こと di slot kedua.",
+          "食[た]べた (た-form) modifies こと in slot 2."
         ]
       ]
     },
     {
       "id": "U19-MR-Q8",
-      "objectiveId": "G126",
-      "skill": "correction",
+      "objectiveId": "G125",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Setiap malam saya harus minum obat ini,” tetapi bentuk Vない dari 飲[の]む keliru. Pilih perbaikannya.",
-        "The sentence below tries to say “Every night I must take this medicine,” but the Vない form of 飲[の]む is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu hanya minum air putih.",
+        "Arrange the four pieces to say you only drank water."
       ],
-      "stem": "毎晩[まいばん]、この薬[くすり]を飲[の]みないといけません。",
+      "stem": "",
+      "starOrder": {
+        "before": "おなかが痛[いた]いので、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "options": [
-        "毎晩[まいばん]、この薬[くすり]を飲[の]むないといけません。",
-        "毎晩[まいばん]、この薬[くすり]を飲[の]んでないといけません。",
-        "毎晩[まいばん]、この薬[くすり]を飲[の]んだといけません。",
-        "毎晩[まいばん]、この薬[くすり]を飲[の]まないといけません。"
+        "だけ",
+        "飲[の]みました",
+        "水[みず]",
+        "少[すこ]し"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk kamus 飲[の]む harus diubah vokal akhirnya dari u ke a sebelum ない, bukan langsung ditambah ない.",
-          "The dictionary form 飲[の]む must change its final u-sound to an a-sound before ない, not take ない directly."
+          "Tepat. Urutannya おなかが痛[いた]いので、水[みず]だけ少[すこ]し飲[の]みました。",
+          "Correct. The order is おなかが痛[いた]いので、水[みず]だけ少[すこ]し飲[の]みました。"
         ],
         [
-          "飲[の]んで adalah bentuk て, bukan bentuk Vない yang dipakai pada pola Vないといけません.",
-          "飲[の]んで is the て form, not the Vない form used in Vないといけません."
+          "飲[の]みました menutup kalimat di slot keempat.",
+          "飲[の]みました closes the sentence in slot 4."
         ],
         [
-          "飲[の]んだ adalah bentuk lampau Vた, tidak membentuk pola kewajiban dengan といけません.",
-          "飲[の]んだ is the past Vた form and does not form the obligation pattern with といけません."
+          "水[みず] menyebut minuman yang dibatasi di slot pertama.",
+          "水[みず] names the limited drink in slot 1."
         ],
         [
-          "Tepat. 飲[の]む (golongan 1) berubah menjadi 飲[の]まない, lalu ditambah といけません: 飲[の]まないといけません.",
-          "Correct. 飲[の]む (Group 1) changes to 飲[の]まない, and adding といけません gives 飲[の]まないといけません."
+          "少[すこ]し menyebut jumlah sedikit di slot ketiga.",
+          "少[すこ]し states a small amount in slot 3."
         ]
       ]
     },
     {
       "id": "U19-MR-Q9",
-      "objectiveId": "G123",
-      "skill": "exam",
+      "objectiveId": "G121",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan singkat tentang Rina berikut, lalu pilih pernyataan yang sesuai dengan isinya.",
-        "Read the short note about Rina below, then choose the statement that matches it."
+        "Pilih pengisi rumpang (1) untuk menyambungkan kata sifat な 静[しず]か dengan きれい.",
+        "Choose the best option for blank (1) to link the な-adjective 静[しず]か with きれい."
       ],
-      "stem": "リナさんは朝[あさ]ご飯[はん]を食[た]べた後[あと]で、薬[くすり]を飲[の]みました。午後[ごご]は少[すこ]し元気[げんき]になりましたが、今日[きょう]は家[いえ]で休[やす]まないといけません。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "Rina minum obat sebelum sarapan pagi.",
-          "Rina took her medicine before eating breakfast."
-        ],
-        [
-          "Rina minum obat setelah sarapan, dan meski sorenya agak membaik, hari ini ia tetap harus beristirahat di rumah.",
-          "Rina took her medicine after breakfast, and although she felt a bit better in the afternoon, she still must rest at home today."
-        ],
-        [
-          "Karena sorenya sudah membaik, Rina tidak perlu beristirahat di rumah.",
-          "Because she felt better in the afternoon, Rina does not need to rest at home."
-        ],
-        [
-          "Rina belum pernah minum obat tersebut sebelumnya.",
-          "Rina has never taken that medicine before."
-        ]
+        "静[しず]かくて",
+        "静[しず]かで",
+        "静[しず]かな",
+        "静[しず]かに"
       ],
       "answer": 1,
       "feedback": [
         [
-          "食[た]べた後[あと]で berarti “setelah makan”, bukan sebelum makan.",
-          "食[た]べた後[あと]で means “after eating,” not before eating."
+          "静[しず]か adalah kata sifat な, bukan い.",
+          "静[しず]か is a な-adjective, not an い-adjective."
         ],
         [
-          "Tepat. Teks merangkai urutan 食[た]べた後[あと]で (setelah sarapan), kontras が (meski agak membaik), dan kewajiban 休[やす]まないといけません.",
-          "Correct. The passage combines the sequence 食[た]べた後[あと]で (after breakfast), the contrast が (although a bit better), and the obligation 休[やす]まないといけません."
+          "Tepat. 静[しず]かできれいでした menyambungkan dua kata sifat な dengan で.",
+          "Correct. 静[しず]かできれいでした links two な-adjectives with で."
         ],
         [
-          "Kalimat berakhir dengan 休[やす]まないといけません, yang berarti ia tetap harus beristirahat di rumah.",
-          "The sentence ends with 休[やす]まないといけません, meaning she still must rest at home."
+          "な dipakai sebelum nomina, bukan menyambung predikat.",
+          "な precedes nouns, not another predicate adjective."
         ],
         [
-          "Teks tidak memakai pola pengalaman 飲[の]んだことがありません.",
-          "The text does not use the experience pattern 飲[の]んだことがありません."
+          "に tidak menyambungkan dua kata sifat.",
+          "に does not link two adjectives."
         ]
       ]
     },
     {
       "id": "U19-MR-Q10",
-      "objectiveId": "G122",
+      "objectiveId": "G123",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca percakapan singkat berikut. Apa yang benar mengenai pengalaman Ken?",
-        "Read the short conversation below. What is true about Ken’s experience?"
+        "Pilih pengisi rumpang (2) untuk menyatakan “setelah makan”.",
+        "Choose the best option for blank (2) meaning “after eating.”"
       ],
-      "stem": "A: ケンさんは日本[にほん]の病院[びょういん]へ行[い]ったことがありますか。\nB: はい、一度[いちど]だけ行[い]ったことがあります。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Ken belum pernah pergi ke rumah sakit di Jepang.",
-          "Ken has never been to a hospital in Japan."
-        ],
-        [
-          "Ken sering pergi ke rumah sakit di Jepang setiap bulan.",
-          "Ken often goes to a hospital in Japan every month."
-        ],
-        [
-          "Ken pernah pergi ke rumah sakit di Jepang hanya satu kali.",
-          "Ken has been to a hospital in Japan only once."
-        ],
-        [
-          "Ken akan pergi ke rumah sakit di Jepang besok untuk pertama kalinya.",
-          "Ken will go to a hospital in Japan tomorrow for the first time."
-        ]
+        "食[た]べた後[あと]で",
+        "食[た]べる後[あと]で",
+        "食[た]べて後[あと]で",
+        "食[た]べる前[まえ]に"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "B menjawab はい dan memakai 行[い]ったことがあります (pernah), bukan ありません.",
-          "B answers はい and uses 行[い]ったことがあります (have been), not ありません."
+          "Tepat. 食[た]べた後[あと]で berarti “setelah makan” (bentuk た + 後[あと]で).",
+          "Correct. 食[た]べた後[あと]で means “after eating” (た-form + 後[あと]で)."
         ],
         [
-          "一度[いちど]だけ membatasi pengalaman itu menjadi satu kali saja, bukan setiap bulan.",
-          "一度[いちど]だけ restricts that experience to just once, not every month."
+          "Sebelum 後[あと]で wajib memakai bentuk た, bukan bentuk kamus.",
+          "Before 後[あと]で must take the た-form, not dictionary form."
         ],
         [
-          "Tepat. 一度[いちど]だけ (“hanya satu kali”) bersama 行[い]ったことがあります menyatakan ia pernah pergi satu kali saja.",
-          "Correct. 一度[いちど]だけ (“only once”) with 行[い]ったことがあります states that he has been there just one time."
+          "Bentuk て tidak menempel pada 後[あと]で.",
+          "The て-form does not attach to 後[あと]で."
         ],
         [
-          "行[い]ったことがあります membahas pengalaman di masa lalu, bukan rencana besok.",
-          "行[い]ったことがあります talks about past experience, not a plan for tomorrow."
+          "前[まえ]に berarti sebelum makan; kalimat berikutnya menunjukkan ia makan bubur dulu.",
+          "前[まえ]に means before eating; the next line shows they ate porridge first."
         ]
       ]
+    },
+    {
+      "id": "U19-MR-Q11",
+      "objectiveId": "G125",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyatakan bahwa penulis hanya makan bubur.",
+        "Choose the best option for blank (3) to say the writer only ate porridge."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "しか",
+        "だけ",
+        "より",
+        "まで"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "しか harus diikuti bentuk negatif, sedangkan predikatnya afirmatif 食[た]べました.",
+          "しか requires a negative verb, whereas 食[た]べました is affirmative."
+        ],
+        [
+          "Tepat. おかゆだけ食[た]べました berarti hanya makan bubur.",
+          "Correct. おかゆだけ食[た]べました means they only ate porridge."
+        ],
+        [
+          "より menandai pembanding, tidak cocok di sini.",
+          "より marks comparison and does not fit here."
+        ],
+        [
+          "まで berarti “sampai”, bukan “hanya”.",
+          "まで means “until,” not “only.”"
+        ]
+      ]
+    },
+    {
+      "id": "U19-MR-Q12",
+      "objectiveId": "G126",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk menyatakan keharusan beristirahat sampai besok.",
+        "Choose the best option for blank (4) to state the need to rest until tomorrow."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "休[やす]まないといけません",
+        "休[やす]むといけません",
+        "休[やす]んではいけません",
+        "休[やす]まなくてもいいです"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 休[やす]まないといけません menyatakan keharusan beristirahat.",
+          "Correct. 休[やす]まないといけません states that they must rest."
+        ],
+        [
+          "Harus memakai bentuk ない sebelum といけません.",
+          "Must use the ない-form before といけません."
+        ],
+        [
+          "休[やす]んではいけません berarti dilarang beristirahat, berlawanan konteks.",
+          "休[やす]んではいけません means prohibited from resting, contradicting the context."
+        ],
+        [
+          "休[やす]まなくてもいいです berarti tidak perlu istirahat, berlawanan konteks demam.",
+          "休[やす]まなくてもいいです means no need to rest, clashing with having a fever."
+        ]
+      ]
+    },
+    {
+      "id": "U19-MR-Q13",
+      "objectiveId": "G122",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu pernah naik Shinkansen.",
+        "Complete this sentence to say you have ridden the Shinkansen before."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk た 乗[の]った + ことがあります: 乗[の]ったことがあります.",
+        "Use た-form 乗[の]った + ことがあります: 乗[の]ったことがあります."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "私[わたし]は新幹線[しんかんせん]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "pernah naik (乗[の]る) · sopan",
+            "have ridden (乗[の]る) before · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "乗[の]ったことがあります"
+          ],
+          [
+            "のったことがあります"
+          ]
+        ],
+        "sample": "私[わたし]は新幹線[しんかんせん]に乗[の]ったことがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "乗[の]ることがあります",
+              "のることがあります"
+            ],
+            "feedback": [
+              "Pengalaman “pernah” memakai bentuk た: 乗[の]ったことがあります.",
+              "Life experience “have done” uses the た-form: 乗[の]ったことがあります."
+            ]
+          },
+          {
+            "patterns": [
+              "乗[の]りましたことがあります",
+              "のりましたことがあります"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa た sebelum ことがあります: 乗[の]ったことがあります.",
+              "Use plain た-form before ことがあります: 乗[の]ったことがあります."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U19-MR-Q14",
+      "objectiveId": "G124",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menghubungkan dua fakta kontras: hari ini dingin, tetapi cerah.",
+        "Complete this sentence linking two contrasting facts: today is cold, yet sunny."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tambahkan が setelah 寒[さむ]いです: 寒[さむ]いですが.",
+        "Add が after 寒[さむ]いです: 寒[さむ]いですが."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今日[きょう]は",
+            "after": "、いい天気[てんき]です。"
+          }
+        ],
+        "cues": [
+          [
+            "dingin, tetapi… (寒[さむ]い) · sopan",
+            "cold, but… (寒[さむ]い) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "寒[さむ]いですが"
+          ],
+          [
+            "さむいですが"
+          ]
+        ],
+        "sample": "今日[きょう]は寒[さむ]いですが、いい天気[てんき]です。",
+        "traps": [
+          {
+            "patterns": [
+              "寒[さむ]いですから",
+              "さむいですから"
+            ],
+            "feedback": [
+              "Dingin vs cuaca cerah adalah kontras, bukan alasan. Gunakan 寒[さむ]いですが.",
+              "Cold vs nice weather is a contrast, not a cause. Use 寒[さむ]いですが."
+            ]
+          },
+          {
+            "patterns": [
+              "寒[さむ]くて",
+              "さむくて"
+            ],
+            "feedback": [
+              "Untuk menegaskan pertentangan “tetapi”, pakai 寒[さむ]いですが.",
+              "To express the contrast “but,” use 寒[さむ]いですが."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U19-MR-Q15",
+      "objectiveId": "G126",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu harus pulang sekarang. Jawab bahwa kamu harus pulang sebelum pukul delapan.",
+        "Your friend asks if you have to leave now. Reply that you must go home by eight."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 帰[かえ]る ke bentuk ない (帰[かえ]らない) + といけません: 帰[かえ]らないといけません.",
+        "Change 帰[かえ]る to ない-form (帰[かえ]らない) + といけません: 帰[かえ]らないといけません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "もう帰[かえ]るんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、八時[はちじ]までに",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harus pulang (帰[かえ]る) · sopan",
+            "must go home (帰[かえ]る) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "帰[かえ]らないといけません"
+          ],
+          [
+            "かえらないといけません"
+          ]
+        ],
+        "sample": "すみません、八時[はちじ]までに帰[かえ]らないといけません。",
+        "traps": [
+          {
+            "patterns": [
+              "帰[かえ]るといけません",
+              "かえるといけません"
+            ],
+            "feedback": [
+              "Gunakan bentuk ない sebelum といけません: 帰[かえ]らないといけません.",
+              "Use the ない-form before といけません: 帰[かえ]らないといけません."
+            ]
+          },
+          {
+            "patterns": [
+              "帰[かえ]らなくてもいいです",
+              "かえらなくてもいいです"
+            ],
+            "feedback": [
+              "なくてもいいです berarti “tidak perlu”. Untuk “harus pulang”, pakai 帰[かえ]らないといけません.",
+              "なくてもいいです means “don’t have to.” For “must go home,” use 帰[かえ]らないといけません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

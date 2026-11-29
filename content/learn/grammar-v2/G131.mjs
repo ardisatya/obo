@@ -139,38 +139,134 @@ export default {
       ]
     },
     {
-      "prompt": "Kemarin Mio mampir ke toko di depan stasiun dan tidak membeli apa pun. Perbaiki posisi objek agar laporannya tetap memakai 何[なに]も dan bentuk negatif sopan lampau 〜ませんでした.",
-      "stem": "昨日[きのう]、駅前[えきまえ]の店[みせ]では何[なに]もを買[か]いませんでした。",
-      "options": [
-        "昨日[きのう]、駅前[えきまえ]の店[みせ]では何[なに]もを買[か]いませんでした。",
-        "昨日[きのう]、駅前[えきまえ]の店[みせ]では何[なに]も買[か]わなかった。",
-        "昨日[きのう]、駅前[えきまえ]の店[みせ]では何[なに]か買[か]いました。",
-        "昨日[きのう]、駅前[えきまえ]の店[みせ]では何[なに]も買[か]いませんでした。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa hari Minggu kamu tidak pergi ke mana pun.",
+      "stem": "",
+      "starOrder": {
+        "before": "日曜日[にちようび]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Dalam pola objek ini, 何[なに]も sudah menempati posisi objek. Hilangkan を sesudahnya.",
-        "買[か]わなかった menyatakan negatif lampau dalam ragam biasa. Tugas meminta negatif lampau dalam ragam sopan.",
-        "何[なに]か買[か]いました menyatakan bahwa Mio membeli sesuatu. Faktanya, Mio tidak membeli apa pun.",
-        "Tepat. 何[なに]も mengisi posisi objek tanpa を. 買[か]いませんでした menjaga makna negatif, waktu lampau, dan ragam sopan."
-      ]
-    },
-    {
-      "prompt": "Sora mencatat kunjungan ke sebuah toko. Pilih kesimpulan yang sesuai dengan kedua kalimat.",
-      "stem": "店[みせ]にパンと水[みず]がありました。私[わたし]は何[なに]も買[か]いませんでした。",
       "options": [
-        "Toko itu menyediakan roti dan air putih. Sora tidak membeli apa pun.",
-        "Tidak ada barang di toko. Sora tidak membeli apa pun.",
-        "Toko itu menyediakan roti dan air putih. Sora membeli keduanya.",
-        "Toko itu menyediakan air putih saja. Sora membeli air putih."
+        "どこへも",
+        "家[いえ]にいて、",
+        "行[い]きませんでした",
+        "ずっと"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. ありました menyatakan roti dan air putih tersedia. 何[なに]も買[か]いませんでした menyatakan Sora tidak membeli barang apa pun.",
-        "Kalimat pertama memakai ありました dan menyebut roti serta air putih yang ada di toko.",
-        "買[か]いませんでした adalah negatif lampau. Sora melaporkan bahwa ia tidak membeli apa pun.",
-        "パンと水[みず] menyebut dua barang yang tersedia, roti dan air putih. 何[なに]も買[か]いませんでした berarti Sora tidak membeli keduanya maupun barang lain."
+        "Tepat. Urutannya 日曜日[にちようび]はずっと家[いえ]にいて、どこへも行[い]きませんでした。",
+        "家[いえ]にいて、 menyebut keadaan berada di rumah di slot kedua.",
+        "行[い]きませんでした adalah predikat negatif pasangan どこへも di slot terakhir.",
+        "ずっと menekankan sepanjang hari di slot pertama."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa di dalam kotak tidak ada apa pun.",
+      "stem": "",
+      "explanation": "Gunakan 何[なに]も + ありません untuk negasi total “tidak ada apa-apa”.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "箱[はこ]を開[あ]けましたが、中[なか]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak ada apa-apa (何[なに]も · ある · negatif) · sopan"
+        ],
+        "accepted": [
+          [
+            "何[なに]もありませんでした"
+          ],
+          [
+            "なにもありませんでした"
+          ],
+          [
+            "何[なに]もありません"
+          ],
+          [
+            "なにもありません"
+          ]
+        ],
+        "sample": "箱[はこ]を開[あ]けましたが、中[なか]に何[なに]もありませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "何[なに]かありませんでした",
+              "なにかありませんでした"
+            ],
+            "feedback": "Untuk negasi penuh “tidak ada apa-apa”, ganti か menjadi も: 何[なに]もありませんでした."
+          },
+          {
+            "patterns": [
+              "何[なに]もがありました",
+              "なにもがありました"
+            ],
+            "feedback": "何[なに]も menggantikan が dan wajib berpasangan dengan bentuk negatif: 何[なに]もありませんでした."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu membeli sesuatu di mal kemarin. Jawab bahwa kamu tidak membeli apa-apa.",
+      "stem": "",
+      "explanation": "Gunakan 何[なに]も + 買[か]いませんでした (tanpa を setelah 何[なに]も).",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昨日[きのう]、モールで何[なに]か買[か]いましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak membeli apa-apa (何[なに]も · 買[か]う · negatif lampau) · sopan"
+        ],
+        "accepted": [
+          [
+            "何[なに]も買[か]いませんでした"
+          ],
+          [
+            "なにもかいませんでした"
+          ]
+        ],
+        "sample": "いいえ、何[なに]も買[か]いませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "何[なに]もを買[か]いませんでした",
+              "なにもをかいませんでした"
+            ],
+            "feedback": "Partikel も menggantikan を; jangan tulis を setelah 何[なに]も: 何[なに]も買[か]いませんでした."
+          },
+          {
+            "patterns": [
+              "何[なに]か買[か]いませんでした",
+              "なにかかいませんでした"
+            ],
+            "feedback": "Untuk menyangkal seluruhnya (“tidak membeli apa-apa”), pakai 何[なに]も買[か]いませんでした."
+          }
+        ]
+      }
     }
   ],
   "goal": "Memilih 何[なに]も atau 誰[だれ]も dan memakai predikat negatif yang cocok dengan rujukan, situasi, dan waktu.",
@@ -469,11 +565,15 @@ export default {
           },
           {
             "questionId": "G131-Q6",
-            "heading": "Perbaiki partikel objek"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G131-Q7",
-            "heading": "Bedakan pembelian dan ketersediaan barang"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G131-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

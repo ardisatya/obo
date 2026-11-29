@@ -134,38 +134,118 @@ export default {
       ]
     },
     {
-      "prompt": "Mei ditawari kopi atau teh hitam. Ia sudah memilih kopi dan ingin memakai pola keputusan sopan Nにします. Perbaiki kalimat berikut tanpa mengubah pilihannya.",
-      "stem": "コーヒーをします。",
-      "options": [
-        "紅茶[こうちゃ]にします。",
-        "コーヒーがします。",
-        "コーヒーにする。",
-        "コーヒーにします。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk memutuskan memesan teh hijau dingin.",
+      "stem": "",
+      "starOrder": {
+        "before": "飲[の]み物[もの]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        2,
+        1,
+        0
       ],
-      "answer": 3,
+      "options": [
+        "します",
+        "お茶[ちゃ]に",
+        "冷[つめ]たい",
+        "私[わたし]は"
+      ],
+      "answer": 1,
       "feedback": [
-        "にします sudah membentuk pernyataan pilihan sopan. 紅茶[こうちゃ] menyebut teh hitam, sedangkan Mei memilih kopi.",
-        "Kopi tetap disebut, tetapi pola pilihan memakai に setelah コーヒー.",
-        "にする menyatakan pilihan dalam bentuk biasa. Tugas meminta bentuk sopan します.",
-        "Tepat. コーヒー tetap menjadi pilihan. に menandai opsi itu dan します membuat ucapannya sopan."
+        "します menutup pola keputusan にします di slot terakhir.",
+        "Tepat. Urutannya 飲[の]み物[もの]は私[わたし]は冷[つめ]たいお茶[ちゃ]にします。",
+        "冷[つめ]たい menerangkan お茶[ちゃ] di slot kedua.",
+        "私[わたし]は menyebut pembicara yang memilih di slot pertama."
       ]
     },
     {
-      "prompt": "Di kedai, petugas (A) menawarkan salad atau roti sebagai menu pendamping. Sora (B) menjawab setelah melihat kedua pilihan. Apa yang Sora putuskan?",
-      "stem": "A: サラダかパンです。何[なに]にしますか。\nB: パンにします。",
-      "options": [
-        "Sora memilih roti.",
-        "Sora memilih salad.",
-        "Sora memilih salad dan roti.",
-        "Sora masih mempertimbangkan pilihan."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. パン menempati slot opsi, dan にします menunjukkan bahwa Sora sudah memilih roti.",
-        "Salad disebut petugas sebagai tawaran. Dalam jawaban Sora, pilihannya adalah パン.",
-        "か pada tawaran menghubungkan dua opsi. Sora hanya menyebut パン sebelum にします.",
-        "Pertanyaan petugas meminta keputusan. Dengan パンにします。, Sora sudah menyampaikan pilihan rotinya."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu memutuskan memilih kopi panas.",
+      "stem": "",
+      "explanation": "Untuk menyatakan keputusan memilih dari opsi yang ada, gunakan N + にします: コーヒーにします.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "紅茶[こうちゃ]もおいしそうですが、今日[きょう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "memilih kopi (コーヒー) · sopan"
+        ],
+        "accepted": [
+          [
+            "コーヒーにします"
+          ]
+        ],
+        "sample": "紅茶[こうちゃ]もおいしそうですが、今日[きょう]はコーヒーにします。",
+        "traps": [
+          {
+            "patterns": [
+              "コーヒーをします"
+            ],
+            "feedback": "Pola memilih opsi memakai partikel に, bukan を: コーヒーにします."
+          },
+          {
+            "patterns": [
+              "コーヒーがほしいです"
+            ],
+            "feedback": "がほしいです hanya menyatakan ingin; untuk menetapkan pilihan pesanan, pakai コーヒーにします."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Pelayan menanyakan pesanan makan siangmu. Putuskan untuk memesan udon.",
+      "stem": "",
+      "explanation": "Nyatakan pilihan pesanan dengan N + にします: うどんにします.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ご注文[ちゅうもん]はお決[き]まりですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、私[わたし]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "memilih udon (うどん) · sopan"
+        ],
+        "accepted": [
+          [
+            "うどんにします"
+          ]
+        ],
+        "sample": "はい、私[わたし]はうどんにします。",
+        "traps": [
+          {
+            "patterns": [
+              "うどんをします"
+            ],
+            "feedback": "Untuk memutuskan pilihan, pakai にします: うどんにします."
+          },
+          {
+            "patterns": [
+              "うどんです"
+            ],
+            "feedback": "Pola Nにします secara eksplisit menyatakan keputusan pilihanmu: うどんにします."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan pilihan yang sudah dibuat dari beberapa opsi dengan pola sopan Nにします.",
@@ -424,11 +504,15 @@ export default {
           },
           {
             "questionId": "G106-Q6",
-            "heading": "Perbaiki penanda pilihan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G106-Q7",
-            "heading": "Pahami pilihan di kedai"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G106-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

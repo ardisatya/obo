@@ -143,38 +143,133 @@ export default {
       ]
     },
     {
-      "prompt": "Di peta, tempat bernama ほしのこ ditandai sebagai taman. Saat menyalin catatan, label nama dan kategori tertukar. Pilih frasa yang mengembalikan keduanya sesuai peta.",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk memperkenalkan restoran bernama “Sakura”.",
       "stem": "",
-      "options": [
-        "公園[こうえん]という「ほしのこ」",
-        "「ほしのこ」という店[みせ]",
-        "「ひかり」という公園[こうえん]",
-        "「ほしのこ」という公園[こうえん]"
+      "starOrder": {
+        "before": "駅[えき]の北口[きたぐち]に",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        0,
+        1,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "公園[こうえん] adalah kategori. Letakkan kategori setelah という dan nama ほしのこ sebelumnya.",
-        "Nama ほしのこ sudah sesuai. 店[みせ] berarti “toko”, sedangkan peta menandai tempat itu sebagai taman.",
-        "公園[こうえん] tepat sebagai kategori. Pada peta, namanya ほしのこ.",
-        "Tepat. ほしのこ berada sebelum という sebagai nama dan 公園[こうえん] berada sesudahnya sebagai kategori."
-      ]
-    },
-    {
-      "prompt": "Emi membaca petunjuk tempat dan jam buka. Pilih keterangan yang sesuai dengan kedua kalimat.",
-      "stem": "「はるかぜ」という図書館[としょかん]は、駅[えき]の東[ひがし]にあります。今日[きょう]は午後[ごご]三時[さんじ]まで開[あ]いています。",
       "options": [
-        "Perpustakaan Harukaze ada di sebelah timur stasiun dan hari ini buka hingga pukul tiga sore.",
-        "Perpustakaan Harukaze ada di sebelah barat stasiun dan hari ini buka hingga pukul tiga sore.",
-        "Taman Harukaze ada di sebelah timur stasiun dan hari ini buka hingga pukul tiga sore.",
-        "Perpustakaan Harukaze ada di sebelah timur stasiun dan hari ini baru buka mulai pukul tiga sore."
+        "という",
+        "レストランが",
+        "あります",
+        "「さくら」"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. はるかぜ adalah namanya dan 図書館[としょかん] berarti “perpustakaan”. 駅[えき]の東[ひがし] menyebut lokasi. 午後[ごご]三時[さんじ]まで berarti “sampai pukul tiga sore”.",
-        "駅[えき]の東[ひがし] berarti “di sebelah timur stasiun”. Nama, kategori, dan batas waktunya sudah sesuai.",
-        "Nomina setelah という ialah 図書館[としょかん], yaitu perpustakaan. Lokasi dan batas waktunya sudah sesuai.",
-        "まで menandai batas akhir waktu buka. Kalimat menyatakan perpustakaan buka sampai pukul tiga sore."
+        "Tepat. Urutannya 駅[えき]の北口[きたぐち]に「さくら」というレストランがあります。",
+        "レストランが adalah kategori tempat di slot ketiga.",
+        "あります menutup keberadaan tempat di slot keempat.",
+        "「さくら」 adalah nama restoran sebelum という di slot pertama."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk memperkenalkan film berjudul “Aozora”.",
+      "stem": "",
+      "explanation": "Sambungkan nama dengan kategori memakai という: 「あおぞら」という映画[えいが].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]、",
+            "after": "を見[み]ました。"
+          }
+        ],
+        "cues": [
+          "film (映画[えいが]) yang berjudul “Aozora” (あおぞら)"
+        ],
+        "accepted": [
+          [
+            "あおぞらという映画[えいが]"
+          ],
+          [
+            "「あおぞら」という映画[えいが]"
+          ],
+          [
+            "あおぞらというえいが"
+          ],
+          [
+            "「あおぞら」というえいが"
+          ]
+        ],
+        "sample": "昨日[きのう]、「あおぞら」という映画[えいが]を見[み]ました。",
+        "traps": [
+          {
+            "patterns": [
+              "あおぞらの映画[えいが]",
+              "あおぞらのえいが"
+            ],
+            "feedback": "Untuk memperkenalkan nama baru yang mungkin belum dikenal lawan bicara, gunakan という: 「あおぞら」という映画[えいが]."
+          },
+          {
+            "patterns": [
+              "あおぞらというの映画[えいが]",
+              "あおぞらというのえいが"
+            ],
+            "feedback": "という langsung menempel sebelum nomina tanpa の: 「あおぞら」という映画[えいが]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya kota tempat asalmu. Jawab bahwa kamu berasal dari kota bernama Bandung.",
+      "stem": "",
+      "explanation": "Gunakan pola Nama + という + 町[まち]: バンドンという町[まち]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ご出身[しゅっしん]はどちらですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "インドネシアの",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "kota (町[まち]) yang bernama Bandung (バンドン) · sopan"
+        ],
+        "accepted": [
+          [
+            "バンドンという町[まち]です"
+          ],
+          [
+            "バンドンというまちです"
+          ]
+        ],
+        "sample": "インドネシアのバンドンという町[まち]です。",
+        "traps": [
+          {
+            "patterns": [
+              "バンドンというの町[まち]です",
+              "バンドンというのまちです"
+            ],
+            "feedback": "Langsung letakkan 町[まち] setelah という tanpa の: バンドンという町[まち]です."
+          },
+          {
+            "patterns": [
+              "バンドンと言[い]うの町[まち]です"
+            ],
+            "feedback": "Gunakan という dalam bentuk kamus tanpa の sebelum nomina: バンドンという町[まち]です."
+          }
+        ]
+      }
     }
   ],
   "goal": "Mengenali nama dan kategori pada frasa dengan という serta memahami rincian yang disebut pada kalimat yang sama.",
@@ -451,11 +546,15 @@ export default {
           },
           {
             "questionId": "G132-Q6",
-            "heading": "Pulihkan label pada catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G132-Q7",
-            "heading": "Baca petunjuk perpustakaan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G132-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

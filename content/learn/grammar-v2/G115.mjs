@@ -135,38 +135,128 @@ export default {
       ]
     },
     {
-      "prompt": "Di ruang penyimpanan, sebuah kotak berbobot 4 kg dan sebuah tas berbobot 2 kg. Perbaiki kalimat berikut. Jadikan kotak topik dan pertahankan predikat 重[おも]いです.",
-      "stem": "かばんは箱[はこ]より重[おも]いです。",
-      "options": [
-        "かばんは箱[はこ]より重[おも]いです。",
-        "箱[はこ]はかばんに重[おも]いです。",
-        "箱[はこ]はかばんより軽[かる]いです。",
-        "箱[はこ]はかばんより重[おも]いです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kereta lebih cepat daripada bus.",
+      "stem": "",
+      "starOrder": {
+        "before": "空港[くうこう]まで",
+        "after": "です。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Susunannya gramatikal, tetapi kalimatnya menyebut tas lebih berat. Kotak berbobot 4 kg dan tas berbobot 2 kg.",
-        "箱[はこ]は sudah menyebut topik yang benar. Untuk menandai tas sebagai patokan, gunakan より setelah かばん.",
-        "Topik dan patokannya sudah tepat. 軽[かる]いです menyatakan kotak lebih ringan, padahal kotak lebih berat.",
-        "Tepat. 箱[はこ]は menjadi topik dan かばんより menjadi patokan. 重[おも]いです sesuai dengan data berat."
-      ]
-    },
-    {
-      "prompt": "Nao dan Mei mencatat jarak dari sekolah ke dua tempat. Baca catatan mereka, lalu pilih kesimpulan yang menjadikan perpustakaan topik dan membandingkan jaraknya dengan taman.",
-      "stem": "学校[がっこう]から図書館[としょかん]まで200メートルです。学校[がっこう]から公園[こうえん]まで500メートルです。",
       "options": [
-        "図書館[としょかん]は公園[こうえん]より近[ちか]いです。",
-        "図書館[としょかん]は公園[こうえん]より遠[とお]いです。",
-        "公園[こうえん]は図書館[としょかん]より近[ちか]いです。",
-        "公園[こうえん]は図書館[としょかん]より遠[とお]いです。"
+        "バスより",
+        "電車[でんしゃ]は",
+        "速[はや]い",
+        "ずっと"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. 図書館[としょかん]は menjadi topik. Jarak 200 meter lebih pendek dari 500 meter, sehingga perpustakaan lebih dekat.",
-        "Topik dan patokan sudah tepat. 遠[とお]いです menyatakan bahwa perpustakaan lebih jauh, padahal jaraknya lebih pendek.",
-        "公園[こうえん]は menjadikan taman topik. Kalimat menyatakan taman lebih dekat, padahal taman berjarak 500 meter.",
-        "Arah perbandingannya sesuai dengan data, tetapi topiknya taman. Tugas meminta perpustakaan sebagai topik."
+        "Tepat. Urutannya 空港[くうこう]まで電車[でんしゃ]はバスよりずっと速[はや]いです。",
+        "電車[でんしゃ]は menyebut topik utama yang dibandingkan di slot pertama.",
+        "速[はや]い menyebut sifat perbandingan tepat sebelum です.",
+        "ずっと menegaskan selisih yang jauh di slot ketiga."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa musim panas lebih panas daripada musim semi.",
+      "stem": "",
+      "explanation": "Letakkan pembanding diikuti より sebelum kata sifat: 春[はる]より暑[あつ]いです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夏[なつ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "lebih panas (暑[あつ]い) daripada musim semi (春[はる]) · sopan"
+        ],
+        "accepted": [
+          [
+            "春[はる]より暑[あつ]いです"
+          ],
+          [
+            "はるよりあついです"
+          ]
+        ],
+        "sample": "夏[なつ]は春[はる]より暑[あつ]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "春[はる]から暑[あつ]いです",
+              "はるからあついです"
+            ],
+            "feedback": "Pembanding memakai より, bukan から: 春[はる]より暑[あつ]いです."
+          },
+          {
+            "patterns": [
+              "春[はる]のほう暑[あつ]いです",
+              "はるのほうあついです"
+            ],
+            "feedback": "Untuk “daripada B”, gunakan Bより: 春[はる]より暑[あつ]いです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah hari ini lebih dingin daripada kemarin. Jawab bahwa hari ini lebih hangat daripada kemarin.",
+      "stem": "",
+      "explanation": "Gunakan pola AはBより + kata sifat: 昨日[きのう]より暖[あたた]かいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今日[きょう]は昨日[きのう]より寒[さむ]いですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、今日[きょう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "lebih hangat (暖[あたた]かい) daripada kemarin (昨日[きのう]) · sopan"
+        ],
+        "accepted": [
+          [
+            "昨日[きのう]より暖[あたた]かいです"
+          ],
+          [
+            "きのうよりあたたかいです"
+          ]
+        ],
+        "sample": "いいえ、今日[きょう]は昨日[きのう]より暖[あたた]かいです。",
+        "traps": [
+          {
+            "patterns": [
+              "昨日[きのう]が暖[あたた]かいです",
+              "きのうがあたたかいです"
+            ],
+            "feedback": "Untuk membandingkan dengan kemarin, pakai より: 昨日[きのう]より暖[あたた]かいです."
+          },
+          {
+            "patterns": [
+              "昨日[きのう]より寒[さむ]いです",
+              "きのうよりさむいです"
+            ],
+            "feedback": "Karena diawali いいえ, nyatakan lebih hangat: 昨日[きのう]より暖[あたた]かいです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Membandingkan dua hal dengan menetapkan topik, patokan dengan より, dan predikat sifat yang sesuai dengan fakta.",
@@ -419,11 +509,15 @@ export default {
           },
           {
             "questionId": "G115-Q6",
-            "heading": "Luruskan arah perbandingan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G115-Q7",
-            "heading": "Baca catatan jarak"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G115-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

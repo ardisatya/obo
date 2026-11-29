@@ -136,38 +136,134 @@ export default {
       ]
     },
     {
-      "prompt": "Kemarin Ken minum dua gelas kopi. Ia belum menyebut minuman lainnya. Petugas bertanya berapa gelas kopi yang ia minum kemarin. Perbaiki kalimat berikut agar だけ membatasi jumlah kopi sesuai fakta.",
-      "stem": "昨日[きのう]はコーヒーだけ飲[の]みました。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu hanya makan roti pagi ini.",
+      "stem": "",
+      "starOrder": {
+        "before": "今朝[けさ]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        0,
+        3,
+        2,
+        1
+      ],
       "options": [
-        "昨日[きのう]はコーヒーだけを飲[の]みました。",
-        "昨日[きのう]はコーヒーを一杯[いっぱい]だけ飲[の]みました。",
-        "昨日[きのう]はコーヒーを二杯[にはい]飲[の]みました。",
-        "昨日[きのう]はコーヒーを二杯[にはい]だけ飲[の]みました。"
+        "パン",
+        "食[た]べました",
+        "を",
+        "だけ"
       ],
       "answer": 3,
       "feedback": [
-        "Pola ini gramatikal ketika fokusnya jenis minuman. を menandai objek. Letak だけ tetap setelah コーヒー, jadi jumlahnya masih terbuka.",
-        "Letak だけ sudah tepat setelah jumlah. 一杯[いっぱい] berarti satu gelas, sedangkan Ken minum dua gelas.",
-        "Kalimat ini menyampaikan jumlah yang benar. Tugas meminta kamu menegaskan batas itu dengan だけ.",
-        "Tepat. 二杯[にはい]だけ menegaskan jumlahnya dua gelas. コーヒーを menyebut minuman yang dihitung."
+        "パン menyebut makanan di slot pertama.",
+        "食[た]べました menutup kalimat di slot keempat.",
+        "を menandai frasa パンだけ sebagai objek di slot ketiga.",
+        "Tepat. Urutannya 今朝[けさ]はパンだけ食[た]べました（パンだけを食[た]べました）。"
       ]
     },
     {
-      "prompt": "Emi sedang menunggu di klinik dan mengirim pesan kepada teman yang akan menyusulnya. Apa yang Emi minta temannya bawa?",
-      "stem": "ノートだけ持[も]ってきてください。ペンはあります。",
-      "options": [
-        "Buku catatan saja.",
-        "Pena saja.",
-        "Buku catatan dan pena.",
-        "Temannya diminta datang dengan tangan kosong."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. ノートだけ membatasi barang yang diminta pada buku catatan.",
-        "ペンはあります menyatakan bahwa pena sudah ada. Barang yang disebut dalam permintaan adalah ノート.",
-        "だけ mengikuti ノート, sehingga permintaan hanya mencakup buku catatan. Kalimat kedua memberi tahu bahwa pena sudah ada.",
-        "持[も]ってきてください berarti “tolong bawakan”. Barang yang diminta adalah buku catatan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu hanya punya waktu sepuluh menit.",
+      "stem": "",
+      "explanation": "Tempelkan だけ langsung setelah jumlah waktu: 十分[じゅっぷん]だけ.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "次[つぎ]の授業[じゅぎょう]まで",
+            "after": "休[やす]めます。"
+          }
+        ],
+        "cues": [
+          "hanya sepuluh menit (十分[じゅっぷん])"
+        ],
+        "accepted": [
+          [
+            "十分[じゅっぷん]だけ"
+          ],
+          [
+            "じゅっぷんだけ"
+          ]
+        ],
+        "sample": "次[つぎ]の授業[じゅぎょう]まで十分[じゅっぷん]だけ休[やす]めます。",
+        "traps": [
+          {
+            "patterns": [
+              "十分[じゅっぷん]しか",
+              "じゅっぷんしか"
+            ],
+            "feedback": "しか selalu berpasangan dengan bentuk negatif, sedangkan predikatnya afirmatif 休[やす]めます. Pakai 十分[じゅっぷん]だけ."
+          },
+          {
+            "patterns": [
+              "十分[じゅっぷん]など",
+              "じゅっぷんなど"
+            ],
+            "feedback": "など berarti “dan lain-lain”, bukan “hanya”. Gunakan 十分[じゅっぷん]だけ."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Dokter bertanya apa yang kamu makan siang tadi. Jawab bahwa kamu hanya minum sup.",
+      "stem": "",
+      "explanation": "Tempelkan だけ pada nomina スープ: スープだけ飲[の]みました.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お昼[ひる]に何[なに]を食[た]べましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "食欲[しょくよく]がなくて、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "hanya minum sup (スープ · 飲[の]む · lampau) · sopan"
+        ],
+        "accepted": [
+          [
+            "スープだけ飲[の]みました"
+          ],
+          [
+            "スープだけのみました"
+          ],
+          [
+            "スープだけを飲[の]みました"
+          ],
+          [
+            "スープだけをのみました"
+          ]
+        ],
+        "sample": "食欲[しょくよく]がなくて、スープだけ飲[の]みました。",
+        "traps": [
+          {
+            "patterns": [
+              "スープしか飲[の]みました",
+              "スープしかのみました"
+            ],
+            "feedback": "しか tidak bisa dipakai dengan bentuk afirmatif 飲[の]みました. Gunakan スープだけ飲[の]みました."
+          },
+          {
+            "patterns": [
+              "スープも飲[の]みました",
+              "スープものみました"
+            ],
+            "feedback": "も berarti “juga”, bukan “hanya”. Gunakan スープだけ飲[の]みました."
+          }
+        ]
+      }
     }
   ],
   "goal": "Membatasi jenis minuman atau jumlahnya dengan だけ dan memahami informasi yang masih terbuka.",
@@ -431,11 +527,15 @@ export default {
           },
           {
             "questionId": "G125-Q6",
-            "heading": "Pindahkan batas ke jumlah"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G125-Q7",
-            "heading": "Baca pesan permintaan bantuan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G125-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

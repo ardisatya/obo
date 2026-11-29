@@ -134,38 +134,127 @@ export default {
       ]
     },
     {
-      "prompt": "Buletin memperkirakan bahwa besok siang akan bersalju. Perbaiki sambungan nomina dalam kalimat berikut. Pertahankan waktu, kondisi, dan でしょう.",
-      "stem": "明日[あした]の昼[ひる]は雪[ゆき]だでしょう。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk memperkirakan bahwa besok akan turun salju.",
+      "stem": "",
+      "starOrder": {
+        "before": "天気予報[てんきよほう]によると、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
+      ],
       "options": [
-        "明日[あした]の昼[ひる]は雪[ゆき]です。",
-        "明日[あした]の昼[ひる]は雪[ゆき]なでしょう。",
-        "明日[あした]の昼[ひる]は晴[は]れでしょう。",
-        "明日[あした]の昼[ひる]は雪[ゆき]でしょう。"
+        "雪[ゆき]が",
+        "明日[あした]は",
+        "でしょう",
+        "降[ふ]る"
       ],
       "answer": 3,
       "feedback": [
-        "Kalimat ini wajar sebagai laporan isi prakiraan, tetapi tugas meminta bentuk yang tetap memakai でしょう.",
-        "雪[ゆき] adalah nomina. Dalam pola ini, sambungkan langsung dengan でしょう.",
-        "Sambungannya tepat, tetapi 晴[は]れ menyatakan cuaca cerah. Pertahankan 雪[ゆき].",
-        "Tepat. 雪[ゆき] langsung diikuti でしょう. Waktu besok siang tetap dipertahankan."
+        "雪[ゆき]が adalah subjek hujan salju di slot kedua.",
+        "明日[あした]は membuka topik waktu di slot pertama.",
+        "でしょう menutup perkiraan sopan di slot terakhir.",
+        "Tepat. Urutannya 天気予報[てんきよほう]によると、明日[あした]は雪[ゆき]が降[ふ]るでしょう。"
       ]
     },
     {
-      "prompt": "Mei membaca buletin cuaca untuk hari Sabtu. Menurut kedua kalimat berikut, kondisi apa yang diperkirakan untuk Sabtu setelah tengah hari?",
-      "stem": "土曜日[どようび]の午前[ごぜん]は晴[は]れるでしょう。午後[ごご]は雨[あめ]が降[ふ]るでしょう。",
-      "options": [
-        "Diperkirakan turun hujan.",
-        "Diperkirakan cuaca akan cerah.",
-        "Diperkirakan turun salju.",
-        "Hujan dipastikan turun."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 午後[ごご] pada kalimat kedua menyebut waktu setelah tengah hari, dan 雨[あめ]が降[ふ]るでしょう memperkirakan hujan.",
-        "晴[は]れるでしょう adalah prakiraan untuk 午前[ごぜん], sebelum tengah hari.",
-        "Kalimat kedua menyebut 雨[あめ], yaitu hujan. Salju disebut 雪[ゆき].",
-        "Kondisi hujan memang disebut. でしょう menunjukkan bahwa kalimat itu adalah perkiraan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi perkiraan cuaca berikut: besok kemungkinan cerah.",
+      "stem": "",
+      "explanation": "Nomina langsung diikuti でしょう tanpa だ: 晴[は]れでしょう.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]の午前[ごぜん]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "kemungkinan cerah (晴[は]れ · でしょう)"
+        ],
+        "accepted": [
+          [
+            "晴[は]れでしょう"
+          ],
+          [
+            "はれでしょう"
+          ]
+        ],
+        "sample": "明日[あした]の午前[ごぜん]は晴[は]れでしょう。",
+        "traps": [
+          {
+            "patterns": [
+              "晴[は]れだでしょう",
+              "はれだでしょう"
+            ],
+            "feedback": "Jangan sisipkan だ antara nomina dan でしょう: 晴[は]れでしょう."
+          },
+          {
+            "patterns": [
+              "晴[は]れです"
+            ],
+            "feedback": "です menyatakan kepastian, bukan perkiraan. Gunakan 晴[は]れでしょう."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah akhir pekan ini akan dingin. Jawab bahwa mungkin akan dingin.",
+      "stem": "",
+      "explanation": "Kata sifat い langsung diikuti でしょう: 寒[さむ]いでしょう.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今度[こんど]の週末[しゅうまつ]は寒[さむ]くなりますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "そうですね、たぶん",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "kemungkinan dingin (寒[さむ]い · でしょう)"
+        ],
+        "accepted": [
+          [
+            "寒[さむ]いでしょう"
+          ],
+          [
+            "さむいでしょう"
+          ]
+        ],
+        "sample": "そうですね、たぶん寒[さむ]いでしょう。",
+        "traps": [
+          {
+            "patterns": [
+              "寒[さむ]いですでしょう",
+              "さむいですでしょう"
+            ],
+            "feedback": "でしょう langsung menggantikan です pada kata sifat い: 寒[さむ]いでしょう."
+          },
+          {
+            "patterns": [
+              "寒[さむ]かったです",
+              "さむかったです"
+            ],
+            "feedback": "Pertanyaan menanyakan akhir pekan yang akan datang, bukan masa lalu. Pakai 寒[さむ]いでしょう."
+          }
+        ]
+      }
     }
   ],
   "goal": "Mengenali dan menyatakan perkiraan sederhana dengan predikat afirmatif nonlampau diikuti でしょう.",
@@ -476,11 +565,15 @@ export default {
           },
           {
             "questionId": "G120-Q6",
-            "heading": "Perbaiki sambungan nomina"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G120-Q7",
-            "heading": "Baca dua bagian prakiraan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G120-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

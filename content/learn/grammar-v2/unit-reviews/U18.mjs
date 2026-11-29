@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N5-U18-P1",
+  "title": [
+    "Laporan musim di kota asal",
+    "Seasonal report on my hometown"
+  ],
+  "segments": [
+    "私[わたし]の町[まち]の冬[ふゆ]は東京[とうきょう]",
+    {
+      "blank": 1
+    },
+    "寒[さむ]いです。十月[じゅうがつ]になると、朝晩[あさばん]が急[きゅう]に",
+    {
+      "blank": 2
+    },
+    "。一年[いちねん]の中[なか]で、私[わたし]は春[はる]が",
+    {
+      "blank": 3
+    },
+    "好[す]きです。今年[ことし]の桜[さくら]もきっときれい",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U18-MR",
   "unitId": "U18",
@@ -9,35 +36,35 @@ export default {
     {
       "id": "U18-MR-Q1",
       "objectiveId": "G115",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Suhu hari ini 12°C, sedangkan kemarin 20°C. Pilih kalimat perbandingan yang sesuai dengan data suhu tersebut.",
-        "Today’s temperature is 12°C, while yesterday’s was 20°C. Choose the comparison sentence that matches those temperatures."
+        "Pilih partikel pembanding yang tepat pada kalimat berikut.",
+        "Choose the right comparison particle in this sentence."
       ],
-      "stem": "今日[きょう]は12度[ど]です。昨日[きのう]は20度[ど]でした。",
+      "stem": "飛行機[ひこうき]は新幹線[しんかんせん]＿＿速[はや]いです。",
       "options": [
-        "昨日[きのう]は今日[きょう]より寒[さむ]いです。",
-        "今日[きょう]は昨日[きのう]より寒[さむ]いです。",
-        "今日[きょう]は昨日[きのう]から寒[さむ]いです。",
-        "今日[きょう]は昨日[きのう]より暑[あつ]いです。"
+        "から",
+        "より",
+        "まで",
+        "ほど"
       ],
       "answer": 1,
       "feedback": [
         [
-          "Urutannya terbalik: 20°C tidak lebih dingin daripada 12°C.",
-          "The order is reversed: 20°C is not colder than 12°C."
+          "から menandai titik awal atau alasan, bukan pembanding.",
+          "から marks a starting point or reason, not comparison."
         ],
         [
-          "Tepat. Pola AはBより〜 menjadikan 昨日[きのう] sebagai pembanding dan menyatakan 今日[きょう] lebih dingin (寒[さむ]いです).",
-          "Correct. The pattern AはBより〜 uses 昨日[きのう] as the benchmark and states that 今日[きょう] is colder (寒[さむ]いです)."
+          "Tepat. AはBより〜 menyatakan A lebih dari B.",
+          "Correct. AはBより〜 states that A is more than B."
         ],
         [
-          "から menandai titik awal atau alasan, bukan patokan perbandingan seperti より.",
-          "から marks a starting point or reason, not a comparison benchmark like より."
+          "まで menandai batas, bukan pembanding.",
+          "まで marks a limit, not comparison."
         ],
         [
-          "暑[あつ]いです berarti lebih panas, padahal suhu hari ini lebih rendah daripada kemarin.",
-          "暑[あつ]いです means hotter, whereas today’s temperature is lower than yesterday’s."
+          "ほど dipakai dengan predikat negatif (tidak se-).",
+          "ほど is used with a negative predicate (not as ... as)."
         ]
       ]
     },
@@ -46,339 +73,631 @@ export default {
       "objectiveId": "G116",
       "skill": "form",
       "prompt": [
-        "Kamu ingin bertanya kepada temanmu, di antara musim semi dan musim gugur, mana yang lebih ia sukai. Pilih kata tanya dan partikel yang tepat.",
-        "You want to ask your friend which they like better between spring and autumn. Choose the right question word and particle."
+        "Pilih kata tanya yang tepat saat membandingkan dua tempat.",
+        "Choose the right question word when comparing two places."
       ],
-      "stem": "春[はる]と秋[あき]と、＿＿好[す]きですか。",
+      "stem": "京都[きょうと]と大阪[おおさか]と、＿＿が静[しず]かですか。",
       "options": [
-        "どちらが",
-        "どちらを",
-        "どれが",
-        "どこが"
+        "どれ",
+        "何[なに]",
+        "どちら",
+        "どこ"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. Untuk memilih di antara dua hal (春[はる] dan 秋[あき]), gunakan どちら diikuti partikel が sebelum 好[す]きですか.",
-          "Correct. To choose between two things (春[はる] and 秋[あき]), use どちら followed by the particle が before 好[す]きですか."
+          "どれ dipakai untuk tiga pilihan atau lebih.",
+          "どれ is for three or more choices."
         ],
         [
-          "好[す]きですか menandai objek yang disukai dengan partikel が, bukan を.",
-          "好[す]きですか marks what is liked with the particle が, not を."
+          "何[なに] tidak dipakai untuk membandingkan dua hal.",
+          "何[なに] is not used to compare two items."
         ],
         [
-          "どれ dipakai untuk memilih dari tiga benda atau lebih, bukan hanya dua pilihan.",
-          "どれ is used to choose from three or more items, not just two options."
+          "Tepat. どちら dipakai khusus untuk membandingkan dua pilihan.",
+          "Correct. どちら is specifically used to compare two options."
         ],
         [
-          "どこ menanyakan tempat, bukan pilihan di antara dua musim.",
-          "どこ asks about a place, not a choice between two seasons."
+          "どこ menanyakan lokasi, bukan perbandingan dua pilihan.",
+          "どこ asks a location, not a two-way comparison."
         ]
       ]
     },
     {
       "id": "U18-MR-Q3",
       "objectiveId": "G117",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Dari semua musim dalam setahun, Ken paling menyukai musim dingin. Pilih bagian yang tepat untuk menyatakan tingkat paling tinggi dalam kelompok.",
-        "Out of all the seasons in a year, Ken likes winter the most. Choose the right part to express the highest degree in a group."
+        "Pilih kata yang tepat untuk menyatakan superlatif di antara tiga musim.",
+        "Choose the right word to express the superlative among three seasons."
       ],
-      "stem": "季節[きせつ]の中[なか]で、冬[ふゆ]＿＿好[す]きです。",
+      "stem": "スポーツの中[なか]で、水泳[すいえい]が＿＿楽[たの]しいです。",
       "options": [
-        "がより",
-        "がどちら",
-        "を一番[いちばん]",
-        "が一番[いちばん]"
+        "より",
+        "一番[いちばん]",
+        "どちら",
+        "あまり"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "より dipakai untuk membandingkan dua hal, bukan untuk menyatakan “yang paling” dalam satu kelompok.",
-          "より is used to compare two things, not to express “the most” within a group."
+          "より memerlukan satu pembanding tunggal.",
+          "より requires a single comparison target."
         ],
         [
-          "どちら adalah kata tanya untuk dua pilihan, bukan penanda tingkat paling tinggi.",
-          "どちら is a question word for two options, not a superlative marker."
+          "Tepat. 一番[いちばん] menyatakan tingkat “paling” di dalam suatu kelompok.",
+          "Correct. 一番[いちばん] marks “the most” within a group."
         ],
         [
-          "Partikel sebelum 一番[いちばん]好[す]きです harus が, bukan を.",
-          "The particle before 一番[いちばん]好[す]きです must be が, not を."
+          "どちら adalah kata tanya untuk dua hal.",
+          "どちら is a question word for two items."
         ],
         [
-          "Tepat. Pola kelompok + の中[なか]で + pilihan + が一番[いちばん] + sifat menyatakan tingkat tertinggi dalam kelompok.",
-          "Correct. The pattern group + の中[なか]で + choice + が一番[いちばん] + adjective expresses the top rank in a group."
+          "あまり dipakai bersama bentuk negatif.",
+          "あまり pairs with a negative predicate."
         ]
       ]
     },
     {
       "id": "U18-MR-Q4",
-      "objectiveId": "G118",
+      "objectiveId": "G119",
       "skill": "form",
       "prompt": [
-        "Sudah pukul enam sore dan di luar sudah menjadi gelap. Pilih bentuk perubahan yang benar dari kata sifat い 暗[くら]い.",
-        "It is six in the evening and it has become dark outside. Choose the correct change form from the い-adjective 暗[くら]い."
+        "Pilih bentuk perubahan yang tepat untuk kata sifat な 便利[べんり].",
+        "Choose the right change form for the な-adjective 便利[べんり]."
       ],
-      "stem": "午後[ごご]六時[ろくじ]です。外[そと]が＿＿。",
+      "stem": "新[あたら]しい駅[えき]ができて、この辺[あた]りはとても＿＿なりました。",
       "options": [
-        "暗[くら]いなりました",
-        "暗[くら]いになりました",
-        "暗[くら]くなりました",
-        "暗[くら]くになります"
+        "便利[べんり]く",
+        "便利[べんり]に",
+        "便利[べんり]な",
+        "便利[べんり]で"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "Akhiran い pada kata sifat い harus diganti menjadi く sebelum なりました.",
-          "The final い of an い-adjective must change to く before なりました."
+          "Bentuk く hanya untuk kata sifat い.",
+          "The く-form is only for い-adjectives."
         ],
         [
-          "になります dipakai untuk kata sifat な dan nomina, bukan untuk kata sifat い 暗[くら]い.",
-          "になります is used with な-adjectives and nouns, not with the い-adjective 暗[くら]い."
+          "Tepat. Kata sifat な + になります: 便利[べんり]になりました.",
+          "Correct. な-adjective + になります: 便利[べんり]になりました."
         ],
         [
-          "Tepat. Kata sifat い 暗[くら]い berubah menjadi 暗[くら]く + なりました untuk menyatakan “telah menjadi gelap”.",
-          "Correct. The い-adjective 暗[くら]い changes to 暗[くら]く + なりました to express “has become dark.”"
+          "な dipakai sebelum nomina, bukan sebelum なります.",
+          "な is used before nouns, not before なります."
         ],
         [
-          "Setelah bentuk く, langsung pakai なります atau なりました tanpa menyisipkan に.",
-          "After the く form, attach なります or なりました directly without inserting に."
+          "で tidak menyambungkan kata sifat な ke なります.",
+          "で does not connect a な-adjective to なります."
         ]
       ]
     },
     {
       "id": "U18-MR-Q5",
-      "objectiveId": "G119",
+      "objectiveId": "G120",
       "skill": "form",
       "prompt": [
-        "Para siswa sudah pulang sehingga ruang kelas menjadi tenang. Pilih bentuk perubahan yang benar dari kata sifat な 静[しず]か.",
-        "The students have gone home, so the classroom has become quiet. Choose the correct change form from the な-adjective 静[しず]か."
+        "Pilih bentuk perkiraan sopan yang tepat untuk nomina 雨[あめ].",
+        "Choose the right polite conjecture form for the noun 雨[あめ]."
       ],
-      "stem": "学生[がくせい]が帰[かえ]りました。教室[きょうしつ]が＿＿。",
+      "stem": "暗[くら]い雲[くも]が出[で]ていますから、午後[ごご]は＿＿。",
       "options": [
-        "静[しず]かになりました",
-        "静[しず]かくなりました",
-        "静[しず]かななりました",
-        "静[しず]かでなりました"
+        "雨[あめ]でしょう",
+        "雨[あめ]だでしょう",
+        "雨[あめ]なでしょう",
+        "雨[あめ]でした"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Dasar kata sifat な 静[しず]か diikuti になりました untuk menyatakan perubahan menjadi tenang.",
-          "Correct. The な-adjective stem 静[しず]か takes になりました to express becoming quiet."
+          "Tepat. Nomina langsung diikuti でしょう untuk perkiraan cuaca.",
+          "Correct. Nouns attach directly to でしょう for weather forecasts."
         ],
         [
-          "くなりました hanya dipakai untuk kata sifat い, bukan kata sifat な seperti 静[しず]か.",
-          "くなりました is only for い-adjectives, not for な-adjectives like 静[しず]か."
+          "Jangan sisipkan だ sebelum でしょう.",
+          "Do not insert だ before でしょう."
         ],
         [
-          "Sebelum なりました, pakai partikel に, bukan な.",
-          "Before なりました, use the particle に, not な."
+          "Nomina tidak memakai な sebelum でしょう.",
+          "Nouns do not take な before でしょう."
         ],
         [
-          "で dipakai untuk menyambungkan deskripsi, bukan sebagai penghubung sebelum なりました.",
-          "で is used to link descriptions, not as the connector before なりました."
+          "でした adalah bentuk lampau, bukan perkiraan sore nanti.",
+          "でした is past tense, not a forecast for this afternoon."
         ]
       ]
     },
     {
       "id": "U18-MR-Q6",
-      "objectiveId": "G120",
-      "skill": "context",
+      "objectiveId": "G115",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan singkat tentang cuaca berikut. Apa perkiraan cuaca yang disampaikan B untuk besok?",
-        "Read the short weather dialogue below. What weather forecast does B give for tomorrow?"
+        "Susun empat potongan berikut untuk membandingkan luas kedua kamar.",
+        "Arrange the four pieces to compare the sizes of two rooms."
       ],
-      "stem": "A: 明日[あした]の天気[てんき]はどうですか。\nB: 朝[あさ]は晴[は]れるでしょう。でも、夜[よる]は風[かぜ]が強[つよ]くなるでしょう。",
+      "stem": "",
+      "starOrder": {
+        "before": "この部屋[へや]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "options": [
-        [
-          "Besok pagi berangin kencang dan malamnya cerah.",
-          "Tomorrow morning will be windy and the night will be clear."
-        ],
-        [
-          "Besok pagi kemungkinan cerah, tetapi malamnya angin akan menjadi kencang.",
-          "Tomorrow morning will likely be clear, but the wind will become strong at night."
-        ],
-        [
-          "Kemarin pagi cerah dan semalam angin sangat kencang.",
-          "Yesterday morning was clear and last night the wind was very strong."
-        ],
-        [
-          "Besok sepanjang hari akan turun hujan deras.",
-          "It will rain heavily all day tomorrow."
-        ]
+        "より",
+        "広[ひろ]いです",
+        "あの部屋[へや]",
+        "ずっと"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Waktunya tertukar: 晴[は]れるでしょう untuk pagi (朝[あさ]) dan 風[かぜ]が強[つよ]くなるでしょう untuk malam (夜[よる]).",
-          "The times are swapped: 晴[は]れるでしょう is for morning (朝[あさ]) and 風[かぜ]が強[つよ]くなるでしょう is for night (夜[よる])."
+          "Tepat. Urutannya この部屋[へや]はあの部屋[へや]よりずっと広[ひろ]いです。",
+          "Correct. The order is この部屋[へや]はあの部屋[へや]よりずっと広[ひろ]いです。"
         ],
         [
-          "Tepat. でしょう menyampaikan perkiraan bahwa pagi cerah (晴[は]れる) dan malamnya angin menjadi kencang (強[つよ]くなる).",
-          "Correct. でしょう gives the forecast that morning will be clear (晴[は]れる) and the wind will grow strong (強[つよ]くなる) at night."
+          "広[ひろ]いです menutup kalimat perbandingan di slot terakhir.",
+          "広[ひろ]いです closes the comparison in the last slot."
         ],
         [
-          "Percakapan ini membahas prakiraan untuk besok (明日[あした]), bukan laporan cuaca kemarin.",
-          "This conversation is a forecast for tomorrow (明日[あした]), not a report about yesterday."
+          "あの部屋[へや] adalah objek pembanding di slot pertama.",
+          "あの部屋[へや] is the comparison target in slot 1."
         ],
         [
-          "B tidak menyebut hujan (雨[あめ]) sama sekali dalam prakiraannya.",
-          "B does not mention rain (雨[あめ]) at all in the forecast."
+          "ずっと menguatkan selisih di slot ketiga.",
+          "ずっと intensifies the difference in slot 3."
         ]
       ]
     },
     {
       "id": "U18-MR-Q7",
       "objectiveId": "G118",
-      "skill": "correction",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Karena sudah musim semi, setiap hari menjadi hangat,” tetapi bentuk kata sifat sebelum なりました salah. Pilih perbaikannya.",
-        "The sentence below tries to say “Because it is spring, every day has become warm,” but the adjective form before なりました is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menyatakan bahwa hari semakin panjang di musim panas.",
+        "Arrange the four pieces to say days become longer in summer."
       ],
-      "stem": "春[はる]ですから、毎日[まいにち]暖[あたた]かいになりました。",
+      "stem": "",
+      "starOrder": {
+        "before": "夏[なつ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "春[はる]ですから、毎日[まいにち]暖[あたた]かいなりました。",
-        "春[はる]ですから、毎日[まいにち]暖[あたた]かになりました。",
-        "春[はる]ですから、毎日[まいにち]暖[あたた]かくなりました。",
-        "春[はる]ですから、毎日[まいにち]暖[あたた]かくになりました。"
+        "長[なが]く",
+        "昼[ひる]が",
+        "なります",
+        "とても"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "暖[あたた]かい masih mempertahankan akhiran い; kata sifat い harus berubah menjadi く sebelum なりました.",
-          "暖[あたた]かい still keeps the い ending; an い-adjective must change to く before なりました."
+          "Tepat. Urutannya 夏[なつ]は昼[ひる]がとても長[なが]くなります。",
+          "Correct. The order is 夏[なつ]は昼[ひる]がとても長[なが]くなります。"
         ],
         [
-          "暖[あたた]かい di sini dipakai sebagai kata sifat い, sehingga bentuk perubahannya 暖[あたた]かくなりました, bukan 暖[あたた]かになりました.",
-          "暖[あたた]かい is used as an い-adjective here, so its change form is 暖[あたた]かくなりました, not 暖[あたた]かになりました."
+          "昼[ひる]が adalah subjek di slot pertama.",
+          "昼[ひる]が is the subject in slot 1."
         ],
         [
-          "Tepat. Akhiran い pada 暖[あたた]かい diganti く lalu diikuti なりました: 暖[あたた]かくなりました.",
-          "Correct. The い ending of 暖[あたた]かい changes to く before なりました: 暖[あたた]かくなりました."
+          "なります menutup predikat perubahan di slot keempat.",
+          "なります closes the change predicate in slot 4."
         ],
         [
-          "Jangan menyisipkan に setelah 暖[あたた]かく.",
-          "Do not insert に after 暖[あたた]かく."
+          "とても menguatkan 長[なが]く di slot kedua.",
+          "とても intensifies 長[なが]く in slot 2."
         ]
       ]
     },
     {
       "id": "U18-MR-Q8",
-      "objectiveId": "G120",
-      "skill": "correction",
+      "objectiveId": "G116",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud menyampaikan perkiraan “Besok pagi mungkin akan dingin,” tetapi bentuk sebelum でしょう salah. Pilih perbaikannya.",
-        "The sentence below tries to give the forecast “Tomorrow morning will probably be cold,” but the form before でしょう is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menanyakan antara pagi dan malam, mana yang lebih dingin.",
+        "Arrange the four pieces to ask which is colder between morning and night."
       ],
-      "stem": "明日[あした]の朝[あさ]は寒[さむ]いですでしょう。",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]は",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "c",
+        "b"
+      ],
       "options": [
-        "明日[あした]の朝[あさ]は寒[さむ]いだでしょう。",
-        "明日[あした]の朝[あさ]は寒[さむ]くでしょう。",
-        "明日[あした]の朝[あさ]は寒[さむ]いなでしょう。",
-        "明日[あした]の朝[あさ]は寒[さむ]いでしょう。"
+        "夜[よる]と",
+        "寒[さむ]いです",
+        "どちらが",
+        "朝[あさ]と"
       ],
-      "answer": 3,
+      "answer": 2,
       "feedback": [
         [
-          "Kata sifat い tidak diikuti だ, terlebih lagi sebelum でしょう.",
-          "An い-adjective never takes だ, especially before でしょう."
+          "夜[よる]と adalah pilihan kedua di slot kedua.",
+          "夜[よる]と is the second choice in slot 2."
         ],
         [
-          "Sebelum でしょう, kata sifat い tetap dalam bentuk biasa 寒[さむ]い, bukan diubah ke 寒[さむ]く.",
-          "Before でしょう, an い-adjective stays in its plain form 寒[さむ]い, not 寒[さむ]く."
+          "寒[さむ]いです mendahului か di slot keempat.",
+          "寒[さむ]いです precedes か in slot 4."
         ],
         [
-          "寒[さむ]い adalah kata sifat い dan tidak mengambil な sebelum でしょう.",
-          "寒[さむ]い is an い-adjective and does not take な before でしょう."
+          "Tepat. Urutannya 今日[きょう]は朝[あさ]と夜[よる]とどちらが寒[さむ]いですか。",
+          "Correct. The order is 今日[きょう]は朝[あさ]と夜[よる]とどちらが寒[さむ]いですか。"
         ],
         [
-          "Tepat. でしょう langsung menempel pada bentuk biasa kata sifat い (寒[さむ]いでしょう) tanpa です.",
-          "Correct. でしょう attaches directly to the plain い-adjective (寒[さむ]いでしょう) without です."
+          "朝[あさ]と membuka pilihan pertama di slot pertama.",
+          "朝[あさ]と opens the first choice in slot 1."
         ]
       ]
     },
     {
       "id": "U18-MR-Q9",
-      "objectiveId": "G117",
-      "skill": "exam",
+      "objectiveId": "G115",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca harga tiga payung berikut, lalu pilih pernyataan yang benar.",
-        "Read the prices of the three umbrellas below, then choose the statement that is true."
+        "Pilih pengisi rumpang (1) untuk membandingkan musim dingin dengan Tokyo.",
+        "Choose the best option for blank (1) to compare winter with Tokyo."
       ],
-      "stem": "青[あお]い傘[かさ]は1000円[えん]です。赤[あか]い傘[かさ]は1500円[えん]です。白[しろ]い傘[かさ]は800円[えん]です。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "青[あお]い傘[かさ]は白[しろ]い傘[かさ]より安[やす]いです。",
-        "三[みっ]つの中[なか]で、白[しろ]い傘[かさ]が一番[いちばん]安[やす]いです。",
-        "三[みっ]つの中[なか]で、青[あお]い傘[かさ]が一番[いちばん]高[たか]いです。",
-        "赤[あか]い傘[かさ]は青[あお]い傘[かさ]より安[やす]いです。"
+        "より",
+        "ほど",
+        "まで",
+        "から"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Payung biru 1000 yen, lebih mahal daripada payung putih 800 yen, bukan lebih murah (安[やす]い).",
-          "The blue umbrella is 1000 yen, which is more expensive than the 800-yen white umbrella, not cheaper (安[やす]い)."
+          "Tepat. 東京[とうきょう]より寒[さむ]いです berarti lebih dingin daripada Tokyo.",
+          "Correct. 東京[とうきょう]より寒[さむ]いです means colder than Tokyo."
         ],
         [
-          "Tepat. Dengan harga 800 yen, 白[しろ]い傘[かさ] adalah yang paling murah (一番[いちばん]安[やす]いです) di antara ketiganya.",
-          "Correct. At 800 yen, 白[しろ]い傘[かさ] is the cheapest (一番[いちばん]安[やす]いです) among the three."
+          "ほど tidak cocok dengan predikat afirmatif 寒[さむ]いです.",
+          "ほど does not pair with affirmative 寒[さむ]いです."
         ],
         [
-          "Yang paling mahal adalah payung merah (1500 yen), bukan payung biru (1000 yen).",
-          "The most expensive one is the red umbrella (1500 yen), not the blue one (1000 yen)."
+          "まで menandai batas, bukan perbandingan.",
+          "まで marks a limit, not comparison."
         ],
         [
-          "Payung merah 1500 yen lebih mahal daripada payung biru 1000 yen, bukan lebih murah.",
-          "The 1500-yen red umbrella is more expensive than the 1000-yen blue one, not cheaper."
+          "から menandai titik asal, bukan perbandingan.",
+          "から marks an origin, not comparison."
         ]
       ]
     },
     {
       "id": "U18-MR-Q10",
-      "objectiveId": "G116",
+      "objectiveId": "G118",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca percakapan singkat berikut. Pernyataan mana yang sesuai dengan penjelasan B?",
-        "Read the short conversation below. Which statement matches B’s explanation?"
+        "Pilih pengisi rumpang (2) untuk menyatakan perubahan suhu yang menjadi sejuk.",
+        "Choose the best option for blank (2) to state the temperature turning cool."
       ],
-      "stem": "A: 電車[でんしゃ]とバスと、どちらが早[はや]いですか。\nB: 電車[でんしゃ]はバスより早[はや]いですよ。でも、バスは電車[でんしゃ]より安[やす]いです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Kereta lebih cepat daripada bus, sedangkan bus lebih murah daripada kereta.",
-          "The train is faster than the bus, while the bus is cheaper than the train."
-        ],
-        [
-          "Bus lebih cepat sekaligus lebih murah daripada kereta.",
-          "The bus is both faster and cheaper than the train."
-        ],
-        [
-          "Kereta lebih murah, tetapi lebih lambat daripada bus.",
-          "The train is cheaper, but slower than the bus."
-        ],
-        [
-          "Harga dan kecepatan kereta sama persis dengan bus.",
-          "The price and speed of the train are exactly the same as the bus."
-        ]
+        "涼[すず]しくなります",
+        "涼[すず]しいになります",
+        "涼[すず]しになります",
+        "涼[すず]しいです"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. 電車[でんしゃ]はバスより早[はや]い berarti kereta lebih cepat, dan バスは電車[でんしゃ]より安[やす]い berarti bus lebih murah.",
-          "Correct. 電車[でんしゃ]はバスより早[はや]い means the train is faster, and バスは電車[でんしゃ]より安[やす]い means the bus is cheaper."
+          "Tepat. Kata sifat い 涼[すず]しい berubah menjadi 涼[すず]しくなります.",
+          "Correct. The い-adjective 涼[すず]しい changes to 涼[すず]しくなります."
         ],
         [
-          "Menurut B, yang lebih cepat adalah kereta (電車[でんしゃ]), bukan bus.",
-          "According to B, the faster one is the train (電車[でんしゃ]), not the bus."
+          "Kata sifat い memakai く, bukan い + に.",
+          "い-adjectives use く, not い + に."
         ],
         [
-          "Perbandingannya terbalik: kereta lebih cepat, sedangkan bus yang lebih murah.",
-          "The comparison is reversed: the train is faster, while the bus is cheaper."
+          "Bentuk perubahan kata sifat い adalah 涼[すず]しくなります.",
+          "The change form of an い-adjective is 涼[すず]しくなります."
         ],
         [
-          "B memakai より untuk menunjukkan perbedaan kecepatan dan harga di antara keduanya.",
-          "B uses より to show clear differences in both speed and price between the two."
+          "Konteks 十月[じゅうがつ]になると menuntut kata perubahan なります.",
+          "十月[じゅうがつ]になると calls for the change verb なります."
         ]
       ]
+    },
+    {
+      "id": "U18-MR-Q11",
+      "objectiveId": "G117",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyatakan musim yang paling disukai.",
+        "Choose the best option for blank (3) to state the favorite season."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "どちら",
+        "より",
+        "一番[いちばん]",
+        "あまり"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "どちら dipakai untuk pertanyaan dua pilihan.",
+          "どちら is a question word for two choices."
+        ],
+        [
+          "より memerlukan satu pembanding spesifik.",
+          "より needs a single benchmark item."
+        ],
+        [
+          "Tepat. 一年[いちねん]の中[なか]で春[はる]が一番[いちばん]好[す]きです.",
+          "Correct. 一年[いちねん]の中[なか]で春[はる]が一番[いちばん]好[す]きです."
+        ],
+        [
+          "あまり tidak cocok dengan predikat afirmatif 好[す]きです.",
+          "あまり does not fit affirmative 好[す]きです."
+        ]
+      ]
+    },
+    {
+      "id": "U18-MR-Q12",
+      "objectiveId": "G120",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk perkiraan bahwa sakura tahun ini juga indah.",
+        "Choose the best option for blank (4) to predict this year’s cherry blossoms will be pretty."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "でしょう",
+        "だでしょう",
+        "なでしょう",
+        "でした"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. Kata sifat な きれい langsung diikuti でしょう untuk perkiraan.",
+          "Correct. The な-adjective きれい attaches directly to でしょう for a prediction."
+        ],
+        [
+          "Jangan sisipkan だ sebelum でしょう.",
+          "Do not insert だ before でしょう."
+        ],
+        [
+          "Jangan sisipkan な sebelum でしょう.",
+          "Do not insert な before でしょう."
+        ],
+        [
+          "Konteks きっと (pasti/kemungkinan besar) memprediksi masa depan, bukan lampau.",
+          "きっと predicts the future rather than the past."
+        ]
+      ]
+    },
+    {
+      "id": "U18-MR-Q13",
+      "objectiveId": "G118",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu sudah menjadi pandai memasak atau masakanmu menjadi lebih enak.",
+        "Complete this sentence to say the food became delicious."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah おいしい menjadi おいしくなりました untuk menyatakan perubahan.",
+        "Change おいしい to おいしくなりました to state the change."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "少[すこ]し塩[しお]を入[い]れたら、スープが",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menjadi enak (おいしい · lampau) · sopan",
+            "became delicious (おいしい · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "おいしくなりました"
+          ]
+        ],
+        "sample": "少[すこ]し塩[しお]を入[い]れたら、スープがおいしくなりました。",
+        "traps": [
+          {
+            "patterns": [
+              "おいしいになりました"
+            ],
+            "feedback": [
+              "Kata sifat い berubah menjadi 〜くなります, bukan 〜いになります: おいしくなりました.",
+              "い-adjectives take 〜くなります, not 〜いになります: おいしくなりました."
+            ]
+          },
+          {
+            "patterns": [
+              "おいしくなります"
+            ],
+            "feedback": [
+              "Setelah garam dimasukkan tadi, perubahan sudah terjadi: おいしくなりました.",
+              "After adding salt, the change has occurred: おいしくなりました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U18-MR-Q14",
+      "objectiveId": "G119",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa bahasa Jepangmu menjadi lebih mahir.",
+        "Complete this sentence to say your Japanese became more skilled."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な 上手[じょうず] memakai に + なりました: 上手[じょうず]になりました.",
+        "The な-adjective 上手[じょうず] takes に + なりました: 上手[じょうず]になりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎日[まいにち]練習[れんしゅう]して、日本語[にほんご]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menjadi pandai (上手[じょうず] · lampau) · sopan",
+            "became skilled (上手[じょうず] · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "上手[じょうず]になりました"
+          ],
+          [
+            "じょうずになりました"
+          ]
+        ],
+        "sample": "毎日[まいにち]練習[れんしゅう]して、日本語[にほんご]が上手[じょうず]になりました。",
+        "traps": [
+          {
+            "patterns": [
+              "上手[じょうず]くなりました",
+              "じょうずくなりました"
+            ],
+            "feedback": [
+              "上手[じょうず] adalah kata sifat な, jadi pakai に bukan く: 上手[じょうず]になりました.",
+              "上手[じょうず] is a な-adjective, so use に not く: 上手[じょうず]になりました."
+            ]
+          },
+          {
+            "patterns": [
+              "上手[じょうず]ななりました",
+              "じょうずななりました"
+            ],
+            "feedback": [
+              "Sebelum なりました, pakai に bukan な: 上手[じょうず]になりました.",
+              "Before なりました, use に not な: 上手[じょうず]になりました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U18-MR-Q15",
+      "objectiveId": "G120",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah besok angin akan kencang. Jawab dengan perkiraan bahwa mungkin akan turun hujan.",
+        "Your friend asks about tomorrow’s weather. Reply predicting that it will probably rain."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk biasa 降[ふ]る + でしょう (atau 雨[あめ]でしょう): 雨[あめ]が降[ふ]るでしょう.",
+        "Use plain 降[ふ]る + でしょう (or 雨[あめ]でしょう): 雨[あめ]が降[ふ]るでしょう."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]の天気[てんき]はどうですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "たぶん",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kemungkinan hujan (雨[あめ] · でしょう)",
+            "probably rain (雨[あめ] · でしょう)"
+          ]
+        ],
+        "accepted": [
+          [
+            "雨[あめ]でしょう"
+          ],
+          [
+            "あめでしょう"
+          ],
+          [
+            "雨[あめ]が降[ふ]るでしょう"
+          ],
+          [
+            "あめがふるでしょう"
+          ]
+        ],
+        "sample": "たぶん雨[あめ]でしょう。",
+        "traps": [
+          {
+            "patterns": [
+              "雨[あめ]だでしょう",
+              "あめだでしょう"
+            ],
+            "feedback": [
+              "Nomina langsung diikuti でしょう tanpa だ: 雨[あめ]でしょう.",
+              "Nouns attach directly to でしょう without だ: 雨[あめ]でしょう."
+            ]
+          },
+          {
+            "patterns": [
+              "雨[あめ]でした",
+              "あめでした"
+            ],
+            "feedback": [
+              "Pertanyaan menanyakan besok (明日[あした]), jadi pakai perkiraan 雨[あめ]でしょう.",
+              "The question asks about tomorrow (明日[あした]), so use the prediction 雨[あめ]でしょう."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

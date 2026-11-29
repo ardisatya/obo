@@ -135,38 +135,126 @@ export default {
       ]
     },
     {
-      "prompt": "Sora menunjuk satu tas pada katalog dan ingin menyatakan bahwa ia ingin punya tas itu. Perbaiki partikel di kalimat berikut dengan mempertahankan barang dan maksud Sora.",
-      "stem": "このかばんをほしいです。",
-      "options": [
-        "このかばんをほしいです。",
-        "このかばんにほしいです。",
-        "このかばんを買[か]いたいです。",
-        "このかばんがほしいです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu menginginkan kamus baru.",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        2,
+        3
       ],
-      "answer": 3,
-      "feedback": [
-        "Kalimat ini masih memakai を. Dalam pola dasar yang sedang dilatih, letakkan が setelah このかばん.",
-        "に tidak menandai barang yang diinginkan pada pola dasar ini. Gunakan が setelah nama tas yang dimaksud.",
-        "Kalimat ini wajar untuk menyatakan keinginan membeli tas. Tugas meminta pernyataan ingin punya tas itu.",
-        "Tepat. が muncul setelah seluruh このかばん dan ほしいです menyatakan keinginan punya tas itu."
-      ]
-    },
-    {
-      "prompt": "Mio (A) ingin memberi satu hadiah kepada Yui (B) dan bertanya langsung kepadanya. Baca jawaban Yui. Barang apa yang Yui inginkan sebagai hadiah?",
-      "stem": "A: 何[なに]がほしいですか。\nB: 辞書[じしょ]がほしいです。",
       "options": [
-        "Kamus.",
-        "Kamera.",
-        "Buku tulis.",
-        "Jam tangan."
+        "辞書[じしょ]が",
+        "新[あたら]しい",
+        "ほしい",
+        "です"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. 辞書[じしょ]が menyebut kamus sebagai barang yang Yui inginkan.",
-        "Kamera disebut カメラ. Yui mengisi slot barang dengan 辞書[じしょ].",
-        "Buku tulis bisa disebut ノート. Yui menyebut 辞書[じしょ], yaitu kamus.",
-        "Jam tangan adalah barang yang berbeda. 辞書[じしょ] menyebut kamus sebagai pilihan Yui."
+        "Tepat. Urutannya 私[わたし]は新[あたら]しい辞書[じしょ]がほしいです。",
+        "新[あたら]しい menerangkan 辞書[じしょ] di slot pertama.",
+        "ほしい menyatakan keinginan terhadap benda di slot ketiga.",
+        "です menutup kalimat sopan di slot terakhir."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu ingin memiliki komputer baru.",
+      "stem": "",
+      "explanation": "Benda yang diinginkan ditandai partikel が sebelum ほしいです: パソコンがほしいです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "古[ふる]いのが壊[こわ]れましたから、新[あたら]しい",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ingin punya komputer (パソコン) · sopan"
+        ],
+        "accepted": [
+          [
+            "パソコンがほしいです"
+          ],
+          [
+            "パソコンが欲[ほ]しいです"
+          ]
+        ],
+        "sample": "古[ふる]いのが壊[こわ]れましたから、新[あたら]しいパソコンがほしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "パソコンをほしいです"
+            ],
+            "feedback": "Objek dari ほしい memakai partikel が, bukan を: パソコンがほしいです."
+          },
+          {
+            "patterns": [
+              "パソコンがたいです"
+            ],
+            "feedback": "たい dipakai untuk verba; untuk menginginkan nomina, pakai パソコンがほしいです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya hadiah apa yang kamu inginkan untuk ulang tahunmu. Jawab bahwa kamu ingin jam tangan.",
+      "stem": "",
+      "explanation": "Gunakan pola N + がほしいです: 時計[とけい]がほしいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "誕生日[たんじょうび]に何[なに]がほしいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ingin jam (時計[とけい]) · sopan"
+        ],
+        "accepted": [
+          [
+            "時計[とけい]がほしいです"
+          ],
+          [
+            "とけいがほしいです"
+          ]
+        ],
+        "sample": "時計[とけい]がほしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "時計[とけい]をほしいです",
+              "とけいをほしいです"
+            ],
+            "feedback": "Gunakan partikel が sebelum ほしいです: 時計[とけい]がほしいです."
+          },
+          {
+            "patterns": [
+              "時計[とけい]が買[か]いたいです",
+              "とけいがかいたいです"
+            ],
+            "feedback": "Di sini kamu cukup menyebut benda yang diinginkan dengan ほしい: 時計[とけい]がほしいです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan keinginan punya barang dan menanyakan barang yang diinginkan lawan bicara dengan pola ほしいです.",
@@ -426,11 +514,15 @@ export default {
           },
           {
             "questionId": "G105-Q6",
-            "heading": "Perbaiki partikel setelah barang"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G105-Q7",
-            "heading": "Pilih hadiah dari jawaban teman"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G105-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

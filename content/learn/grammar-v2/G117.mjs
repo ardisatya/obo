@@ -135,38 +135,126 @@ export default {
       ]
     },
     {
-      "prompt": "Nao membandingkan tiga ruang belajar yang sudah disebut kepada Sora. Ruang di lantai satu paling tenang. Perbaiki letak kata yang menyatakan “paling” sambil mempertahankan ruangan dan aspek ketenangan.",
-      "stem": "一階[いっかい]の部屋[へや]が静[しず]か一番[いちばん]です。",
-      "options": [
-        "一階[いっかい]の部屋[へや]が静[しず]か一番[いちばん]です。",
-        "二階[にかい]の部屋[へや]が一番[いちばん]静[しず]かです。",
-        "一階[いっかい]の部屋[へや]が一番[いちばん]広[ひろ]いです。",
-        "一階[いっかい]の部屋[へや]が一番[いちばん]静[しず]かです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa musim gugur paling disukai dalam setahun.",
+      "stem": "",
+      "starOrder": {
+        "before": "一年[いちねん]で",
+        "after": "です。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "一番[いちばん]",
+        "秋[あき]が",
+        "好[す]き",
+        "私[わたし]は"
+      ],
+      "answer": 1,
       "feedback": [
-        "一番[いちばん] masih muncul setelah 静[しず]か. Letakkan penanda “paling” sebelum predikat sifat.",
-        "Susunan 一番[いちばん]静[しず]かです sudah tepat. Data menyebut ruang di lantai satu yang paling tenang.",
-        "Ruangnya sudah sesuai, tetapi 広[ひろ]いです menilai luas. Pertahankan 静[しず]かです untuk ketenangan.",
-        "Tepat. が mengikuti nama ruang di lantai satu dan 一番[いちばん] muncul sebelum 静[しず]かです."
+        "一番[いちばん] menandai superlatif di slot ketiga.",
+        "Tepat. Urutannya 一年[いちねん]で私[わたし]は秋[あき]が一番[いちばん]好[す]きです。",
+        "好[す]き mendahului です di slot terakhir.",
+        "私[わたし]は menyebut topik pembicara di slot pertama."
       ]
     },
     {
-      "prompt": "Dari tempat dan jam yang sama, Mei mencatat suhu siang tiga hari dalam derajat Celsius. Baca catatannya dan pilih jawaban lengkap dengan 一番[いちばん] untuk menjawab pertanyaan di akhir.",
-      "stem": "月曜日[げつようび]は28度[ど]です。火曜日[かようび]は33度[ど]です。水曜日[すいようび]は30度[ど]です。どの日[ひ]が一番[いちばん]暑[あつ]いですか。",
-      "options": [
-        "火曜日[かようび]が一番[いちばん]暑[あつ]いです。",
-        "月曜日[げつようび]が一番[いちばん]暑[あつ]いです。",
-        "水曜日[すいようび]が一番[いちばん]暑[あつ]いです。",
-        "三日[みっか]とも同[おな]じです。"
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. Selasa tercatat 33 °C, di atas Senin 28 °C dan Rabu 30 °C.",
-        "Senin tercatat 28 °C, angka terendah di antara ketiga bacaan itu.",
-        "Rabu tercatat 30 °C. Selasa memiliki suhu yang lebih tinggi, yaitu 33 °C.",
-        "Ketiga bacaan berbeda, yaitu 28 °C, 33 °C, dan 30 °C. Kesimpulan yang diminta adalah hari dengan angka tertinggi."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa di antara buah-buahan, apel paling lezat.",
+      "stem": "",
+      "explanation": "Tandai item teratas dengan が lalu tambahkan 一番[いちばん]: りんごが一番[いちばん]おいしいです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "果物[くだもの]の中[なか]で、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "apel (りんご) paling enak (おいしい) · sopan"
+        ],
+        "accepted": [
+          [
+            "りんごが一番[いちばん]おいしいです"
+          ],
+          [
+            "りんごがいちばんおいしいです"
+          ]
+        ],
+        "sample": "果物[くだもの]の中[なか]で、りんごが一番[いちばん]おいしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "りんごよりおいしいです"
+            ],
+            "feedback": "より hanya membandingkan dua hal. Untuk “paling”, pakai 一番[いちばん]: りんごが一番[いちばん]おいしいです."
+          },
+          {
+            "patterns": [
+              "りんごは一番[いちばん]のようです"
+            ],
+            "feedback": "Gunakan pola Nが一番[いちばん] + kata sifat: りんごが一番[いちばん]おいしいです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya pelajaran mana yang paling sulit bagimu. Jawab bahwa kanji yang paling sulit.",
+      "stem": "",
+      "explanation": "Gunakan pola N + が一番[いちばん] + kata sifat: 漢字[かんじ]が一番[いちばん]難[むずか]しいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日本語[にほんご]の勉強[べんきょう]で何[なに]が一番[いちばん]難[むずか]しいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "私[わたし]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "kanji (漢字[かんじ]) paling sulit (難[むずか]しい) · sopan"
+        ],
+        "accepted": [
+          [
+            "漢字[かんじ]が一番[いちばん]難[むずか]しいです"
+          ],
+          [
+            "かんじがいちばんむずかしいです"
+          ]
+        ],
+        "sample": "私[わたし]は漢字[かんじ]が一番[いちばん]難[むずか]しいです。",
+        "traps": [
+          {
+            "patterns": [
+              "漢字[かんじ]を一番[いちばん]難[むずか]しいです",
+              "かんじをいちばんむずかしいです"
+            ],
+            "feedback": "Subjek dari kata sifat memakai が, bukan を: 漢字[かんじ]が一番[いちばん]難[むずか]しいです."
+          },
+          {
+            "patterns": [
+              "漢字[かんじ]のほうが難[むずか]しいです",
+              "かんじのほうがむずかしいです"
+            ],
+            "feedback": "のほうが untuk dua pilihan; untuk menjawab 何[なに]が一番[いちばん], pakai 漢字[かんじ]が一番[いちばん]難[むずか]しいです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menentukan kelompok, memilih satu aspek, dan menyatakan anggota dengan tingkat tertinggi menurut aspek tersebut.",
@@ -421,11 +509,15 @@ export default {
           },
           {
             "questionId": "G117-Q6",
-            "heading": "Letakkan 一番[いちばん] sebelum sifat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G117-Q7",
-            "heading": "Baca hasil dari catatan suhu"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G117-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

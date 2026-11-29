@@ -186,38 +186,124 @@ export default {
       ]
     },
     {
-      "prompt": "A ingin tahu apakah sekarang ada orang di titik kumpul. B bisa melihat lokasi itu. A mengucapkan kalimat berikut. Pilih penyesuaian yang mempertahankan lokasi dan tetap menanyakan keberadaan, dengan います sebagai predikat.",
-      "stem": "集合場所[しゅうごうばしょ]に誰[だれ]がいますか。",
-      "options": [
-        "集合場所[しゅうごうばしょ]に誰[だれ]がいますか。",
-        "集合場所[しゅうごうばしょ]に誰[だれ]かいましたか。",
-        "集合場所[しゅうごうばしょ]に誰[だれ]か来[き]ましたか。",
-        "集合場所[しゅうごうばしょ]に誰[だれ]かいますか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan apakah ada sesuatu yang dingin untuk diminum.",
+      "stem": "",
+      "starOrder": {
+        "before": "冷蔵庫[れいぞうこ]に",
+        "after": "か。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3
       ],
-      "answer": 3,
+      "options": [
+        "冷[つめ]たい",
+        "飲[の]み物[もの]が",
+        "何[なに]か",
+        "あります"
+      ],
+      "answer": 0,
       "feedback": [
-        "Kalimat ini wajar untuk menanyakan siapa yang ada di titik kumpul. A hanya perlu memastikan apakah tempat itu sudah ada orangnya.",
-        "誰[だれ]か sudah menyebut seseorang. Bentuk いましたか menggeser pertanyaan ke keberadaan pada waktu lampau.",
-        "Pertanyaan ini mengecek apakah ada yang datang. Orang yang sudah datang belum tentu masih berada di titik kumpul.",
-        "Lokasinya tetap titik kumpul. 誰[だれ]かいますか mengecek apakah saat ini ada orang di sana tanpa meminta identitasnya."
+        "Tepat. Urutannya 冷蔵庫[れいぞうこ]に何[なに]か冷[つめ]たい飲[の]み物[もの]がありますか。",
+        "飲[の]み物[もの]が adalah nomina subjek di slot ketiga.",
+        "何[なに]か membuka frasa “sesuatu” di slot pertama.",
+        "あります mendahului か di slot terakhir."
       ]
     },
     {
-      "prompt": "Setelah sesi pagi, A ingin mengecek apakah B sempat pergi ke suatu tempat saat jeda tadi. A belum tahu apakah B pergi dan belum meminta nama tempatnya. Lengkapi giliran A.",
-      "stem": "A: ＿＿\nB: はい、駅[えき]に行[い]きました。",
-      "options": [
-        "どこに行[い]きましたか。",
-        "どこかに行[い]きましたか。",
-        "どこかに行[い]きますか。",
-        "何[なに]か食[た]べましたか。"
-      ],
-      "answer": 1,
-      "feedback": [
-        "Pertanyaan ini meminta B menyebut tujuan. A ingin mengecek dulu apakah B sempat pergi.",
-        "どこかに membiarkan tujuan terbuka dan 行[い]きましたか menanyakan perjalanan saat jeda tadi. B boleh menambahkan bahwa tujuannya stasiun.",
-        "Tempatnya belum disebut, tetapi 行[い]きますか menanyakan rencana pergi dalam konteks ini. A membicarakan jeda yang sudah lewat.",
-        "Pertanyaan ini mengecek apakah B makan sesuatu. Percakapan yang diminta membahas apakah B sempat pergi."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pertanyaan berikut untuk menanyakan apakah temanmu akan pergi ke suatu tempat saat libur.",
+      "stem": "",
+      "explanation": "Tambahkan か pada kata tanya tempat どこ untuk arti “suatu tempat”: どこか.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今度[こんど]の日曜日[にちようび]、",
+            "after": "へ行[い]きますか。"
+          }
+        ],
+        "cues": [
+          "suatu tempat (どこ + か)"
+        ],
+        "accepted": [
+          [
+            "どこか"
+          ]
+        ],
+        "sample": "今度[こんど]の日曜日[にちようび]、どこかへ行[い]きますか。",
+        "traps": [
+          {
+            "patterns": [
+              "どこも"
+            ],
+            "feedback": "どこも dipakai dengan negatif (“tidak ke mana-mana”). Untuk “ke suatu tempat”, pakai どこか."
+          },
+          {
+            "patterns": [
+              "だれか",
+              "誰[だれ]か"
+            ],
+            "feedback": "誰[だれ]か berarti “seseorang”, bukan “suatu tempat”. Pakai どこか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Kamu melihat kamar yang gelap dan ingin mengecek apakah ada seseorang di dalam. Ajukan pertanyaan sopan.",
+      "stem": "",
+      "explanation": "Gunakan 誰[だれ]か (“seseorang”) bersama いますか: 誰[だれ]かいますか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あ、会議室[かいぎしつ]の電気[でんき]がついていますよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "本当[ほんとう]ですね。中[なか]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "apakah ada seseorang (誰[だれ]か · いる) · sopan"
+        ],
+        "accepted": [
+          [
+            "誰[だれ]かいますか"
+          ],
+          [
+            "だれかいますか"
+          ]
+        ],
+        "sample": "本当[ほんとう]ですね。中[なか]に誰[だれ]かいますか。",
+        "traps": [
+          {
+            "patterns": [
+              "誰[だれ]もいますか",
+              "だれもいますか"
+            ],
+            "feedback": "誰[だれ]も hanya berpasangan dengan bentuk negatif. Untuk menanyakan “apakah ada seseorang”, pakai 誰[だれ]かいますか."
+          },
+          {
+            "patterns": [
+              "誰[だれ]かありますか",
+              "だれかありますか"
+            ],
+            "feedback": "Untuk orang, gunakan います bukan あります: 誰[だれ]かいますか."
+          }
+        ]
+      }
     }
   ],
   "demonstrativePages": {
@@ -437,11 +523,15 @@ export default {
           },
           {
             "questionId": "G130-Q6",
-            "heading": "Tanyakan apakah ada orang di titik kumpul."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G130-Q7",
-            "heading": "Apakah B pergi ke suatu tempat?"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G130-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

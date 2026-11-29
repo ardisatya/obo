@@ -289,11 +289,15 @@ export default {
           },
           {
             "questionId": "G126-Q6",
-            "heading": "Catatan di ruang tunggu"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G126-Q7",
-            "heading": "Persiapan untuk besok"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G126-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -479,38 +483,128 @@ export default {
       ]
     },
     {
-      "prompt": "Di ruang tunggu, pasien harus menunggu di lobi. Pilih perbaikan yang mempertahankan arti keharusan itu.",
-      "stem": "ロビーで待[ま]つないといけません。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu harus minum obat ini tiga kali sehari.",
+      "stem": "",
+      "starOrder": {
+        "before": "この薬[くすり]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        1,
+        0,
+        3
+      ],
       "options": [
-        "ロビーで待[ま]たないといけません。",
-        "ロビーで待[ま]ちないといけません。",
-        "ロビーで待[ま]ちません。",
-        "ロビーで待[ま]つといけません。"
+        "飲[の]まないと",
+        "三回[さんかい]",
+        "一日[いちにち]に",
+        "いけません"
       ],
       "answer": 0,
       "feedback": [
-        "待[ま]たない adalah bentuk ない dari 待[ま]つ. Tambahkan といけません setelah bentuk itu untuk menyatakan keharusan menunggu.",
-        "待[ま]ち muncul pada bentuk 待[ま]ちます. Bentuk ない yang diperlukan ialah 待[ま]たない.",
-        "待[ま]ちません dapat menyatakan keputusan untuk tidak menunggu. Di sini pasien harus menunggu di lobi.",
-        "待[ま]つといけません bisa menyampaikan bahwa menunggu akan menimbulkan keadaan yang tidak diinginkan. Untuk menyatakan keharusan menunggu, pakai 待[ま]たない sebelum といけません."
+        "Tepat. Urutannya この薬[くすり]は一日[いちにち]に三回[さんかい]飲[の]まないといけません。",
+        "三回[さんかい] menyebut frekuensi di slot kedua.",
+        "一日[いちにち]に membuka rentang waktu per hari di slot pertama.",
+        "いけません menutup pola keharusan di slot terakhir."
       ]
     },
     {
-      "prompt": "Besok kamu harus membawa lembar formulir kembali ke klinik. 持[も]ってくる berarti “membawa ke sini” atau “membawa ke tempat yang dibicarakan”. Lengkapi pesanmu.",
-      "stem": "明日[あした]、この用紙[ようし]を＿＿＿。",
-      "options": [
-        "持[も]ってきます",
-        "持[も]ってくるないといけません",
-        "持[も]ってこないといけません",
-        "持[も]ってきたいです"
-      ],
-      "answer": 2,
-      "feedback": [
-        "持[も]ってきます dapat menyampaikan rencana membawa formulir. Situasinya meminta kamu menyatakan bahwa membawa formulir adalah keharusan.",
-        "Bagian くる perlu diubah ke bentuk ない. Bentuk yang benar ialah 持[も]ってこない sebelum といけません.",
-        "持[も]ってこない diikuti といけません, sehingga pesannya berarti kamu harus membawa formulir itu besok.",
-        "持[も]ってきたいです menyatakan keinginan untuk membawa formulir. Yang perlu disampaikan di sini adalah kewajiban membawanya."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa karena demam, kamu harus beristirahat di rumah.",
+      "stem": "",
+      "explanation": "Ubah 休[やす]む ke bentuk ない (休[やす]まない) lalu tambahkan といけません: 休[やす]まないといけません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "熱[ねつ]がありますから、家[いえ]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "harus beristirahat (休[やす]む) · sopan"
+        ],
+        "accepted": [
+          [
+            "休[やす]まないといけません"
+          ],
+          [
+            "やすまないといけません"
+          ]
+        ],
+        "sample": "熱[ねつ]がありますから、家[いえ]で休[やす]まないといけません。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]むといけません",
+              "やすむといけません"
+            ],
+            "feedback": "Pola keharusan memakai bentuk ない + といけません: 休[やす]まないといけません."
+          },
+          {
+            "patterns": [
+              "休[やす]まなくてもいいです",
+              "やすまなくてもいいです"
+            ],
+            "feedback": "なくてもいいです berarti “tidak perlu”, kebalikan dari “harus”. Pakai 休[やす]まないといけません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu bisa ikut makan malam hari ini. Jawab bahwa kamu harus belajar untuk ujian besok.",
+      "stem": "",
+      "explanation": "Ubah 勉強[べんきょう]する ke bentuk ない (勉強[べんきょう]しない) + といけません: 勉強[べんきょう]しないといけません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今夜[こんや]、一緒[いっしょ]に晩[ばん]ご飯[はん]を食[た]べませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、明日[あした]テストですから、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "harus belajar (勉強[べんきょう]する) · sopan"
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]しないといけません"
+          ],
+          [
+            "べんきょうしないといけません"
+          ]
+        ],
+        "sample": "すみません、明日[あした]テストですから、勉強[べんきょう]しないといけません。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]するといけません",
+              "べんきょうするといけません"
+            ],
+            "feedback": "Gunakan bentuk ない sebelum といけません: 勉強[べんきょう]しないといけません."
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]してはいけません",
+              "べんきょうしてはいけません"
+            ],
+            "feedback": "てはいけません berarti larangan (“tidak boleh”). Untuk keharusan, pakai 勉強[べんきょう]しないといけません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

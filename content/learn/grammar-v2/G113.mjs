@@ -139,38 +139,128 @@ export default {
       ]
     },
     {
-      "prompt": "Nao mendengar Ken berbicara dalam bahasa Inggris dengan lancar. Ia ingin menilai kemampuan bahasa Inggris Ken dengan pola N bidang + が + 上手[じょうず]です. Perbaiki kalimat berikut sambil mempertahankan orang dan bidangnya.",
-      "stem": "ケンさんは英語[えいご]を上手[じょうず]です。",
-      "options": [
-        "ケンさんは英語[えいご]を話[はな]します。",
-        "ケンさんは英語[えいご]が上手[じょうず]なです。",
-        "ケンさんは日本語[にほんご]が上手[じょうず]です。",
-        "ケンさんは英語[えいご]が上手[じょうず]です。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk memuji bahwa Yui sangat pandai memasak.",
+      "stem": "",
+      "starOrder": {
+        "before": "ユイさんは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        0,
+        2,
+        1
       ],
-      "answer": 3,
+      "options": [
+        "とても",
+        "です",
+        "上手[じょうず]",
+        "料理[りょうり]が"
+      ],
+      "answer": 2,
       "feedback": [
-        "を cocok dengan verba 話[はな]します di kalimat ini. Kalimatnya menyatakan bahwa Ken berbicara bahasa Inggris. Tugas meminta penilaian kemahiran.",
-        "Bidang dan が sudah tepat. Untuk predikat sopan, sambungkan 上手[じょうず] langsung dengan です.",
-        "Susunannya tepat. 日本語[にほんご] menyebut bahasa Jepang, sedangkan bidang yang diamati adalah bahasa Inggris.",
-        "Tepat. Ken tetap menjadi topik. 英語[えいご]が menyebut bidangnya dan 上手[じょうず]です menyatakan penilaian sopan."
+        "とても menguatkan tingkat kemahiran di slot kedua.",
+        "です menutup kalimat sopan di slot terakhir.",
+        "Tepat. Urutannya ユイさんは料理[りょうり]がとても上手[じょうず]です。",
+        "料理[りょうり]が menandai bidang kemahiran di slot pertama."
       ]
     },
     {
-      "prompt": "Panitia kegiatan sekolah membaca profil Aki. Mereka ingin tahu bidang yang dikuasai Aki dari dua informasi berikut. Pilih informasi yang dinyatakan sebagai kemampuan.",
-      "stem": "アキさんは英語[えいご]が好[す]きです。サッカーが上手[じょうず]です。",
-      "options": [
-        "Aki pandai bermain sepak bola.",
-        "Aki pandai berbahasa Inggris.",
-        "Aki suka bermain sepak bola.",
-        "Aki pandai berbahasa Jepang."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. Kalimat kedua menilai kemampuan Aki dengan サッカーが上手[じょうず]です。",
-        "英語[えいご] muncul bersama 好[す]きです. Kalimat pertama menyebut kesukaan Aki.",
-        "Kalimat kedua menyebut kemahiran Aki dalam sepak bola. Profil belum memberi informasi apakah Aki menyukainya.",
-        "Profil menyebut bahasa Inggris dan sepak bola. Penilaian kemampuan diberikan pada sepak bola."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kakak perempuanmu pandai bermain piano.",
+      "stem": "",
+      "explanation": "Bidang kemahiran ditandai partikel が sebelum 上手[じょうず]です: ピアノが上手[じょうず]です.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "姉[あね]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pandai piano (ピアノ · 上手[じょうず]) · sopan"
+        ],
+        "accepted": [
+          [
+            "ピアノが上手[じょうず]です"
+          ],
+          [
+            "ピアノがじょうずです"
+          ]
+        ],
+        "sample": "姉[あね]はピアノが上手[じょうず]です。",
+        "traps": [
+          {
+            "patterns": [
+              "ピアノを上手[じょうず]です",
+              "ピアノをじょうずです"
+            ],
+            "feedback": "上手[じょうず]です memakai partikel が, bukan を: ピアノが上手[じょうず]です."
+          },
+          {
+            "patterns": [
+              "ピアノが好[す]きです",
+              "ピアノがすきです"
+            ],
+            "feedback": "好[す]きです berarti “suka”, bukan “pandai”. Gunakan ピアノが上手[じょうず]です."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu kagum pada gambar buatan Ken dan bertanya tentang keahliannya. Jawab bahwa Ken memang pandai menggambar.",
+      "stem": "",
+      "explanation": "Gunakan pola N + が上手[じょうず]です: 絵[え]が上手[じょうず]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この絵[え]、ケンさんが描[か]いたんですか。すごいですね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、ケンさんは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pandai menggambar (絵[え] · 上手[じょうず]) · sopan"
+        ],
+        "accepted": [
+          [
+            "絵[え]が上手[じょうず]です"
+          ],
+          [
+            "えがじょうずです"
+          ]
+        ],
+        "sample": "ええ、ケンさんは絵[え]が上手[じょうず]です。",
+        "traps": [
+          {
+            "patterns": [
+              "絵[え]を上手[じょうず]です",
+              "えをじょうずです"
+            ],
+            "feedback": "Bidang keahlian sebelum 上手[じょうず] memakai が: 絵[え]が上手[じょうず]です."
+          },
+          {
+            "patterns": [
+              "絵[え]が下手[へた]です",
+              "えがへたです"
+            ],
+            "feedback": "下手[へた] berarti kurang mahir, kebalikan dari pujian di sini. Pakai 絵[え]が上手[じょうず]です."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menilai kemampuan orang lain secara sopan dengan nomina bidang + が + 上手[じょうず]です.",
@@ -433,11 +523,15 @@ export default {
           },
           {
             "questionId": "G113-Q6",
-            "heading": "Perbaiki partikel setelah bidang"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G113-Q7",
-            "heading": "Baca profil klub sekolah"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G113-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

@@ -253,11 +253,15 @@ export default {
           },
           {
             "questionId": "G112-Q6",
-            "heading": "Perbaiki frasa tentang guru."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G112-Q7",
-            "heading": "Lengkapi rencana belajar."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G112-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -422,38 +426,128 @@ export default {
       ]
     },
     {
-      "prompt": "Perbaiki frasa yang dimaksudkan untuk menyebut “guru yang terkenal”. Pertahankan 有名[ゆうめい] dan 先生[せんせい].",
-      "stem": "有名[ゆうめい]の先生[せんせい]",
-      "options": [
-        "有名[ゆうめい]な先生[せんせい]",
-        "有名[ゆうめい]先生[せんせい]",
-        "有名[ゆうめい]です先生[せんせい]",
-        "先生[せんせい]は有名[ゆうめい]です。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut taman yang terkenal di kota ini.",
+      "stem": "",
+      "starOrder": {
+        "before": "この町[まち]に",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 0,
+      "options": [
+        "公園[こうえん]が",
+        "有名[ゆうめい]な",
+        "あります",
+        "とても"
+      ],
+      "answer": 1,
       "feedback": [
-        "有名[ゆうめい] termasuk kata sifat な. Ganti の dengan な supaya sifat itu langsung menerangkan 先生[せんせい].",
-        "Untuk menerangkan 先生[せんせい] dengan 有名[ゆうめい], gunakan な di antara keduanya.",
-        "です dapat mengakhiri predikat sopan. Pada frasa ini, gunakan な antara 有名[ゆうめい] dan 先生[せんせい].",
-        "Kalimat ini gramatikal dan menyatakan bahwa gurunya terkenal. Soal meminta frasa yang menyebut guru berciri terkenal."
+        "公園[こうえん]が adalah nomina yang diterangkan di slot ketiga.",
+        "Tepat. Urutannya この町[まち]にとても有名[ゆうめい]な公園[こうえん]があります。",
+        "あります menutup predikat keberadaan di slot terakhir.",
+        "とても menguatkan kata sifat di slot pertama."
       ]
     },
     {
-      "prompt": "Lantai dan meja di salah satu ruang kelas baru dibersihkan. Kamu akan belajar di ruang kelas yang bersih itu. Lengkapi kalimat dengan frasa yang memakai きれい untuk menerangkan 教室[きょうしつ].",
-      "stem": "＿＿で勉強[べんきょう]します。",
-      "options": [
-        "きれい教室[きょうしつ]",
-        "きれいの教室[きょうしつ]",
-        "きれいな教室[きょうしつ]",
-        "静[しず]かな教室[きょうしつ]"
-      ],
-      "answer": 2,
-      "feedback": [
-        "きれい termasuk kelompok な. Tambahkan な sebelum 教室[きょうしつ] untuk membentuk frasa yang diminta.",
-        "Pola yang menghubungkan kata sifat きれい dengan 教室[きょうしつ] memakai な. の tidak berfungsi sebagai penghubung pada frasa ini.",
-        "きれいな教室[きょうしつ] menyebut ruang kelas yang bersih. で setelah seluruh frasa menandai tempat belajar.",
-        "静[しず]かな教室[きょうしつ] menyebut ruang kelas yang tenang. Petunjuk tentang lantai dan meja mengarah pada kebersihan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut dengan frasa “stasiun yang praktis”.",
+      "stem": "",
+      "explanation": "Kata sifat な memerlukan な sebelum nomina: 便利[べんり]な駅[えき].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ここは",
+            "after": "ですから、毎日[まいにち]助[たす]かります。"
+          }
+        ],
+        "cues": [
+          "stasiun (駅[えき]) yang praktis (便利[べんり])"
+        ],
+        "accepted": [
+          [
+            "便利[べんり]な駅[えき]"
+          ],
+          [
+            "べんりなえき"
+          ]
+        ],
+        "sample": "ここは便利[べんり]な駅[えき]ですから、毎日[まいにち]助[たす]かります。",
+        "traps": [
+          {
+            "patterns": [
+              "便利[べんり]駅[えき]",
+              "べんりえき"
+            ],
+            "feedback": "Sisipkan な di antara kata sifat な dan nomina: 便利[べんり]な駅[えき]."
+          },
+          {
+            "patterns": [
+              "便利[べんり]の駅[えき]",
+              "べんりのえき"
+            ],
+            "feedback": "Untuk kata sifat な, pakai な bukan の: 便利[べんり]な駅[えき]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya guru bahasa Jepangmu orang seperti apa. Jawab bahwa beliau guru yang ramah.",
+      "stem": "",
+      "explanation": "Tambahkan な setelah 親切[しんせつ] sebelum 先生[せんせい]: 親切[しんせつ]な先生[せんせい]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日本語[にほんご]の先生[せんせい]はどんな人[ひと]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "guru (先生[せんせい]) yang ramah (親切[しんせつ]) · sopan"
+        ],
+        "accepted": [
+          [
+            "親切[しんせつ]な先生[せんせい]です"
+          ],
+          [
+            "しんせつなせんせいです"
+          ]
+        ],
+        "sample": "とても親切[しんせつ]な先生[せんせい]です。",
+        "traps": [
+          {
+            "patterns": [
+              "親切[しんせつ]先生[せんせい]です",
+              "しんせつせんせいです"
+            ],
+            "feedback": "Jangan lupakan な sebelum nomina: 親切[しんせつ]な先生[せんせい]です."
+          },
+          {
+            "patterns": [
+              "親切[しんせつ]の先生[せんせい]です",
+              "しんせつのせんせいです"
+            ],
+            "feedback": "親切[しんせつ] adalah kata sifat な, jadi pakai な bukan の: 親切[しんせつ]な先生[せんせい]です."
+          }
+        ]
+      }
     }
   ]
 };

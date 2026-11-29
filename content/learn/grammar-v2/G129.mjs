@@ -135,38 +135,134 @@ export default {
       ]
     },
     {
-      "prompt": "Rin sedang menunggu bus dan ingin mengatakan kepada petugas bahwa sampai sekarang sama sekali belum ada bus yang datang. Perbaiki predikat dari 来[く]る dengan bentuk negatif sopan 〜ません.",
-      "stem": "バスが全然[ぜんぜん]来[く]るません。",
-      "options": [
-        "バスが全然[ぜんぜん]来[こ]ない。",
-        "バスが全然[ぜんぜん]来[く]るません。",
-        "バスが全然[ぜんぜん]来[き]ませんでした。",
-        "バスが全然[ぜんぜん]来[き]ません。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa semalam kamu sama sekali tidak bisa tidur.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]の夜[よる]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        2,
+        0,
+        1
       ],
-      "answer": 3,
+      "options": [
+        "全然[ぜんぜん]",
+        "眠[ねむ]れませんでした",
+        "うるさくて",
+        "外[そと]が"
+      ],
+      "answer": 2,
       "feedback": [
-        "来[こ]ない adalah bentuk negatif biasa yang gramatikal. Tugas ini meminta 〜ません untuk berbicara sopan.",
-        "Untuk negatif sopan dari 来[く]る, gunakan 来[き] di depan ません. Bentuk kamus lengkap tidak dipakai sebelum akhiran ini.",
-        "来[き]ませんでした adalah bentuk negatif sopan lampau. Rin sedang membicarakan penantian yang masih berlangsung.",
-        "Tepat. 来[き]ません adalah bentuk negatif sopan nonlampau dari 来[く]る, sesuai keadaan yang sedang dilaporkan Rin."
+        "全然[ぜんぜん] menegaskan negasi total tepat sebelum 眠[ねむ]れませんでした.",
+        "眠[ねむ]れませんでした menutup predikat negatif di slot terakhir.",
+        "Tepat. Urutannya 昨日[きのう]の夜[よる]は外[そと]がうるさくて全然[ぜんぜん]眠[ねむ]れませんでした。",
+        "外[そと]が membuka klausa alasan di slot pertama."
       ]
     },
     {
-      "prompt": "Setelah berpindah peron, Yui melaporkan apakah pengumuman dari dua jalur terdengar. 一番線[いちばんせん] berarti “jalur satu” dan 二番線[にばんせん] berarti “jalur dua”. Apa yang Yui laporkan?",
-      "stem": "一番線[いちばんせん]の放送[ほうそう]は聞[き]こえました。二番線[にばんせん]の放送[ほうそう]は全然[ぜんぜん]聞[き]こえませんでした。",
-      "options": [
-        "Pengumuman jalur satu terdengar. Pengumuman jalur dua sama sekali tidak terdengar.",
-        "Kedua pengumuman sama sekali tidak terdengar.",
-        "Pengumuman jalur dua terdengar. Pengumuman jalur satu sama sekali tidak terdengar.",
-        "Pengumuman jalur satu dipahami seluruhnya. Pengumuman jalur dua hanya dipahami sebagian."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 聞[き]こえました menyatakan bahwa pengumuman jalur satu terdengar. 全然[ぜんぜん]聞[き]こえませんでした menegaskan bahwa pengumuman jalur dua sama sekali tidak terdengar.",
-        "Kalimat pertama memakai 聞[き]こえました, jadi pengumuman jalur satu terdengar.",
-        "Kalimat kedua memakai 二番線[にばんせん] dengan bentuk negatif. Kalimat pertama menyatakan bahwa pengumuman jalur satu terdengar.",
-        "Laporan membahas suara yang bisa didengar. Tingkat pemahaman isi pengumuman belum disebut."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu sama sekali tidak merasa lelah.",
+      "stem": "",
+      "explanation": "全然[ぜんぜん] berpasangan dengan predikat negatif penuh: 全然[ぜんぜん]疲[つか]れていません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "たくさん歩[ある]きましたが、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sama sekali tidak lelah (疲[つか]れている) · sopan"
+        ],
+        "accepted": [
+          [
+            "全然[ぜんぜん]疲[つか]れていません"
+          ],
+          [
+            "ぜんぜんつかれていません"
+          ],
+          [
+            "全然[ぜんぜん]疲[つか]れません"
+          ],
+          [
+            "ぜんぜんつかれません"
+          ]
+        ],
+        "sample": "たくさん歩[ある]きましたが、全然[ぜんぜん]疲[つか]れていません。",
+        "traps": [
+          {
+            "patterns": [
+              "全然[ぜんぜん]疲[つか]れています",
+              "ぜんぜんつかれています"
+            ],
+            "feedback": "Dalam pola standar N5, 全然[ぜんぜん] wajib diikuti bentuk negatif: 全然[ぜんぜん]疲[つか]れていません."
+          },
+          {
+            "patterns": [
+              "あまり疲[つか]れていません",
+              "あまりつかれていません"
+            ],
+            "feedback": "あまり berarti “tidak terlalu”. Untuk “sama sekali tidak”, pakai 全然[ぜんぜん]疲[つか]れていません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu mengerti bahasa Spanyol. Jawab bahwa kamu sama sekali tidak mengerti.",
+      "stem": "",
+      "explanation": "Gunakan 全然[ぜんぜん] + 分[わ]かりません untuk negasi penuh.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "スペイン語[ご]が分[わ]かりますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sama sekali tidak mengerti (分[わ]かる) · sopan"
+        ],
+        "accepted": [
+          [
+            "全然[ぜんぜん]分[わ]かりません"
+          ],
+          [
+            "ぜんぜんわかりません"
+          ]
+        ],
+        "sample": "いいえ、全然[ぜんぜん]分[わ]かりません。",
+        "traps": [
+          {
+            "patterns": [
+              "全然[ぜんぜん]分[わ]かります",
+              "ぜんぜんわかります"
+            ],
+            "feedback": "全然[ぜんぜん] harus berpasangan dengan bentuk negatif: 全然[ぜんぜん]分[わ]かりません."
+          },
+          {
+            "patterns": [
+              "あまり分[わ]かりません",
+              "あまりわかりません"
+            ],
+            "feedback": "あまり berarti “tidak begitu mengerti”, bukan “sama sekali tidak”. Pakai 全然[ぜんぜん]分[わ]かりません."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menguatkan penyangkalan dengan 全然[ぜんぜん] dan menentukan apa yang disangkal dari predikat dan konteks.",
@@ -461,11 +557,15 @@ export default {
           },
           {
             "questionId": "G129-Q6",
-            "heading": "Perbaiki bentuk negatif sopan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G129-Q7",
-            "heading": "Tafsirkan laporan dari peron"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G129-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

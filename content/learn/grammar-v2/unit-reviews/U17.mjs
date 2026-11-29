@@ -1,78 +1,105 @@
+const passage = {
+  "id": "N5-U17-P1",
+  "title": [
+    "Klub musik di sekolah",
+    "The school music club"
+  ],
+  "segments": [
+    "学校[がっこう]の近[ちか]くに",
+    {
+      "blank": 1
+    },
+    "カフェがあります。そこは音楽部[おんがくぶ]のみんながよく",
+    {
+      "blank": 2
+    },
+    "店[みせ]です。先週[せんしゅう]私[わたし]たちが",
+    {
+      "blank": 3
+    },
+    "曲[きょく]を流[なが]してくれます。部長[ぶちょう]のハナさんはギター",
+    {
+      "blank": 4
+    },
+    "ので、いつも教[おし]えてくれます。"
+  ]
+};
+
 export default {
   "id": "U17-MR",
   "unitId": "U17",
   "title": [
     "Mini-review Unit 17 · Keseharian di sekolah",
-    "Unit 17 Mini-review · Daily at school"
+    "Unit 17 Mini-review · Everyday school life"
   ],
   "questions": [
     {
       "id": "U17-MR-Q1",
       "objectiveId": "G109",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Mika menunjuk buku catatan yang ia gunakan setiap hari di kelas. Pilih bentuk kata kerja yang benar untuk menerangkan nomina ノート.",
-        "Mika points to the notebook she uses every day in class. Choose the right verb form to modify the noun ノート."
+        "Pilih bentuk verba yang tepat untuk menerangkan nomina 電車[でんしゃ].",
+        "Choose the right verb form to modify the noun 電車[でんしゃ]."
       ],
-      "stem": "これは私[わたし]が毎日[まいにち]授業[じゅぎょう]で＿＿ノートです。",
+      "stem": "毎朝[まいあさ]＿＿電車[でんしゃ]はとても混[こ]んでいます。",
       "options": [
-        "使[つか]います",
-        "使[つか]って",
-        "使[つか]う",
-        "使[つか]いました"
+        "乗[の]ります",
+        "乗[の]る",
+        "乗[の]るの",
+        "乗[の]って"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "Bentuk sopan 使[つか]います tidak diletakkan langsung di depan nomina sebagai penerang.",
-          "The polite form 使[つか]います is not placed directly before a noun as a modifier."
+          "Bentuk ます tidak dipakai langsung di depan nomina.",
+          "The ます-form is not used directly before a noun."
         ],
         [
-          "Bentuk て (使[つか]って) dipakai untuk menyambung aksi, bukan menerangkan nomina secara langsung.",
-          "The て form (使[つか]って) connects actions rather than modifying a noun directly."
+          "Tepat. Bentuk biasa kamus 乗[の]る langsung menerangkan 電車[でんしゃ].",
+          "Correct. Plain dictionary-form 乗[の]る directly modifies 電車[でんしゃ]."
         ],
         [
-          "Tepat. Untuk tindakan rutin atau nonlampau yang menerangkan nomina, gunakan bentuk kamus Vる + N (使[つか]うノート).",
-          "Correct. For a habitual or non-past action modifying a noun, use dictionary form Vる + N (使[つか]うノート)."
+          "Jangan sisipkan の antara verba dan nomina.",
+          "Do not insert の between a verb and a noun."
         ],
         [
-          "使[つか]いました adalah bentuk sopan lampau dan tidak dipakai langsung di depan nomina.",
-          "使[つか]いました is a polite past form and is not used directly before a noun."
+          "Bentuk て tidak menerangkan nomina secara langsung.",
+          "The て-form does not directly modify a noun."
         ]
       ]
     },
     {
       "id": "U17-MR-Q2",
       "objectiveId": "G110",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Ken memperlihatkan foto yang sudah ia ambil minggu lalu. Pilih bentuk kata kerja yang tepat sebelum nomina 写真[しゃしん].",
-        "Ken shows a photo that he took last week. Choose the right verb form before the noun 写真[しゃしん]."
+        "Pilih bentuk yang tepat untuk menyebut surat yang diterima kemarin.",
+        "Choose the right form for the letter received yesterday."
       ],
-      "stem": "これはケンさんが先週[せんしゅう]＿＿写真[しゃしん]です。",
+      "stem": "昨日[きのう]友達[ともだち]から＿＿手紙[てがみ]を読[よ]みました。",
       "options": [
-        "撮[と]った",
-        "撮[と]る",
-        "撮[と]りました",
-        "撮[と]って"
+        "もらいます",
+        "もらった",
+        "もらうの",
+        "もらって"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Karena foto itu sudah diambil minggu lalu (先週[せんしゅう]), gunakan bentuk biasa lampau Vた + N (撮[と]った写真[しゃしん]).",
-          "Correct. Because the photo was taken last week (先週[せんしゅう]), use plain past Vた + N (撮[と]った写真[しゃしん])."
+          "Klausa penerang nomina memakai bentuk biasa, bukan ます.",
+          "Noun modifiers use plain form, not ます."
         ],
         [
-          "撮[と]る adalah bentuk nonlampau, sehingga tidak cocok dengan keterangan waktu lampau 先週[せんしゅう].",
-          "撮[と]る is non-past, so it does not match the past time expression 先週[せんしゅう]."
+          "Tepat. Bentuk lampau biasa もらった menerangkan 手紙[てがみ] yang sudah diterima kemarin.",
+          "Correct. Plain past もらった modifies 手紙[てがみ] received yesterday."
         ],
         [
-          "Bentuk sopan 撮[と]りました tidak dipakai langsung sebelum nomina yang diterangkan.",
-          "The polite form 撮[と]りました is not used directly before the modified noun."
+          "Tidak boleh menyisipkan の setelah verba, dan kejadiannya lampau.",
+          "Do not add の after a verb, and the event is past."
         ],
         [
-          "撮[と]って adalah bentuk て untuk merangkai tindakan, bukan bentuk penerang nomina.",
-          "撮[と]って is the て form for chaining actions, not a noun-modifying form."
+          "Bentuk て tidak dipakai untuk menerangkan nomina.",
+          "The て-form cannot modify a noun directly."
         ]
       ]
     },
@@ -81,33 +108,33 @@ export default {
       "objectiveId": "G111",
       "skill": "form",
       "prompt": [
-        "Kamu meminjam buku yang menarik di perpustakaan. Pilih bentuk kata sifat い yang tepat sebelum nomina 本[ほん].",
-        "You borrowed an interesting book at the library. Choose the right い-adjective form before the noun 本[ほん]."
+        "Pilih frasa kata sifat い + nomina yang tepat.",
+        "Choose the right い-adjective + noun modifier."
       ],
-      "stem": "図書館[としょかん]で＿＿本[ほん]を借[か]りました。",
+      "stem": "先生[せんせい]は＿＿字[じ]で黒板[こくばん]に書[か]きました。",
       "options": [
-        "面白[おもしろ]いな",
-        "面白[おもしろ]いの",
-        "面白[おもしろ]く",
-        "面白[おもしろ]い"
+        "大[おお]きいな",
+        "大[おお]きいの",
+        "大[おお]きい",
+        "大[おお]きく"
       ],
-      "answer": 3,
+      "answer": 2,
       "feedback": [
         [
-          "面白[おもしろ]い adalah kata sifat い, jadi tidak perlu ditambah な sebelum nomina.",
-          "面白[おもしろ]い is an い-adjective, so do not add な before a noun."
+          "大[おお]きい adalah kata sifat い, tidak memakai な.",
+          "大[おお]きい is an い-adjective and does not take な."
         ],
         [
-          "Jangan menyisipkan の di antara kata sifat い dan nomina yang diterangkannya.",
-          "Do not insert の between an い-adjective and the noun it modifies."
+          "Jangan tambahkan の setelah kata sifat い.",
+          "Do not add の after an い-adjective."
         ],
         [
-          "Bentuk く (面白[おもしろ]く) dipakai untuk menerangkan kata kerja atau perubahan, bukan langsung di depan nomina.",
-          "The く form (面白[おもしろ]く) modifies verbs or expresses change, not a noun directly."
+          "Tepat. Kata sifat い langsung menempel sebelum nomina 字[じ].",
+          "Correct. An い-adjective attaches directly before the noun 字[じ]."
         ],
         [
-          "Tepat. Kata sifat い langsung diletakkan sebelum nomina dalam bentuk dasarnya: 面白[おもしろ]い本[ほん].",
-          "Correct. An い-adjective is placed directly before a noun in its dictionary form: 面白[おもしろ]い本[ほん]."
+          "Bentuk く dipakai sebelum verba, bukan sebelum nomina.",
+          "The く-form modifies verbs, not nouns."
         ]
       ]
     },
@@ -116,269 +143,566 @@ export default {
       "objectiveId": "G112",
       "skill": "form",
       "prompt": [
-        "Di SMA Sakura ada perpustakaan yang bersih dan indah. Pilih bentuk yang tepat untuk きれい sebelum nomina 図書館[としょかん].",
-        "Sakura High School has a clean and nice library. Choose the right form of きれい before the noun 図書館[としょかん]."
+        "Pilih bentuk kata sifat な yang tepat sebelum nomina 人[ひと].",
+        "Choose the right な-adjective form before the noun 人[ひと]."
       ],
-      "stem": "さくら高校[こうこう]には＿＿図書館[としょかん]があります。",
+      "stem": "クラスには＿＿人[ひと]がたくさんいます。",
       "options": [
-        "きれい",
-        "きれいな",
-        "きれいの",
-        "きれいで"
+        "元気[げんき]な",
+        "元気[げんき]い",
+        "元気[げんき]の",
+        "元気[げんき]に"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Meskipun berakhiran い, きれい adalah kata sifat な, sehingga tetap memerlukan な sebelum nomina.",
-          "Even though it ends in い, きれい is a な-adjective, so it still requires な before a noun."
+          "Tepat. Kata sifat な wajib memakai な sebelum nomina: 元気[げんき]な人[ひと].",
+          "Correct. な-adjectives require な before a noun: 元気[げんき]な人[ひと]."
         ],
         [
-          "Tepat. Kata sifat な membutuhkan な untuk menerangkan nomina: きれいな図書館[としょかん].",
-          "Correct. A な-adjective requires な to modify a noun: きれいな図書館[としょかん]."
+          "元気[げんき] bukan kata sifat い.",
+          "元気[げんき] is not an い-adjective."
         ],
         [
-          "Kata sifat な dihubungkan ke nomina dengan な, bukan dengan partikel の.",
-          "A な-adjective connects to a noun with な, not with the particle の."
+          "Kata sifat な memakai な bukan の sebelum nomina.",
+          "な-adjectives take な, not の, before nouns."
         ],
         [
-          "きれいで dipakai untuk menyambungkan dua deskripsi, bukan untuk menerangkan nomina di belakangnya.",
-          "きれいで connects two descriptions rather than directly modifying a following noun."
+          "に dipakai sebelum verba, bukan nomina.",
+          "に is used before verbs, not nouns."
         ]
       ]
     },
     {
       "id": "U17-MR-Q5",
-      "objectiveId": "G113",
-      "skill": "nuance",
+      "objectiveId": "G114",
+      "skill": "context",
       "prompt": [
-        "Sora selalu mendapat nilai sempurna pada ujian matematika dan sering membantu teman-temannya. Pilih ungkapan yang tepat untuk menilai kemahirannya.",
-        "Sora always gets full marks on math tests and often helps his classmates. Choose the right expression to describe his skill."
+        "Pilih ungkapan yang tepat untuk menyatakan kurang mahir pada suatu bidang.",
+        "Choose the right expression to say someone is poor at a skill."
       ],
-      "stem": "ソラさんは数学[すうがく]＿＿。",
+      "stem": "私[わたし]は地図[ちず]を見[み]るのが＿＿ですから、よく道[みち]に迷[まよ]います。",
       "options": [
-        "を上手[じょうず]です",
-        "が下手[へた]です",
-        "が上手[じょうず]です",
-        "に上手[じょうず]です"
+        "上手[じょうず]",
+        "下手[へた]",
+        "有名[ゆうめい]",
+        "便利[べんり]"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "上手[じょうず]です menandai bidang kemampuan dengan partikel が, bukan を.",
-          "上手[じょうず]です marks the skill area with the particle が, not を."
+          "Jika 上手[じょうず] (pandai), tidak akan sering tersesat.",
+          "If 上手[じょうず] (good at it), you would not often get lost."
         ],
         [
-          "が下手[へた]です berarti “kurang mahir”, yang bertentangan dengan kemampuan matematika Sora.",
-          "が下手[へた]です means “not good at,” which contradicts Sora’s math ability."
+          "Tepat. 下手[へた] berarti kurang mahir membaca peta sehingga sering tersesat.",
+          "Correct. 下手[へた] means poor at reading maps, matching getting lost often."
         ],
         [
-          "Tepat. N bidang + が上手[じょうず]です menyatakan bahwa seseorang mahir dalam bidang tersebut.",
-          "Correct. Skill noun + が上手[じょうず]です expresses that someone is good at that skill."
+          "有名[ゆうめい] berarti terkenal, tidak sesuai konteks.",
+          "有名[ゆうめい] means famous, which does not fit."
         ],
         [
-          "Partikel に tidak dipakai sebelum 上手[じょうず]です untuk menyebut bidang yang dikuasai.",
-          "The particle に is not used before 上手[じょうず]です to name the skill area."
+          "便利[べんり] berarti praktis, tidak sesuai konteks.",
+          "便利[べんり] means convenient, which does not fit."
         ]
       ]
     },
     {
       "id": "U17-MR-Q6",
-      "objectiveId": "G114",
-      "skill": "context",
+      "objectiveId": "G109",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Lengkapi jawaban Mika agar sesuai dengan alur percakapan berikut.",
-        "Complete Mika’s reply to fit the flow of the conversation below."
+        "Susun empat potongan berikut untuk menyebut guru yang mengajar bahasa Inggris.",
+        "Arrange the four pieces to refer to the teacher who teaches English."
       ],
-      "stem": "A: ミカさんは料理[りょうり]が上手[じょうず]ですか。\nB: いいえ、料理[りょうり]は好[す]きですが、まだ＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "あそこにいる",
+        "after": "先生[せんせい]です。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ],
       "options": [
-        "下手[へた]です",
-        "上手[じょうず]です",
-        "好[す]きです",
-        "静[しず]かです"
+        "教[おし]える",
+        "英語[えいご]を",
+        "人[ひと]は",
+        "新[あたら]しい"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Jawaban diawali いいえ lalu kontras dengan 好[す]きですが, sehingga 下手[へた]です (“masih kurang mahir”) paling selaras.",
-          "Correct. The reply starts with いいえ and contrasts with 好[す]きですが, so 下手[へた]です (“still not good at it”) fits best."
+          "Tepat. Urutannya あそこにいる英語[えいご]を教[おし]える人[ひと]は新[あたら]しい先生[せんせい]です。",
+          "Correct. The order is あそこにいる英語[えいご]を教[おし]える人[ひと]は新[あたら]しい先生[せんせい]です。"
         ],
         [
-          "B sudah menyangkal dengan いいえ, jadi tidak selaras jika diakhiri 上手[じょうず]です.",
-          "B already denied it with いいえ, so ending with 上手[じょうず]です contradicts the start."
+          "英語[えいご]を adalah objek langsung di slot pertama.",
+          "英語[えいご]を is the direct object in slot 1."
         ],
         [
-          "好[す]きです hanya mengulang bagian sebelumnya dan tidak menjawab penilaian kemahiran.",
-          "好[す]きです repeats the earlier clause and does not address skill level."
+          "人[ひと]は adalah nomina inti + topik di slot ketiga.",
+          "人[ひと]は is the head noun + topic in slot 3."
         ],
         [
-          "静[しず]かです berarti “tenang”, bukan kata sifat untuk menilai kemampuan memasak.",
-          "静[しず]かです means “quiet,” not an adjective for evaluating cooking skill."
+          "新[あたら]しい menerangkan 先生[せんせい] di slot keempat.",
+          "新[あたら]しい modifies 先生[せんせい] in slot 4."
         ]
       ]
     },
     {
       "id": "U17-MR-Q7",
-      "objectiveId": "G109",
-      "skill": "correction",
+      "objectiveId": "G110",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Saya membeli buku catatan yang akan dipakai di kelas besok,” tetapi kata kerja sebelum ノート keliru. Pilih perbaikannya.",
-        "The sentence below tries to say “I bought a notebook to use in tomorrow’s class,” but the verb before ノート is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menyebut buku yang dipinjam dari guru.",
+        "Arrange the four pieces to refer to the book borrowed from the teacher."
       ],
-      "stem": "明日[あした]の授業[じゅぎょう]で使[つか]いますノートを買[か]いました。",
+      "stem": "",
+      "starOrder": {
+        "before": "机[つくえ]の上[うえ]に",
+        "after": "あります。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "options": [
-        "明日[あした]の授業[じゅぎょう]で使[つか]いのノートを買[か]いました。",
-        "明日[あした]の授業[じゅぎょう]で使[つか]ってノートを買[か]いました。",
-        "明日[あした]の授業[じゅぎょう]で使[つか]いましたノートを買[か]いました。",
-        "明日[あした]の授業[じゅぎょう]で使[つか]うノートを買[か]いました。"
+        "借[か]りた",
+        "先生[せんせい]に",
+        "本[ほん]が",
+        "昨日[きのう]"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "Pangkal ます ditambah の (使[つか]いの) bukan pola standar untuk menerangkan nomina dengan klausa kata kerja.",
-          "A ます stem plus の (使[つか]いの) is not the standard pattern for modifying a noun with a verb clause."
+          "Tepat. Urutannya 机[つくえ]の上[うえ]に昨日[きのう]先生[せんせい]に借[か]りた本[ほん]があります。",
+          "Correct. The order is 机[つくえ]の上[うえ]に昨日[きのう]先生[せんせい]に借[か]りた本[ほん]があります。"
         ],
         [
-          "Bentuk て (使[つか]って) tidak digunakan untuk menerangkan nomina ノート secara langsung.",
-          "The て form (使[つか]って) is not used to modify the noun ノート directly."
+          "先生[せんせい]に menyebut pemberi pinjaman di slot kedua.",
+          "先生[せんせい]に names who lent the book in slot 2."
         ],
         [
-          "使[つか]いました masih berbentuk sopan dan juga lampau, padahal kelasnya besok (明日[あした]).",
-          "使[つか]いました is still polite and also past tense, even though the class is tomorrow (明日[あした])."
+          "本[ほん]が adalah nomina inti di slot keempat.",
+          "本[ほん]が is the head noun in slot 4."
         ],
         [
-          "Tepat. Ubah 使[つか]います menjadi bentuk kamus 使[つか]う sebelum nomina: 使[つか]うノート.",
-          "Correct. Change 使[つか]います to the dictionary form 使[つか]う before the noun: 使[つか]うノート."
+          "昨日[きのう] menyebut waktu meminjam di slot pertama.",
+          "昨日[きのう] states when it was borrowed in slot 1."
         ]
       ]
     },
     {
       "id": "U17-MR-Q8",
-      "objectiveId": "G112",
-      "skill": "correction",
+      "objectiveId": "G113",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kalimat di bawah ini bermaksud mengatakan “Rina sedang berbicara dengan teman sekelas yang ramah,” tetapi penghubung kata sifatnya salah. Pilih perbaikannya.",
-        "The sentence below tries to say “Rina is talking with a kind classmate,” but the adjective connector is wrong. Choose the correction."
+        "Susun empat potongan berikut untuk menyatakan bahwa adik laki-laki pandai sepak bola.",
+        "Arrange the four pieces to say your younger brother is good at soccer."
       ],
-      "stem": "リナさんは親切[しんせつ]のクラスメートと話[はな]しています。",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]の",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
       "options": [
-        "リナさんは親切[しんせつ]クラスメートと話[はな]しています。",
-        "リナさんは親切[しんせつ]なクラスメートと話[はな]しています。",
-        "リナさんは親切[しんせつ]いクラスメートと話[はな]しています。",
-        "リナさんは親切[しんせつ]でクラスメートと話[はな]しています。"
+        "サッカーが",
+        "とても",
+        "弟[おとうと]は",
+        "上手[じょうず]"
       ],
       "answer": 1,
       "feedback": [
         [
-          "Kata sifat な seperti 親切[しんせつ] tidak boleh langsung menempel ke nomina tanpa な.",
-          "A な-adjective like 親切[しんせつ] cannot attach directly to a noun without な."
+          "サッカーが menandai bidang keahlian di slot kedua.",
+          "サッカーが marks the skill area in slot 2."
         ],
         [
-          "Tepat. 親切[しんせつ] adalah kata sifat な, sehingga sebelum クラスメート harus memakai な: 親切[しんせつ]なクラスメート.",
-          "Correct. 親切[しんせつ] is a な-adjective, so before クラスメート it must take な: 親切[しんせつ]なクラスメート."
+          "Tepat. Urutannya 私[わたし]の弟[おとうと]はサッカーがとても上手[じょうず]です。",
+          "Correct. The order is 私[わたし]の弟[おとうと]はサッカーがとても上手[じょうず]です。"
         ],
         [
-          "親切[しんせつ] bukan kata sifat い, jadi tidak boleh ditambah akhiran い.",
-          "親切[しんせつ] is not an い-adjective, so do not add an い ending."
+          "弟[おとうと]は membuka topik di slot pertama.",
+          "弟[おとうと]は opens the topic in slot 1."
         ],
         [
-          "親切[しんせつ]で dipakai untuk menyambungkan predikat sifat, bukan menerangkan nomina tepat di belakangnya.",
-          "親切[しんせつ]で links adjective predicates rather than modifying a noun directly after it."
+          "上手[じょうず] mendahului です di slot keempat.",
+          "上手[じょうず] precedes です in slot 4."
         ]
       ]
     },
     {
       "id": "U17-MR-Q9",
-      "objectiveId": "G110",
-      "skill": "exam",
+      "objectiveId": "G112",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan singkat berikut, lalu pilih pernyataan yang sesuai dengan isinya.",
-        "Read the short note below, then choose the statement that matches it."
+        "Pilih pengisi rumpang (1) untuk menerangkan kafe yang tenang.",
+        "Choose the best option for blank (1) to describe a quiet cafe."
       ],
-      "stem": "私[わたし]は昨日[きのう]、図書館[としょかん]で借[か]りた短[みじか]い本[ほん]を読[よ]みました。静[しず]かな部屋[へや]で読[よ]みましたから、とてもよく分[わ]かりました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "Penulis membaca buku yang panjang di ruangan yang ramai.",
-          "The writer read a long book in a noisy room."
-        ],
-        [
-          "Penulis belum meminjam buku tersebut dari perpustakaan.",
-          "The writer has not borrowed that book from the library yet."
-        ],
-        [
-          "Penulis membaca buku pendek yang dipinjam di perpustakaan dalam ruangan yang tenang.",
-          "The writer read a short book borrowed at the library in a quiet room."
-        ],
-        [
-          "Penulis tidak memahami isi buku yang dibacanya kemarin.",
-          "The writer did not understand the book read yesterday."
-        ]
+        "静[しず]かな",
+        "静[しず]かの",
+        "静[しず]かに",
+        "静[しず]か"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "Teks menyebut 短[みじか]い本[ほん] (buku pendek) dan 静[しず]かな部屋[へや] (ruangan tenang), bukan buku panjang di ruangan ramai.",
-          "The text says 短[みじか]い本[ほん] (a short book) and 静[しず]かな部屋[へや] (a quiet room), not a long book in a noisy room."
+          "Tepat. 静[しず]かなカフェ memakai な untuk menerangkan nomina カフェ.",
+          "Correct. 静[しず]かなカフェ uses な to modify the noun カフェ."
         ],
         [
-          "借[か]りた adalah bentuk Vた yang menunjukkan buku itu sudah dipinjam sebelumnya.",
-          "借[か]りた is the Vた form showing the book had already been borrowed."
+          "Kata sifat な memakai な, bukan の.",
+          "な-adjectives use な, not の."
         ],
         [
-          "Tepat. 図書館[としょかん]で借[か]りた短[みじか]い本[ほん] berarti buku pendek yang dipinjam di perpustakaan, dan dibaca di 静[しず]かな部屋[へや].",
-          "Correct. 図書館[としょかん]で借[か]りた短[みじか]い本[ほん] means a short book borrowed at the library, read in a 静[しず]かな部屋[へや]."
+          "に dipakai sebelum verba, bukan nomina.",
+          "に precedes verbs, not nouns."
         ],
         [
-          "とてもよく分[わ]かりました berarti penulis memahaminya dengan sangat baik.",
-          "とてもよく分[わ]かりました means the writer understood it very well."
+          "Perlu menyisipkan な sebelum カフェ.",
+          "You must insert な before カフェ."
         ]
       ]
     },
     {
       "id": "U17-MR-Q10",
-      "objectiveId": "G113",
+      "objectiveId": "G109",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca percakapan singkat berikut. Menurut jawaban B, siapa yang sangat mahir dalam kanji?",
-        "Read the short conversation below. According to B’s reply, who is very good at kanji?"
+        "Pilih pengisi rumpang (2) untuk menyebut toko yang sering dikunjungi.",
+        "Choose the best option for blank (2) for a shop they often visit."
       ],
-      "stem": "A: アリさんは漢字[かんじ]が上手[じょうず]ですね。\nB: いいえ、漢字[かんじ]は下手[へた]です。でも、リナさんは漢字[かんじ]がとても上手[じょうず]ですよ。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Ari, karena B langsung membenarkan pujian A.",
-          "Ari, because B immediately agrees with A’s compliment."
-        ],
-        [
-          "A, karena A yang memulai pembicaraan tentang kanji.",
-          "A, because A started the conversation about kanji."
-        ],
-        [
-          "Baik Ari maupun Rina sama-sama kurang mahir dalam kanji.",
-          "Both Ari and Rina are not very good at kanji."
-        ],
-        [
-          "Rina, sedangkan Ari mengatakan dirinya kurang mahir dalam kanji.",
-          "Rina, while Ari says he himself is not very good at kanji."
-        ]
+        "行[い]きます",
+        "行[い]く",
+        "行[い]くの",
+        "行[い]って"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "B menjawab dengan いいえ、漢字[かんじ]は下手[へた]です, bukan membenarkan pujian itu.",
-          "B replies with いいえ、漢字[かんじ]は下手[へた]です rather than agreeing with the compliment."
+          "Bentuk ます tidak dipakai di dalam klausa penerang nomina.",
+          "ます-form is not used inside a noun-modifying clause."
         ],
         [
-          "Kemampuan kanji A tidak pernah dibahas dalam percakapan ini.",
-          "A’s kanji ability is never mentioned in this conversation."
+          "Tepat. よく行[い]く店[みせ] memakai bentuk kamus untuk kebiasaan.",
+          "Correct. よく行[い]く店[みせ] uses dictionary form for a habit."
         ],
         [
-          "Hanya Ari yang mengaku 下手[へた]です, sedangkan Rina disebut とても上手[じょうず]です.",
-          "Only Ari says he is 下手[へた]です, whereas Rina is described as とても上手[じょうず]です."
+          "Verba tidak memakai の sebelum nomina.",
+          "Verbs do not take の before a noun."
         ],
         [
-          "Tepat. B merendah dengan 下手[へた]です lalu menyebut リナさんは漢字[かんじ]がとても上手[じょうず]ですよ.",
-          "Correct. B responds modestly with 下手[へた]です and states リナさんは漢字[かんじ]がとても上手[じょうず]ですよ."
+          "Bentuk て tidak menerangkan nomina secara langsung.",
+          "て-form does not directly modify a noun."
         ]
       ]
+    },
+    {
+      "id": "U17-MR-Q11",
+      "objectiveId": "G110",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyebut lagu yang mereka rekam minggu lalu.",
+        "Choose the best option for blank (3) for the song they recorded last week."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "練習[れんしゅう]します",
+        "練習[れんしゅう]する",
+        "練習[れんしゅう]した",
+        "練習[れんしゅう]して"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "Bentuk ます tidak menempel langsung sebelum nomina.",
+          "ます-form does not attach directly before a noun."
+        ],
+        [
+          "Ada keterangan 先週[せんしゅう] (minggu lalu), jadi perlu bentuk lampau.",
+          "先週[せんしゅう] (last week) requires the past form."
+        ],
+        [
+          "Tepat. 先週[せんしゅう]練習[れんしゅう]した曲[きょく] memakai bentuk lampau biasa た.",
+          "Correct. 先週[せんしゅう]練習[れんしゅう]した曲[きょく] uses plain past た."
+        ],
+        [
+          "Bentuk て tidak menerangkan nomina.",
+          "て-form does not modify a noun."
+        ]
+      ]
+    },
+    {
+      "id": "U17-MR-Q12",
+      "objectiveId": "G113",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk menyatakan Hana pandai bermain gitar.",
+        "Choose the best option for blank (4) to say Hana is good at guitar."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "が上手[じょうず]な",
+        "を上手[じょうず]な",
+        "が下手[へた]な",
+        "が好[す]き"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. ギターが上手[じょうず]なので (“karena pandai gitar”) cocok dengan fakta ia selalu mengajari anggota lain.",
+          "Correct. ギターが上手[じょうず]なので (“because she is good at guitar”) matches her always teaching others."
+        ],
+        [
+          "上手[じょうず] memakai が, bukan を.",
+          "上手[じょうず] takes が, not を."
+        ],
+        [
+          "Jika 下手[へた] (kurang pandai), tidak cocok dengan konteks selalu mengajari.",
+          "下手[へた] (poor at it) clashes with always teaching others."
+        ],
+        [
+          "Sebelum ので, kata sifat な memerlukan な.",
+          "Before ので, a な-adjective requires な."
+        ]
+      ]
+    },
+    {
+      "id": "U17-MR-Q13",
+      "objectiveId": "G111",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan frasa “sepatu baru”.",
+        "Complete this sentence with the phrase “new shoes”."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い langsung menempel sebelum nomina: 新[あたら]しい靴[くつ].",
+        "い-adjectives attach directly before a noun: 新[あたら]しい靴[くつ]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]、デパートで",
+            "after": "を買[か]いました。"
+          }
+        ],
+        "cues": [
+          [
+            "sepatu (靴[くつ]) yang baru (新[あたら]しい)",
+            "shoes (靴[くつ]) that are new (新[あたら]しい)"
+          ]
+        ],
+        "accepted": [
+          [
+            "新[あたら]しい靴[くつ]"
+          ],
+          [
+            "あたらしいくつ"
+          ]
+        ],
+        "sample": "昨日[きのう]、デパートで新[あたら]しい靴[くつ]を買[か]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "新[あたら]しいな靴[くつ]",
+              "あたらしいなくつ"
+            ],
+            "feedback": [
+              "新[あたら]しい adalah kata sifat い, jangan tambah な: 新[あたら]しい靴[くつ].",
+              "新[あたら]しい is an い-adjective; do not add な: 新[あたら]しい靴[くつ]."
+            ]
+          },
+          {
+            "patterns": [
+              "新[あたら]しいの靴[くつ]",
+              "あたらしいのくつ"
+            ],
+            "feedback": [
+              "Jangan sisipkan の setelah kata sifat い: 新[あたら]しい靴[くつ].",
+              "Do not insert の after an い-adjective: 新[あたら]しい靴[くつ]."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U17-MR-Q14",
+      "objectiveId": "G113",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah Rina pandai berbahasa Jepang. Jawab bahwa Rina sangat pandai berbahasa Jepang.",
+        "Your friend asks if Rina is good at Japanese. Reply that Rina is very good at Japanese."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan pola N + が上手[じょうず]です: 日本語[にほんご]が上手[じょうず]です.",
+        "Use N + が上手[じょうず]です: 日本語[にほんご]が上手[じょうず]です."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "リナさんは日本語[にほんご]が上手[じょうず]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "pandai (上手[じょうず]) · sopan",
+            "skilled/good at it (上手[じょうず]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "上手[じょうず]です"
+          ],
+          [
+            "じょうずです"
+          ]
+        ],
+        "sample": "はい、とても上手[じょうず]です。",
+        "traps": [
+          {
+            "patterns": [
+              "下手[へた]です",
+              "へたです"
+            ],
+            "feedback": [
+              "Jawaban diawali はい, jadi konfirmasi dengan 上手[じょうず]です.",
+              "The reply starts with はい, so confirm with 上手[じょうず]です."
+            ]
+          },
+          {
+            "patterns": [
+              "上手[じょうず]なです",
+              "じょうずなです"
+            ],
+            "feedback": [
+              "Sebelum です, jangan sisipkan な: 上手[じょうず]です.",
+              "Before です, do not insert な: 上手[じょうず]です."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U17-MR-Q15",
+      "objectiveId": "G114",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengajakmu bermain tenis. Jawab bahwa kamu kurang pandai tenis.",
+        "Your friend invites you to play tennis. Reply that you are poor at tennis."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan pola N + が下手[へた]です: テニスが下手[へた]です.",
+        "Use N + が下手[へた]です: テニスが下手[へた]です."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "週末[しゅうまつ]、一緒[いっしょ]にテニスをしませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、私[わたし]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kurang pandai tenis (テニス · 下手[へた]) · sopan",
+            "poor at tennis (テニス · 下手[へた]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "テニスが下手[へた]です"
+          ],
+          [
+            "テニスがへたです"
+          ]
+        ],
+        "sample": "すみません、私[わたし]はテニスが下手[へた]です。",
+        "traps": [
+          {
+            "patterns": [
+              "テニスを下手[へた]です",
+              "テニスをへたです"
+            ],
+            "feedback": [
+              "Gunakan partikel が sebelum 下手[へた]です: テニスが下手[へた]です.",
+              "Use が before 下手[へた]です: テニスが下手[へた]です."
+            ]
+          },
+          {
+            "patterns": [
+              "テニスが下手[へた]なです",
+              "テニスがへたなです"
+            ],
+            "feedback": [
+              "Sebelum です, hilangkan な: テニスが下手[へた]です.",
+              "Before です, drop な: テニスが下手[へた]です."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

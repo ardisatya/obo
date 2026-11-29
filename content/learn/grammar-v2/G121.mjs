@@ -246,11 +246,15 @@ export default {
           },
           {
             "questionId": "G121-Q6",
-            "heading": "Perbaiki deskripsi ruang istirahat."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G121-Q7",
-            "heading": "Gabungkan dua deskripsi apotek."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G121-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -415,38 +419,131 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang siswa ingin mengatakan bahwa ruang istirahatnya tenang dan terang. Perbaiki kalimatnya dengan tetap menyebut “tenang” lebih dulu dan “terang” sebagai penutup sopan.",
-      "stem": "この休憩室[きゅうけいしつ]は静[しず]かくて明[あか]るいです。",
-      "options": [
-        "この休憩室[きゅうけいしつ]は静[しず]かなで明[あか]るいです。",
-        "この休憩室[きゅうけいしつ]は静[しず]かで明[あか]るいです。",
-        "この休憩室[きゅうけいしつ]は静[しず]かですで明[あか]るいです。",
-        "この休憩室[きゅうけいしつ]は明[あか]るくて静[しず]かです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menggambarkan apotek yang dekat dan praktis.",
+      "stem": "",
+      "starOrder": {
+        "before": "駅前[えきまえ]の",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 1,
-      "feedback": [
-        "静[しず]か adalah bentuk dasar. Tambahkan で langsung setelahnya. な dipakai ketika kata sifat menerangkan nomina.",
-        "静[しず]か termasuk kata sifat な, sehingga bentuk penghubungnya 静[しず]かで. 明[あか]るいです menutup kalimat dengan sopan.",
-        "Gunakan 静[しず]かで pada deskripsi pertama. Dalam rangkaian ini, です ditempatkan pada predikat akhir.",
-        "Kalimat ini gramatikal, tetapi menyebut “terang” lebih dulu. Soal meminta “tenang” sebelum “terang”."
-      ]
-    },
-    {
-      "prompt": "Apotek dekat stasiun ini mudah dijangkau dan memiliki ruang yang luas. Gabungkan kedua kalimat menjadi satu kalimat sopan. Pertahankan urutan “mudah dijangkau” lalu “luas”.",
-      "stem": "この薬局[やっきょく]は便利[べんり]です。広[ひろ]いです。",
       "options": [
-        "この薬局[やっきょく]は便利[べんり]くて広[ひろ]いです。",
-        "この薬局[やっきょく]は広[ひろ]くて便利[べんり]です。",
-        "この薬局[やっきょく]は便利[べんり]で広[ひろ]くて。",
-        "この薬局[やっきょく]は便利[べんり]で広[ひろ]いです。"
+        "近[ちか]くて",
+        "薬局[やっきょく]は",
+        "便利[べんり]",
+        "とても"
       ],
       "answer": 3,
       "feedback": [
-        "便利[べんり] termasuk kata sifat な, sehingga bentuk penghubungnya 便利[べんり]で. Bentuk ～くて dipakai untuk kata sifat い reguler.",
-        "Kalimat ini gramatikal dan menyebut kedua ciri. Urutannya dimulai dengan “luas”, sedangkan soal meminta “mudah dijangkau” lebih dulu.",
-        "広[ひろ]くて memberi kesan bahwa deskripsi masih berlanjut. Untuk menutup kalimat sopan dalam latihan ini, pakai 広[ひろ]いです.",
-        "便利[べんり]で menyebut kemudahan akses lebih dulu. 広[ひろ]いです menambahkan ciri luas sekaligus menutup kalimat dengan sopan."
+        "近[ちか]くて menyambungkan kata sifat い pertama di slot kedua.",
+        "薬局[やっきょく]は membuka topik apotek di slot pertama.",
+        "便利[べんり] menyebut sifat kedua tepat sebelum です.",
+        "Tepat. Urutannya 駅前[えきまえ]の薬局[やっきょく]は近[ちか]くてとても便利[べんり]です。"
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyambungkan dua sifat ruangan: bersih dan tenang.",
+      "stem": "",
+      "explanation": "Kata sifat な きれい disambungkan dengan で: きれいで静[しず]かです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この病院[びょういん]は",
+            "after": "静[しず]かです。"
+          }
+        ],
+        "cues": [
+          "bersih (きれい) lalu sambungkan"
+        ],
+        "accepted": [
+          [
+            "きれいで"
+          ],
+          [
+            "綺麗[きれい]で"
+          ]
+        ],
+        "sample": "この病院[びょういん]はきれいで静[しず]かです。",
+        "traps": [
+          {
+            "patterns": [
+              "きれいくて",
+              "綺麗[きれい]くて"
+            ],
+            "feedback": "きれい adalah kata sifat な (meski berakhiran い), jadi sambungannya memakai で: きれいで."
+          },
+          {
+            "patterns": [
+              "きれいな",
+              "綺麗[きれい]な"
+            ],
+            "feedback": "な menerangkan nomina. Untuk menyambung dua kata sifat, pakai きれいで."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya bagaimana dokter di klinik itu. Jawab bahwa beliau ramah dan sopan/teliti.",
+      "stem": "",
+      "explanation": "Sambungkan 親切[しんせつ] (kata sifat な) dengan で lalu tambahkan やさしいです: 親切[しんせつ]でやさしいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あのクリニックの先生[せんせい]はどんな人[ひと]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ramah (親切[しんせつ]) dan baik hati (やさしい) · sopan"
+        ],
+        "accepted": [
+          [
+            "親切[しんせつ]でやさしいです"
+          ],
+          [
+            "しんせつでやさしいです"
+          ],
+          [
+            "親切[しんせつ]で優[やさ]しいです"
+          ]
+        ],
+        "sample": "とても親切[しんせつ]でやさしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "親切[しんせつ]くてやさしいです",
+              "しんせつくてやさしいです"
+            ],
+            "feedback": "親切[しんせつ] adalah kata sifat な, jadi pakai で bukan くて: 親切[しんせつ]でやさしいです."
+          },
+          {
+            "patterns": [
+              "親切[しんせつ]とやさしいです",
+              "しんせつとやさしいです"
+            ],
+            "feedback": "Kata sifat tidak disambungkan dengan と; gunakan 親切[しんせつ]でやさしいです."
+          }
+        ]
+      }
     }
   ]
 };

@@ -135,38 +135,140 @@ export default {
       ]
     },
     {
-      "prompt": "Ken hanya sesekali menonton televisi pada malam hari. Perbaiki predikat berikut agar menyampaikan kebiasaan itu dengan あまり dan bentuk negatif sopan 〜ません.",
-      "stem": "夜[よる]はテレビをあまり見[み]ます。",
-      "options": [
-        "夜[よる]はテレビをよく見[み]ます。",
-        "夜[よる]はテレビをあまり見[み]ない。",
-        "夜[よる]はテレビをあまり見[み]ます。",
-        "夜[よる]はテレビをあまり見[み]ません。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa akhir-akhir ini kamu tidak terlalu sering menonton TV.",
+      "stem": "",
+      "starOrder": {
+        "before": "最近[さいきん]、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "テレビを",
+        "あまり",
+        "見[み]ません",
+        "忙[いそが]しくて"
+      ],
+      "answer": 1,
       "feedback": [
-        "よく見[み]ます menyatakan kebiasaan sering menonton. Pertahankan makna frekuensi rendah.",
-        "Bentuk ini wajar dalam ragam biasa. Tugas meminta bentuk negatif sopan yang berakhir dengan 〜ません.",
-        "見[み]ます masih afirmatif. Untuk makna yang diminta, gunakan bentuk negatif setelah あまり.",
-        "Tepat. 見[み]ません adalah bentuk negatif sopan. Bersama あまり, bentuk itu menyampaikan bahwa Ken jarang menonton pada malam hari."
+        "テレビを adalah objek di slot ketiga.",
+        "Tepat. Urutannya 最近[さいきん]、忙[いそが]しくてあまりテレビを見[み]ません。",
+        "見[み]ません adalah predikat negatif pasangan あまり di slot terakhir.",
+        "忙[いそが]しくて memberi alasan di slot pertama."
       ]
     },
     {
-      "prompt": "Sora membaca catatan perjalanan tentang kendaraan di stasiun pada jam keberangkatan yang sedang dibahas. Pilih informasi yang didukung oleh dua kalimat berikut.",
-      "stem": "この時間[じかん]は電車[でんしゃ]があまり来[き]ません。バスはよく来[き]ます。",
-      "options": [
-        "Pada jam seperti ini, kereta jarang datang dan bus sering datang.",
-        "Kereta sama sekali tidak datang pada jam seperti ini, dan bus sering datang.",
-        "Kereta jarang datang sepanjang hari, dan bus sering datang.",
-        "Pada jam seperti ini, kereta sering datang dan bus jarang datang."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. この時間[じかん]は menetapkan jam yang dibahas. あまり来[き]ません menyebut frekuensi rendah untuk kereta dan よく来[き]ます menyebut frekuensi tinggi untuk bus.",
-        "あまり来[き]ません menyatakan frekuensi rendah. Kalimat tersebut belum memberi cukup informasi untuk menyatakan tidak ada kedatangan sama sekali.",
-        "この時間[じかん]は membatasi catatan pada jam yang sedang dibahas. Jadwal sepanjang hari memerlukan informasi lain.",
-        "Predikat setelah 電車[でんしゃ] memakai あまり来[き]ません. Sebaliknya, predikat untuk bus memakai よく来[き]ます."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa restoran itu tidak terlalu mahal.",
+      "stem": "",
+      "explanation": "あまり berpasangan dengan bentuk negatif kata sifat い: あまり高[たか]くないです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あのレストランは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak terlalu mahal (高[たか]い) · sopan"
+        ],
+        "accepted": [
+          [
+            "あまり高[たか]くないです"
+          ],
+          [
+            "あまりたかくないです"
+          ],
+          [
+            "あまり高[たか]くありません"
+          ],
+          [
+            "あまりたかくありません"
+          ]
+        ],
+        "sample": "あのレストランはあまり高[たか]くないです。",
+        "traps": [
+          {
+            "patterns": [
+              "あまり高[たか]いです",
+              "あまりたかいです"
+            ],
+            "feedback": "あまり wajib berpasangan dengan bentuk negatif: あまり高[たか]くないです."
+          },
+          {
+            "patterns": [
+              "全然[ぜんぜん]高[たか]くないです",
+              "ぜんぜんたかくないです"
+            ],
+            "feedback": "全然[ぜんぜん] berarti “sama sekali tidak”. Untuk “tidak terlalu”, pakai あまり高[たか]くないです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah hari ini cuaca panas. Jawab bahwa hari ini tidak terlalu panas.",
+      "stem": "",
+      "explanation": "Gunakan あまり + 暑[あつ]くないです untuk menyangkal secara lunak.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今日[きょう]は暑[あつ]いですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、今日[きょう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak terlalu panas (暑[あつ]い) · sopan"
+        ],
+        "accepted": [
+          [
+            "あまり暑[あつ]くないです"
+          ],
+          [
+            "あまりあつくないです"
+          ],
+          [
+            "あまり暑[あつ]くありません"
+          ],
+          [
+            "あまりあつくありません"
+          ]
+        ],
+        "sample": "いいえ、今日[きょう]はあまり暑[あつ]くないです。",
+        "traps": [
+          {
+            "patterns": [
+              "あまり暑[あつ]いです",
+              "あまりあついです"
+            ],
+            "feedback": "Pasangan あまり harus bentuk negatif: あまり暑[あつ]くないです."
+          },
+          {
+            "patterns": [
+              "あまり寒[さむ]くないです",
+              "あまりさむくないです"
+            ],
+            "feedback": "Pertanyaan menanyakan panas (暑[あつ]い), jadi jawab あまり暑[あつ]くないです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan frekuensi rendah atau tingkat sifat yang tidak tinggi dengan あまり dan predikat negatif.",
@@ -459,11 +561,15 @@ export default {
           },
           {
             "questionId": "G128-Q6",
-            "heading": "Perbaiki bentuk predikat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G128-Q7",
-            "heading": "Baca kebiasaan pada jam tertentu"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G128-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

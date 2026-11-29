@@ -148,38 +148,128 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin menanyakan kepada teman dekat apakah besok hari libur. Perbaiki pertanyaan nominal berikut agar menjadi pertanyaan santai yang sederhana tanpa partikel akhir tambahan.",
-      "stem": "明日[あした]、休[やす]みだですか。",
-      "options": [
-        "明日[あした]、休[やす]みですか。",
-        "今日[きょう]、休[やす]み？",
-        "明日[あした]、休[やす]みだよ。",
-        "明日[あした]、休[やす]み？"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan dengan santai apakah temanmu besok senggang.",
+      "stem": "",
+      "starOrder": {
+        "before": "ねえ、",
+        "after": "？",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        2,
+        3,
+        0
       ],
-      "answer": 3,
+      "options": [
+        "暇[ひま]",
+        "明日[あした]",
+        "の午後[ごご]",
+        "って"
+      ],
+      "answer": 2,
       "feedback": [
-        "休[やす]みですか sesuai untuk pertanyaan sopan. Soal meminta ragam santai.",
-        "Bentuk tanya santainya sesuai, tetapi 今日[きょう] berarti hari ini. Pertanyaannya tentang besok.",
-        "だよ menjadikannya pemberitahuan bahwa besok libur.",
-        "Tepat. Nomina 休[やす]み langsung diikuti tanda tanya dalam pertanyaan santai ini."
+        "暇[ひま] menutup pertanyaan santai kata sifat な tanpa だ di slot terakhir.",
+        "明日[あした] membuka keterangan waktu di slot pertama.",
+        "Tepat. Urutannya ねえ、明日[あした]の午後[ごご]って暇[ひま]？",
+        "って menandai topik santai di slot ketiga."
       ]
     },
     {
-      "prompt": "Teman dekatmu mengirim pesan ini saat kalian mencari waktu untuk bertemu. Ia sedang menanyakan apa?",
-      "stem": "明日[あした]、忙[いそが]しい？",
-      "options": [
-        "Apakah kamu sibuk besok.",
-        "Apakah kamu sibuk hari ini.",
-        "Apakah besok sekolah libur.",
-        "Apakah kamu sudah makan."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 明日[あした] menunjukkan waktu besok dan 忙[いそが]しい？ menanyakan apakah kamu sibuk.",
-        "Untuk hari ini, kata waktunya 今日[きょう]. Pesan memakai 明日[あした].",
-        "Pesan memakai kata sifat 忙[いそが]しい untuk menanyakan kesibukanmu, tanpa menyebut jadwal sekolah.",
-        "Tidak ada predikat makan dalam pesan. Temanmu ingin tahu apakah kamu sibuk besok."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pertanyaan santai kepada teman akrab: “Kamu mau minum kopi?”",
+      "stem": "",
+      "explanation": "Gunakan bentuk biasa kamus 飲[の]む dengan intonasi tanya tanpa か: 飲[の]む？",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "コーヒー、",
+            "after": "？"
+          }
+        ],
+        "cues": [
+          "minum? (飲[の]む · bentuk biasa santai)"
+        ],
+        "accepted": [
+          [
+            "飲[の]む"
+          ],
+          [
+            "のむ"
+          ]
+        ],
+        "sample": "コーヒー、飲[の]む？",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]みますか",
+              "のみますか"
+            ],
+            "feedback": "Untuk teman akrab dalam pertanyaan bentuk biasa, pakai bentuk biasa tanpa か: 飲[の]む."
+          },
+          {
+            "patterns": [
+              "飲[の]むだ",
+              "のむだ"
+            ],
+            "feedback": "Verba tidak pernah diikuti だ: cukup 飲[の]む."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Teman dekatmu baru kembali dari toko buku. Tanyakan dengan santai apakah ia membeli sesuatu.",
+      "stem": "",
+      "explanation": "Ubah 買[か]いましたか menjadi bentuk biasa lampau 買[か]った dengan tanda tanya: 買[か]った？",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今[いま]、本屋[ほんや]から帰[かえ]ってきたよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "へえ、何[なに]か",
+            "after": "？"
+          }
+        ],
+        "cues": [
+          "beli? (買[か]う · lampau biasa santai)"
+        ],
+        "accepted": [
+          [
+            "買[か]った"
+          ],
+          [
+            "かった"
+          ]
+        ],
+        "sample": "へえ、何[なに]か買[か]った？",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]いましたか",
+              "かいましたか"
+            ],
+            "feedback": "Sesuaikan gaya santai dengan teman akrab: gunakan bentuk biasa 買[か]った."
+          },
+          {
+            "patterns": [
+              "買[か]っただ",
+              "かっただ"
+            ],
+            "feedback": "Verba bentuk た tidak diikuti だ: cukup 買[か]った."
+          }
+        ]
+      }
     }
   ],
   "meaningPage": {
@@ -405,11 +495,15 @@ export default {
           },
           {
             "questionId": "G127-Q6",
-            "heading": "Memperbaiki pertanyaan tentang libur"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G127-Q7",
-            "heading": "Membaca pesan singkat"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G127-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

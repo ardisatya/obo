@@ -288,11 +288,15 @@ export default {
           },
           {
             "questionId": "G103-Q6",
-            "heading": "Catatan belajar"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G103-Q7",
-            "heading": "Rencana bacaan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G103-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -468,38 +472,128 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang pelajar ingin menulis “Saya ingin melanjutkan belajar bahasa Jepang.” Pilih perbaikan yang mempertahankan maksudnya.",
-      "stem": "日本語[にほんご]の勉強[べんきょう]を続[つづ]けますたいです。",
-      "options": [
-        "日本語[にほんご]の勉強[べんきょう]を続[つづ]けるたいです。",
-        "日本語[にほんご]の勉強[べんきょう]を続[つづ]けます。",
-        "日本語[にほんご]の勉強[べんきょう]を続[つづ]けたいですます。",
-        "日本語[にほんご]の勉強[べんきょう]を続[つづ]けたいです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan keinginan makan ramen di Hokkaido.",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        0,
+        2,
+        1
       ],
-      "answer": 3,
+      "options": [
+        "北海道[ほっかいどう]で",
+        "食[た]べたい",
+        "ラーメンを",
+        "いつか"
+      ],
+      "answer": 2,
       "feedback": [
-        "続[つづ]ける masih berbentuk kamus. Ambil pangkal 続[つづ]け dari 続[つづ]けます sebelum menambahkan たいです.",
-        "続[つづ]けます dapat menyatakan rencana melanjutkan dalam konteks yang sesuai. Kalimat yang diminta menyatakan keinginan.",
-        "続[つづ]けたいです sudah menyatakan keinginan secara sopan. Tambahan ます di akhir bentuk itu keliru.",
-        "Setelah ます dilepas, pangkal 続[つづ]け menerima たいです. Artinya sesuai dengan keinginan untuk melanjutkan belajar."
+        "北海道[ほっかいどう]で menyatakan tempat kegiatan di slot kedua.",
+        "食[た]べたい menutup predikat keinginan tepat sebelum です.",
+        "Tepat. Urutannya 私[わたし]はいつか北海道[ほっかいどう]でラーメンを食[た]べたいです。",
+        "いつか membuka keterangan waktu di slot pertama."
       ]
     },
     {
-      "prompt": "Kamu sedang menulis daftar bacaan dan ingin mengatakan bahwa kamu ingin membaca majalah ini. Lengkapi kalimatnya. この berarti “ini”, dan 雑誌[ざっし] berarti “majalah”.",
-      "stem": "この雑誌[ざっし]を＿＿＿。",
-      "options": [
-        "読[よ]むたいです",
-        "読[よ]みたいです",
-        "読[よ]みます",
-        "見[み]たいです"
-      ],
-      "answer": 1,
-      "feedback": [
-        "読[よ]む adalah bentuk kamus. Dari 読[よ]みます, lepas ます untuk mendapatkan 読[よ]み.",
-        "読[よ]み + たいです menyatakan keinginan membaca. この雑誌[ざっし]を menyebut majalah yang ingin dibaca.",
-        "読[よ]みます dapat dipakai untuk memberi tahu bahwa kamu akan membacanya. Untuk mengutarakan keinginan, gunakan たいです.",
-        "見[み]たいです dapat berarti ingin melihat atau melihat-lihat majalah. Soal meminta tindakan membaca secara eksplisit, jadi gunakan 読[よ]む."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu ingin minum teh hangat.",
+      "stem": "",
+      "explanation": "Ambil akar ます dari 飲[の]みます (飲[の]み) lalu tambahkan たいです: 飲[の]みたいです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "寒[さむ]いですから、温[あたた]かいお茶[ちゃ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ingin minum (飲[の]む) · sopan"
+        ],
+        "accepted": [
+          [
+            "飲[の]みたいです"
+          ],
+          [
+            "のみたいです"
+          ]
+        ],
+        "sample": "寒[さむ]いですから、温[あたた]かいお茶[ちゃ]を飲[の]みたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]むたいです",
+              "のむたいです"
+            ],
+            "feedback": "たいです menempel pada akar ます, bukan bentuk kamus: 飲[の]みたいです."
+          },
+          {
+            "patterns": [
+              "飲[の]みがほしいです",
+              "のみがほしいです"
+            ],
+            "feedback": "Untuk menginginkan tindakan (minum), pakai Vたいです: 飲[の]みたいです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apa yang ingin kamu lakukan saat liburan musim panas. Jawab bahwa kamu ingin pergi ke Kyoto.",
+      "stem": "",
+      "explanation": "Akar ます dari 行[い]きます adalah 行[い]き, lalu tambahkan たいです: 京都[きょうと]へ行[い]きたいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "夏休[なつやす]みに何[なに]をしたいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "京都[きょうと]へ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ingin pergi (行[い]く) · sopan"
+        ],
+        "accepted": [
+          [
+            "行[い]きたいです"
+          ],
+          [
+            "いきたいです"
+          ]
+        ],
+        "sample": "京都[きょうと]へ行[い]きたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]くたいです",
+              "いくたいです"
+            ],
+            "feedback": "Ubah 行[い]く ke akar ます dulu menjadi 行[い]き, lalu tambah たいです: 行[い]きたいです."
+          },
+          {
+            "patterns": [
+              "行[い]きますたいです",
+              "いきますたいです"
+            ],
+            "feedback": "Hapus ます sebelum menempelkan たいです: 行[い]きたいです."
+          }
+        ]
+      }
     }
   ],
   "formation": {

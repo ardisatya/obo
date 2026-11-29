@@ -296,11 +296,15 @@ export default {
           },
           {
             "questionId": "G123-Q6",
-            "heading": "Catatan tentang majalah"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G123-Q7",
-            "heading": "Kunjungan teman"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G123-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -491,38 +495,128 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu sudah membaca majalah, lalu menelepon. Perbaiki bagian waktu pada kalimat berikut. 雑誌[ざっし] berarti “majalah”.",
-      "stem": "雑誌[ざっし]を読[よ]んで後[あと]で、電話[でんわ]をしました。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa setelah makan, kamu minum obat.",
+      "stem": "",
+      "starOrder": {
+        "before": "毎日[まいにち]、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        0,
+        2,
+        1
+      ],
       "options": [
-        "雑誌[ざっし]を読[よ]んだ後[あと]で",
-        "雑誌[ざっし]を読[よ]む後[あと]で",
-        "雑誌[ざっし]を読[よ]みました後[あと]で",
-        "雑誌[ざっし]を読[よ]む前[まえ]に"
+        "後[あと]で、",
+        "飲[の]みます",
+        "薬[くすり]を",
+        "ご飯[はん]を食[た]べた"
       ],
       "answer": 0,
       "feedback": [
-        "読[よ]んだ adalah bentuk た dari 読[よ]む. で pada 後[あと]で tetap dipakai.",
-        "読[よ]む berbentuk kamus. Gunakan 読[よ]んだ sebelum 後[あと]で.",
-        "読[よ]みました adalah bentuk lampau sopan. Pada klausa waktu yang sedang dilatih, gunakan bentuk biasa 読[よ]んだ.",
-        "読[よ]む前[まえ]に gramatikal dan berarti “sebelum membaca”. Frasa itu akan menempatkan kegiatan menelepon lebih dulu."
+        "Tepat. Urutannya 毎日[まいにち]、ご飯[はん]を食[た]べた後[あと]で、薬[くすり]を飲[の]みます。",
+        "飲[の]みます menutup tindakan kedua di slot terakhir.",
+        "薬[くすり]を adalah objek tindakan kedua di slot ketiga.",
+        "ご飯[はん]を食[た]べた adalah tindakan pertama dalam bentuk た di slot pertama."
       ]
     },
     {
-      "prompt": "Kemarin temanmu datang. Sesudah ia tiba, kalian bermain gim. Pilih frasa yang melengkapi laporan itu. ゲームをする berarti “bermain gim”.",
-      "stem": "＿＿＿、一緒[いっしょ]にゲームをしました。",
-      "options": [
-        "友達[ともだち]が来[く]る前[まえ]に",
-        "友達[ともだち]が来[き]て後[あと]で",
-        "友達[ともだち]が来[き]た後[あと]で",
-        "友達[ともだち]が来[き]ました後[あと]で"
-      ],
-      "answer": 2,
-      "feedback": [
-        "Frasa ini berarti “sebelum teman datang”. Dalam cerita, kalian bermain setelah teman tiba.",
-        "来[き]て adalah bentuk て. Ubah akhiran て menjadi た sebelum 後[あと]で.",
-        "来[き]た後[あと]で menempatkan kedatangan teman sebagai patokan. Predikat ゲームをしました melaporkan kegiatan yang menyusul.",
-        "来[き]ました adalah bentuk lampau sopan. Pada pola ini, pakai 来[き]た sebelum 後[あと]で dan pertahankan bentuk sopan pada predikat utama."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa setelah pekerjaan selesai, kamu akan pergi ke klinik.",
+      "stem": "",
+      "explanation": "Gunakan bentuk た 終[お]わった + 後[あと]で: 終[お]わった後[あと]で.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "仕事[しごと]が",
+            "after": "、病院[びょういん]へ行[い]きます。"
+          }
+        ],
+        "cues": [
+          "setelah selesai (終[お]わる)"
+        ],
+        "accepted": [
+          [
+            "終[お]わった後[あと]で"
+          ],
+          [
+            "おわったあとで"
+          ]
+        ],
+        "sample": "仕事[しごと]が終[お]わった後[あと]で、病院[びょういん]へ行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "終[お]わる後[あと]で",
+              "おわるあとで"
+            ],
+            "feedback": "Sebelum 後[あと]で, verba selalu memakai bentuk た (bukan kamus): 終[お]わった後[あと]で."
+          },
+          {
+            "patterns": [
+              "終[お]わった前[まえ]に",
+              "おわったまえに"
+            ],
+            "feedback": "前[まえ]に berarti “sebelum”; untuk “setelah”, pakai 終[お]わった後[あと]で."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Apoteker bertanya kapan kamu akan minum obatnya. Jawab bahwa kamu akan meminumnya setelah makan malam.",
+      "stem": "",
+      "explanation": "Ubah 食[た]べる ke bentuk た (食[た]べた) lalu tambahkan 後[あと]で: 食[た]べた後[あと]で飲[の]みます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この薬[くすり]はいつ飲[の]みますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "晩[ばん]ご飯[はん]を",
+            "after": "飲[の]みます。"
+          }
+        ],
+        "cues": [
+          "setelah makan (食[た]べる)"
+        ],
+        "accepted": [
+          [
+            "食[た]べた後[あと]で"
+          ],
+          [
+            "たべたあとで"
+          ]
+        ],
+        "sample": "晩[ばん]ご飯[はん]を食[た]べた後[あと]で飲[の]みます。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べる後[あと]で",
+              "たべるあとで"
+            ],
+            "feedback": "Gunakan bentuk た sebelum 後[あと]で: 食[た]べた後[あと]で."
+          },
+          {
+            "patterns": [
+              "食[た]べたの後[あと]で",
+              "たべたのあとで"
+            ],
+            "feedback": "Verba langsung menempel pada 後[あと]で tanpa の: 食[た]べた後[あと]で."
+          }
+        ]
+      }
     }
   ],
   "formation": {

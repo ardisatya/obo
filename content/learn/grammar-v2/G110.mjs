@@ -301,11 +301,15 @@ export default {
           },
           {
             "questionId": "G110-Q6",
-            "heading": "Catatan bacaan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G110-Q7",
-            "heading": "Rencana membaca"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G110-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -511,38 +515,128 @@ export default {
       ]
     },
     {
-      "prompt": "Kelasnya sudah selesai. Perbaiki catatan ini agar berarti “teks yang dibaca di kelas”.",
-      "stem": "授業[じゅぎょう]で読[よ]みました文章[ぶんしょう]",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut foto yang diambil di Jepang.",
+      "stem": "",
+      "starOrder": {
+        "before": "これは",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
+      ],
       "options": [
-        "授業[じゅぎょう]で読[よ]んだ文章[ぶんしょう]",
-        "授業[じゅぎょう]で読[よ]む文章[ぶんしょう]",
-        "授業[じゅぎょう]で読[よ]んで文章[ぶんしょう]",
-        "授業[じゅぎょう]で読[よ]んだの文章[ぶんしょう]"
+        "撮[と]った",
+        "日本[にほん]で",
+        "写真[しゃしん]",
+        "私[わたし]が"
       ],
       "answer": 0,
       "feedback": [
-        "読[よ]んだ adalah bentuk た dari 読[よ]む. Letakkan bentuk biasa ini langsung sebelum 文章[ぶんしょう].",
-        "読[よ]む文章[ぶんしょう] bisa dipakai saat membicarakan rencana membaca. Pada catatan ini, tindakan membaca sudah terjadi.",
-        "読[よ]んで adalah bentuk て. Ubah bagian akhir で menjadi だ untuk membentuk 読[よ]んだ.",
-        "読[よ]んだ sudah tepat. Hubungkan langsung dengan 文章[ぶんしょう] tanpa の."
+        "Tepat. Urutannya これは私[わたし]が日本[にほん]で撮[と]った写真[しゃしん]です。",
+        "日本[にほん]で menyebut tempat pengambilan foto di slot kedua.",
+        "写真[しゃしん] adalah nomina inti yang diterangkan di slot keempat.",
+        "私[わたし]が adalah subjek dalam klausa penerang di slot pertama."
       ]
     },
     {
-      "prompt": "Pagi ini guru sudah memilih satu teks. Besok kamu akan membacanya. Pilih kalimat yang menyebut waktu pemilihan dan waktu membacanya dengan tepat. 明日[あした] berarti “besok”.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut dengan frasa “kue yang dibuat ibu”.",
       "stem": "",
-      "options": [
-        "先生[せんせい]が昨日[きのう]選[えら]んだ文章[ぶんしょう]を明日[あした]読[よ]みます。",
-        "先生[せんせい]が今日[きょう]選[えら]んだ文章[ぶんしょう]を今日[きょう]読[よ]みます。",
-        "先生[せんせい]が今日[きょう]選[えら]んだ文章[ぶんしょう]を明日[あした]読[よ]みます。",
-        "先生[せんせい]が昨日[きのう]選[えら]んだ文章[ぶんしょう]を今日[きょう]読[よ]みます。"
-      ],
-      "answer": 2,
-      "feedback": [
-        "明日[あした] sudah tepat untuk membaca. Namun 昨日[きのう] dalam klausa menempatkan pemilihan teks pada kemarin.",
-        "今日[きょう] tepat untuk pemilihan teks. Yang mengikuti を juga 今日[きょう], sehingga kalimat menjadwalkan membaca pada hari ini.",
-        "今日[きょう] berada dalam klausa dan menerangkan 選[えら]んだ. 明日[あした] berada setelah frasa objek dan menerangkan 読[よ]みます.",
-        "Kalimatnya gramatikal. 昨日[きのう] menempatkan pemilihan pada kemarin, dan 今日[きょう] menempatkan kegiatan membaca pada hari ini."
-      ]
+      "explanation": "Gunakan bentuk lampau biasa 作[つく]った langsung sebelum ケーキ: 母[はは]が作[つく]ったケーキ.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このケーキは",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "kue (ケーキ) yang dibuat ibu (母[はは]が作[つく]る · lampau)"
+        ],
+        "accepted": [
+          [
+            "母[はは]が作[つく]ったケーキ"
+          ],
+          [
+            "ははがつくったケーキ"
+          ]
+        ],
+        "sample": "このケーキは母[はは]が作[つく]ったケーキです。",
+        "traps": [
+          {
+            "patterns": [
+              "母[はは]が作[つく]りましたケーキ",
+              "ははがつくりましたケーキ"
+            ],
+            "feedback": "Sebelum nomina, pakai bentuk lampau biasa 作[つく]った, bukan 作[つく]りました."
+          },
+          {
+            "patterns": [
+              "母[はは]が作[つく]るケーキ",
+              "ははがつくるケーキ"
+            ],
+            "feedback": "Kue sudah selesai dibuat, jadi pakai bentuk た: 母[はは]が作[つく]ったケーキ."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya tas apa yang kamu pegang. Jawab bahwa ini tas yang kamu beli kemarin.",
+      "stem": "",
+      "explanation": "Ubah 買[か]う ke bentuk た (買[か]った) lalu tempatkan langsung sebelum かばん: 昨日[きのう]買[か]ったかばんです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すてきなかばんですね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ありがとう。これは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tas (かばん) yang dibeli kemarin (昨日[きのう]買[か]う · lampau) · sopan"
+        ],
+        "accepted": [
+          [
+            "昨日[きのう]買[か]ったかばんです"
+          ],
+          [
+            "きのうかったかばんです"
+          ]
+        ],
+        "sample": "ありがとう。これは昨日[きのう]買[か]ったかばんです。",
+        "traps": [
+          {
+            "patterns": [
+              "昨日[きのう]買[か]いましたかばんです",
+              "きのうかいましたかばんです"
+            ],
+            "feedback": "Gunakan bentuk biasa lampau 買[か]った sebelum かばん: 昨日[きのう]買[か]ったかばんです."
+          },
+          {
+            "patterns": [
+              "昨日[きのう]買[か]うかばんです",
+              "きのうかうかばんです"
+            ],
+            "feedback": "Karena dibeli kemarin, gunakan bentuk lampau 買[か]った: 昨日[きのう]買[か]ったかばんです."
+          }
+        ]
+      }
     }
   ],
   "formation": {

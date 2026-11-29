@@ -298,11 +298,15 @@ export default {
           },
           {
             "questionId": "G122-Q6",
-            "heading": "Catatan kunjungan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G122-Q7",
-            "heading": "Janji temu"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G122-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -488,38 +492,128 @@ export default {
       ]
     },
     {
-      "prompt": "Seseorang ingin mengatakan “Saya pernah pergi ke dokter gigi itu.” Perbaiki bagian yang keliru sambil mempertahankan maksud tersebut.",
-      "stem": "あの歯医者[はいしゃ]に行[い]きましたことがあります。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu pernah pergi ke rumah sakit Jepang.",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        1,
+        3,
+        0
+      ],
       "options": [
-        "あの歯医者[はいしゃ]に行[い]ってことがあります。",
-        "あの歯医者[はいしゃ]に行[い]ったことがありません。",
-        "あの歯医者[はいしゃ]に行[い]きました。",
-        "あの歯医者[はいしゃ]に行[い]ったことがあります。"
+        "あります",
+        "行[い]った",
+        "日本[にほん]の病院[びょういん]へ",
+        "ことが"
       ],
       "answer": 3,
       "feedback": [
-        "行[い]って masih berbentuk て. Ubah akhiran て menjadi た untuk mendapatkan 行[い]った sebelum こと.",
-        "行[い]った sudah tepat, dan kalimatnya gramatikal. ありません mengubah maksudnya menjadi “belum pernah”.",
-        "行[い]きました bisa melaporkan kunjungan yang sudah terjadi. Untuk menyebut pengalaman secara eksplisit, gunakan bentuk た diikuti ことがあります.",
-        "行[い]った adalah bentuk た dari 行[い]く. Ketika diikuti ことがあります, hasilnya menyatakan pengalaman pergi ke dokter gigi itu."
+        "あります menutup pola pengalaman di slot terakhir.",
+        "行[い]った (bentuk た) menerangkan こと di slot kedua.",
+        "日本[にほん]の病院[びょういん]へ menyebut tujuan pengalaman di slot pertama.",
+        "Tepat. Urutannya 私[わたし]は日本[にほん]の病院[びょういん]へ行[い]ったことがあります。"
       ]
     },
     {
-      "prompt": "Kamu sedang membantu teman menelepon klinik. Kamu ingin tahu apakah ia pernah membuat janji temu sebelumnya. Kamu belum tahu jawabannya dan bertanya secara netral. Lengkapi pertanyaannya.",
-      "stem": "前[まえ]に予約[よやく]を＿＿＿。",
-      "options": [
-        "しませんでしたか",
-        "したことがありますか",
-        "したことがあります",
-        "したことがありません"
-      ],
-      "answer": 1,
-      "feedback": [
-        "しませんでしたか memakai bentuk tanya negatif lampau. Bentuk itu bisa dipakai untuk mengecek apakah suatu janji temu tertentu tidak dibuat. Di sini kamu bertanya apakah teman pernah membuat janji temu.",
-        "した adalah bentuk た dari する. ことがありますか menjadikannya pertanyaan tentang pengalaman membuat janji temu.",
-        "したことがあります mengabarkan bahwa pengalaman itu ada. Tambahkan か untuk menanyakannya.",
-        "したことがありません mengabarkan bahwa seseorang belum pernah membuat janji temu. Situasinya meminta pertanyaan tentang pengalaman teman."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu pernah berendam di pemandian air panas.",
+      "stem": "",
+      "explanation": "Gunakan bentuk lampau biasa 入[はい]った + ことがあります: 入[はい]ったことがあります.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "私[わたし]は温泉[おんせん]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pernah masuk/berendam (入[はい]る) · sopan"
+        ],
+        "accepted": [
+          [
+            "入[はい]ったことがあります"
+          ],
+          [
+            "はいったことがあります"
+          ]
+        ],
+        "sample": "私[わたし]は温泉[おんせん]に入[はい]ったことがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "入[はい]ることがあります",
+              "はいることがあります"
+            ],
+            "feedback": "Vることがあります berarti “kadang-kadang”. Untuk pengalaman “pernah”, pakai Vた: 入[はい]ったことがあります."
+          },
+          {
+            "patterns": [
+              "入[はい]りましたことがあります",
+              "はいりましたことがあります"
+            ],
+            "feedback": "Sebelum ことがあります, gunakan bentuk た biasa: 入[はい]ったことがあります."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu pernah mendaki Gunung Fuji. Jawab bahwa kamu belum pernah mendakinya.",
+      "stem": "",
+      "explanation": "Gunakan 登[のぼ]ったことがありません untuk menyatakan tidak pernah mengalami.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "富士山[ふじさん]に登[のぼ]ったことがありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、まだ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "belum pernah mendaki (登[のぼ]る) · sopan"
+        ],
+        "accepted": [
+          [
+            "登[のぼ]ったことがありません"
+          ],
+          [
+            "のぼったことがありません"
+          ]
+        ],
+        "sample": "いいえ、まだ登[のぼ]ったことがありません。",
+        "traps": [
+          {
+            "patterns": [
+              "登[のぼ]らないことがあります",
+              "のぼらないことがあります"
+            ],
+            "feedback": "Negatif pengalaman menegasikan あります menjadi ありません, bukan verba di depannya: 登[のぼ]ったことがありません."
+          },
+          {
+            "patterns": [
+              "登[のぼ]ることがありません",
+              "のぼることがありません"
+            ],
+            "feedback": "Pola pengalaman tetap memakai bentuk た: 登[のぼ]ったことがありません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

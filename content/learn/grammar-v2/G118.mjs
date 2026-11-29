@@ -240,11 +240,15 @@ export default {
           },
           {
             "questionId": "G118-Q6",
-            "heading": "Perbaiki kalimat tentang musim."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G118-Q7",
-            "heading": "Ceritakan perubahan cuaca setelah hujan."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G118-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -409,38 +413,128 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin mengatakan bahwa ketika musim dingin tiba, cuaca biasanya jadi dingin. Perbaiki bentuk 寒[さむ]い sebelum なります. Pertahankan makna dan bentuk verba itu.",
-      "stem": "冬[ふゆ]は寒[さむ]いなります。",
-      "options": [
-        "冬[ふゆ]は寒[さむ]くなります。",
-        "冬[ふゆ]は寒[さむ]いくなります。",
-        "冬[ふゆ]は寒[さむ]なります。",
-        "冬[ふゆ]は寒[さむ]くてなります。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa di bulan November cuaca menjadi dingin.",
+      "stem": "",
+      "starOrder": {
+        "before": "十一月[じゅういちがつ]に",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        3,
+        1,
+        0
       ],
-      "answer": 0,
+      "options": [
+        "なります",
+        "寒[さむ]く",
+        "なると、",
+        "毎日[まいにち]"
+      ],
+      "answer": 1,
       "feedback": [
-        "Ganti い terakhir pada 寒[さむ]い dengan く. なります menyatakan perubahan yang biasa terjadi saat musim dingin.",
-        "Akhiran く menggantikan い terakhir. Bentuk yang dibutuhkan sebelum なります adalah 寒[さむ]く.",
-        "Pangkal 寒[さむ] perlu diikuti く agar dapat menyatakan keadaan hasil bersama なります.",
-        "寒[さむ]くて adalah bentuk yang bisa menghubungkan keterangan. Pada pola perubahan ini, gunakan 寒[さむ]く langsung sebelum なります."
+        "なります menutup predikat perubahan di slot terakhir.",
+        "Tepat. Urutannya 十一月[じゅういちがつ]になると、毎日[まいにち]寒[さむ]くなります。",
+        "なると、 menutup klausa kondisi waktu di slot pertama.",
+        "毎日[まいにち] memberi keterangan waktu di slot kedua."
       ]
     },
     {
-      "prompt": "Tadi pagi hujan. Sekarang hujannya sudah berhenti dan langit sudah cerah. Lengkapi kalimat sopan yang menyatakan bahwa cuaca sudah membaik. Gunakan bentuk perubahan dari いい.",
-      "stem": "天気[てんき]が＿＿。",
-      "options": [
-        "よくなります",
-        "いいです",
-        "いくなりました",
-        "よくなりました"
-      ],
-      "answer": 3,
-      "feedback": [
-        "よくなります sesuai untuk perubahan yang biasa atau akan terjadi. Pada soal, cuaca sudah membaik.",
-        "いいです menyatakan bahwa cuacanya bagus. Soal meminta perubahan dari hujan menjadi cerah.",
-        "いい memakai bentuk khusus よく sebelum なる. Gunakan よく sebelum なりました.",
-        "よく adalah bentuk khusus いい sebelum なる. なりました menandai bahwa perubahan itu sudah terjadi."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa langit sudah menjadi gelap.",
+      "stem": "",
+      "explanation": "Ganti akhiran い pada 暗[くら]い menjadi く lalu tambahkan なりました: 暗[くら]くなりました.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "もう六時[ろくじ]ですから、外[そと]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menjadi gelap (暗[くら]い · lampau) · sopan"
+        ],
+        "accepted": [
+          [
+            "暗[くら]くなりました"
+          ],
+          [
+            "くらくなりました"
+          ]
+        ],
+        "sample": "もう六時[ろくじ]ですから、外[そと]が暗[くら]くなりました。",
+        "traps": [
+          {
+            "patterns": [
+              "暗[くら]いになりました",
+              "くらいになりました"
+            ],
+            "feedback": "Kata sifat い berubah menjadi 〜くなります, bukan 〜いになります: 暗[くら]くなりました."
+          },
+          {
+            "patterns": [
+              "暗[くら]くなります",
+              "くらくなります"
+            ],
+            "feedback": "Karena sekarang sudah jam enam dan sudah gelap, pakai bentuk lampau 暗[くら]くなりました."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah cuaca minggu ini sudah mulai hangat. Jawab bahwa minggu ini sudah menjadi hangat.",
+      "stem": "",
+      "explanation": "Ubah 暖[あたた]かい menjadi 暖[あたた]かくなりました untuk perubahan yang sudah terjadi.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今週[こんしゅう]は少[すこ]し暖[あたた]かくなりましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menjadi hangat (暖[あたた]かい · lampau) · sopan"
+        ],
+        "accepted": [
+          [
+            "暖[あたた]かくなりました"
+          ],
+          [
+            "あたたかくなりました"
+          ]
+        ],
+        "sample": "はい、とても暖[あたた]かくなりました。",
+        "traps": [
+          {
+            "patterns": [
+              "暖[あたた]かいになりました",
+              "あたたかいになりました"
+            ],
+            "feedback": "Kata sifat い memakai く + なります, bukan に: 暖[あたた]かくなりました."
+          },
+          {
+            "patterns": [
+              "暖[あたた]かかったです",
+              "あたたかかったです"
+            ],
+            "feedback": "Untuk menyatakan perubahan keadaan (“menjadi hangat”), pakai 暖[あたた]かくなりました."
+          }
+        ]
+      }
     }
   ]
 };

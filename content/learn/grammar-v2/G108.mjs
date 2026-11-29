@@ -139,38 +139,126 @@ export default {
       ]
     },
     {
-      "prompt": "Mio tahu Ken ingin menonton film. Ia ingin bertanya alasannya dengan どうして dalam bentuk sopan berakhiran か. Perbaiki kalimat berikut sambil mempertahankan keinginan yang disebut.",
-      "stem": "どうして映画[えいが]を見[み]たいかです。",
-      "options": [
-        "いつ映画[えいが]を見[み]たいですか。",
-        "どうして映画[えいが]を見[み]ますか。",
-        "どうして映画[えいが]を見[み]たいかです。",
-        "どうして映画[えいが]を見[み]たいですか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan mengapa temanmu tidak makan roti.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "か。",
+        "starSlot": 0
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "パンを",
+        "どうして",
+        "食[た]べません",
+        "朝[あさ]は"
+      ],
+      "answer": 1,
       "feedback": [
-        "Bentuk akhirnya sudah sopan. いつ menanyakan waktu, sedangkan Mio ingin mengetahui alasan.",
-        "どうして sudah meminta alasan. 見[み]ます menanyakan alasan menonton. Mio ingin menanyakan alasan di balik keinginan Ken, jadi pertahankan 見[み]たいです.",
-        "Penanda か masih berada sebelum です. Letakkan か setelah predikat sopan lengkap 見[み]たいです.",
-        "Tepat. どうして meminta alasan, 見[み]たいです mempertahankan keinginan Ken, dan か menutup pertanyaan."
+        "パンを adalah objek langsung di slot ketiga.",
+        "Tepat. Urutannya すみません、どうして朝[あさ]はパンを食[た]べませんか。",
+        "食[た]べません mendahului か di slot keempat.",
+        "朝[あさ]は menyebut topik waktu di slot kedua."
       ]
     },
     {
-      "prompt": "Di toko, Ani (A) tahu Sora (B) berencana membeli air minum. Ani menanyakan alasannya. Baca percakapan mereka. Mengapa Sora akan membeli air?",
-      "stem": "A: どうして水[みず]を買[か]いますか。\nB: 明日[あした]、山[やま]に行[い]くからです。",
-      "options": [
-        "Besok Sora akan pergi ke gunung.",
-        "Sora baru akan membeli air besok.",
-        "Sora baru pulang dari gunung.",
-        "Ani ingin pergi ke gunung."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. Sora mengatakan bahwa besok ia akan pergi ke gunung. からです menandai rencana itu sebagai alasan membeli air.",
-        "明日[あした] menerangkan kapan Sora akan pergi ke gunung. Waktu membeli air tidak disebutkan dalam jawaban.",
-        "行[い]く menyebut rencana pergi ke gunung. 明日[あした] menempatkan rencana itu pada hari berikutnya.",
-        "Ani yang bertanya. Sora yang menjawab dan menjelaskan rencananya sendiri."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pertanyaan sopan berikut untuk menanyakan alasan temanmu pindah ke Osaka.",
+      "stem": "",
+      "explanation": "Gunakan kata tanya どうして atau なぜ di awal pertanyaan alasan.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "大阪[おおさか]へ引[ひ]っ越[こ]しますか。"
+          }
+        ],
+        "cues": [
+          "kata tanya “mengapa”"
+        ],
+        "accepted": [
+          [
+            "どうして"
+          ],
+          [
+            "なぜ"
+          ]
+        ],
+        "sample": "どうして大阪[おおさか]へ引[ひ]っ越[こ]しますか。",
+        "traps": [
+          {
+            "patterns": [
+              "どこ",
+              "どこへ"
+            ],
+            "feedback": "どこ menanyakan tempat (“di mana”), bukan alasan. Gunakan どうして atau なぜ."
+          },
+          {
+            "patterns": [
+              "どう"
+            ],
+            "feedback": "どう menanyakan cara/keadaan (“bagaimana”), bukan alasan. Pakai どうして."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu mengatakan ia tidak ikut piknik besok. Tanyakan alasannya dengan sopan.",
+      "stem": "",
+      "explanation": "Gunakan どうしてですか atau なぜですか untuk menanyakan alasan dengan ringkas dan sopan.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、明日[あした]のピクニックには行[い]けません。"
+          }
+        ],
+        "template": [
+          {
+            "before": "えっ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan “mengapa?” · sopan"
+        ],
+        "accepted": [
+          [
+            "どうしてですか"
+          ],
+          [
+            "なぜですか"
+          ]
+        ],
+        "sample": "えっ、どうしてですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どうですか"
+            ],
+            "feedback": "どうですか berarti “bagaimana?”. Untuk menanyakan alasan, gunakan どうしてですか."
+          },
+          {
+            "patterns": [
+              "何[なに]ですか",
+              "なんですか"
+            ],
+            "feedback": "Untuk menanyakan alasan (“mengapa”), gunakan どうしてですか."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menanyakan alasan suatu rencana atau pilihan dengan どうして atau なぜ dalam pertanyaan sopan.",
@@ -436,11 +524,15 @@ export default {
           },
           {
             "questionId": "G108-Q6",
-            "heading": "Perbaiki penutup pertanyaan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G108-Q7",
-            "heading": "Pahami alasan dari dialog"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G108-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

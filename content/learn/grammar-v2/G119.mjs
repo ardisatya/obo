@@ -253,11 +253,15 @@ export default {
           },
           {
             "questionId": "G119-Q6",
-            "heading": "Perbaiki komentar tentang akses."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G119-Q7",
-            "heading": "Ceritakan kondisi kantin setelah dibersihkan."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G119-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -422,38 +426,127 @@ export default {
       ]
     },
     {
-      "prompt": "Jalur baru sudah dibuka sehingga akses ke stasiun jadi lebih mudah. Perbaiki kalimat dengan mempertahankan 便利[べんり] dan bentuk なりました.",
-      "stem": "駅[えき]までのアクセスが便利[べんり]くなりました。",
-      "options": [
-        "駅[えき]までのアクセスが便利[べんり]ななりました。",
-        "駅[えき]までのアクセスが便利[べんり]になりました。",
-        "駅[えき]までのアクセスが便利[べんり]なりました。",
-        "駅[えき]までのアクセスが便利[べんり]のなりました。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamar menjadi bersih setelah dibersihkan.",
+      "stem": "",
+      "starOrder": {
+        "before": "掃除[そうじ]をして、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        2,
+        3,
+        0
       ],
-      "answer": 1,
-      "feedback": [
-        "な dipakai ketika 便利[べんり] menerangkan nomina secara langsung. Untuk menyatakan perubahan ini, gunakan に sebelum なりました.",
-        "便利[べんり] termasuk kelompok な. Bentuk dasarnya diikuti に, lalu なりました menyampaikan perubahan yang sudah terjadi.",
-        "Pada pola ini, に diperlukan untuk menandai 便利[べんり] sebagai keadaan hasil.",
-        "Pola perubahan dengan kata sifat な memakai に sesudah bentuk dasar. の tidak menandai keadaan hasil pada kalimat ini."
-      ]
-    },
-    {
-      "prompt": "Meja dan lantai kantin tadi kotor. Petugas sudah membersihkannya. Lengkapi kalimat sopan yang menceritakan bahwa kantinnya jadi bersih.",
-      "stem": "食堂[しょくどう]が＿＿。",
       "options": [
-        "きれいです",
-        "きれいになります",
-        "きれくなりました",
-        "きれいになりました"
+        "なりました",
+        "部屋[へや]が",
+        "とても",
+        "きれいに"
       ],
       "answer": 3,
       "feedback": [
-        "きれいです mendeskripsikan keadaan bersih. Soal meminta kalimat tentang perubahan dari kotor menjadi bersih.",
-        "きれいになります dapat dipakai saat perubahan akan terjadi atau untuk pola yang berulang. Petugas sudah selesai membersihkan kantin.",
-        "きれい termasuk kelompok な. Pertahankan い sebagai bagian dari きれい dan gunakan に sebelum なりました.",
-        "きれい tetap utuh dan diikuti に. なりました menyatakan perubahan yang sudah terjadi setelah kantinnya dibersihkan."
+        "なりました menutup kalimat perubahan di slot terakhir.",
+        "部屋[へや]が adalah subjek perubahan di slot pertama.",
+        "とても menguatkan kata sifat di slot kedua.",
+        "Tepat. Urutannya 掃除[そうじ]をして、部屋[へや]がとてもきれいになりました。"
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kota menjadi tenang pada malam hari.",
+      "stem": "",
+      "explanation": "Kata sifat な memakai に sebelum なります: 静[しず]かになります.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夜[よる]になると、この町[まち]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menjadi tenang (静[しず]か) · sopan"
+        ],
+        "accepted": [
+          [
+            "静[しず]かになります"
+          ],
+          [
+            "しずかになります"
+          ]
+        ],
+        "sample": "夜[よる]になると、この町[まち]は静[しず]かになります。",
+        "traps": [
+          {
+            "patterns": [
+              "静[しず]かくなります",
+              "しずかくなります"
+            ],
+            "feedback": "静[しず]か adalah kata sifat な, jadi pakai に bukan く: 静[しず]かになります."
+          },
+          {
+            "patterns": [
+              "静[しず]かななります",
+              "しずかななります"
+            ],
+            "feedback": "Sebelum なります, ganti な menjadi に: 静[しず]かになります."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu sudah sembuh setelah minum obat. Jawab bahwa kamu sudah menjadi sehat.",
+      "stem": "",
+      "explanation": "Gunakan 元気[げんき] + になりました untuk perubahan keadaan kata sifat な: 元気[げんき]になりました.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "薬[くすり]を飲[の]んで、もう大丈夫[だいじょうぶ]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、おかげさまで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menjadi sehat (元気[げんき] · lampau) · sopan"
+        ],
+        "accepted": [
+          [
+            "元気[げんき]になりました"
+          ],
+          [
+            "げんきになりました"
+          ]
+        ],
+        "sample": "はい、おかげさまで元気[げんき]になりました。",
+        "traps": [
+          {
+            "patterns": [
+              "元気[げんき]くなりました",
+              "げんきくなりました"
+            ],
+            "feedback": "元気[げんき] adalah kata sifat な, jadi sambungkan dengan に: 元気[げんき]になりました."
+          },
+          {
+            "patterns": [
+              "元気[げんき]です"
+            ],
+            "feedback": "Untuk menyatakan perubahan setelah sakit, pakai 元気[げんき]になりました."
+          }
+        ]
+      }
     }
   ]
 };

@@ -139,38 +139,128 @@ export default {
       ]
     },
     {
-      "prompt": "Yui menilai kemampuan berenangnya sendiri masih kurang. Perbaiki kalimat berikut dengan pola N bidang + が + 下手[へた]です dan pertahankan renang sebagai bidangnya.",
-      "stem": "私[わたし]は水泳[すいえい]を下手[へた]です。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa kamu kurang pandai menyanyi.",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "私[わたし]は水泳[すいえい]をします。",
-        "私[わたし]は水泳[すいえい]が下手[へた]なです。",
-        "私[わたし]はサッカーが下手[へた]です。",
-        "私[わたし]は水泳[すいえい]が下手[へた]です。"
+        "下手[へた]",
+        "歌[うた]が",
+        "です",
+        "ちょっと"
       ],
       "answer": 3,
       "feedback": [
-        "Kalimat ini wajar untuk mengatakan bahwa Yui berenang. Tugas meminta penilaian atas kemampuannya.",
-        "が sudah menandai bidang yang tepat. Dalam predikat sopan, です langsung mengikuti 下手[へた].",
-        "Bentuk penilaian sudah tepat. サッカー menyebut sepak bola, sedangkan Yui sedang menilai kemampuan berenangnya.",
-        "Tepat. 水泳[すいえい]が menandai renang sebagai bidang yang dinilai. 下手[へた]です menyampaikan penilaian Yui."
+        "下手[へた] menyatakan kurang mahir di slot ketiga.",
+        "歌[うた]が menandai bidangnya dengan が di slot pertama.",
+        "です menutup kalimat sopan di slot terakhir.",
+        "Tepat. Urutannya 私[わたし]は歌[うた]がちょっと下手[へた]です。"
       ]
     },
     {
-      "prompt": "Guru membaca catatan pribadi Sora untuk persiapan kegiatan sekolah. Sora menulis tentang dirinya sendiri. Pilih informasi yang dinyatakan sebagai kemampuan yang masih kurang.",
-      "stem": "掃除[そうじ]が好[す]きです。絵[え]が下手[へた]です。",
-      "options": [
-        "Sora kurang pandai menggambar.",
-        "Sora kurang pandai membersihkan ruangan.",
-        "Sora tidak suka menggambar.",
-        "Sora mahir menggambar."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 絵[え]が下手[へた]です menyebut penilaian Sora bahwa ia kurang pandai menggambar.",
-        "掃除[そうじ] muncul bersama 好[す]きです pada kalimat pertama. Bagian itu menyatakan kesukaan Sora.",
-        "絵[え] memang bidang yang disebut pada kalimat kedua. 下手[へた]です menilai keterampilan menggambar, sementara kesukaan Sora pada bidang itu belum disebut.",
-        "Sora menggunakan 下手[へた]です, yang menyatakan bahwa ia kurang pandai menggambar. 上手[じょうず]です akan menyampaikan penilaian mahir."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu kurang mahir berenang.",
+      "stem": "",
+      "explanation": "Gunakan partikel が sebelum 下手[へた]です: 水泳[すいえい]が下手[へた]です.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "海[うみ]は好[す]きですが、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "kurang pandai renang (水泳[すいえい] · 下手[へた]) · sopan"
+        ],
+        "accepted": [
+          [
+            "水泳[すいえい]が下手[へた]です"
+          ],
+          [
+            "すいえいがへたです"
+          ]
+        ],
+        "sample": "海[うみ]は好[す]きですが、水泳[すいえい]が下手[へた]です。",
+        "traps": [
+          {
+            "patterns": [
+              "水泳[すいえい]を下手[へた]です",
+              "すいえいをへたです"
+            ],
+            "feedback": "下手[へた]です memakai partikel が, bukan を: 水泳[すいえい]が下手[へた]です."
+          },
+          {
+            "patterns": [
+              "水泳[すいえい]が嫌[きら]いです",
+              "すいえいがきらいです"
+            ],
+            "feedback": "嫌[きら]い berarti “tidak suka”, bukan “kurang mahir”. Gunakan 水泳[すいえい]が下手[へた]です."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu pandai memasak. Jawab dengan rendah hati bahwa kamu kurang pandai memasak.",
+      "stem": "",
+      "explanation": "Gunakan pola N + が下手[へた]です: 料理[りょうり]が下手[へた]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "料理[りょうり]は上手[じょうず]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、私[わたし]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "kurang pandai memasak (料理[りょうり] · 下手[へた]) · sopan"
+        ],
+        "accepted": [
+          [
+            "料理[りょうり]が下手[へた]です"
+          ],
+          [
+            "りょうりがへたです"
+          ]
+        ],
+        "sample": "いいえ、私[わたし]は料理[りょうり]が下手[へた]です。",
+        "traps": [
+          {
+            "patterns": [
+              "料理[りょうり]を下手[へた]です",
+              "りょうりをへたです"
+            ],
+            "feedback": "Gunakan partikel が sebelum 下手[へた]です: 料理[りょうり]が下手[へた]です."
+          },
+          {
+            "patterns": [
+              "料理[りょうり]が上手[じょうず]です",
+              "りょうりがじょうずです"
+            ],
+            "feedback": "Karena jawabannya diawali いいえ, nyatakan kurang mahir dengan 料理[りょうり]が下手[へた]です."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan penilaian kemampuan dengan nomina bidang + が + 下手[へた]です dalam ragam sopan.",
@@ -435,11 +525,15 @@ export default {
           },
           {
             "questionId": "G114-Q6",
-            "heading": "Perbaiki penanda bidang"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G114-Q7",
-            "heading": "Baca catatan kemampuan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G114-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
