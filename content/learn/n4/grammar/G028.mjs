@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Rekanmu mengajak minum kopi sepulang kerja, tetapi kamu harus segera mengejar kereta berikutnya agar tidak terlambat menjemput keluarga. Lengkapi jawabanmu.",
-        "A coworker invites you for coffee after work, but you have to catch the next train so you aren’t late picking up your family. Complete your reply."
+        "Susun empat potongan berikut untuk menyatakan bahwa besok kamu harus bangun pukul lima.",
+        "Arrange the four pieces to say you have to wake up at five tomorrow."
       ],
-      "stem": "A：駅[えき]の前[まえ]で少[すこ]しお茶[ちゃ]しませんか。\nB：すみません。次[つぎ]の電車[でんしゃ]に＿＿んです。",
+      "stem": "",
+      "starOrder": {
+        "before": "一番[いちばん]早[はや]い電車[でんしゃ]に乗[の]るので、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          "乗[の]ってはいけない",
+          "いけません",
           [
-            "乗[の]ってはいけない berarti dilarang naik kereta berikutnya, tidak masuk akal sebagai alasan pulang cepat.",
-            "乗[の]ってはいけない means you are not allowed to board the next train, which makes no sense as an excuse."
+            "いけません menutup keharusan sehari-hari di slot terakhir.",
+            "いけません closes the everyday obligation in the final slot."
           ]
         ],
         [
-          "乗[の]らなくてもいい",
+          "明日[あした]は",
           [
-            "乗[の]らなくてもいい berarti tidak harus naik kereta berikutnya, sehingga tidak menjelaskan mengapa kamu menolak ajakan.",
-            "乗[の]らなくてもいい means you do not have to take the next train, failing to explain why you decline."
+            "明日[あした]は membuka topik waktu di slot pertama.",
+            "明日[あした]は opens the time topic in slot 1."
           ]
         ],
         [
-          "乗[の]りなさい",
+          "起[お]きなければ",
           [
-            "乗[の]りなさい adalah perintah tegas kepada orang lain, tidak dipakai untuk menjelaskan keharusan diri sendiri.",
-            "乗[の]りなさい is a firm command directed at someone else, not used to explain your own obligation."
+            "Tepat. Urutannya 一番[いちばん]早[はや]い電車[でんしゃ]に乗[の]るので、明日[あした]は五時[ごじ]に起[お]きなければいけません。",
+            "Correct. The order is 一番[いちばん]早[はや]い電車[でんしゃ]に乗[の]るので、明日[あした]は五時[ごじ]に起[お]きなければいけません。"
           ]
         ],
         [
-          "乗[の]らなければいけない",
+          "五時[ごじ]に",
           [
-            "Tepat. 乗[の]らなければいけないんです dengan halus menjelaskan keharusan pribadi untuk naik kereta berikutnya.",
-            "Correct. 乗[の]らなければいけないんです politely explains your personal obligation to catch the next train."
+            "五時[ごじ]に menyebut jam bangun di slot kedua.",
+            "五時[ごじ]に states the wake-up time in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Besok saya harus datang ke rumah sakit pukul sembilan”, tetapi salah membentuk verba tak beraturan 来[く]る. Pilih perbaikan yang tepat.",
-        "A learner wants to say “Tomorrow I have to come to the hospital at nine,” but misformed the irregular verb 来[く]る. Choose the correct form."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu harus membayar tagihan listrik hari ini.",
+        "Complete this sentence to say you have to pay the electricity bill today."
       ],
-      "stem": "明日[あした]は九時[くじ]に病院[びょういん]へ（来[く]るなければいけません）。",
-      "choices": [
-        [
-          "来[こ]ないなければいけません",
+      "stem": "",
+      "explanation": [
+        "Ubah 払[はら]う ke bentuk ない (払[はら]わない) → 払[はら]わなければいけません.",
+        "Change 払[はら]う to ない-form (払[はら]わない) → 払[はら]わなければいけません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今日[きょう]のうちに電気代[でんきだい]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "来[こ]ない sudah tepat sebagai bentuk ない. Ganti い terakhir dengan ければ sebelum menambahkan いけません.",
-            "来[こ]ない is the correct negative form. Replace its final い with ければ before adding いけません."
+            "harus membayar (払[はら]う · なければいけない) · sopan",
+            "must pay (払[はら]う · なければいけない) · polite"
           ]
         ],
-        [
-          "来[こ]なければいけません",
+        "accepted": [
           [
-            "Tepat. Bentuk ない tak beraturan dari 来[く]る adalah 来[こ]ない, sehingga bentuk kewajibannya menjadi 来[こ]なければいけません.",
-            "Correct. The irregular ない-form of 来[く]る is 来[こ]ない, so the obligation form is 来[こ]なければいけません."
+            "払[はら]わなければいけません"
+          ],
+          [
+            "はらわなければいけません"
           ]
         ],
-        [
-          "来[き]てはいけません",
-          [
-            "来[き]てはいけません menyatakan larangan datang. Kalimat yang diminta menyatakan kewajiban datang pukul sembilan.",
-            "来[き]てはいけません prohibits coming. The sentence needs to express an obligation to come at nine."
-          ]
-        ],
-        [
-          "来[こ]なくてもいいです",
-          [
-            "来[こ]なくてもいいです berarti tidak perlu datang ke rumah sakit. Situasinya mewajibkan kedatangan.",
-            "来[こ]なくてもいいです means you do not have to come to the hospital. The situation requires you to come."
-          ]
+        "sample": "今日[きょう]のうちに電気代[でんきだい]を払[はら]わなければいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "払[はら]あなければいけません",
+              "はらあなければいけません"
+            ],
+            "feedback": [
+              "Verba berakhiran う berubah menjadi わ pada bentuk ない: 払[はら]わなければいけません.",
+              "Verbs ending in う change to わ in the ない-form: 払[はら]わなければいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "払[はら]うなければいけません",
+              "はらうなければいけません"
+            ],
+            "feedback": [
+              "Gunakan akar ない 払[はら]わ sebelum なければいけません.",
+              "Use the ない-stem 払[はら]わ before なければいけません."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kemarin kamu harus bekerja lembur sampai malam.",
+        "Complete this sentence to say you had to work overtime until night yesterday."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 残業[ざんぎょう]する ke 残業[ざんぎょう]しなければいけませんでした untuk keharusan lampau.",
+        "Change 残業[ざんぎょう]する to 残業[ざんぎょう]しなければいけませんでした for past obligation."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]は仕事[しごと]が終[お]わらなかったので、九時[くじ]まで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harus lembur (残業[ざんぎょう]する · なければいけない · lampau) · sopan",
+            "had to work overtime (残業[ざんぎょう]する · なければいけない · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "残業[ざんぎょう]しなければいけませんでした"
+          ],
+          [
+            "ざんぎょうしなければいけませんでした"
+          ]
+        ],
+        "sample": "昨日[きのう]は仕事[しごと]が終[お]わらなかったので、九時[くじ]まで残業[ざんぎょう]しなければいけませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "残業[ざんぎょう]しなければいけません",
+              "ざんぎょうしなければいけません"
+            ],
+            "feedback": [
+              "Karena kejadiannya kemarin (昨日[きのう]), gunakan bentuk lampau いけませんでした.",
+              "Because it happened yesterday (昨日[きのう]), use past いけませんでした."
+            ]
+          },
+          {
+            "patterns": [
+              "残業[ざんぎょう]するなければいけませんでした",
+              "ざんぎょうするなければいけませんでした"
+            ],
+            "feedback": [
+              "Bentuk ない dari する adalah しない → 残業[ざんぎょう]しなければいけませんでした.",
+              "The ない-form of する is しない → 残業[ざんぎょう]しなければいけませんでした."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengajak minum teh, tetapi kamu harus segera pergi ke bank sebelum tutup.",
+        "Your friend invites you for tea, but you have to go to the bank before it closes."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 行[い]く ke 行[い]かなければいけません.",
+        "Change 行[い]く to 行[い]かなければいけません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この後[あと]、少[すこ]しお茶[ちゃ]しませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、三時[さんじ]までに銀行[ぎんこう]へ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harus pergi (行[い]く · なければいけない) · sopan",
+            "have to go (行[い]く · なければいけない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]かなければいけません"
+          ],
+          [
+            "いかなければいけません"
+          ],
+          [
+            "行[い]かなければいけないんです"
+          ],
+          [
+            "いかなければいけないんです"
+          ]
+        ],
+        "sample": "すみません、三時[さんじ]までに銀行[ぎんこう]へ行[い]かなければいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]くなければいけません",
+              "いくなければいけません"
+            ],
+            "feedback": [
+              "Gunakan akar ない 行[い]か sebelum なければいけません: 行[い]かなければいけません.",
+              "Use ない-stem 行[い]か before なければいけません: 行[い]かなければいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]かなくてもいいです",
+              "いかなくてもいいです"
+            ],
+            "feedback": [
+              "なくてもいいです berarti tidak perlu pergi, tidak cocok sebagai alasan menolak.",
+              "なくてもいいです means no need to go, which does not work as an excuse."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

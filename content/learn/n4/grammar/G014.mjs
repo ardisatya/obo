@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Temanmu (A) bertanya apakah kamu (B) bisa ikut rapat daring malam ini. Lengkapi pertanyaan A dengan bentuk potensial sopan dari 来[く]る.",
-        "Your friend (A) asks whether you (B) can make it to tonight’s online meeting. Complete A’s question with the polite potential form of 来[く]る."
+        "Susun empat potongan berikut untuk menyatakan bahwa di perpustakaan ini kamu bisa meminjam lima buku.",
+        "Arrange the four pieces to say you can borrow five books at this library."
       ],
-      "stem": "A：今夜[こんや]のミーティングに＿＿か。\nB：はい、八時[はちじ]からなら参加[さんか]できます。",
+      "stem": "",
+      "starOrder": {
+        "before": "この図書館[としょかん]では、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          "来[き]ます",
+          "借[か]りられます",
           [
-            "来[き]ます adalah bentuk sopan biasa. Di sini yang ditanyakan adalah apakah teman bisa hadir, sehingga gunakan bentuk potensial.",
-            "来[き]ます is the ordinary polite form. This question asks whether the friend can attend, so use the potential."
+            "借[か]りられます menutup kalimat potensial sopan di slot terakhir.",
+            "借[か]りられます closes the polite potential sentence in the final slot."
           ]
         ],
         [
-          "来[こ]られます",
+          "一度[いちど]に",
           [
-            "Tepat. Bentuk potensial baku dari 来[く]る adalah 来[こ]られる, dan bentuk sopannya 来[こ]られます.",
-            "Correct. The standard potential form of 来[く]る is 来[こ]られる, whose polite form is 来[こ]られます."
+            "一度[いちど]に menyatakan “sekaligus” di slot pertama.",
+            "一度[いちど]に means “at once” in slot 1."
           ]
         ],
         [
-          "くれます",
+          "五冊[ごさつ]まで",
           [
-            "くれます berasal dari くれる, yaitu “memberi kepada saya atau pihak saya”. Soal ini meminta bentuk potensial dari “datang”.",
-            "くれます comes from くれる, “give to me or someone on my side.” The question asks for the potential of “come.”"
+            "Tepat. Urutannya この図書館[としょかん]では、一度[いちど]に本[ほん]が五冊[ごさつ]まで借[か]りられます。",
+            "Correct. The order is この図書館[としょかん]では、一度[いちど]に本[ほん]が五冊[ごさつ]まで借[か]りられます。"
           ]
         ],
         [
-          "来[こ]よう",
+          "本[ほん]が",
           [
-            "来[こ]よう adalah bentuk volisional untuk mengajak atau berniat datang, bukan menanyakan kemungkinan hadir.",
-            "来[こ]よう is the volitional form for suggesting or deciding to come, not asking whether attendance is possible."
+            "本[ほん]が menandai objek bentuk potensial di slot kedua.",
+            "本[ほん]が marks the potential verb’s object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Di perpustakaan ini kita bisa mencari buku lewat komputer”, tetapi salah mengubah 検索[けんさく]する. Pilih perbaikan yang tepat.",
-        "A learner wants to say “At this library you can search for books on the computer,” but misformed 検索[けんさく]する. Choose the correct sentence."
+        "Ubah verba golongan 1 書[か]く ke bentuk potensial sopan untuk menyatakan bahwa kamu bisa menulis kanji ini.",
+        "Change Group 1 verb 書[か]く to polite potential form to say you can write this kanji."
       ],
-      "stem": "この図書館[としょかん]ではパソコンで本[ほん]が（検索[けんさく]すれる）。",
-      "choices": [
-        [
-          "検索[けんさく]される",
+      "stem": "",
+      "explanation": [
+        "Pada golongan 1, bunyi く berubah menjadi ける → 書[か]けます.",
+        "For Group 1, く changes to ける → 書[か]けます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "私[わたし]はこの漢字[かんじ]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "検索[けんさく]される adalah bentuk pasif (dicari), bukan bentuk potensial dari 検索[けんさく]する.",
-            "検索[けんさく]される is the passive form (to be searched), not the potential form of 検索[けんさく]する."
+            "bisa menulis (書[か]く · potensial) · sopan",
+            "can write (書[か]く · potential) · polite"
           ]
         ],
-        [
-          "検索[けんさく]しられる",
+        "accepted": [
           [
-            "する tidak diubah menjadi しられる; bentuk potensial tak beraturan dari する adalah できる.",
-            "する does not become しられる; the irregular potential form of する is できる."
+            "書[か]けます"
+          ],
+          [
+            "かけます"
           ]
         ],
-        [
-          "検索[けんさく]できる",
-          [
-            "Tepat. Verba する dan kata kerja majemuk 〜する selalu memakai できる untuk menyatakan bentuk potensial.",
-            "Correct. The verb する and compound 〜する verbs always replace する with できる for the potential form."
-          ]
-        ],
-        [
-          "検索[けんさく]しよう",
-          [
-            "検索[けんさく]しよう adalah bentuk volisional (ayo cari), bukan pernyataan bahwa pencarian bisa dilakukan.",
-            "検索[けんさく]しよう is the volitional form (let’s search), not a statement that searching is possible."
-          ]
+        "sample": "私[わたし]はこの漢字[かんじ]が書[か]けます。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]きられます",
+              "かきられます"
+            ],
+            "feedback": [
+              "書[か]く adalah golongan 1, jadi ubah く → けます: 書[か]けます.",
+              "書[か]く is Group 1, so change く → けます: 書[か]けます."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]くられます",
+              "かくられます"
+            ],
+            "feedback": [
+              "Gunakan bentuk potensial golongan 1: 書[か]けます.",
+              "Use the Group 1 potential form: 書[か]けます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Ubah verba tidak beraturan 来[く]る ke bentuk potensial negatif sopan: besok tidak bisa datang.",
+        "Change irregular verb 来[く]る to polite negative potential: cannot come tomorrow."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk potensial 来[く]る adalah 来[こ]られる → negatif sopan 来[こ]られません.",
+        "The potential of 来[く]る is 来[こ]られる → polite negative 来[こ]られません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、明日[あした]は用事[ようじ]があって",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak bisa datang (来[く]る · potensial negatif) · sopan",
+            "cannot come (来[く]る · negative potential) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "来[こ]られません"
+          ],
+          [
+            "こられません"
+          ]
+        ],
+        "sample": "すみません、明日[あした]は用事[ようじ]があって来[こ]られません。",
+        "traps": [
+          {
+            "patterns": [
+              "来[き]られません",
+              "きられません"
+            ],
+            "feedback": [
+              "Potensial 来[く]る dibaca 来[こ]られます, bukan 来[き]られます: 来[こ]られません.",
+              "The potential of 来[く]る is read 来[こ]られます, not 来[き]られます: 来[こ]られません."
+            ]
+          },
+          {
+            "patterns": [
+              "来[く]れません",
+              "くれません"
+            ],
+            "feedback": [
+              "Bentuk potensial 来[く]る adalah 来[こ]られません.",
+              "The potential form of 来[く]る is 来[こ]られません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu bisa berenang 100 meter. Jawab bahwa kamu bisa berenang.",
+        "Your friend asks if you can swim 100 meters. Reply that you can swim."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 泳[およ]ぐ mengubah ぐ → げます: 泳[およ]げます.",
+        "Group 1 泳[およ]ぐ changes ぐ → げます: 泳[およ]げます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "百[ひゃく]メートルぐらい泳[およ]げますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bisa berenang (泳[およ]ぐ · potensial) · sopan",
+            "can swim (泳[およ]ぐ · potential) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "泳[およ]げます"
+          ],
+          [
+            "およげます"
+          ]
+        ],
+        "sample": "はい、泳[およ]げます。",
+        "traps": [
+          {
+            "patterns": [
+              "泳[およ]ぎられます",
+              "およぎられます"
+            ],
+            "feedback": [
+              "泳[およ]ぐ adalah golongan 1, ubah ぐ → げます: 泳[およ]げます.",
+              "泳[およ]ぐ is Group 1, change ぐ → げます: 泳[およ]げます."
+            ]
+          },
+          {
+            "patterns": [
+              "泳[およ]ぎます",
+              "およぎます"
+            ],
+            "feedback": [
+              "Untuk menjawab kemampuan (“bisa berenang”), pakai potensial 泳[およ]げます.",
+              "To answer about ability (“can swim”), use potential 泳[およ]げます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

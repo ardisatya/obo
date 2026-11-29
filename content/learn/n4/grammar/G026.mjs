@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang rapat, rekan seangkatanmu baru saja menemukan dompetmu yang tertinggal lalu menyerahkannya kepadamu. Pilih ucapan terima kasih sopan langsung yang paling tepat.",
-        "In the meeting room, your same-year coworker just found your misplaced wallet and handed it back to you. Choose the best direct polite thank-you."
+        "Susun empat potongan berikut untuk berterima kasih karena teman telah menjemputmu di stasiun.",
+        "Arrange the four pieces to thank your friend for picking you up at the station."
       ],
-      "stem": "A：あっ、これ、あなたの財布[さいふ]ですよね。会議室[かいぎしつ]に忘[わす]れていましたよ。\nB：本当[ほんとう]だ！見[み]つけて＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "わざわざ",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ],
       "choices": [
         [
-          "くれました",
+          "迎[むか]えに",
           [
-            "見[み]つけてくれました adalah kalimat laporan kepada pihak ketiga, tidak alami sebagai ucapan terima kasih langsung.",
-            "見[み]つけてくれました reports the favor to a third party and sounds unnatural as a direct thank-you."
+            "迎[むか]えに menyebut tujuan menjemput di slot kedua.",
+            "迎[むか]えに states the purpose of picking up in slot 2."
           ]
         ],
         [
-          "もらえますか",
+          "駅[えき]まで",
           [
-            "もらえますか adalah permintaan agar mencarikan dompet, padahal dompetnya sudah ditemukan dan diserahkan.",
-            "もらえますか asks someone to find it, even though the wallet has already been found and returned."
+            "駅[えき]まで menyebut lokasi di slot pertama.",
+            "駅[えき]まで names the location in slot 1."
           ]
         ],
         [
-          "くれてありがとうございます",
+          "来[き]てくれて",
           [
-            "Tepat. 見[み]つけてくれてありがとうございます menyampaikan terima kasih sopan langsung kepada rekan kerja atas bantuannya menemukan dompet.",
-            "Correct. 見[み]つけてくれてありがとうございます politely thanks your coworker directly for finding the wallet."
+            "Tepat. Urutannya わざわざ駅[えき]まで迎[むか]えに来[き]てくれてありがとう。",
+            "Correct. The order is わざわざ駅[えき]まで迎[むか]えに来[き]てくれてありがとう。"
           ]
         ],
         [
-          "あげてありがとうございます",
+          "ありがとう",
           [
-            "あげて menyatakan bantuan dari pembicara ke orang lain dan tidak pernah dipakai dalam pola terima kasih ini.",
-            "あげて expresses help from the speaker to others and is never used in this thanking pattern."
+            "ありがとう menutup ucapan terima kasih di slot terakhir.",
+            "ありがとう closes the thanks in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar mengirim pesan terima kasih kepada temannya yang sudah mengajari cara membeli tiket kereta, tetapi salah memakai もらって. Pilih perbaikan yang paling alami.",
-        "A learner texts a friend to thank them for teaching how to buy a train ticket, but wrongly used もらって. Choose the most natural revision."
+        "Lengkapi ucapan terima kasih berikut karena teman telah membawakan oleh-oleh.",
+        "Complete this thank-you message for a friend who brought you a souvenir."
       ],
-      "stem": "切符[きっぷ]の買[か]い方[かた]を教[おし]えてもらってありがとう。",
-      "choices": [
-        [
-          "切符[きっぷ]の買[か]い方[かた]を教[おし]えてあげるありがとう。",
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 買[か]ってきて + くれてありがとう(ございます).",
+        "Use て-form 買[か]ってきて + くれてありがとう(ございます)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "おいしいお土産[みやげ]を",
+            "after": "ございます。"
+          }
+        ],
+        "cues": [
           [
-            "あげる berarti pembicara yang mengajari, dan bentuk kamus tidak dapat langsung bertemu ありがとう.",
-            "あげる means the speaker taught the friend, and the dictionary form cannot precede ありがとう."
+            "terima kasih sudah membelikan (買[か]う + てくれてありがとう)",
+            "thank you for buying (買[か]う + てくれてありがとう)"
           ]
         ],
-        [
-          "切符[きっぷ]の買[か]い方[かた]を教[おし]えてくれるありがとう。",
+        "accepted": [
           [
-            "Arah くれる sudah benar, tetapi sebelum ありがとう wajib diubah menjadi bentuk て くれて.",
-            "The direction of くれる is right, yet before ありがとう it must change to the て-form くれて."
+            "買[か]ってくれてありがとう"
+          ],
+          [
+            "かってくれてありがとう"
           ]
         ],
-        [
-          "切符[きっぷ]の買[か]い方[かた]を教[おし]えるくれてありがとう。",
-          [
-            "教[おし]える masih dalam bentuk kamus; ubah dulu menjadi bentuk て 教[おし]えて sebelum くれて.",
-            "教[おし]える is still in dictionary form; change it to the て-form 教[おし]えて before くれて."
-          ]
-        ],
-        [
-          "切符[きっぷ]の買[か]い方[かた]を教[おし]えてくれてありがとう。",
-          [
-            "Tepat. Ucapan terima kasih langsung yang alami memakai bentuk て ganda 教[おし]えて + くれて + ありがとう.",
-            "Correct. The natural direct thank-you uses the double て-form chain 教[おし]えて + くれて + ありがとう."
-          ]
+        "sample": "おいしいお土産[みやげ]を買[か]ってくれてありがとうございます。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]ってあげてありがとう",
+              "かってあげてありがとう"
+            ],
+            "feedback": [
+              "Untuk berterima kasih atas kebaikan orang lain, pakai てくれてありがとう (bukan てあげて).",
+              "To thank someone for a favor to you, use てくれてありがとう (never てあげて)."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]うくれてありがとう",
+              "かうくれてありがとう"
+            ],
+            "feedback": [
+              "Ubah 買[か]う ke bentuk て dulu: 買[か]ってくれてありがとう.",
+              "Change 買[か]う to て-form first: 買[か]ってくれてありがとう."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi ucapan terima kasih berikut karena temanmu sudah mengantar sampai rumah.",
+        "Complete this thank-you for a friend who saw you home."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 送[おく]って + くれてありがとう(ございました).",
+        "Take て-form 送[おく]って + くれてありがとう(ございました)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "遅[おそ]い時間[じかん]に家[いえ]まで",
+            "after": "ございました。"
+          }
+        ],
+        "cues": [
+          [
+            "terima kasih sudah mengantar (送[おく]る + てくれてありがとう)",
+            "thank you for escorting/sending me (送[おく]る + てくれてありがとう)"
+          ]
+        ],
+        "accepted": [
+          [
+            "送[おく]ってくれてありがとう"
+          ],
+          [
+            "おくってくれてありがとう"
+          ]
+        ],
+        "sample": "遅[おそ]い時間[じかん]に家[いえ]まで送[おく]ってくれてありがとうございました。",
+        "traps": [
+          {
+            "patterns": [
+              "送[おく]ってもらってありがとう",
+              "おくってもらってありがとう"
+            ],
+            "feedback": [
+              "Ungkapan terima kasih standar memakai てくれてありがとう: 送[おく]ってくれてありがとう.",
+              "The standard thank-you expression uses てくれてありがとう: 送[おく]ってくれてありがとう."
+            ]
+          },
+          {
+            "patterns": [
+              "送[おく]るくれてありがとう",
+              "おくるくれてありがとう"
+            ],
+            "feedback": [
+              "Pakai bentuk て 送[おく]って sebelum くれてありがとう.",
+              "Use て-form 送[おく]って before くれてありがとう."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu baru saja membantu memindahkan mejamu. Ucapkan terima kasih secara spesifik karena sudah membantu.",
+        "Your friend just helped you move your desk. Thank them specifically for helping."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 手伝[てつだ]ってくれてありがとう(ございます).",
+        "Use 手伝[てつだ]ってくれてありがとう(ございます)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "これで机[つくえ]の移動[いどう]は終[お]わりだね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "本当[ほんとう]に助[たす]かったよ。",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "terima kasih sudah membantu (手伝[てつだ]う + てくれてありがとう)",
+            "thank you for helping (手伝[てつだ]う + てくれてありがとう)"
+          ]
+        ],
+        "accepted": [
+          [
+            "手伝[てつだ]ってくれてありがとう"
+          ],
+          [
+            "てつだってくれてありがとう"
+          ],
+          [
+            "手伝[てつだ]ってくれてありがとうございます"
+          ],
+          [
+            "てつだってくれてありがとうございます"
+          ]
+        ],
+        "sample": "本当[ほんとう]に助[たす]かったよ。手伝[てつだ]ってくれてありがとう！",
+        "traps": [
+          {
+            "patterns": [
+              "手伝[てつだ]ってあげてありがとう",
+              "てつだってあげてありがとう"
+            ],
+            "feedback": [
+              "Karena teman yang membantumu, gunakan 手伝[てつだ]ってくれてありがとう.",
+              "Because your friend helped you, use 手伝[てつだ]ってくれてありがとう."
+            ]
+          },
+          {
+            "patterns": [
+              "手伝[てつだ]うくれてありがとう",
+              "てつだうくれてありがとう"
+            ],
+            "feedback": [
+              "Ubah ke bentuk て dulu: 手伝[てつだ]ってくれてありがとう.",
+              "Change to て-form first: 手伝[てつだ]ってくれてありがとう."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

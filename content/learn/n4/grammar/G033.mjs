@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sebagai petugas resepsionis museum, kamu ingin meminta pengunjung menunggu sebentar di lobi sebelum tur dimulai. Pilih kalimat yang tepat.",
-        "As a museum receptionist, you want to ask a visitor to wait briefly in the lobby before the tour starts. Choose the appropriate sentence."
+        "Susun empat potongan berikut untuk sorakan di lapangan lomba lari agar pelari berlari lebih cepat.",
+        "Arrange the four pieces for a cheering shout at a race telling the runner to run faster."
       ],
-      "stem": "ツアーの開始[かいし]まで、こちらのロビーで＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "あと少[すこ]しだ！",
+        "after": "！",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "待[ま]て",
+          "ゴールまで",
           [
-            "待[ま]て adalah perintah langsung yang terdengar sangat kasar jika diucapkan staf kepada pengunjung.",
-            "待[ま]て is a blunt direct imperative that sounds very rude coming from staff to a visitor."
+            "ゴールまで menyebut tujuan garis akhir di slot kedua.",
+            "ゴールまで names the finish line in slot 2."
           ]
         ],
         [
-          "待[ま]つな",
+          "もっと",
           [
-            "待[ま]つな adalah larangan keras yang berarti jangan menunggu, berlawanan dengan maksud petugas.",
-            "待[ま]つな is a blunt prohibition meaning do not wait, contradicting the staff member’s intention."
+            "もっと memberi dorongan “lebih” di slot pertama.",
+            "もっと adds “more” in slot 1."
           ]
         ],
         [
-          "待[ま]とう",
+          "走[はし]れ",
           [
-            "待[ま]とう adalah ajakan akrab ragam biasa, kurang sopan untuk menyapa pengunjung museum.",
-            "待[ま]とう is a casual peer invitation and is too informal for addressing museum visitors."
+            "走[はし]れ menutup perintah langsung di slot terakhir.",
+            "走[はし]れ closes the direct imperative in the final slot."
           ]
         ],
         [
-          "待[ま]ってください",
+          "速[はや]く",
           [
-            "Tepat. Untuk instruksi biasa kepada pengunjung, 〜てください menyampaikan permintaan dengan sopan dan jelas.",
-            "Correct. For ordinary instructions to visitors, 〜てください delivers the request politely and clearly."
+            "Tepat. Urutannya あと少[すこ]しだ！ゴールまでもっと速[はや]く走[はし]れ！",
+            "Correct. The order is あと少[すこ]しだ！ゴールまでもっと速[はや]く走[はし]れ！"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Dalam dialog komik, seorang kapten meneriakkan perintah “Cepat ke sini!” kepada anggotanya, tetapi bentuk tak beraturan 来[く]る keliru ditulis. Pilih perbaikan yang benar.",
-        "In a comic dialogue, a captain shouts “Get over here quickly!” to a teammate, but the irregular imperative of 来[く]る is miswritten. Choose the right correction."
+        "Ubah verba golongan 1 急[いそ]ぐ ke bentuk imperatif (命令形[めいれいけい]) pada situasi darurat.",
+        "Change Group 1 verb 急[いそ]ぐ to imperative form (命令形[めいれいけい]) in an urgent situation."
       ],
-      "stem": "隊長[たいちょう]は「早[はや]くこっちへ（来[き]ろ）！」と叫[さけ]んだ。",
-      "choices": [
-        [
-          "来[く]れ",
+      "stem": "",
+      "explanation": [
+        "Pada golongan 1, bunyi ぐ berubah ke baris え menjadi げ: 急[いそ]げ.",
+        "For Group 1, ぐ shifts to the え-row げ: 急[いそ]げ."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "電車[でんしゃ]がもう出[で]るぞ！",
+            "after": "！"
+          }
+        ],
+        "cues": [
           [
-            "来[く]れ adalah bentuk perintah dari くれる (berikan padaku), bukan dari verba 来[く]る (datang).",
-            "来[く]れ is the imperative of くれる (give to me), not of the verb 来[く]る (to come)."
+            "cepatlah! (急[いそ]ぐ · bentuk imperatif)",
+            "hurry up! (急[いそ]ぐ · imperative)"
           ]
         ],
-        [
-          "来[こ]い",
+        "accepted": [
           [
-            "Tepat. Bentuk perintah tak beraturan dari 来[く]る adalah 来[こ]い, sesuai dengan teriakan dalam dialog tersebut.",
-            "Correct. The irregular imperative of 来[く]る is 来[こ]い, fitting the captain’s shout in the dialogue."
+            "急[いそ]げ"
+          ],
+          [
+            "いそげ"
           ]
         ],
-        [
-          "来[こ]ろ",
-          [
-            "来[く]る tidak memakai akhiran ろ seperti verba golongan 2; bentuk perintah khususnya adalah 来[こ]い.",
-            "来[く]る does not take ろ like Group 2 verbs; its special imperative form is 来[こ]い."
-          ]
-        ],
-        [
-          "来[こ]よう",
-          [
-            "来[こ]よう adalah bentuk volisional (ayo datang atau aku akan datang), bukan bentuk perintah langsung.",
-            "来[こ]よう is the volitional form (let’s come or I’ll come), not the direct imperative."
-          ]
+        "sample": "電車[でんしゃ]がもう出[で]るぞ！急[いそ]げ！",
+        "traps": [
+          {
+            "patterns": [
+              "急[いそ]ぎろ",
+              "いそぎろ"
+            ],
+            "feedback": [
+              "急[いそ]ぐ adalah golongan 1, jadi ubah ぐ → げ: 急[いそ]げ.",
+              "急[いそ]ぐ is Group 1, so change ぐ → げ: 急[いそ]げ."
+            ]
+          },
+          {
+            "patterns": [
+              "急[いそ]ごう",
+              "いそごう"
+            ],
+            "feedback": [
+              "急[いそ]ごう adalah bentuk ajakan volisional (“ayo cepat”), bukan imperatif 急[いそ]げ.",
+              "急[いそ]ごう is volitional (“let’s hurry”), not imperative 急[いそ]げ."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Ubah verba golongan 2 逃[に]げる ke bentuk imperatif (命令形[めいれいけい]) untuk peringatan evakuasi darurat.",
+        "Change Group 2 verb 逃[に]げる to imperative form (命令形[めいれいけい]) for an emergency evacuation warning."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pada golongan 2, ganti る menjadi ろ: 逃[に]げろ.",
+        "For Group 2, replace る with ろ: 逃[に]げろ."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "危[あぶ]ない！すぐ高[たか]い所[ところ]へ",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "larilah/mengungsilah! (逃[に]げる · bentuk imperatif)",
+            "flee/escape! (逃[に]げる · imperative)"
+          ]
+        ],
+        "accepted": [
+          [
+            "逃[に]げろ"
+          ],
+          [
+            "にげろ"
+          ]
+        ],
+        "sample": "危[あぶ]ない！すぐ高[たか]い所[ところ]へ逃[に]げろ！",
+        "traps": [
+          {
+            "patterns": [
+              "逃[に]げれ",
+              "にげれ"
+            ],
+            "feedback": [
+              "逃[に]げる adalah golongan 2, jadi ganti る → ろ: 逃[に]げろ.",
+              "逃[に]げる is Group 2, so replace る → ろ: 逃[に]げろ."
+            ]
+          },
+          {
+            "patterns": [
+              "逃[に]げるろ",
+              "にげるろ"
+            ],
+            "feedback": [
+              "Buang る sebelum menambahkan ろ: 逃[に]げろ.",
+              "Drop る before adding ろ: 逃[に]げろ."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Dalam pertandingan sepak bola, pelatih meneriakkan instruksi singkat kepada pemain agar menembak (打[う]つ) dalam bentuk imperatif.",
+        "During a match, the coach shouts to the player to shoot (打[う]つ) using imperative form."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 打[う]つ mengubah つ → て: 打[う]て.",
+        "Group 1 打[う]つ changes つ → て: 打[う]て."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "チャンスだ！ゴールが空[あ]いているぞ！"
+          }
+        ],
+        "template": [
+          {
+            "before": "今[いま]だ、シュートを",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "tendang/tembak! (打[う]つ · bentuk imperatif)",
+            "shoot! (打[う]つ · imperative)"
+          ]
+        ],
+        "accepted": [
+          [
+            "打[う]て"
+          ],
+          [
+            "うて"
+          ]
+        ],
+        "sample": "今[いま]だ、シュートを打[う]て！",
+        "traps": [
+          {
+            "patterns": [
+              "打[う]ちろ",
+              "うちろ"
+            ],
+            "feedback": [
+              "打[う]つ adalah golongan 1, ubah つ → て: 打[う]て.",
+              "打[う]つ is Group 1, change つ → て: 打[う]て."
+            ]
+          },
+          {
+            "patterns": [
+              "打[う]つろ",
+              "うつろ"
+            ],
+            "feedback": [
+              "Gunakan baris え dari つ: 打[う]て.",
+              "Use the え-row of つ: 打[う]て."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

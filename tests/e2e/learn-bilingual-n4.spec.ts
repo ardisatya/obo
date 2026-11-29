@@ -149,7 +149,7 @@ test('applies the decision map to all seven Ability, Plans & Intentions pages',a
   expect((await page.evaluate(()=>window.obo.learn.progress('jlpt-n4'))).objectives.G002.read).toBe(false);
   await contents.getByRole('button',{name:'Latihan',exact:true}).click();
   await page.getByRole('button',{name:'Mulai latihan',exact:true}).click();
-  await expect(page.locator('.strand-practice-prompt')).toContainText('Soal 1 dari 4');
+  await expect(page.locator('.strand-practice-prompt')).toContainText('Soal 1 dari 6');
   const answer=page.locator('.learn-options button[data-option-id="c"]');
   await answer.click();
   await expect(page.locator('.learn-feedback')).toContainText('Tepat.');
@@ -588,7 +588,10 @@ test('opens N4 in each track and changes language without restarting an attempt'
     const practice=await window.obo.learn.startPractice(courseId,objectiveId);
     await window.obo.learn.markRead(courseId,objectiveId);
     for(const question of practice.questions){
-     if(!practice.answers.some(answer=>answer.questionId===question.id))await window.obo.learn.answer(answerInput(practice.id,question.id,question.options[0].id));
+     if(!practice.answers.some(answer=>answer.questionId===question.id)){
+      const payload=question.kind==='star-order'?{sessionId:practice.id,questionId:question.id,orderedOptionIds:question.options.map(o=>o.id),courseId,submissionId:crypto.randomUUID()}:question.kind==='production'?{sessionId:practice.id,questionId:question.id,inputs:['テスト'],courseId,submissionId:crypto.randomUUID()}:answerInput(practice.id,question.id,question.options[0].id);
+      await window.obo.learn.answer(payload);
+     }
     }
    }
    const sessionLengths:number[]=[];

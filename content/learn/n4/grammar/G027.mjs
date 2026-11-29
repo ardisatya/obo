@@ -318,83 +318,244 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu sedang menyusun teks pengumuman resmi perpustakaan tentang kewajiban mengembalikan buku pinjaman dalam dua minggu. Pilih ungkapan yang paling sesuai ragamnya.",
-        "You are drafting an official library notice stating that borrowed books must be returned within two weeks. Choose the expression with the most fitting register."
+        "Susun empat potongan berikut untuk menyatakan kewajiban mengembalikan buku perpustakaan sebelum hari Jumat.",
+        "Arrange the four pieces to state the duty to return library books by Friday."
       ],
-      "stem": "借[か]りた本[ほん]は、二週間[にしゅうかん]以内[いない]にカウンターへ＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "図書館[としょかん]の本[ほん]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "返[かえ]さなければなりません",
+          "金曜日[きんようび]までに",
           [
-            "Tepat. 〜なければなりません paling sesuai untuk pengumuman dan peraturan lembaga yang resmi serta objektif.",
-            "Correct. 〜なければなりません is the most fitting choice for formal, objective institutional rules and notices."
+            "金曜日[きんようび]までに menyebut batas waktu di slot pertama.",
+            "金曜日[きんようび]までに gives the deadline in slot 1."
           ]
         ],
         [
-          "返[かえ]さなくてもいいです",
+          "返[かえ]さなければ",
           [
-            "返[かえ]さなくてもいいです berarti buku tidak perlu dikembalikan, jelas bertentangan dengan aturan peminjaman.",
-            "返[かえ]さなくてもいいです means you do not have to return the books, directly contradicting lending rules."
+            "Tepat. Urutannya 図書館[としょかん]の本[ほん]は金曜日[きんようび]までに必[かなら]ず返[かえ]さなければなりません。",
+            "Correct. The order is 図書館[としょかん]の本[ほん]は金曜日[きんようび]までに必[かなら]ず返[かえ]さなければなりません。"
           ]
         ],
         [
-          "返[かえ]しなさい",
+          "なりません",
           [
-            "返[かえ]しなさい adalah instruksi tegas dari atasan/guru kepada bawahan atau anak, terlalu memerintah untuk pengunjung perpustakaan.",
-            "返[かえ]しなさい is a top-down directive from a parent or teacher and sounds too bossy for library patrons."
+            "なりません menutup pola kewajiban resmi di slot terakhir.",
+            "なりません closes the formal obligation pattern in the final slot."
           ]
         ],
         [
-          "返[かえ]してはいけません",
+          "必[かなら]ず",
           [
-            "返[かえ]してはいけません justru melarang pengunjung mengembalikan buku ke meja layanan.",
-            "返[かえ]してはいけません prohibits patrons from returning books to the counter."
+            "必[かなら]ず menegaskan keharusan pasti di slot kedua.",
+            "必[かなら]ず stresses strict requirement in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin menulis “Tahun lalu saya harus pindah rumah karena pekerjaan”, tetapi salah membentuk verba golongan 3 引[ひ]っ越[こ]しする dalam bentuk lampau. Pilih perbaikan yang benar.",
-        "A learner wants to write “Last year I had to move because of work,” but misconjugated the Group 3 verb 引[ひ]っ越[こ]しする in the past tense. Choose the right correction."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa saat masuk Jepang wajib membawa paspor.",
+        "Complete this sentence to say you must carry your passport when entering Japan."
       ],
-      "stem": "去年[きょねん]、仕事[しごと]のために（引[ひ]っ越[こ]しするなければなりませんでした）。",
-      "choices": [
-        [
-          "引[ひ]っ越[こ]ししないければなりませんでした",
+      "stem": "",
+      "explanation": [
+        "Ubah 見[み]せる ke bentuk ない (見[み]せない) → 見[み]せなければなりません.",
+        "Change 見[み]せる to ない-form (見[み]せない) → 見[み]せなければなりません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "空港[くうこう]の入国[にゅうこく]審査[しんさ]でパスポートを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Pada perubahan しない → しなければ, huruf い harus dilepas sebelum ければ, bukan dipertahankan sebagai しないければ.",
-            "When changing しない to しなければ, the い must be dropped before ければ rather than kept as しないければ."
+            "wajib menunjukkan (見[み]せる · なければならない) · sopan",
+            "must show (見[み]せる · なければならない) · polite"
           ]
         ],
-        [
-          "引[ひ]っ越[こ]ししなければなりません",
+        "accepted": [
           [
-            "Bentuk verbanya sudah benar, tetapi keterangan waktu 去年[きょねん] menuntut bentuk lampau なりませんでした.",
-            "The verb stem is right, but the time marker 去年[きょねん] requires the past polite ending なりませんでした."
+            "見[み]せなければなりません"
+          ],
+          [
+            "みせなければなりません"
           ]
         ],
-        [
-          "引[ひ]っ越[こ]ししなければなりませんでした",
-          [
-            "Tepat. Bentuk ない dari する adalah しない, berubah menjadi しなければ, lalu ditutup lampau sopan なりませんでした sesuai 去年[きょねん].",
-            "Correct. The ない-form of する is しない, which becomes しなければ, followed by polite past なりませんでした to match 去年[きょねん]."
-          ]
-        ],
-        [
-          "引[ひ]っ越[こ]ししてはなりませんでした",
-          [
-            "してはなりませんでした berarti dulu dilarang pindah rumah, bukan dulu harus pindah rumah.",
-            "してはなりませんでした means moving was prohibited in the past, not that the speaker had to move."
-          ]
+        "sample": "空港[くうこう]の入国[にゅうこく]審査[しんさ]でパスポートを見[み]せなければなりません。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]せるなければなりません",
+              "みせるなければなりません"
+            ],
+            "feedback": [
+              "Ubah ke bentuk ない lalu ganti い menjadi ければ: 見[み]せなければなりません.",
+              "Change to ない-form and replace い with ければ: 見[み]せなければなりません."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]せなくてもいいです",
+              "みせなくてもいいです"
+            ],
+            "feedback": [
+              "なくてもいいです berarti “tidak perlu”, kebalikan dari kewajiban: 見[み]せなければなりません.",
+              "なくてもいいです means “don’t have to,” opposite to obligation: 見[み]せなければなりません."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan kewajiban menyerahkan formulir sebelum akhir bulan.",
+        "Complete this sentence stating the obligation to submit the form by month-end."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 出[だ]す ke bentuk ない (出[だ]さない) → 出[だ]さなければなりません.",
+        "Change 出[だ]す to ない-form (出[だ]さない) → 出[だ]さなければなりません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今月末[こんげつまつ]までに申込書[もうしこみしょ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "wajib menyerahkan (出[だ]す · なければならない) · sopan",
+            "must submit (出[だ]す · なければならない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "出[だ]さなければなりません"
+          ],
+          [
+            "ださなければなりません"
+          ]
+        ],
+        "sample": "今月末[こんげつまつ]までに申込書[もうしこみしょ]を出[だ]さなければなりません。",
+        "traps": [
+          {
+            "patterns": [
+              "出[だ]すなければなりません",
+              "だすなければなりません"
+            ],
+            "feedback": [
+              "Gunakan akar ない 出[だ]さ sebelum なければなりません: 出[だ]さなければなりません.",
+              "Use the ない-stem 出[だ]さ before なければなりません: 出[だ]さなければなりません."
+            ]
+          },
+          {
+            "patterns": [
+              "出[だ]してはいけません",
+              "だしてはいけません"
+            ],
+            "feedback": [
+              "てはいけません berarti larangan; untuk kewajiban, pakai 出[だ]さなければなりません.",
+              "てはいけません means prohibition; for obligation, use 出[だ]さなければなりません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Petugas menjelaskan syarat ujian. Tanyakan apakah peserta harus membawa kartu identitas.",
+        "The clerk explains exam rules. Ask whether you must bring an ID card."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 持[も]ってくる ke bentuk ない (持[も]ってこない) → 持[も]ってこなければなりませんか.",
+        "Change 持[も]ってくる to ない-form (持[も]ってこない) → 持[も]ってこなければなりませんか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "試験[しけん]当日[とうじつ]の持[も]ち物[もの]についてご質問[しつもん]はありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、学生証[がくせいしょう]も",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "haruskah membawa (持[も]ってくる · なければならない · tanya) · sopan",
+            "must I bring (持[も]ってくる · なければならない · question) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "持[も]ってこなければなりませんか"
+          ],
+          [
+            "もってこなければなりませんか"
+          ],
+          [
+            "持[も]って来[こ]なければなりませんか"
+          ]
+        ],
+        "sample": "はい、学生証[がくせいしょう]も持[も]ってこなければなりませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "持[も]ってきなければなりませんか",
+              "もってきなければなりませんか"
+            ],
+            "feedback": [
+              "Bentuk ない dari 来[く]る dibaca こない, jadi 持[も]ってこなければなりませんか.",
+              "The ない-form of 来[く]る is こない, so 持[も]ってこなければなりませんか."
+            ]
+          },
+          {
+            "patterns": [
+              "持[も]ってくるなければなりませんか",
+              "もってくるなければなりませんか"
+            ],
+            "feedback": [
+              "Gunakan bentuk ない sebelum ければなりません: 持[も]ってこなければなりませんか.",
+              "Use the ない-form before ければなりません: 持[も]ってこなければなりませんか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

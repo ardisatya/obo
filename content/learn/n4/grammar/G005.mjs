@@ -308,83 +308,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu akan menghabiskan makan malam, lalu mencuci piring. Pilih bentuk yang menyatakan bahwa kamu baru akan mencuci piring setelah makan tuntas.",
-        "You plan to finish your entire dinner and do the dishes afterward. Choose the form that says you’ll do the dishes once you’ve finished eating."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu selesai membaca novel itu tadi malam.",
+        "Arrange the four pieces to say you finished reading that novel last night."
       ],
-      "stem": "夕[ゆう]ご飯[はん]を＿＿から、皿[さら]を洗[あら]います。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨夜[ゆうべ]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "食[た]べ始[はじ]めて",
+          "やっと",
           [
-            "食[た]べ始[はじ]めてから berarti “setelah mulai makan”. Di soal, kamu menunggu sampai makan selesai.",
-            "食[た]べ始[はじ]めてから means “after you start eating.” In the prompt, you wait until you have finished eating."
+            "やっと menekankan akhirnya selesai di slot pertama.",
+            "やっと highlights finally finishing in slot 1."
           ]
         ],
         [
-          "作[つく]り終[お]わって",
+          "読[よ]み",
           [
-            "作[つく]り終[お]わってから berarti “setelah selesai menyiapkan makan malam”. Batas di soal adalah selesai memakannya.",
-            "作[つく]り終[お]わってから means “after you finish making dinner.” The endpoint in the prompt is finishing eating it."
+            "Tepat. Urutannya 昨夜[ゆうべ]、やっとあの小説[しょうせつ]を読[よ]み終[お]わりました。",
+            "Correct. The order is 昨夜[ゆうべ]、やっとあの小説[しょうせつ]を読[よ]み終[お]わりました。"
           ]
         ],
         [
-          "食[た]べるのをやめて",
+          "終[お]わりました",
           [
-            "食[た]べるのをやめてから berarti “setelah berhenti makan”. Bentuk ini bisa dipakai saat masih ada makanan tersisa. Soal menyebut kamu akan menghabiskannya.",
-            "食[た]べるのをやめてから means “after you stop eating.” It can be used when there’s still food left. The prompt says you’ll finish all of it."
+            "終[お]わりました menutup verba majemuk di slot terakhir.",
+            "終[お]わりました closes the compound verb in the final slot."
           ]
         ],
         [
-          "食[た]べ終[お]わって",
+          "あの小説[しょうせつ]を",
           [
-            "食[た]べ終[お]わってから menyatakan bahwa kamu akan mencuci piring setelah makan malam tuntas.",
-            "食[た]べ終[お]わってから puts washing the dishes after you’ve finished eating dinner."
+            "あの小説[しょうせつ]を adalah objek langsung di slot kedua.",
+            "あの小説[しょうせつ]を is the direct object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Ganti bagian dalam kurung agar terbentuk satu verba gabungan yang berarti “Saya sudah selesai merapikan kamar.”",
-        "Replace the part in parentheses to form one compound verb meaning “I’ve finished tidying my room.”"
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu sudah selesai makan makan siang.",
+        "Complete this sentence to say you finished eating lunch."
       ],
-      "stem": "部屋[へや]を（片付[かたづ]けて）終[お]わりました。",
-      "choices": [
-        [
-          "片付[かたづ]ける",
+      "stem": "",
+      "explanation": [
+        "Ambil akar ます 食[た]べ + 終[お]わりました: 食[た]べ終[お]わりました.",
+        "Take the ます-stem 食[た]べ + 終[お]わりました: 食[た]べ終[お]わりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "もう昼[ひる]ごはんを",
+            "after": "から、仕事[しごと]に戻[もど]りましょう。"
+          }
+        ],
+        "cues": [
           [
-            "Ini bentuk kamus. Untuk menyambung langsung ke 終[お]わりました, gunakan pangkal 片付[かたづ]け.",
-            "This is the dictionary form. To attach directly to 終[お]わりました, use the stem 片付[かたづ]け."
+            "selesai makan (食[た]べる · lampau) · sopan",
+            "finished eating (食[た]べる · past) · polite"
           ]
         ],
-        [
-          "片付[かたづ]け",
+        "accepted": [
           [
-            "Pangkal ini diperoleh dengan melepas ます dari 片付[かたづ]けます. Hasil gabungannya adalah 片付[かたづ]け終[お]わりました.",
-            "This stem comes from dropping ます from 片付[かたづ]けます. The resulting compound is 片付[かたづ]け終[お]わりました."
+            "食[た]べ終[お]わりました"
+          ],
+          [
+            "たべおわりました"
           ]
         ],
-        [
-          "片付[かたづ]けた",
-          [
-            "片付[かたづ]けた adalah bentuk biasa lampau. Dalam gabungan yang diminta, penanda lampau sudah ada pada 終[お]わりました.",
-            "片付[かたづ]けた is plain past. In the requested compound, 終[お]わりました already marks past tense."
-          ]
-        ],
-        [
-          "片付[かたづ]けます",
-          [
-            "片付[かたづ]けます masih memuat ます. Lepaskan ます untuk memperoleh pangkal dan biarkan penanda sopan pada 終[お]わりました.",
-            "片付[かたづ]けます still contains ます. Drop it to get the stem and keep the polite ending on 終[お]わりました."
-          ]
+        "sample": "もう昼[ひる]ごはんを食[た]べ終[お]わりましたから、仕事[しごと]に戻[もど]りましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べる終[お]わりました",
+              "たべるおわりました"
+            ],
+            "feedback": [
+              "終[お]わる menempel pada akar ます 食[た]べ, bukan bentuk kamus: 食[た]べ終[お]わりました.",
+              "終[お]わる attaches to the ます-stem 食[た]べ, not dictionary form: 食[た]べ終[お]わりました."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べて終[お]わりました",
+              "たべておわりました"
+            ],
+            "feedback": [
+              "Gunakan akar ます 食[た]べ, bukan bentuk て: 食[た]べ終[お]わりました.",
+              "Use ます-stem 食[た]べ, not て-form: 食[た]べ終[お]わりました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa begitu selesai menulis email, kamu mengirimnya.",
+        "Complete this sentence to say right after finishing writing the email, you sent it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 書[か]きます adalah 書[か]き + 終[お]わって: 書[か]き終[お]わって.",
+        "The ます-stem of 書[か]きます is 書[か]き + 終[お]わって: 書[か]き終[お]わって."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "メールを",
+            "after": "、すぐ送[おく]りました。"
+          }
+        ],
+        "cues": [
+          [
+            "selesai menulis (書[か]く · bentuk て)",
+            "finished writing (書[か]く · て-form)"
+          ]
+        ],
+        "accepted": [
+          [
+            "書[か]き終[お]わって"
+          ],
+          [
+            "かきおわって"
+          ],
+          [
+            "書[か]き終[お]わってから"
+          ],
+          [
+            "かきおわってから"
+          ]
+        ],
+        "sample": "メールを書[か]き終[お]わって、すぐ送[おく]りました。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]く終[お]わって",
+              "かくおわって"
+            ],
+            "feedback": [
+              "Pakai akar ます 書[か]き sebelum 終[お]わって: 書[か]き終[お]わって.",
+              "Use ます-stem 書[か]き before 終[お]わって: 書[か]き終[お]わって."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]き始[はじ]めて",
+              "かきはじめて"
+            ],
+            "feedback": [
+              "Email dikirim setelah selesai ditulis, jadi pakai 書[か]き終[お]わって.",
+              "Emails are sent after finishing writing, so use 書[か]き終[お]わって."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu sudah selesai menggunakan kamus. Jawab bahwa kamu baru saja selesai memakainya.",
+        "Your friend asks if you are done using the dictionary. Reply that you just finished using it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます 使[つか]い + 終[お]わりました: 使[つか]い終[お]わりました.",
+        "Take ます-stem 使[つか]い + 終[お]わりました: 使[つか]い終[お]わりました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "その辞書[じしょ]、もう使[つか]いませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、ちょうど今[いま]",
+            "after": "。どうぞ。"
+          }
+        ],
+        "cues": [
+          [
+            "selesai memakai (使[つか]う · lampau) · sopan",
+            "finished using (使[つか]う · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "使[つか]い終[お]わりました"
+          ],
+          [
+            "つかいおわりました"
+          ]
+        ],
+        "sample": "ええ、ちょうど今[いま]使[つか]い終[お]わりました。どうぞ。",
+        "traps": [
+          {
+            "patterns": [
+              "使[つか]う終[お]わりました",
+              "つかうおわりました"
+            ],
+            "feedback": [
+              "Gunakan akar ます 使[つか]い sebelum 終[お]わりました: 使[つか]い終[お]わりました.",
+              "Use ます-stem 使[つか]い before 終[お]わりました: 使[つか]い終[お]わりました."
+            ]
+          },
+          {
+            "patterns": [
+              "使[つか]い続[つづ]けました",
+              "つかいつづけました"
+            ],
+            "feedback": [
+              "Karena kamu mempersilakan teman memakainya (どうぞ), nyatakan sudah selesai: 使[つか]い終[お]わりました.",
+              "Since you are handing it over (どうぞ), say you finished using it: 使[つか]い終[お]わりました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

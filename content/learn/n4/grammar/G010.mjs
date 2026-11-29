@@ -308,83 +308,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "context",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Ketua kelompok menyampaikan jam mulai yang sudah disepakati untuk koordinasi.",
-        "The group leader announces the agreed start time for coordination."
+        "Susun empat potongan berikut untuk menyampaikan bahwa rapat dijadwalkan berakhir pada pukul empat.",
+        "Arrange the four pieces to say the meeting is scheduled to end at four."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]の会議[かいぎ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
       "choices": [
         [
-          "明日[あした]は準備[じゅんび]を始[はじ]めたいです。",
+          "終[お]わる",
           [
-            "Bentuk たい hanya menyampaikan keinginan pribadi penutur, bukan jadwal yang disepakati kelompok.",
-            "The たい form only expresses personal desire rather than an agreed group schedule."
+            "終[お]わる (bentuk kamus) langsung menerangkan 予定[よてい] di slot kedua.",
+            "終[お]わる (dictionary form) directly modifies 予定[よてい] in slot 2."
           ]
         ],
         [
-          "明日[あした]は準備[じゅんび]を始[はじ]めるつもりです。",
+          "予定[よてい]",
           [
-            "つもりです menyoroti niat pribadi penutur dan tidak menyebut jam mulai yang disepakati.",
-            "つもりです emphasizes personal intention and omits the agreed start time for coordination."
+            "Tepat. Urutannya 今日[きょう]の会議[かいぎ]は四時[よじ]に終[お]わる予定[よてい]です。",
+            "Correct. The order is 今日[きょう]の会議[かいぎ]は四時[よじ]に終[お]わる予定[よてい]です。"
           ]
         ],
         [
-          "明日[あした]は九時[くじ]に準備[じゅんび]を始[はじ]める予定[よてい]です。",
+          "四時[よじ]に",
           [
-            "Tepat. 始[はじ]める予定[よてい]です menyampaikan jam mulai yang sudah disusun untuk koordinasi bersama.",
-            "Correct. 始[はじ]める予定[よてい]です announces the arranged start time cleanly for group coordination."
+            "四時[よじ]に menyebut waktu selesai di slot pertama.",
+            "四時[よじ]に states the ending time in slot 1."
           ]
         ],
         [
-          "明日[あした]は準備[じゅんび]を始[はじ]めました。",
+          "です",
           [
-            "Bentuk lampau 始[はじ]めました melaporkan kegiatan yang sudah selesai dimulai, bertentangan dengan 明日[あした].",
-            "The past form 始[はじ]めました reports an action already started, clashing with 明日[あした]."
-          ]
-        ]
-      ],
-      "correctOptionId": "c"
-    },
-    {
-      "number": 4,
-      "skill": "nuance",
-      "prompt": [
-        "Pilih kalimat yang memberi informasi agenda, bukan niat pribadi.",
-        "Choose a sentence giving schedule information rather than personal intention."
-      ],
-      "stem": "",
-      "choices": [
-        [
-          "日曜日[にちようび]に行[い]くつもりです。",
-          [
-            "つもりです menyoroti niat dan tekad pribadi penutur, bukan informasi agenda tersusun.",
-            "つもりです highlights the speaker’s personal intention rather than objective schedule information."
-          ]
-        ],
-        [
-          "日曜日[にちようび]に行[い]く予定[よてい]です。",
-          [
-            "Tepat. 予定[よてい]です menyajikan kepergian hari Minggu sebagai bagian dari agenda yang sudah diatur.",
-            "Correct. 予定[よてい]です presents the Sunday trip objectively as part of an arranged schedule."
-          ]
-        ],
-        [
-          "日曜日[にちようび]に行[い]きました。",
-          [
-            "Bentuk lampau 行[い]きました melaporkan perjalanan yang sudah selesai dilakukan sebelumnya.",
-            "The past form 行[い]きました reports a trip that has already been completed."
-          ]
-        ],
-        [
-          "日曜日[にちようび]に行[い]けます。",
-          [
-            "Bentuk potensial 行[い]けます menyatakan kemampuan atau kesempatan bisa pergi, bukan agenda jadwal.",
-            "The potential form 行[い]けます expresses ability or opportunity to go rather than a schedule."
+            "です menutup kalimat sopan di slot terakhir.",
+            "です closes the polite sentence in the final slot."
           ]
         ]
       ],
       "correctOptionId": "b"
+    },
+    {
+      "number": 4,
+      "kind": "production",
+      "skill": "correction",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa pesawat dijadwalkan tiba pukul tiga.",
+        "Complete this sentence to say the plane is scheduled to arrive at three."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tempelkan bentuk kamus 着[つ]く langsung sebelum 予定[よてい]です: 着[つ]く予定[よてい]です.",
+        "Attach dictionary-form 着[つ]く directly before 予定[よてい]です: 着[つ]く予定[よてい]です."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "飛行機[ひこうき]は午後[ごご]三時[さんじ]に空港[くうこう]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dijadwalkan tiba (着[つ]く · 予定[よてい]) · sopan",
+            "scheduled to arrive (着[つ]く · 予定[よてい]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "着[つ]く予定[よてい]です"
+          ],
+          [
+            "つくよていです"
+          ]
+        ],
+        "sample": "飛行機[ひこうき]は午後[ごご]三時[さんじ]に空港[くうこう]に着[つ]く予定[よてい]です。",
+        "traps": [
+          {
+            "patterns": [
+              "着[つ]きます予定[よてい]です",
+              "つきますよていです"
+            ],
+            "feedback": [
+              "Sebelum 予定[よてい], gunakan bentuk biasa kamus 着[つ]く, bukan ます.",
+              "Before 予定[よてい], use plain dictionary form 着[つ]く, not ます."
+            ]
+          },
+          {
+            "patterns": [
+              "着[つ]くの予定[よてい]です",
+              "つくのよていです"
+            ],
+            "feedback": [
+              "Verba langsung menempel pada 予定[よてい] tanpa の: 着[つ]く予定[よてい]です.",
+              "Verbs attach directly to 予定[よてい] without の: 着[つ]く予定[よてい]です."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan jadwal keberangkatan menggunakan nomina 出発[しゅっぱつ].",
+        "Complete this sentence stating a departure schedule using the noun 出発[しゅっぱつ]."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina sebelum 予定[よてい] dihubungkan dengan の: 出発[しゅっぱつ]の予定[よてい]です.",
+        "Nouns before 予定[よてい] connect with の: 出発[しゅっぱつ]の予定[よてい]です."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "バスは朝[あさ]八時[はちじ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "jadwal keberangkatan (出発[しゅっぱつ] · nomina + 予定[よてい]) · sopan",
+            "scheduled departure (出発[しゅっぱつ] · noun + 予定[よてい]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "出発[しゅっぱつ]の予定[よてい]です"
+          ],
+          [
+            "しゅっぱつのよていです"
+          ],
+          [
+            "出発[しゅっぱつ]する予定[よてい]です"
+          ],
+          [
+            "しゅっぱつするよていです"
+          ]
+        ],
+        "sample": "バスは朝[あさ]八時[はちじ]に出発[しゅっぱつ]の予定[よてい]です。",
+        "traps": [
+          {
+            "patterns": [
+              "出発[しゅっぱつ]予定[よてい]です",
+              "しゅっぱつよていです"
+            ],
+            "feedback": [
+              "Gunakan の setelah nomina (atau tambah する): 出発[しゅっぱつ]の予定[よてい]です.",
+              "Use の after a noun (or add する): 出発[しゅっぱつ]の予定[よてい]です."
+            ]
+          },
+          {
+            "patterns": [
+              "出発[しゅっぱつ]な予定[よてい]です",
+              "しゅっぱつなよていです"
+            ],
+            "feedback": [
+              "Nomina disambung dengan の, bukan な: 出発[しゅっぱつ]の予定[よてい]です.",
+              "Nouns connect with の, not な: 出発[しゅっぱつ]の予定[よてい]です."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekan kerja menanyakan kapan kamu akan pergi dinas ke Nagoya. Jawab bahwa jadwalnya berangkat hari Rabu.",
+        "A coworker asks when your business trip to Nagoya is. Reply that you are scheduled to go on Wednesday."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk kamus 行[い]く + 予定[よてい]です: 水曜日[すいようび]に行[い]く予定[よてい]です.",
+        "Use dictionary-form 行[い]く + 予定[よてい]です: 水曜日[すいようび]に行[い]く予定[よてい]です."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "名古屋[なごや]の出張[しゅっちょう]はいつですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "水曜日[すいようび]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dijadwalkan pergi (行[い]く · 予定[よてい]) · sopan",
+            "scheduled to go (行[い]く · 予定[よてい]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]く予定[よてい]です"
+          ],
+          [
+            "いくよていです"
+          ]
+        ],
+        "sample": "水曜日[すいようび]に行[い]く予定[よてい]です。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きます予定[よてい]です",
+              "いきますよていです"
+            ],
+            "feedback": [
+              "Pakai bentuk kamus 行[い]く sebelum 予定[よてい]です.",
+              "Use dictionary-form 行[い]く before 予定[よてい]です."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]った予定[よてい]です",
+              "いったよていです"
+            ],
+            "feedback": [
+              "Agenda yang akan datang memakai bentuk kamus 行[い]く, bukan lampau 行[い]った.",
+              "An upcoming schedule takes dictionary-form 行[い]く, not past 行[い]った."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

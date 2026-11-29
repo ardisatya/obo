@@ -506,83 +506,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu berharap adikmu tidak masuk ke kamarmu tanpa mengetuk pintu terlebih dahulu. Pilih ungkapan harapan negatif dengan 〜てもらいたい yang tepat.",
-        "You want your younger sibling not to enter your room without knocking first. Choose the accurate negative wish with 〜てもらいたい."
+        "Susun empat potongan berikut untuk menyatakan keinginan agar guru mengecek laporanmu.",
+        "Arrange the four pieces to say you want the teacher to check your report."
       ],
-      "stem": "弟[おとうと]には、ノックなしで私[わたし]の部屋[へや]に＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "提出[ていしゅつ]する前[まえ]に、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ],
       "choices": [
         [
-          "入[はい]らなくもらいたいです",
+          "先生[せんせい]に",
           [
-            "Bentuk なく tidak dapat disambungkan langsung ke もらいたい; untuk harapan agar tidak melakukan sesuatu, pakai Vないで.",
-            "The なく form cannot connect directly to もらいたい; use Vないで to express wanting someone not to do something."
+            "先生[せんせい]に menyebut orang yang diharapkan membantu di slot pertama.",
+            "先生[せんせい]に names who you want to help in slot 1."
           ]
         ],
         [
-          "入[はい]ってもらいたいです",
+          "見[み]てもらいたい",
           [
-            "入[はい]ってもらいたいです menyatakan bahwa kamu ingin adikmu masuk. Dalam kalimat ini, ノックなしで berarti ia akan masuk tanpa mengetuk, kebalikan dari maksudmu.",
-            "入[はい]ってもらいたいです says you want your brother to come in. With ノックなしで, it says you want him to enter without knocking, the opposite of what you mean."
+            "Tepat. Urutannya 提出[ていしゅつ]する前[まえ]に、先生[せんせい]にレポートを見[み]てもらいたいです。",
+            "Correct. The order is 提出[ていしゅつ]する前[まえ]に、先生[せんせい]にレポートを見[み]てもらいたいです。"
           ]
         ],
         [
-          "入[はい]ってあげたいです",
+          "レポートを",
           [
-            "入[はい]ってあげたいです berarti kamu yang ingin masuk demi adikmu, bertentangan dengan maksud soal.",
-            "入[はい]ってあげたいです means you want to enter for your brother’s sake, contradicting the prompt."
+            "レポートを adalah objek langsung di slot kedua.",
+            "レポートを is the direct object in slot 2."
           ]
         ],
         [
-          "入[はい]らないでもらいたいです",
+          "です",
           [
-            "Tepat. Vないで + もらいたいです (入[はい]らないでもらいたいです) menyatakan harapan agar pelaku tidak masuk tanpa mengetuk.",
-            "Correct. Vないで + もらいたいです (入[はい]らないでもらいたいです) expresses wanting the person not to enter without knocking."
+            "です menutup kalimat sopan di slot terakhir.",
+            "です closes the polite sentence in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya ingin kakak perempuan saya memilihkan foto-foto perjalanan”, tetapi salah menandai pelaku bantuan. Pilih kalimat yang benar.",
-        "A learner wants to say “I would like my older sister to pick the trip photos,” but marked the helper incorrectly. Choose the right sentence."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu ingin temanmu mendengar lagu ini.",
+        "Complete this sentence to say you want your friend to listen to this song."
       ],
-      "stem": "私[わたし]は姉[あね]が旅行[りょこう]の写真[しゃしん]を選[えら]んでもらいたいです。",
-      "choices": [
-        [
-          "私[わたし]に姉[あね]が旅行[りょこう]の写真[しゃしん]を選[えら]んでもらいたいです。",
+      "stem": "",
+      "explanation": [
+        "Keinginan agar orang lain melakukan sesuatu memakai Vて + もらいたいです: 聞[き]いてもらいたいです.",
+        "Wanting someone else to do something uses Vて + もらいたいです: 聞[き]いてもらいたいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "とてもいい曲[きょく]なので、ぜひ友達[ともだち]にも",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Menandai 私[わたし] dengan に membuat arah kalimat terbalik dan tidak cocok dengan pola 私[わたし]は...もらいたい.",
-            "Marking 私[わたし] with に reverses the roles and breaks the recipient-subject structure of 〜てもらいたい."
+            "ingin didengarkan (聞[き]く + てもらいたい) · sopan",
+            "want them to listen (聞[き]く + てもらいたい) · polite"
           ]
         ],
-        [
-          "私[わたし]は姉[あね]に旅行[りょこう]の写真[しゃしん]を選[えら]んでもらいたいです。",
+        "accepted": [
           [
-            "Tepat. Dalam pola Aは Bに Vて もらいたい, penerima bantuan adalah 私[わたし]は dan pelaku bantuan 姉[あね] ditandai dengan に.",
-            "Correct. In Aは Bに Vて もらいたい, the recipient is 私[わたし]は and the helper 姉[あね] is marked with に."
+            "聞[き]いてもらいたいです"
+          ],
+          [
+            "きいてもらいたいです"
           ]
         ],
-        [
-          "私[わたし]は姉[あね]で旅行[りょこう]の写真[しゃしん]を選[えら]んでもらいたいです。",
-          [
-            "Partikel で menandai alat atau tempat, bukan orang yang diharapkan melakukan bantuan.",
-            "The particle で marks a tool or location, not the person you would like to help you."
-          ]
-        ],
-        [
-          "私[わたし]は姉[あね]を旅行[りょこう]の写真[しゃしん]を選[えら]んでもらいたいです。",
-          [
-            "Partikel を menandai objek langsung (写真[しゃしん]を), bukan pelaku bantuan 姉[あね].",
-            "The particle を marks the direct object (写真[しゃしん]を), not the helper 姉[あね]."
-          ]
+        "sample": "とてもいい曲[きょく]なので、ぜひ友達[ともだち]にも聞[き]いてもらいたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]きたいです",
+              "ききたいです"
+            ],
+            "feedback": [
+              "聞[き]きたいです berarti “saya ingin mendengar”. Untuk ingin orang lain mendengarkan, pakai 聞[き]いてもらいたいです.",
+              "聞[き]きたいです means “I want to listen.” To want your friend to listen, use 聞[き]いてもらいたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]いてあげたいです",
+              "きいてあげたいです"
+            ],
+            "feedback": [
+              "てあげたい berarti kamu yang melakukan tindakan untuk dia; di sini kamu ingin temanmu yang mendengarkan: 聞[き]いてもらいたいです.",
+              "てあげたい means you do it for them; here you want your friend to listen: 聞[き]いてもらいたいです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu ingin orang tuamu datang ke upacara kelulusan.",
+        "Complete this sentence to say you want your parents to come to the graduation ceremony."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 来[き]て + もらいたいです: 来[き]てもらいたいです.",
+        "Use て-form 来[き]て + もらいたいです: 来[き]てもらいたいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "卒業式[そつぎょうしき]には、ぜひ両親[りょうしん]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "ingin mereka datang (来[く]る + てもらいたい) · sopan",
+            "want them to come (来[く]る + てもらいたい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "来[き]てもらいたいです"
+          ],
+          [
+            "きてもらいたいです"
+          ]
+        ],
+        "sample": "卒業式[そつぎょうしき]には、ぜひ両親[りょうしん]に来[き]てもらいたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "来[き]たいです",
+              "きたいです"
+            ],
+            "feedback": [
+              "来[き]たいです berarti kamu sendiri yang ingin datang; untuk orang tua yang datang, pakai 来[き]てもらいたいです.",
+              "来[き]たいです means you want to come; for your parents coming, use 来[き]てもらいたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "来[く]るもらいたいです",
+              "くるもらいたいです"
+            ],
+            "feedback": [
+              "Ubah 来[く]る ke bentuk て 来[き]て sebelum もらいたいです: 来[き]てもらいたいです.",
+              "Change 来[く]る to て-form 来[き]て before もらいたいです: 来[き]てもらいたいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bantuan apa yang kamu harapkan untuk acara minggu depan. Jawab bahwa kamu ingin dia membantu di meja pendaftaran.",
+        "Your friend asks how they can help at next week’s event. Reply that you want them to help with reception."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 手伝[てつだ]って + もらいたいです: 受付[うけつけ]を手伝[てつだ]ってもらいたいです.",
+        "Use 手伝[てつだ]って + もらいたいです: 受付[うけつけ]を手伝[てつだ]ってもらいたいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "来週[らいしゅう]のイベント、何[なに]を手伝[てつだ]えばいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ありがとう。受付[うけつけ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "ingin dibantu (手伝[てつだ]う + てもらいたい) · sopan",
+            "want you to help (手伝[てつだ]う + てもらいたい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "手伝[てつだ]ってもらいたいです"
+          ],
+          [
+            "てつだってもらいたいです"
+          ]
+        ],
+        "sample": "ありがとう。受付[うけつけ]を手伝[てつだ]ってもらいたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "手伝[てつだ]いたいです",
+              "てつだいたいです"
+            ],
+            "feedback": [
+              "手伝[てつだ]いたいです berarti kamu yang ingin membantu. Untuk meminta dia membantu, pakai 手伝[てつだ]ってもらいたいです.",
+              "手伝[てつだ]いたいです means you want to help. To want them to help, use 手伝[てつだ]ってもらいたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "手伝[てつだ]ってあげたいです",
+              "てつだってあげたいです"
+            ],
+            "feedback": [
+              "Gunakan 手伝[てつだ]ってもらいたいです karena kamu yang mengharapkan bantuan darinya.",
+              "Use 手伝[てつだ]ってもらいたいです because you are asking for their help."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

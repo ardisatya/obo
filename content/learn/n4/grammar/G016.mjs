@@ -508,83 +508,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu mengenakan kacamata baru dan tiba-tiba tulisan kecil di papan petunjuk di seberang jalan tampak jelas di matamu. Pilih kalimat yang paling alami.",
-        "You put on your new glasses and the small letters on the signboard across the street suddenly look sharp to your eyes. Choose the most natural sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa Gunung Fuji terlihat dari jendela kamar.",
+        "Arrange the four pieces to say Mt. Fuji is visible from the room window."
       ],
-      "stem": "新[あたら]しいめがねをかけたら、＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "晴[は]れた日[ひ]には、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "看板[かんばん]の字[じ]を見[み]ます",
+          "富士山[ふじさん]が",
           [
-            "見[み]ます hanya menyatakan niat melihat papan, tidak menyampaikan bahwa tulisan itu mendadak tampak jelas berkat kacamata baru.",
-            "見[み]ます only states an intentional act of looking, not that the letters naturally became clear thanks to the new glasses."
+            "Tepat. Urutannya 晴[は]れた日[ひ]には、部屋[へや]の窓[まど]から富士山[ふじさん]が見[み]えます。",
+            "Correct. The order is 晴[は]れた日[ひ]には、部屋[へや]の窓[まど]から富士山[ふじさん]が見[み]えます。"
           ]
         ],
         [
-          "看板[かんばん]の字[じ]が見[み]られます",
+          "部屋[へや]の",
           [
-            "見[み]られます menekankan izin atau kesempatan menonton, sedangkan efek kacamata pada ketajaman penglihatan memakai 見[み]える.",
-            "見[み]られます stresses access or permission to watch, whereas the effect of glasses on visual clarity uses 見[み]える."
+            "部屋[へや]の menerangkan 窓[まど]から di slot pertama.",
+            "部屋[へや]の modifies 窓[まど]から in slot 1."
           ]
         ],
         [
-          "看板[かんばん]の字[じ]をよく見[み]えます",
+          "見[み]えます",
           [
-            "Objek yang tampak di mata sebelum 見[み]えます harus ditandai dengan partikel が, bukan を.",
-            "What becomes visible before 見[み]えます must be marked with the particle が, not を."
+            "見[み]えます menutup persepsi visual alami di slot terakhir.",
+            "見[み]えます closes natural visual perception in the final slot."
           ]
         ],
         [
-          "看板[かんばん]の字[じ]がよく見[み]えます",
+          "窓[まど]から",
           [
-            "Tepat. 看板[かんばん]の字[じ]がよく見[み]えます melaporkan bahwa tulisan papan masuk ke pandangan dengan jelas setelah memakai kacamata.",
-            "Correct. 看板[かんばん]の字[じ]がよく見[み]えます reports that the signboard text is clearly visible after putting on the glasses."
+            "窓[まど]から menyebut titik pandang di slot kedua.",
+            "窓[まど]から gives the vantage point in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Menara di tengah kota terlihat dari jembatan ini”, tetapi salah memilih partikel sebelum 見[み]えます. Pilih kalimat yang benar.",
-        "A learner wants to say “The downtown tower is visible from this bridge,” but used the wrong particle before 見[み]えます. Choose the correct sentence."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa papan tulis di belakang kelas terlihat jelas.",
+        "Complete this sentence to say the blackboard is clearly visible from the back seat."
       ],
-      "stem": "この橋[はし]から町[まち]のタワーを見[み]えます。",
-      "choices": [
-        [
-          "この橋[はし]で町[まち]のタワーを見[み]えます。",
+      "stem": "",
+      "explanation": [
+        "Untuk sesuatu yang alami tertangkap mata, gunakan が見[み]えます: 黒板[こくばん]の字[じ]がよく見[み]えます.",
+        "For something naturally entering your sight, use が見[み]えます: 黒板[こくばん]の字[じ]がよく見[み]えます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "一番[いちばん]後[うし]ろの席[せき]からも、黒板[こくばん]の字[じ]がよく",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Mengubah から menjadi で tidak memperbaiki kesalahan を sebelum 見[み]えます, padahal titik pandang tetap memakai から dan objek memakai が.",
-            "Changing から to で leaves を before 見[み]えます unfixed; the viewpoint should stay から and the visible object needs が."
+            "terlihat (見[み]える) · sopan",
+            "is visible (見[み]える) · polite"
           ]
         ],
-        [
-          "この橋[はし]から町[まち]のタワーが見[み]えます。",
+        "accepted": [
           [
-            "Tepat. Titik pandang memakai この橋[はし]から dan benda yang tampak secara alami ditandai が sebelum 見[み]えます.",
-            "Correct. The vantage point uses この橋[はし]から and the naturally visible object takes が before 見[み]えます."
+            "見[み]えます"
+          ],
+          [
+            "みえます"
           ]
         ],
-        [
-          "この橋[はし]から町[まち]のタワーが見[み]るえます。",
-          [
-            "見[み]るえます bukan bentuk verba yang sah dalam bahasa Jepang; verba keterlihatan alami adalah 見[み]えます.",
-            "見[み]るえます is not a valid Japanese verb form; the verb for natural visibility is 見[み]えます."
-          ]
-        ],
-        [
-          "この橋[はし]に町[まち]のタワーが見[み]えます。",
-          [
-            "Partikel に menandai lokasi menara, bukan sudut pandang dari jembatan; pakai から untuk menyatakan “dari jembatan ini”.",
-            "The particle に places the tower on the bridge rather than marking the viewpoint; use から to say “from this bridge.”"
-          ]
+        "sample": "一番[いちばん]後[うし]ろの席[せき]からも、黒板[こくばん]の字[じ]がよく見[み]えます。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]られます",
+              "みられます"
+            ],
+            "feedback": [
+              "見[み]られる berarti punya kesempatan menonton/melihat dengan sengaja; untuk jelas tertangkap mata, pakai 見[み]えます.",
+              "見[み]られる is deliberate viewing opportunity; for naturally catching sight of letters, use 見[み]えます."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]ます",
+              "みます"
+            ],
+            "feedback": [
+              "見[み]ます adalah tindakan aktif “melihat”. Untuk “terlihat”, gunakan 見[み]えます.",
+              "見[み]ます is actively looking. For “is visible,” use 見[み]えます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa karena berkabut, gunung tidak terlihat sama sekali.",
+        "Complete this sentence to say the mountains cannot be seen at all because of fog."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk negatif 見[み]えます adalah 見[み]えません.",
+        "The negative of 見[み]えます is 見[み]えません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "霧[きり]が濃[こ]くて、山[やま]が全然[ぜんぜん]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak terlihat (見[み]える · negatif) · sopan",
+            "is not visible (見[み]える · negative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "見[み]えません"
+          ],
+          [
+            "みえません"
+          ]
+        ],
+        "sample": "霧[きり]が濃[こ]くて、山[やま]が全然[ぜんぜん]見[み]えません。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]られません",
+              "みられません"
+            ],
+            "feedback": [
+              "Terhalang kabut secara visual memakai 見[み]えません.",
+              "Being visually blocked by fog uses 見[み]えません."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]ません",
+              "みません"
+            ],
+            "feedback": [
+              "見[み]ません berarti sengaja tidak menonton/melihat. Untuk “tidak terlihat”, pakai 見[み]えません.",
+              "見[み]ません means choosing not to look. For “not visible,” use 見[み]えません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah dari tempat dudukmu layarnya terlihat. Jawab bahwa terlihat dengan jelas.",
+        "Your friend asks if the screen is visible from your seat. Reply that you can see it clearly."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 見[み]えます untuk benda yang jelas tertangkap pandangan.",
+        "Use 見[み]えます for something clearly visible in your line of sight."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "その席[せき]からスクリーンが見[み]えますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、よく",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terlihat (見[み]える) · sopan",
+            "is visible (見[み]える) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "見[み]えます"
+          ],
+          [
+            "みえます"
+          ]
+        ],
+        "sample": "はい、よく見[み]えます。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]られます",
+              "みられます"
+            ],
+            "feedback": [
+              "Selaraskan dengan pertanyaan 見[み]えますか untuk daya pandang alami: 見[み]えます.",
+              "Match 見[み]えますか for natural visibility: 見[み]えます."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]ます",
+              "みます"
+            ],
+            "feedback": [
+              "Untuk menjawab “terlihat jelas”, pakai 見[み]えます.",
+              "To reply “is clearly visible,” use 見[み]えます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

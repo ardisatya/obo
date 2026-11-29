@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sebagai petugas perpustakaan, kamu ingin meminta pengunjung dengan sopan agar tidak menelepon di dalam ruang baca. Pilih kalimat yang tepat.",
-        "As a library staff member, you want to politely ask a visitor not to talk on the phone in the reading room. Choose the appropriate sentence."
+        "Susun empat potongan berikut untuk tanda peringatan keras “Jangan masuk ke sini!”",
+        "Arrange the four pieces for a stern warning sign “Do not enter here!”"
       ],
-      "stem": "すみません、図書館[としょかん]の中[なか]では携帯電話[けいたいでんわ]で＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "工事中[こうじちゅう]！",
+        "after": "！",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "d",
+        "a"
+      ],
       "choices": [
         [
-          "話[はな]さないでください",
+          "な",
           [
-            "Tepat. Kepada pengunjung di fasilitas umum, gunakan permintaan negatif sopan 〜ないでください agar tetap ramah dan santun.",
-            "Correct. To visitors in a public facility, use the polite negative request 〜ないでください to stay courteous."
+            "な menutup larangan keras setelah bentuk kamus di slot terakhir.",
+            "な closes the strong prohibition after dictionary form in the final slot."
           ]
         ],
         [
-          "話[はな]すな",
+          "絶対[ぜったい]に",
           [
-            "話[はな]すな adalah larangan keras yang terdengar sangat kasar dan agresif jika diucapkan staf kepada pengunjung.",
-            "話[はな]すな is a blunt prohibition that sounds harshly rude and aggressive coming from staff to a visitor."
+            "絶対[ぜったい]に menegaskan larangan mutlak di slot kedua.",
+            "絶対[ぜったい]に stresses absolute ban in slot 2."
           ]
         ],
         [
-          "話[はな]せ",
+          "この中[なか]へ",
           [
-            "話[はな]せ adalah bentuk perintah langsung 命令形[めいれいけい] yang justru menyuruh berbicara dengan nada kasar.",
-            "話[はな]せ is the harsh direct imperative 命令形[めいれいけい] telling the visitor to speak, the opposite of what is wanted."
+            "この中[なか]へ menyebut area terlarang di slot pertama.",
+            "この中[なか]へ names the forbidden area in slot 1."
           ]
         ],
         [
-          "話[はな]さなくてもいいです",
+          "入[はい]る",
           [
-            "話[はな]さなくてもいいです hanya berarti tidak wajib menelepon, terlalu lemah untuk aturan larangan menelepon di perpustakaan.",
-            "話[はな]さなくてもいいです only says talking on the phone is optional, which fails to enforce a library rule."
+            "Tepat. Urutannya 工事中[こうじちゅう]！この中[なか]へ絶対[ぜったい]に入[はい]るな！",
+            "Correct. The order is 工事中[こうじちゅう]！この中[なか]へ絶対[ぜったい]に入[はい]るな！"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Dalam cerita keselamatan pabrik, teknisi berteriak “Berbahaya, jangan tekan tombol merah itu!”, tetapi bentuk larangan keras dari 押[お]す keliru ditulis. Pilih perbaikan yang benar.",
-        "In a factory safety story, a technician shouts “Dangerous—don’t press that red button!”, but the blunt prohibition of 押[お]す is miswritten. Choose the right correction."
+        "Lengkapi rambu peringatan keras berikut: “Jangan menyentuh!”",
+        "Complete this stern warning sign: “Do not touch!”"
       ],
-      "stem": "危[あぶ]ない、その赤[あか]いボタンを（押[お]しな）！",
-      "choices": [
-        [
-          "押[お]せ",
+      "stem": "",
+      "explanation": [
+        "Larangan keras memakai bentuk kamus + な: 触[さわ]るな.",
+        "Strong prohibition uses dictionary form + な: 触[さわ]るな."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "高圧[こうあつ]電流[でんりゅう]・危険[きけん]！",
+            "after": "！"
+          }
+        ],
+        "cues": [
           [
-            "押[お]せ adalah bentuk perintah langsung untuk menekan tombol, kebalikan total dari peringatan agar tidak menekan.",
-            "押[お]せ is the direct imperative commanding them to press the button, the exact opposite of a warning not to."
+            "jangan sentuh! (触[さわ]る + な)",
+            "do not touch! (触[さわ]る + な)"
           ]
         ],
-        [
-          "押[お]さないな",
+        "accepted": [
           [
-            "Larangan keras tidak memakai bentuk ない sebelum な; cukup bentuk kamus penuh 押[お]す + な.",
-            "Blunt prohibition does not take the ない-form before な; use the plain dictionary form 押[お]す + な."
+            "触[さわ]るな"
+          ],
+          [
+            "さわるな"
           ]
         ],
-        [
-          "押[お]しなさるな",
-          [
-            "押[お]しなさるな terdengar kuno dan tidak wajar dalam seruan darurat modern; bentuk baku larangan singkat adalah 押[お]すな.",
-            "押[お]しなさるな sounds archaic and unnatural for a modern emergency shout; the standard form is 押[お]すな."
-          ]
-        ],
-        [
-          "押[お]すな",
-          [
-            "Tepat. 押[お]しな justru bermakna santai “tekanlah!”; larangan keras wajib memakai bentuk kamus penuh menjadi 押[お]すな.",
-            "Correct. 押[お]しな actually means casual “press it!”; the blunt prohibition must use the full dictionary form 押[お]すな."
-          ]
+        "sample": "高圧[こうあつ]電流[でんりゅう]・危険[きけん]！触[さわ]るな！",
+        "traps": [
+          {
+            "patterns": [
+              "触[さわ]れな",
+              "さわれな"
+            ],
+            "feedback": [
+              "Larangan な menempel pada bentuk kamus, bukan imperatif: 触[さわ]るな.",
+              "Prohibitive な attaches to dictionary form, not imperative: 触[さわ]るな."
+            ]
+          },
+          {
+            "patterns": [
+              "触[さわ]らないな",
+              "さわらないな"
+            ],
+            "feedback": [
+              "Bukan bentuk ない + な; langsung bentuk kamus + な: 触[さわ]るな.",
+              "Not ない-form + な; use dictionary form + な directly: 触[さわ]るな."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi papan peringatan di peron stasiun: “Jangan berlari!”",
+        "Complete this station platform warning: “Do not run!”"
+      ],
+      "stem": "",
+      "explanation": [
+        "Tempelkan な pada bentuk kamus 走[はし]る: 走[はし]るな.",
+        "Attach な to dictionary-form 走[はし]る: 走[はし]るな."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ホームは危[あぶ]ないぞ。",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "jangan berlari! (走[はし]る + な)",
+            "do not run! (走[はし]る + な)"
+          ]
+        ],
+        "accepted": [
+          [
+            "走[はし]るな"
+          ],
+          [
+            "はしるな"
+          ]
+        ],
+        "sample": "ホームは危[あぶ]ないぞ。走[はし]るな！",
+        "traps": [
+          {
+            "patterns": [
+              "走[はし]れな",
+              "はしれな"
+            ],
+            "feedback": [
+              "Gunakan bentuk kamus 走[はし]る sebelum な: 走[はし]るな.",
+              "Use dictionary-form 走[はし]る before な: 走[はし]るな."
+            ]
+          },
+          {
+            "patterns": [
+              "走[はし]りな",
+              "はしりな"
+            ],
+            "feedback": [
+              "走[はし]りな (singkatan dari 走[はし]りなさい) justru menyuruh berlari! Untuk melarang, pakai 走[はし]るな.",
+              "走[はし]りな (short for 走[はし]りなさい) actually tells someone to run! To forbid, use 走[はし]るな."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Dalam keadaan darurat kebakaran, petugas berteriak mengingatkan agar tidak memakai lift (bentuk kamus + な).",
+        "In a fire emergency, staff shout warning people not to use the elevator (dictionary form + な)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 使[つか]う + な: 使[つか]うな.",
+        "Dictionary-form 使[つか]う + な: 使[つか]うな."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "火事[かじ]だ！階段[かいだん]から逃[に]げろ！"
+          }
+        ],
+        "template": [
+          {
+            "before": "エレベーターは絶対[ぜったい]に",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "jangan pakai! (使[つか]う + な)",
+            "do not use! (使[つか]う + な)"
+          ]
+        ],
+        "accepted": [
+          [
+            "使[つか]うな"
+          ],
+          [
+            "つかうな"
+          ]
+        ],
+        "sample": "エレベーターは絶対[ぜったい]に使[つか]うな！",
+        "traps": [
+          {
+            "patterns": [
+              "使[つか]えな",
+              "つかえな"
+            ],
+            "feedback": [
+              "Tempelkan な pada bentuk kamus 使[つか]う: 使[つか]うな.",
+              "Attach な to dictionary-form 使[つか]う: 使[つか]うな."
+            ]
+          },
+          {
+            "patterns": [
+              "使[つか]わないな",
+              "つかわないな"
+            ],
+            "feedback": [
+              "Bukan bentuk ない; larangan keras adalah bentuk kamus + な: 使[つか]うな.",
+              "Not ない-form; strong prohibition is dictionary form + な: 使[つか]うな."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

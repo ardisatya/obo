@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sebagai resepsionis hotel, kamu mempersilakan tamu menuliskan nama pada formulir pendaftaran. Pilih ungkapan yang paling sopan dan tepat.",
-        "As a hotel receptionist, you invite a guest to write their name on the registration form. Choose the most polite and appropriate expression."
+        "Susun empat potongan berikut untuk instruksi guru agar siswa membaca soal dengan cermat.",
+        "Arrange the four pieces for a teacher’s instruction telling students to read the question carefully."
       ],
-      "stem": "お客様[きゃくさま]、こちらの用紙[ようし]にお名前[なまえ]を＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "試験[しけん]のとき、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "書[か]きなさい",
+          "問題文[もんだいぶん]を",
           [
-            "書[か]きなさい adalah arahan tegas dari atas ke bawah seperti guru ke murid, sangat tidak sopan jika diucapkan kepada tamu hotel.",
-            "書[か]きなさい is a top-down instruction like teacher to student and sounds very rude toward a hotel guest."
+            "問題文[もんだいぶん]を adalah objek langsung di slot pertama.",
+            "問題文[もんだいぶん]を is the direct object in slot 1."
           ]
         ],
         [
-          "書[か]け",
+          "読[よ]み",
           [
-            "書[か]け adalah bentuk perintah langsung 命令形[めいれいけい] yang terdengar kasar dan marah kepada tamu.",
-            "書[か]け is the blunt direct imperative 命令形[めいれいけい], which sounds harsh and hostile to a guest."
+            "Tepat. Urutannya 試験[しけん]のとき、問題文[もんだいぶん]をよく読[よ]みなさい。",
+            "Correct. The order is 試験[しけん]のとき、問題文[もんだいぶん]をよく読[よ]みなさい。"
           ]
         ],
         [
-          "書[か]くな",
+          "なさい",
           [
-            "書[か]くな adalah larangan keras untuk tidak menulis, bertentangan dengan maksud resepsionis.",
-            "書[か]くな is a blunt prohibition telling them not to write, contradicting the receptionist’s goal."
+            "なさい menutup instruksi tegas di slot terakhir.",
+            "なさい closes the firm instruction in the final slot."
           ]
         ],
         [
-          "書[か]いてください",
+          "よく",
           [
-            "Tepat. Kepada tamu atau pelanggan, gunakan permintaan sopan 〜てください (bukan 〜なさい) agar tetap hormat.",
-            "Correct. With guests or customers, use the polite request 〜てください (never 〜なさい) to stay courteous."
+            "よく menerangkan cara membaca di slot kedua.",
+            "よく modifies how to read in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Pada papan tulis kelas, instruksi guru “Dengarkan rekaman ini dua kali lalu tulis di buku catatan” salah menyambung 書[か]く sebelum なさい. Pilih perbaikan yang benar.",
-        "On the classroom board, the teacher’s direction “Listen twice and write it in your notebook” misformed 書[か]く before なさい. Choose the right correction."
+        "Lengkapi instruksi ibu kepada anaknya agar segera tidur karena sudah malam.",
+        "Complete a mother’s instruction telling her child to go to sleep right away."
       ],
-      "stem": "録音[ろくおん]を二回[にかい]聞[き]いて、ノートに（書[か]くなさい）。",
-      "choices": [
-        [
-          "書[か]いてなさい",
+      "stem": "",
+      "explanation": [
+        "なさい menempel pada akar ます 寝[ね]: 早[はや]く寝[ね]なさい.",
+        "なさい attaches to ます-stem 寝[ね]: 早[はや]く寝[ね]なさい."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "もう十時[じゅうじ]ですよ。早[はや]く",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "なさい tidak ditempelkan pada bentuk て (書[か]いて); pangkal yang dibutuhkan adalah pangkal ます.",
-            "なさい does not attach to the て-form (書[か]いて); it requires the ます-stem."
+            "tidurlah! (寝[ね]る + なさい)",
+            "go to sleep! (寝[ね]る + なさい)"
           ]
         ],
-        [
-          "書[か]きなさい",
+        "accepted": [
           [
-            "Tepat. Dari bentuk ます 書[か]きます, lepaskan ます lalu sambungkan なさい sehingga terbentuk 書[か]きなさい.",
-            "Correct. From the ます-form 書[か]きます, drop ます and attach なさい to form 書[か]きなさい."
+            "寝[ね]なさい"
+          ],
+          [
+            "ねなさい"
           ]
         ],
-        [
-          "書[か]かなさい",
-          [
-            "書[か]か adalah pangkal ない dari 書[か]く, bukan pangkal ます yang digunakan sebelum なさい.",
-            "書[か]か is the ない-stem of 書[か]く rather than the ます-stem used before なさい."
-          ]
-        ],
-        [
-          "書[か]けなさい",
-          [
-            "書[か]け adalah pangkal potensial atau imperatif dari 書[か]く, bukan pangkal ます 書[か]き.",
-            "書[か]け is the potential or imperative stem of 書[か]く, not the ます-stem 書[か]き."
-          ]
+        "sample": "もう十時[じゅうじ]ですよ。早[はや]く寝[ね]なさい。",
+        "traps": [
+          {
+            "patterns": [
+              "寝[ね]るなさい",
+              "ねるなさい"
+            ],
+            "feedback": [
+              "なさい menempel pada akar ます (buang る): 寝[ね]なさい.",
+              "なさい attaches to the ます-stem (drop る): 寝[ね]なさい."
+            ]
+          },
+          {
+            "patterns": [
+              "寝[ね]てなさい",
+              "ねてなさい"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て sebelum なさい: 寝[ね]なさい.",
+              "Do not use て-form before なさい: 寝[ね]なさい."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi petunjuk tertulis pada lembar ujian: “Pilihlah satu jawaban yang benar.”",
+        "Complete this written exam instruction: “Choose one correct answer.”"
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 選[えら]びます adalah 選[えら]び + なさい: 選[えら]びなさい.",
+        "The ます-stem of 選[えら]びます is 選[えら]び + なさい: 選[えら]びなさい."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "正[ただ]しい答[こた]えを一[ひと]つ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "pilihlah (選[えら]ぶ + なさい)",
+            "choose (選[えら]ぶ + なさい)"
+          ]
+        ],
+        "accepted": [
+          [
+            "選[えら]びなさい"
+          ],
+          [
+            "えらびなさい"
+          ]
+        ],
+        "sample": "正[ただ]しい答[こた]えを一[ひと]つ選[えら]びなさい。",
+        "traps": [
+          {
+            "patterns": [
+              "選[えら]ぶなさい",
+              "えらぶなさい"
+            ],
+            "feedback": [
+              "Ubah 選[えら]ぶ ke akar ます 選[えら]び sebelum なさい: 選[えら]びなさい.",
+              "Change 選[えら]ぶ to ます-stem 選[えら]び before なさい: 選[えら]びなさい."
+            ]
+          },
+          {
+            "patterns": [
+              "選[えら]んでなさい",
+              "えらんでなさい"
+            ],
+            "feedback": [
+              "Gunakan akar ます 選[えら]び, bukan bentuk て: 選[えら]びなさい.",
+              "Use ます-stem 選[えら]び, not て-form: 選[えら]びなさい."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Di kelas, guru menyuruh siswa membuka buku teks halaman sepuluh menggunakan 〜なさい.",
+        "In class, the teacher instructs students to open their textbook to page ten using 〜なさい."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます 開[あ]け (atau 開[ひら]き) + なさい: 開[あ]けなさい.",
+        "Take ます-stem 開[あ]け (or 開[ひら]き) + なさい: 開[あ]けなさい."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "先生[せんせい]、どのページを見[み]ればいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "教科書[きょうかしょ]の十[じゅっ]ページを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bukalah (開[あ]ける + なさい)",
+            "open (開[あ]ける + なさい)"
+          ]
+        ],
+        "accepted": [
+          [
+            "開[あ]けなさい"
+          ],
+          [
+            "あけなさい"
+          ],
+          [
+            "開[ひら]きなさい"
+          ],
+          [
+            "ひらきなさい"
+          ]
+        ],
+        "sample": "教科書[きょうかしょ]の十[じゅっ]ページを開[あ]けなさい。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けるなさい",
+              "あけるなさい"
+            ],
+            "feedback": [
+              "Buang る untuk akar ます 開[あ]け sebelum なさい: 開[あ]けなさい.",
+              "Drop る for ます-stem 開[あ]け before なさい: 開[あ]けなさい."
+            ]
+          },
+          {
+            "patterns": [
+              "開[あ]けてなさい",
+              "あけてなさい"
+            ],
+            "feedback": [
+              "なさい menempel langsung pada akar ます, bukan bentuk て: 開[あ]けなさい.",
+              "なさい attaches directly to the ます-stem, not て-form: 開[あ]けなさい."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

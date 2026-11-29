@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sebelum ujian dimulai, seorang peserta bertanya apakah ia boleh memakai kamus elektronik. Sebagai pengawas, tolak izin tersebut secara jelas sesuai aturan ujian.",
-        "Before an exam starts, a test-taker asks if they may use an electronic dictionary. As the proctor, clearly state that it is not allowed during the exam."
+        "Susun empat potongan berikut untuk menyatakan larangan memotret di dalam museum.",
+        "Arrange the four pieces to state the prohibition on taking photos inside the museum."
       ],
-      "stem": "A：試験[しけん]の間[あいだ]、電子辞書[でんしじしょ]を使[つか]ってもいいですか。\nB：いいえ、試験[しけん]の間[あいだ]は＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "美術館[びじゅつかん]の中[なか]で",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "使[つか]ってはいけません",
+          "撮[と]っては",
           [
-            "Tepat. 使[つか]ってはいけません menjawab pertanyaan izin 〜てもいいですか dengan menyatakan larangan secara jelas.",
-            "Correct. 使[つか]ってはいけません answers the 〜てもいいですか question by stating the prohibition clearly."
+            "Tepat. Urutannya 美術館[びじゅつかん]の中[なか]でフラッシュで写真[しゃしん]を撮[と]ってはいけません。",
+            "Correct. The order is 美術館[びじゅつかん]の中[なか]でフラッシュで写真[しゃしん]を撮[と]ってはいけません。"
           ]
         ],
         [
-          "使[つか]わなくてもいいです",
+          "フラッシュで",
           [
-            "使[つか]わなくてもいいです berarti tidak wajib memakai kamus, padahal dalam ujian memakainya justru dilarang.",
-            "使[つか]わなくてもいいです means a dictionary is optional, whereas using one during the exam is prohibited."
+            "フラッシュで menyebut alat/cara di slot pertama.",
+            "フラッシュで states the means in slot 1."
           ]
         ],
         [
-          "使[つか]わなければいけません",
+          "いけません",
           [
-            "使[つか]わなければいけません berarti wajib memakai kamus elektronik, bertentangan dengan いいえ.",
-            "使[つか]わなければいけません means you must use an electronic dictionary, contradicting いいえ."
+            "いけません menutup larangan di slot terakhir.",
+            "いけません closes the prohibition in the final slot."
           ]
         ],
         [
-          "使[つか]ってもいいです",
+          "写真[しゃしん]を",
           [
-            "使[つか]ってもいいです justru memberikan izin, berlawanan dengan penolakan いいえ di awal jawaban.",
-            "使[つか]ってもいいです grants permission, conflicting with the いいえ refusal at the start of the reply."
+            "写真[しゃしん]を adalah objek langsung di slot kedua.",
+            "写真[しゃしん]を is the direct object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin menulis “Dilarang masuk ke ruang ini tanpa izin”, tetapi salah membentuk verba golongan 1 入[はい]る. Pilih perbaikan yang tepat.",
-        "A learner wants to write “You must not enter this room without permission,” but misformed the Group 1 verb 入[はい]る. Choose the right correction."
+        "Lengkapi kalimat berikut untuk menyatakan larangan parkir sepeda di depan pintu darurat.",
+        "Complete this sentence prohibiting parking bicycles in front of the emergency exit."
       ],
-      "stem": "許可[きょか]なくこの部屋[へや]に（入[はい]るてはいけません）。",
-      "choices": [
-        [
-          "入[はい]りてはいけません",
+      "stem": "",
+      "explanation": [
+        "Ubah 止[と]める ke bentuk て (止[と]めて) + はいけません: 止[と]めてはいけません.",
+        "Change 止[と]める to て-form (止[と]めて) + はいけません: 止[と]めてはいけません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "非常口[ひじょうぐち]の前[まえ]に自転車[じてんしゃ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "入[はい]る adalah verba golongan 1 sehingga bentuk て-nya memakai konsonan ganda って (入[はい]って), bukan りて.",
-            "入[はい]る is a Group 1 verb, so its て-form uses double consonant って (入[はい]って), not りて."
+            "tidak boleh memarkir (止[と]める · てはいけない) · sopan",
+            "must not park (止[と]める · てはいけない) · polite"
           ]
         ],
-        [
-          "入[はい]らなくてもいいです",
+        "accepted": [
           [
-            "入[はい]らなくてもいいです berarti tidak perlu masuk ruangan (opsional), mengubah makna larangan.",
-            "入[はい]らなくてもいいです means you don’t have to enter (optional), changing the prohibition into an option."
+            "止[と]めてはいけません"
+          ],
+          [
+            "とめてはいけません"
           ]
         ],
-        [
-          "入[はい]ってはいけません",
-          [
-            "Tepat. Bentuk て dari verba golongan 1 入[はい]る adalah 入[はい]って, sehingga bentuk larangannya menjadi 入[はい]ってはいけません.",
-            "Correct. The て-form of the Group 1 verb 入[はい]る is 入[はい]って, yielding the prohibition 入[はい]ってはいけません."
-          ]
-        ],
-        [
-          "入[はい]らなければいけません",
-          [
-            "入[はい]らなければいけません berarti wajib masuk ruangan, kebalikan dari larangan masuk tanpa izin.",
-            "入[はい]らなければいけません means you must enter the room, the exact opposite of forbidding entry."
-          ]
+        "sample": "非常口[ひじょうぐち]の前[まえ]に自転車[じてんしゃ]を止[と]めてはいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "止[と]めるてはいけません",
+              "とめるてはいけません"
+            ],
+            "feedback": [
+              "Buang る pada golongan 2 untuk bentuk て: 止[と]めてはいけません.",
+              "Drop る on Group 2 verbs for て-form: 止[と]めてはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "止[と]めなくてもいいです",
+              "とめなくてもいいです"
+            ],
+            "feedback": [
+              "なくてもいい berarti “tidak perlu”; untuk larangan, pakai 止[と]めてはいけません.",
+              "なくてもいい means “no need to”; for prohibition, use 止[と]めてはいけません."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan larangan berbicara keras di perpustakaan.",
+        "Complete this sentence prohibiting speaking loudly in the library."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 話[はな]す ke bentuk て (話[はな]して) + はいけません: 話[はな]してはいけません.",
+        "Change 話[はな]す to て-form (話[はな]して) + はいけません: 話[はな]してはいけません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "図書館[としょかん]では大[おお]きい声[こえ]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak boleh berbicara (話[はな]す · てはいけない) · sopan",
+            "must not talk (話[はな]す · てはいけない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "話[はな]してはいけません"
+          ],
+          [
+            "はなしてはいけません"
+          ]
+        ],
+        "sample": "図書館[としょかん]では大[おお]きい声[こえ]で話[はな]してはいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "話[はな]さなければいけません",
+              "はなさなければいけません"
+            ],
+            "feedback": [
+              "なければいけません berarti wajib berbicara; untuk larangan, pakai 話[はな]してはいけません.",
+              "なければいけません means must talk; for prohibition, use 話[はな]してはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "話[はな]すてはいけません",
+              "はなすてはいけません"
+            ],
+            "feedback": [
+              "Bentuk て dari 話[はな]す adalah 話[はな]して: 話[はな]してはいけません.",
+              "The て-form of 話[はな]す is 話[はな]して: 話[はな]してはいけません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Pengunjung bertanya apakah boleh merokok di dalam gedung. Jawab dengan tegas bahwa tidak boleh merokok di sini.",
+        "A visitor asks if they may smoke inside the building. Politely refuse, saying smoking is not allowed here."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 吸[す]って + はいけません: 吸[す]ってはいけません.",
+        "Use て-form 吸[す]って + はいけません: 吸[す]ってはいけません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、ここでたばこを吸[す]ってもいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、館内[かんない]では",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak boleh merokok (吸[す]う · てはいけない) · sopan",
+            "must not smoke (吸[す]う · てはいけない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "吸[す]ってはいけません"
+          ],
+          [
+            "すってはいけません"
+          ]
+        ],
+        "sample": "すみません、館内[かんない]では吸[す]ってはいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "吸[す]わなくてもいいです",
+              "すわなくてもいいです"
+            ],
+            "feedback": [
+              "なくてもいいです hanya berarti tidak wajib; untuk melarang, pakai 吸[す]ってはいけません.",
+              "なくてもいいです only means not required; to prohibit, use 吸[す]ってはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "吸[す]うてはいけません",
+              "すうてはいけません"
+            ],
+            "feedback": [
+              "Bentuk て dari 吸[す]う adalah 吸[す]って: 吸[す]ってはいけません.",
+              "The て-form of 吸[す]う is 吸[す]って: 吸[す]ってはいけません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

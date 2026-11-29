@@ -308,83 +308,259 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sejak minggu lalu kamu sudah mempertimbangkan ikut kegiatan relawan Sabtu ini dan niat itu masih kamu pegang. Lengkapi kalimatnya.",
-        "Since last week you have been thinking of joining this Saturday’s volunteer activity and still hold that intention. Complete the sentence."
+        "Susun empat potongan berikut untuk menyatakan niat membeli kamera baru saat bonus keluar.",
+        "Arrange the four pieces to say you are thinking of buying a new camera when your bonus comes."
       ],
-      "stem": "先週[せんしゅう]から、土曜日[どようび]のボランティアに＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "ボーナスが出[で]たら、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          "参加[さんか]しますと思[おも]っています",
+          "と思[おも]っています",
           [
-            "Bentuk sopan 参加[さんか]します tidak dapat langsung mendahului と思[おも]っています; ubah ke volisional しよう.",
-            "The polite form 参加[さんか]します cannot precede と思[おも]っています; change it to the volitional しよう."
+            "と思[おも]っています menutup niat yang sudah dipikirkan di slot terakhir.",
+            "と思[おも]っています closes the ongoing intention in the final slot."
           ]
         ],
         [
-          "参加[さんか]できると思[おも]います",
+          "新[あたら]しい",
           [
-            "参加[さんか]できる menilai kemungkinan “bisa ikut”, bukan menyampaikan niat yang sudah dipertimbangkan.",
-            "参加[さんか]できる assesses whether joining is possible rather than voicing a considered intention."
+            "新[あたら]しい menerangkan カメラを di slot pertama.",
+            "新[あたら]しい modifies カメラを in slot 1."
           ]
         ],
         [
-          "参加[さんか]しようと思[おも]っています",
+          "買[か]おう",
           [
-            "Tepat. 参加[さんか]しよう + と思[おも]っています menyatakan niat yang sudah dipertimbangkan sejak minggu lalu dan masih berlanjut.",
-            "Correct. 参加[さんか]しよう + と思[おも]っています conveys an intention held since last week and still ongoing."
+            "Tepat. Urutannya ボーナスが出[で]たら、新[あたら]しいカメラを買[か]おうと思[おも]っています。",
+            "Correct. The order is ボーナスが出[で]たら、新[あたら]しいカメラを買[か]おうと思[おも]っています。"
           ]
         ],
         [
-          "参加[さんか]しましたと思[おも]います",
+          "カメラを",
           [
-            "Bentuk lampau 参加[さんか]しました berarti sudah ikut pada masa lalu, tidak cocok untuk kegiatan Sabtu ini.",
-            "The past form 参加[さんか]しました implies already having joined in the past, which does not fit this Saturday."
+            "カメラを adalah objek langsung di slot kedua.",
+            "カメラを is the direct object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Perbaiki bagian dalam kurung agar kalimat berarti “Saya sedang berniat mencari bahan referensi di perpustakaan.”",
-        "Fix the part in parentheses so the sentence means “I am thinking of looking up reference materials at the library.”"
+        "Lengkapi kalimat berikut untuk menyatakan kamu sedang berniat pulang ke kampung halaman akhir tahun ini.",
+        "Complete this sentence to say you are thinking of going home at year-end."
       ],
-      "stem": "図書館[としょかん]で資料[しりょう]を（調[しら]べるよう）と思[おも]っています。",
-      "choices": [
-        [
-          "調[しら]べろう",
+      "stem": "",
+      "explanation": [
+        "Bentuk volisional 帰[かえ]ろう diikuti と思[おも]っています: 帰[かえ]ろうと思[おも]っています.",
+        "Volitional 帰[かえ]ろう followed by と思[おも]っています: 帰[かえ]ろうと思[おも]っています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今年[ことし]の年末[ねんまつ]は国[くに]へ",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "調[しら]べる adalah verba Kelompok 2, bukan Kelompok 1, jadi akhiran る tidak berubah menjadi ろう.",
-            "調[しら]べる is a Group 2 verb, not Group 1, so the final る does not change to ろう."
+            "berniat pulang (帰[かえ]る · ようと思[おも]う) · sopan",
+            "thinking of returning home (帰[かえ]る · ようと思[おも]う) · polite"
           ]
         ],
-        [
-          "調[しら]べます",
+        "accepted": [
           [
-            "Bentuk ます tidak dipakai sebelum と思[おも]っています untuk menyatakan niat pribadi.",
-            "The polite ます form is not used before と思[おも]っています to express a personal intention."
+            "帰[かえ]ろうと思[おも]っています"
+          ],
+          [
+            "かえろうとおもっています"
+          ],
+          [
+            "帰[かえ]ろうと思[おも]います"
+          ],
+          [
+            "かえろうとおもいます"
           ]
         ],
-        [
-          "調[しら]べた",
-          [
-            "Bentuk lampau 調[しら]べた berarti “saya rasa sudah mencari”, bukan niat yang akan dilakukan.",
-            "The past form 調[しら]べた means “I think I looked it up,” not an intention to do so."
-          ]
-        ],
-        [
-          "調[しら]べよう",
-          [
-            "Tepat. Untuk verba Kelompok 2 調[しら]べる, buang る lalu tambahkan よう menjadi 調[しら]べよう sebelum と思[おも]っています.",
-            "Correct. For the Group 2 verb 調[しら]べる, drop る and add よう to make 調[しら]べよう before と思[おも]っています."
-          ]
+        "sample": "今年[ことし]の年末[ねんまつ]は国[くに]へ帰[かえ]ろうと思[おも]っています。",
+        "traps": [
+          {
+            "patterns": [
+              "帰[かえ]ると思[おも]っています",
+              "かえるとおもっています"
+            ],
+            "feedback": [
+              "Untuk niat pribadi, pakai bentuk volisional sebelum と思[おも]う: 帰[かえ]ろうと思[おも]っています.",
+              "For personal intention, use the volitional form before と思[おも]う: 帰[かえ]ろうと思[おも]っています."
+            ]
+          },
+          {
+            "patterns": [
+              "帰[かえ]りようと思[おも]っています",
+              "かえりようとおもっています"
+            ],
+            "feedback": [
+              "帰[かえ]る adalah golongan 1, jadi bentuk volisionalnya 帰[かえ]ろう.",
+              "帰[かえ]る is Group 1, so its volitional form is 帰[かえ]ろう."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu berniat mengikuti ujian N4 bulan Desember.",
+        "Complete this sentence to say you are thinking of taking the N4 exam in December."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba golongan 2 受[う]ける → 受[う]けよう + と思[おも]っています.",
+        "Group 2 verb 受[う]ける → 受[う]けよう + と思[おも]っています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "十二月[じゅうにがつ]のN4試験[しけん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "berniat mengikuti ujian (受[う]ける · ようと思[おも]う) · sopan",
+            "thinking of taking the test (受[う]ける · ようと思[おも]う) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "受[う]けようと思[おも]っています"
+          ],
+          [
+            "うけようとおもっています"
+          ],
+          [
+            "受[う]けようと思[おも]います"
+          ],
+          [
+            "うけようとおもいます"
+          ]
+        ],
+        "sample": "十二月[じゅうにがつ]のN4試験[しけん]を受[う]けようと思[おも]っています。",
+        "traps": [
+          {
+            "patterns": [
+              "受[う]けると思[おも]っています",
+              "うけるとおもっています"
+            ],
+            "feedback": [
+              "Pakai bentuk volisional 受[う]けよう untuk menyatakan niat sendiri.",
+              "Use volitional 受[う]けよう to state your own intention."
+            ]
+          },
+          {
+            "patterns": [
+              "受[う]けろうと思[おも]っています",
+              "うけろうとおもっています"
+            ],
+            "feedback": [
+              "受[う]ける adalah golongan 2, jadi bentuk volisionalnya 受[う]けよう.",
+              "受[う]ける is Group 2, so its volitional form is 受[う]けよう."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apa rencanamu akhir pekan ini. Jawab bahwa kamu sedang berpikir untuk membersihkan kamar.",
+        "Your friend asks about your weekend plans. Reply that you are thinking of cleaning your room."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk volisional する adalah しよう: 掃除[そうじ]しようと思[おも]っています.",
+        "The volitional of する is しよう: 掃除[そうじ]しようと思[おも]っています."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今度[こんど]の週末[しゅうまつ]、何[なに]をする予定[よてい]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "部屋[へや]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "berniat membersihkan (掃除[そうじ]する · ようと思[おも]う) · sopan",
+            "thinking of cleaning (掃除[そうじ]する · ようと思[おも]う) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "掃除[そうじ]しようと思[おも]っています"
+          ],
+          [
+            "そうじしようとおもっています"
+          ],
+          [
+            "掃除[そうじ]しようと思[おも]います"
+          ],
+          [
+            "そうじしようとおもいます"
+          ]
+        ],
+        "sample": "部屋[へや]を掃除[そうじ]しようと思[おも]っています。",
+        "traps": [
+          {
+            "patterns": [
+              "掃除[そうじ]すると思[おも]っています",
+              "そうじするとおもっています"
+            ],
+            "feedback": [
+              "Gunakan bentuk volisional しよう sebelum と思[おも]っています.",
+              "Use volitional しよう before と思[おも]っています."
+            ]
+          },
+          {
+            "patterns": [
+              "掃除[そうじ]すようと思[おも]っています",
+              "そうじすようとおもっています"
+            ],
+            "feedback": [
+              "Bentuk volisional tidak beraturan dari する adalah しよう: 掃除[そうじ]しようと思[おも]っています.",
+              "The irregular volitional of する is しよう: 掃除[そうじ]しようと思[おも]っています."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

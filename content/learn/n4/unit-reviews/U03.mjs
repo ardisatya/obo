@@ -1,372 +1,705 @@
+const passage = {
+  "id": "N4-U03-P1",
+  "title": [
+    "Belajar memasak makanan Jepang",
+    "Learning to cook Japanese dishes"
+  ],
+  "segments": [
+    "先月[せんげつ]から料理教室[りょうりきょうしつ]に通[かよ]っています。先生[せんせい]は野菜[やさい]の",
+    {
+      "blank": 1
+    },
+    "をていねいに教[おし]えてくれます。写真[しゃしん]が多[おお]い教科書[きょうかしょ]はとても",
+    {
+      "blank": 2
+    },
+    "ので、初心者[しょしんしゃ]でも安心[あんしん]です。家[いえ]でも一人[ひとり]でみそ汁[しる]を",
+    {
+      "blank": 3
+    },
+    "ようになりました。台所[だいどころ]の窓[まど]からは公園[こうえん]の木[き]がよく",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U03-MR",
   "unitId": "U03",
   "title": [
-    "Mini-review Unit 03 · Kemampuan dan cara melakukan sesuatu",
-    "Unit 03 Mini-review · Abilities and methods"
+    "Mini-review Unit 3 · Kemampuan dan cara melakukan sesuatu",
+    "Unit 3 Mini-review · Ability and ways of doing things"
   ],
   "questions": [
     {
       "id": "U03-MR-Q1",
-      "objectiveId": "G016",
-      "skill": "nuance",
+      "objectiveId": "G014",
+      "skill": "form",
       "prompt": [
-        "Pada pagi musim dingin yang cerah, Gunung Fuji terlihat jelas dengan sendirinya dari peron stasiun ini.",
-        "On clear winter mornings, Mt. Fuji naturally comes into view from this station platform."
+        "Pilih bentuk potensial yang tepat untuk verba golongan 1 話[はな]す.",
+        "Choose the right potential form for the Group 1 verb 話[はな]す."
       ],
-      "stem": "冬[ふゆ]の晴[は]れた朝[あさ]は、このホームから富士山[ふじさん]が＿＿。",
+      "stem": "リナさんは英語[えいご]も日本語[にほんご]も＿＿。",
       "options": [
-        "見[み]られます",
-        "見[み]やすいです",
-        "見[み]えます",
-        "見[み]にくいです"
+        "話[はな]しられます",
+        "話[はな]せます",
+        "話[はな]すられます",
+        "話[はな]さます"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "見[み]られます dipakai saat seseorang berkesempatan menonton atau melihat secara sengaja, bukan sesuatu yang tampak begitu saja di pandangan.",
-          "見[み]られます is used for having the opportunity to intentionally watch or view something, not natural visibility."
+          "話[はな]す adalah golongan 1, tidak memakai られます.",
+          "話[はな]す is Group 1 and does not take られます."
         ],
         [
-          "見[み]やすいです berarti mudah dilihat karena desain atau tata letak, bukan sekadar tampak dari suatu tempat.",
-          "見[み]やすいです means easy to see or read in terms of design, not simply being visible from a spot."
+          "Tepat. Golongan 1 mengubah す → せます: 話[はな]せます.",
+          "Correct. Group 1 shifts す → せます: 話[はな]せます."
         ],
         [
-          "Tepat. Nが見[み]えます menyatakan benda yang masuk ke pandangan secara alami karena posisi atau cuaca.",
-          "Correct. Nが見[み]えます states that something naturally enters your view due to position or weather."
+          "すられます bukan bentuk potensial yang valid.",
+          "すられます is not a valid potential form."
         ],
         [
-          "見[み]にくいです berarti sulit dilihat, bertentangan dengan suasana pagi yang cerah.",
-          "見[み]にくいです means hard to see, contradicting the clear morning setting."
+          "さます bukan bentuk potensial.",
+          "さます is not the potential form."
         ]
       ]
     },
     {
       "id": "U03-MR-Q2",
-      "objectiveId": "G017",
-      "skill": "nuance",
+      "objectiveId": "G015",
+      "skill": "form",
       "prompt": [
-        "Walaupun jendela ditutup, suara ombak dari pantai di dekat rumah tetap sampai ke telinga tanpa sengaja mendengarkan.",
-        "Even with the window closed, the sound of waves from the nearby beach still reaches your ears without trying to listen."
+        "Pilih bentuk verba yang tepat sebelum ことができます.",
+        "Choose the right verb form before ことができます."
       ],
-      "stem": "窓[まど]を閉[し]めていても、近[ちか]くの海[うみ]から波[なみ]の音[おと]が＿＿。",
+      "stem": "このアプリを使[つか]えば、オフラインでも辞書[じしょ]を＿＿ことができます。",
       "options": [
-        "聞[き]こえます",
-        "聞[き]けます",
-        "聞[き]きやすいです",
-        "聞[き]くことができます"
+        "引[ひ]きます",
+        "引[ひ]く",
+        "引[ひ]ける",
+        "引[ひ]いて"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Nが聞[き]こえます menyatakan bunyi yang terdengar secara alami tanpa tindakan sengaja untuk menyimak.",
-          "Correct. Nが聞[き]こえます describes a sound reaching your ears naturally without deliberate listening."
+          "Bentuk ます tidak dipakai sebelum ことができます.",
+          "The ます-form is not used before ことができます."
         ],
         [
-          "聞[き]けます adalah bentuk potensial untuk kesempatan mendengarkan dengan sengaja, misalnya musik atau siaran.",
-          "聞[き]けます is the potential form for intentionally listening, such as to music or a broadcast."
+          "Tepat. Bentuk kamus 引[ひ]く + ことができます menyatakan kemungkinan memakai kamus.",
+          "Correct. Dictionary-form 引[ひ]く + ことができます expresses being able to look up words."
         ],
         [
-          "聞[き]きやすいです berarti mudah didengar atau enak disimak, bukan menyatakan bunyi yang sekadar terdengar.",
-          "聞[き]きやすいです means easy or pleasant to listen to, not simply being audible."
+          "Jangan menggandakan bentuk potensial 引[ひ]ける dengan ことができます.",
+          "Do not double potential 引[ひ]ける with ことができます."
         ],
         [
-          "聞[き]くことができます menekankan izin atau kesempatan mendengarkan secara aktif, bukan suara lingkungan yang terdengar sendiri.",
-          "聞[き]くことができます emphasizes active opportunity to listen, not ambient sound naturally reaching your ears."
+          "Bentuk て tidak menempel pada ことができます.",
+          "The て-form does not attach to ことができます."
         ]
       ]
     },
     {
       "id": "U03-MR-Q3",
-      "objectiveId": "G019",
+      "objectiveId": "G016",
       "skill": "nuance",
       "prompt": [
-        "Pena ini ringan dan tintanya lancar, sehingga menulis catatan panjang terasa sangat mudah.",
-        "This pen is light and glides smoothly, so writing long notes with it feels very easy."
+        "Pilih kata kerja yang paling alami untuk pemandangan laut yang tampak dari bukit.",
+        "Choose the most natural verb for an ocean view visible from a hill."
       ],
-      "stem": "このペンは軽[かる]くてなめらかなので、長[なが]いメモも＿＿。",
+      "stem": "この丘[おか]の上[うえ]からきれいな海[うみ]が＿＿。",
       "options": [
-        "書[か]きにくいです",
-        "書[か]き方[かた]です",
-        "書[か]くことができません",
-        "書[か]きやすいです"
+        "見[み]えます",
+        "見[み]ます",
+        "見[み]せます",
+        "見[み]られますか"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "書[か]きにくいです berarti sulit dipakai menulis, berlawanan dengan sifat pena yang ringan dan lancar.",
-          "書[か]きにくいです means hard to write with, the opposite of a light, smooth pen."
+          "Tepat. 海[うみ]が見[み]えます menyatakan laut tampak alami dalam pandangan.",
+          "Correct. 海[うみ]が見[み]えます states the ocean naturally comes into view."
         ],
         [
-          "書[か]き方[かた] adalah nomina yang berarti cara menulis, bukan sifat mudah dipakai.",
-          "書[か]き方[かた] is a noun meaning how to write, not ease of use."
+          "見[み]ます memerlukan objek dengan を untuk tindakan aktif menonton.",
+          "見[み]ます takes を for actively watching."
         ],
         [
-          "書[か]くことができません berarti tidak bisa menulis, bertentangan dengan kalimat sebelumnya.",
-          "書[か]くことができません means cannot write, contradicting the first clause."
+          "見[み]せます berarti “memperlihatkan kepada orang lain”.",
+          "見[み]せます means “show to someone.”"
         ],
         [
-          "Tepat. Vます-stem + やすい menilai bahwa tindakan menulis terasa mudah karena sifat benda tersebut.",
-          "Correct. ます-stem + やすい evaluates writing as easy thanks to the pen's qualities."
+          "Kalimat pernyataan tidak diakhiri bentuk tanya か.",
+          "A declarative sentence does not end with question particle か."
         ]
       ]
     },
     {
       "id": "U03-MR-Q4",
-      "objectiveId": "G020",
+      "objectiveId": "G017",
       "skill": "nuance",
       "prompt": [
-        "Setelah hujan jalanan licin, jadi berjalan dengan sepatu ini agak sulit, meskipun masih tetap bisa berjalan pelan-pelan.",
-        "The road is slippery after the rain, so walking in these shoes is somewhat difficult, though you can still walk carefully."
+        "Pilih kata kerja yang paling alami untuk suara musik dari ruang sebelah.",
+        "Choose the most natural verb for music audible from the next room."
       ],
-      "stem": "雨[あめ]のあとで道[みち]がすべるので、この靴[くつ]は少[すこ]し＿＿。",
+      "stem": "隣[となり]の部屋[へや]からピアノの音[おと]が＿＿。",
       "options": [
-        "歩[ある]きやすいです",
-        "歩[ある]きにくいです",
-        "歩[ある]けません",
-        "歩[ある]き方[かた]です"
+        "聞[き]きます",
+        "聞[き]こえます",
+        "聞[き]けます",
+        "聞[き]かせます"
       ],
       "answer": 1,
       "feedback": [
         [
-          "歩[ある]きやすいです berarti nyaman atau mudah dipakai berjalan, tidak cocok dengan jalan licin.",
-          "歩[ある]きやすいです means easy to walk in, which does not match a slippery road."
+          "聞[き]きます adalah tindakan aktif mendengarkan dengan partikel を.",
+          "聞[き]きます is actively listening with を."
         ],
         [
-          "Tepat. Vます-stem + にくい menyatakan tindakan yang sulit dilakukan karena hambatan nyata, tanpa berarti mustahil.",
-          "Correct. ます-stem + にくい describes an action made difficult by a real obstacle without being impossible."
+          "Tepat. 音[おと]が聞[き]こえます menyatakan bunyi piano alami terdengar ke telinga.",
+          "Correct. 音[おと]が聞[き]こえます states the piano sound naturally reaches your ears."
         ],
         [
-          "歩[ある]けません berarti sama sekali tidak bisa berjalan, tidak cocok dengan 少[すこ]し dan masih bisa melangkah pelan.",
-          "歩[ある]けません means unable to walk at all, which clashes with 少[すこ]し and still being able to walk."
+          "聞[き]けます menekankan kesempatan mendengarkan dengan sengaja.",
+          "聞[き]けます emphasizes deliberate opportunity to listen."
         ],
         [
-          "歩[ある]き方[かた] berarti cara berjalan, bukan penilaian sulitnya berjalan.",
-          "歩[ある]き方[かた] means manner of walking, not how hard it is to walk."
+          "聞[き]かせます berarti “memperdengarkan kepada orang lain”.",
+          "聞[き]かせます means “let someone listen.”"
         ]
       ]
     },
     {
       "id": "U03-MR-Q5",
-      "objectiveId": "G014",
+      "objectiveId": "G020",
       "skill": "form",
       "prompt": [
-        "Pilih bentuk potensial yang benar dari verba 泳[およ]ぐ (berenang) untuk menyatakan bahwa adik laki-laki bisa berenang 500 meter.",
-        "Choose the correct potential form of 泳[およ]ぐ (to swim) to say your younger brother can swim 500 meters."
+        "Pilih bentuk yang tepat untuk menyatakan makanan yang sulit dimakan dengan sumpit.",
+        "Choose the right form for food that is hard to eat with chopsticks."
       ],
-      "stem": "弟[おとうと]は五百[ごひゃく]メートル＿＿。",
+      "stem": "この豆[まめ]は小[ちい]さくて、はしで＿＿です。",
       "options": [
-        "泳[およ]げます",
-        "泳[およ]がれます",
-        "泳[およ]ぎられます",
-        "泳[およ]ぐます"
+        "食[た]べるにくい",
+        "食[た]べにくい",
+        "食[た]べてにくい",
+        "食[た]べやすい"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Verba golongan 1 mengubah bunyi う menjadi え + る (泳[およ]ぐ → 泳[およ]げる → 泳[およ]げます).",
-          "Correct. Group 1 verbs change the う sound to え + る (泳[およ]ぐ → 泳[およ]げる → 泳[およ]げます)."
+          "にくい tidak menempel pada bentuk kamus 食[た]べる.",
+          "にくい does not attach to dictionary-form 食[た]べる."
         ],
         [
-          "泳[およ]がれます memakai pola pasif, bukan bentuk potensial dari 泳[およ]ぐ.",
-          "泳[およ]がれます uses the passive pattern, not the potential form of 泳[およ]ぐ."
+          "Tepat. Akar ます 食[た]べ + にくいです berarti sulit dimakan.",
+          "Correct. ます-stem 食[た]べ + にくいです means hard to eat."
         ],
         [
-          "られます dipakai untuk verba golongan 2, bukan verba golongan 1 seperti 泳[およ]ぐ.",
-          "られます is for group 2 verbs, not a group 1 verb like 泳[およ]ぐ."
+          "にくい tidak menempel pada bentuk て.",
+          "にくい does not attach to the て-form."
         ],
         [
-          "ます tidak bisa ditempelkan langsung pada bentuk kamus 泳[およ]ぐ.",
-          "ます cannot attach directly to the dictionary form 泳[およ]ぐ."
+          "Kacang yang kecil justru sulit dijepit sumpit, bukan mudah.",
+          "Small beans are hard to pick up with chopsticks, not easy."
         ]
       ]
     },
     {
       "id": "U03-MR-Q6",
-      "objectiveId": "G018",
-      "skill": "context",
+      "objectiveId": "G014",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog tentang mesin kopi baru berikut, lalu pilih nomina yang tepat untuk menyatakan cara pemakaiannya.",
-        "Read the dialogue about a new coffee maker and choose the noun that means how to use it."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu bisa makan makanan pedas.",
+        "Arrange the four pieces to say you can eat spicy food."
       ],
-      "stem": "A: 新[あたら]しいコーヒーメーカーを買[か]ったんですが、＿＿がまだ分[わ]かりません。\nB: 説明書[せつめいしょ]を見[み]ながら一緒[いっしょ]にやってみましょう。",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "options": [
-        "使[つか]いやすい",
-        "使[つか]える",
-        "使[つか]い方[かた]",
-        "使[つか]いにくい"
+        "でも",
+        "辛[から]い料理[りょうり]",
+        "食[た]べられます",
+        "どんな"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "使[つか]いやすい adalah adjektiva yang berarti mudah digunakan, tidak cocok ditempatkan langsung sebelum が分[わ]かりません.",
-          "使[つか]いやすい is an adjective meaning easy to use and does not fit directly before が分[わ]かりません."
+          "Tepat. Urutannya 私[わたし]はどんな辛[から]い料理[りょうり]でも食[た]べられます。",
+          "Correct. The order is 私[わたし]はどんな辛[から]い料理[りょうり]でも食[た]べられます。"
         ],
         [
-          "使[つか]える adalah verba potensial (bisa memakai), bukan nomina yang menamai langkah pemakaian.",
-          "使[つか]える is a potential verb (can use), not a noun naming the method of use."
+          "辛[から]い料理[りょうり] adalah nomina yang diterangkan どんな di slot kedua.",
+          "辛[から]い料理[りょうり] is the noun modified by どんな in slot 2."
         ],
         [
-          "Tepat. Vます-stem + 方[かた] (使[つか]い方[かた]) membentuk nomina yang berarti cara menggunakan.",
-          "Correct. ます-stem + 方[かた] (使[つか]い方[かた]) forms a noun meaning how to use."
+          "食[た]べられます menutup kalimat potensial di slot terakhir.",
+          "食[た]べられます closes the potential sentence in the final slot."
         ],
         [
-          "使[つか]いにくい adalah adjektiva yang berarti sulit dipakai, tidak sesuai dengan konteks membaca buku petunjuk.",
-          "使[つか]いにくい is an adjective meaning hard to use and does not fit checking the manual for steps."
+          "どんな membuka frasa “sepedas apa pun” di slot pertama.",
+          "どんな opens “no matter how spicy” in slot 1."
         ]
       ]
     },
     {
       "id": "U03-MR-Q7",
-      "objectiveId": "G015",
-      "skill": "correction",
+      "objectiveId": "G018",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Dengan kartu ini kamu bisa meminjam buku perpustakaan”, tetapi salah memakai bentuk verba sebelum ことができます. Pilih kalimat yang benar.",
-        "A learner wants to say “With this card you can borrow library books,” but used the wrong verb form before ことができます. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menanyakan cara menyeduh teh hijau Jepang.",
+        "Arrange the four pieces to ask how to brew Japanese green tea."
       ],
-      "stem": "このカードで図書館[としょかん]の本[ほん]を借[か]りてことができます。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "か。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "d",
+        "c",
+        "b",
+        "a"
+      ],
       "options": [
-        "このカードで図書館[としょかん]の本[ほん]を借[か]りことができます。",
-        "このカードで図書館[としょかん]の本[ほん]を借[か]りることができます。",
-        "このカードで図書館[としょかん]の本[ほん]を借[か]りたことができます。",
-        "このカードで図書館[としょかん]の本[ほん]を借[か]りられますことができます。"
+        "知[し]っています",
+        "入[い]れ方[かた]を",
+        "おいしいお茶[ちゃ]の",
+        "誰[だれ]か"
       ],
-      "answer": 1,
+      "answer": 2,
       "feedback": [
         [
-          "Pangkal ます (借[か]り) tidak dapat disambungkan langsung dengan ことができます.",
-          "The ます-stem (借[か]り) cannot connect directly to ことができます."
+          "知[し]っています mendahului か di slot terakhir.",
+          "知[し]っています precedes か in the final slot."
         ],
         [
-          "Tepat. Pola 〜ことができる selalu memakai bentuk kamus verba (借[か]りる) di depannya.",
-          "Correct. 〜ことができる always takes the dictionary form of the verb (借[か]りる)."
+          "入[い]れ方[かた]を adalah objek langsung di slot ketiga.",
+          "入[い]れ方[かた]を is the direct object in slot 3."
         ],
         [
-          "借[か]りたことができます adalah bentuk yang keliru; pengalaman memakai 借[か]りたことがあります, bukan できます.",
-          "借[か]りたことができます is ungrammatical; past experience uses ことがあります, not できます."
+          "Tepat. Urutannya すみません、誰[だれ]かおいしいお茶[ちゃ]の入[い]れ方[かた]を知[し]っていますか。",
+          "Correct. The order is すみません、誰[だれ]かおいしいお茶[ちゃ]の入[い]れ方[かた]を知[し]っていますか。"
         ],
         [
-          "Bentuk potensial 借[か]りられます tidak digabungkan lagi dengan ことができます.",
-          "The potential form 借[か]りられます is not combined redundantly with ことができます."
+          "誰[だれ]か adalah subjek tanya di slot pertama.",
+          "誰[だれ]か is the question subject in slot 1."
         ]
       ]
     },
     {
       "id": "U03-MR-Q8",
-      "objectiveId": "G018",
-      "skill": "correction",
+      "objectiveId": "G019",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya sudah menghafal cara membuat sup miso”, tetapi salah menempelkan 方[かた] pada bentuk kamus. Pilih perbaikan yang tepat.",
-        "A learner wants to say “I learned how to make miso soup,” but attached 方[かた] to the dictionary form. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamus ini sangat mudah dicari entrinya.",
+        "Arrange the four pieces to say this dictionary is very easy to look words up in."
       ],
-      "stem": "みそ汁[しる]の作[つく]る方[かた]を覚[おぼ]えました。",
+      "stem": "",
+      "starOrder": {
+        "before": "この辞書[じしょ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ],
       "options": [
-        "みそ汁[しる]の作[つく]って方[かた]を覚[おぼ]えました。",
-        "みそ汁[しる]の作[つく]った方[かた]を覚[おぼ]えました。",
-        "みそ汁[しる]の作[つく]れる方[かた]を覚[おぼ]えました。",
-        "みそ汁[しる]の作[つく]り方[かた]を覚[おぼ]えました。"
+        "例文[れいぶん]が多[おお]くて",
+        "とても",
+        "です",
+        "使[つか]いやすい"
       ],
       "answer": 3,
       "feedback": [
         [
-          "方[かた] tidak ditempelkan pada bentuk て (作[つく]って).",
-          "方[かた] does not attach to the て-form (作[つく]って)."
+          "例文[れいぶん]が多[おお]くて membuka alasan di slot pertama.",
+          "例文[れいぶん]が多[おお]くて opens the reason in slot 1."
         ],
         [
-          "方[かた] tidak ditempelkan pada bentuk lampau た (作[つく]った).",
-          "方[かた] does not attach to the past た-form (作[つく]った)."
+          "とても menguatkan kemudahan di slot kedua.",
+          "とても intensifies ease in slot 2."
         ],
         [
-          "方[かた] tidak ditempelkan pada bentuk potensial 作[つく]れる.",
-          "方[かた] does not attach to the potential form 作[つく]れる."
+          "です menutup kalimat sopan di slot terakhir.",
+          "です closes the polite sentence in the final slot."
         ],
         [
-          "Tepat. Ambil pangkal ます dari 作[つく]ります (作[つく]り) lalu tambahkan 方[かた] menjadi 作[つく]り方[かた].",
-          "Correct. Take the ます-stem of 作[つく]ります (作[つく]り) and add 方[かた] to form 作[つく]り方[かた]."
+          "Tepat. Urutannya この辞書[じしょ]は例文[れいぶん]が多[おお]くてとても使[つか]いやすいです。",
+          "Correct. The order is この辞書[じしょ]は例文[れいぶん]が多[おお]くてとても使[つか]いやすいです。"
         ]
       ]
     },
     {
       "id": "U03-MR-Q9",
-      "objectiveId": "G015",
-      "skill": "exam",
+      "objectiveId": "G018",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca informasi tentang ruang belajar di pusat warga berikut, lalu pilih kesimpulan yang paling tepat.",
-        "Read the information about the community center study room below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (1) untuk menyatakan “cara memotong” sayur.",
+        "Choose the best option for blank (1) for “how to cut” vegetables."
       ],
-      "stem": "市民[しみん]センターの三階[さんがい]では、会員[かいいん]カードがあればパソコンを無料[むりょう]で使[つか]うことができます。机[つくえ]が広[ひろ]くて使[つか]いやすいですが、夕方[ゆうがた]は外[そと]から電車[でんしゃ]の音[おと]が少[すこ]し聞[き]こえます。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "Dengan kartu anggota, komputer di lantai tiga bisa dipakai gratis, dan pada sore hari suara kereta sedikit terdengar dari luar.",
-          "With a membership card, computers on the third floor can be used for free, and train sounds are slightly audible from outside in the evening."
-        ],
-        [
-          "Siapa saja boleh memakai komputer di lantai tiga tanpa kartu anggota, dan ruangannya selalu sunyi.",
-          "Anyone may use the third-floor computers without a membership card, and the room is completely silent."
-        ],
-        [
-          "Meja di lantai tiga sempit dan sulit digunakan, sehingga komputer tidak boleh dipakai sore hari.",
-          "The desks on the third floor are cramped and hard to use, so computers are closed in the evening."
-        ],
-        [
-          "Pengunjung harus membayar biaya komputer dan dapat melihat kereta dengan jelas dari lantai tiga.",
-          "Visitors must pay a fee for the computers and can clearly see trains from the third floor."
-        ]
+        "切[き]り方[かた]",
+        "切[き]る方[かた]",
+        "切[き]って方[かた]",
+        "切[き]りやすい"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. 使[つか]うことができます menyebut fasilitas gratis bagi pemegang kartu, dan 聞[き]こえます menjelaskan suara kereta yang terdengar sore hari.",
-          "Correct. 使[つか]うことができます states free access with a card, and 聞[き]こえます notes the train sounds audible in the evening."
+          "Tepat. Akar ます 切[き]り + 方[かた] berarti cara memotong sayur.",
+          "Correct. ます-stem 切[き]り + 方[かた] means how to cut vegetables."
         ],
         [
-          "Teks mensyaratkan kartu anggota (会員[かいいん]カードがあれば) dan menyebut adanya suara kereta saat sore.",
-          "The text requires a membership card (会員[かいいん]カードがあれば) and mentions train noise in the evening."
+          "方[かた] menempel pada akar ます, bukan bentuk kamus 切[き]る.",
+          "方[かた] attaches to ます-stem, not dictionary-form 切[き]る."
         ],
         [
-          "机[つくえ]が広[ひろ]くて使[つか]いやすい justru menyatakan mejanya luas dan mudah dipakai.",
-          "机[つくえ]が広[ひろ]くて使[つか]いやすい states the desks are spacious and easy to use."
+          "Bentuk て tidak dipakai sebelum 方[かた].",
+          "The て-form is not used before 方[かた]."
         ],
         [
-          "Komputer itu gratis (無料[むりょう]), dan teks menyebut suara kereta terdengar (聞[き]こえます), bukan terlihat.",
-          "Computer use is free (無料[むりょう]), and the text says train sounds are heard (聞[き]こえます), not seen."
+          "切[き]りやすい adalah kata sifat, bukan nomina objek dari 教[おし]えてくれます.",
+          "切[き]りやすい is an adjective, not a noun object of 教[おし]えてくれます."
         ]
       ]
     },
     {
       "id": "U03-MR-Q10",
-      "objectiveId": "G016",
+      "objectiveId": "G019",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca dialog tentang menonton pertunjukan dari kursi lantai dua, lalu lengkapi jawaban B untuk menyatakan panggungnya terlihat jelas.",
-        "Read the dialogue about watching a show from the second-floor seats and complete B's reply saying the stage was clearly visible."
+        "Pilih pengisi rumpang (2) untuk buku teks bergambar yang mudah dipahami.",
+        "Choose the best option for blank (2) for an illustrated textbook that is easy to understand."
       ],
-      "stem": "A: 二階席[にかいせき]でしたが、ステージはどうでしたか。\nB: 少[すこ]し遠[とお]かったですが、ライトが明[あか]るくてよく＿＿。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        "聞[き]こえました",
-        "見[み]にくかったです",
-        "見[み]えました",
-        "見[み]方[かた]でした"
+        "分[わ]かりやすい",
+        "分[わ]かりにくい",
+        "分[わ]かるやすい",
+        "分[わ]かり方[かた]"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "聞[き]こえました merujuk pada bunyi, tidak selaras dengan alasan lampu yang terang (ライトが明[あか]るくて).",
-          "聞[き]こえました refers to sound, which does not fit the reason that the lights were bright (ライトが明[あか]るくて)."
+          "Tepat. 分[わ]かりやすい cocok dengan konteks pemula pun merasa tenang.",
+          "Correct. 分[わ]かりやすい matches beginners feeling at ease."
         ],
         [
-          "見[み]にくかったです berarti sulit dilihat, bertentangan dengan よく dan lampu yang terang.",
-          "見[み]にくかったです means hard to see, contradicting よく and the bright stage lights."
+          "分[わ]かりにくい berarti sulit dipahami, berlawanan dengan konteks.",
+          "分[わ]かりにくい means hard to understand, contradicting the context."
         ],
         [
-          "Tepat. よく見[み]えました menyatakan panggung terlihat jelas berkat pencahayaan yang terang meski agak jauh.",
-          "Correct. よく見[み]えました expresses that the stage was clearly visible thanks to the bright lights despite the distance."
+          "やすい menempel pada akar ます 分[わ]かり.",
+          "やすい attaches to ます-stem 分[わ]かり."
         ],
         [
-          "見[み]方[かた]でした berarti adalah cara melihat, tidak bermakna terlihat jelas.",
-          "見[み]方[かた]でした means it was a way of viewing, not that it was clearly visible."
+          "分[わ]かり方[かた] adalah nomina, bukan kata sifat predikat sebelum ので.",
+          "分[わ]かり方[かた] is a noun, not an adjective predicate before ので."
         ]
       ]
+    },
+    {
+      "id": "U03-MR-Q11",
+      "objectiveId": "G015",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyatakan bisa membuat sup miso sendiri.",
+        "Choose the best option for blank (3) to say being able to make miso soup alone."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "作[つく]る",
+        "作[つく]ることができる",
+        "作[つく]る方[かた]",
+        "作[つく]りにくい"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "みそ汁[しる]を作[つく]ることができるように lebih tegas menyatakan kemampuan baru.",
+          "みそ汁[しる]を作[つく]ることができるように clearly expresses the newly acquired ability."
+        ],
+        [
+          "Tepat. 作[つく]ることができる + ようになりました menyatakan kini jadi bisa membuat sup miso.",
+          "Correct. 作[つく]ることができる + ようになりました means becoming able to make miso soup."
+        ],
+        [
+          "作[つく]る方[かた] tidak gramatikal.",
+          "作[つく]る方[かた] is ungrammatical."
+        ],
+        [
+          "作[つく]りにくい berarti sulit dibuat, tidak cocok dengan perkembangan kelas memasak.",
+          "作[つく]りにくい means hard to make, clashing with cooking class progress."
+        ]
+      ]
+    },
+    {
+      "id": "U03-MR-Q12",
+      "objectiveId": "G016",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk pepohonan taman yang terlihat dari jendela dapur.",
+        "Choose the best option for blank (4) for park trees visible from the kitchen window."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "見[み]えます",
+        "聞[き]こえます",
+        "見[み]ます",
+        "見[み]せます"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 公園[こうえん]の木[き]がよく見[み]えます menyatakan pepohonan tampak jelas dari jendela.",
+          "Correct. 公園[こうえん]の木[き]がよく見[み]えます states the trees are clearly visible."
+        ],
+        [
+          "聞[き]こえます dipakai untuk suara, bukan pepohonan.",
+          "聞[き]こえます is for sounds, not trees."
+        ],
+        [
+          "見[み]ます memerlukan partikel を.",
+          "見[み]ます requires the particle を."
+        ],
+        [
+          "見[み]せます berarti memperlihatkan kepada orang lain.",
+          "見[み]せます means to show someone else."
+        ]
+      ]
+    },
+    {
+      "id": "U03-MR-Q13",
+      "objectiveId": "G017",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa suara kereta terdengar dari stasiun dekat rumah.",
+        "Complete this sentence to say train sounds can be heard from the nearby station."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 聞[き]こえます untuk bunyi yang sampai ke telinga.",
+        "Use 聞[き]こえます for sounds reaching your ears."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "家[いえ]が駅[えき]に近[ちか]いので、部屋[へや]から電車[でんしゃ]の音[おと]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terdengar (聞[き]こえる) · sopan",
+            "can be heard (聞[き]こえる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "聞[き]こえます"
+          ],
+          [
+            "きこえます"
+          ]
+        ],
+        "sample": "家[いえ]が駅[えき]に近[ちか]いので、部屋[へや]から電車[でんしゃ]の音[おと]が聞[き]こえます。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]けます",
+              "きけます"
+            ],
+            "feedback": [
+              "Suara kereta yang alami masuk ke ruangan memakai 聞[き]こえます.",
+              "Train sounds naturally entering a room take 聞[き]こえます."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]きます",
+              "ききます"
+            ],
+            "feedback": [
+              "聞[き]きます adalah tindakan aktif mendengarkan; untuk “terdengar”, pakai 聞[き]こえます.",
+              "聞[き]きます is actively listening; for “is heard,” use 聞[き]こえます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U03-MR-Q14",
+      "objectiveId": "G020",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa payung ini sulit dilipat atau digunakan saat angin kencang.",
+        "Complete this sentence to say this road is hard to walk on when it rains."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ambil akar ます 歩[ある]き + にくいです: 歩[ある]きにくいです.",
+        "Take ます-stem 歩[ある]き + にくいです: 歩[ある]きにくいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "雨[あめ]の日[ひ]は、この坂道[さかみち]はとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sulit dilewati berjalan (歩[ある]く + にくい) · sopan",
+            "hard to walk on (歩[ある]く + にくい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "歩[ある]きにくいです"
+          ],
+          [
+            "あるきにくいです"
+          ]
+        ],
+        "sample": "雨[あめ]の日[ひ]は、この坂道[さかみち]はとても歩[ある]きにくいです。",
+        "traps": [
+          {
+            "patterns": [
+              "歩[ある]くにくいです",
+              "あるくにくいです"
+            ],
+            "feedback": [
+              "Gunakan akar ます 歩[ある]き sebelum にくいです: 歩[ある]きにくいです.",
+              "Use ます-stem 歩[ある]き before にくいです: 歩[ある]きにくいです."
+            ]
+          },
+          {
+            "patterns": [
+              "歩[ある]きやすいです",
+              "あるきやすいです"
+            ],
+            "feedback": [
+              "Untuk “sulit dilalui berjalan kaki”, gunakan 歩[ある]きにくいです.",
+              "For “hard to walk on,” use 歩[ある]きにくいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U03-MR-Q15",
+      "objectiveId": "G014",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu bisa menyetir mobil. Jawab bahwa kamu bisa menyetir.",
+        "Your friend asks if you can drive a car. Reply that you can drive."
+      ],
+      "stem": "",
+      "explanation": [
+        "Potensial 運転[うんてん]する adalah 運転[うんてん]できます.",
+        "The potential of 運転[うんてん]する is 運転[うんてん]できます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "車[くるま]を運転[うんてん]できますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bisa menyetir (運転[うんてん]する · potensial) · sopan",
+            "can drive (運転[うんてん]する · potential) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "運転[うんてん]できます"
+          ],
+          [
+            "うんてんできます"
+          ],
+          [
+            "できます"
+          ]
+        ],
+        "sample": "はい、運転[うんてん]できます。",
+        "traps": [
+          {
+            "patterns": [
+              "運転[うんてん]しられます",
+              "うんてんしられます"
+            ],
+            "feedback": [
+              "Potensial する adalah できます, bukan しられます: 運転[うんてん]できます.",
+              "The potential of する is できます, not しられます: 運転[うんてん]できます."
+            ]
+          },
+          {
+            "patterns": [
+              "運転[うんてん]します",
+              "うんてんします"
+            ],
+            "feedback": [
+              "Untuk menjawab kemampuan, pakai potensial 運転[うんてん]できます.",
+              "To answer about ability, use potential 運転[うんてん]できます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

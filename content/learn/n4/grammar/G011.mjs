@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pilih keputusan negatif untuk tidak mendaftar setelah mengecek jadwal.",
-        "Choose a negative decision not to register after checking the schedule."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu memutuskan membeli kamus elektronik.",
+        "Arrange the four pieces to say you decided to buy an electronic dictionary."
       ],
-      "stem": "二回目[にかいめ]には＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "いろいろ見[み]て、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "申[もう]し込[こ]みませんことにしました",
+          "ことに",
           [
-            "Bentuk sopan ません tidak boleh langsung mendahului こと; ubah ke bentuk ない biasa.",
-            "The polite ません form cannot directly precede こと; change it to the plain ない form."
+            "Tepat. Urutannya いろいろ見[み]て、この電子辞書[でんしじしょ]を買[か]うことにしました。",
+            "Correct. The order is いろいろ見[み]て、この電子辞書[でんしじしょ]を買[か]うことにしました。"
           ]
         ],
         [
-          "申[もう]し込[こ]むことにしました",
+          "この電子辞書[でんしじしょ]を",
           [
-            "Bentuk positif 申[もう]し込[こ]む berarti memutuskan untuk mendaftar, berlawanan dengan konteks soal.",
-            "The affirmative 申[もう]し込[こ]む means deciding to register, which contradicts the prompt."
+            "この電子辞書[でんしじしょ]を adalah objek langsung di slot pertama.",
+            "この電子辞書[でんしじしょ]を is the direct object in slot 1."
           ]
         ],
         [
-          "申[もう]し込[こ]まないことにしました",
+          "しました",
           [
-            "Tepat. Bentuk ない biasa 申[もう]し込[こ]まない menegasikan tindakan, lalu ことにしました menandai keputusan.",
-            "Correct. Plain ない 申[もう]し込[こ]まない negates the action, and ことにしました marks the personal decision."
+            "しました menutup keputusan pribadi di slot terakhir.",
+            "しました closes the personal decision in the final slot."
           ]
         ],
         [
-          "申[もう]し込[こ]まないことになりました",
+          "買[か]う",
           [
-            "ことになりました menyoroti hasil ketetapan eksternal, bukan keputusan pribadi setelah mengecek jadwal.",
-            "ことになりました highlights an external arrangement rather than a personal decision made after checking."
+            "買[か]う (bentuk kamus) mendahului ことに di slot kedua.",
+            "買[か]う (dictionary form) precedes ことに in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "c"
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Hasil rapat menetapkan tugas penerimaan. Pilih fokus pada hasil, bukan tindakan memilih.",
-        "A meeting established the reception assignment. Choose the form focusing on the result rather than the act of deciding."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu memutuskan belajar di perpustakaan hari ini.",
+        "Complete this sentence to say you decided to study at the library today."
       ],
       "stem": "",
-      "choices": [
-        [
-          "受付[うけつけ]を手伝[てつだ]うことにしました。",
-          [
-            "ことにしました menyoroti pilihan aktif pribadi, bukan hasil ketetapan rapat.",
-            "ことにしました emphasizes the speaker’s personal act of choosing rather than the meeting’s outcome."
-          ]
-        ],
-        [
-          "受付[うけつけ]を手伝[てつだ]うことになりました。",
-          [
-            "Tepat. ことになりました menyoroti hasil pembagian tugas yang ditetapkan dari rapat.",
-            "Correct. ことになりました highlights the resulting reception assignment established by the meeting."
-          ]
-        ],
-        [
-          "受付[うけつけ]を手伝[てつだ]わないことになりました。",
-          [
-            "Bentuk negatif 手伝[てつだ]わない berarti hasil rapat menetapkan agar tidak membantu penerimaan.",
-            "The negative 手伝[てつだ]わない means the meeting decided you would not help at reception."
-          ]
-        ],
-        [
-          "受付[うけつけ]を手伝[てつだ]いました。",
-          [
-            "Bentuk lampau 手伝[てつだ]いました menyatakan pekerjaan penerimaan sudah selesai dilaksanakan.",
-            "The past form 手伝[てつだ]いました reports that the reception work has already been completed."
-          ]
-        ]
+      "explanation": [
+        "Tempelkan bentuk kamus 勉強[べんきょう]する + ことにしました: 勉強[べんきょう]することにしました.",
+        "Attach dictionary-form 勉強[べんきょう]する + ことにしました: 勉強[べんきょう]することにしました."
       ],
-      "correctOptionId": "b"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "家[いえ]はうるさいので、今日[きょう]は図書館[としょかん]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memutuskan belajar (勉強[べんきょう]する · ことにする · lampau) · sopan",
+            "decided to study (勉強[べんきょう]する · ことにする · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]することにしました"
+          ],
+          [
+            "べんきょうすることにしました"
+          ]
+        ],
+        "sample": "家[いえ]はうるさいので、今日[きょう]は図書館[としょかん]で勉強[べんきょう]することにしました。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]しますことにしました",
+              "べんきょうしますことにしました"
+            ],
+            "feedback": [
+              "Sebelum ことにする, gunakan bentuk biasa kamus: 勉強[べんきょう]することにしました.",
+              "Before ことにする, use dictionary form: 勉強[べんきょう]することにしました."
+            ]
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]することになりました",
+              "べんきょうすることになりました"
+            ],
+            "feedback": [
+              "ことになる untuk keputusan dari luar; keputusan pribadi memakai ことにしました.",
+              "ことになる is for external decisions; a personal decision uses ことにしました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu memutuskan tidak minum kopi malam ini.",
+        "Complete this sentence to say you decided not to drink coffee tonight."
+      ],
+      "stem": "",
+      "explanation": [
+        "Untuk keputusan tidak melakukan sesuatu, pakai bentuk ない + ことにしました: 飲[の]まないことにしました.",
+        "For deciding not to do something, use ない-form + ことにしました: 飲[の]まないことにしました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "よく眠[ねむ]りたいので、今夜[こんや]はコーヒーを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memutuskan tidak minum (飲[の]む · negatif + ことにする · lampau) · sopan",
+            "decided not to drink (飲[の]む · negative + ことにする · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "飲[の]まないことにしました"
+          ],
+          [
+            "のまないことにしました"
+          ]
+        ],
+        "sample": "よく眠[ねむ]りたいので、今夜[こんや]はコーヒーを飲[の]まないことにしました。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]みませんことにしました",
+              "のみませんことにしました"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa negatif ない sebelum ことにしました: 飲[の]まないことにしました.",
+              "Use plain negative ない-form before ことにしました: 飲[の]まないことにしました."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]むことにしました",
+              "のむことにしました"
+            ],
+            "feedback": [
+              "Karena ingin tidur nyenyak, keputusannya tidak minum: 飲[の]まないことにしました.",
+              "To sleep well, the decision is not to drink: 飲[の]まないことにしました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana keputusanmu soal perjalanan akhir pekan. Jawab bahwa kamu memutuskan pergi naik kereta.",
+        "Your friend asks what you decided about the weekend trip. Reply that you decided to go by train."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 行[い]く + ことにしました: 電車[でんしゃ]で行[い]くことにしました.",
+        "Use 行[い]く + ことにしました: 電車[でんしゃ]で行[い]くことにしました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "週末[しゅうまつ]の旅行[りょこう]、車[くるま]で行[い]きますか、電車[でんしゃ]で行[い]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "道[みち]が混[こ]みそうなので、電車[でんしゃ]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memutuskan pergi (行[い]く · ことにする · lampau) · sopan",
+            "decided to go (行[い]く · ことにする · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]くことにしました"
+          ],
+          [
+            "いくことにしました"
+          ]
+        ],
+        "sample": "道[みち]が混[こ]みそうなので、電車[でんしゃ]で行[い]くことにしました。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きますことにしました",
+              "いきますことにしました"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa kamus 行[い]く sebelum ことにしました.",
+              "Use plain dictionary-form 行[い]く before ことにしました."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]くことになりました",
+              "いくことになりました"
+            ],
+            "feedback": [
+              "Keputusan yang kamu ambil sendiri memakai 行[い]くことにしました.",
+              "A decision you made yourself uses 行[い]くことにしました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

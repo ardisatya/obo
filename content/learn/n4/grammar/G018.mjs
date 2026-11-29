@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pilih frasa nomina dan partikel untuk memeriksa cara riset.",
-        "Choose a noun phrase and particle for checking a research method."
+        "Susun empat potongan berikut untuk menanyakan cara menggunakan mesin fotokopi ini.",
+        "Arrange the four pieces to ask how to use this copy machine."
       ],
-      "stem": "＿＿確[たし]かめたいです。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "ください。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
       "choices": [
         [
-          "情報[じょうほう]の調[しら]べ方[かた]が",
+          "使[つか]い方[かた]を",
           [
-            "Objek kata kerja 確[たし]かめたい di sini ditandai partikel を.",
-            "Here the object of 確[たし]かめたい takes を rather than が."
+            "Tepat. Urutannya すみません、このコピー機[き]の使[つか]い方[かた]を教[おし]えてください。",
+            "Correct. The order is すみません、このコピー機[き]の使[つか]い方[かた]を教[おし]えてください。"
           ]
         ],
         [
-          "情報[じょうほう]を調[しら]べ方[かた]を",
+          "教[おし]えて",
           [
-            "Objek sebelum nomina metode harus memakai の: 情報[じょうほう]の.",
-            "A noun before a method compound takes の, giving 情報[じょうほう]の."
+            "教[おし]えて mendahului ください di slot terakhir.",
+            "教[おし]えて precedes ください in the final slot."
           ]
         ],
         [
-          "情報[じょうほう]の調[しら]べやすさを",
+          "この",
           [
-            "調[しら]べやすさ menanyakan tingkat kemudahan, bukan caranya.",
-            "調[しら]べやすさ refers to ease of researching, not the method."
+            "この menerangkan コピー機[き]の di slot pertama.",
+            "この modifies コピー機[き]の in slot 1."
           ]
         ],
         [
-          "情報[じょうほう]の調[しら]べ方[かた]を",
+          "コピー機[き]の",
           [
-            "Tepat. Frasa metode memakai の dan ditandai を sebagai objek.",
-            "Correct. The method phrase uses の and takes を as the object."
+            "コピー機[き]の menghubungkan nomina alat dengan 使[つか]い方[かた]を di slot kedua.",
+            "コピー機[き]の connects the machine to 使[つか]い方[かた]を in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "d"
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Siswa tidak tahu langkah penggunaan dan meminta petunjuk.",
-        "A student does not know the operating steps and requests instructions."
+        "Lengkapi kalimat berikut untuk menyatakan “cara membaca” kanji ini.",
+        "Complete this sentence for “how to read” this kanji."
       ],
       "stem": "",
-      "choices": [
-        [
-          "このタブレットは使[つか]いやすいです。",
-          [
-            "使[つか]いやすい menilai bahwa tablet terasa mudah digunakan.",
-            "使[つか]いやすい evaluates the tablet as easy to use."
-          ]
-        ],
-        [
-          "このタブレットを使[つか]うことができます。",
-          [
-            "Kalimat ini menyatakan bisa menggunakan, bukan meminta cara.",
-            "This states that using it is possible rather than asking how."
-          ]
-        ],
-        [
-          "このタブレットの使[つか]い方[かた]を教[おし]えてください。",
-          [
-            "Tepat. Kalimat ini meminta penjelasan langkah penggunaan.",
-            "Correct. This asks for instructions on how to use the tablet."
-          ]
-        ],
-        [
-          "このタブレットは使[つか]いにくいです。",
-          [
-            "使[つか]いにくい menilai bahwa tablet terasa sulit digunakan.",
-            "使[つか]いにくい evaluates the tablet as difficult to use."
-          ]
-        ]
+      "explanation": [
+        "Ambil akar ます 読[よ]み lalu tempelkan 方[かた]: 読[よ]み方[かた].",
+        "Take ます-stem 読[よ]み and attach 方[かた]: 読[よ]み方[かた]."
       ],
-      "correctOptionId": "c"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この漢字[かんじ]の",
+            "after": "が分[わ]かりません。"
+          }
+        ],
+        "cues": [
+          [
+            "cara membaca (読[よ]む + 方[かた])",
+            "how to read (読[よ]む + 方[かた])"
+          ]
+        ],
+        "accepted": [
+          [
+            "読[よ]み方[かた]"
+          ],
+          [
+            "よみかた"
+          ]
+        ],
+        "sample": "この漢字[かんじ]の読[よ]み方[かた]が分[わ]かりません。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]む方[かた]",
+              "よむかた"
+            ],
+            "feedback": [
+              "方[かた] menempel pada akar ます 読[よ]み, bukan bentuk kamus: 読[よ]み方[かた].",
+              "方[かた] attaches to ます-stem 読[よ]み, not dictionary form: 読[よ]み方[かた]."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]んで方[かた]",
+              "よんでかた"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て sebelum 方[かた]: 読[よ]み方[かた].",
+              "Do not use て-form before 方[かた]: 読[よ]み方[かた]."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menanyakan “cara membuat” sushi.",
+        "Complete this sentence asking “how to make” sushi."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 作[つく]ります adalah 作[つく]り + 方[かた]: 作[つく]り方[かた].",
+        "The ます-stem of 作[つく]ります is 作[つく]り + 方[かた]: 作[つく]り方[かた]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "母[はは]におすしの",
+            "after": "を習[なら]いました。"
+          }
+        ],
+        "cues": [
+          [
+            "cara membuat (作[つく]る + 方[かた])",
+            "how to make (作[つく]る + 方[かた])"
+          ]
+        ],
+        "accepted": [
+          [
+            "作[つく]り方[かた]"
+          ],
+          [
+            "つくりかた"
+          ]
+        ],
+        "sample": "母[はは]におすしの作[つく]り方[かた]を習[なら]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "作[つく]る方[かた]",
+              "つくるかた"
+            ],
+            "feedback": [
+              "Gunakan akar ます 作[つく]り sebelum 方[かた]: 作[つく]り方[かた].",
+              "Use ます-stem 作[つく]り before 方[かた]: 作[つく]り方[かた]."
+            ]
+          },
+          {
+            "patterns": [
+              "作[つく]って方[かた]",
+              "つくってかた"
+            ],
+            "feedback": [
+              "Bukan bentuk て; gunakan 作[つく]り方[かた].",
+              "Not て-form; use 作[つく]り方[かた]."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Petugas bertanya ada yang bisa dibantu di dekat mesin tiket. Katakan kamu tidak tahu cara membeli tiket.",
+        "A staff member asks if you need help near the ticket machine. Say you do not know how to buy a ticket."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます 買[か]い + 方[かた]: 買[か]い方[かた]が分[わ]かりません.",
+        "Take ます-stem 買[か]い + 方[かた]: 買[か]い方[かた]が分[わ]かりません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "何[なに]かお困[こま]りですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、切符[きっぷ]の",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak tahu cara membeli (買[か]う + 方[かた] · 分[わ]かる · negatif) · sopan",
+            "do not know how to buy (買[か]う + 方[かた] · 分[わ]かる · negative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "買[か]い方[かた]が分[わ]かりません"
+          ],
+          [
+            "かいかたがわかりません"
+          ]
+        ],
+        "sample": "すみません、切符[きっぷ]の買[か]い方[かた]が分[わ]かりません。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]う方[かた]が分[わ]かりません",
+              "かうかたがわかりません"
+            ],
+            "feedback": [
+              "Gunakan akar ます 買[か]い sebelum 方[かた]: 買[か]い方[かた]が分[わ]かりません.",
+              "Use ます-stem 買[か]い before 方[かた]: 買[か]い方[かた]が分[わ]かりません."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]い方[かた]を分[わ]かりません",
+              "かいかたをわかりません"
+            ],
+            "feedback": [
+              "分[わ]かります memakai partikel が, bukan を: 買[か]い方[かた]が分[わ]かりません.",
+              "分[わ]かります takes が, not を: 買[か]い方[かた]が分[わ]かりません."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

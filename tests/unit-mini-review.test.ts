@@ -165,7 +165,7 @@ it('compiles 10-question bilingual pilot mini-reviews (N5 & N4 U01) and 25-quest
     sessionId: n4R01.id,
     courseId: 'jlpt-n4',
     questionId: n4R01.questions[0].id,
-    optionId: n4R01.questions[0].options[0].id,
+    ...answerFor(n4R01.questions[0]),
     submissionId: randomUUID(),
   });
   expect(n4R01First.practice.answers[0].objectiveId).toMatch(/^G0(?:0[1-9]|[12]\d|3[0-4])$/);
@@ -182,7 +182,7 @@ it('compiles 10-question bilingual pilot mini-reviews (N5 & N4 U01) and 25-quest
       sessionId: n4R01.id,
       courseId: 'jlpt-n4',
       questionId: n4R01.questions[i].id,
-      optionId: n4R01.questions[i].options[0].id,
+      ...answerFor(n4R01.questions[i]),
       submissionId: randomUUID(),
     });
   }

@@ -1,372 +1,717 @@
+const passage = {
+  "id": "N4-U05-P1",
+  "title": [
+    "Tata tertib asrama baru",
+    "New dormitory rules"
+  ],
+  "segments": [
+    "この寮[りょう]に住[す]む人[ひと]は、いくつかルールを守[まも]らなければなりません。まず、ゴミは種類[しゅるい]ごとに分[わ]けて",
+    {
+      "blank": 1
+    },
+    "。夜[よる]十時[じゅうじ]過[す]ぎは廊下[ろうか]で大[おお]きな声[こえ]で",
+    {
+      "blank": 2
+    },
+    "。掃除[そうじ]は当番[とうばん]の日[ひ]だけなので、毎日[まいにち]",
+    {
+      "blank": 3
+    },
+    "。非常階段[ひじょうかいだん]の扉[とびら]には「ここに荷物[にもつ]を",
+    {
+      "blank": 4
+    },
+    "」と貼[は]ってあります。"
+  ]
+};
+
 export default {
   "id": "U05-MR",
   "unitId": "U05",
   "title": [
-    "Mini-review Unit 05 · Aturan dan kewajiban",
-    "Unit 05 Mini-review · Rules and obligations"
+    "Mini-review Unit 5 · Aturan dan kewajiban",
+    "Unit 5 Mini-review · Rules and obligations"
   ],
   "questions": [
     {
       "id": "U05-MR-Q1",
-      "objectiveId": "G030",
-      "skill": "nuance",
+      "objectiveId": "G027",
+      "skill": "form",
       "prompt": [
-        "Pada pelatihan kantor besok pakaian bebas diperbolehkan, jadi memakai jas bersifat opsional. Pilih ungkapan yang paling tepat.",
-        "Casual clothes are fine for tomorrow's training, so wearing a suit is optional. Choose the best expression."
+        "Pilih bentuk kewajiban resmi yang tepat pada pengumuman sekolah berikut.",
+        "Choose the right formal obligation form in this school notice."
       ],
-      "stem": "明日[あした]の研修[けんしゅう]は私服[しふく]で大丈夫[だいじょうぶ]なので、スーツを＿＿。",
+      "stem": "留学生[りゅうがくせい]は事務所[じむしょ]に住所[じゅうしょ]を届[とど]け出[で]＿＿。",
       "options": [
-        "着[き]てはいけません",
-        "着[き]なくてもいいです",
-        "着[き]なければなりません",
-        "着[き]なさい"
+        "なければなりません",
+        "なくてもいいです",
+        "てはいけません",
+        "なさい"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "着[き]てはいけません berarti dilarang memakai jas, padahal konteksnya hanya menyatakan tidak wajib.",
-          "着[き]てはいけません means wearing a suit is prohibited, whereas the context only says it is unnecessary."
+          "Tepat. 届[とど]け出[で]なければなりません menyatakan kewajiban administratif resmi.",
+          "Correct. 届[とど]け出[で]なければなりません states a formal administrative requirement."
         ],
         [
-          "Tepat. Vなくて + もいいです menyatakan bahwa tidak melakukan tindakan tersebut tetap diperbolehkan.",
-          "Correct. Vなくて + もいいです expresses that an action is optional and not required."
+          "なくてもいいです berarti tidak wajib.",
+          "なくてもいいです means not required."
         ],
         [
-          "着[き]なければなりません berarti wajib memakai jas, berlawanan dengan 私服[しふく]で大丈夫[だいじょうぶ].",
-          "着[き]なければなりません means you must wear a suit, contradicting 私服[しふく]で大丈夫[だいじょうぶ]."
+          "てはいけません berarti dilarang.",
+          "てはいけません means prohibited."
         ],
         [
-          "着[き]なさい adalah perintah tegas untuk memakai jas, bukan pemberitahuan bahwa jas tidak wajib.",
-          "着[き]なさい is a firm command to wear a suit, not a statement that it is optional."
+          "なさい terlalu langsung untuk pengumuman administratif resmi.",
+          "なさい is too direct for a formal administrative notice."
         ]
       ]
     },
     {
       "id": "U05-MR-Q2",
-      "objectiveId": "G031",
-      "skill": "nuance",
+      "objectiveId": "G028",
+      "skill": "form",
       "prompt": [
-        "Di ruang pameran museum, pengunjung dilarang memotret dengan lampu kilat demi melindungi karya seni.",
-        "In the museum gallery, visitors are not allowed to take flash photos in order to protect the artwork."
+        "Pilih bentuk konjugasi yang benar sebelum なければいけません.",
+        "Choose the right conjugation before なければいけません."
       ],
-      "stem": "美術館[びじゅつかん]の展示室[てんじしつ]では、フラッシュで写真[しゃしん]を＿＿。",
+      "stem": "明日[あした]までにレポートを＿＿なければいけません。",
       "options": [
-        "撮[と]らなくてもいいです",
-        "撮[と]らなくてはいけません",
-        "撮[と]ってはいけません",
-        "撮[と]らなければなりません"
+        "書[か]く",
+        "書[か]か",
+        "書[か]き",
+        "書[か]いて"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "撮[と]らなくてもいいです berarti tidak memotret pun boleh (opsional), bukan larangan.",
-          "撮[と]らなくてもいいです means you do not have to take photos (optional), not a prohibition."
+          "Tidak memakai bentuk kamus 書[か]く.",
+          "Do not use dictionary-form 書[か]く."
         ],
         [
-          "撮[と]らなくてはいけません berarti wajib memotret dengan lampu kilat, kebalikan dari aturan museum.",
-          "撮[と]らなくてはいけません means you must take flash photos, the opposite of the museum rule."
+          "Tepat. Akar ない 書[か]か + なければいけません.",
+          "Correct. The ない-stem 書[か]か + なければいけません."
         ],
         [
-          "Tepat. Vて + はいけません menyampaikan larangan resmi bahwa suatu tindakan tidak diizinkan.",
-          "Correct. Vて + はいけません states a rule prohibiting an action."
+          "Akar ます 書[か]き tidak dipakai sebelum なければいけません.",
+          "The ます-stem 書[か]き is not used before なければいけません."
         ],
         [
-          "撮[と]らなければなりません menyatakan kewajiban untuk memotret, bukan larangan.",
-          "撮[と]らなければなりません expresses an obligation to take photos, not a prohibition."
+          "Bentuk て tidak dipakai sebelum なければいけません.",
+          "The て-form is not used before なければいけません."
         ]
       ]
     },
     {
       "id": "U05-MR-Q3",
-      "objectiveId": "G027",
-      "skill": "nuance",
+      "objectiveId": "G029",
+      "skill": "form",
       "prompt": [
-        "Batas waktu pendaftaran adalah pukul lima hari ini, jadi formulir pendaftaran wajib diserahkan paling lambat pukul lima.",
-        "The application deadline is 5:00 PM today, so the application form must be submitted by then."
+        "Pilih bentuk lisan keharusan yang tepat untuk percakapan berikut.",
+        "Choose the right spoken obligation form for this conversation."
       ],
-      "stem": "今日[きょう]の五時[ごじ]が締[し]め切[き]りなので、それまでに申込書[もうしこみしょ]を＿＿。",
+      "stem": "もう八時[はちじ]だ。そろそろ家[いえ]を出[で]＿＿いけない。",
       "options": [
-        "出[だ]さなければなりません",
-        "出[だ]さなくてもいいです",
-        "出[だ]してはいけません",
-        "出[だ]すな"
+        "ては",
+        "なくては",
+        "なくても",
+        "るな"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Vなければ + なりません menyatakan kewajiban yang harus dilakukan paling lambat pada tenggat waktu.",
-          "Correct. Vなければ + なりません states an obligation that must be completed by the deadline."
+          "出[で]てはいけない berarti dilarang keluar.",
+          "出[で]てはいけない means must not leave."
         ],
         [
-          "出[だ]さなくてもいいです berarti tidak perlu menyerahkan, tidak cocok dengan adanya batas waktu.",
-          "出[だ]さなくてもいいです means you do not have to submit it, clashing with the deadline."
+          "Tepat. 出[で]なくてはいけない berarti harus segera berangkat.",
+          "Correct. 出[で]なくてはいけない means must leave soon."
         ],
         [
-          "出[だ]してはいけません berarti dilarang menyerahkan formulir.",
-          "出[だ]してはいけません means you must not submit the form."
+          "出[で]なくても berpasangan dengan いい, bukan いけない.",
+          "出[で]なくても pairs with いい, not いけない."
         ],
         [
-          "出[だ]すな adalah larangan keras yang berarti jangan serahkan.",
-          "出[だ]すな is a blunt prohibition meaning do not submit it."
+          "るな tidak diikuti いけない.",
+          "るな is not followed by いけない."
         ]
       ]
     },
     {
       "id": "U05-MR-Q4",
-      "objectiveId": "G033",
+      "objectiveId": "G032",
       "skill": "form",
       "prompt": [
-        "Dalam latihan evakuasi, pemimpin keselamatan meneriakkan perintah langsung dari verba 急[いそ]ぐ (bergegas) agar semua orang cepat keluar.",
-        "During an evacuation drill, the safety leader shouts a direct imperative of 急[いそ]ぐ (to hurry) telling everyone to get outside quickly."
+        "Pilih bentuk yang tepat sebelum akhiran instruksi なさい.",
+        "Choose the right verb stem before the instruction suffix なさい."
       ],
-      "stem": "避難訓練[ひなんくんれん]で、リーダーが大声[おおごえ]で「みんな、外[そと]へ＿＿！」と叫[さけ]んだ。",
+      "stem": "テストが始[はじ]まりますよ。静[しず]かに席[せき]に＿＿なさい。",
       "options": [
-        "急[いそ]ぐな",
-        "急[いそ]ぎろ",
-        "急[いそ]がれ",
-        "急[いそ]げ"
+        "座[すわ]る",
+        "座[すわ]り",
+        "座[すわ]って",
+        "座[すわ]れ"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "急[いそ]ぐな adalah larangan keras yang berarti jangan terburu-buru, bukan perintah bergegas.",
-          "急[いそ]ぐな is a blunt prohibition meaning do not hurry, not a command to hurry."
+          "なさい tidak menempel pada bentuk kamus.",
+          "なさい does not attach to dictionary form."
         ],
         [
-          "Akhiran ろ dipakai untuk bentuk perintah verba golongan 2, bukan verba golongan 1 seperti 急[いそ]ぐ.",
-          "The ろ ending forms the imperative for group 2 verbs, not a group 1 verb like 急[いそ]ぐ."
+          "Tepat. Akar ます 座[すわ]り + なさい berarti “duduklah”.",
+          "Correct. ます-stem 座[すわ]り + なさい means “sit down.”"
         ],
         [
-          "急[いそ]がれ bukan bentuk perintah yang benar dari 急[いそ]ぐ.",
-          "急[いそ]がれ is not the correct imperative form of 急[いそ]ぐ."
+          "Bentuk て tidak dipakai sebelum なさい.",
+          "The て-form is not used before なさい."
         ],
         [
-          "Tepat. Verba golongan 1 mengubah bunyi う menjadi え (急[いそ]ぐ → 急[いそ]げ) untuk bentuk perintah langsung.",
-          "Correct. Group 1 verbs change the う sound to え (急[いそ]ぐ → 急[いそ]げ) to form the direct imperative."
+          "座[すわ]れ sudah merupakan bentuk imperatif penuh.",
+          "座[すわ]れ is already a standalone imperative."
         ]
       ]
     },
     {
       "id": "U05-MR-Q5",
-      "objectiveId": "G034",
-      "skill": "nuance",
+      "objectiveId": "G033",
+      "skill": "form",
       "prompt": [
-        "Di samping tanda peringatan merah pada mesin berbahaya, tertulis larangan tegas “Berbahaya! Jangan sentuh!”. Pilih bentuk yang tepat.",
-        "Next to the red warning sign on a dangerous machine is a blunt prohibition reading “Danger! Do not touch!”. Choose the right form."
+        "Pilih bentuk imperatif yang tepat untuk verba 止[と]まる pada rambu lalu lintas.",
+        "Choose the right imperative form of 止[と]まる on a traffic sign."
       ],
-      "stem": "機械[きかい]の赤[あか]い注意[ちゅうい]マークの横[よこ]に、「危険[きけん]！＿＿！」と書[か]いてある。",
+      "stem": "交差点[こうさてん]の前[まえ]に「＿＿」という赤[あか]い標識[ひょうしき]がある。",
       "options": [
-        "触[さわ]れ",
-        "触[さわ]るな",
-        "触[さわ]りなさい",
-        "触[さわ]らなくてもいい"
+        "止[と]まろ",
+        "止[と]まれ",
+        "止[と]まりろ",
+        "止[と]まるな"
       ],
       "answer": 1,
       "feedback": [
         [
-          "触[さわ]れ adalah perintah langsung untuk menyentuh, sangat berlawanan dengan tanda 危険[きけん].",
-          "触[さわ]れ is a direct command to touch it, the exact opposite of a 危険[きけん] warning."
+          "止[と]まる adalah golongan 1, tidak memakai ろ.",
+          "止[と]まる is Group 1 and does not take ろ."
         ],
         [
-          "Tepat. V辞書形[じしょけい] + な (触[さわ]るな) adalah larangan keras yang lazim pada papan peringatan bahaya.",
-          "Correct. Dictionary form + な (触[さわ]るな) gives a blunt prohibition commonly seen on danger signs."
+          "Tepat. Golongan 1 mengubah る → れ: 止[と]まれ (“Berhenti!”).",
+          "Correct. Group 1 shifts る → れ: 止[と]まれ (“Stop!”)."
         ],
         [
-          "触[さわ]りなさい adalah instruksi tegas untuk menyentuh, bukan melarang menyentuh.",
-          "触[さわ]りなさい is a firm instruction to touch it, not a prohibition."
+          "まりろ bukan konjugasi yang valid.",
+          "まりろ is not a valid conjugation."
         ],
         [
-          "触[さわ]らなくてもいい hanya menyatakan tidak wajib menyentuh, terlalu lemah dan keliru untuk peringatan bahaya.",
-          "触[さわ]らなくてもいい only says touching is optional, which is wrong for a safety prohibition."
+          "止[と]まるな berarti “Jangan berhenti!”, terbalik dari rambu berhenti.",
+          "止[と]まるな means “Do not stop!”, opposite to a stop sign."
         ]
       ]
     },
     {
       "id": "U05-MR-Q6",
-      "objectiveId": "G032",
-      "skill": "context",
+      "objectiveId": "G027",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca petunjuk pada lembar ujian berikut, lalu pilih bentuk 〜なさい yang tepat dari verba 選[えら]ぶ (memilih).",
-        "Read the instruction on an exam sheet below and choose the correct 〜なさい form of 選[えら]ぶ (to choose)."
+        "Susun empat potongan berikut untuk menyatakan kewajiban mematikan ponsel sebelum ujian.",
+        "Arrange the four pieces to state the duty to turn off mobile phones before the exam."
       ],
-      "stem": "問題[もんだい]をよく読[よ]んで、正[ただ]しい答[こた]えを一[ひと]つ＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "教室[きょうしつ]に入[はい]ったら、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "b",
+        "a"
+      ],
       "options": [
-        "選[えら]ぶなさい",
-        "選[えら]んでなさい",
-        "選[えら]びなさい",
-        "選[えら]ばなさい"
+        "なりません",
+        "切[き]らなければ",
+        "スマホの電源[でんげん]を",
+        "必[かなら]ず"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "なさい tidak ditempelkan pada bentuk kamus 選[えら]ぶ.",
-          "なさい does not attach to the dictionary form 選[えら]ぶ."
+          "なりません menutup kewajiban di slot terakhir.",
+          "なりません closes the obligation in the final slot."
         ],
         [
-          "なさい tidak ditempelkan pada bentuk て (選[えら]んで).",
-          "なさい does not attach to the て-form (選[えら]んで)."
+          "Tepat. Urutannya 教室[きょうしつ]に入[はい]ったら、スマホの電源[でんげん]を必[かなら]ず切[き]らなければなりません。",
+          "Correct. The order is 教室[きょうしつ]に入[はい]ったら、スマホの電源[でんげん]を必[かなら]ず切[き]らなければなりません。"
         ],
         [
-          "Tepat. Vます-stem (選[えら]び) + なさい adalah bentuk instruksi tegas yang lazim pada petunjuk tes.",
-          "Correct. ます-stem (選[えら]び) + なさい is the firm instruction form commonly used in test directions."
+          "スマホの電源[でんげん]を adalah objek langsung di slot pertama.",
+          "スマホの電源[でんげん]を is the direct object in slot 1."
         ],
         [
-          "選[えら]ば adalah pangkal bentuk ない, bukan pangkal bentuk ます yang diperlukan sebelum なさい.",
-          "選[えら]ば is the ない-stem, not the ます-stem required before なさい."
+          "必[かなら]ず menegaskan keharusan mutlak di slot kedua.",
+          "必[かなら]ず stresses strict requirement in slot 2."
         ]
       ]
     },
     {
       "id": "U05-MR-Q7",
-      "objectiveId": "G028",
-      "skill": "correction",
+      "objectiveId": "G030",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya harus mengembalikan buku ini paling lambat besok”, tetapi salah membentuk pangkal verba 返[かえ]す sebelum なければいけません. Pilih kalimat yang benar.",
-        "A learner wants to say “I have to return this book by tomorrow,” but used the wrong stem of 返[かえ]す before なければいけません. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu tidak perlu membawa kamus saat ujian.",
+        "Arrange the four pieces to say you do not have to bring a dictionary to the test."
       ],
-      "stem": "明日[あした]までにこの本[ほん]を返[かえ]しなければいけません。",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]の授業[じゅぎょう]には、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "c",
+        "a",
+        "d"
+      ],
       "options": [
-        "明日[あした]までにこの本[ほん]を返[かえ]さなければいけません。",
-        "明日[あした]までにこの本[ほん]を返[かえ]すなければいけません。",
-        "明日[あした]までにこの本[ほん]を返[かえ]ってなければいけません。",
-        "明日[あした]までにこの本[ほん]を返[かえ]せなければいけません。"
+        "持[も]ってこなくても",
+        "重[おも]い",
+        "辞書[じしょ]は",
+        "いいです"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. Dari bentuk ない 返[かえ]さない, ganti い menjadi ければ sehingga menjadi 返[かえ]さなければいけません.",
-          "Correct. From the ない-form 返[かえ]さない, change い to ければ to get 返[かえ]さなければいけません."
+          "持[も]ってこなくても menyatakan ketiadaan kewajiban di slot ketiga.",
+          "持[も]ってこなくても expresses non-obligation in slot 3."
         ],
         [
-          "なければ tidak ditempelkan pada bentuk kamus 返[かえ]す.",
-          "なければ does not attach to the dictionary form 返[かえ]す."
+          "重[おも]い menerangkan 辞書[じしょ]は di slot pertama.",
+          "重[おも]い modifies 辞書[じしょ]は in slot 1."
         ],
         [
-          "返[かえ]って adalah bentuk て (bahkan dari 帰[かえ]る), bukan pangkal bentuk ない dari 返[かえ]す.",
-          "返[かえ]って is a て-form rather than the ない-stem of 返[かえ]す."
+          "Tepat. Urutannya 明日[あした]の授業[じゅぎょう]には、重[おも]い辞書[じしょ]は持[も]ってこなくてもいいです。",
+          "Correct. The order is 明日[あした]の授業[じゅぎょう]には、重[おも]い辞書[じしょ]は持[も]ってこなくてもいいです。"
         ],
         [
-          "返[かえ]せ adalah pangkal potensial atau imperatif, bukan pangkal ない dari 返[かえ]す.",
-          "返[かえ]せ is the potential or imperative stem, not the ない-stem of 返[かえ]す."
+          "いいです menutup kalimat di slot terakhir.",
+          "いいです closes the sentence in the final slot."
         ]
       ]
     },
     {
       "id": "U05-MR-Q8",
-      "objectiveId": "G029",
-      "skill": "correction",
+      "objectiveId": "G031",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Karena masuk angin, saya harus minum obat”, tetapi keliru menulis pola larangan 飲[の]んではいけません. Pilih perbaikan dengan 〜なくてはいけません yang tepat.",
-        "A learner wants to say “Because I caught a cold, I have to take medicine,” but mistakenly wrote the prohibition 飲[の]んではいけません. Choose the correct sentence using 〜なくてはいけません."
+        "Susun empat potongan berikut untuk menyatakan larangan makan di dalam kereta.",
+        "Arrange the four pieces to state the rule against eating inside this room."
       ],
-      "stem": "風邪[かぜ]をひいたので、薬[くすり]を飲[の]んではいけません。",
+      "stem": "",
+      "starOrder": {
+        "before": "この資料室[しりょうしつ]では",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
       "options": [
-        "風邪[かぜ]をひいたので、薬[くすり]を飲[の]まなくてもいいです。",
-        "風邪[かぜ]をひいたので、薬[くすり]を飲[の]むな。",
-        "風邪[かぜ]をひいたので、薬[くすり]を飲[の]みなくてはいけません。",
-        "風邪[かぜ]をひいたので、薬[くすり]を飲[の]まなくてはいけません。"
+        "食[た]べては",
+        "いけません",
+        "飲[の]み物[もの]を飲[の]んだり",
+        "物[もの]を"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "飲[の]まなくてもいいです berarti tidak perlu minum obat (opsional), bukan kewajiban minum obat.",
-          "飲[の]まなくてもいいです means you do not have to take medicine (optional), not an obligation."
+          "Tepat. Urutannya この資料室[しりょうしつ]では飲[の]み物[もの]を飲[の]んだり物[もの]を食[た]べてはいけません。",
+          "Correct. The order is この資料室[しりょうしつ]では飲[の]み物[もの]を飲[の]んだり物[もの]を食[た]べてはいけません。"
         ],
         [
-          "飲[の]むな adalah larangan keras yang berarti jangan minum obat.",
-          "飲[の]むな is a blunt prohibition meaning do not take the medicine."
+          "いけません menutup larangan di slot terakhir.",
+          "いけません closes the prohibition in the final slot."
         ],
         [
-          "飲[の]み adalah pangkal ます; bentuk ない dari 飲[の]む adalah 飲[の]まない sehingga harus 飲[の]まなくて.",
-          "飲[の]み is the ます-stem; the ない-form of 飲[の]む is 飲[の]まない, so it must be 飲[の]まなくて."
+          "飲[の]み物[もの]を飲[の]んだり membuka daftar kegiatan di slot pertama.",
+          "飲[の]み物[もの]を飲[の]んだり opens the activity pair in slot 1."
         ],
         [
-          "Tepat. Ubah 飲[の]まない menjadi 飲[の]まなくて + はいけません untuk menyatakan kewajiban minum obat.",
-          "Correct. Change 飲[の]まない to 飲[の]まなくて + はいけません to express having to take medicine."
+          "物[もの]を adalah objek langsung sebelum 食[た]べては.",
+          "物[もの]を is the direct object before 食[た]べては."
         ]
       ]
     },
     {
       "id": "U05-MR-Q9",
-      "objectiveId": "G030",
-      "skill": "exam",
+      "objectiveId": "G027",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca papan aturan kolam renang berikut, lalu pilih pernyataan yang paling sesuai dengan isinya.",
-        "Read the swimming pool rules below and choose the statement that best matches them."
+        "Pilih pengisi rumpang (1) untuk aturan wajib membuang sampah terpilah.",
+        "Choose the best option for blank (1) for the duty to put out sorted trash."
       ],
-      "stem": "プールに入[はい]る前[まえ]に、シャワーを浴[あ]びなければなりません。プールの中[なか]で走[はし]ってはいけません。タオルは受付[うけつけ]で借[か]りられるので、家[いえ]から持[も]ってこなくてもいいです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "Pengunjung wajib membawa handuk sendiri dari rumah, sedangkan mandi sebelum masuk bersifat opsional.",
-          "Visitors must bring their own towel from home, while showering beforehand is optional."
-        ],
-        [
-          "Pengunjung wajib mandi sebelum masuk kolam, dilarang berlari di area kolam, dan tidak wajib membawa handuk dari rumah.",
-          "Visitors must shower before entering the pool, running in the pool area is prohibited, and bringing a towel from home is optional."
-        ],
-        [
-          "Pengunjung dilarang mandi sebelum masuk kolam dan diperbolehkan berlari di sekitar kolam.",
-          "Visitors must not shower before entering the pool and are allowed to run around the pool."
-        ],
-        [
-          "Handuk tidak dapat dipinjam di resepsionis, sehingga pengunjung tidak boleh lupa membawanya.",
-          "Towels cannot be borrowed at the reception desk, so visitors must not forget to bring one."
-        ]
+        "出[だ]さなければなりません",
+        "出[だ]してはいけません",
+        "出[だ]さなくてもいいです",
+        "出[だ]すな"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Aturannya terbalik: 浴[あ]びなければなりません mewajibkan mandi, sedangkan 持[も]ってこなくてもいいです membuat handuk opsional.",
-          "The rules are reversed: 浴[あ]びなければなりません requires showering, while 持[も]ってこなくてもいいです makes bringing a towel optional."
+          "Tepat. 分[わ]けて出[だ]さなければなりません menyatakan kewajiban membuang sampah yang sudah dipilah.",
+          "Correct. 分[わ]けて出[だ]さなければなりません states the duty to put out sorted trash."
         ],
         [
-          "Tepat. 浴[あ]びなければなりません (wajib), 走[はし]ってはいけません (dilarang), dan 持[も]ってこなくてもいいです (tidak wajib) terangkum akurat.",
-          "Correct. 浴[あ]びなければなりません (must), 走[はし]ってはいけません (must not), and 持[も]ってこなくてもいいです (need not) are all captured accurately."
+          "てはいけません melarang membuang sampah.",
+          "てはいけません forbids putting out trash."
         ],
         [
-          "走[はし]ってはいけません justru melarang berlari, dan mandi sebelum masuk adalah kewajiban.",
-          "走[はし]ってはいけません prohibits running, and showering before entering is mandatory."
+          "なくてもいいです berarti tidak wajib.",
+          "なくてもいいです means not required."
         ],
         [
-          "受付[うけつけ]で借[か]りられるので menyatakan handuk bisa dipinjam di resepsionis.",
-          "受付[うけつけ]で借[か]りられるので explicitly states that towels can be borrowed at reception."
+          "出[だ]すな terlalu kasar dan maknanya melarang.",
+          "出[だ]すな is harsh and means forbid."
         ]
       ]
     },
     {
       "id": "U05-MR-Q10",
-      "objectiveId": "G028",
+      "objectiveId": "G031",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca dialog berikut, lalu lengkapi jawaban B untuk menjelaskan bahwa ia harus bangun pukul lima besok pagi.",
-        "Read the dialogue and complete B's reply explaining that they have to wake up at 5:00 AM tomorrow."
+        "Pilih pengisi rumpang (2) untuk larangan berbicara keras di koridor setelah jam sepuluh malam.",
+        "Choose the best option for blank (2) forbidding loud talking in the hallway after ten p.m."
       ],
-      "stem": "A: もう帰[かえ]るんですか。まだ八時[はちじ]ですよ。\nB: すみません。明日[あした]は朝[あさ]五時[ごじ]に起[お]き＿＿。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        "なくてもいいんです",
-        "てはいけないんです",
-        "なければいけないんです",
-        "なさい"
+        "話[はな]してはいけません",
+        "話[はな]さなければなりません",
+        "話[はな]さなくてもいいです",
+        "話[はな]してもいいです"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "起[お]きなくてもいいんです berarti tidak perlu bangun pukul lima, tidak menjelaskan alasan harus pulang cepat.",
-          "起[お]きなくてもいいんです means they do not have to wake up at five, which does not explain leaving early."
+          "Tepat. 大[おお]きな声[こえ]で話[はな]してはいけません melarang berbicara keras malam-malam.",
+          "Correct. 大[おお]きな声[こえ]で話[はな]してはいけません bans loud talking at night."
         ],
         [
-          "起[お]きてはいけないんです berarti dilarang bangun pukul lima, tidak masuk akal dalam percakapan ini.",
-          "起[お]きてはいけないんです means must not wake up at five, which makes no sense here."
+          "なければなりません justru mewajibkan berbicara keras.",
+          "なければなりません would require talking loudly."
         ],
         [
-          "Tepat. 起[お]きなければいけないんです menyatakan keharusan bangun pukul lima sebagai alasan pulang lebih awal.",
-          "Correct. 起[お]きなければいけないんです expresses having to wake up at five as the reason for heading home early."
+          "なくてもいいです hanya berarti tidak wajib, bukan dilarang.",
+          "なくてもいいです only means optional, not banned."
         ],
         [
-          "起[お]きなさい adalah perintah kepada orang lain, tidak dipakai pembicara untuk menjelaskan jadwal dirinya sendiri.",
-          "起[お]きなさい is a command to someone else, not used by a speaker to explain their own obligation."
+          "てもいいです justru mengizinkan berbicara keras.",
+          "てもいいです would allow talking loudly."
         ]
       ]
+    },
+    {
+      "id": "U05-MR-Q11",
+      "objectiveId": "G030",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menjelaskan bahwa piket kebersihan tidak perlu dilakukan setiap hari.",
+        "Choose the best option for blank (3) saying cleaning does not have to be done every day."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "掃除[そうじ]しなくてもいいです",
+        "掃除[そうじ]してはいけません",
+        "掃除[そうじ]しなければなりません",
+        "掃除[そうじ]しなさい"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. Karena hanya saat piket (当番[とうばん]の日[ひ]だけ), 毎日[まいにち]掃除[そうじ]しなくてもいいです.",
+          "Correct. Because it is only on duty days (当番[とうばん]の日[ひ]だけ), 毎日[まいにち]掃除[そうじ]しなくてもいいです."
+        ],
+        [
+          "てはいけません berarti dilarang membersihkan tiap hari.",
+          "てはいけません means prohibited from cleaning daily."
+        ],
+        [
+          "なければなりません bertentangan dengan “hanya saat jadwal piket”.",
+          "なければなりません contradicts “only on duty days.”"
+        ],
+        [
+          "しなさい adalah perintah untuk membersihkan setiap hari.",
+          "しなさい orders cleaning every day."
+        ]
+      ]
+    },
+    {
+      "id": "U05-MR-Q12",
+      "objectiveId": "G034",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk tulisan larangan singkat di pintu tangga darurat.",
+        "Choose the best option for blank (4) for the brief prohibition sign on the emergency stair door."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "置[お]くな",
+        "置[お]け",
+        "置[お]きなさい",
+        "置[お]かなくてもいい"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 荷物[にもつ]を置[お]くな (“Jangan taruh barang!”) adalah larangan keras khas rambu darurat.",
+          "Correct. 荷物[にもつ]を置[お]くな (“Do not leave belongings!”) is a classic emergency warning sign."
+        ],
+        [
+          "置[お]け justru memerintahkan menaruh barang di tangga darurat.",
+          "置[お]け orders placing items on the fire stairs."
+        ],
+        [
+          "置[お]きなさい juga menyuruh menaruh barang.",
+          "置[お]きなさい also instructs placing items."
+        ],
+        [
+          "置[お]かなくてもいい hanya berarti tidak wajib menaruh barang.",
+          "置[お]かなくてもいい only means no need to leave items."
+        ]
+      ]
+    },
+    {
+      "id": "U05-MR-Q13",
+      "objectiveId": "G028",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu harus belajar keras demi ujian minggu depan.",
+        "Complete this sentence to say you have to study hard for next week’s exam."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 勉強[べんきょう]する ke 勉強[べんきょう]しなければいけません.",
+        "Change 勉強[べんきょう]する to 勉強[べんきょう]しなければいけません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "来週[らいしゅう]テストがあるので、週末[しゅうまつ]はしっかり",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harus belajar (勉強[べんきょう]する · なければいけない) · sopan",
+            "must study (勉強[べんきょう]する · なければいけない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]しなければいけません"
+          ],
+          [
+            "べんきょうしなければいけません"
+          ],
+          [
+            "勉強[べんきょう]しなければなりません"
+          ],
+          [
+            "べんきょうしなければなりません"
+          ]
+        ],
+        "sample": "来週[らいしゅう]テストがあるので、週末[しゅうまつ]はしっかり勉強[べんきょう]しなければいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]するなければいけません",
+              "べんきょうするなければいけません"
+            ],
+            "feedback": [
+              "Bentuk ない する adalah しない → 勉強[べんきょう]しなければいけません.",
+              "The ない-form of する is しない → 勉強[べんきょう]しなければいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]しなくてもいいです",
+              "べんきょうしなくてもいいです"
+            ],
+            "feedback": [
+              "Karena ada ujian minggu depan, nyatakan kewajiban dengan 勉強[べんきょう]しなければいけません.",
+              "With a test next week, express obligation with 勉強[べんきょう]しなければいけません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U05-MR-Q14",
+      "objectiveId": "G032",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi nasihat guru kepada siswa menggunakan 〜なさい: “Dengarkanlah baik-baik.”",
+        "Complete the teacher’s instruction using 〜なさい: “Listen carefully.”"
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 聞[き]きます adalah 聞[き]き + なさい: 聞[き]きなさい.",
+        "The ます-stem of 聞[き]きます is 聞[き]き + なさい: 聞[き]きなさい."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "大事[だいじ]な話[はなし]ですから、静[しず]かによく",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dengarkanlah (聞[き]く + なさい)",
+            "listen! (聞[き]く + なさい)"
+          ]
+        ],
+        "accepted": [
+          [
+            "聞[き]きなさい"
+          ],
+          [
+            "ききなさい"
+          ]
+        ],
+        "sample": "大事[だいじ]な話[はなし]ですから、静[しず]かによく聞[き]きなさい。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]くなさい",
+              "きくなさい"
+            ],
+            "feedback": [
+              "なさい menempel pada akar ます 聞[き]き, bukan bentuk kamus: 聞[き]きなさい.",
+              "なさい attaches to ます-stem 聞[き]き, not dictionary form: 聞[き]きなさい."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]いてなさい",
+              "きいてなさい"
+            ],
+            "feedback": [
+              "Gunakan akar ます 聞[き]き, bukan bentuk て: 聞[き]きなさい.",
+              "Use ます-stem 聞[き]き, not て-form: 聞[き]きなさい."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U05-MR-Q15",
+      "objectiveId": "G030",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah ia harus membalas email hari ini juga. Jawab bahwa besok saja tidak apa-apa, tidak perlu membalas hari ini.",
+        "Your friend asks if they must reply to the email today. Reply that they do not have to reply today."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 返事[へんじ]する (atau 出[だ]す) ke bentuk なくてもいいです: 返事[へんじ]しなくてもいいです.",
+        "Change 返事[へんじ]する (or 出[だ]す) to なくてもいいです: 返事[へんじ]しなくてもいいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このメール、今日[きょう]のうちに返事[へんじ]をしなければなりませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、今日[きょう]は",
+            "after": "。明日[あした]で大丈夫[だいじょうぶ]ですよ。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak perlu membalas (返事[へんじ]する · なくてもいい) · sopan",
+            "do not have to reply (返事[へんじ]する · なくてもいい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "返事[へんじ]しなくてもいいです"
+          ],
+          [
+            "へんじしなくてもいいです"
+          ],
+          [
+            "返事[へんじ]をしなくてもいいです"
+          ],
+          [
+            "へんじをしなくてもいいです"
+          ],
+          [
+            "しなくてもいいです"
+          ]
+        ],
+        "sample": "いいえ、今日[きょう]は返事[へんじ]しなくてもいいです。明日[あした]で大丈夫[だいじょうぶ]ですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "返事[へんじ]してはいけません",
+              "へんじしてはいけません"
+            ],
+            "feedback": [
+              "Untuk “tidak perlu hari ini”, pakai 返事[へんじ]しなくてもいいです, bukan larangan てはいけません.",
+              "For “no need today,” use 返事[へんじ]しなくてもいいです, not the ban てはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "返事[へんじ]するなくてもいいです",
+              "へんじするなくてもいいです"
+            ],
+            "feedback": [
+              "Bentuk ない する adalah しない → 返事[へんじ]しなくてもいいです.",
+              "The ない-form of する is しない → 返事[へんじ]しなくてもいいです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

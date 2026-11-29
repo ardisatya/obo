@@ -292,83 +292,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Dulu kamu selalu naik bus ke sekolah. Sekarang kamu jalan kaki setiap hari. Temanmu menyarankan 歩[ある]くようにしています untuk menyoroti upaya yang kamu jaga. Kamu ingin melaporkan hasil perubahannya, yaitu jalan kaki sudah menjadi kebiasaan. Pilih ungkapan yang sesuai.",
-        "You used to take the bus to school. Now you walk every day. Your friend suggests 歩[ある]くようにしています to highlight the effort you keep making. You want to report that walking has become a habit. Choose the expression that fits."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu kini jadi bisa membaca koran Jepang.",
+        "Arrange the four pieces to say you have become able to read Japanese newspapers."
       ],
-      "stem": "学校[がっこう]まで毎日[まいにち]＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "最近[さいきん]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "歩[ある]くようになりました",
+          "読[よ]める",
           [
-            "毎日[まいにち] menunjukkan rutinitas. ようになりました melaporkan hasilnya, yaitu kamu kini rutin jalan kaki ke sekolah.",
-            "毎日[まいにち] signals a routine. ようになりました reports that you now walk to school regularly."
+            "Tepat. Urutannya 最近[さいきん]、少[すこ]しずつ日本[にほん]の新聞[しんぶん]が読[よ]めるようになりました。",
+            "Correct. The order is 最近[さいきん]、少[すこ]しずつ日本[にほん]の新聞[しんぶん]が読[よ]めるようになりました。"
           ]
         ],
         [
-          "歩[ある]かないようになりました",
+          "少[すこ]しずつ",
           [
-            "歩[ある]かない berarti kamu kini tidak berjalan kaki. Soal menyebut bahwa sekarang kamu jalan kaki setiap hari.",
-            "歩[ある]かない says that you no longer walk. The prompt says that you now walk every day."
+            "少[すこ]しずつ menerangkan proses bertahap di slot pertama.",
+            "少[すこ]しずつ describes gradual progress in slot 1."
           ]
         ],
         [
-          "歩[ある]けるようになりました",
+          "ようになりました",
           [
-            "歩[ある]ける menyatakan kemampuan berjalan ke sekolah. Petunjuk “dulu naik bus” dan “sekarang jalan kaki setiap hari” menjelaskan perubahan kebiasaan bepergian.",
-            "歩[ある]ける expresses the ability to walk to school. “Used to take the bus” and “now walk every day” describe a change in how you get there."
+            "ようになりました menutup perubahan kemampuan di slot terakhir.",
+            "ようになりました closes the ability change in the final slot."
           ]
         ],
         [
-          "歩[ある]き終[お]わりました",
+          "日本[にほん]の新聞[しんぶん]が",
           [
-            "歩[ある]き終[お]わりました melaporkan bahwa kegiatan berjalan telah selesai. 毎日[まいにち] di sini adalah petunjuk tentang rutinitas yang terbentuk.",
-            "歩[ある]き終[お]わりました reports that a walk ended. Here 毎日[まいにち] is a clue that a routine has taken hold."
+            "日本[にほん]の新聞[しんぶん]が menandai objek bentuk potensial di slot kedua.",
+            "日本[にほん]の新聞[しんぶん]が marks the potential verb’s object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Ganti bagian dalam kurung agar kalimat tetap sopan dan berarti “Sekarang saya sudah tidak minum kopi pada malam hari.”",
-        "Replace the part in parentheses so the sentence stays polite and means “I no longer drink coffee at night.”"
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu kini jadi bisa berbicara bahasa Jepang.",
+        "Complete this sentence to say you have become able to speak Japanese."
       ],
-      "stem": "夜[よる]はコーヒーを（飲[の]みません）ようになりました。",
-      "choices": [
-        [
-          "飲[の]む",
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk potensial 話[はな]せる diikuti ようになりました: 話[はな]せるようになりました.",
+        "Use potential 話[はな]せる followed by ようになりました: 話[はな]せるようになりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "日本[にほん]に一年[いちねん]住[す]んで、日本語[にほんご]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "飲[の]む adalah bentuk biasa positif. Dengan 夜[よる]は, hasilnya menyatakan kebiasaan minum kopi pada malam hari, padahal soal meminta “sudah tidak minum”.",
-            "飲[の]む is plain affirmative. With 夜[よる]は, it would describe taking up the habit of drinking coffee at night. The prompt asks for “no longer drink.”"
+            "jadi bisa berbicara (話[はな]す · potensial + perubahan lampau) · sopan",
+            "became able to speak (話[はな]す · potential + past change) · polite"
           ]
         ],
-        [
-          "飲[の]まなかった",
+        "accepted": [
           [
-            "飲[の]まなかった menempatkan tindakan tidak minum pada masa lampau. Di sini “sekarang sudah tidak” meminta bentuk ない biasa, dan なりました sudah menandai bahwa perubahan terjadi.",
-            "飲[の]まなかった puts the action of not drinking in the past. Here “no longer” calls for the plain ない form, and なりました already marks the change as having taken place."
+            "話[はな]せるようになりました"
+          ],
+          [
+            "はなせるようになりました"
           ]
         ],
-        [
-          "飲[の]まない",
-          [
-            "飲[の]まない berarti “tidak minum” dan tetap berbentuk biasa sebelum ように. Kesopanan kalimat ditandai di akhir oleh なりました.",
-            "飲[の]まない means “do not drink” and stays plain before ように. The polite ending is なりました."
-          ]
-        ],
-        [
-          "飲[の]まなくて",
-          [
-            "飲[の]まなくて adalah bentuk penghubung negatif. Untuk menyatakan bahwa rutinitas malam itu berhenti, gunakan bentuk ない sebelum ように.",
-            "飲[の]まなくて is a negative linking form. To say that the evening routine stopped, use the ない form before ように."
-          ]
+        "sample": "日本[にほん]に一年[いちねん]住[す]んで、日本語[にほんご]が話[はな]せるようになりました。",
+        "traps": [
+          {
+            "patterns": [
+              "話[はな]せますようになりました",
+              "はなせますようになりました"
+            ],
+            "feedback": [
+              "Sebelum ようになる, gunakan bentuk biasa kamus potensial: 話[はな]せるようになりました.",
+              "Before ようになる, use the plain potential form: 話[はな]せるようになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "話[はな]せるようにしました",
+              "はなせるようにしました"
+            ],
+            "feedback": [
+              "ようにする adalah upaya sadar; untuk hasil kemampuan yang berubah, pakai 話[はな]せるようになりました.",
+              "ようにする is conscious effort; for an achieved change in ability, use 話[はな]せるようになりました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu kini sudah tidak makan makanan manis lagi.",
+        "Complete this sentence to say you have come to not eat sweets anymore."
+      ],
+      "stem": "",
+      "explanation": [
+        "Untuk kebiasaan yang berhenti, pakai bentuk ない + ようになりました: 食[た]べないようになりました.",
+        "For a habit that changed to not doing something, use ない-form + ようになりました: 食[た]べないようになりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "健康[けんこう]を気[き]にしてから、あまり甘[あま]いものを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menjadi tidak makan (食[た]べる · negatif + ようになる · lampau) · sopan",
+            "came not to eat (食[た]べる · negative + ようになる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "食[た]べないようになりました"
+          ],
+          [
+            "たべないようになりました"
+          ]
+        ],
+        "sample": "健康[けんこう]を気[き]にしてから、あまり甘[あま]いものを食[た]べないようになりました。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べませんようになりました",
+              "たべませんようになりました"
+            ],
+            "feedback": [
+              "Sebelum ようになる, pakai bentuk biasa negatif ない: 食[た]べないようになりました.",
+              "Before ようになる, use the plain negative ない-form: 食[た]べないようになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べないようにしました",
+              "たべないようにしました"
+            ],
+            "feedback": [
+              "Untuk melaporkan perubahan kebiasaan yang terjadi, pakai ようになりました: 食[た]べないようになりました.",
+              "To report a resulting habit change, use ようになりました: 食[た]べないようになりました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu sudah bisa mengendarai sepeda. Jawab bahwa setelah berlatih, kamu sudah jadi bisa mengendarainya.",
+        "Your friend asks if you can ride a bicycle now. Reply that you have become able to ride."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk potensial 乗[の]れる + ようになりました: 乗[の]れるようになりました.",
+        "Use potential 乗[の]れる + ようになりました: 乗[の]れるようになりました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "自転車[じてんしゃ]、もう乗[の]れますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、毎日[まいにち]練習[れんしゅう]して、やっと",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "jadi bisa naik (乗[の]る · potensial + perubahan lampau) · sopan",
+            "became able to ride (乗[の]る · potential + past change) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "乗[の]れるようになりました"
+          ],
+          [
+            "のれるようになりました"
+          ]
+        ],
+        "sample": "はい、毎日[まいにち]練習[れんしゅう]して、やっと乗[の]れるようになりました。",
+        "traps": [
+          {
+            "patterns": [
+              "乗[の]るようになりました",
+              "のるようになりました"
+            ],
+            "feedback": [
+              "Untuk “jadi bisa naik”, pakai bentuk potensial 乗[の]れる: 乗[の]れるようになりました.",
+              "For “became able to ride,” use potential 乗[の]れる: 乗[の]れるようになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "乗[の]れるようにしました",
+              "のれるようにしました"
+            ],
+            "feedback": [
+              "Perubahan kemampuan yang tercapai memakai ようになりました: 乗[の]れるようになりました.",
+              "An achieved ability change takes ようになりました: 乗[の]れるようになりました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

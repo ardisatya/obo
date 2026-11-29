@@ -308,83 +308,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Saat kamu hendak keluar rumah, kepingan salju pertama tiba-tiba terlihat. Pilih bentuk yang menonjolkan momen salju mulai turun secara tak terduga.",
-        "As you’re about to leave home, the first snowflakes suddenly appear. Choose the form that highlights the unexpected moment when the snow starts falling."
+        "Susun empat potongan berikut untuk menyatakan bahwa anjing itu tiba-tiba mulai berlari.",
+        "Arrange the four pieces to say the dog suddenly started running."
       ],
-      "stem": "家[いえ]を出[で]るとき、雪[ゆき]が急[きゅう]に＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "公園[こうえん]で",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "降[ふ]り出[だ]しました",
+          "急[きゅう]に",
           [
-            "降[ふ]り出[だ]しました menyoroti awal turunnya salju. 急[きゅう]に memperjelas kesan mendadak saat kepingan pertama muncul.",
-            "降[ふ]り出[だ]しました highlights the onset of the snowfall. 急[きゅう]に makes the sudden appearance of the first flakes explicit."
+            "急[きゅう]に menegaskan kejadian mendadak di slot kedua.",
+            "急[きゅう]に emphasizes suddenness in slot 2."
           ]
         ],
         [
-          "やみました",
+          "犬[いぬ]が",
           [
-            "やみました berarti salju berhenti turun. Di soal, kepingan pertama baru muncul.",
-            "やみました means the snow stopped falling. In the prompt, the first flakes have just appeared."
+            "犬[いぬ]が adalah subjek di slot pertama.",
+            "犬[いぬ]が is the subject in slot 1."
           ]
         ],
         [
-          "降[ふ]り続[つづ]けました",
+          "出[だ]しました",
           [
-            "続[つづ]けました menyatakan salju terus turun. Petunjuk “kepingan pertama” mengarahkan perhatian ke awal turunnya salju.",
-            "続[つづ]けました says the snow kept falling. “The first snowflakes” directs attention to the start of the snowfall."
+            "出[だ]しました menutup mulainya aksi tiba-tiba di slot terakhir.",
+            "出[だ]しました closes the sudden start in the final slot."
           ]
         ],
         [
-          "降[ふ]り出[だ]しませんでした",
+          "走[はし]り",
           [
-            "Akhiran negatif menyatakan bahwa salju tidak mulai turun. Soal menyebut kepingan salju benar-benar muncul saat kamu hendak keluar.",
-            "The negative ending says the snow did not start falling. In the prompt, snowflakes actually appear as you’re about to leave."
+            "Tepat. Urutannya 公園[こうえん]で犬[いぬ]が急[きゅう]に走[はし]り出[だ]しました。",
+            "Correct. The order is 公園[こうえん]で犬[いぬ]が急[きゅう]に走[はし]り出[だ]しました。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Ganti bagian dalam kurung untuk membuat satu verba gabungan yang berarti “Kereta mulai bergerak.”",
-        "Replace the part in parentheses to form one compound verb meaning “The train started moving.”"
+        "Lengkapi kalimat berikut untuk menyatakan bahwa langit mendung lalu tiba-tiba hujan turun.",
+        "Complete this sentence to say the sky darkened and rain suddenly broke out."
       ],
-      "stem": "電車[でんしゃ]が（動[うご]く）出[だ]しました。",
-      "choices": [
-        [
-          "動[うご]いた",
+      "stem": "",
+      "explanation": [
+        "Ambil akar ます 降[ふ]り + 出[だ]しました untuk hujan yang tiba-tiba mulai turun: 降[ふ]り出[だ]しました.",
+        "Take ます-stem 降[ふ]り + 出[だ]しました for rain suddenly starting: 降[ふ]り出[だ]しました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "空[そら]が暗[くら]くなって、急[きゅう]に雨[あめ]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "動[うご]いた sudah berbentuk lampau. Penanda lampau ada pada 出[だ]しました, sehingga bagian dalam kurung memerlukan pangkal.",
-            "動[うご]いた is already past. 出[だ]しました carries the past tense, so the parentheses need the stem."
+            "tiba-tiba mulai turun hujan (降[ふ]る · V出[だ]す · lampau) · sopan",
+            "suddenly started raining (降[ふ]る · V出[だ]す · past) · polite"
           ]
         ],
-        [
-          "動[うご]いて",
+        "accepted": [
           [
-            "動[うご]いて adalah bentuk て. Untuk menyusun satu verba gabungan dengan 出[だ]しました, pilih pangkal ます.",
-            "動[うご]いて is the て form. To form one compound verb with 出[だ]しました, use the ます-stem."
+            "降[ふ]り出[だ]しました"
+          ],
+          [
+            "ふりだしました"
           ]
         ],
-        [
-          "動[うご]き",
-          [
-            "Lepaskan ます dari 動[うご]きます. Gabungan 動[うご]き出[だ]しました menandai awal gerakan kereta.",
-            "Drop ます from 動[うご]きます. The compound 動[うご]き出[だ]しました marks the moment the train starts moving."
-          ]
-        ],
-        [
-          "動[うご]きます",
-          [
-            "動[うご]きます masih memuat ます. Lepaskan ます dan biarkan bentuk sopan di akhir pada 出[だ]しました.",
-            "動[うご]きます still contains ます. Drop it and keep the polite ending on 出[だ]しました."
-          ]
+        "sample": "空[そら]が暗[くら]くなって、急[きゅう]に雨[あめ]が降[ふ]り出[だ]しました。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]る出[だ]しました",
+              "ふるだしました"
+            ],
+            "feedback": [
+              "出[だ]す menempel pada akar ます 降[ふ]り, bukan bentuk kamus: 降[ふ]り出[だ]しました.",
+              "出[だ]す attaches to ます-stem 降[ふ]り, not dictionary form: 降[ふ]り出[だ]しました."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]って出[だ]しました",
+              "ふってだしました"
+            ],
+            "feedback": [
+              "Gunakan akar ます 降[ふ]り, bukan bentuk て: 降[ふ]り出[だ]しました.",
+              "Use ます-stem 降[ふ]り, not て-form: 降[ふ]り出[だ]しました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa semua orang tiba-tiba tertawa mendengar lelucon itu.",
+        "Complete this sentence to say everyone suddenly burst out laughing at the joke."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 笑[わら]います adalah 笑[わら]い + 出[だ]しました: 笑[わら]い出[だ]しました.",
+        "The ます-stem of 笑[わら]います is 笑[わら]い + 出[だ]しました: 笑[わら]い出[だ]しました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "その冗談[じょうだん]を聞[き]いて、みんな一斉[いっせい]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tiba-tiba tertawa (笑[わら]う · V出[だ]す · lampau) · sopan",
+            "burst out laughing (笑[わら]う · V出[だ]す · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "笑[わら]い出[だ]しました"
+          ],
+          [
+            "わらいだしました"
+          ]
+        ],
+        "sample": "その冗談[じょうだん]を聞[き]いて、みんな一斉[いっせい]に笑[わら]い出[だ]しました。",
+        "traps": [
+          {
+            "patterns": [
+              "笑[わら]う出[だ]しました",
+              "わらうだしました"
+            ],
+            "feedback": [
+              "Ubah 笑[わら]う ke akar ます 笑[わら]い sebelum 出[だ]しました: 笑[わら]い出[だ]しました.",
+              "Change 笑[わら]う to ます-stem 笑[わら]い before 出[だ]しました: 笑[わら]い出[だ]しました."
+            ]
+          },
+          {
+            "patterns": [
+              "笑[わら]い終[お]わりました",
+              "わらいおわりました"
+            ],
+            "feedback": [
+              "終[お]わる berarti berhenti/selesai; untuk meledak tertawa tiba-tiba, pakai 笑[わら]い出[だ]しました.",
+              "終[お]わる means stopped; for suddenly bursting out laughing, use 笑[わら]い出[だ]しました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa bajumu basah. Jawab bahwa di tengah jalan tiba-tiba hujan mulai turun.",
+        "Your friend asks why your clothes are wet. Reply that rain suddenly started on the way."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 降[ふ]り出[だ]しました (atau 降[ふ]り出[だ]したんです) untuk hujan yang mendadak turun.",
+        "Use 降[ふ]り出[だ]しました (or 降[ふ]り出[だ]したんです) for rain suddenly starting."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "わあ、ぬれていますね。どうしたんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "帰[かえ]る途中[とちゅう]で、急[きゅう]に雨[あめ]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tiba-tiba mulai turun (降[ふ]る · V出[だ]す · lampau) · sopan",
+            "suddenly started falling (降[ふ]る · V出[だ]す · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "降[ふ]り出[だ]しました"
+          ],
+          [
+            "ふりだしました"
+          ],
+          [
+            "降[ふ]り出[だ]したんです"
+          ],
+          [
+            "ふりだしたんです"
+          ]
+        ],
+        "sample": "帰[かえ]る途中[とちゅう]で、急[きゅう]に雨[あめ]が降[ふ]り出[だ]しました。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]る出[だ]しました",
+              "ふるだしました"
+            ],
+            "feedback": [
+              "Pakai akar ます 降[ふ]り sebelum 出[だ]しました: 降[ふ]り出[だ]しました.",
+              "Use ます-stem 降[ふ]り before 出[だ]しました: 降[ふ]り出[だ]しました."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]り続[つづ]けました",
+              "ふりつづけました"
+            ],
+            "feedback": [
+              "急[きゅう]に menandai awal yang tiba-tiba, cocok dengan 降[ふ]り出[だ]しました.",
+              "急[きゅう]に signals a sudden start, matching 降[ふ]り出[だ]しました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

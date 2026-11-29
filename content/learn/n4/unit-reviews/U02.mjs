@@ -1,372 +1,708 @@
+const passage = {
+  "id": "N4-U02-P1",
+  "title": [
+    "Persiapan studi ke Jepang",
+    "Preparing to study in Japan"
+  ],
+  "segments": [
+    "私[わたし]は来年[らいねん]の春[はる]から日本[にほん]へ留学[りゅうがく]する",
+    {
+      "blank": 1
+    },
+    "。先週[せんしゅう]の面接[めんせつ]に合格[ごうかく]して、東京[とうきょう]の学校[がっこう]に入[はい]る",
+    {
+      "blank": 2
+    },
+    "。出国[しゅっこく]までに漢字[かんじ]をたくさん覚[おぼ]え",
+    {
+      "blank": 3
+    },
+    "ので、毎晩[まいばん]三十分[さんじゅっぷん]ずつ復習[ふくしゅう]する",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U02-MR",
   "unitId": "U02",
   "title": [
-    "Mini-review Unit 02 · Rencana dan keputusan",
-    "Unit 02 Mini-review · Plans and decisions"
+    "Mini-review Unit 2 · Rencana dan keputusan",
+    "Unit 2 Mini-review · Plans and decisions"
   ],
   "questions": [
     {
       "id": "U02-MR-Q1",
-      "objectiveId": "G011",
-      "skill": "nuance",
+      "objectiveId": "G007",
+      "skill": "form",
       "prompt": [
-        "Setelah membandingkan biaya sewa dan jarak perjalanan, Dika sendiri memutuskan untuk pindah lebih dekat ke kantor bulan depan.",
-        "After comparing rent and commute times, Dika decided on his own to move closer to his office next month."
+        "Pilih bentuk volisional santai yang tepat untuk verba 飲[の]む.",
+        "Choose the right casual volitional form for the verb 飲[の]む."
       ],
-      "stem": "来月[らいげつ]、会社[かいしゃ]の近[ちか]くへ引[ひ]っ越[こ]す＿＿。",
+      "stem": "のどがかわいたね。あそこでジュースを＿＿！",
       "options": [
-        "ことになりました",
-        "ことにしました",
-        "ことにしています",
-        "予定[よてい]にしました"
+        "飲[の]みもう",
+        "飲[の]もう",
+        "飲[の]むよう",
+        "飲[の]めよう"
       ],
       "answer": 1,
       "feedback": [
         [
-          "ことになりました melaporkan ketetapan yang muncul dari pihak lain atau aturan, bukan keputusan pribadi Dika.",
-          "ことになりました reports an arrangement decided externally, not Dika's personal decision."
+          "Bentuk volisional golongan 1 tidak menyisipkan み.",
+          "Group 1 volitional does not keep み."
         ],
         [
-          "Tepat. V辞書形[じしょけい] + ことにしました menyatakan keputusan yang dipilih sendiri oleh penutur.",
-          "Correct. Dictionary form + ことにしました expresses a decision made by the speaker."
+          "Tepat. Golongan 1 飲[の]む mengubah む → もう: 飲[の]もう.",
+          "Correct. Group 1 飲[の]む changes む → もう: 飲[の]もう."
         ],
         [
-          "ことにしています menyatakan aturan atau kebiasaan rutin yang terus dijaga, bukan keputusan pindah sekali itu.",
-          "ことにしています describes an ongoing personal rule or routine, not a one-time decision to move."
+          "よう dipakai pada golongan 2, bukan menempel pada む.",
+          "よう is for Group 2 and does not attach to む."
         ],
         [
-          "Bentuk alami untuk agenda adalah 予定[よてい]です; 予定[よてい]にしました tidak lazim untuk menyatakan keputusan pribadi.",
-          "An arranged schedule uses 予定[よてい]です; 予定[よてい]にしました is not the natural pattern for a personal decision."
+          "めよう adalah bentuk keliru; baris お dari む adalah も.",
+          "めよう is incorrect; the お-row of む is も."
         ]
       ]
     },
     {
       "id": "U02-MR-Q2",
-      "objectiveId": "G012",
-      "skill": "nuance",
+      "objectiveId": "G008",
+      "skill": "form",
       "prompt": [
-        "Dalam rapat pagi, pihak kantor menetapkan bahwa presentasi besok dialihkan ke daring karena topan. Pilih ungkapan yang tepat untuk melaporkannya.",
-        "At the morning meeting, management decided that tomorrow's presentation will be held online due to the typhoon. Choose the best way to report this."
+        "Pilih bentuk yang tepat sebelum と思[おも]っています untuk menyatakan niat.",
+        "Choose the right form before と思[おも]っています to state an intention."
       ],
-      "stem": "台風[たいふう]のため、明日[あした]の発表[はっぴょう]はオンラインで＿＿。",
+      "stem": "夏休[なつやす]みに富士山[ふじさん]に＿＿と思[おも]っています。",
       "options": [
-        "開[ひら]くことにしました",
-        "開[ひら]くつもりです",
-        "開[ひら]くことになりました",
-        "開[ひら]こうと思[おも]います"
+        "登[のぼ]る",
+        "登[のぼ]ろう",
+        "登[のぼ]って",
+        "登[のぼ]った"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "開[ひら]くことにしました menonjolkan keputusan pribadi pembicara, bukan ketetapan resmi dari kantor.",
-          "開[ひら]くことにしました highlights the speaker's own decision rather than an official company arrangement."
+          "Bentuk kamus + と思[おも]う bernuansa dugaan, bukan niat pribadi.",
+          "Dictionary form + と思[おも]う sounds like a guess rather than personal intent."
         ],
         [
-          "開[ひら]くつもりです menyatakan niat pribadi, kurang tepat untuk melaporkan keputusan organisasi.",
-          "開[ひら]くつもりです expresses personal intention rather than an established organizational arrangement."
+          "Tepat. Bentuk volisional 登[のぼ]ろう + と思[おも]っています menyatakan niat mendaki.",
+          "Correct. Volitional 登[のぼ]ろう + と思[おも]っています expresses intending to climb."
         ],
         [
-          "Tepat. V辞書形[じしょけい] + ことになりました melaporkan hasil pengaturan yang sudah ditetapkan oleh pihak luar atau rapat.",
-          "Correct. Dictionary form + ことになりました reports an arrangement established by an external decision or meeting."
+          "Bentuk て tidak dipakai sebelum と思[おも]う.",
+          "The て-form is not used before と思[おも]う."
         ],
         [
-          "開[ひら]こうと思[おも]います menyatakan rencana yang masih dipertimbangkan sendiri, bukan ketetapan resmi.",
-          "開[ひら]こうと思[おも]います expresses an intention still under personal consideration, not an official decision."
+          "Bentuk た tidak menyatakan niat masa depan.",
+          "The た-form does not express future intention."
         ]
       ]
     },
     {
       "id": "U02-MR-Q3",
-      "objectiveId": "G013",
-      "skill": "nuance",
+      "objectiveId": "G009",
+      "skill": "form",
       "prompt": [
-        "Agar tidur lebih nyenyak, Mira menjaga aturan pribadi untuk tidak melihat ponsel sejak satu jam sebelum tidur.",
-        "To sleep better, Mira maintains a personal rule of not looking at her phone starting an hour before bed."
+        "Pilih sambungan yang tepat untuk pola niat 〜つもりです.",
+        "Choose the right form for the intention pattern 〜つもりです."
       ],
-      "stem": "よく眠[ねむ]れるように、寝[ね]る一時間前[いちじかんまえ]からスマホを＿＿。",
+      "stem": "今日[きょう]は疲[つか]れたので、早[はや]く＿＿つもりです。",
       "options": [
-        "見[み]ないことにしています",
-        "見[み]ないことにしました",
-        "見[み]ない予定[よてい]です",
-        "見[み]ないことになりました"
+        "寝[ね]よう",
+        "寝[ね]る",
+        "寝[ね]ます",
+        "寝[ね]て"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Vない形[けい] + ことにしています menyatakan aturan pribadi yang sengaja dipilih dan terus dijalankan.",
-          "Correct. Plain negative + ことにしています expresses a personal rule that you deliberately maintain."
+          "つもり tidak memakai bentuk volisional.",
+          "つもり does not take the volitional form."
         ],
         [
-          "見[み]ないことにしました hanya menekankan saat keputusan diambil, belum menggambarkan kebiasaan yang terus dijaga.",
-          "見[み]ないことにしました only highlights making the decision, not maintaining it as an ongoing rule."
+          "Tepat. Bentuk kamus 寝[ね]る langsung diikuti つもりです.",
+          "Correct. Dictionary-form 寝[ね]る directly precedes つもりです."
         ],
         [
-          "見[み]ない予定[よてい]です dipakai untuk agenda jadwal tertentu, bukan aturan kebiasaan harian.",
-          "見[み]ない予定[よてい]です is for a scheduled plan, not a daily personal rule."
+          "Bentuk ます tidak dipakai sebelum つもり.",
+          "The ます-form is not used before つもり."
         ],
         [
-          "見[み]ないことになりました menyiratkan larangan atau pengaturan dari pihak luar, bukan disiplin diri.",
-          "見[み]ないことになりました implies an externally decided arrangement rather than a self-made rule."
+          "Bentuk て tidak menempel pada つもり.",
+          "The て-form does not attach to つもり."
         ]
       ]
     },
     {
       "id": "U02-MR-Q4",
-      "objectiveId": "G008",
+      "objectiveId": "G011",
       "skill": "nuance",
       "prompt": [
-        "Libur panjang segera tiba. Yuta sedang memikirkan untuk pulang kampung, tetapi tiketnya belum dipesan.",
-        "A long weekend is coming up. Yuta is thinking about visiting his hometown, though he has not booked tickets yet."
+        "Pilih pola yang tepat saat kamu sendiri mengambil keputusan membeli laptop baru.",
+        "Choose the right pattern when you personally decide to buy a new laptop."
       ],
-      "stem": "今度[こんど]の連休[れんきゅう]は、久[ひさ]しぶりに実家[じっか]へ＿＿。",
+      "stem": "古[ふる]いパソコンが遅[おそ]いので、新[あたら]しいのを買[か]う＿＿。",
       "options": [
-        "帰[かえ]ることになりました",
-        "帰[かえ]ることにしています",
-        "帰[かえ]る予定[よてい]でした",
-        "帰[かえ]ろうと思[おも]っています"
+        "ことにしました",
+        "ことになりました",
+        "予定[よてい]でした",
+        "ようになっています"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "帰[かえ]ることになりました berarti kepulangannya sudah ditetapkan sebagai keputusan bersama atau pihak lain.",
-          "帰[かえ]ることになりました means the trip has already been settled as an arrangement."
+          "Tepat. Vる + ことにしました menyatakan keputusan yang kamu ambil sendiri.",
+          "Correct. Vる + ことにしました states a decision you made yourself."
         ],
         [
-          "帰[かえ]ることにしています menyatakan aturan rutin, tidak cocok untuk rencana spesifik 今度[こんど]の連休[れんきゅう].",
-          "帰[かえ]ることにしています states a recurring rule, which does not fit a specific upcoming holiday."
+          "ことになりました dipakai untuk keputusan dari pihak lain atau keadaan luar.",
+          "ことになりました is for decisions made by others or external circumstances."
         ],
         [
-          "帰[かえ]る予定[よてい]でした adalah bentuk lampau yang biasanya menyiratkan rencana lama yang berubah atau batal.",
-          "帰[かえ]る予定[よてい]でした is past tense, usually implying a prior schedule that changed or fell through."
+          "予定[よてい]でした berarti dulu dijadwalkan, tidak menyatakan keputusan baru.",
+          "予定[よてい]でした means it was scheduled, not a newly made decision."
         ],
         [
-          "Tepat. V意向形[いこうけい] + と思[おも]っています menyampaikan niat yang sedang dipikirkan dan masih terbuka.",
-          "Correct. Volitional form + と思[おも]っています expresses an intention currently under consideration."
+          "ようになっています menyatakan perubahan otomatis, bukan keputusan membeli.",
+          "ようになっています states a natural change, not deciding to buy."
         ]
       ]
     },
     {
       "id": "U02-MR-Q5",
-      "objectiveId": "G007",
-      "skill": "form",
+      "objectiveId": "G013",
+      "skill": "context",
       "prompt": [
-        "Kelas selesai lebih awal. Pilih bentuk volisional yang tepat dari 行[い]く untuk mengajak teman ke toko roti dekat stasiun.",
-        "Class ended early. Choose the correct volitional form of 行[い]く to invite a friend to the bakery near the station."
+        "Pilih pola yang paling tepat untuk aturan pribadi yang rutin dijalankan setiap pagi.",
+        "Choose the best pattern for a personal rule practiced every morning."
       ],
-      "stem": "授業[じゅぎょう]が早[はや]く終[お]わったね。駅前[えきまえ]のパン屋[や]へ＿＿。",
+      "stem": "朝[あさ]起[お]きたら、必[かなら]ずコップ一杯[いっぱい]の水[みず]を飲[の]む＿＿。",
       "options": [
-        "行[い]くよう",
-        "行[い]こう",
-        "行[い]きよう",
-        "行[い]けよう"
+        "ことにしました",
+        "ことにしています",
+        "ことになりました",
+        "つもりでした"
       ],
       "answer": 1,
       "feedback": [
         [
-          "よう tidak ditempelkan pada bentuk kamus verba golongan 1 seperti 行[い]く.",
-          "よう does not attach to the dictionary form of a group 1 verb like 行[い]く."
+          "ことにしました hanya menyebut satu keputusan di satu waktu.",
+          "ことにしました only marks a one-time decision."
         ],
         [
-          "Tepat. Verba golongan 1 mengubah bunyi う menjadi おう, sehingga 行[い]く menjadi 行[い]こう untuk mengajak.",
-          "Correct. Group 1 verbs change the う sound to おう, making 行[い]こう for making a suggestion."
+          "Tepat. ことにしています menyatakan aturan pribadi yang rutin dipertahankan.",
+          "Correct. ことにしています expresses an ongoing personal rule."
         ],
         [
-          "よう hanya ditempelkan pada pangkal verba golongan 2, bukan pada 行[い]き.",
-          "よう attaches to group 2 verb stems, not to 行[い]き."
+          "ことになりました untuk keputusan dari luar, bukan kebiasaan pribadi.",
+          "ことになりました is for external decisions, not a personal routine."
         ],
         [
-          "行[い]け adalah pangkal potensial atau imperatif, bukan dasar untuk bentuk volisional.",
-          "行[い]け is the potential or imperative stem, not the base for the volitional form."
+          "つもりでした berarti dulu berniat (tapi batal).",
+          "つもりでした means had intended to (but did not)."
         ]
       ]
     },
     {
       "id": "U02-MR-Q6",
-      "objectiveId": "G009",
-      "skill": "context",
+      "objectiveId": "G008",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog singkat berikut, lalu lengkapi jawaban B untuk menyatakan niatnya tidak membeli mobil tahun ini.",
-        "Read the short dialogue and complete B's reply stating their intention not to buy a car this year."
+        "Susun empat potongan berikut untuk menyatakan niat meminjam buku sejarah di perpustakaan.",
+        "Arrange the four pieces to say you are thinking of borrowing a history book at the library."
       ],
-      "stem": "A: 今年[ことし]、車[くるま]を買[か]うんですか。\nB: いえ、まだ貯金[ちょきん]が足[た]りないので、今年[ことし]は＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "午後[ごご]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "買[か]うつもりです",
-        "買[か]おうと思[おも]います",
-        "買[か]わないつもりです",
-        "買[か]うことになりました"
+        "借[か]りよう",
+        "図書館[としょかん]で",
+        "と思[おも]います",
+        "歴史[れきし]の本[ほん]を"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "買[か]うつもりです berarti berniat membeli, bertentangan dengan いえ dan alasan tabungan belum cukup.",
-          "買[か]うつもりです means intending to buy, contradicting いえ and not having enough savings."
+          "Tepat. Urutannya 午後[ごご]、図書館[としょかん]で歴史[れきし]の本[ほん]を借[か]りようと思[おも]います。",
+          "Correct. The order is 午後[ごご]、図書館[としょかん]で歴史[れきし]の本[ほん]を借[か]りようと思[おも]います。"
         ],
         [
-          "買[か]おうと思[おも]います berarti terpikir untuk membeli, berlawanan dengan penolakan いえ.",
-          "買[か]おうと思[おも]います means thinking of buying, which contradicts the negative reply いえ."
+          "図書館[としょかん]で menyebut tempat di slot pertama.",
+          "図書館[としょかん]で gives the location in slot 1."
         ],
         [
-          "Tepat. Vない形[けい] + つもりです menyatakan niat pribadi untuk tidak melakukan sesuatu.",
-          "Correct. Plain negative + つもりです expresses a personal intention not to do something."
+          "と思[おも]います menutup niat di slot terakhir.",
+          "と思[おも]います closes the intention in the last slot."
         ],
         [
-          "買[か]うことになりました berarti sudah ditetapkan akan membeli, tidak sesuai dengan konteks.",
-          "買[か]うことになりました means it has been arranged to buy one, which clashes with the context."
+          "歴史[れきし]の本[ほん]を adalah objek langsung di slot kedua.",
+          "歴史[れきし]の本[ほん]を is the direct object in slot 2."
         ]
       ]
     },
     {
       "id": "U02-MR-Q7",
       "objectiveId": "G010",
-      "skill": "correction",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Wawancaranya dijadwalkan hari Kamis”, tetapi salah menyambungkan nomina dengan 予定[よてい]です. Pilih kalimat yang benar.",
-        "A learner wants to say “The interview is scheduled for Thursday,” but connected the noun to 予定[よてい]です incorrectly. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyampaikan bahwa presentasi dijadwalkan mulai pukul dua.",
+        "Arrange the four pieces to say the presentation is scheduled to start at two."
       ],
-      "stem": "面接[めんせつ]は木曜日[もくようび]な予定[よてい]です。",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]の発表[はっぴょう]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "面接[めんせつ]は木曜日[もくようび]の予定[よてい]です。",
-        "面接[めんせつ]は木曜日[もくようび]に予定[よてい]です。",
-        "面接[めんせつ]は木曜日[もくようび]だ予定[よてい]です。",
-        "面接[めんせつ]は木曜日[もくようび]で予定[よてい]です。"
+        "始[はじ]まる",
+        "午後[ごご]二時[にじ]に",
+        "です",
+        "予定[よてい]"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Ketika nomina berada di depan 予定[よてい]だ, sambungkan dengan partikel の (木曜日[もくようび]の予定[よてい]です).",
-          "Correct. When a noun precedes 予定[よてい]だ, connect them with the particle の (木曜日[もくようび]の予定[よてい]です)."
+          "Tepat. Urutannya 明日[あした]の発表[はっぴょう]は午後[ごご]二時[にじ]に始[はじ]まる予定[よてい]です。",
+          "Correct. The order is 明日[あした]の発表[はっぴょう]は午後[ごご]二時[にじ]に始[はじ]まる予定[よてい]です。"
         ],
         [
-          "Partikel に dipakai sebelum verba seperti 行[おこな]う予定[よてい]です, bukan langsung sebelum nomina 予定[よてい]です.",
-          "The particle に precedes a verb like 行[おこな]う予定[よてい]です, not the noun 予定[よてい]です directly."
+          "午後[ごご]二時[にじ]に menyebut waktu mulai di slot pertama.",
+          "午後[ごご]二時[にじ]に gives the start time in slot 1."
         ],
         [
-          "Kopula だ tidak boleh diletakkan langsung di depan nomina 予定[よてい].",
-          "The copula だ cannot sit directly before the noun 予定[よてい]."
+          "です menutup kalimat sopan di slot terakhir.",
+          "です closes the polite sentence in the last slot."
         ],
         [
-          "Partikel で tidak menghubungkan nomina waktu 木曜日[もくようび] dengan 予定[よてい]です.",
-          "The particle で does not link the time noun 木曜日[もくようび] to 予定[よてい]です."
+          "予定[よてい] menyatakan jadwal tepat sebelum です.",
+          "予定[よてい] states the schedule right before です."
         ]
       ]
     },
     {
       "id": "U02-MR-Q8",
-      "objectiveId": "G008",
-      "skill": "correction",
+      "objectiveId": "G012",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin menyatakan niat yang sedang dipikirkan “Saya terpikir untuk belajar ke luar negeri tahun depan”, tetapi salah membentuk verba sebelum と思[おも]っています. Pilih perbaikan yang tepat.",
-        "A learner wants to say “I am thinking of studying abroad next year,” but used the wrong verb form before と思[おも]っています. Choose the correct sentence."
+        "Susun empat potongan berikut untuk melaporkan bahwa kamu diputuskan menjadi ketua kelompok.",
+        "Arrange the four pieces to report that it was decided you will be the group leader."
       ],
-      "stem": "来年[らいねん]、留学[りゅうがく]しますと思[おも]っています。",
+      "stem": "",
+      "starOrder": {
+        "before": "話[はな]し合[あ]いの結果[けっか]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "d",
+        "a"
+      ],
       "options": [
-        "来年[らいねん]、留学[りゅうがく]してと思[おも]っています。",
-        "来年[らいねん]、留学[りゅうがく]すようと思[おも]っています。",
-        "来年[らいねん]、留学[りゅうがく]したようと思[おも]っています。",
-        "来年[らいねん]、留学[りゅうがく]しようと思[おも]っています。"
+        "ことになりました",
+        "リーダーを",
+        "私[わたし]が",
+        "やる"
       ],
       "answer": 3,
       "feedback": [
         [
-          "Bentuk て (留学[りゅうがく]して) tidak dipakai untuk menyatakan niat bersama と思[おも]っています.",
-          "The て-form (留学[りゅうがく]して) is not used before と思[おも]っています to state an intention."
+          "ことになりました menutup penetapan kelompok di slot terakhir.",
+          "ことになりました closes the group decision in the last slot."
         ],
         [
-          "Bentuk volisional tak beraturan dari する adalah しよう, bukan すよう.",
-          "The irregular volitional form of する is しよう, not すよう."
+          "リーダーを adalah objek langsung di slot kedua.",
+          "リーダーを is the direct object in slot 2."
         ],
         [
-          "よう tidak ditempelkan pada bentuk lampau した.",
-          "よう cannot be attached to the past form した."
+          "私[わたし]が adalah subjek di slot pertama.",
+          "私[わたし]が is the subject in slot 1."
         ],
         [
-          "Tepat. Verba する berubah menjadi bentuk volisional しよう sebelum と思[おも]っています.",
-          "Correct. The verb する takes the volitional form しよう before と思[おも]っています."
+          "Tepat. Urutannya 話[はな]し合[あ]いの結果[けっか]、私[わたし]がリーダーをやることになりました。",
+          "Correct. The order is 話[はな]し合[あ]いの結果[けっか]、私[わたし]がリーダーをやることになりました。"
         ]
       ]
     },
     {
       "id": "U02-MR-Q9",
-      "objectiveId": "G012",
-      "skill": "exam",
+      "objectiveId": "G010",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca pengumuman singkat berikut, lalu pilih pernyataan yang paling sesuai dengan isinya.",
-        "Read the short notice below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (1) untuk menyatakan jadwal studi ke Jepang musim semi depan.",
+        "Choose the best option for blank (1) to state the schedule to study in Japan next spring."
       ],
-      "stem": "来月[らいげつ]の展示会[てんじかい]は大阪[おおさか]で開[ひら]く予定[よてい]でしたが、会場[かいじょう]の工事[こうじ]のため、京都[きょうと]に変[か]わることになりました。私[わたし]は前日[ぜんじつ]に京都[きょうと]へ入[はい]って、準備[じゅんび]を手伝[てつだ]うつもりです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "Pameran tetap akan diadakan di Osaka sesuai jadwal awal.",
-          "The exhibition will still be held in Osaka as originally scheduled."
-        ],
-        [
-          "Karena perbaikan gedung, lokasi pameran ditetapkan pindah ke Kyoto, dan penulis berniat datang sehari sebelumnya untuk membantu persiapan.",
-          "Due to venue construction, the exhibition was changed to Kyoto, and the writer intends to arrive a day early to help prepare."
-        ],
-        [
-          "Penulis sendiri yang memutuskan memindahkan pameran ke Kyoto agar lebih dekat.",
-          "The writer personally decided to move the exhibition to Kyoto to be closer."
-        ],
-        [
-          "Pameran bulan depan dibatalkan seluruhnya karena gedungnya sedang diperbaiki.",
-          "Next month's exhibition has been completely canceled due to venue construction."
-        ]
+        "予定[よてい]です",
+        "ようです",
+        "始[はじ]めです",
+        "ことにします"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "開[ひら]く予定[よてい]でしたが menunjukkan Osaka hanyalah jadwal sebelumnya yang kini berubah.",
-          "開[ひら]く予定[よてい]でしたが shows Osaka was only the previous plan, which has changed."
+          "Tepat. 留学[りゅうがく]する予定[よてい]です menyatakan agenda studi yang sudah terjadwal.",
+          "Correct. 留学[りゅうがく]する予定[よてい]です states a scheduled study plan."
         ],
         [
-          "Tepat. 変[か]わることになりました melaporkan perubahan resmi ke Kyoto, dan 手伝[てつだ]うつもりです menyatakan niat penulis membantu sehari sebelumnya.",
-          "Correct. 変[か]わることになりました reports the official move to Kyoto, and 手伝[てつだ]うつもりです states the writer's intention to help a day early."
+          "ようです berarti “tampaknya”, tidak cocok untuk jadwal sendiri.",
+          "ようです means “seems,” not fitting one’s own schedule."
         ],
         [
-          "変[か]わることになりました menunjukkan perubahan itu ketetapan akibat situasi, bukan keputusan pribadi penulis.",
-          "変[か]わることになりました indicates an established change due to circumstances, not the writer's personal choice."
+          "始[はじ]めです tidak gramatikal setelah bentuk kamus.",
+          "始[はじ]めです is ungrammatical after dictionary form."
         ],
         [
-          "Teks menyatakan lokasinya pindah ke Kyoto, bukan dibatalkan.",
-          "The notice states the venue moved to Kyoto, not that the event was canceled."
+          "Kalimat berikutnya menunjukkan penerimaan sekolah sudah ditetapkan; 予定[よてい]です membuka agenda utama.",
+          "The next sentence confirms school placement; 予定[よてい]です opens the main schedule."
         ]
       ]
     },
     {
       "id": "U02-MR-Q10",
-      "objectiveId": "G010",
+      "objectiveId": "G012",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca dialog tentang tur kunjungan berikut, lalu lengkapi jawaban B untuk menyebut waktu selesai sesuai jadwal.",
-        "Read the dialogue about the tour and complete B's answer stating the scheduled ending time."
+        "Pilih pengisi rumpang (2) untuk hasil kelulusan wawancara dan penempatan sekolah.",
+        "Choose the best option for blank (2) for the outcome of passing the interview."
       ],
-      "stem": "A: 見学[けんがく]ツアーは何時[なんじ]に終[お]わりますか。\nB: 案内書[あんないしょ]によると、午後[ごご]四時[よじ]に解散[かいさん]する＿＿。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        "ことにしています",
-        "ようと思[おも]います",
-        "予定[よてい]です",
-        "つもりでした"
+        "ことにしました",
+        "ことになりました",
+        "つもりです",
+        "ようと思[おも]います"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "ことにしています menyatakan aturan pribadi rutin, tidak cocok untuk informasi jadwal pada brosur.",
-          "ことにしています expresses a personal routine rule, which does not fit a tour brochure schedule."
+          "Kelulusan wawancara ditetapkan pihak sekolah, sehingga ことになりました jauh lebih alami.",
+          "Passing the interview is decided by the school, so ことになりました is much more natural."
         ],
         [
-          "ようと思[おも]います menempel pada bentuk volisional dan menyatakan niat pribadi, bukan jadwal resmi.",
-          "ようと思[おも]います attaches to the volitional form and states personal intention, not an official schedule."
+          "Tepat. 東京[とうきょう]の学校[がっこう]に入[はい]ることになりました melaporkan hasil penetapan sekolah.",
+          "Correct. 東京[とうきょう]の学校[がっこう]に入[はい]ることになりました reports the official placement result."
         ],
         [
-          "Tepat. V辞書形[じしょけい] + 予定[よてい]です menyampaikan agenda waktu yang sudah direncanakan dalam panduan tur.",
-          "Correct. Dictionary form + 予定[よてい]です reports a time arranged in the tour schedule."
+          "つもり hanya menyatakan niat pribadi sebelum ada keputusan resmi.",
+          "つもり only states personal intent before an official outcome."
         ],
         [
-          "つもりでした menyatakan niat pribadi di masa lalu yang biasanya tidak terlaksana.",
-          "つもりでした expresses a past personal intention, usually one that did not happen."
+          "ようと思[おも]います tidak menempel pada bentuk kamus 入[はい]る.",
+          "ようと思[おも]います does not attach to dictionary-form 入[はい]る."
         ]
       ]
+    },
+    {
+      "id": "U02-MR-Q11",
+      "objectiveId": "G008",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyatakan niat menghafal banyak kanji sebelum berangkat.",
+        "Choose the best option for blank (3) to express intending to memorize many kanji before departing."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "ようと思[おも]っている",
+        "ると思[おも]っている",
+        "たと思[おも]っている",
+        "ますと思[おも]っている"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 覚[おぼ]えようと思[おも]っているので menyatakan niat yang mendasari rutinitas belajar.",
+          "Correct. 覚[おぼ]えようと思[おも]っているので states the intention behind the study routine."
+        ],
+        [
+          "Bentuk kamus sebelum と思[おも]う tidak menyatakan niat.",
+          "Dictionary form before と思[おも]う does not express intention."
+        ],
+        [
+          "Bentuk た menyatakan peristiwa lampau, bukan niat sebelum berangkat.",
+          "The た-form indicates the past, not a future goal before departing."
+        ],
+        [
+          "Bentuk ます tidak menempel sebelum と思[おも]う.",
+          "The ます-form does not precede と思[おも]う."
+        ]
+      ]
+    },
+    {
+      "id": "U02-MR-Q12",
+      "objectiveId": "G013",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk aturan pribadi mengulang pelajaran 30 menit setiap malam.",
+        "Choose the best option for blank (4) for the nightly 30-minute review rule."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "ことにしています",
+        "ことになりました",
+        "予定[よてい]でした",
+        "ようでした"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 毎晩[まいばん]復習[ふくしゅう]することにしています menyatakan aturan pribadi rutin.",
+          "Correct. 毎晩[まいばん]復習[ふくしゅう]することにしています states an ongoing personal rule."
+        ],
+        [
+          "ことになりました adalah keputusan sekali waktu dari luar, bukan kebiasaan rutin sendiri.",
+          "ことになりました is an external one-time decision, not a personal daily routine."
+        ],
+        [
+          "予定[よてい]でした adalah jadwal lampau.",
+          "予定[よてい]でした is a past schedule."
+        ],
+        [
+          "ようでした berarti “tampaknya dulu”, tidak cocok di sini.",
+          "ようでした means “seemed,” which does not fit."
+        ]
+      ]
+    },
+    {
+      "id": "U02-MR-Q13",
+      "objectiveId": "G007",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Teman dekatmu mengajak beristirahat karena sudah lama berjalan. Balas dengan mengajak istirahat di bangku itu (bentuk volisional santai).",
+        "Your close friend says they are tired of walking. Suggest resting on that bench using casual volitional form."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 休[やす]む berubah dari む → もう: 休[やす]もう.",
+        "Group 1 休[やす]む changes む → もう: 休[やす]もう."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "たくさん歩[ある]いて疲[つか]れたね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "うん、あのベンチで少[すこ]し",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "ayo istirahat (休[やす]む · volisional santai)",
+            "let’s rest (休[やす]む · casual volitional)"
+          ]
+        ],
+        "accepted": [
+          [
+            "休[やす]もう"
+          ],
+          [
+            "やすもう"
+          ]
+        ],
+        "sample": "うん、あのベンチで少[すこ]し休[やす]もう！",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]むよう",
+              "やすむよう"
+            ],
+            "feedback": [
+              "休[やす]む adalah golongan 1, ubah む → もう: 休[やす]もう.",
+              "休[やす]む is Group 1, change む → もう: 休[やす]もう."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]みましょう",
+              "やすみましょう"
+            ],
+            "feedback": [
+              "Sesuaikan gaya santai teman dekat (疲[つか]れたね／うん) dengan 休[やす]もう.",
+              "Match the casual style with your close friend (疲[つか]れたね / うん) using 休[やす]もう."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U02-MR-Q14",
+      "objectiveId": "G009",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan niatmu bekerja di perusahaan Jepang setelah lulus.",
+        "Complete this sentence to say you intend to work at a Japanese company after graduating."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tempelkan bentuk kamus 働[はたら]く + つもりです: 働[はたら]くつもりです.",
+        "Attach dictionary-form 働[はたら]く + つもりです: 働[はたら]くつもりです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "大学[だいがく]を卒業[そつぎょう]したら、日本[にほん]の会社[かいしゃ]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "berniat bekerja (働[はたら]く · つもり) · sopan",
+            "intend to work (働[はたら]く · つもり) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "働[はたら]くつもりです"
+          ],
+          [
+            "はたらくつもりです"
+          ]
+        ],
+        "sample": "大学[だいがく]を卒業[そつぎょう]したら、日本[にほん]の会社[かいしゃ]で働[はたら]くつもりです。",
+        "traps": [
+          {
+            "patterns": [
+              "働[はたら]きますつもりです",
+              "はたらきますつもりです"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa kamus 働[はたら]く sebelum つもりです.",
+              "Use plain dictionary-form 働[はたら]く before つもりです."
+            ]
+          },
+          {
+            "patterns": [
+              "働[はたら]こうつもりです",
+              "はたらこうつもりです"
+            ],
+            "feedback": [
+              "つもり memakai bentuk kamus, bukan volisional: 働[はたら]くつもりです.",
+              "つもり takes dictionary form, not volitional: 働[はたら]くつもりです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U02-MR-Q15",
+      "objectiveId": "G011",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya keputusanmu mengenai tawaran kerja paruh waktu. Jawab bahwa kamu memutuskan mencobanya.",
+        "Your friend asks what you decided about the part-time job offer. Reply that you decided to do it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan やる (atau する) + ことにしました: やることにしました.",
+        "Use やる (or する) + ことにしました: やることにしました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あのアルバイト、どうすることにしましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いい経験[けいけん]になりそうなので、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memutuskan melakukan (やる／する · ことにする · lampau) · sopan",
+            "decided to do it (やる / する · ことにする · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "やることにしました"
+          ],
+          [
+            "することにしました"
+          ]
+        ],
+        "sample": "いい経験[けいけん]になりそうなので、やることにしました。",
+        "traps": [
+          {
+            "patterns": [
+              "やりますことにしました",
+              "しますことにしました"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa kamus sebelum ことにしました: やることにしました.",
+              "Use plain dictionary form before ことにしました: やることにしました."
+            ]
+          },
+          {
+            "patterns": [
+              "やることになりました",
+              "することになりました"
+            ],
+            "feedback": [
+              "Pertanyaan menanyakan keputusanmu sendiri (どうすることにしましたか), jadi jawab やることにしました.",
+              "The question asks your own decision (どうすることにしましたか), so reply やることにしました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

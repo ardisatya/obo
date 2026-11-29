@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Temanmu menanyakan apakah kamu ikut makan malam, tetapi kamu teringat ada janji menelepon orang tua malam ini. Pilih balasan lisan yang paling wajar.",
-        "A friend asks if you will join dinner, but you remember you have to call your parents tonight. Choose the most natural spoken reply."
+        "Susun empat potongan berikut untuk menyatakan keharusan lisan membeli hadiah ulang tahun hari ini.",
+        "Arrange the four pieces to state in spoken style that you must buy a birthday present today."
       ],
-      "stem": "A：一緒[いっしょ]に晩[ばん]ご飯[はん]を食[た]べて帰[かえ]ろうよ。\nB：ごめん、今夜[こんや]は八時[はちじ]までに両親[りょうしん]に電話[でんわ]を＿＿んだ。",
+      "stem": "",
+      "starOrder": {
+        "before": "妹[いもうと]の誕生日[たんじょうび]だから、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "しなくてはいけない",
+          "今日[きょう]",
           [
-            "Tepat. しなくてはいけないんだ terdengar luwes dan alami untuk menyampaikan kewajiban pribadi kepada teman.",
-            "Correct. しなくてはいけないんだ sounds natural and conversational for explaining a personal duty to a friend."
+            "今日[きょう] menyebut waktu hari ini di slot pertama.",
+            "今日[きょう] gives the time “today” in slot 1."
           ]
         ],
         [
-          "しなくてもいい",
+          "プレゼントを",
           [
-            "しなくてもいい berarti tidak perlu menelepon, sehingga tidak menjadi alasan untuk menolak ajakan makan malam.",
-            "しなくてもいい means you don’t have to call, which would not explain turning down dinner."
+            "プレゼントを adalah objek langsung di slot kedua.",
+            "プレゼントを is the direct object in slot 2."
           ]
         ],
         [
-          "してはいけない",
+          "いけません",
           [
-            "してはいけない berarti dilarang menelepon orang tua, tidak cocok dengan konteks janji yang harus ditepati.",
-            "してはいけない means calling your parents is forbidden, clashing with keeping a promised call."
+            "いけません menutup keharusan lisan di slot terakhir.",
+            "いけません closes the spoken obligation in the final slot."
           ]
         ],
         [
-          "しなさい",
+          "買[か]わなくては",
           [
-            "しなさい adalah perintah tegas kepada orang lain, bukan cara menyatakan kewajiban pribadi pembicara.",
-            "しなさい is a firm directive to someone else, not a way to explain your own personal necessity."
+            "Tepat. Urutannya 妹[いもうと]の誕生日[たんじょうび]だから、今日[きょう]プレゼントを買[か]わなくてはいけません。",
+            "Correct. The order is 妹[いもうと]の誕生日[たんじょうび]だから、今日[きょう]プレゼントを買[か]わなくてはいけません。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin menulis “Saya harus mengecek jadwal kereta sebelum berangkat”, tetapi keliru membentuk bagian なくて pada 確認[かくにん]する. Pilih perbaikan yang benar.",
-        "A learner wants to write “I have to check the train schedule before leaving,” but misformed the なくて part of 確認[かくにん]する. Choose the right correction."
+        "Lengkapi kalimat berikut dengan pola なくてはいけません untuk menyatakan harus menelepon ibu.",
+        "Complete this sentence using なくてはいけません to say you must call your mother."
       ],
-      "stem": "出発[しゅっぱつ]の前[まえ]に電車[でんしゃ]の時間[じかん]を（確認[かくにん]しないてはいけません）。",
-      "choices": [
-        [
-          "確認[かくにん]してはいけません",
+      "stem": "",
+      "explanation": [
+        "Ubah 電話[でんわ]する ke 電話[でんわ]しなくてはいけません.",
+        "Change 電話[でんわ]する to 電話[でんわ]しなくてはいけません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "駅[えき]に着[つ]いたら、すぐ母[はは]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "確認[かくにん]してはいけません berarti dilarang mengecek jadwal kereta, kebalikan dari maksud kalimat.",
-            "確認[かくにん]してはいけません means you must not check the train schedule, reversing the intended meaning."
+            "harus menelepon (電話[でんわ]する · なくてはいけない) · sopan",
+            "must call (電話[でんわ]する · なくてはいけない) · polite"
           ]
         ],
-        [
-          "確認[かくにん]しなくてもいいです",
+        "accepted": [
           [
-            "確認[かくにん]しなくてもいいです menyatakan pengecekan jadwal bersifat opsional, bukan keharusan.",
-            "確認[かくにん]しなくてもいいです states that checking the schedule is optional rather than necessary."
+            "電話[でんわ]しなくてはいけません"
+          ],
+          [
+            "でんわしなくてはいけません"
           ]
         ],
-        [
-          "確認[かくにん]しなくてはいけません",
-          [
-            "Tepat. Bentuk ない dari 確認[かくにん]する adalah 確認[かくにん]しない, lalu い diganti くて menjadi 確認[かくにん]しなくてはいけません.",
-            "Correct. The ない-form of 確認[かくにん]する is 確認[かくにん]しない, and changing い to くて gives 確認[かくにん]しなくてはいけません."
-          ]
-        ],
-        [
-          "確認[かくにん]するなくてはいけません",
-          [
-            "なくて tidak ditempelkan pada bentuk kamus する; bentuk negatif する adalah しない sehingga harus しなくて.",
-            "なくて cannot attach to the dictionary form する; the negative of する is しない, requiring しなくて."
-          ]
+        "sample": "駅[えき]に着[つ]いたら、すぐ母[はは]に電話[でんわ]しなくてはいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "電話[でんわ]するなくてはいけません",
+              "でんわするなくてはいけません"
+            ],
+            "feedback": [
+              "Bentuk ない する adalah しない → 電話[でんわ]しなくてはいけません.",
+              "The ない-form of する is しない → 電話[でんわ]しなくてはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "電話[でんわ]してはいけません",
+              "でんわしてはいけません"
+            ],
+            "feedback": [
+              "てはいけません berarti dilarang menelepon. Untuk harus menelepon, pakai 電話[でんわ]しなくてはいけません.",
+              "てはいけません means prohibited from calling. For must call, use 電話[でんわ]しなくてはいけません."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan pola なくてはいけません untuk menyatakan harus menghafal kata baru sebelum kuis.",
+        "Complete this sentence using なくてはいけません to say you must memorize new words before the quiz."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 覚[おぼ]える ke bentuk ない (覚[おぼ]えない) → 覚[おぼ]えなくてはいけません.",
+        "Change 覚[おぼ]える to ない-form (覚[おぼ]えない) → 覚[おぼ]えなくてはいけません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]の小[しょう]テストまでに単語[たんご]を三十[さんじゅっ]個[こ]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harus menghafal (覚[おぼ]える · なくてはいけない) · sopan",
+            "must memorize (覚[おぼ]える · なくてはいけない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "覚[おぼ]えなくてはいけません"
+          ],
+          [
+            "おぼえなくてはいけません"
+          ]
+        ],
+        "sample": "明日[あした]の小[しょう]テストまでに単語[たんご]を三十[さんじゅっ]個[こ]覚[おぼ]えなくてはいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "覚[おぼ]えるなくてはいけません",
+              "おぼえるなくてはいけません"
+            ],
+            "feedback": [
+              "Buang る pada golongan 2 sebelum なくてはいけません: 覚[おぼ]えなくてはいけません.",
+              "Drop る on Group 2 verbs before なくてはいけません: 覚[おぼ]えなくてはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "覚[おぼ]えなくてもいいです",
+              "おぼえなくてもいいです"
+            ],
+            "feedback": [
+              "なくてもいいです berarti tidak perlu; untuk keharusan, pakai 覚[おぼ]えなくてはいけません.",
+              "なくてもいいです means no need; for obligation, use 覚[おぼ]えなくてはいけません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu pulang sekarang. Jawab bahwa kamu masih harus mencuci piring sebelum keluar.",
+        "Your friend asks why you are still busy. Reply that you have to wash the dishes first."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 洗[あら]う ke 洗[あら]わなくてはいけません.",
+        "Change 洗[あら]う to 洗[あら]わなくてはいけません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "もう出[で]かけられますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ちょっと待[ま]ってください。お皿[さら]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harus mencuci (洗[あら]う · なくてはいけない) · sopan",
+            "have to wash (洗[あら]う · なくてはいけない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "洗[あら]わなくてはいけません"
+          ],
+          [
+            "あらわなくてはいけません"
+          ],
+          [
+            "洗[あら]わなくてはいけないんです"
+          ],
+          [
+            "あらわなくてはいけないんです"
+          ]
+        ],
+        "sample": "ちょっと待[ま]ってください。お皿[さら]を洗[あら]わなくてはいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "洗[あら]うなくてはいけません",
+              "あらうなくてはいけません"
+            ],
+            "feedback": [
+              "Verba berakhiran う berubah menjadi わ sebelum なくてはいけません: 洗[あら]わなくてはいけません.",
+              "Verbs ending in う change to わ before なくてはいけません: 洗[あら]わなくてはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "洗[あら]ってはいけません",
+              "あらってはいけません"
+            ],
+            "feedback": [
+              "てはいけません berarti larangan; untuk harus mencuci, pakai 洗[あら]わなくてはいけません.",
+              "てはいけません means prohibition; for must wash, use 洗[あら]わなくてはいけません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

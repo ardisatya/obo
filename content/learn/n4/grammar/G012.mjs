@@ -308,83 +308,242 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Ruangan sudah dipesan kelompok lain; hasil pengaturan adalah tidak menggunakannya.",
-        "Another group booked the room; the arrangement is not to use it."
-      ],
-      "stem": "その部屋[へや]を＿＿。",
-      "choices": [
-        [
-          "使[つか]うことになりました",
-          [
-            "Bentuk positif 使[つか]う justru menyatakan hasil pengaturan untuk memakai ruangan tersebut.",
-            "The affirmative 使[つか]う arranges to use the room, contradicting the fact that it is booked."
-          ]
-        ],
-        [
-          "使[つか]わないことになりました",
-          [
-            "Tepat. Bentuk ない biasa + ことになりました melaporkan hasil pengaturan untuk tidak memakai ruangan itu.",
-            "Correct. Plain ない form + ことになりました reports the resulting arrangement not to use the room."
-          ]
-        ],
-        [
-          "使[つか]いませんでした",
-          [
-            "Bentuk lampau 使[つか]いませんでした hanya melaporkan bahwa pada masa lalu ruangan tidak dipakai.",
-            "The past negative 使[つか]いませんでした merely reports a past event of not using the room."
-          ]
-        ],
-        [
-          "使[つか]わないことにしました",
-          [
-            "ことにしました menyoroti keputusan aktif penutur sendiri, bukan hasil keterpaksaan karena ruangan dipesan.",
-            "ことにしました highlights an active personal choice rather than an outcome forced by another booking."
-          ]
-        ]
-      ],
-      "correctOptionId": "b"
-    },
-    {
-      "number": 4,
-      "skill": "nuance",
-      "prompt": [
-        "Pilih kalimat yang menyoroti hasil pembagian tugas setelah rapat.",
-        "Choose the sentence emphasizing the assignment resulting from a meeting."
+        "Susun empat potongan berikut untuk menyampaikan bahwa bulan depan kamu diputuskan pindah tugas ke Osaka.",
+        "Arrange the four pieces to say it has been decided that you will transfer to Osaka next month."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "会社[かいしゃ]の決[き]まりで、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "土曜日[どようび]は道具[どうぐ]を持[も]って行[い]くことにしました。",
+          "大阪[おおさか]へ",
           [
-            "ことにしました menyoroti tindakan memilih secara pribadi, bukan hasil pembagian tugas rapat.",
-            "ことにしました emphasizes the personal act of deciding rather than the meeting’s assignment result."
+            "大阪[おおさか]へ menyebut tujuan di slot kedua.",
+            "大阪[おおさか]へ states the destination in slot 2."
           ]
         ],
         [
-          "土曜日[どようび]は道具[どうぐ]を持[も]って行[い]きました。",
+          "来月[らいげつ]",
           [
-            "Bentuk lampau 持[も]って行[い]きました melaporkan bahwa perlengkapan sudah selesai dibawa pada masa lalu.",
-            "The past form 持[も]って行[い]きました reports that bringing the supplies was already completed."
+            "来月[らいげつ] menyebut waktu di slot pertama.",
+            "来月[らいげつ] states the time in slot 1."
           ]
         ],
         [
-          "土曜日[どようび]は道具[どうぐ]を持[も]って行[い]かないことになりました。",
+          "ことになりました",
           [
-            "Bentuk negatif 持[も]って行[い]かない berarti hasil rapat menetapkan untuk tidak membawa perlengkapan.",
-            "The negative 持[も]って行[い]かない means the meeting arranged not to bring the supplies."
+            "ことになりました menutup penetapan dari pihak luar di slot terakhir.",
+            "ことになりました closes the external decision in the final slot."
           ]
         ],
         [
-          "土曜日[どようび]は道具[どうぐ]を持[も]って行[い]くことになりました。",
+          "転勤[てんきん]する",
           [
-            "Tepat. 持[も]って行[い]くことになりました menyoroti hasil pembagian tugas yang ditetapkan rapat.",
-            "Correct. 持[も]って行[い]くことになりました emphasizes the resulting task assignment established by the meeting."
+            "Tepat. Urutannya 会社[かいしゃ]の決[き]まりで、来月[らいげつ]大阪[おおさか]へ転勤[てんきん]することになりました。",
+            "Correct. The order is 会社[かいしゃ]の決[き]まりで、来月[らいげつ]大阪[おおさか]へ転勤[てんきん]することになりました。"
           ]
         ]
       ],
       "correctOptionId": "d"
+    },
+    {
+      "number": 4,
+      "kind": "production",
+      "skill": "correction",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa acara diputuskan ditunda karena hujan.",
+        "Complete this sentence to say it was decided to postpone the event due to rain."
+      ],
+      "stem": "",
+      "explanation": [
+        "Keputusan organisasi atau keadaan luar memakai bentuk kamus + ことになりました: 延期[えんき]することになりました.",
+        "External or organizational decisions take dictionary form + ことになりました: 延期[えんき]することになりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "大雨[おおあめ]のため、運動会[うんどうかい]を来週[らいしゅう]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "diputuskan menunda (延期[えんき]する · ことになる · lampau) · sopan",
+            "was decided to postpone (延期[えんき]する · ことになる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "延期[えんき]することになりました"
+          ],
+          [
+            "えんきすることになりました"
+          ]
+        ],
+        "sample": "大雨[おおあめ]のため、運動会[うんどうかい]を来週[らいしゅう]に延期[えんき]することになりました。",
+        "traps": [
+          {
+            "patterns": [
+              "延期[えんき]しますことになりました",
+              "えんきしますことになりました"
+            ],
+            "feedback": [
+              "Sebelum ことになる, gunakan bentuk biasa kamus: 延期[えんき]することになりました.",
+              "Before ことになる, use plain dictionary form: 延期[えんき]することになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "延期[えんき]することにしました",
+              "えんきすることにしました"
+            ],
+            "feedback": [
+              "Untuk melaporkan penetapan bersama/resmi secara objektif, gunakan ことになりました.",
+              "To report a group/official decision objectively, use ことになりました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kelas besok diputuskan libur.",
+        "Complete this sentence to say it was decided not to hold class tomorrow."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk ない しない + ことになりました: しないことになりました.",
+        "Use ない-form しない + ことになりました: しないことになりました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "台風[たいふう]が来[く]るので、明日[あした]は授業[じゅぎょう]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "diputuskan tidak mengadakan (する · negatif + ことになる · lampau) · sopan",
+            "was decided not to hold (する · negative + ことになる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "しないことになりました"
+          ]
+        ],
+        "sample": "台風[たいふう]が来[く]るので、明日[あした]は授業[じゅぎょう]をしないことになりました。",
+        "traps": [
+          {
+            "patterns": [
+              "しませんことになりました"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa negatif しない sebelum ことになりました.",
+              "Use plain negative しない before ことになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "することになりました"
+            ],
+            "feedback": [
+              "Karena topan datang, kelas ditiadakan: しないことになりました.",
+              "Because a typhoon is coming, class is canceled: しないことになりました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu jadi ikut lomba pidato. Jawab bahwa ternyata diputuskan kamu yang mewakili kelas.",
+        "Your friend asks if you ended up joining the speech contest. Reply that it was decided you will participate."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 出[で]る (atau 参加[さんか]する) + ことになりました: 出[で]ることになりました.",
+        "Use 出[で]る (or 参加[さんか]する) + ことになりました: 出[で]ることになりました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "スピーチコンテスト、出[で]るんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、クラスのみんなに選[えら]ばれて、私[わたし]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "diputuskan ikut (出[で]る · ことになる · lampau) · sopan",
+            "was decided to participate (出[で]る · ことになる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "出[で]ることになりました"
+          ],
+          [
+            "でることになりました"
+          ],
+          [
+            "参加[さんか]することになりました"
+          ],
+          [
+            "さんかすることになりました"
+          ]
+        ],
+        "sample": "はい、クラスのみんなに選[えら]ばれて、私[わたし]が出[で]ることになりました。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]ますことになりました",
+              "でますことになりました"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa kamus 出[で]る sebelum ことになりました.",
+              "Use plain dictionary-form 出[で]る before ことになりました."
+            ]
+          },
+          {
+            "patterns": [
+              "出[で]ることにしました",
+              "でることにしました"
+            ],
+            "feedback": [
+              "Karena terpilih oleh teman sekelas (bukan semata keputusan pribadi), pakai 出[で]ることになりました.",
+              "Because classmates chose you (not purely your own decision), use 出[で]ることになりました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

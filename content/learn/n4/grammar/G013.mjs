@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Aturan pribadi: jangan kirim pesan ke grup setelah pukul sepuluh.",
-        "Personal rule: do not send group messages after ten."
+        "Susun empat potongan berikut untuk menyatakan aturan pribadi: setiap malam mencatat pengeluaran.",
+        "Arrange the four pieces to state a personal rule of writing down expenses every night."
       ],
-      "stem": "夜[よる]十時[じゅうじ]を過[す]ぎたら、＿＿ことにしています。",
+      "stem": "",
+      "starOrder": {
+        "before": "節約[せつやく]のために、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "送[おく]る",
+          "毎日[まいにち]",
           [
-            "Bentuk kamus ini berarti aturan mengirim pesan, bukan menghindari.",
-            "This dictionary form states a rule to send messages, not avoid them."
+            "毎日[まいにち] menyebut frekuensi di slot pertama.",
+            "毎日[まいにち] states the frequency in slot 1."
           ]
         ],
         [
-          "送[おく]りません",
+          "ことにしています",
           [
-            "Bentuk sopan ません tidak boleh langsung mendahului こと.",
-            "The polite negative ません cannot directly precede こと."
+            "ことにしています menutup aturan pribadi yang dijaga di slot terakhir.",
+            "ことにしています closes the ongoing personal rule in the final slot."
           ]
         ],
         [
-          "送[おく]って",
+          "メモする",
           [
-            "Bentuk て tidak cocok sebelum ことにしています dalam pola aturan.",
-            "The て-form does not fit before ことにしています in this rule pattern."
+            "Tepat. Urutannya 節約[せつやく]のために、毎日[まいにち]使[つか]ったお金[かね]をメモすることにしています。",
+            "Correct. The order is 節約[せつやく]のために、毎日[まいにち]使[つか]ったお金[かね]をメモすることにしています。"
           ]
         ],
         [
-          "送[おく]らない",
+          "使[つか]ったお金[かね]を",
           [
-            "Tepat. Bentuk ない biasa 送[おく]らない menandai tindakan yang dihindari.",
-            "Correct. The plain negative 送[おく]らない marks the avoided action."
+            "使[つか]ったお金[かね]を adalah objek langsung di slot kedua.",
+            "使[つか]ったお金[かね]を is the direct object in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "d"
+      "correctOptionId": "c"
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Hari ini kamu baru memutuskan memeriksa barang sebelum setiap kegiatan.",
-        "Today you have just decided to check belongings before every event."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu membiasakan diri membaca sepuluh halaman sebelum tidur.",
+        "Complete this sentence to say you make it a rule to read ten pages before bed."
       ],
       "stem": "",
-      "choices": [
-        [
-          "毎回[まいかい]確認[かくにん]することにしています。",
-          [
-            "ことにしています menyoroti aturan yang sudah berjalan, bukan keputusan baru.",
-            "ことにしています highlights an ongoing rule, not a brand-new decision."
-          ]
-        ],
-        [
-          "今日[きょう]、毎回[まいかい]確認[かくにん]することにしました。",
-          [
-            "Tepat. しました menyampaikan keputusan yang baru dibuat hari ini.",
-            "Correct. しました reports the decision that was just made today."
-          ]
-        ],
-        [
-          "毎回[まいかい]確認[かくにん]することになりました。",
-          [
-            "ことになりました menyoroti hasil pengaturan, bukan pilihan pribadi.",
-            "ことになりました highlights an external arrangement, not a personal choice."
-          ]
-        ],
-        [
-          "昨日[きのう]確認[かくにん]しました。",
-          [
-            "Kalimat ini hanya menyebut tindakan sekali di masa lalu.",
-            "This only describes a single action completed yesterday."
-          ]
-        ]
+      "explanation": [
+        "Aturan pribadi rutin memakai bentuk kamus + ことにしています: 読[よ]むことにしています.",
+        "A personal routine rule uses dictionary form + ことにしています: 読[よ]むことにしています."
       ],
-      "correctOptionId": "b"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "寝[ね]る前[まえ]に、毎日[まいにち]本[ほん]を十[じゅっ]ページ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "membiasakan membaca (読[よ]む · ことにしている) · sopan",
+            "make it a rule to read (読[よ]む · ことにしている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "読[よ]むことにしています"
+          ],
+          [
+            "よむことにしています"
+          ]
+        ],
+        "sample": "寝[ね]る前[まえ]に、毎日[まいにち]本[ほん]を十[じゅっ]ページ読[よ]むことにしています。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]みますことにしています",
+              "よみますことにしています"
+            ],
+            "feedback": [
+              "Sebelum ことにしています, pakai bentuk biasa kamus: 読[よ]むことにしています.",
+              "Before ことにしています, use plain dictionary form: 読[よ]むことにしています."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]むことになっています",
+              "よむことになっています"
+            ],
+            "feedback": [
+              "ことになっている untuk aturan eksternal; aturan yang kamu tetapkan sendiri memakai 読[よ]むことにしています.",
+              "ことになっている is for external rules; a rule you set for yourself uses 読[よ]むことにしています."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan aturan pribadi untuk tidak melihat ponsel setelah pukul sebelas.",
+        "Complete this sentence stating a personal rule not to look at your phone after eleven."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk ない 見[み]ない + ことにしています: 見[み]ないことにしています.",
+        "Use ない-form 見[み]ない + ことにしています: 見[み]ないことにしています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夜[よる]十一時[じゅういちじ]を過[す]ぎたら、スマホを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "membiasakan tidak melihat (見[み]る · negatif + ことにしている) · sopan",
+            "make it a rule not to look (見[み]る · negative + ことにしている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "見[み]ないことにしています"
+          ],
+          [
+            "みないことにしています"
+          ]
+        ],
+        "sample": "夜[よる]十一時[じゅういちじ]を過[す]ぎたら、スマホを見[み]ないことにしています。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]ませんことにしています",
+              "みませんことにしています"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa negatif ない sebelum ことにしています: 見[み]ないことにしています.",
+              "Use plain negative ない-form before ことにしています: 見[み]ないことにしています."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]ないことにしました",
+              "みないことにしました"
+            ],
+            "feedback": [
+              "Untuk aturan rutin yang terus dijalankan setiap malam, pakai ことにしています.",
+              "For an ongoing nightly rule, use ことにしています."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa kamu selalu membawa botol minum sendiri. Jawab bahwa kamu punya aturan pribadi tidak membeli minuman di luar.",
+        "Your friend asks why you always bring your own bottle. Reply that you make it a rule not to buy drinks outside."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 買[か]わない + ことにしています: 買[か]わないことにしています.",
+        "Use 買[か]わない + ことにしています: 買[か]わないことにしています."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いつもマイボトルを持[も]っていますね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、外[そと]で飲[の]み物[もの]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "membiasakan tidak membeli (買[か]う · negatif + ことにしている) · sopan",
+            "make it a rule not to buy (買[か]う · negative + ことにしている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "買[か]わないことにしています"
+          ],
+          [
+            "かわないことにしています"
+          ]
+        ],
+        "sample": "はい、外[そと]で飲[の]み物[もの]を買[か]わないことにしています。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]いませんことにしています",
+              "かいませんことにしています"
+            ],
+            "feedback": [
+              "Sebelum ことにしています, gunakan bentuk biasa negatif ない: 買[か]わないことにしています.",
+              "Before ことにしています, use plain negative ない-form: 買[か]わないことにしています."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]わないことになっています",
+              "かわないことになっています"
+            ],
+            "feedback": [
+              "Ini aturan pribadi sendiri (bukan larangan kantor), jadi gunakan 買[か]わないことにしています.",
+              "This is a personal rule (not a company rule), so use 買[か]わないことにしています."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang guru, kamu melihat gurumu membawa tumpukan buku yang sangat berat. Pilih ucapan tawaran bantuan yang paling sopan dan alami.",
-        "In the teachers’ room, you see your teacher carrying a very heavy stack of books. Choose the most polite and natural way to offer help."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu mengajari adik laki-lakimu matematika.",
+        "Arrange the four pieces to say you taught your younger brother math."
       ],
-      "stem": "先生[せんせい]、重[おも]そうですね。私[わたし]が＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "b",
+        "a"
+      ],
       "choices": [
         [
-          "持[も]ちましょうか",
+          "教[おし]えてあげました",
           [
-            "Tepat. Kepada guru atau atasan, gunakan tawaran netral yang sopan seperti 持[も]ちましょうか, bukan 〜てあげます.",
-            "Correct. When offering help to a teacher or superior, use a polite neutral offer like 持[も]ちましょうか instead of 〜てあげます."
+            "教[おし]えてあげました menutup bantuan yang kamu berikan di slot terakhir.",
+            "教[おし]えてあげました closes the favor you gave in the final slot."
           ]
         ],
         [
-          "持[も]ってあげますか",
+          "数学[すうがく]を",
           [
-            "〜てあげますか langsung kepada guru terdengar merendahkan karena menonjolkan seolah kamu berjasa besar.",
-            "Saying 〜てあげますか directly to a teacher sounds patronizing because it highlights your own generosity."
+            "Tepat. Urutannya 昨日[きのう]、私[わたし]は弟[おとうと]に数学[すうがく]を教[おし]えてあげました。",
+            "Correct. The order is 昨日[きのう]、私[わたし]は弟[おとうと]に数学[すうがく]を教[おし]えてあげました。"
           ]
         ],
         [
-          "持[も]ってあげようか",
+          "私[わたし]は",
           [
-            "持[も]ってあげようか terlalu santai dan tetap memakai あげる yang tidak pantas diucapkan kepada guru.",
-            "持[も]ってあげようか is too casual and still uses あげる, which is inappropriate when addressing a teacher."
+            "私[わたし]は menyebut pemberi bantuan di slot pertama.",
+            "私[わたし]は names the giver of help in slot 1."
           ]
         ],
         [
-          "持[も]ってくれましたか",
+          "弟[おとうと]に",
           [
-            "持[も]ってくれましたか menanyakan apakah guru membawakan barang untukmu, kebalikan dari maksud menawarkan bantuan.",
-            "持[も]ってくれましたか asks whether the teacher carried something for you, the opposite of offering help."
+            "弟[おとうと]に menyebut penerima bantuan di slot kedua.",
+            "弟[おとうと]に names the receiver of help in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Rina membuatkan kue ulang tahun untuk saya”, tetapi salah memakai あげました. Pilih perbaikan yang tepat.",
-        "A learner wants to say “Rina baked a birthday cake for me,” but mistakenly used あげました. Choose the correct revision."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu membawakan tas adikmu yang berat.",
+        "Complete this sentence to say you carried your younger sister’s heavy bag for her."
       ],
-      "stem": "リナさんが私[わたし]に誕生日[たんじょうび]のケーキを作[つく]ってあげました。",
-      "choices": [
-        [
-          "リナさんは私[わたし]に誕生日[たんじょうび]のケーキを作[つく]るあげました。",
+      "stem": "",
+      "explanation": [
+        "Bantuan yang kamu berikan kepada orang lain memakai Vて + あげました: 持[も]ってあげました.",
+        "Help you give to someone else uses Vて + あげました: 持[も]ってあげました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "荷物[にもつ]が重[おも]そうだったので、妹[いもうと]のかばんを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Kalimat ini masih salah memakai あげる untuk penerima 私[わたし] dan keliru memakai bentuk kamus 作[つく]る.",
-            "This still wrongly uses あげる for beneficiary 私[わたし] and incorrectly attaches dictionary form 作[つく]る."
+            "membawakan (持[も]つ + てあげる · lampau) · sopan",
+            "carried for her (持[も]つ + てあげる · past) · polite"
           ]
         ],
-        [
-          "リナさんが私[わたし]に誕生日[たんじょうび]のケーキを作[つく]ってもらいました。",
+        "accepted": [
           [
-            "Jika memakai 作[つく]ってもらいました, penerima bantuan (私[わたし]) harus menjadi subjek, bukan リナさんが.",
-            "With 作[つく]ってもらいました, the recipient (私[わたし]) must be the subject, not リナさんが."
+            "持[も]ってあげました"
+          ],
+          [
+            "もってあげました"
           ]
         ],
-        [
-          "リナさんが私[わたし]に誕生日[たんじょうび]のケーキを作[つく]ってくれました。",
-          [
-            "Tepat. Karena Rina melakukan kebaikan untuk 私[わたし], ganti あげました menjadi くれました.",
-            "Correct. Because Rina did the favor for 私[わたし], replace あげました with くれました."
-          ]
-        ],
-        [
-          "私[わたし]はリナさんに誕生日[たんじょうび]のケーキを作[つく]ってあげました。",
-          [
-            "Kalimat ini gramatikal tetapi maknanya terbalik: kamulah yang membuat kue untuk Rina, bukan Rina untuk kamu.",
-            "This is grammatical but reverses the meaning: it says you baked the cake for Rina instead of Rina baking it for you."
-          ]
+        "sample": "荷物[にもつ]が重[おも]そうだったので、妹[いもうと]のかばんを持[も]ってあげました。",
+        "traps": [
+          {
+            "patterns": [
+              "持[も]ってくれました",
+              "もってくれました"
+            ],
+            "feedback": [
+              "てくれる dipakai bila orang lain membantu kita. Di sini kamu yang membantu adikmu, jadi pakai 持[も]ってあげました.",
+              "てくれる is when someone helps you. Here you helped your sister, so use 持[も]ってあげました."
+            ]
+          },
+          {
+            "patterns": [
+              "持[も]ちあげました",
+              "もちあげました"
+            ],
+            "feedback": [
+              "Sambungkan bentuk て (持[も]って) dengan あげました: 持[も]ってあげました.",
+              "Connect て-form (持[も]って) with あげました: 持[も]ってあげました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu membuatkan teh hangat untuk teman yang datang berkunjung.",
+        "Complete this sentence to say you made hot tea for a visiting friend."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 入[い]れて + あげました.",
+        "Use て-form 入[い]れて + あげました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "友達[ともだち]が遊[あそ]びに来[き]たので、お茶[ちゃ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menuangkan/membuatkan (入[い]れる + てあげる · lampau) · sopan",
+            "made/poured for them (入[い]れる + てあげる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "入[い]れてあげました"
+          ],
+          [
+            "いれてあげました"
+          ]
+        ],
+        "sample": "友達[ともだち]が遊[あそ]びに来[き]たので、お茶[ちゃ]を入[い]れてあげました。",
+        "traps": [
+          {
+            "patterns": [
+              "入[い]れてもらいました",
+              "いれてもらいました"
+            ],
+            "feedback": [
+              "てもらう berarti kamu menerima bantuan; karena kamu yang membuatkan untuk teman, pakai 入[い]れてあげました.",
+              "てもらう means receiving a favor; since you made tea for your friend, use 入[い]れてあげました."
+            ]
+          },
+          {
+            "patterns": [
+              "入[い]れるあげました",
+              "いれるあげました"
+            ],
+            "feedback": [
+              "Gunakan bentuk て 入[い]れて sebelum あげました.",
+              "Use て-form 入[い]れて before あげました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana kamu membantu adikmu saat komputernya bermasalah. Jawab bahwa kamu memeriksakannya untuk dia.",
+        "Your friend asks how you helped your younger brother with his computer. Reply that you checked it for him."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 調[しら]べて + あげました: 調[しら]べてあげました.",
+        "Use て-form 調[しら]べて + あげました: 調[しら]べてあげました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "弟[おとうと]さんのパソコン、直[なお]りましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、私[わたし]が設定[せってい]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memeriksakan untuk dia (調[しら]べる + てあげる · lampau) · sopan",
+            "checked it for him (調[しら]べる + てあげる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "調[しら]べてあげました"
+          ],
+          [
+            "しらべてあげました"
+          ],
+          [
+            "見[み]てあげました"
+          ],
+          [
+            "みてあげました"
+          ]
+        ],
+        "sample": "はい、私[わたし]が設定[せってい]を調[しら]べてあげました。",
+        "traps": [
+          {
+            "patterns": [
+              "調[しら]べてくれました",
+              "しらべてくれました"
+            ],
+            "feedback": [
+              "Karena subjeknya 私[わたし]が yang membantu adik, pakai 調[しら]べてあげました.",
+              "Because the subject 私[わたし]が helped your brother, use 調[しら]べてあげました."
+            ]
+          },
+          {
+            "patterns": [
+              "調[しら]べるあげました",
+              "しらべるあげました"
+            ],
+            "feedback": [
+              "Ubah ke bentuk て dulu sebelum あげました: 調[しら]べてあげました.",
+              "Change to て-form first before あげました: 調[しら]べてあげました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

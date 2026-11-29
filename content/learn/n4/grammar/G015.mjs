@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Tablet dipakai kelompok lain. Pilih bentuk yang menunjukkan tidak bisa menggunakannya sekarang.",
-        "Another group is using the tablet. Choose the form showing that it cannot be used now."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu bisa membayar dengan kartu di toko ini.",
+        "Arrange the four pieces to say you can pay by card at this shop."
       ],
-      "stem": "そのタブレットを＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "この店[みせ]では、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "使[つか]うことができません",
+          "払[はら]う",
           [
-            "Tepat. Kesempatan memakai tablet sedang tidak tersedia saat ini.",
-            "Correct. The opportunity to use the tablet is currently unavailable."
+            "払[はら]う (bentuk kamus) mendahului ことが di slot kedua.",
+            "払[はら]う (dictionary form) precedes ことが in slot 2."
           ]
         ],
         [
-          "使[つか]うことができます",
+          "カードで",
           [
-            "Bentuk positif ini justru menyatakan tablet bisa digunakan.",
-            "This affirmative form says using the tablet is possible now."
+            "カードで menyebut cara pembayaran di slot pertama.",
+            "カードで gives the payment method in slot 1."
           ]
         ],
         [
-          "使[つか]わないつもりです",
+          "できます",
           [
-            "Pola ini menyatakan niat pribadi untuk tidak memakai tablet.",
-            "This expresses a personal intention not to use the tablet."
+            "できます menutup pola kemampuan di slot terakhir.",
+            "できます closes the ability pattern in the final slot."
           ]
         ],
         [
-          "使[つか]ってはいけません",
+          "ことが",
           [
-            "てはいけません adalah larangan aturan, bukan sekadar alat yang sibuk.",
-            "てはいけません states a prohibition, not merely an occupied device."
+            "Tepat. Urutannya この店[みせ]では、カードで払[はら]うことができます。",
+            "Correct. The order is この店[みせ]では、カードで払[はら]うことができます。"
           ]
         ]
       ],
-      "correctOptionId": "a"
+      "correctOptionId": "d"
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Pilih bentuk potensial sopan yang setara dengan 読[よ]むことができます.",
-        "Choose the polite potential equivalent of 読[よ]むことができます."
+        "Lengkapi kalimat berikut dengan pola Vることができます untuk menyatakan bisa memesan lewat internet.",
+        "Complete this sentence using Vることができます to say you can reserve online."
       ],
       "stem": "",
-      "choices": [
-        [
-          "日本語[にほんご]の資料[しりょう]を読[よ]みます。",
-          [
-            "読[よ]みます hanya menyatakan tindakan membaca, bukan kemampuan.",
-            "読[よ]みます states the action of reading, not the ability to read."
-          ]
-        ],
-        [
-          "日本語[にほんご]の資料[しりょう]を読[よ]むことができます。",
-          [
-            "Kalimat ini masih memakai pola ことができます, bukan bentuk potensial.",
-            "This still uses ことができます rather than the concise potential form."
-          ]
-        ],
-        [
-          "日本語[にほんご]の資料[しりょう]を読[よ]めます。",
-          [
-            "Tepat. 読[よ]めます adalah bentuk potensial sopan dari 読[よ]む.",
-            "Correct. 読[よ]めます is the polite potential form of 読[よ]む."
-          ]
-        ],
-        [
-          "日本語[にほんご]の資料[しりょう]を読[よ]めません。",
-          [
-            "読[よ]めません adalah bentuk potensial negatif yang berarti tidak bisa.",
-            "読[よ]めません is the negative potential form meaning cannot read."
-          ]
-        ]
+      "explanation": [
+        "Bentuk kamus 予約[よやく]する diikuti ことができます: 予約[よやく]することができます.",
+        "Dictionary-form 予約[よやく]する followed by ことができます: 予約[よやく]することができます."
       ],
-      "correctOptionId": "c"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "インターネットで切符[きっぷ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bisa memesan (予約[よやく]する · ことができる) · sopan",
+            "can reserve (予約[よやく]する · ことができる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "予約[よやく]することができます"
+          ],
+          [
+            "よやくすることができます"
+          ]
+        ],
+        "sample": "インターネットで切符[きっぷ]を予約[よやく]することができます。",
+        "traps": [
+          {
+            "patterns": [
+              "予約[よやく]しますことができます",
+              "よやくしますことができます"
+            ],
+            "feedback": [
+              "Sebelum ことができます, gunakan bentuk kamus: 予約[よやく]することができます.",
+              "Before ことができます, use dictionary form: 予約[よやく]することができます."
+            ]
+          },
+          {
+            "patterns": [
+              "予約[よやく]できることができます",
+              "よやくできることができます"
+            ],
+            "feedback": [
+              "Jangan gandakan bentuk potensial dengan ことができます: cukup 予約[よやく]することができます.",
+              "Do not double the potential with ことができます: use 予約[よやく]することができます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu tidak bisa menggunakan ponsel di dalam pesawat.",
+        "Complete this sentence to say you cannot use a mobile phone on the plane."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk kamus 使[つか]う + ことができません: 使[つか]うことができません.",
+        "Use dictionary-form 使[つか]う + ことができません: 使[つか]うことができません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "飛行機[ひこうき]の中[なか]では携帯電話[けいたいでんわ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak bisa memakai (使[つか]う · ことができる · negatif) · sopan",
+            "cannot use (使[つか]う · ことができる · negative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "使[つか]うことができません"
+          ],
+          [
+            "つかうことができません"
+          ]
+        ],
+        "sample": "飛行機[ひこうき]の中[なか]では携帯電話[けいたいでんわ]を使[つか]うことができません。",
+        "traps": [
+          {
+            "patterns": [
+              "使[つか]わないことができます",
+              "つかわないことができます"
+            ],
+            "feedback": [
+              "Negatif kemampuan menegasikan できます menjadi できません: 使[つか]うことができません.",
+              "Negate できます to できません: 使[つか]うことができません."
+            ]
+          },
+          {
+            "patterns": [
+              "使[つか]えることができません",
+              "つかえることができません"
+            ],
+            "feedback": [
+              "Sebelum ことができません, pakai bentuk kamus biasa 使[つか]う: 使[つか]うことができません.",
+              "Before ことができません, use plain dictionary form 使[つか]う: 使[つか]うことができません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Pengunjung bertanya apakah di taman ini bisa menyewa sepeda. Jawab bahwa bisa menyewa sepeda.",
+        "A visitor asks if they can rent a bicycle at the park. Reply that they can rent one."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 借[か]りる + ことができます: 自転車[じてんしゃ]を借[か]りることができます.",
+        "Use 借[か]りる + ことができます: 自転車[じてんしゃ]を借[か]りることができます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この公園[こうえん]で自転車[じてんしゃ]を借[か]りられますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、受付[うけつけ]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bisa meminjam (借[か]りる · ことができる) · sopan",
+            "can rent/borrow (借[か]りる · ことができる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "借[か]りることができます"
+          ],
+          [
+            "かりることができます"
+          ]
+        ],
+        "sample": "はい、受付[うけつけ]で借[か]りることができます。",
+        "traps": [
+          {
+            "patterns": [
+              "借[か]りられますことができます",
+              "かりられますことができます"
+            ],
+            "feedback": [
+              "Gunakan bentuk kamus 借[か]りる sebelum ことができます: 借[か]りることができます.",
+              "Use dictionary-form 借[か]りる before ことができます: 借[か]りることができます."
+            ]
+          },
+          {
+            "patterns": [
+              "借[か]りてことができます",
+              "かりてことができます"
+            ],
+            "feedback": [
+              "Bukan bentuk て; pakai bentuk kamus 借[か]りる + ことができます.",
+              "Not て-form; use dictionary-form 借[か]りる + ことができます."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

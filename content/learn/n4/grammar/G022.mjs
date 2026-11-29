@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Adik perempuanmu jatuh dari sepeda di taman, lalu seorang warga lokal menolongnya berdiri dan mengobati lukanya. Pilih kelanjutan kalimat yang paling tepat dari sudut pandang pihak keluargamu.",
-        "Your younger sister fell off her bike at the park, and a local resident helped her up and tended her scrape. Choose the best ending from your family’s perspective."
+        "Susun empat potongan berikut untuk menyatakan bahwa teman meminjamkan payungnya kepadamu.",
+        "Arrange the four pieces to say your friend lent you their umbrella."
       ],
-      "stem": "公園[こうえん]で妹[いもうと]が転[ころ]んだとき、近所[きんじょ]の方[かた]が助[たす]けて＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "急[きゅう]に雨[あめ]が降[ふ]って、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "b",
+        "a"
+      ],
       "choices": [
         [
-          "あげました",
+          "貸[か]してくれました",
           [
-            "あげました tidak dipakai ketika orang luar menolong adik pembicara (妹[いもうと]), yang termasuk pihak pembicara.",
-            "あげました is not used when an outsider helps the speaker’s younger sister (妹[いもうと]), who is on the speaker’s side."
+            "貸[か]してくれました menutup bantuan dari orang lain kepada kita di slot terakhir.",
+            "貸[か]してくれました closes a favor done for you in the final slot."
           ]
         ],
         [
-          "もらいました",
+          "傘[かさ]を",
           [
-            "もらいました mengharuskan penerima bantuan (妹[いもうと]) menjadi subjek, bukan pemberi bantuan 近所[きんじょ]の方[かた]が.",
-            "もらいました requires the recipient (妹[いもうと]) as subject, not the helper 近所[きんじょ]の方[かた]が."
+            "Tepat. Urutannya 急[きゅう]に雨[あめ]が降[ふ]って、友達[ともだち]が私[わたし]に傘[かさ]を貸[か]してくれました。",
+            "Correct. The order is 急[きゅう]に雨[あめ]が降[ふ]って、友達[ともだち]が私[わたし]に傘[かさ]を貸[か]してくれました。"
           ]
         ],
         [
-          "もらえますか",
+          "友達[ともだち]が",
           [
-            "もらえますか adalah permintaan untuk sekarang, tidak cocok untuk menceritakan kejadian lampau 転[ころ]んだとき.",
-            "もらえますか is a request for now, not suitable for reporting a past event (転[ころ]んだとき)."
+            "友達[ともだち]が adalah pelaku bantuan sebagai subjek di slot pertama.",
+            "友達[ともだち]が is the helper subject in slot 1."
           ]
         ],
         [
-          "くれました",
+          "私[わたし]に",
           [
-            "Tepat. Karena 妹[いもうと] berada di pihak pembicara dan 近所[きんじょ]の方[かた]が menjadi subjek, dipakai 助[たす]けてくれました.",
-            "Correct. Because 妹[いもうと] is on the speaker’s side and 近所[きんじょ]の方[かた]が is the subject, 助[たす]けてくれました fits."
+            "私[わたし]に menyebut penerima bantuan di slot kedua.",
+            "私[わたし]に names the receiver in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Rekan kerja saya membawakan oleh-oleh dari Hokkaido untuk saya”, tetapi salah menempatkan subjek dan partikel pada 〜てくれました. Pilih perbaikan yang benar.",
-        "A learner wants to say “My coworker brought back a souvenir from Hokkaido for me,” but misplaced the subject and particles with 〜てくれました. Choose the correct sentence."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kakak perempuanmu mengantarkanmu sampai stasiun dengan mobil.",
+        "Complete this sentence to say your older sister drove you to the station."
       ],
-      "stem": "私[わたし]は同僚[どうりょう]に北海道[ほっかいどう]のお土産[みやげ]を買[か]って来[き]てくれました。",
-      "choices": [
-        [
-          "私[わたし]は同僚[どうりょう]が北海道[ほっかいどう]のお土産[みやげ]を買[か]って来[き]てあげました。",
+      "stem": "",
+      "explanation": [
+        "Bantuan yang dilakukan orang lain untukmu (subjeknya pemberi bantuan) memakai Vて + くれました: 送[おく]ってくれました.",
+        "A favor done for you (with the helper as subject) uses Vて + くれました: 送[おく]ってくれました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "荷物[にもつ]が多[おお]かったので、姉[あね]が駅[えき]まで車[くるま]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Kalimat ini memiliki dua subjek yang berbenturan dan salah memakai あげました untuk bantuan yang datang kepadamu.",
-            "This has clashing subjects and wrongly uses あげました for a favor directed to you."
+            "mengantarkan untukku (送[おく]る + てくれる · lampau) · sopan",
+            "drove/sent me (送[おく]る + てくれる · past) · polite"
           ]
         ],
-        [
-          "同僚[どうりょう]が私[わたし]に北海道[ほっかいどう]のお土産[みやげ]を買[か]って来[き]てくれました。",
+        "accepted": [
           [
-            "Tepat. Pemberi bantuan (同僚[どうりょう]) menjadi subjek bertanda が, sedangkan penerima (私[わたし]) ditandai に.",
-            "Correct. The helper (同僚[どうりょう]) becomes the subject with が, while the recipient (私[わたし]) takes に."
+            "送[おく]ってくれました"
+          ],
+          [
+            "おくってくれました"
           ]
         ],
-        [
-          "同僚[どうりょう]に私[わたし]は北海道[ほっかいどう]のお土産[みやげ]を買[か]って来[き]てくれました。",
-          [
-            "Urutan kata berubah, tetapi 私[わたし]は masih menjadi subjek sehingga tetap bertentangan dengan くれました.",
-            "The word order shifted, yet 私[わたし]は is still the subject, which still clashes with くれました."
-          ]
-        ],
-        [
-          "同僚[どうりょう]が私[わたし]に北海道[ほっかいどう]のお土産[みやげ]を買[か]って来[き]てもらいました。",
-          [
-            "Dengan もらいました, subjeknya seharusnya penerima (私[わたし]は), bukan pemberi oleh-oleh (同僚[どうりょう]が).",
-            "With もらいました, the subject must be the recipient (私[わたし]は), not the giver of the souvenir (同僚[どうりょう]が)."
-          ]
+        "sample": "荷物[にもつ]が多[おお]かったので、姉[あね]が駅[えき]まで車[くるま]で送[おく]ってくれました。",
+        "traps": [
+          {
+            "patterns": [
+              "送[おく]ってあげました",
+              "おくってあげました"
+            ],
+            "feedback": [
+              "Jika pemberinya orang lain dan penerimanya dirimu, pakai てくれました (bukan てあげました): 送[おく]ってくれました.",
+              "When someone else helps you, use てくれました (never てあげました): 送[おく]ってくれました."
+            ]
+          },
+          {
+            "patterns": [
+              "送[おく]ってもらいました",
+              "おくってもらいました"
+            ],
+            "feedback": [
+              "Perhatikan subjeknya 姉[あね]が (dengan が); untuk subjek pemberi bantuan, pakai 送[おく]ってくれました.",
+              "Notice the subject is 姉[あね]が (with が); with the helper as subject, use 送[おく]ってくれました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa teman sekelas mengajarimu cara membaca kanji.",
+        "Complete this sentence to say a classmate taught you how to read the kanji."
+      ],
+      "stem": "",
+      "explanation": [
+        "Subjeknya クラスメートが (pemberi bantuan), jadi pakai 教[おし]えてくれました.",
+        "The subject is クラスメートが (the helper), so use 教[おし]えてくれました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "分[わ]からない漢字[かんじ]をクラスメートが親切[しんせつ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mengajari untukku (教[おし]える + てくれる · lampau) · sopan",
+            "taught me (教[おし]える + てくれる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "教[おし]えてくれました"
+          ],
+          [
+            "おしえてくれました"
+          ]
+        ],
+        "sample": "分[わ]からない漢字[かんじ]をクラスメートが親切[しんせつ]に教[おし]えてくれました。",
+        "traps": [
+          {
+            "patterns": [
+              "教[おし]えてあげました",
+              "おしえてあげました"
+            ],
+            "feedback": [
+              "Karena teman sekelas yang membantumu, gunakan 教[おし]えてくれました.",
+              "Because the classmate helped you, use 教[おし]えてくれました."
+            ]
+          },
+          {
+            "patterns": [
+              "教[おし]えてもらいました",
+              "おしえてもらいました"
+            ],
+            "feedback": [
+              "Subjek kalimatnya adalah クラスメートが, sehingga predikatnya harus 教[おし]えてくれました.",
+              "The sentence subject is クラスメートが, so the predicate must be 教[おし]えてくれました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana kamu bisa cepat sampai di stasiun. Jawab bahwa ayahmu mengantarkanmu dengan mobil.",
+        "Your friend asks how you got to the station so quickly. Reply that your father drove you."
+      ],
+      "stem": "",
+      "explanation": [
+        "Dengan subjek 父[ちち]が, gunakan 送[おく]ってくれました.",
+        "With subject 父[ちち]が, use 送[おく]ってくれました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ずいぶん早[はや]く駅[えき]に着[つ]きましたね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、父[ちち]が車[くるま]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mengantarkan untukku (送[おく]る + てくれる · lampau) · sopan",
+            "drove me (送[おく]る + てくれる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "送[おく]ってくれました"
+          ],
+          [
+            "おくってくれました"
+          ]
+        ],
+        "sample": "ええ、父[ちち]が車[くるま]で送[おく]ってくれました。",
+        "traps": [
+          {
+            "patterns": [
+              "送[おく]ってもらいました",
+              "おくってもらいました"
+            ],
+            "feedback": [
+              "Karena subjeknya 父[ちち]が (pemberi bantuan), gunakan 送[おく]ってくれました.",
+              "Since 父[ちち]が is the subject (helper), use 送[おく]ってくれました."
+            ]
+          },
+          {
+            "patterns": [
+              "送[おく]ってあげました",
+              "おくってあげました"
+            ],
+            "feedback": [
+              "Ayah yang membantumu, jadi gunakan 送[おく]ってくれました.",
+              "Your father helped you, so use 送[おく]ってくれました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

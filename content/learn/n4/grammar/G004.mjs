@@ -300,83 +300,253 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu sudah membaca sebelum bel berbunyi dan tetap membaca sesudahnya. Pilih ungkapan yang secara eksplisit menekankan bahwa kegiatan membaca berlanjut setelah bel.",
-        "You were already reading before the bell rang and carried on afterward. Choose the expression that explicitly emphasizes that you kept reading after the bell."
+        "Susun empat potongan berikut untuk menyatakan bahwa hujan terus turun selama tiga hari.",
+        "Arrange the four pieces to say the rain kept falling for three days."
       ],
-      "stem": "ベルが鳴[な]ったあとも、本[ほん]を＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "先週[せんしゅう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "読[よ]み終[お]わりました",
+          "三日間[みっかかん]",
           [
-            "読[よ]み終[お]わりました melaporkan bahwa bacaan selesai. Petunjuk あとも dalam soal meminta penekanan pada kegiatan yang masih berlanjut setelah bel.",
-            "読[よ]み終[お]わりました reports that you finished reading. The clue あとも calls for emphasis on carrying on after the bell."
+            "三日間[みっかかん] menyebut durasi tiga hari di slot pertama.",
+            "三日間[みっかかん] states the three-day duration in slot 1."
           ]
         ],
         [
-          "読[よ]み始[はじ]めました",
+          "続[つづ]けました",
           [
-            "読[よ]み始[はじ]めました menempatkan awal membaca setelah bel. Di soal, kamu sudah membaca sebelum bel berbunyi.",
-            "読[よ]み始[はじ]めました would place the start of your reading after the bell. The prompt says you were reading before it rang."
+            "続[つづ]けました menutup verba majemuk berkelanjutan di slot terakhir.",
+            "続[つづ]けました closes the continuous compound verb in the final slot."
           ]
         ],
         [
-          "読[よ]み続[つづ]けました",
+          "降[ふ]り",
           [
-            "続[つづ]けました secara eksplisit menyatakan bahwa kamu terus membaca. あとも menunjukkan bahwa kegiatan yang sudah dimulai itu berlanjut setelah bel.",
-            "続[つづ]けました explicitly says you kept reading. あとも shows that the activity you had already started continued after the bell."
+            "Tepat. Urutannya 先週[せんしゅう]は三日間[みっかかん]雨[あめ]が降[ふ]り続[つづ]けました。",
+            "Correct. The order is 先週[せんしゅう]は三日間[みっかかん]雨[あめ]が降[ふ]り続[つづ]けました。"
           ]
         ],
         [
-          "読[よ]むのをやめました",
+          "雨[あめ]が",
           [
-            "やめました berarti berhenti membaca. Soal meminta ungkapan untuk kegiatan yang tetap kamu lakukan setelah bel.",
-            "やめました means you stopped reading. The prompt asks for an expression that says you carried on after the bell."
+            "雨[あめ]が adalah subjek hujan di slot kedua.",
+            "雨[あめ]が is the subject in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Ganti bagian dalam kurung dengan bentuk yang dapat menyambung langsung ke 続[つづ]けました. Kalimatnya berarti “Saya terus menonton video itu.”",
-        "Replace the part in parentheses with the form that attaches directly to 続[つづ]けました. The sentence means “I kept watching the video.”"
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu terus berlari selama tiga puluh menit.",
+        "Complete this sentence to say you kept running for thirty minutes."
       ],
-      "stem": "その動画[どうが]を（見[み]る）続[つづ]けました。",
-      "choices": [
-        [
-          "見[み]",
+      "stem": "",
+      "explanation": [
+        "Ambil akar ます dari 走[はし]ります (走[はし]り) + 続[つづ]けました: 走[はし]り続[つづ]けました.",
+        "Take the ます-stem of 走[はし]ります (走[はし]り) + 続[つづ]けました: 走[はし]り続[つづ]けました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "公園[こうえん]で三十分[さんじゅっぷん]",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Lepaskan ます dari 見[み]ます. Pangkal 見[み] langsung membentuk 見[み]続[つづ]けました.",
-            "Drop ます from 見[み]ます. The stem 見[み] attaches directly to form 見[み]続[つづ]けました."
+            "terus berlari (走[はし]る · lampau) · sopan",
+            "kept running (走[はし]る · past) · polite"
           ]
         ],
-        [
-          "見[み]ます",
+        "accepted": [
           [
-            "Bentuk ini masih memuat ます. Bagian setelah kurung sudah berakhir dengan bentuk sopan 続[つづ]けました.",
-            "This form still contains ます. The part after the parentheses already ends with the polite form 続[つづ]けました."
+            "走[はし]り続[つづ]けました"
+          ],
+          [
+            "はしりつづけました"
           ]
         ],
-        [
-          "見[み]た",
-          [
-            "見[み]た adalah bentuk lampau. Kala lampau sudah ditandai oleh 続[つづ]けました, sehingga yang diperlukan di dalam kurung adalah pangkal 見[み].",
-            "見[み]た is the past form. 続[つづ]けました already gives the past tense, so the blank needs the stem 見[み]."
-          ]
-        ],
-        [
-          "見[み]ない",
-          [
-            "見[み]ない berarti “tidak menonton” dan berbentuk negatif biasa. Gunakan pangkal 見[み] untuk menyebut kegiatan menonton yang berlanjut.",
-            "見[み]ない means “not watch” and is plain negative. Use the stem 見[み] to name the act of watching that carried on."
-          ]
+        "sample": "公園[こうえん]で三十分[さんじゅっぷん]走[はし]り続[つづ]けました。",
+        "traps": [
+          {
+            "patterns": [
+              "走[はし]る続[つづ]けました",
+              "はしるつづけました"
+            ],
+            "feedback": [
+              "続[つづ]ける menempel pada akar ます, bukan bentuk kamus: 走[はし]り続[つづ]けました.",
+              "続[つづ]ける attaches to the ます-stem, not dictionary form: 走[はし]り続[つづ]けました."
+            ]
+          },
+          {
+            "patterns": [
+              "走[はし]って続[つづ]けました",
+              "はしってつづけました"
+            ],
+            "feedback": [
+              "Gunakan akar ます 走[はし]り, bukan bentuk て: 走[はし]り続[つづ]けました.",
+              "Use ます-stem 走[はし]り, not て-form: 走[はし]り続[つづ]けました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu akan terus belajar bahasa Jepang tahun depan juga.",
+        "Complete this sentence to say you will keep studying Japanese next year too."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 勉強[べんきょう]します adalah 勉強[べんきょう]し + 続[つづ]けます: 勉強[べんきょう]し続[つづ]けます.",
+        "The ます-stem of 勉強[べんきょう]します is 勉強[べんきょう]し + 続[つづ]けます: 勉強[べんきょう]し続[つづ]けます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "来年[らいねん]も日本語[にほんご]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan terus belajar (勉強[べんきょう]する) · sopan",
+            "will keep studying (勉強[べんきょう]する) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]し続[つづ]けます"
+          ],
+          [
+            "べんきょうしつづけます"
+          ],
+          [
+            "勉強[べんきょう]し続[つづ]けたいです"
+          ],
+          [
+            "べんきょうしつづけたいです"
+          ]
+        ],
+        "sample": "来年[らいねん]も日本語[にほんご]を勉強[べんきょう]し続[つづ]けます。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]する続[つづ]けます",
+              "べんきょうするつづけます"
+            ],
+            "feedback": [
+              "Ubah する ke akar ます し sebelum 続[つづ]けます: 勉強[べんきょう]し続[つづ]けます.",
+              "Change する to ます-stem し before 続[つづ]けます: 勉強[べんきょう]し続[つづ]けます."
+            ]
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]し始[はじ]めます",
+              "べんきょうしはじめます"
+            ],
+            "feedback": [
+              "Untuk melanjutkan kegiatan yang sudah berjalan (“terus belajar”), pakai 勉強[べんきょう]し続[つづ]けます.",
+              "To keep an ongoing activity going (“keep studying”), use 勉強[べんきょう]し続[つづ]けます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu kagum kamu masih main piano sampai sekarang. Jawab bahwa kamu terus berlatih sejak kecil.",
+        "Your friend admires that you still play piano. Reply that you have kept practicing since childhood."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 練習[れんしゅう]し続[つづ]けています untuk kegiatan yang terus berlangsung sampai kini.",
+        "Use 練習[れんしゅう]し続[つづ]けています for an activity continued up to now."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ピアノ、ずっと弾[ひ]いているんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、子[こ]どものころから",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terus berlatih (練習[れんしゅう]する · ている) · sopan",
+            "have kept practicing (練習[れんしゅう]する · ている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "練習[れんしゅう]し続[つづ]けています"
+          ],
+          [
+            "れんしゅうしつづけています"
+          ],
+          [
+            "練習[れんしゅう]し続[つづ]けました"
+          ],
+          [
+            "れんしゅうしつづけました"
+          ]
+        ],
+        "sample": "はい、子[こ]どものころから練習[れんしゅう]し続[つづ]けています。",
+        "traps": [
+          {
+            "patterns": [
+              "練習[れんしゅう]する続[つづ]けています",
+              "れんしゅうするつづけています"
+            ],
+            "feedback": [
+              "Pakai akar ます し sebelum 続[つづ]けています: 練習[れんしゅう]し続[つづ]けています.",
+              "Use ます-stem し before 続[つづ]けています: 練習[れんしゅう]し続[つづ]けています."
+            ]
+          },
+          {
+            "patterns": [
+              "練習[れんしゅう]し終[お]わりました",
+              "れんしゅうしおわりました"
+            ],
+            "feedback": [
+              "終[お]わる berarti berhenti/selesai; untuk terus berlatih, pakai 練習[れんしゅう]し続[つづ]けています.",
+              "終[お]わる means finished; to say kept practicing, use 練習[れんしゅう]し続[つづ]けています."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

@@ -508,83 +508,241 @@ export default {
     },
     {
       "number": 3,
+      "kind": "star-order",
       "skill": "form",
-      "correctOptionId": "a",
       "prompt": [
-        "Saat konser selesai dan lampu dinyalakan, suara pengumuman dari pengeras suara terlalu kecil sehingga kemarin sama sekali tidak terdengar. Pilih bentuk lampau negatif sopan yang tepat.",
-        "Yesterday, the loudspeaker announcement was too quiet to hear at all. Choose the correct polite past negative form."
+        "Susun empat potongan berikut untuk menyatakan bahwa suara ombak terdengar dari kamar hotel.",
+        "Arrange the four pieces to say the sound of waves can be heard from the hotel room."
       ],
-      "stem": "昨日[きのう]は音[おと]が小[ちい]さすぎて、後[うし]ろの席[せき]では放送[ほうそう]が＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "夜[よる]になると、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "a",
+        "d"
+      ],
       "choices": [
         [
-          "聞[き]こえませんでした",
+          "波[なみ]の音[おと]が",
           [
-            "Tepat. 聞[き]こえる adalah verba golongan II yang berubah menjadi 聞[き]こえませんでした untuk lampau negatif sopan.",
-            "Correct. 聞[き]こえる is a Group II verb whose polite past negative form is 聞[き]こえませんでした."
+            "Tepat. Urutannya 夜[よる]になると、ホテルの部屋[へや]から波[なみ]の音[おと]が聞[き]こえます。",
+            "Correct. The order is 夜[よる]になると、ホテルの部屋[へや]から波[なみ]の音[おと]が聞[き]こえます。"
           ]
         ],
         [
-          "聞[き]こえません",
+          "部屋[へや]から",
           [
-            "聞[き]こえません menyatakan keadaan sekarang, belum sesuai dengan keterangan waktu lampau 昨日[きのう].",
-            "聞[き]こえません is non-past and does not match the past time expression 昨日[きのう]."
+            "部屋[へや]から menyebut lokasi pendengar di slot kedua.",
+            "部屋[へや]から gives where you hear it from in slot 2."
           ]
         ],
         [
-          "聞[き]こえなかった",
+          "ホテルの",
           [
-            "聞[き]こえなかった adalah bentuk biasa, sedangkan soal meminta bentuk lampau negatif sopan.",
-            "聞[き]こえなかった is the plain form, while the prompt asks for the polite past negative form."
+            "ホテルの menerangkan 部屋[へや]から di slot pertama.",
+            "ホテルの modifies 部屋[へや]から in slot 1."
           ]
         ],
         [
-          "聞[き]くませんでした",
+          "聞[き]こえます",
           [
-            "Tidak ada bentuk 聞[き]くませんでした; untuk bunyi yang tidak terdengar gunakan 聞[き]こえませんでした.",
-            "聞[き]くませんでした is ungrammatical; use 聞[き]こえませんでした to say something was inaudible."
+            "聞[き]こえます menutup persepsi suara alami di slot terakhir.",
+            "聞[き]こえます closes natural auditory perception in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Dari balkon terdengar suara hujan”, tetapi salah menggunakan partikel sebelum 聞[き]こえます. Pilih perbaikan yang tepat.",
-        "A learner wants to say “You can hear the sound of rain from the balcony,” but used the wrong particle before 聞[き]こえます. Choose the correct sentence."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa suara burung terdengar di pagi hari.",
+        "Complete this sentence to say birds’ voices can be heard in the morning."
       ],
-      "stem": "ベランダから雨[あめ]の音[おと]を聞[き]こえます。",
-      "choices": [
-        [
-          "ベランダで雨[あめ]の音[おと]を聞[き]こえます。",
+      "stem": "",
+      "explanation": [
+        "Bunyi yang alami sampai ke telinga memakai 聞[き]こえます.",
+        "Sounds naturally reaching your ears take 聞[き]こえます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "朝[あさ]、窓[まど]を開[あ]けると鳥[とり]の声[こえ]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Mengganti から menjadi で tetap salah karena 聞[き]こえます mewajibkan partikel が untuk suara yang terdengar.",
-            "Replacing から with で is still incorrect because 聞[き]こえます requires が for the audible sound."
+            "terdengar (聞[き]こえる) · sopan",
+            "can be heard (聞[き]こえる) · polite"
           ]
         ],
-        [
-          "ベランダから雨[あめ]の音[おと]に聞[き]こえます。",
+        "accepted": [
           [
-            "Partikel に sebelum 聞[き]こえます berarti terdengar seperti sesuatu, bukan melaporkan bahwa suara hujan terdengar.",
-            "The particle に before 聞[き]こえます means sounding like something else, not reporting that rain is audible."
+            "聞[き]こえます"
+          ],
+          [
+            "きこえます"
           ]
         ],
-        [
-          "ベランダから雨[あめ]の音[おと]が聞[き]こえます。",
-          [
-            "Tepat. ベランダから menandai asal bunyi dan 雨[あめ]の音[おと]が menandai suara yang masuk ke telinga sebelum 聞[き]こえます.",
-            "Correct. ベランダから marks where the sound comes from and 雨[あめ]の音[おと]が marks the audible sound before 聞[き]こえます."
-          ]
-        ],
-        [
-          "ベランダから雨[あめ]の音[おと]が聞[き]くえます。",
-          [
-            "聞[き]くえます bukan bentuk verba yang sah; verba untuk bunyi yang terdengar adalah 聞[き]こえます.",
-            "聞[き]くえます is not a valid verb form; the verb for audibility is 聞[き]こえます."
-          ]
+        "sample": "朝[あさ]、窓[まど]を開[あ]けると鳥[とり]の声[こえ]が聞[き]こえます。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]けます",
+              "きけます"
+            ],
+            "feedback": [
+              "聞[き]ける untuk mendengarkan dengan sengaja (misalnya musik/konser); bunyi burung alami memakai 聞[き]こえます.",
+              "聞[き]ける is for intentionally listening (e.g., a concert); natural bird sounds take 聞[き]こえます."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]きます",
+              "ききます"
+            ],
+            "feedback": [
+              "聞[き]きます berarti aktif mendengarkan; untuk “terdengar”, pakai 聞[き]こえます.",
+              "聞[き]きます means actively listening; for “is audible,” use 聞[き]こえます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa suara pembicara tidak terdengar karena ruangan berisik.",
+        "Complete this sentence to say the speaker’s voice cannot be heard because the room is noisy."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk negatif 聞[き]こえます adalah 聞[き]こえません.",
+        "The negative of 聞[き]こえます is 聞[き]こえません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "周[まわ]りがうるさくて、先生[せんせい]の声[こえ]がよく",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak terdengar (聞[き]こえる · negatif) · sopan",
+            "cannot be heard (聞[き]こえる · negative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "聞[き]こえません"
+          ],
+          [
+            "きこえません"
+          ]
+        ],
+        "sample": "周[まわ]りがうるさくて、先生[せんせい]の声[こえ]がよく聞[き]こえません。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]けません",
+              "きけません"
+            ],
+            "feedback": [
+              "Suara yang terhalang kebisingan secara akustik memakai 聞[き]こえません.",
+              "A voice drowned out by noise takes 聞[き]こえません."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]きません",
+              "ききません"
+            ],
+            "feedback": [
+              "聞[き]きません berarti tidak mau mendengarkan; untuk “tidak terdengar”, pakai 聞[き]こえません.",
+              "聞[き]きません means choosing not to listen; for “cannot be heard,” use 聞[き]こえません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Dalam rapat daring, rekanmu bertanya apakah suaranya terdengar jelas. Jawab bahwa terdengar sangat jelas.",
+        "In an online meeting, a colleague asks if their voice is audible. Reply that it comes through clearly."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 聞[き]こえます untuk mengonfirmasi suara terdengar jelas.",
+        "Use 聞[き]こえます to confirm the voice is clearly audible."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、マイクの音[おと]は聞[き]こえますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、はっきり",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terdengar (聞[き]こえる) · sopan",
+            "is audible (聞[き]こえる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "聞[き]こえます"
+          ],
+          [
+            "きこえます"
+          ]
+        ],
+        "sample": "はい、はっきり聞[き]こえます。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]けます",
+              "きけます"
+            ],
+            "feedback": [
+              "Untuk kejelasan suara mikrofon di telinga, pakai 聞[き]こえます.",
+              "For microphone audio clarity, use 聞[き]こえます."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]きます",
+              "ききます"
+            ],
+            "feedback": [
+              "Jawab pertanyaan 聞[き]こえますか dengan 聞[き]こえます.",
+              "Answer 聞[き]こえますか with 聞[き]こえます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

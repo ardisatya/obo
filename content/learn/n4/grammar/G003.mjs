@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu mulai makan malam tepat pukul enam sesuai jadwal. Temanmu menyebut 食[た]べ出[だ]しました untuk menggambarkan awal yang terasa mendadak. Lengkapi kalimatmu untuk melaporkan waktu mulai makan sesuai jadwal secara netral.",
-        "You started eating dinner at six as scheduled. A friend mentions 食[た]べ出[だ]しました to describe a start that felt sudden. Complete the sentence to report the scheduled start of dinner neutrally."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu mulai belajar bahasa Jepang tahun lalu.",
+        "Arrange the four pieces to say you started studying Japanese last year."
       ],
-      "stem": "予定[よてい]どおり、六時[ろくじ]に夕[ゆう]ご飯[はん]を＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "食[た]べ終[お]わりました",
+          "日本語[にほんご]を",
           [
-            "食[た]べ終[お]わりました menjadikan pukul enam waktu selesai makan. Soal memberi pukul enam sebagai waktu mulai.",
-            "食[た]べ終[お]わりました would make six the time you finished eating. The prompt gives six as the starting time."
+            "日本語[にほんご]を adalah objek langsung di slot kedua.",
+            "日本語[にほんご]を is the direct object in slot 2."
           ]
         ],
         [
-          "食[た]べ始[はじ]めました",
+          "去年[きょねん]から",
           [
-            "食[た]べ始[はじ]めました menyatakan awal makan secara netral. 予定[よてい]どおり menegaskan bahwa waktu mulai itu sesuai jadwal.",
-            "食[た]べ始[はじ]めました reports the start of eating neutrally. 予定[よてい]どおり confirms that it happened as scheduled."
+            "去年[きょねん]から menyebut titik mulai waktu di slot pertama.",
+            "去年[きょねん]から gives the starting time in slot 1."
           ]
         ],
         [
-          "作[つく]り始[はじ]めました",
+          "始[はじ]めました",
           [
-            "Pola 始[はじ]める cocok untuk laporan ini. Namun 作[つく]り menyatakan mulai menyiapkan makan malam, dan soal menyebut bahwa kamu mulai makan.",
-            "The 始[はじ]める pattern fits this report. However, 作[つく]り means you started making dinner, and the prompt says you started eating it."
-          ]
-        ],
-        [
-          "食[た]べ始[はじ]めませんでした",
-          [
-            "Akhiran ませんでした menyatakan bahwa kamu tidak mulai makan pukul enam. Soal menyebut kamu mulai makan tepat pada waktu itu.",
-            "The ending ませんでした says you did not start eating at six. The prompt says you started at that exact time."
-          ]
-        ]
-      ]
-    },
-    {
-      "number": 4,
-      "skill": "correction",
-      "correctOptionId": "d",
-      "prompt": [
-        "Perbaiki bagian dalam kurung untuk menyatakan bahwa kamu mulai belajar bahasa Jepang bulan lalu.",
-        "Correct the part in parentheses to say that you started studying Japanese last month."
-      ],
-      "stem": "先月[せんげつ]から、日本語[にほんご]を（勉強[べんきょう]する）始[はじ]めました。",
-      "choices": [
-        [
-          "勉強[べんきょう]します",
-          [
-            "勉強[べんきょう]します masih memuat ます. Akhiran sopan sudah ada pada 始[はじ]めました.",
-            "勉強[べんきょう]します still has ます. The polite ending is already in 始[はじ]めました."
-          ]
-        ],
-        [
-          "勉強[べんきょう]して",
-          [
-            "して adalah bentuk て. Bagian dalam kurung perlu diisi dengan pangkal し agar bisa menyambung ke 始[はじ]めました.",
-            "して is the て form. The part in parentheses needs the stem し to attach to 始[はじ]めました."
-          ]
-        ],
-        [
-          "勉強[べんきょう]した",
-          [
-            "した adalah bentuk lampau biasa. Untuk awal belajar bulan lalu, makna lampau sudah dibawa oleh 始[はじ]めました.",
-            "した is the plain past. To report starting last month, 始[はじ]めました already carries the past tense."
+            "始[はじ]めました menutup verba majemuk di slot terakhir.",
+            "始[はじ]めました closes the compound verb in the final slot."
           ]
         ],
         [
           "勉強[べんきょう]し",
           [
-            "Lepaskan ます dari 勉強[べんきょう]します untuk mendapatkan 勉強[べんきょう]し. Hasil gabungannya adalah 勉強[べんきょう]し始[はじ]めました.",
-            "Drop ます from 勉強[べんきょう]します to get 勉強[べんきょう]し. The resulting compound is 勉強[べんきょう]し始[はじ]めました."
+            "Tepat. Urutannya 私[わたし]は去年[きょねん]から日本語[にほんご]を勉強[べんきょう]し始[はじ]めました。",
+            "Correct. The order is 私[わたし]は去年[きょねん]から日本語[にほんご]を勉強[べんきょう]し始[はじ]めました。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
+    },
+    {
+      "number": 4,
+      "kind": "production",
+      "skill": "correction",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa siswa mulai menulis laporan.",
+        "Complete this sentence to say the students started writing their report."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ambil akar ます dari 書[か]きます (書[か]き) lalu tempelkan 始[はじ]めました: 書[か]き始[はじ]めました.",
+        "Take the ます-stem of 書[か]きます (書[か]き) and attach 始[はじ]めました: 書[か]き始[はじ]めました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "チャイムが鳴[な]って、みんなレポートを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mulai menulis (書[か]く · lampau) · sopan",
+            "started writing (書[か]く · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "書[か]き始[はじ]めました"
+          ],
+          [
+            "かきはじめました"
+          ]
+        ],
+        "sample": "チャイムが鳴[な]って、みんなレポートを書[か]き始[はじ]めました。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]く始[はじ]めました",
+              "かくはじめました"
+            ],
+            "feedback": [
+              "始[はじ]める menempel pada akar ます, bukan bentuk kamus: 書[か]き始[はじ]めました.",
+              "始[はじ]める attaches to the ます-stem, not dictionary form: 書[か]き始[はじ]めました."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]いて始[はじ]めました",
+              "かいてはじめました"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て sebelum 始[はじ]める: 書[か]き始[はじ]めました.",
+              "Do not use the て-form before 始[はじ]める: 書[か]き始[はじ]めました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa hujan mulai turun sejak pagi.",
+        "Complete this sentence to say it began raining in the morning."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 降[ふ]ります adalah 降[ふ]り + 始[はじ]めました: 降[ふ]り始[はじ]めました.",
+        "The ます-stem of 降[ふ]ります is 降[ふ]り + 始[はじ]めました: 降[ふ]り始[はじ]めました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "朝[あさ]の八時[はちじ]ごろから雨[あめ]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mulai turun hujan (降[ふ]る · lampau) · sopan",
+            "started falling/raining (降[ふ]る · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "降[ふ]り始[はじ]めました"
+          ],
+          [
+            "ふりはじめました"
+          ]
+        ],
+        "sample": "朝[あさ]の八時[はちじ]ごろから雨[あめ]が降[ふ]り始[はじ]めました。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]る始[はじ]めました",
+              "ふるはじめました"
+            ],
+            "feedback": [
+              "Ubah 降[ふ]る ke akar ます 降[ふ]り sebelum 始[はじ]めました: 降[ふ]り始[はじ]めました.",
+              "Change 降[ふ]る to ます-stem 降[ふ]り before 始[はじ]めました: 降[ふ]り始[はじ]めました."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]り終[お]わりました",
+              "ふりおわりました"
+            ],
+            "feedback": [
+              "終[お]わる berarti selesai; untuk mulai turun, pakai 降[ふ]り始[はじ]めました.",
+              "終[お]わる means finish; for starting to fall, use 降[ふ]り始[はじ]めました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya sejak kapan kamu mulai bekerja di toko itu. Jawab bahwa kamu mulai bekerja sejak April.",
+        "Your friend asks since when you started working at that shop. Reply that you started working in April."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 働[はたら]きます adalah 働[はたら]き + 始[はじ]めました: 働[はたら]き始[はじ]めました.",
+        "The ます-stem of 働[はたら]きます is 働[はたら]き + 始[はじ]めました: 働[はたら]き始[はじ]めました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "そのカフェでいつからアルバイトをしていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "四月[しがつ]から",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mulai bekerja (働[はたら]く · lampau) · sopan",
+            "started working (働[はたら]く · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "働[はたら]き始[はじ]めました"
+          ],
+          [
+            "はたらきはじめました"
+          ]
+        ],
+        "sample": "四月[しがつ]から働[はたら]き始[はじ]めました。",
+        "traps": [
+          {
+            "patterns": [
+              "働[はたら]く始[はじ]めました",
+              "はたらくはじめました"
+            ],
+            "feedback": [
+              "Gunakan akar ます 働[はたら]き sebelum 始[はじ]めました: 働[はたら]き始[はじ]めました.",
+              "Use ます-stem 働[はたら]き before 始[はじ]めました: 働[はたら]き始[はじ]めました."
+            ]
+          },
+          {
+            "patterns": [
+              "働[はたら]き終[お]わりました",
+              "はたらきおわりました"
+            ],
+            "feedback": [
+              "Konteks menanyakan kapan mulai bekerja, jadi pakai 働[はたら]き始[はじ]めました.",
+              "The question asks when you began working, so use 働[はたら]き始[はじ]めました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

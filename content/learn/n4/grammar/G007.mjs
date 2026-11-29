@@ -318,83 +318,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Setelah jam bimbingan selesai, kamu ingin mengajak dosenmu pergi bersama ke ruang seminar. Pilih ungkapan yang sesuai dengan hubungan kalian.",
-        "After advising hours end, you want to invite your professor to walk together to the seminar room. Choose the expression that fits your relationship."
+        "Susun empat potongan berikut untuk mengajak teman akrab makan ramen bersama.",
+        "Arrange the four pieces to casually invite a close friend to eat ramen together."
       ],
-      "stem": "先生[せんせい]、そろそろ時間[じかん]ですので、一緒[いっしょ]に＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "おなかすいたね。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "choices": [
         [
-          "行[い]きましょう",
+          "一緒[いっしょ]に",
           [
-            "Tepat. Kepada 先生[せんせい], gunakan padanan sopan 〜ましょう agar ajakan terdengar hormat dan wajar.",
-            "Correct. With 先生[せんせい], use the polite counterpart 〜ましょう so the invitation sounds respectful and natural."
+            "一緒[いっしょ]に menyebut kebersamaan di slot kedua.",
+            "一緒[いっしょ]に states doing it together in slot 2."
           ]
         ],
         [
-          "行[い]こう",
+          "食[た]べよう",
           [
-            "行[い]こう adalah bentuk volisional ragam biasa yang terlalu santai jika diucapkan langsung kepada dosen.",
-            "行[い]こう is the plain volitional form, which is too casual to address directly to a professor."
+            "食[た]べよう menutup ajakan santai di slot terakhir.",
+            "食[た]べよう closes the casual invitation in the final slot."
           ]
         ],
         [
-          "行[い]け",
+          "駅前[えきまえ]で",
           [
-            "行[い]け adalah bentuk perintah kasar yang sama sekali tidak pantas diucapkan kepada dosen.",
-            "行[い]け is a blunt direct command and completely inappropriate when speaking to a professor."
+            "駅前[えきまえ]で menyebut lokasi di slot pertama.",
+            "駅前[えきまえ]で gives the location in slot 1."
           ]
         ],
         [
-          "行[い]ける",
+          "ラーメンを",
           [
-            "行[い]ける menyatakan kemampuan untuk pergi, bukan ajakan sopan untuk berangkat bersama.",
-            "行[い]ける states the ability to go rather than offering a polite invitation to head over together."
+            "Tepat. Urutannya おなかすいたね。駅前[えきまえ]で一緒[いっしょ]にラーメンを食[た]べよう。",
+            "Correct. The order is おなかすいたね。駅前[えきまえ]で一緒[いっしょ]にラーメンを食[た]べよう。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Seorang pelajar menulis catatan pribadi “Besok aku akan datang ke perpustakaan lebih pagi”, tetapi salah membentuk verba tak beraturan 来[く]る. Pilih perbaikan yang tepat.",
-        "A learner wrote a personal note saying “Tomorrow I’ll come to the library earlier,” but misformed the irregular verb 来[く]る. Choose the correct form."
+        "Ubah verba golongan 1 行[い]く ke bentuk volisional santai untuk mengajak teman ke taman.",
+        "Change the Group 1 verb 行[い]く into the casual volitional form to invite a friend to the park."
       ],
-      "stem": "明日[あした]はもっと早[はや]く図書館[としょかん]へ（来[く]るよう）。",
-      "choices": [
-        [
-          "来[く]るましょう",
+      "stem": "",
+      "explanation": [
+        "Pada golongan 1, bunyi く berubah menjadi こう: 行[い]こう.",
+        "For Group 1, く changes to こう: 行[い]こう."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "いい天気[てんき]だから、公園[こうえん]へ",
+            "after": "！"
+          }
+        ],
+        "cues": [
           [
-            "Untuk membentuk ajakan sopan, ましょう mengikuti pangkal 来[き], bukan bentuk kamus utuh. Catatan pribadi ini memakai bentuk volisional biasa.",
-            "For a polite suggestion, ましょう follows the stem 来[き] rather than the full dictionary form. This personal note uses the plain volitional."
+            "ayo pergi (行[い]く · bentuk volisional santai)",
+            "let’s go (行[い]く · casual volitional)"
           ]
         ],
-        [
-          "来[く]ろう",
+        "accepted": [
           [
-            "来[く]る bukan verba golongan 1, sehingga akhiran る tidak berubah menjadi ろう.",
-            "来[く]る is not a Group 1 verb, so the final る does not change to ろう."
+            "行[い]こう"
+          ],
+          [
+            "いこう"
           ]
         ],
-        [
-          "来[こ]う",
-          [
-            "Verba tak beraturan 来[く]る memakai akhiran よう sesudah こ. Bunyi よ masih kurang dalam pilihan ini.",
-            "The irregular verb 来[く]る takes よう after こ. This option is missing よ."
-          ]
-        ],
-        [
-          "来[こ]よう",
-          [
-            "Tepat. Bentuk volisional tak beraturan dari 来[く]る adalah 来[こ]よう, cocok untuk tekad datang lebih pagi.",
-            "Correct. The irregular volitional form of 来[く]る is 来[こ]よう, fitting a personal resolve to arrive earlier."
-          ]
+        "sample": "いい天気[てんき]だから、公園[こうえん]へ行[い]こう！",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]くよう",
+              "いくよう"
+            ],
+            "feedback": [
+              "行[い]く adalah golongan 1, jadi ubah く → こう: 行[い]こう.",
+              "行[い]く is Group 1, so change く → こう: 行[い]こう."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]きよう",
+              "いきよう"
+            ],
+            "feedback": [
+              "Bukan akar ます + よう; golongan 1 mengubah baris う menjadi baris お + う: 行[い]こう.",
+              "Not ます-stem + よう; Group 1 shifts the う-row to お-row + う: 行[い]こう."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Ubah verba golongan 2 見[み]る ke bentuk volisional santai untuk mengajak teman menonton film.",
+        "Change the Group 2 verb 見[み]る into the casual volitional form to invite a friend to watch a movie."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pada golongan 2, ganti る menjadi よう: 見[み]よう.",
+        "For Group 2, replace る with よう: 見[み]よう."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今度[こんど]の土曜日[どようび]、新[あたら]しい映画[えいが]を",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "ayo menonton (見[み]る · bentuk volisional santai)",
+            "let’s watch (見[み]る · casual volitional)"
+          ]
+        ],
+        "accepted": [
+          [
+            "見[み]よう"
+          ],
+          [
+            "みよう"
+          ]
+        ],
+        "sample": "今度[こんど]の土曜日[どようび]、新[あたら]しい映画[えいが]を見[み]よう！",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]ろう",
+              "みろう"
+            ],
+            "feedback": [
+              "見[み]る adalah golongan 2, jadi buang る lalu tambah よう: 見[み]よう.",
+              "見[み]る is Group 2, so drop る and add よう: 見[み]よう."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]るよう",
+              "みるよう"
+            ],
+            "feedback": [
+              "Hapus る sebelum menambahkan よう: 見[み]よう.",
+              "Drop る before adding よう: 見[み]よう."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Teman dekatmu bertanya bagaimana rencana makan siang hari ini. Ajak dia membeli bento.",
+        "Your close friend asks about lunch today. Suggest buying a bento together."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 買[か]う berubah dari う menjadi おう: 買[か]おう.",
+        "Group 1 買[か]う changes from う to おう: 買[か]おう."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今日[きょう]のお昼[ひる]、どうする？"
+          }
+        ],
+        "template": [
+          {
+            "before": "コンビニでお弁当[べんとう]を",
+            "after": "！"
+          }
+        ],
+        "cues": [
+          [
+            "ayo beli (買[か]う · bentuk volisional santai)",
+            "let’s buy (買[か]う · casual volitional)"
+          ]
+        ],
+        "accepted": [
+          [
+            "買[か]おう"
+          ],
+          [
+            "かおう"
+          ]
+        ],
+        "sample": "コンビニでお弁当[べんとう]を買[か]おう！",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]うよう",
+              "かうよう"
+            ],
+            "feedback": [
+              "買[か]う adalah golongan 1, ubah う → おう: 買[か]おう.",
+              "買[か]う is Group 1, change う → おう: 買[か]おう."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]いよう",
+              "かいよう"
+            ],
+            "feedback": [
+              "Gunakan bentuk volisional golongan 1: 買[か]おう.",
+              "Use the Group 1 volitional form: 買[か]おう."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

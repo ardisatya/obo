@@ -316,39 +316,51 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Tombol tablet terlalu kecil dan rapat sehingga sulit digunakan.",
-        "Tablet buttons are too small and close, making it difficult to use."
+        "Susun empat potongan berikut untuk menyatakan bahwa jalan yang sempit itu sulit dilalui mobil.",
+        "Arrange the four pieces to say that narrow road is hard to drive through."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "あの道[みち]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ],
       "choices": [
         [
-          "このタブレットは使[つか]いやすいです。",
+          "狭[せま]くて",
           [
-            "使[つか]いやすい menilai mudah digunakan, berlawanan dengan konteks.",
-            "使[つか]いやすい evaluates it as easy to use, opposite to the prompt."
+            "狭[せま]くて menyambungkan ciri sempit di slot pertama.",
+            "狭[せま]くて links the narrowness quality in slot 1."
           ]
         ],
         [
-          "このタブレットは使[つか]いにくいです。",
+          "通[とお]りにくい",
           [
-            "Tepat. Tombol kecil membuat tablet terasa sulit digunakan.",
-            "Correct. Small buttons make using the tablet difficult."
+            "Tepat. Urutannya あの道[みち]は狭[せま]くて車[くるま]が通[とお]りにくいです。",
+            "Correct. The order is あの道[みち]は狭[せま]くて車[くるま]が通[とお]りにくいです。"
           ]
         ],
         [
-          "このタブレットの使[つか]い方[かた]を教[おし]えてください。",
+          "車[くるま]が",
           [
-            "Kalimat ini meminta petunjuk cara penggunaan, bukan menilai sulit.",
-            "This asks how to use the tablet rather than judging difficulty."
+            "車[くるま]が adalah subjek di slot kedua.",
+            "車[くるま]が is the subject in slot 2."
           ]
         ],
         [
-          "このタブレットを使[つか]うことができません。",
+          "です",
           [
-            "Kalimat ini berarti tidak dapat digunakan sama sekali, terlalu kuat.",
-            "This means completely unable to use it, which is too strong here."
+            "です menutup kalimat sopan di slot terakhir.",
+            "です closes the polite sentence in the final slot."
           ]
         ]
       ],
@@ -356,43 +368,189 @@ export default {
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Tampilan diperbesar dan tulisan jelas. Pilih penilaian mudah dibaca.",
-        "The display is enlarged and the text clear. Choose an evaluation of ease."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa huruf kecil ini sulit dibaca.",
+        "Complete this sentence to say these small letters are hard to read."
       ],
       "stem": "",
-      "choices": [
-        [
-          "このスライドは読[よ]みにくいです。",
-          [
-            "読[よ]みにくい menilai kesulitan, tidak cocok dengan tulisan yang jelas.",
-            "読[よ]みにくい evaluates difficulty, clashing with the clear text."
-          ]
-        ],
-        [
-          "このスライドの読[よ]み方[かた]を教[おし]えてください。",
-          [
-            "Kalimat ini meminta petunjuk membaca, bukan menilai kemudahan.",
-            "This requests reading instructions instead of evaluating ease."
-          ]
-        ],
-        [
-          "このスライドを読[よ]むことができます。",
-          [
-            "Kalimat ini hanya menyatakan kemampuan membaca, bukan mudah dibaca.",
-            "This only expresses ability to read, not ease of reading."
-          ]
-        ],
-        [
-          "このスライドは読[よ]みやすいです。",
-          [
-            "Tepat. Tulisan yang jelas mendukung penilaian mudah dibaca.",
-            "Correct. Clear, enlarged text supports evaluating it as easy to read."
-          ]
-        ]
+      "explanation": [
+        "Ambil akar ます 読[よ]み + にくいです: 読[よ]みにくいです.",
+        "Take ます-stem 読[よ]み + にくいです: 読[よ]みにくいです."
       ],
-      "correctOptionId": "d"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "字[じ]が小[ちい]さくて、とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sulit dibaca (読[よ]む + にくい) · sopan",
+            "hard to read (読[よ]む + にくい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "読[よ]みにくいです"
+          ],
+          [
+            "よみにくいです"
+          ]
+        ],
+        "sample": "字[じ]が小[ちい]さくて、とても読[よ]みにくいです。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]むにくいです",
+              "よむにくいです"
+            ],
+            "feedback": [
+              "にくい menempel pada akar ます 読[よ]み, bukan bentuk kamus: 読[よ]みにくいです.",
+              "にくい attaches to ます-stem 読[よ]み, not dictionary form: 読[よ]みにくいです."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]みやすいです",
+              "よみやすいです"
+            ],
+            "feedback": [
+              "Karena hurufnya kecil, maknanya “sulit dibaca”: 読[よ]みにくいです.",
+              "Because the letters are small, it means “hard to read”: 読[よ]みにくいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa pintu tua itu sulit dibuka.",
+        "Complete this sentence to say that old door is hard to open."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 開[あ]けます adalah 開[あ]け + にくいです: 開[あ]けにくいです.",
+        "The ます-stem of 開[あ]けます is 開[あ]け + にくいです: 開[あ]けにくいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この古[ふる]いドアは少[すこ]し",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sulit dibuka (開[あ]ける + にくい) · sopan",
+            "hard to open (開[あ]ける + にくい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "開[あ]けにくいです"
+          ],
+          [
+            "あけにくいです"
+          ]
+        ],
+        "sample": "この古[ふる]いドアは少[すこ]し開[あ]けにくいです。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けるにくいです",
+              "あけるにくいです"
+            ],
+            "feedback": [
+              "Gunakan akar ます 開[あ]け (tanpa る) sebelum にくいです: 開[あ]けにくいです.",
+              "Use ます-stem 開[あ]け (drop る) before にくいです: 開[あ]けにくいです."
+            ]
+          },
+          {
+            "patterns": [
+              "開[あ]けやすいです",
+              "あけやすいです"
+            ],
+            "feedback": [
+              "Untuk “sulit dibuka”, gunakan 開[あ]けにくいです.",
+              "For “hard to open,” use 開[あ]けにくいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah nama restoran baru itu mudah diingat. Jawab bahwa agak sulit diingat.",
+        "Your friend asks if the new restaurant’s name is easy to remember. Reply that it is a bit hard to remember."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます 覚[おぼ]え + にくいです: 覚[おぼ]えにくいです.",
+        "Take ます-stem 覚[おぼ]え + にくいです: 覚[おぼ]えにくいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あの新[あたら]しい店[みせ]の名前[なまえ]、すぐ覚[おぼ]えられましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、長[なが]くてちょっと",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sulit diingat (覚[おぼ]える + にくい) · sopan",
+            "hard to remember (覚[おぼ]える + にくい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "覚[おぼ]えにくいです"
+          ],
+          [
+            "おぼえにくいです"
+          ]
+        ],
+        "sample": "いいえ、長[なが]くてちょっと覚[おぼ]えにくいです。",
+        "traps": [
+          {
+            "patterns": [
+              "覚[おぼ]えるにくいです",
+              "おぼえるにくいです"
+            ],
+            "feedback": [
+              "Buang る untuk akar ます 覚[おぼ]え sebelum にくいです: 覚[おぼ]えにくいです.",
+              "Drop る for ます-stem 覚[おぼ]え before にくいです: 覚[おぼ]えにくいです."
+            ]
+          },
+          {
+            "patterns": [
+              "覚[おぼ]えやすいです",
+              "おぼえやすいです"
+            ],
+            "feedback": [
+              "Jawaban diawali いいえ karena namanya panjang, jadi pakai 覚[おぼ]えにくいです.",
+              "The answer starts with いいえ because the name is long, so use 覚[おぼ]えにくいです."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

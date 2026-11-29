@@ -318,83 +318,259 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Teman satu kelasmu duduk di sebelah jendela dan ruangan terasa agak panas. Pilih permintaan akrab yang paling alami kepadanya.",
-        "Your close classmate is sitting by the window and the room feels a bit warm. Choose the most natural casual request to them."
+        "Susun empat potongan berikut untuk meminta bantuan dengan halus agar pintu dibukakan.",
+        "Arrange the four pieces to politely ask someone to open the door."
       ],
-      "stem": "A：ちょっと暑[あつ]いね。窓[まど]を＿＿？\nB：うん、いいよ。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ],
       "choices": [
         [
-          "開[あ]けてもらえる",
+          "両手[りょうて]が",
           [
-            "Tepat. Bentuk akrab Vて もらえる dengan intonasi tanya pas untuk meminta tolong kepada teman dekat.",
-            "Correct. Casual Vて もらえる with rising intonation is ideal for asking a close friend for a favor."
+            "両手[りょうて]が membuka alasan kedua tangan penuh di slot pertama.",
+            "両手[りょうて]が opens the reason (hands are full) in slot 1."
           ]
         ],
         [
-          "開[あ]けてあげられる",
+          "ドアを",
           [
-            "開[あ]けてあげられる berarti kamu sanggup membukakan jendela untuk teman, padahal kamu sedang meminta tolong kepadanya.",
-            "開[あ]けてあげられる means you can open it for your friend, whereas you are asking them for a favor."
+            "Tepat. Urutannya すみません、両手[りょうて]がいっぱいなので、ドアを開[あ]けてもらえません。",
+            "Correct. The order is すみません、両手[りょうて]がいっぱいなので、ドアを開[あ]けてもらえません。"
           ]
         ],
         [
-          "開[あ]けてもらった",
+          "いっぱいなので、",
           [
-            "開[あ]けてもらった adalah bentuk lampau untuk menanyakan apakah jendela sudah dibukakan, tidak cocok dengan jawaban うん、いいよ.",
-            "開[あ]けてもらった is past tense asking if someone already opened it, which does not fit the reply うん、いいよ."
+            "いっぱいなので、 menutup klausa alasan di slot kedua.",
+            "いっぱいなので、 closes the reason clause in slot 2."
           ]
         ],
         [
-          "開[あ]けてくれてありがとう",
+          "開[あ]けてもらえません",
           [
-            "Ungkapan terima kasih diucapkan setelah jendela dibuka, bukan sebelum teman menyetujui permintaanmu.",
-            "A thank-you is said after the window is opened, not before your friend agrees to open it."
+            "開[あ]けてもらえません mendahului か di slot terakhir.",
+            "開[あ]けてもらえません precedes か in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata kepada resepsionis “Permisi, bisakah Anda menuliskan alamatnya di sini?”, tetapi salah menggabungkan 書[か]く dengan もらえますか. Pilih perbaikan yang benar.",
-        "A learner wants to ask a receptionist “Excuse me, could you write the address here?” but misformed 書[か]く before もらえますか. Choose the correct sentence."
+        "Lengkapi permintaan halus berikut agar temanmu meminjamkan catatan kuliah.",
+        "Complete this polite request asking your friend to lend you their lecture notes."
       ],
-      "stem": "すみません、ここに住所[じゅうしょ]を書[か]くもらえますか。",
-      "choices": [
-        [
-          "すみません、ここに住所[じゅうしょ]を書[か]きもらえますか。",
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 貸[か]して + もらえますか atau もらえませんか.",
+        "Use て-form 貸[か]して + もらえますか or もらえませんか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]の授業[じゅぎょう]のノートを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Pangkal ます (書[か]き) tidak dipakai sebelum もらえますか; ubah verba golongan 1 書[か]く ke bentuk て.",
-            "The ます-stem (書[か]き) does not connect to もらえますか; change Group 1 書[か]く into its て-form."
+            "bisakah meminjamkan (貸[か]す + てもらえる · tanya) · sopan",
+            "could you lend me (貸[か]す + てもらえる · question) · polite"
           ]
         ],
-        [
-          "すみません、ここに住所[じゅうしょ]を書[か]いたもらえますか。",
+        "accepted": [
           [
-            "Bentuk lampau 書[か]いた tidak dapat langsung diikuti もらえますか; gunakan bentuk て 書[か]いて.",
-            "Past tense 書[か]いた cannot directly precede もらえますか; use the て-form 書[か]いて."
+            "貸[か]してもらえますか"
+          ],
+          [
+            "かしてもらえますか"
+          ],
+          [
+            "貸[か]してもらえませんか"
+          ],
+          [
+            "かしてもらえませんか"
           ]
         ],
-        [
-          "すみません、ここに住所[じゅうしょ]を書[か]いてもらえますか。",
-          [
-            "Tepat. Verba golongan 1 berakhiran く (書[か]く) berubah menjadi bentuk て 書[か]いて lalu disambung もらえますか.",
-            "Correct. Group 1 verb 書[か]く ending in く shifts to the て-form 書[か]いて before もらえますか."
-          ]
-        ],
-        [
-          "すみません、ここに住所[じゅうしょ]を書[か]いてあげますか。",
-          [
-            "書[か]いてあげますか berarti menawarkan untuk menuliskan bagi resepsionis, kebalikan dari maksud meminta tolong.",
-            "書[か]いてあげますか offers to write it for the receptionist, the opposite of asking them to write it."
-          ]
+        "sample": "昨日[きのう]の授業[じゅぎょう]のノートを貸[か]してもらえますか。",
+        "traps": [
+          {
+            "patterns": [
+              "貸[か]してあげますか",
+              "かしてあげますか"
+            ],
+            "feedback": [
+              "Untuk meminta bantuan orang lain dengan sopan, pakai 貸[か]してもらえますか (bukan あげますか).",
+              "To politely ask someone for a favor, use 貸[か]してもらえますか (not あげますか)."
+            ]
+          },
+          {
+            "patterns": [
+              "貸[か]すもらえますか",
+              "かすもらえますか"
+            ],
+            "feedback": [
+              "Sambungkan bentuk て 貸[か]して dengan もらえますか: 貸[か]してもらえますか.",
+              "Connect て-form 貸[か]して with もらえますか: 貸[か]してもらえますか."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi permintaan halus berikut untuk meminta orang mengambilkan foto bersama.",
+        "Complete this polite request asking someone to take a group photo."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 撮[と]って + もらえますか／もらえませんか.",
+        "Use て-form 撮[と]って + もらえますか / もらえませんか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、ここで写真[しゃしん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bisakah memotretkan (撮[と]る + てもらえる · tanya) · sopan",
+            "could you take a photo (撮[と]る + てもらえる · question) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "撮[と]ってもらえますか"
+          ],
+          [
+            "とってもらえますか"
+          ],
+          [
+            "撮[と]ってもらえませんか"
+          ],
+          [
+            "とってもらえませんか"
+          ]
+        ],
+        "sample": "すみません、ここで写真[しゃしん]を撮[と]ってもらえますか。",
+        "traps": [
+          {
+            "patterns": [
+              "撮[と]ってもらいますか",
+              "とってもらいますか"
+            ],
+            "feedback": [
+              "Untuk permintaan halus (“bisakah…”), gunakan bentuk potensial もらえますか／もらえませんか.",
+              "For a polite request (“could you…”), use potential もらえますか / もらえませんか."
+            ]
+          },
+          {
+            "patterns": [
+              "撮[と]ってあげますか",
+              "とってあげますか"
+            ],
+            "feedback": [
+              "Kamu yang meminta difotokan, jadi gunakan 撮[と]ってもらえますか.",
+              "You are asking to have your photo taken, so use 撮[と]ってもらえますか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Ruangan terasa pengap. Minta temanmu dengan halus untuk membuka jendela.",
+        "The room feels stuffy. Politely ask your friend to open the window."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 開[あ]けてもらえますか atau 開[あ]けてもらえませんか untuk permintaan halus.",
+        "Use 開[あ]けてもらえますか or 開[あ]けてもらえませんか for a polite request."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この部屋[へや]、ちょっと暑[あつ]いですね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "そうですね。すみません、そちらの窓[まど]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bisakah membuka (開[あ]ける + てもらえる · tanya) · sopan",
+            "could you open (開[あ]ける + てもらえる · question) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "開[あ]けてもらえますか"
+          ],
+          [
+            "あけてもらえますか"
+          ],
+          [
+            "開[あ]けてもらえませんか"
+          ],
+          [
+            "あけてもらえませんか"
+          ]
+        ],
+        "sample": "そうですね。すみません、そちらの窓[まど]を開[あ]けてもらえますか。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けてあげますか",
+              "あけてあげますか"
+            ],
+            "feedback": [
+              "Kamu meminta bantuan orang dekat jendela, jadi pakai 開[あ]けてもらえますか.",
+              "You are asking the person by the window for help, so use 開[あ]けてもらえますか."
+            ]
+          },
+          {
+            "patterns": [
+              "開[あ]けるもらえますか",
+              "あけるもらえますか"
+            ],
+            "feedback": [
+              "Pakai bentuk て 開[あ]けて sebelum もらえますか.",
+              "Use て-form 開[あ]けて before もらえますか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

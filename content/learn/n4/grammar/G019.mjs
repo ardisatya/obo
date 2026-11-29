@@ -316,83 +316,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Bahan sudah tertata per topik sehingga informasi mudah dicari.",
-        "Materials are organized by topic, making information easy to find."
+        "Susun empat potongan berikut untuk menyatakan bahwa pena ini sangat mudah dipakai untuk menulis.",
+        "Arrange the four pieces to say this pen is very easy to write with."
       ],
-      "stem": "必要[ひつよう]な情報[じょうほう]を＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "このペンは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
       "choices": [
         [
-          "調[しら]べやすいです",
+          "軽[かる]くて",
           [
-            "Tepat. Susunan yang rapi membuat informasi mudah dicari.",
-            "Correct. Clear organization makes searching for information easy."
+            "軽[かる]くて menyambungkan sifat ringan di slot pertama.",
+            "軽[かる]くて links the lightness quality in slot 1."
           ]
         ],
         [
-          "調[しら]べにくいです",
+          "とても",
           [
-            "調[しら]べにくい menilai mencari informasi sebagai hal sulit.",
-            "調[しら]べにくい evaluates searching as difficult, opposite here."
+            "とても menguatkan tingkat kemudahan di slot kedua.",
+            "とても intensifies ease in slot 2."
           ]
         ],
         [
-          "調[しら]べやすくないです",
+          "書[か]きやすい",
           [
-            "Bentuk negatif ini justru menyatakan tidak mudah dicari.",
-            "This negative form says searching is not easy to do."
+            "Tepat. Urutannya このペンは軽[かる]くてとても書[か]きやすいです。",
+            "Correct. The order is このペンは軽[かる]くてとても書[か]きやすいです。"
           ]
         ],
         [
-          "調[しら]べ方[かた]です",
+          "です",
           [
-            "調[しら]べ方[かた] adalah nomina cara dan tidak cocok setelah を.",
-            "調[しら]べ方[かた] is a method noun and does not fit after を."
+            "です menutup kalimat sopan di slot terakhir.",
+            "です closes the polite sentence in the final slot."
           ]
         ]
       ],
-      "correctOptionId": "a"
+      "correctOptionId": "c"
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Layar sangat kecil, huruf sulit dilihat. Pilih penilaian kesulitan.",
-        "The screen is tiny and the letters are hard to see. Choose an evaluation of difficulty."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa penjelasan guru mudah dipahami.",
+        "Complete this sentence to say the teacher’s explanation is easy to understand."
       ],
       "stem": "",
-      "choices": [
-        [
-          "このスライドは読[よ]みやすいです。",
-          [
-            "読[よ]みやすい menyatakan mudah, berlawanan dengan kondisi layar kecil.",
-            "読[よ]みやすい says easy, contradicting the tiny screen condition."
-          ]
-        ],
-        [
-          "このスライドは読[よ]みにくいです。",
-          [
-            "Tepat. Layar yang kecil membuat tulisan sulit dibaca.",
-            "Correct. The small screen makes reading the text difficult."
-          ]
-        ],
-        [
-          "このスライドの読[よ]み方[かた]を教[おし]えてください。",
-          [
-            "Kalimat ini meminta petunjuk cara membaca, bukan menilai kesulitan.",
-            "This requests reading instructions instead of evaluating difficulty."
-          ]
-        ],
-        [
-          "このスライドを読[よ]むことができます。",
-          [
-            "Kalimat ini hanya menyatakan kemampuan membaca, bukan tingkat kesulitan.",
-            "This only expresses ability to read, not the level of difficulty."
-          ]
-        ]
+      "explanation": [
+        "Ambil akar ます 分[わ]かり + やすいです: 分[わ]かりやすいです.",
+        "Take ます-stem 分[わ]かり + やすいです: 分[わ]かりやすいです."
       ],
-      "correctOptionId": "b"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "先生[せんせい]の説明[せつめい]はとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mudah dipahami (分[わ]かる + やすい) · sopan",
+            "easy to understand (分[わ]かる + やすい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "分[わ]かりやすいです"
+          ],
+          [
+            "わかりやすいです"
+          ]
+        ],
+        "sample": "先生[せんせい]の説明[せつめい]はとても分[わ]かりやすいです。",
+        "traps": [
+          {
+            "patterns": [
+              "分[わ]かるやすいです",
+              "わかるやすいです"
+            ],
+            "feedback": [
+              "やすい menempel pada akar ます 分[わ]かり, bukan bentuk kamus: 分[わ]かりやすいです.",
+              "やすい attaches to ます-stem 分[わ]かり, not dictionary form: 分[わ]かりやすいです."
+            ]
+          },
+          {
+            "patterns": [
+              "分[わ]かりにくいです",
+              "わかりにくいです"
+            ],
+            "feedback": [
+              "にくい berarti “sulit”; untuk “mudah dipahami”, pakai 分[わ]かりやすいです.",
+              "にくい means “hard to”; for “easy to understand,” use 分[わ]かりやすいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kota ini mudah ditinggali.",
+        "Complete this sentence to say this town is easy/comfortable to live in."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 住[す]みます adalah 住[す]み + やすい: 住[す]みやすい.",
+        "The ます-stem of 住[す]みます is 住[す]み + やすい: 住[す]みやすい."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "公園[こうえん]もスーパーも近[ちか]くて、ここは",
+            "after": "町[まち]です。"
+          }
+        ],
+        "cues": [
+          [
+            "mudah ditinggali (住[す]む + やすい)",
+            "comfortable/easy to live in (住[す]む + やすい)"
+          ]
+        ],
+        "accepted": [
+          [
+            "住[す]みやすい"
+          ],
+          [
+            "すみやすい"
+          ]
+        ],
+        "sample": "公園[こうえん]もスーパーも近[ちか]くて、ここは住[す]みやすい町[まち]です。",
+        "traps": [
+          {
+            "patterns": [
+              "住[す]むやすい",
+              "すむやすい"
+            ],
+            "feedback": [
+              "Gunakan akar ます 住[す]み sebelum やすい: 住[す]みやすい.",
+              "Use ます-stem 住[す]み before やすい: 住[す]みやすい."
+            ]
+          },
+          {
+            "patterns": [
+              "住[す]みやすいな",
+              "すみやすいな"
+            ],
+            "feedback": [
+              "やすい berpola kata sifat い, langsung menempel sebelum 町[まち] tanpa な.",
+              "やすい behaves like an い-adjective and modifies 町[まち] directly without な."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana sepatu barumu. Jawab bahwa sepatu itu sangat mudah dipakai berjalan.",
+        "Your friend asks how your new shoes feel. Reply that they are very easy to walk in."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます dari 歩[ある]きます adalah 歩[ある]き + やすいです: 歩[ある]きやすいです.",
+        "The ます-stem of 歩[ある]きます is 歩[ある]き + やすいです: 歩[ある]きやすいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "新[あたら]しい靴[くつ]、はき心地[ごこち]はどうですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "軽[かる]くて、とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mudah dipakai berjalan (歩[ある]く + やすい) · sopan",
+            "easy to walk in (歩[ある]く + やすい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "歩[ある]きやすいです"
+          ],
+          [
+            "あるきやすいです"
+          ]
+        ],
+        "sample": "軽[かる]くて、とても歩[ある]きやすいです。",
+        "traps": [
+          {
+            "patterns": [
+              "歩[ある]くやすいです",
+              "あるくやすいです"
+            ],
+            "feedback": [
+              "Ubah 歩[ある]く ke akar ます 歩[ある]き sebelum やすいです: 歩[ある]きやすいです.",
+              "Change 歩[ある]く to ます-stem 歩[ある]き before やすいです: 歩[ある]きやすいです."
+            ]
+          },
+          {
+            "patterns": [
+              "歩[ある]きにくいです",
+              "あるきにくいです"
+            ],
+            "feedback": [
+              "Karena sepatunya ringan dan nyaman, gunakan 歩[ある]きやすいです.",
+              "Because the shoes are light and comfortable, use 歩[ある]きやすいです."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

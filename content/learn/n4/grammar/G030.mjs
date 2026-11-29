@@ -318,83 +318,248 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang pendaftaran klinik, seorang pasien bertanya apakah kolom catatan opsional juga harus diisi. Lengkapi jawaban petugas dengan sopan.",
-        "At a clinic reception desk, a patient asks whether an optional notes field must be filled in too. Complete the staff member’s polite reply."
+        "Susun empat potongan berikut untuk menyatakan bahwa di hari Minggu tidak perlu bangun pagi.",
+        "Arrange the four pieces to say you do not have to wake up early on Sunday."
       ],
-      "stem": "A：すみません、一番[いちばん]下[した]の欄[らん]も書[か]かなければなりませんか。\nB：いいえ、そこは＿＿ですよ。",
+      "stem": "",
+      "starOrder": {
+        "before": "日曜日[にちようび]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "書[か]かなければいけません",
+          "早[はや]く",
           [
-            "Jawaban diawali いいえ untuk membebaskan kewajiban, sedangkan 書[か]かなければいけません justru mewajibkannya.",
-            "The reply starts with いいえ to waive the requirement, whereas 書[か]かなければいけません makes it mandatory."
+            "早[はや]く menerangkan waktu bangun di slot kedua.",
+            "早[はや]く modifies waking up in slot 2."
           ]
         ],
         [
-          "書[か]いてはいけません",
+          "休[やす]みなので、",
           [
-            "書[か]いてはいけません berarti dilarang menulis di kolom itu, terlalu keras untuk kolom catatan yang sifatnya opsional.",
-            "書[か]いてはいけません means writing in that box is forbidden, which contradicts an optional notes field."
+            "休[やす]みなので、 membuka alasan hari libur di slot pertama.",
+            "休[やす]みなので、 opens the day-off reason in slot 1."
           ]
         ],
         [
-          "書[か]きなさい",
+          "いいです",
           [
-            "書[か]きなさい adalah perintah tegas untuk menulis, tidak sopan bagi pasien dan bertentangan dengan いいえ.",
-            "書[か]きなさい is a firm command to write, impolite to a patient and contradicting いいえ."
+            "いいです menutup pola ketidakhadiran kewajiban di slot terakhir.",
+            "いいです closes the non-obligation pattern in the final slot."
           ]
         ],
         [
-          "書[か]かなくてもいい",
+          "起[お]きなくても",
           [
-            "Tepat. いいえ、そこは書[か]かなくてもいいですよ menjawab pertanyaan kewajiban dengan memberi tahu bahwa kolom itu boleh dikosongkan.",
-            "Correct. いいえ、そこは書[か]かなくてもいいですよ answers the obligation question by letting the patient leave that field blank."
+            "Tepat. Urutannya 日曜日[にちようび]は休[やす]みなので、早[はや]く起[お]きなくてもいいです。",
+            "Correct. The order is 日曜日[にちようび]は休[やす]みなので、早[はや]く起[お]きなくてもいいです。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin menenangkan temannya dengan berkata “Karena kereta masih lama, kamu tidak perlu terburu-buru”, tetapi salah menyambung 急[いそ]ぐ. Pilih perbaikan yang tepat.",
-        "A learner wants to reassure a friend with “Since the train isn’t for a while, you don’t have to hurry,” but misconjugated 急[いそ]ぐ. Choose the correct sentence."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa di ruangan ini tidak perlu melepas sepatu.",
+        "Complete this sentence to say you do not have to take off your shoes in this room."
       ],
-      "stem": "電車[でんしゃ]までまだ時間[じかん]があるから、（急[いそ]がないてもいいよ）。",
-      "choices": [
-        [
-          "急[いそ]いでもいいよ",
+      "stem": "",
+      "explanation": [
+        "Ubah 脱[ぬ]ぐ ke bentuk ない (脱[ぬ]がない) → 脱[ぬ]がなくてもいいです.",
+        "Change 脱[ぬ]ぐ to ない-form (脱[ぬ]がない) → 脱[ぬ]がなくてもいいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ここは土足[どそく]で大丈夫[だいじょうぶ]ですから、靴[くつ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "急[いそ]いでもいいよ berarti boleh terburu-buru (izin melakukan), bukan menyatakan tidak perlu terburu-buru.",
-            "急[いそ]いでもいいよ means you may hurry (permission to do so), not that there is no need to hurry."
+            "tidak perlu melepas (脱[ぬ]ぐ · なくてもいい) · sopan",
+            "do not have to take off (脱[ぬ]ぐ · なくてもいい) · polite"
           ]
         ],
-        [
-          "急[いそ]がなくてもいいよ",
+        "accepted": [
           [
-            "Tepat. Dari bentuk ない 急[いそ]がない, ubah い menjadi くて lalu sambungkan もいいよ menjadi 急[いそ]がなくてもいいよ.",
-            "Correct. From the ない-form 急[いそ]がない, change い to くて and attach もいいよ to form 急[いそ]がなくてもいいよ."
+            "脱[ぬ]がなくてもいいです"
+          ],
+          [
+            "ぬがなくてもいいです"
           ]
         ],
-        [
-          "急[いそ]いではいけないよ",
-          [
-            "急[いそ]いではいけないよ berarti dilarang terburu-buru, bernada melarang daripada menenangkan bahwa tidak perlu buru-buru.",
-            "急[いそ]いではいけないよ means hurrying is prohibited, sounding like a ban rather than reassuring there is no rush."
-          ]
-        ],
-        [
-          "急[いそ]がなければいけないよ",
-          [
-            "急[いそ]がなければいけないよ berarti kamu harus terburu-buru, kebalikan dari kondisi waktu yang masih longgar.",
-            "急[いそ]がなければいけないよ means you have to hurry, the exact opposite of having plenty of time."
-          ]
+        "sample": "ここは土足[どそく]で大丈夫[だいじょうぶ]ですから、靴[くつ]を脱[ぬ]がなくてもいいです。",
+        "traps": [
+          {
+            "patterns": [
+              "脱[ぬ]ぐなくてもいいです",
+              "ぬぐなくてもいいです"
+            ],
+            "feedback": [
+              "Ubah 脱[ぬ]ぐ ke akar ない 脱[ぬ]が sebelum なくてもいいです: 脱[ぬ]がなくてもいいです.",
+              "Change 脱[ぬ]ぐ to ない-stem 脱[ぬ]が before なくてもいいです: 脱[ぬ]がなくてもいいです."
+            ]
+          },
+          {
+            "patterns": [
+              "脱[ぬ]いではいけません",
+              "ぬいてはいけません",
+              "ぬいではいけません"
+            ],
+            "feedback": [
+              "てはいけません berarti dilarang; untuk “tidak perlu melepas”, pakai 脱[ぬ]がなくてもいいです.",
+              "てはいけません means prohibited; for “don’t have to take off,” use 脱[ぬ]がなくてもいいです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu tidak perlu terburu-buru karena masih banyak waktu.",
+        "Complete this sentence to say you do not need to hurry because there is plenty of time."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 急[いそ]ぐ ke 急[いそ]がなくてもいいです.",
+        "Change 急[いそ]ぐ to 急[いそ]がなくてもいいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "まだ時間[じかん]がたっぷりありますから、",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak perlu terburu-buru (急[いそ]ぐ · なくてもいい) · sopan",
+            "do not need to hurry (急[いそ]ぐ · なくてもいい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "急[いそ]がなくてもいいです"
+          ],
+          [
+            "いそがなくてもいいです"
+          ]
+        ],
+        "sample": "まだ時間[じかん]がたっぷりありますから、急[いそ]がなくてもいいですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "急[いそ]ぐなくてもいいです",
+              "いそぐなくてもいいです"
+            ],
+            "feedback": [
+              "Gunakan akar ない 急[いそ]が sebelum なくてもいいです: 急[いそ]がなくてもいいです.",
+              "Use ない-stem 急[いそ]が before なくてもいいです: 急[いそ]がなくてもいいです."
+            ]
+          },
+          {
+            "patterns": [
+              "急[いそ]がなければなりません",
+              "いそがなければなりません"
+            ],
+            "feedback": [
+              "なければなりません berarti wajib terburu-buru, berlawanan dengan waktu yang masih banyak.",
+              "なければなりません means must hurry, clashing with having plenty of time."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah ia harus menulis nama di kertas survei itu. Jawab bahwa ia tidak perlu menulisnya.",
+        "Your friend asks if they have to write their name on the survey sheet. Reply that they do not have to write it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 書[か]く ke 書[か]かなくてもいいです.",
+        "Change 書[か]く to 書[か]かなくてもいいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このアンケートに名前[なまえ]を書[か]かなければなりませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、名前[なまえ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak perlu menulis (書[か]く · なくてもいい) · sopan",
+            "do not have to write (書[か]く · なくてもいい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "書[か]かなくてもいいです"
+          ],
+          [
+            "かかなくてもいいです"
+          ],
+          [
+            "書[か]かなくてもいいですよ"
+          ],
+          [
+            "かかなくてもいいですよ"
+          ]
+        ],
+        "sample": "いいえ、名前[なまえ]は書[か]かなくてもいいです。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]いてはいけません",
+              "かいてはいけません"
+            ],
+            "feedback": [
+              "Menjawab “tidak wajib” memakai 書[か]かなくてもいいです, bukan larangan keras 書[か]いてはいけません.",
+              "Answering “not required” uses 書[か]かなくてもいいです, not the strict ban 書[か]いてはいけません."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]くなくてもいいです",
+              "かくなくてもいいです"
+            ],
+            "feedback": [
+              "Gunakan akar ない 書[か]か sebelum なくてもいいです.",
+              "Use ない-stem 書[か]か before なくてもいいです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

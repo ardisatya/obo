@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Lengkapi dialog berikut dengan bentuk negatif lampau dari 〜てもらう karena kamu akhirnya mengerjakan semuanya sendiri tanpa bantuan teman.",
-        "Complete the dialogue using the past negative of 〜てもらう because you ended up doing everything yourself without a friend’s help."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu meminta kakak memperbaiki sepedamu.",
+        "Arrange the four pieces to say you had your older brother fix your bicycle."
       ],
-      "stem": "A：引[ひ]っ越[こ]しの準備[じゅんび]、だれかに手伝[てつだ]ってもらったの？\nB：ううん、時間[じかん]があったので、だれにも＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "choices": [
         [
-          "手伝[てつだ]ってもらなかった",
+          "直[なお]してもらいました",
           [
-            "もらう adalah verba golongan 1 berakhiran う, sehingga bentuk negatifnya memakai わ (もらわなかった), bukan もらなかった.",
-            "もらう is a Group 1 verb ending in う, so its negative shifts to わ (もらわなかった), not もらなかった."
+            "直[なお]してもらいました menutup bantuan yang diterima subjek 私[わたし]は di slot terakhir.",
+            "直[なお]してもらいました closes the favor received by 私[わたし]は in the final slot."
           ]
         ],
         [
-          "手伝[てつだ]ってあげなかった",
+          "兄[あに]に",
           [
-            "あげなかった berarti kamu tidak membantu orang lain, padahal pertanyaannya tentang menerima bantuan.",
-            "あげなかった means you did not help others, whereas the question asks about receiving help."
+            "兄[あに]に menandai pemberi bantuan dengan に di slot pertama.",
+            "兄[あに]に marks the helper with に in slot 1."
           ]
         ],
         [
-          "手伝[てつだ]ってくれなかった",
+          "自転車[じてんしゃ]を",
           [
-            "だれにも...くれなかった bernada kecewa seolah tidak ada yang mau menolong, dan tidak cocok dengan partikel に untuk pelaku.",
-            "だれにも...くれなかった sounds disappointed that nobody would help and clashes with に marking the helper."
+            "Tepat. Urutannya 私[わたし]は兄[あに]に古[ふる]い自転車[じてんしゃ]を直[なお]してもらいました。",
+            "Correct. The order is 私[わたし]は兄[あに]に古[ふる]い自転車[じてんしゃ]を直[なお]してもらいました。"
           ]
         ],
         [
-          "手伝[てつだ]ってもらわなかった",
+          "古[ふる]い",
           [
-            "Tepat. Bentuk negatif lampau verba golongan 1 もらう adalah もらわなかった, cocok untuk menyatakan tidak meminta bantuan siapa pun.",
-            "Correct. The past negative of Group 1 もらう is もらわなかった, fitting naturally for saying you did not have anyone help."
+            "古[ふる]い menerangkan 自転車[じてんしゃ]を di slot kedua.",
+            "古[ふる]い modifies 自転車[じてんしゃ]を in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya dibantu staf perpustakaan mencari buku tua itu”, tetapi salah memilih partikel untuk staf perpustakaan. Pilih kalimat yang tepat.",
-        "A learner wants to say “I had a library staff member help me look for that old book,” but chose the wrong particle for the staff member. Choose the correct sentence."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu dibantu senior mengecek karangan bahasa Jepangmu.",
+        "Complete this sentence to say you had a senior check your Japanese essay."
       ],
-      "stem": "私[わたし]は図書館[としょかん]の人[ひと]が古[ふる]い本[ほん]を探[さが]してもらいました。",
-      "choices": [
-        [
-          "私[わたし]は図書館[としょかん]の人[ひと]で古[ふる]い本[ほん]を探[さが]してもらいました。",
+      "stem": "",
+      "explanation": [
+        "Jika penerima bantuan adalah subjek dan pemberi ditandai に, gunakan Vて + もらいました: 見[み]てもらいました.",
+        "When the receiver is subject and the helper is marked with に, use Vて + もらいました: 見[み]てもらいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "私[わたし]は先輩[せんぱい]に日本語[にほんご]の作文[さくぶん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Partikel で menandai tempat atau alat, bukan orang yang memberikan bantuan dalam pola 〜てもらう.",
-            "The particle で marks a location or tool, not the person providing help in 〜てもらう."
+            "meminta diperiksa (見[み]る + てもらう · lampau) · sopan",
+            "had it checked (見[み]る + てもらう · past) · polite"
           ]
         ],
-        [
-          "私[わたし]は図書館[としょかん]の人[ひと]に古[ふる]い本[ほん]を探[さが]してもらいました。",
+        "accepted": [
           [
-            "Tepat. Dalam pola Aは Bに Vて もらう, pemberi bantuan (図書館[としょかん]の人[ひと]) wajib ditandai partikel に.",
-            "Correct. In Aは Bに Vて もらう, the helper (図書館[としょかん]の人[ひと]) must be marked with the particle に."
+            "見[み]てもらいました"
+          ],
+          [
+            "みてもらいました"
+          ],
+          [
+            "直[なお]してもらいました"
+          ],
+          [
+            "なおしてもらいました"
           ]
         ],
-        [
-          "私[わたし]に図書館[としょかん]の人[ひと]は古[ふる]い本[ほん]を探[さが]してもらいました。",
-          [
-            "Menjadikan 図書館[としょかん]の人[ひと]は sebagai subjek membalik arti seolah staf perpustakaan yang meminta bantuan kepadamu.",
-            "Making 図書館[としょかん]の人[ひと]は the subject reverses the meaning as if the librarian got help from you."
-          ]
-        ],
-        [
-          "私[わたし]は図書館[としょかん]の人[ひと]を古[ふる]い本[ほん]に探[さが]してもらいました。",
-          [
-            "Partikel を dan に tertukar; 古[ふる]い本[ほん] adalah objek yang dicari (を) dan 図書館[としょかん]の人[ひと] adalah pemberi bantuan (に).",
-            "The particles を and に are swapped; 古[ふる]い本[ほん] is the object searched for (を) and 図書館[としょかん]の人[ひと] is the helper (に)."
-          ]
+        "sample": "私[わたし]は先輩[せんぱい]に日本語[にほんご]の作文[さくぶん]を見[み]てもらいました。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]てくれました",
+              "みてくれました"
+            ],
+            "feedback": [
+              "Subjeknya 私[わたし]は dan pemberinya 先輩[せんぱい]に (dengan に), jadi pakai 見[み]てもらいました.",
+              "The subject is 私[わたし]は and the helper is 先輩[せんぱい]に (with に), so use 見[み]てもらいました."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]てあげました",
+              "みてあげました"
+            ],
+            "feedback": [
+              "Di sini kamu menerima bantuan dari senior, bukan memberi. Pakai 見[み]てもらいました.",
+              "Here you received help from your senior, not gave it. Use 見[み]てもらいました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu minta dijelaskan jalan menuju museum kepada petugas stasiun.",
+        "Complete this sentence to say you had a station clerk explain the way to the museum."
+      ],
+      "stem": "",
+      "explanation": [
+        "Subjek penerima bantuan + 駅員[えきいん]さんに memakai Vて + もらいました: 教[おし]えてもらいました.",
+        "Receiver subject + 駅員[えきいん]さんに takes Vて + もらいました: 教[おし]えてもらいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "道[みち]が分[わ]からなかったので、駅員[えきいん]さんに美術館[びじゅつかん]までの道[みち]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "minta diberi tahu (教[おし]える + てもらう · lampau) · sopan",
+            "had them tell me (教[おし]える + てもらう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "教[おし]えてもらいました"
+          ],
+          [
+            "おしえてもらいました"
+          ]
+        ],
+        "sample": "道[みち]が分[わ]からなかったので、駅員[えきいん]さんに美術館[びじゅつかん]までの道[みち]を教[おし]えてもらいました。",
+        "traps": [
+          {
+            "patterns": [
+              "教[おし]えてくれました",
+              "おしえてくれました"
+            ],
+            "feedback": [
+              "Karena pemberi bantuan ditandai に (駅員[えきいん]さんに), predikatnya harus 教[おし]えてもらいました.",
+              "Because the helper is marked with に (駅員[えきいん]さんに), the predicate must be 教[おし]えてもらいました."
+            ]
+          },
+          {
+            "patterns": [
+              "教[おし]えてあげました",
+              "おしえてあげました"
+            ],
+            "feedback": [
+              "Kamu menerima bantuan dari petugas stasiun, jadi gunakan 教[おし]えてもらいました.",
+              "You received help from the clerk, so use 教[おし]えてもらいました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana kamu memperbaiki komputer yang rusak. Jawab bahwa kamu minta diperbaiki teman.",
+        "Your friend asks how you fixed your broken computer. Reply that you had a friend fix it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Dengan pemberi bantuan 友達[ともだち]に, gunakan 直[なお]してもらいました.",
+        "With helper 友達[ともだち]に, use 直[なお]してもらいました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "パソコン、自分[じぶん]で直[なお]したんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、パソコンに詳[くわ]しい友達[ともだち]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "minta diperbaiki (直[なお]す + てもらう · lampau) · sopan",
+            "had it fixed (直[なお]す + てもらう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "直[なお]してもらいました"
+          ],
+          [
+            "なおしてもらいました"
+          ]
+        ],
+        "sample": "いいえ、パソコンに詳[くわ]しい友達[ともだち]に直[なお]してもらいました。",
+        "traps": [
+          {
+            "patterns": [
+              "直[なお]してくれました",
+              "なおしてくれました"
+            ],
+            "feedback": [
+              "Perhatikan partikel に pada 友達[ともだち]に: pasangannya adalah 直[なお]してもらいました.",
+              "Notice the particle に on 友達[ともだち]に: it pairs with 直[なお]してもらいました."
+            ]
+          },
+          {
+            "patterns": [
+              "直[なお]してあげました",
+              "なおしてあげました"
+            ],
+            "feedback": [
+              "Temanmu yang membantumu, jadi gunakan 直[なお]してもらいました.",
+              "Your friend helped you, so use 直[なお]してもらいました."
+            ]
+          }
+        ]
+      }
     }
   ]
 };
