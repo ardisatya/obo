@@ -2,6 +2,7 @@ import {useCallback,useEffect,useRef,useState} from 'react';
 import type {LearnCourseId} from '../learn-shared';
 import type {MockCatalog as MockCatalogData,MockHistoryItem,MockSaveDraftInput,MockSession,MockSubmitSectionInput,MockTimerMode} from '../mock-shared';
 import {useLanguage} from '../language';
+import {useDelayedFlag} from '../motion';
 import MockCatalog from './MockCatalog';
 import MockWorkspace from './MockWorkspace';
 import MockResultView from './MockResultView';
@@ -11,20 +12,26 @@ import './mock.css';
 type Props={
  course:LearnCourseId;
  active:boolean;
+ initialCatalog?:MockCatalogData|null;
+ initialHistory?:MockHistoryItem[];
  onOpenGrammar:(objectiveId:string)=>void;
  onOpenSettings:()=>void;
  onExamLockChange:(locked:boolean)=>void;
 };
 
-export default function MockExam({course,active,onOpenGrammar,onOpenSettings,onExamLockChange}:Props){
+export default function MockExam({course,active,initialCatalog,initialHistory,onOpenGrammar,onOpenSettings,onExamLockChange}:Props){
  const {t,language}=useLanguage();
- const [catalog,setCatalog]=useState<MockCatalogData|null>(null);
- const [selectedId,setSelectedId]=useState<string>('');
- const [history,setHistory]=useState<MockHistoryItem[]>([]);
+ const [catalog,setCatalog]=useState<MockCatalogData|null>(initialCatalog??null);
+ const [selectedId,setSelectedId]=useState<string>(()=>initialCatalog?.exams[0]?.id??'');
+ const [history,setHistory]=useState<MockHistoryItem[]>(()=>initialHistory??[]);
  const [session,setSession]=useState<MockSession|null>(null);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
+ const showLoading=useDelayedFlag(!catalog&&!error,140);
  const alive=useRef(true);
+ const skipInitialCatalog=useRef(Boolean(initialCatalog));
+ const skipInitialHistory=useRef(Boolean(initialCatalog&&initialHistory!==undefined));
+ const renderedCourse=useRef(course);
 
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
 
@@ -47,14 +54,26 @@ export default function MockExam({course,active,onOpenGrammar,onOpenSettings,onE
  },[course]);
 
  useEffect(()=>{
-  setSession(null);
-  setSelectedId('');
-  setHistory([]);
+  if(skipInitialCatalog.current&&renderedCourse.current===course){
+   skipInitialCatalog.current=false;
+   return;
+  }
+  const courseChanged=renderedCourse.current!==course;
+  renderedCourse.current=course;
+  if(courseChanged){
+   setSession(null);
+   setSelectedId('');
+   setHistory([]);
+  }
   void refreshCatalog(course);
  },[course,language,refreshCatalog]);
 
  useEffect(()=>{
   if(!selectedId)return;
+  if(skipInitialHistory.current&&renderedCourse.current===course&&!session){
+   skipInitialHistory.current=false;
+   return;
+  }
   let cancelled=false;
   void window.obo.mock.history(selectedId,course).then(items=>{
    if(!cancelled&&alive.current)setHistory(items);
@@ -143,7 +162,7 @@ export default function MockExam({course,active,onOpenGrammar,onOpenSettings,onE
  }
 
  if(!catalog){
-  return <p role="status" className="mock-loading">{t('Menyiapkan simulasi JLPT…','Loading JLPT mock exams…')}</p>;
+  return showLoading?<p role="status" className="mock-loading">{t('Menyiapkan simulasi JLPT…','Loading JLPT mock exams…')}</p>:null;
  }
 
  if(session&&session.status==='completed'){

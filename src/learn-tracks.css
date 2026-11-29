@@ -29,8 +29,9 @@
  .learn-track-header .learn-track-tabs button{min-width:0;padding-inline:var(--space-4);}
 }
 .learn-course-view{display:flex;flex:1;min-height:0;min-width:0;}
-.learn-course-view[data-dir="forward"] :is(.learn-route-view[data-dir="fade"]>*,.lexicon-view[data-dir="fade"]>*){animation:obo-slide-in-right var(--duration-fluid) var(--ease-fluid);}
-.learn-course-view[data-dir="back"] :is(.learn-route-view[data-dir="fade"]>*,.lexicon-view[data-dir="fade"]>*){animation:obo-slide-in-left var(--duration-fluid) var(--ease-fluid);}
+.learn-course-view[data-dir="fade"] .learn-route-view[data-dir="fade"]>*{animation:none;}
+.learn-course-view[data-dir="forward"] :is(.learn-route-view[data-dir="fade"]>*,.lexicon-view[data-dir="fade"]>*,.reading-shell>*,.listening-shell>*,.mock-root>*){animation:obo-course-in-forward 190ms var(--ease-fluid);}
+.learn-course-view[data-dir="back"] :is(.learn-route-view[data-dir="fade"]>*,.lexicon-view[data-dir="fade"]>*,.reading-shell>*,.listening-shell>*,.mock-root>*){animation:obo-course-in-back 190ms var(--ease-fluid);}
 .learn-track-stage{position:relative;display:flex;flex:1;min-height:0;min-width:0;}
 .learn-track-view{display:flex;flex:1;min-height:0;min-width:0;}
 .learn-track-view[data-dir="forward"]:not([hidden]):not(.is-leaving){z-index:2;animation:obo-slide-in-right var(--duration-fluid) var(--ease-fluid);}

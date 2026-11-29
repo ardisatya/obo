@@ -59,8 +59,10 @@ export default function Learn({active,course,initialCatalog,initialUnitPreview,j
   useEffect(()=>{
     const id=++epoch.current;setError('');
     if(route.kind==='catalog'){
-      setRouteDir(routeDepth(route)>=routeDepth(displayedRef.current)?'forward':'back');
-      setPractice(null);setLesson(null);setUnit(null);setDisplayedRoute(route);root.current?.scrollTo(0,0);
+      if(displayedRef.current.kind!=='catalog'){
+        setRouteDir(routeDepth(route)>=routeDepth(displayedRef.current)?'forward':'back');
+        setPractice(null);setLesson(null);setUnit(null);setDisplayedRoute(route);root.current?.scrollTo(0,0);
+      }
       if(catalog)setLoading(false);
       return;
     }

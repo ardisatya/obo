@@ -145,6 +145,17 @@ test('directional glides, sliding pills, ambient scenes, Settings, AI panel, Lea
   await expect(page.getByRole('heading', { name: 'Kanji Jepang', exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Grammar', exact: true }).click();
   await expect(page.locator('#track-panel-grammar')).toHaveAttribute('data-dir', 'back');
+  // Switching JLPT N5 <-> N4 keeps .learn-route-view at data-dir="fade" (no frame-2 animation restart) and preloads all tracks cleanly.
+  if (await page.getByRole('button', { name: 'N4', exact: true }).count()) {
+    await page.getByRole('button', { name: 'N4', exact: true }).click();
+    await expect(page.locator('.learn-course-view')).toHaveAttribute('data-dir', 'forward');
+    await expect(page.locator('#track-panel-grammar .learn-route-view')).toHaveAttribute('data-dir', 'fade');
+    await expect(page.getByRole('button', { name: 'N4', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: 'N5', exact: true }).click();
+    await expect(page.locator('.learn-course-view')).toHaveAttribute('data-dir', 'back');
+    await expect(page.locator('#track-panel-grammar .learn-route-view')).toHaveAttribute('data-dir', 'fade');
+    await expect(page.getByRole('button', { name: 'N5', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  }
   // Switching units in Unit overview crossfades smoothly with vertical direction and settles cleanly.
   await page.locator('.curriculum-unit').nth(1).click();
   await expect(page.locator('.curriculum-preview-pane:not(.is-leaving)')).toHaveAttribute('data-dir', 'forward');

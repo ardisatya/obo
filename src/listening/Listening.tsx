@@ -10,6 +10,7 @@ import './listening.css';
 type Props={
  course:LearnCourseId;
  active:boolean;
+ initialCatalog?:ListeningCatalog|null;
  onOpenGrammar:(objectiveId:string)=>void;
  onOpenSettings:()=>void;
  onExamLockChange?:(locked:boolean)=>void;
@@ -17,17 +18,19 @@ type Props={
 
 const readErr=(e:unknown)=>String(e instanceof Error?e.message:e).replace(/^Error invoking remote method '[^']+': Error: /,'');
 
-export default function Listening({course,onOpenGrammar,onOpenSettings,onExamLockChange}:Props){
+export default function Listening({course,initialCatalog,onOpenGrammar,onOpenSettings,onExamLockChange}:Props){
  const {t,language}=useLanguage();
- const [catalog,setCatalog]=useState<ListeningCatalog|null>(null);
+ const [catalog,setCatalog]=useState<ListeningCatalog|null>(initialCatalog??null);
  const [session,setSession]=useState<ListeningSession|null>(null);
- const [loading,setLoading]=useState(true);
+ const [loading,setLoading]=useState(!initialCatalog);
  const [busy,setBusy]=useState(false);
  const [error,setError]=useState('');
  const showLoading=useDelayedFlag(loading,140);
  const epoch=useRef(0);
  const sessionRef=useRef<ListeningSession|null>(null);
  sessionRef.current=session;
+ const skipInitialFetch=useRef(Boolean(initialCatalog));
+ const renderedCourse=useRef(course);
 
  async function refreshCatalog(targetCourse:LearnCourseId){
   const id=++epoch.current;
@@ -46,11 +49,17 @@ export default function Listening({course,onOpenGrammar,onOpenSettings,onExamLoc
  }
 
  useEffect(()=>{
-  onExamLockChange?.(false);
-  void refreshCatalog(course);
- },[course]);
-
- useEffect(()=>{
+  if(skipInitialFetch.current&&renderedCourse.current===course){
+   skipInitialFetch.current=false;
+   return;
+  }
+  const courseChanged=renderedCourse.current!==course;
+  renderedCourse.current=course;
+  if(courseChanged){
+   onExamLockChange?.(false);
+   void refreshCatalog(course);
+   return;
+  }
   let alive=true;
   const activeSession=sessionRef.current;
   void Promise.all([
@@ -59,8 +68,9 @@ export default function Listening({course,onOpenGrammar,onOpenSettings,onExamLoc
   ]).then(([nextCatalog,nextSession])=>{
    if(!alive)return;
    setCatalog(nextCatalog);
+   setLoading(false);
    if(nextSession)setSession(prev=>prev?.id===nextSession.id?nextSession:prev);
-  }).catch(e=>{if(alive)setError(readErr(e));});
+  }).catch(e=>{if(alive){setError(readErr(e));setLoading(false);}});
   return()=>{alive=false;};
  },[language,course]);
 

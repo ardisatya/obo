@@ -240,6 +240,8 @@ svg { flex-shrink: 0; }
 @keyframes obo-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes obo-slide-in-right { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @keyframes obo-slide-in-left { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+@keyframes obo-course-in-forward { from { opacity: .68; transform: translateX(8px); } to { opacity: 1; transform: none; } }
+@keyframes obo-course-in-back { from { opacity: .68; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 @keyframes obo-track-out-forward { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-10px); } }
 @keyframes obo-track-out-back { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(10px); } }
 @keyframes obo-step-in-forward { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
