@@ -29,7 +29,7 @@ type CourseBundle={
  listeningCatalog:ListeningCatalog|null;
  mock:{catalog:MockCatalog;history:MockHistoryItem[]}|null;
 };
-type Props={active:boolean;script:LearnScript;onScriptChange:(script:FuriganaMode)=>Promise<void>;course:LearnCourseId;onCourseChange:(course:LearnCourseId)=>Promise<void>;aiConfigured:boolean;onOpenSettings:()=>void};
+type Props={active:boolean;script:LearnScript;scriptError?:{attempted:FuriganaMode;message:string}|null;onRetryScript?:(script:FuriganaMode)=>void;onFuriganaLockChange?:(locked:boolean)=>void;course:LearnCourseId;onCourseChange:(course:LearnCourseId)=>Promise<void>;aiConfigured:boolean;onOpenSettings:()=>void};
 
 async function loadCourseBundle(course:LearnCourseId):Promise<CourseBundle>{
  const [state,grammarCatalog,readingCatalog,listeningCatalog,mockCatalog]=await Promise.all([
@@ -78,17 +78,14 @@ export default function LearnTracks(props:Props){
 }
 
 type WorkspaceProps=Props & {courses:LearnCourseId[]};
-function TrackWorkspace({active,script,onScriptChange,course,courses,onCourseChange,aiConfigured,onOpenSettings}:WorkspaceProps){
+function TrackWorkspace({active,script,scriptError,onRetryScript,onFuriganaLockChange,course,courses,onCourseChange,aiConfigured,onOpenSettings}:WorkspaceProps){
  const {t}=useLanguage();
  const tracks:{id:LearnTrack;label:string}[]=[{id:'grammar',label:'Grammar'},{id:'vocabulary',label:t('Kosakata','Vocabulary')},{id:'kanji',label:'Kanji'},{id:'reading',label:t('Membaca','Reading')},{id:'listening',label:t('Mendengarkan','Listening')},{id:'mock',label:t('Simulasi','Mock Test')}];
  const [bundle,setBundle]=useState<CourseBundle|null>(null),[courseDir,setCourseDir]=useState<SlideDirection>('fade'),[trackDir,setTrackDir]=useState<SlideDirection>('fade'),[leaving,setLeaving]=useState<{id:LearnTrack;dir:SlideDirection}|null>(null);
  const [courseError,setCourseError]=useState(''),[error,setError]=useState(''),[changing,setChanging]=useState(false),[busy,setBusy]=useState(false),[jump,setJump]=useState<{track:ItemTrack;unitId:string;nonce:number}>(),[grammarJump,setGrammarJump]=useState<{id:string;nonce:number}>(),[readingExamLocked,setReadingExamLocked]=useState(false),[listeningExamLocked,setListeningExamLocked]=useState(false),[mockExamLocked,setMockExamLocked]=useState(false);
- const [pendingScript,setPendingScript]=useState<FuriganaMode|null>(null);
- const [scriptError,setScriptError]=useState<{attempted:FuriganaMode;message:string}|null>(null);
  const state=bundle?.state??null;
  const showStateLoading=useDelayedFlag(!bundle&&!error,120);
- const shownScript=pendingScript??script;
- const tabs=useRef(new Map<LearnTrack,HTMLButtonElement>()),tabListRef=useRef<HTMLDivElement>(null),tabPillRef=useRef<HTMLSpanElement>(null),lock=useRef(false),alive=useRef(true),scriptLock=useRef(false),leaveTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined),courseEpoch=useRef(0),inFlightCourse=useRef<LearnCourseId|null>(null);
+ const tabs=useRef(new Map<LearnTrack,HTMLButtonElement>()),tabListRef=useRef<HTMLDivElement>(null),tabPillRef=useRef<HTMLSpanElement>(null),lock=useRef(false),alive=useRef(true),leaveTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined),courseEpoch=useRef(0),inFlightCourse=useRef<LearnCourseId|null>(null);
  const bundleRef=useRef<CourseBundle|null>(null);bundleRef.current=bundle;
  useSlidingIndicator(tabListRef,tabPillRef,state?.selected??null);
 
@@ -160,15 +157,6 @@ function TrackWorkspace({active,script,onScriptChange,course,courses,onCourseCha
   }catch(e){if(alive.current)setError(String(e));}finally{lock.current=false;if(alive.current)setBusy(false);}
  }
 
- async function changeScript(next:FuriganaMode){
-  if(scriptLock.current)return;
-  scriptLock.current=true;setPendingScript(next);setScriptError(null);
-  try{await onScriptChange(next);}catch(error){
-   const message=String(error instanceof Error?error.message:error).replace(/^Error invoking remote method '[^']+': Error: /,'');
-   if(alive.current)setScriptError({attempted:next,message});
-  }finally{scriptLock.current=false;if(alive.current)setPendingScript(null);}
- }
-
  function openGrammarObjective(objectiveId:string){
   setGrammarJump({id:objectiveId,nonce:Date.now()});
   void select('grammar');
@@ -178,16 +166,17 @@ function TrackWorkspace({active,script,onScriptChange,course,courses,onCourseCha
 
  const shownCourse=bundle?.course??course;
  const furiganaLocked=(readingExamLocked&&state?.selected==='reading')||(listeningExamLocked&&state?.selected==='listening')||(mockExamLocked&&state?.selected==='mock');
- return <LearnScriptContext.Provider value={furiganaLocked?'kanji':shownScript}><div className="learn-tracks">
+ useEffect(()=>{onFuriganaLockChange?.(furiganaLocked);},[furiganaLocked,onFuriganaLockChange]);
+ useEffect(()=>()=>{onFuriganaLockChange?.(false);},[onFuriganaLockChange]);
+ return <LearnScriptContext.Provider value={furiganaLocked?'kanji':script}><div className="learn-tracks">
   {courseError&&<p className="learn-error" role="alert">{t('Level belum dapat dibuka.','Could not open this level.')} {courseError}</p>}
   <div className="learn-track-header">
    {courses.length>1&&<div className="learn-course-select" role="group" aria-label={t('Level JLPT','JLPT level')}>
     {courses.map(value=><button type="button" key={value} className="secondary-button" disabled={changing} aria-pressed={shownCourse===value} onClick={()=>void selectCourse(value)}>{value==='jlpt-n4'?'N4':'N5'}</button>)}
    </div>}
    <div ref={tabListRef} className="learn-track-tabs" data-loading={!state||undefined} role="tablist" aria-label={t('Bagian Learn','Learn tracks')}><span ref={tabPillRef} className="sliding-pill" aria-hidden="true"/>{tracks.map((track,index)=><button key={track.id} ref={el=>{if(el)tabs.current.set(track.id,el);}} role="tab" id={`track-tab-${track.id}`} aria-controls={`track-panel-${track.id}`} aria-selected={state?.selected===track.id} tabIndex={state?.selected===track.id?0:-1} disabled={busy||!state} onClick={()=>void select(track.id)} onKeyDown={event=>key(event,index)}>{track.label}</button>)}</div>
-   <label className="learn-furigana-control" title={furiganaLocked?t('Furigana otomatis nonaktif selama Mode Ujian','Furigana is automatically disabled during Exam Mode'):undefined}><input aria-label={t('Tampilkan furigana','Show furigana')} type="checkbox" role="switch" checked={furiganaLocked?false:shownScript==='furigana'} disabled={furiganaLocked||pendingScript!==null} onChange={event=>void changeScript(event.target.checked?'furigana':'kanji')}/><span className="learn-furigana-switch" aria-hidden="true"/>Furigana</label>
   </div>
-  {scriptError&&<div className="learn-error learn-script-error" role="alert"><p>{t('Pengaturan furigana belum tersimpan.','Furigana preference could not be saved.')} {scriptError.message}</p><button className="secondary-button" onClick={()=>void changeScript(scriptError.attempted)}>{t('Coba simpan lagi','Try saving again')}</button></div>}
+  {scriptError&&<div className="learn-error learn-script-error" role="alert"><p>{t('Pengaturan furigana belum tersimpan.','Furigana preference could not be saved.')} {scriptError.message}</p><button className="secondary-button" onClick={()=>onRetryScript?.(scriptError.attempted)}>{t('Coba simpan lagi','Try saving again')}</button></div>}
   {error&&<div className="learn-error" role="alert"><p>{t('Bagian Learn belum dapat dibuka.','Could not open the Learn workspace.')} {error}</p><button className="secondary-button" onClick={()=>state?void select(state.selected):void loadCourse(course)}>{t('Coba lagi','Try again')}</button></div>}
   {showStateLoading&&<p role="status">{t('Menyiapkan Learn…','Loading Learn…')}</p>}
   {bundle&&<div key={bundle.course} className="learn-course-view" data-dir={courseDir}><div className="learn-track-stage">{tracks.map(track=>{const selected=bundle.state.selected===track.id,isLeaving=leaving?.id===track.id&&!selected;return <div className={`learn-track-view${isLeaving?' is-leaving':''}`} data-dir={selected?trackDir:isLeaving?leaving.dir:undefined} role="tabpanel" tabIndex={-1} key={track.id} id={`track-panel-${track.id}`} aria-labelledby={`track-tab-${track.id}`} aria-hidden={!selected||undefined} hidden={!selected&&!isLeaving} inert={!selected}>

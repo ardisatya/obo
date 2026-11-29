@@ -33,6 +33,8 @@ type ToolbarProps = {
   studyActive?: boolean; libraryActive?: boolean; settingsActive?: boolean; onStudy: () => void;
   learnActive?: boolean; onLearn:()=>void;
   speakingActive?: boolean; onSpeaking?:()=>void;
+  furiganaVisible?: boolean; furiganaChecked?: boolean; furiganaLocked?: boolean; furiganaPending?: boolean;
+  onFuriganaChange?: (enabled: boolean) => void;
 };
 export function WorkspaceToolbar(props: ToolbarProps) {
   const { t } = useLanguage();
@@ -65,6 +67,11 @@ export function WorkspaceToolbar(props: ToolbarProps) {
           </div>}
         </div>
       </>}
+      {props.furiganaVisible && <label className="toolbar-furigana" title={props.furiganaLocked ? t('Furigana otomatis nonaktif selama Mode Ujian', 'Furigana is automatically disabled during Exam Mode') : undefined}>
+        <input aria-label={t('Tampilkan furigana', 'Show furigana')} type="checkbox" role="switch" checked={Boolean(props.furiganaChecked)} disabled={Boolean(props.furiganaLocked || props.furiganaPending)} onChange={e => props.onFuriganaChange?.(e.target.checked)} />
+        <span className="toolbar-furigana-switch" aria-hidden="true" />
+        <span>Furigana</span>
+      </label>}
       <IconButton label={props.settings?.theme === 'dark' ? t('Tema terang', 'Light theme') : t('Tema gelap', 'Dark theme')} onClick={() => props.onSave({ theme: props.settings?.theme === 'dark' ? 'light' : 'dark' })}>{props.settings?.theme === 'dark' ? <Sun size={21} /> : <Moon size={21} />}</IconButton>
       <IconButton label={t('Pengaturan', 'Settings')} active={props.settingsActive} onClick={props.onSettings}><SettingsIcon size={21} /></IconButton>
     </div>

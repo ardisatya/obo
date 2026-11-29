@@ -23,10 +23,11 @@ test('the whole settings card scrolls from the heading without cutting a second 
  expect((await title.boundingBox())!.y).toBeLessThan(before);
  await expect(page.getByRole('navigation',{name:'Navigasi aplikasi'})).toBeInViewport({ratio:1});
  await settings().evaluate(el=>el.scrollTop=0);
- const appearance=settings().locator('.calm-group').first();
- await expect(appearance.getByRole('heading',{name:'Tampilan',exact:true})).toBeInViewport({ratio:1});
- await appearance.getByRole('button',{name:'Gelap',exact:true}).scrollIntoViewIfNeeded();await expect(appearance.getByRole('button',{name:'Gelap',exact:true})).toBeInViewport({ratio:1});
- await appearance.getByRole('slider',{name:'Lebar bacaan',exact:true}).scrollIntoViewIfNeeded();await expect(appearance.getByRole('slider',{name:'Lebar bacaan',exact:true})).toBeInViewport({ratio:1});
+ const general=settings().locator('.calm-group').first();
+ await expect(general.getByRole('heading',{name:'Umum',exact:true})).toBeInViewport({ratio:1});
+ await general.getByRole('button',{name:'Gelap',exact:true}).scrollIntoViewIfNeeded();await expect(general.getByRole('button',{name:'Gelap',exact:true})).toBeInViewport({ratio:1});
+ const widthSlider=settings().getByRole('slider',{name:'Lebar bacaan',exact:true});
+ await widthSlider.scrollIntoViewIfNeeded();await expect(widthSlider).toBeInViewport({ratio:1});
 });
 
 test('expanded storage attribution and the footer can be reached fully in both themes and desktop sizes',async()=>{
@@ -36,7 +37,7 @@ test('expanded storage attribution and the footer can be reached fully in both t
   for(const theme of ['light','dark']){
    const themeButton=settings().getByRole('button',{name:theme==='dark'?'Gelap':'Terang',exact:true});await themeButton.scrollIntoViewIfNeeded();await themeButton.click();await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
    await settings().evaluate(el=>el.scrollTop=0);
-   await expect(settings().getByRole('heading',{name:'Tampilan',exact:true})).toBeInViewport({ratio:1});
+   await expect(settings().getByRole('heading',{name:'Umum',exact:true})).toBeInViewport({ratio:1});
    await page.screenshot({path:`.impeccable/review/settings-scroll-${width}-${theme}-top.png`,animations:'disabled'});
    const summary=settings().locator('.calm-attribution summary');await summary.scrollIntoViewIfNeeded();
    if(!await settings().locator('.calm-attribution details').getAttribute('open').then(value=>value!==null))await summary.click();

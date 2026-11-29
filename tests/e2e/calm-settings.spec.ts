@@ -15,7 +15,11 @@ test('Calm Overview is a page with actual data and automatically persisted readi
   await page.getByRole('button',{name:'Pengaturan',exact:true}).click();
   const settings=page.getByRole('region',{name:'Pengaturan',exact:true});
   await expect(settings).toBeVisible();await expect(page.getByRole('dialog',{name:'Pengaturan'})).toHaveCount(0);
-  for(const name of ['Tampilan','Penjelasan AI','Kamus offline','Penyimpanan & atribusi'])await expect(settings.getByRole('heading',{name,exact:true})).toBeVisible();
+  for(const name of ['Umum','Pembaca Buku','Penjelasan AI','Kamus offline','Penyimpanan & atribusi'])await expect(settings.getByRole('heading',{name,exact:true})).toBeVisible();
+  await expect(settings.getByRole('heading',{name:'Suara & Percakapan',exact:true})).toHaveCount(0);
+  await expect(settings.getByRole('switch',{name:/Furigana/})).toHaveCount(0);
+  await expect(settings.getByText('Model',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Percakapan',exact:true})).toHaveCount(0);
   await expect(settings.locator('.calm-data-path')).toHaveText(dataPath);
   await expect(settings.getByRole('checkbox',{name:/JMdict/})).toBeChecked();
   await page.screenshot({animations:'disabled',path:'.impeccable/review/calm-settings-light.png'});
@@ -54,12 +58,13 @@ test('compact page keeps controls reachable, imports a real dictionary and selec
   const env=path.join(dataPath,'config.env');await writeFile(env,'OPENROUTER_API_KEY=test-only-no-network\nOPENROUTER_MODEL=example/local-configuration\n');
   await app.evaluate(({dialog},filename)=>{(dialog as any).showOpenDialog=async()=>({canceled:false,filePaths:[filename]});},env);
   await settings.getByRole('button',{name:'Pilih file .env',exact:true}).click();
-  await expect(settings.getByText('example/local-configuration',{exact:true})).toBeVisible();
+  await expect(settings.getByText('example/local-configuration')).toHaveCount(0);
   await expect(settings.getByText('Kunci tersedia',{exact:true})).toBeVisible();
   await expect(settings.getByText(env,{exact:true})).toBeVisible();
   await app.evaluate(({dialog})=>{(dialog as any).showOpenDialog=async()=>({canceled:true,filePaths:[]});});
   await settings.getByRole('button',{name:'Pilih file .env',exact:true}).click();
-  await expect(settings.getByText('example/local-configuration',{exact:true})).toBeVisible();
+  await expect(settings.getByText('Kunci tersedia',{exact:true})).toBeVisible();
+  await expect(settings.getByText(env,{exact:true})).toBeVisible();
   await settings.evaluate(el=>el.scrollTop=0);
   await page.screenshot({animations:'disabled',path:'.impeccable/review/calm-settings-compact-light.png'});
   await settings.getByRole('button',{name:'Gelap',exact:true}).click();

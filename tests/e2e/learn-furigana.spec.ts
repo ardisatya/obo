@@ -47,14 +47,14 @@ test('the shared switch preserves grammar spellings, draft writing, and saved pr
 
  await app.close();
  await launch();
+ await expect(mode()).toHaveCount(0);
  await openLesson();
- await expect(mode()).toBeChecked();
+ await expect(page.locator('header.workspace-toolbar').getByRole('switch',{name:'Tampilkan furigana',exact:true})).toBeChecked();
  await expect(example().locator('ruby rt')).toHaveText(['わたし','がくせい']);
  await page.getByRole('button',{name:'Pengaturan',exact:true}).click();
- const settings=page.getByRole('switch',{name:/Furigana/});
- await expect(settings).toBeChecked();
- await settings.uncheck();
+ await expect(page.getByRole('switch',{name:/Furigana/})).toHaveCount(0);
  await page.keyboard.press('Escape');
+ await mode().uncheck();
  await expect(mode()).not.toBeChecked();
  await expect(example()).toHaveText('私は学生です。');
 });

@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 let app: ElectronApplication, page: Page, dataPath: string;
+test.skip(process.env.OBO_ENABLE_SPEAKING !== '1', 'Percakapan (Speaking) is pending behind OBO_ENABLE_SPEAKING=1.');
 
 async function launch() {
   app = await electron.launch({
