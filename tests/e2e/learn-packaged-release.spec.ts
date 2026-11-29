@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const executablePath=process.env.OBO_RELEASE_EXECUTABLE;
 
-test('bundles both languages for N5 and N4 and omits Speak',async()=>{
+test('bundles Obo 2.0.0 bilingual N5 and N4 tracks and omits Speak',async()=>{
  test.skip(!executablePath,'Requires the Windows release executable');
  const dataPath=await mkdtemp(path.join(os.tmpdir(),'obo-learn-packaged-'));
  try{
@@ -13,10 +13,21 @@ test('bundles both languages for N5 and N4 and omits Speak',async()=>{
   try{
    const page=await app.firstWindow();
    expect(await app.evaluate(({app})=>app.isPackaged)).toBe(true);
+   expect(await app.evaluate(({app})=>app.getVersion())).toBe('2.0.0');
    expect(await page.evaluate(()=>typeof window.obo.speaking)).toBe('undefined');
    await expect(page.getByRole('button',{name:'Percakapan',exact:true})).toHaveCount(0);
+
+   // Editorial Reading Desk empty library
+   await expect(page.getByRole('button',{name:'Pilih file EPUB',exact:true})).toBeVisible();
+   await expect(page.getByText('森の帰り道').first()).toBeVisible();
+
    await page.getByRole('button',{name:'Learn',exact:true}).click();
    await expect(page.getByRole('button',{name:'N4',exact:true})).toBeEnabled();
+   await expect(page.getByRole('switch',{name:'Tampilkan furigana',exact:true})).toBeVisible();
+   await expect(page.getByRole('tab',{name:'Membaca',exact:true})).toBeVisible();
+   await expect(page.getByRole('tab',{name:'Mendengarkan',exact:true})).toBeVisible();
+   await expect(page.getByRole('tab',{name:'Simulasi',exact:true})).toBeVisible();
+
    const initial=await page.evaluate(async()=>{
     const n5=await window.obo.learn.catalog('jlpt-n5');
     const lesson=await window.obo.learn.previewLesson('jlpt-n5','G007');
@@ -24,20 +35,58 @@ test('bundles both languages for N5 and N4 and omits Speak',async()=>{
     const n5Practice=await window.obo.learn.startPractice('jlpt-n5','G007');
     const n4Practice=await window.obo.learn.startPractice('jlpt-n4','G140');
     const n5Vocabulary=await window.obo.lexicon.start('vocabulary','V001',false,'jlpt-n5');
-    return {n5,lesson,n4,n4Practice,n5Practice,n5Vocabulary};
+    const readingN5=await window.obo.reading.catalog('jlpt-n5');
+    const readingN4=await window.obo.reading.catalog('jlpt-n4');
+    const listeningN5=await window.obo.listening.catalog('jlpt-n5');
+    const listeningN4=await window.obo.listening.catalog('jlpt-n4');
+    const mockN5=await window.obo.mock.catalog('jlpt-n5');
+    const mockN4=await window.obo.mock.catalog('jlpt-n4');
+    const listenSession=await window.obo.listening.start('jlpt-n5',listeningN5.sets[0].id,'practice',true);
+    const listenAudio=await window.obo.listening.audio({
+     sessionId:listenSession.id,
+     courseId:'jlpt-n5',
+     questionId:listenSession.questions[0].id,
+     turnId:listenSession.questions[0].turns[0].id,
+    });
+    const mockSession=await window.obo.mock.start({courseId:'jlpt-n4',examId:'N4-FULL-03',timerMode:'pauseable',fresh:true});
+    const s1=await window.obo.mock.submitSection({sessionId:mockSession.id,courseId:'jlpt-n4',sectionIndex:0,remainingSec:0,elapsedSec:1,drafts:{}});
+    const b1=await window.obo.mock.advanceBreak(s1.id,'jlpt-n4');
+    const s2=await window.obo.mock.submitSection({sessionId:b1.id,courseId:'jlpt-n4',sectionIndex:1,remainingSec:0,elapsedSec:1,drafts:{}});
+    const s3=await window.obo.mock.advanceBreak(s2.id,'jlpt-n4');
+    const listenQ=s3.questions.find(question=>question.listening?.turns.length)!;
+    const mockAudio=await window.obo.mock.audio({
+     sessionId:s3.id,
+     courseId:'jlpt-n4',
+     questionId:listenQ.id,
+     turnId:listenQ.listening!.turns[0].id,
+    });
+    return {n5,lesson,n4,n4Practice,n5Practice,n5Vocabulary,readingN5,readingN4,listeningN5,listeningN4,mockN5,mockN4,listenAudio,mockAudio};
    });
    expect(initial.n5.version).toBe('1.2.0');
    expect(initial.n5.editorial.status).toBe('approved');
    expect(initial.n5.unitReviews).toHaveLength(20);
    expect(initial.n5.reviews.every(review=>review.questionIds.length===25)).toBe(true);
    expect(initial.lesson.teaching?.version).toBe(2);
-   expect(initial.lesson.questionCount).toBe(4);
+   expect(initial.lesson.questionCount).toBe(5);
    expect(initial.n4Practice.language).toBe('id');
    expect(initial.n5Practice.language).toBe('id');
    expect(initial.n5Vocabulary.language).toBe('id');
+   expect(initial.readingN5.passages).toHaveLength(12);
+   expect(initial.readingN4.passages).toHaveLength(12);
+   expect(initial.listeningN5.sets).toHaveLength(8);
+   expect(initial.listeningN4.sets).toHaveLength(8);
+   expect(initial.mockN5.exams).toHaveLength(5);
+   expect(initial.mockN4.exams).toHaveLength(5);
+   expect(initial.mockN5.exams.reduce((sum,exam)=>sum+exam.totalQuestions,0)).toBe(246);
+   expect(initial.mockN4.exams.reduce((sum,exam)=>sum+exam.totalQuestions,0)).toBe(284);
+   expect(initial.listenAudio).toMatchObject({available:true,source:'bundled',mimeType:'audio/mpeg'});
+   expect(initial.mockAudio).toMatchObject({available:true,source:'bundled',mimeType:'audio/mpeg'});
+   if(initial.listenAudio.available)expect(initial.listenAudio.dataBase64.length).toBeGreaterThan(1000);
+   if(initial.mockAudio.available)expect(initial.mockAudio.dataBase64.length).toBeGreaterThan(1000);
 
    await page.getByRole('button',{name:'Pengaturan',exact:true}).click();
    await expect(page.getByText('Suara & Percakapan',{exact:true})).toHaveCount(0);
+   await expect(page.getByText('Model',{exact:true})).toHaveCount(0);
    await page.getByRole('button',{name:'English',exact:true}).click();
    await expect(page.locator('html')).toHaveAttribute('lang','en');
    await expect(page.getByText('Voice & Speaking',{exact:true})).toHaveCount(0);
@@ -54,6 +103,9 @@ test('bundles both languages for N5 and N4 and omits Speak',async()=>{
     n5Review:await window.obo.learn.startPractice('jlpt-n5',sessionIds.review),
     n5Vocabulary:await window.obo.lexicon.practice(sessionIds.vocabulary,'jlpt-n5'),
     n5Kanji:await window.obo.lexicon.start('kanji','K001',false,'jlpt-n5'),
+    readingN5:await window.obo.reading.catalog('jlpt-n5'),
+    listeningN4:await window.obo.listening.catalog('jlpt-n4'),
+    mockN4:await window.obo.mock.catalog('jlpt-n4'),
    }),{n4:initial.n4Practice.id,n5:initial.n5Practice.id,vocabulary:initial.n5Vocabulary.id,review:initial.n5.unitReviews![0].id});
    expect(english.n4.title).not.toBe(initial.n4.title);
    expect(english.n4Practice).toMatchObject({id:initial.n4Practice.id,language:'en'});
@@ -65,6 +117,9 @@ test('bundles both languages for N5 and N4 and omits Speak',async()=>{
    expect(english.n5Vocabulary).toMatchObject({id:initial.n5Vocabulary.id,language:'en'});
    expect(english.n5Vocabulary.questions[0].prompt).not.toBe(initial.n5Vocabulary.questions[0].prompt);
    expect(english.n5Kanji.language).toBe('en');
+   expect(english.readingN5.passages[0].title).not.toBe(initial.readingN5.passages[0].title);
+   expect(english.listeningN4.sets[0].title).not.toBe(initial.listeningN4.sets[0].title);
+   expect(english.mockN4.exams[0].title).not.toBe(initial.mockN4.exams[0].title);
   }finally{await app.close();}
  }finally{await rm(dataPath,{recursive:true,force:true});}
 });
