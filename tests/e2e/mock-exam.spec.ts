@@ -17,20 +17,48 @@ test('Simulasi JLPT: 6th Learn tab, Pauseable Mini Mock, Furigana lock, 3 sectio
   await page.waitForLoadState('domcontentloaded');
   await mkdir('.impeccable/review',{recursive:true});
 
-  // 1. Navigate to Learn -> 6th tab Simulasi
+  // 1. Navigate to Learn -> 6th tab Simulasi (5 packs per level)
   await page.getByRole('button',{name:'Learn',exact:true}).click();
   await expect(page.getByRole('tab',{name:'Simulasi',exact:true})).toBeVisible();
   await page.getByRole('tab',{name:'Simulasi',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Simulasi Ujian JLPT N5',exact:true})).toBeVisible();
-  await expect(page.locator('.mock-pack-card')).toHaveCount(2);
+  await expect(page.locator('.mock-pack-card')).toHaveCount(5);
   // Verify scroll container (.mock-root) has overflow-y: auto and is scrollable when overflowing.
   expect(await page.locator('.mock-root').evaluate(el=>getComputedStyle(el).overflowY)).toBe('auto');
 
-  // Screenshot 1: Catalog
+  // Screenshot 1: N5 Catalog (5 packs)
   await page.evaluate(()=>document.fonts.ready.then(()=>undefined));
   await page.screenshot({path:'.impeccable/review/mock-catalog.png',animations:'disabled'});
 
-  // 2. Choose Pauseable mode and start Mini Mock N5
+  // 1b. Switch to N4 Catalog (5 packs), open N4-MINI-02 to verify full-sentence Paraphrase & 用法 Word Usage
+  await page.getByRole('button',{name:'N4',exact:true}).click();
+  await page.getByRole('tab',{name:'Simulasi',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Simulasi Ujian JLPT N4',exact:true})).toBeVisible();
+  await expect(page.locator('.mock-pack-card')).toHaveCount(5);
+  await page.screenshot({path:'.impeccable/review/mock-catalog-n4.png',animations:'disabled'});
+  await page.locator('.mock-pack-card').nth(1).click();
+  await page.getByRole('radio',{name:/Boleh Jeda/}).click();
+  await page.getByRole('button',{name:'Mulai Simulasi',exact:true}).click();
+  await expect(page.locator('.mock-topbar')).toBeVisible();
+  // Q8 = Paraphrase (4 full sentences stacked 1-column)
+  await page.locator('.mock-bubble').nth(7).click();
+  await expect(page.locator('.mock-options-list.is-stacked')).toBeVisible();
+  await page.screenshot({path:'.impeccable/review/mock-n4-paraphrase.png',animations:'disabled'});
+  // Q10 = Word Usage (用法 target word pill + 4 full sentences stacked 1-column)
+  await page.locator('.mock-bubble').nth(9).click();
+  await expect(page.locator('.mock-usage-target')).toBeVisible();
+  await expect(page.locator('.mock-options-list.is-stacked')).toBeVisible();
+  await page.screenshot({path:'.impeccable/review/mock-n4-word-usage.png',animations:'disabled'});
+  // Exit N4-MINI-02 back to catalog and return to N5
+  await page.getByRole('button',{name:'Keluar',exact:true}).click();
+  await page.getByRole('button',{name:'Simpan & Keluar',exact:true}).click();
+  await expect(page.locator('.mock-pack-card')).toHaveCount(5);
+  await page.getByRole('button',{name:'N5',exact:true}).click();
+  await page.getByRole('tab',{name:'Simulasi',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Simulasi Ujian JLPT N5',exact:true})).toBeVisible();
+  await expect(page.locator('.mock-pack-card')).toHaveCount(5);
+
+  // 2. Choose Pauseable mode and start Mini Mock N5 (Pack 01)
   await page.getByRole('radio',{name:/Boleh Jeda/}).click();
   await page.getByRole('button',{name:'Mulai Simulasi',exact:true}).click();
   await expect(page.locator('.mock-topbar')).toBeVisible();
