@@ -303,11 +303,15 @@ export default {
           },
           {
             "questionId": "G096-Q6",
-            "heading": "Pesan tentang kegiatan Yui"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G096-Q7",
-            "heading": "Di sofa"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G096-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -488,38 +492,132 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu melihat Yui sedang membaca buku. Perbaiki bentuk kata kerjanya agar kalimat menyampaikan kegiatan itu.",
-      "stem": "ユイさんは本[ほん]を読[よ]んています。",
-      "options": [
-        "読[よ]みています",
-        "読[よ]みます",
-        "読[よ]んでますいます",
-        "読[よ]んでいます"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan kegiatan yang sedang dilakukan ibu sekarang.",
+      "stem": "",
+      "starOrder": {
+        "before": "母[はは]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "昼[ひる]ごはんを",
+        "今[いま]、",
+        "作[つく]っています",
+        "台所[だいどころ]で"
+      ],
+      "answer": 0,
       "feedback": [
-        "読[よ]みて keliru sebagai bentuk て dari 読[よ]む. Bentuk yang dipakai sebelum います adalah 読[よ]んで.",
-        "読[よ]みます adalah bentuk yang sah, misalnya untuk rencana membaca. Untuk melaporkan bahwa Yui sedang membaca, gunakan bentuk て diikuti います.",
-        "読[よ]んで sudah tepat sebagai bentuk て. Tambahkan います langsung setelahnya agar tidak ada ます di tengah.",
-        "読[よ]んで adalah bentuk て yang benar. Saat disambung dengan います, で tetap dipertahankan."
+        "Tepat. Urutannya 母[はは]は今[いま]、台所[だいどころ]で昼[ひる]ごはんを作[つく]っています。",
+        "今[いま]、 menempati slot pertama untuk menandai waktu saat ini.",
+        "作[つく]っています menutup kalimat sebagai predikat sedang berlangsung di slot terakhir.",
+        "台所[だいどころ]で menyebut tempat kegiatan pada slot kedua."
       ]
     },
     {
-      "prompt": "Kamu melihat Nao di sofa, memakai headphone dan mendengarkan musik. Lengkapi kalimat yang menyampaikan kegiatan Nao.",
-      "stem": "ナオさんは音楽[おんがく]を＿＿＿。",
-      "options": [
-        "聞[き]きます",
-        "聞[き]いています",
-        "聞[き]きています",
-        "聞[き]いてします"
-      ],
-      "answer": 1,
-      "feedback": [
-        "聞[き]きます bisa menyampaikan rencana mendengarkan dalam konteks lain. Nao sudah mendengarkan saat kamu melihatnya.",
-        "聞[き]く berubah menjadi 聞[き]いて, lalu diikuti います. Bentuk ini melaporkan kegiatan Nao yang masih berlangsung.",
-        "聞[き]きて keliru sebagai bentuk て dari 聞[き]く. Bentuk yang sesuai adalah 聞[き]いて.",
-        "聞[き]いて sudah benar sebagai bentuk て. Untuk melaporkan kegiatan yang sedang berlangsung di sini, lanjutkan dengan います."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu sedang membaca buku di perpustakaan sekarang.",
+      "stem": "",
+      "explanation": "Ubah 読[よ]む menjadi bentuk て (読[よ]んで) lalu tambahkan います untuk tindakan yang sedang berlangsung: 読[よ]んでいます.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今[いま]、図書館[としょかん]で本[ほん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sedang membaca (読[よ]む) sekarang · sopan"
+        ],
+        "accepted": [
+          [
+            "読[よ]んでいます"
+          ],
+          [
+            "よんでいます"
+          ]
+        ],
+        "sample": "今[いま]、図書館[としょかん]で本[ほん]を読[よ]んでいます。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]みます",
+              "よみます"
+            ],
+            "feedback": "読[よ]みます menyatakan rencana atau kebiasaan umum. Untuk kegiatan yang sedang berlangsung sekarang, gunakan 読[よ]んでいます."
+          },
+          {
+            "patterns": [
+              "読[よ]ています",
+              "よています",
+              "読[よ]みっています",
+              "よみっています"
+            ],
+            "feedback": "Bentuk て dari 読[よ]む adalah 読[よ]んで, sehingga bentuk sedang berlangsungnya 読[よ]んでいます."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya lewat telepon apa yang sedang kamu lakukan. Jawab bahwa kamu sedang menulis surat di kafe.",
+      "stem": "",
+      "explanation": "Gunakan bentuk て dari 書[か]く (書[か]いて) diikuti います: 書[か]いています.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今[いま]、何[なに]をしていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "カフェで手紙[てがみ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sedang menulis (書[か]く) sekarang · sopan"
+        ],
+        "accepted": [
+          [
+            "書[か]いています"
+          ],
+          [
+            "かいています"
+          ]
+        ],
+        "sample": "カフェで手紙[てがみ]を書[か]いています。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]きます",
+              "かきます"
+            ],
+            "feedback": "Pertanyaan tentang kegiatan saat ini (今[いま]) dijawab dengan Vています: 書[か]いています."
+          },
+          {
+            "patterns": [
+              "書[か]っています",
+              "かっています",
+              "書[か]きています",
+              "かきています"
+            ],
+            "feedback": "Bentuk て dari 書[か]く adalah 書[か]いて, sehingga menjadi 書[か]いています."
+          }
+        ]
+      }
     }
   ],
   "formation": {

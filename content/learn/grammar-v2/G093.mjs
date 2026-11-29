@@ -256,11 +256,15 @@ export default {
           },
           {
             "questionId": "G093-Q6",
-            "heading": "Pertanyaan tentang buku"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G093-Q7",
-            "heading": "Saat bertamu"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G093-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -431,38 +435,134 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin bertanya letak buku dengan あります. Partikel apa yang perlu menggantikan で pada kalimat ini?",
-      "stem": "本[ほん]はどこでありますか。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan letak kamar kecil dengan sopan.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "に",
-        "が",
-        "を",
-        "の"
+        "どこに",
+        "お手洗[てあら]い",
+        "ありますか",
+        "は"
       ],
       "answer": 0,
       "feedback": [
-        "に mengikuti どこ dan menandai lokasi keberadaan buku. Kalimatnya menjadi 本[ほん]はどこにありますか。",
-        "Dalam bentuk seperti 本[ほん]があります, が menandai benda yang ada. Bagian setelah どこ di sini perlu menandai lokasi.",
-        "を menandai objek pada banyak kalimat tentang tindakan. Pada pertanyaan ini, partikel setelah どこ harus menandai lokasi keberadaan buku.",
-        "の menghubungkan kata benda dalam frasa posisi seperti 箱[はこ]の中[なか]. Pada pertanyaan letak ini, hubungan antara lokasi dan あります ditandai dengan に."
+        "Tepat. Urutannya すみません、お手洗[てあら]いはどこにありますか。",
+        "お手洗[てあら]い menjadi topik yang dicari di slot pertama.",
+        "ありますか menutup pertanyaan keberadaan benda/tempat di slot terakhir.",
+        "は menandai お手洗[てあら]い sebagai topik di slot kedua."
       ]
     },
     {
-      "prompt": "Kamu baru tiba di rumah teman dan ingin tahu letak dapur. Pilih pelengkap yang meminta petunjuk tempat. 台所[だいどころ] berarti “dapur”.",
-      "stem": "台所[だいどころ]は＿＿＿。",
-      "options": [
-        "ここにありますか",
-        "部屋[へや]にあります",
-        "どこにありますか",
-        "どこがありますか"
-      ],
-      "answer": 2,
-      "feedback": [
-        "ここにありますか gramatikal dan mengecek apakah dapur ada di sini. Kamu sedang meminta lokasi tanpa mengusulkan satu tempat.",
-        "部屋[へや]にあります berbentuk pernyataan bahwa dapur ada di ruangan. Untuk meminta lokasi, gunakan どこ dan penanda tanya か.",
-        "Dengan 台所[だいどころ]は sebagai topik, どこにありますか meminta letak dapur.",
-        "Pada kalimat yang sedang dirangkai, どこ menanyakan lokasi dapur. Pakai に setelah どこ untuk menandai lokasi keberadaan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Kamu membutuhkan kamus di ruang kelas. Tanyakan di mana kamus berada.",
+      "stem": "",
+      "explanation": "Tandai benda yang dicari dengan は lalu tanyakan どこにありますか.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan letak kamus (辞書[じしょ])"
+        ],
+        "accepted": [
+          [
+            "辞書[じしょ]はどこにありますか"
+          ],
+          [
+            "じしょはどこにありますか"
+          ]
+        ],
+        "sample": "すみません、辞書[じしょ]はどこにありますか。",
+        "traps": [
+          {
+            "patterns": [
+              "辞書[じしょ]はどこにいますか",
+              "じしょはどこにいますか"
+            ],
+            "feedback": "います dipakai untuk makhluk hidup. Untuk benda seperti 辞書[じしょ], gunakan どこにありますか."
+          },
+          {
+            "patterns": [
+              "辞書[じしょ]はどれにありますか",
+              "じしょはどれにありますか"
+            ],
+            "feedback": "どれ berarti “yang mana”. Untuk menanyakan lokasi, gunakan どこ: 辞書[じしょ]はどこにありますか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Keluargamu melihatmu mencari sesuatu di ruang tamu. Tanyakan di mana kacamatamu berada.",
+      "stem": "",
+      "explanation": "Gunakan pola 眼鏡[めがね]はどこにありますか karena kacamata adalah benda mati.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "何[なに]か探[さが]していますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan letak kacamata (眼鏡[めがね])"
+        ],
+        "accepted": [
+          [
+            "眼鏡[めがね]はどこにありますか"
+          ],
+          [
+            "めがねはどこにありますか"
+          ],
+          [
+            "わたしの眼鏡[めがね]はどこにありますか"
+          ],
+          [
+            "わたしのめがねはどこにありますか"
+          ]
+        ],
+        "sample": "はい、眼鏡[めがね]はどこにありますか。",
+        "traps": [
+          {
+            "patterns": [
+              "眼鏡[めがね]はどこにいますか",
+              "めがねはどこにいますか"
+            ],
+            "feedback": "眼鏡[めがね] adalah benda mati, jadi gunakan ありますか: 眼鏡[めがね]はどこにありますか."
+          },
+          {
+            "patterns": [
+              "眼鏡[めがね]はどこでありますか",
+              "めがねはどこでありますか"
+            ],
+            "feedback": "Partikel lokasi keberadaan bersama あります adalah に, bukan で: 眼鏡[めがね]はどこにありますか."
+          }
+        ]
+      }
     }
   ],
   "formation": {

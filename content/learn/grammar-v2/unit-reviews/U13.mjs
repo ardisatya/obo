@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N5-U13-P1",
+  "title": [
+    "Aturan berkunjung ke museum seni",
+    "Rules for visiting the art museum"
+  ],
+  "segments": [
+    "これから美術館[びじゅつかん]へ入[はい]ります。中[なか]では静[しず]かに歩[ある]いて",
+    {
+      "blank": 1
+    },
+    "。絵[え]の前[まえ]で写真[しゃしん]を撮[と]って",
+    {
+      "blank": 2
+    },
+    "。でも、入口[いりぐち]のロビーでは水[みず]を飲[の]んで",
+    {
+      "blank": 3
+    },
+    "。学生証[がくせいしょう]は持[も]っていますか。受付[うけつけ]で見[み]せ",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U13-MR",
   "unitId": "U13",
@@ -9,35 +36,35 @@ export default {
     {
       "id": "U13-MR-Q1",
       "objectiveId": "G082",
-      "skill": "form",
+      "skill": "context",
       "prompt": [
-        "Kamu meminta temanmu dengan sopan untuk mematikan lampu saat keluar ruangan. Pilih bentuk Vてください yang tepat dari 消[け]す.",
-        "You politely ask your friend to turn off the light when leaving the room. Choose the right Vてください form of 消[け]す."
+        "Petugas resepsionis meminta pengunjung menulis nomor telepon dengan sopan. Pilih bentuk yang tepat.",
+        "The receptionist politely asks a visitor to write their phone number. Choose the right form."
       ],
-      "stem": "部屋[へや]を出[で]るとき、電気[でんき]を＿＿。",
+      "stem": "A：すみません、ここに電話番号[でんわばんごう]を＿＿。\nB：はい、わかりました。",
       "options": [
-        "消[け]すてください",
-        "消[け]してください",
-        "消[け]さないください",
-        "消[け]してはいけません"
+        "書[か]いてください",
+        "書[か]くください",
+        "書[か]きください",
+        "書[か]いたください"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "てください tidak ditempelkan langsung pada bentuk kamus 消[け]す; ubah dulu menjadi bentuk て.",
-          "てください does not attach directly to the dictionary form 消[け]す; change it to the て-form first."
+          "Tepat. 書[か]いてください meminta secara sopan dengan bentuk て + ください.",
+          "Correct. 書[か]いてください makes a polite request using て-form + ください."
         ],
         [
-          "Tepat. Kata kerja berakhiran す berubah menjadi して pada bentuk て, sehingga permintaan sopannya adalah 消[け]してください.",
-          "Correct. Verbs ending in す change to して in the て-form, making the polite request 消[け]してください."
+          "ください tidak dapat langsung mengikuti bentuk kamus 書[か]く.",
+          "ください cannot directly follow the dictionary form 書[か]く."
         ],
         [
-          "消[け]さないください keliru bentuknya (kurang で) dan maknanya justru melarang mematikan lampu.",
-          "消[け]さないください is malformed (missing で) and would ask the listener not to turn off the light."
+          "ください tidak mengikuti pangkal ます 書[か]き, melainkan bentuk て.",
+          "ください does not attach to the ます-stem 書[か]き, but to the て-form."
         ],
         [
-          "消[け]してはいけません menyatakan larangan (“tidak boleh mematikan”), bukan permintaan untuk mematikan.",
-          "消[け]してはいけません expresses prohibition (“must not turn off”), not a request to turn it off."
+          "書[か]いた adalah bentuk lampau た, bukan bentuk て.",
+          "書[か]いた is the past た-form, not the て-form."
         ]
       ]
     },
@@ -46,327 +73,642 @@ export default {
       "objectiveId": "G083",
       "skill": "nuance",
       "prompt": [
-        "Di perpustakaan, petugas meminta pengunjung dengan sopan agar tidak berbicara dengan suara keras. Pilih bentuk permintaan negatif yang tepat.",
-        "In the library, a staff member politely asks visitors not to speak loudly. Choose the right negative request form."
+        "Di ruang baca, petugas meminta pengunjung secara sopan agar tidak makan camilan. Pilih ungkapan yang sesuai.",
+        "In the reading room, the attendant politely asks a visitor not to eat snacks. Choose the right expression."
       ],
-      "stem": "図書館[としょかん]で大[おお]きい声[こえ]で＿＿。",
+      "stem": "A：ここは読書室[どくしょしつ]ですから、お菓子[かし]を＿＿。\nB：あ、すみません。",
       "options": [
-        "話[はな]してください",
-        "話[はな]さなくてもいいです",
-        "話[はな]さないでください",
-        "話[はな]してもいいです"
+        "食[た]べてください",
+        "食[た]べないでください",
+        "食[た]べてもいいです",
+        "食[た]べなくてもいいです"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "話[はな]してください justru meminta pengunjung untuk berbicara dengan suara keras.",
-          "話[はな]してください asks visitors to speak loudly instead."
+          "食[た]べてください berarti meminta makan, bertolak belakang dengan maksud petugas.",
+          "食[た]べてください asks them to eat, the opposite of the attendant’s intent."
         ],
         [
-          "話[はな]さなくてもいいです berarti “tidak wajib berbicara”, bukan meminta agar tidak berbicara keras.",
-          "話[はな]さなくてもいいです means “you do not have to speak,” not asking people not to speak loudly."
+          "Tepat. 食[た]べないでください meminta dengan sopan agar tidak makan di ruang baca.",
+          "Correct. 食[た]べないでください politely asks the visitor not to eat in the reading room."
         ],
         [
-          "Tepat. Vないでください (話[はな]さないでください) dipakai untuk meminta lawan bicara menghindari suatu tindakan.",
-          "Correct. Vないでください (話[はな]さないでください) is used to ask someone to avoid doing an action."
+          "食[た]べてもいいです memberi izin makan, bukan meminta agar tidak makan.",
+          "食[た]べてもいいです gives permission to eat rather than asking not to."
         ],
         [
-          "話[はな]してもいいです menyatakan izin (“boleh berbicara”), berlawanan dengan situasi di perpustakaan.",
-          "話[はな]してもいいです gives permission (“you may speak”), the opposite of the library rule."
+          "食[た]べなくてもいいです berarti “tidak perlu makan”, bukan permintaan untuk tidak makan.",
+          "食[た]べなくてもいいです means “you do not have to eat,” not “please do not eat.”"
         ]
       ]
     },
     {
       "id": "U13-MR-Q3",
-      "objectiveId": "G084",
-      "skill": "nuance",
+      "objectiveId": "G085",
+      "skill": "context",
       "prompt": [
-        "Di ruang istirahat ini, pengunjung diperbolehkan minum kopi. Pilih bentuk yang tepat untuk menyatakan izin tersebut.",
-        "In this lounge, visitors are allowed to drink coffee. Choose the right form to state that permission."
+        "Pengunjung ingin meminta izin untuk melihat brosur di meja staf. Pilih penutup kalimat yang tepat.",
+        "A visitor wants to ask permission to look at a brochure on the staff desk. Choose the right ending."
       ],
-      "stem": "この部屋[へや]でコーヒーを＿＿。",
+      "stem": "A：すみません、このパンフレットを見[み]て＿＿。\nB：はい、どうぞ。",
       "options": [
-        "飲[の]んでもいいです",
-        "飲[の]んではいけません",
-        "飲[の]まなければなりません",
-        "飲[の]まないでください"
+        "ください",
+        "はいけません",
+        "もいいですか",
+        "もいいです"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. Vてもいいです (飲[の]んでもいいです) menyatakan bahwa tindakan tersebut diizinkan.",
-          "Correct. Vてもいいです (飲[の]んでもいいです) states that the action is permitted."
+          "見[み]てください meminta staf yang melihat brosur, bukan meminta izin untuk melihatnya sendiri.",
+          "見[み]てください asks the staff to look at it rather than asking permission yourself."
         ],
         [
-          "飲[の]んではいけません menyatakan larangan (“tidak boleh minum”), bukan izin.",
-          "飲[の]んではいけません states a prohibition (“must not drink”), not permission."
+          "見[み]てはいけません menyatakan larangan, bukan pertanyaan izin.",
+          "見[み]てはいけません states a prohibition, not a request for permission."
         ],
         [
-          "飲[の]まなければなりません menyatakan kewajiban (“harus minum”), bukan sekadar izin.",
-          "飲[の]まなければなりません states an obligation (“must drink”), not mere permission."
+          "Tepat. 見[み]てもいいですか meminta izin dengan sopan dan dijawab はい、どうぞ.",
+          "Correct. 見[み]てもいいですか politely asks permission and pairs with はい、どうぞ."
         ],
         [
-          "飲[の]まないでください adalah permintaan agar tidak minum kopi.",
-          "飲[の]まないでください is a request not to drink coffee."
+          "見[み]てもいいです memberi izin, bukan meminta izin kepada orang lain.",
+          "見[み]てもいいです grants permission instead of asking for it."
         ]
       ]
     },
     {
       "id": "U13-MR-Q4",
-      "objectiveId": "G085",
-      "skill": "context",
+      "objectiveId": "G087",
+      "skill": "nuance",
       "prompt": [
-        "Ruangan terasa agak panas. Kamu ingin meminta izin kepada temanmu sebelum membuka jendela. Pilih pertanyaan yang paling sesuai.",
-        "The room feels a little hot. You want to ask your friend’s permission before opening the window. Choose the most appropriate question."
+        "Peserta bertanya apakah harus membawa kamus. Panitia menjelaskan bahwa tidak perlu karena sudah tersedia di kelas.",
+        "A participant asks if they must bring a dictionary. Staff explain it is unnecessary since dictionaries are already in the classroom."
       ],
-      "stem": "A: すみません、窓[まど]を＿＿。\nB: ええ、どうぞ。少[すこ]し暑[あつ]いですね。",
+      "stem": "A：辞書[じしょ]を持[も]って行[い]かなければなりませんか。\nB：いいえ、教室[きょうしつ]にありますから、持[も]って行[い]か＿＿。",
       "options": [
-        "開[あ]けなければなりませんか",
-        "開[あ]けてはいけませんか",
-        "開[あ]けなくてもいいですか",
-        "開[あ]けてもいいですか"
+        "なければなりません",
+        "てはいけません",
+        "ないでください",
+        "なくてもいいです"
       ],
       "answer": 3,
       "feedback": [
         [
-          "開[あ]けなければなりませんか menanyakan kewajiban (“apakah harus membuka?”), bukan meminta izin.",
-          "開[あ]けなければなりませんか asks about obligation (“must I open it?”), not permission."
+          "なければなりません berarti “harus”, bertentangan dengan いいえ.",
+          "なければなりません means “must,” contradicting いいえ."
         ],
         [
-          "開[あ]けてはいけませんか menanyakan apakah membuka jendela dilarang, kurang cocok dengan jawaban ええ、どうぞ.",
-          "開[あ]けてはいけませんか asks whether opening the window is forbidden, which does not match ええ、どうぞ."
+          "てはいけません melarang membawa kamus dan tidak disambung dari pangkal 行[い]か.",
+          "てはいけません prohibits bringing one and does not attach to the stem 行[い]か."
         ],
         [
-          "開[あ]けなくてもいいですか menanyakan apakah boleh tidak membuka jendela.",
-          "開[あ]けなくてもいいですか asks whether it is okay not to open the window."
+          "ないでください berarti meminta agar tidak membawa, bukan menyatakan “tidak perlu”.",
+          "ないでください asks them not to bring one rather than saying “no need to.”"
         ],
         [
-          "Tepat. Vてもいいですか (開[あ]けてもいいですか) dipakai untuk meminta izin secara sopan sebelum bertindak.",
-          "Correct. Vてもいいですか (開[あ]けてもいいですか) is used to politely ask permission before acting."
+          "Tepat. 持[も]って行[い]かなくてもいいです menyatakan bahwa membawa kamus tidak wajib.",
+          "Correct. 持[も]って行[い]かなくてもいいです states that bringing a dictionary is not required."
         ]
       ]
     },
     {
       "id": "U13-MR-Q5",
       "objectiveId": "G086",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Sekolah menetapkan aturan bahwa makan di dalam ruang kelas dilarang. Pilih kalimat larangan yang tepat.",
-        "The school has a rule that eating inside the classroom is prohibited. Choose the right prohibition expression."
+        "Papan aturan di depan pameran melarang pengunjung menyentuh karya (触[さわ]る). Pilih bentuk larangan yang benar.",
+        "A sign in front of an exhibit forbids visitors from touching the artwork (触[さわ]る). Choose the correct prohibition form."
       ],
-      "stem": "教室[きょうしつ]でご飯[はん]を＿＿。",
+      "stem": "作品[さくひん]に＿＿。",
       "options": [
-        "食[た]べなくてもいいです",
-        "食[た]べてはいけません",
-        "食[た]べてもいいです",
-        "食[た]べなければなりません"
+        "触[さわ]ってはいけません",
+        "触[さわ]るはいけません",
+        "触[さわ]ってもいけません",
+        "触[さわ]りてはいけません"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "食[た]べなくてもいいです berarti “tidak wajib makan”, bukan melarang makan.",
-          "食[た]べなくてもいいです means “you do not have to eat,” not forbidding eating."
+          "Tepat. 触[さわ]る berubah ke bentuk て menjadi 触[さわ]って lalu diikuti はいけません.",
+          "Correct. 触[さわ]る changes to the て-form 触[さわ]って, followed by はいけません."
         ],
         [
-          "Tepat. Vてはいけません (食[た]べてはいけません) menyatakan larangan sesuai aturan.",
-          "Correct. Vてはいけません (食[た]べてはいけません) states a rule-based prohibition."
+          "はいけません tidak boleh langsung disambung dari bentuk kamus 触[さわ]る.",
+          "はいけません cannot attach directly to the dictionary form 触[さわ]る."
         ],
         [
-          "食[た]べてもいいです justru menyatakan bahwa makan di ruang kelas diperbolehkan.",
-          "食[た]べてもいいです states that eating in the classroom is allowed."
+          "Pola larangan memakai はいけません, bukan もいけません.",
+          "The prohibition pattern uses はいけません, not もいけません."
         ],
         [
-          "食[た]べなければなりません menyatakan kewajiban (“harus makan”), bukan larangan.",
-          "食[た]べなければなりません states an obligation (“must eat”), not a prohibition."
+          "触[さわ]る adalah kata kerja kelompok 1 sehingga bentuk て adalah 触[さわ]って, bukan 触[さわ]りて.",
+          "触[さわ]る is a group 1 verb, so its て-form is 触[さわ]って, not 触[さわ]りて."
         ]
       ]
     },
     {
       "id": "U13-MR-Q6",
-      "objectiveId": "G087",
-      "skill": "context",
+      "objectiveId": "G083",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Baca percakapan tentang aturan pakaian untuk pesta besok. B ingin menjelaskan bahwa memakai jas tidak wajib. Pilih jawaban B yang tepat.",
-        "Read the conversation about the dress code for tomorrow’s party. B wants to explain that wearing a suit is not required. Choose the right reply for B."
+        "Susun empat potongan berikut menjadi permintaan sopan agar tidak berlari di tangga ini.",
+        "Arrange the four pieces into a polite request not to run on these stairs."
       ],
-      "stem": "A: 明日[あした]のパーティー、スーツを着[き]なければなりませんか。\nB: いいえ、スーツは＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "あぶないですから、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "b",
+        "d"
+      ],
       "options": [
-        "着[き]てはいけません",
-        "着[き]なければなりません",
-        "着[き]なくてもいいです",
-        "着[き]ないでください"
+        "この階段[かいだん]",
+        "走[はし]らないで",
+        "で",
+        "ください"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "着[き]てはいけません berarti dilarang memakai jas, padahal B hanya ingin mengatakan tidak wajib.",
-          "着[き]てはいけません means wearing a suit is forbidden, whereas B only wants to say it is not required."
+          "この階段[かいだん] menempati slot pertama sebelum partikel で.",
+          "この階段[かいだん] goes in slot 1 before the particle で."
         ],
         [
-          "着[き]なければなりません menyatakan kewajiban, bertentangan dengan awalan いいえ.",
-          "着[き]なければなりません expresses obligation, contradicting the opening いいえ."
+          "Tepat. Urutannya あぶないですから、この階段[かいだん]で走[はし]らないでください。",
+          "Correct. The order is あぶないですから、この階段[かいだん]で走[はし]らないでください。"
         ],
         [
-          "Tepat. Vなくてもいいです (着[き]なくてもいいです) adalah jawaban negatif yang sesuai untuk pertanyaan kewajiban Vなければなりませんか.",
-          "Correct. Vなくてもいいです (着[き]なくてもいいです) is the proper negative reply to an obligation question with Vなければなりませんか."
+          "で menandai tempat tindakan di slot kedua setelah この階段[かいだん].",
+          "で marks the place of action in slot 2 after この階段[かいだん]."
         ],
         [
-          "着[き]ないでください adalah permintaan agar tidak memakai jas, bukan pernyataan bahwa jas tidak wajib.",
-          "着[き]ないでください is a request not to wear a suit, not a statement that a suit is optional."
+          "ください menutup permintaan sopan di slot terakhir.",
+          "ください closes the polite request in the final slot."
         ]
       ]
     },
     {
       "id": "U13-MR-Q7",
-      "objectiveId": "G088",
-      "skill": "form",
+      "objectiveId": "G085",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kamu harus mengembalikan buku perpustakaan paling lambat hari Jumat. Pilih bentuk kewajiban Vなければなりません yang benar dari 返[かえ]す.",
-        "You must return the library book by Friday. Choose the right obligation form Vなければなりません of 返[かえ]す."
+        "Susun empat potongan berikut untuk meminta izin menyalakan pendingin ruangan.",
+        "Arrange the four pieces to ask permission to turn on the air conditioner."
       ],
-      "stem": "金曜日[きんようび]までに図書館[としょかん]の本[ほん]を＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "返[かえ]さなければなりません",
-        "返[かえ]すなければなりません",
-        "返[かえ]してなければなりません",
-        "返[かえ]さなくてもいいです"
+        "つけて",
+        "エアコンを",
+        "いいですか",
+        "も"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Dari bentuk 返[かえ]さない, hilangkan い lalu tambahkan ければなりません menjadi 返[かえ]さなければなりません.",
-          "Correct. From 返[かえ]さない, drop い and add ければなりません to get 返[かえ]さなければなりません."
+          "Tepat. Urutannya すみません、エアコンをつけてもいいですか。",
+          "Correct. The order is すみません、エアコンをつけてもいいですか。"
         ],
         [
-          "なければなりません tidak ditempelkan langsung pada bentuk kamus 返[かえ]す.",
-          "なければなりません does not attach directly to the dictionary form 返[かえ]す."
+          "エアコンを menjadi objek kata kerja di slot pertama.",
+          "エアコンを is the verb object in slot 1."
         ],
         [
-          "Bentuk て (返[かえ]して) tidak dipakai sebagai dasar untuk membentuk Vなければなりません.",
-          "The て-form (返[かえ]して) is not used as the base for Vなければなりません."
+          "いいですか menutup pertanyaan izin di slot terakhir.",
+          "いいですか closes the permission question in the final slot."
         ],
         [
-          "返[かえ]さなくてもいいです berarti “tidak wajib mengembalikan”, berlawanan dengan makna kewajiban.",
-          "返[かえ]さなくてもいいです means “do not have to return,” the opposite of an obligation."
+          "も menghubungkan つけて dengan いいですか di slot ketiga.",
+          "も links つけて to いいですか in slot 3."
         ]
       ]
     },
     {
       "id": "U13-MR-Q8",
       "objectiveId": "G087",
-      "skill": "correction",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat berikut salah membentuk pola “tidak wajib bangun pagi”. Pilih perbaikan yang tepat.",
-        "The sentence below forms the “do not have to wake up early” pattern incorrectly. Choose the right correction."
+        "Susun empat potongan berikut untuk menyatakan bahwa emailnya tidak perlu ditulis hari ini.",
+        "Arrange the four pieces to say that you do not need to write the email today."
       ],
-      "stem": "明日[あした]は早[はや]く起[お]きないてもいいです。",
+      "stem": "",
+      "starOrder": {
+        "before": "急[いそ]ぎませんから、メールは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "明日[あした]は早[はや]く起[お]きてなくてもいいです。",
-        "明日[あした]は早[はや]く起[お]きないでもいいです。",
-        "明日[あした]は早[はや]く起[お]きるなくてもいいです。",
-        "明日[あした]は早[はや]く起[お]きなくてもいいです。"
+        "も",
+        "今日[きょう]",
+        "いいです",
+        "書[か]かなくて"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "Tidak ada sisipan て sebelum なくてもいいです; ubah langsung dari bentuk ない.",
-          "Do not insert て before なくてもいいです; form it directly from the ない-form."
+          "Tepat. Urutannya 急[いそ]ぎませんから、メールは今日[きょう]書[か]かなくてもいいです。",
+          "Correct. The order is 急[いそ]ぎませんから、メールは今日[きょう]書[か]かなくてもいいです。"
         ],
         [
-          "Akhiran い pada 起[お]きない harus diubah menjadi く sebelum てもいいです, bukan ditambah で.",
-          "The final い of 起[お]きない must change to く before てもいいです, not take で."
+          "今日[きょう] menyebut keterangan waktu di slot pertama.",
+          "今日[きょう] states the time in slot 1."
         ],
         [
-          "起[お]きる adalah kata kerja kelompok dua, sehingga る harus dilepas sebelum なくてもいいです.",
-          "起[お]きる is a group-two verb, so る must be dropped before なくてもいいです."
+          "いいです menutup kalimat di slot terakhir setelah も.",
+          "いいです closes the sentence in the final slot after も."
         ],
         [
-          "Tepat. Ubah い pada 起[お]きない menjadi く lalu tambahkan てもいいです sehingga menjadi 起[お]きなくてもいいです.",
-          "Correct. Change い in 起[お]きない to く and add てもいいです to form 起[お]きなくてもいいです."
+          "書[か]かなくて berada di slot kedua sebelum も.",
+          "書[か]かなくて belongs in slot 2 before も."
         ]
       ]
     },
     {
       "id": "U13-MR-Q9",
-      "objectiveId": "G088",
-      "skill": "correction",
+      "objectiveId": "G082",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Kalimat berikut salah menggabungkan bentuk sopan dengan なければなりません. Pilih perbaikan yang benar.",
-        "The sentence below wrongly combines a polite verb form with なければなりません. Choose the right correction."
+        "Pilih pelengkap yang tepat untuk bagian ① agar pemandu meminta pengunjung berjalan dengan tenang.",
+        "Choose the right ending for blank ① so the guide politely asks visitors to walk quietly."
       ],
-      "stem": "試験[しけん]の前[まえ]に、鉛筆[えんぴつ]を準備[じゅんび]しますなければなりません。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "試験[しけん]の前[まえ]に、鉛筆[えんぴつ]を準備[じゅんび]してなければなりません。",
-        "試験[しけん]の前[まえ]に、鉛筆[えんぴつ]を準備[じゅんび]しなければなりません。",
-        "試験[しけん]の前[まえ]に、鉛筆[えんぴつ]を準備[じゅんび]するなければなりません。",
-        "試験[しけん]の前[まえ]に、鉛筆[えんぴつ]を準備[じゅんび]しないなければなりません。"
+        "ください",
+        "はいけません",
+        "もいいですか",
+        "なくてもいいです"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk て (準備[じゅんび]して) tidak dipakai di depan なければなりません.",
-          "The て-form (準備[じゅんび]して) is not used before なければなりません."
+          "Tepat. 歩[ある]いてください meminta pengunjung berjalan tenang dengan sopan.",
+          "Correct. 歩[ある]いてください politely asks visitors to walk quietly."
         ],
         [
-          "Tepat. Bentuk ない dari 準備[じゅんび]する adalah 準備[じゅんび]しない, lalu い diganti ければなりません menjadi 準備[じゅんび]しなければなりません.",
-          "Correct. The ない-form of 準備[じゅんび]する is 準備[じゅんび]しない, and replacing い with ければなりません gives 準備[じゅんび]しなければなりません."
+          "歩[ある]いてはいけません justru melarang berjalan dengan tenang.",
+          "歩[ある]いてはいけません would forbid walking quietly."
         ],
         [
-          "なければなりません tidak ditempelkan pada bentuk kamus 準備[じゅんび]する.",
-          "なければなりません does not attach to the dictionary form 準備[じゅんび]する."
+          "歩[ある]いてもいいですか berbentuk pertanyaan meminta izin, bukan arahan pemandu.",
+          "歩[ある]いてもいいですか asks for permission rather than giving guidance."
         ],
         [
-          "準備[じゅんび]しないなければなりません mengulang な secara ganda karena ない sudah harus berubah menjadi なけれ.",
-          "準備[じゅんび]しないなければなりません duplicates な because ない itself must change into なけれ."
+          "なくてもいいです tidak disambung dari bentuk て 歩[ある]いて.",
+          "なくてもいいです does not attach to the て-form 歩[ある]いて."
         ]
       ]
     },
     {
       "id": "U13-MR-Q10",
       "objectiveId": "G086",
-      "skill": "exam",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca aturan perpustakaan berikut, lalu pilih pernyataan yang benar sesuai isinya.",
-        "Read the library rules below and choose the statement that accurately matches them."
+        "Pilih pelengkap yang tepat untuk bagian ② guna menyatakan larangan memotret di depan lukisan.",
+        "Choose the right ending for blank ② to express the prohibition against taking photos in front of paintings."
       ],
-      "stem": "【図書館[としょかん]の規則[きそく]】\n・入口[いりぐち]でカードを見[み]せなければなりません。\n・本[ほん]の部屋[へや]でご飯[はん]を食[た]べてはいけません。\n・ノートは持[も]たなくてもいいです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
+        "ください",
+        "はいけません",
+        "もいいです",
+        "もいいですか"
+      ],
+      "answer": 1,
+      "feedback": [
         [
-          "Pengunjung tidak perlu menunjukkan kartu di pintu masuk.",
-          "Visitors do not need to show a card at the entrance."
+          "撮[と]ってください justru meminta pengunjung memotret lukisan.",
+          "撮[と]ってください asks visitors to take photos instead."
         ],
         [
-          "Pengunjung dilarang membawa buku catatan.",
-          "Visitors are forbidden from bringing a notebook."
+          "Tepat. 撮[と]ってはいけません menyatakan larangan memotret di depan lukisan.",
+          "Correct. 撮[と]ってはいけません states that taking photos in front of paintings is prohibited."
         ],
         [
-          "Pengunjung wajib menunjukkan kartu di pintu masuk dan dilarang makan di ruang buku.",
-          "Visitors must show a card at the entrance and must not eat in the book room."
+          "撮[と]ってもいいです memberi izin, bertentangan dengan kata でも di kalimat berikutnya.",
+          "撮[と]ってもいいです gives permission, clashing with でも in the next sentence."
         ],
         [
-          "Pengunjung boleh makan di ruang buku jika sudah menunjukkan kartu.",
-          "Visitors may eat in the book room after showing a card."
+          "撮[と]ってもいいですか berbentuk pertanyaan izin, bukan aturan museum.",
+          "撮[と]ってもいいですか is a permission question, not a museum rule."
         ]
+      ]
+    },
+    {
+      "id": "U13-MR-Q11",
+      "objectiveId": "G084",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pelengkap yang tepat untuk bagian ③ karena minum air diperbolehkan di lobi pintu masuk.",
+        "Choose the right ending for blank ③ because drinking water is allowed in the entrance lobby."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "はいけません",
+        "ください",
+        "もいいです",
+        "なければなりません"
       ],
       "answer": 2,
       "feedback": [
         [
-          "見[み]せなければなりません menyatakan kewajiban menunjukkan kartu, bukan pilihan.",
-          "見[み]せなければなりません states an obligation to show a card, not an option."
+          "はいけません menyatakan larangan, bertentangan dengan kontras でも (“tetapi”).",
+          "はいけません states a prohibition, contradicting the contrast でも (“however”)."
         ],
         [
-          "持[も]たなくてもいいです berarti tidak wajib membawa buku catatan, bukan dilarang membawanya.",
-          "持[も]たなくてもいいです means bringing a notebook is not required, not that it is forbidden."
+          "飲[の]んでください meminta pengunjung minum air, bukan sekadar mengizinkan.",
+          "飲[の]んでください asks visitors to drink water rather than permitting it."
         ],
         [
-          "Tepat. 見[み]せなければなりません menyatakan kewajiban menunjukkan kartu, dan 食[た]べてはいけません menyatakan larangan makan di ruang buku.",
-          "Correct. 見[み]せなければなりません states the duty to show a card, and 食[た]べてはいけません states the ban on eating in the book room."
+          "Tepat. 飲[の]んでもいいです menyatakan izin minum air di area lobi.",
+          "Correct. 飲[の]んでもいいです grants permission to drink water in the lobby."
         ],
         [
-          "Aturan kedua tegas melarang makan di ruang buku dengan 食[た]べてはいけません.",
-          "The second rule clearly forbids eating in the book room with 食[た]べてはいけません."
+          "なければなりません tidak disambung dari bentuk て 飲[の]んで.",
+          "なければなりません cannot attach to the て-form 飲[の]んで."
         ]
       ]
+    },
+    {
+      "id": "U13-MR-Q12",
+      "objectiveId": "G088",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pelengkap yang tepat untuk bagian ④ karena pengunjung wajib menunjukkan kartu pelajar di meja resepsionis.",
+        "Choose the right ending for blank ④ because visitors must show their student ID at reception."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "ないでください",
+        "なくてもいいです",
+        "てもいいですか",
+        "なければなりません"
+      ],
+      "answer": 3,
+      "feedback": [
+        [
+          "見[み]せないでください meminta agar tidak menunjukkan kartu, tidak sesuai dengan pertanyaan sebelumnya.",
+          "見[み]せないでください asks not to show the card, clashing with the previous question."
+        ],
+        [
+          "見[み]せなくてもいいです berarti tidak perlu menunjukkan kartu, padahal kalimat ini menyatakan aturan wajib.",
+          "見[み]せなくてもいいです means you do not have to show it, whereas this states a requirement."
+        ],
+        [
+          "見[み]せてもいいですか berbentuk pertanyaan izin, bukan instruksi kewajiban.",
+          "見[み]せてもいいですか asks for permission rather than stating a requirement."
+        ],
+        [
+          "Tepat. 見[み]せなければなりません menyatakan kewajiban menunjukkan kartu pelajar di resepsionis.",
+          "Correct. 見[み]せなければなりません states the obligation to show the student ID at reception."
+        ]
+      ]
+    },
+    {
+      "id": "U13-MR-Q13",
+      "objectiveId": "G084",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Pengunjung bertanya apakah ia boleh memakai komputer di sini. Jawab dengan memberi izin secara sopan.",
+        "A visitor asks if they may use the computer here. Reply by politely granting permission."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 使[つか]う ke bentuk て menjadi 使[つか]って lalu tambahkan もいいです.",
+        "Change 使[つか]う to its て-form 使[つか]って and add もいいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、ここのパソコンを使[つか]ってもいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、どうぞ。",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memberi izin memakai (使[つか]う)",
+            "give permission to use (使[つか]う)"
+          ]
+        ],
+        "accepted": [
+          [
+            "使[つか]ってもいいです"
+          ],
+          [
+            "つかってもいいです"
+          ],
+          [
+            "使[つか]ってもいいですよ"
+          ],
+          [
+            "つかってもいいですよ"
+          ]
+        ],
+        "sample": "はい、どうぞ。使[つか]ってもいいです。",
+        "traps": [
+          {
+            "patterns": [
+              "使[つか]うてもいいです",
+              "つかうてもいいです"
+            ],
+            "feedback": [
+              "Ubah 使[つか]う menjadi bentuk て dulu: 使[つか]ってもいいです.",
+              "Change 使[つか]う to its て-form first: 使[つか]ってもいいです."
+            ]
+          },
+          {
+            "patterns": [
+              "使[つか]ってもいいですか",
+              "つかってもいいですか"
+            ],
+            "feedback": [
+              "Hapus か karena kamu sedang memberi izin, bukan bertanya: 使[つか]ってもいいです.",
+              "Drop か since you are granting permission, not asking: 使[つか]ってもいいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U13-MR-Q14",
+      "objectiveId": "G088",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu harus minum obat setiap malam setelah makan.",
+        "Complete this sentence to say that you must take medicine every night after dinner."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 飲[の]む ke pangkal ない menjadi 飲[の]ま lalu tambahkan なければなりません.",
+        "Change 飲[の]む to its ない-stem 飲[の]ま and add なければなりません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎晩[まいばん]、ご飯[はん]の後[あと]で薬[くすり]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "harus minum (飲[の]む)",
+            "must take/drink (飲[の]む)"
+          ]
+        ],
+        "accepted": [
+          [
+            "飲[の]まなければなりません"
+          ],
+          [
+            "のまなければなりません"
+          ]
+        ],
+        "sample": "毎晩[まいばん]、ご飯[はん]の後[あと]で薬[くすり]を飲[の]まなければなりません。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]みなければなりません",
+              "のみなければなりません"
+            ],
+            "feedback": [
+              "Gunakan pangkal ない yaitu 飲[の]ま, bukan pangkal ます 飲[の]み: 飲[の]まなければなりません.",
+              "Use the ない-stem 飲[の]ま, not the ます-stem 飲[の]み: 飲[の]まなければなりません."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]まなくてもいいです",
+              "のまなくてもいいです"
+            ],
+            "feedback": [
+              "飲[の]まなくてもいいです berarti “tidak perlu minum”. Untuk “harus”, gunakan 飲[の]まなければなりません.",
+              "飲[の]まなくてもいいです means “do not have to take.” For “must,” use 飲[の]まなければなりません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U13-MR-Q15",
+      "objectiveId": "G085",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Ruangan terasa agak panas. Minta izin dengan sopan kepada tuan rumah untuk membuka jendela.",
+        "The room feels a bit warm. Politely ask your host for permission to open the window."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gabungkan 窓[まど]を開[あ]けて dengan もいいですか untuk meminta izin.",
+        "Combine 窓[まど]を開[あ]けて with もいいですか to ask permission."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ちょっと暑[あつ]いですね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "meminta izin membuka jendela (窓[まど] · 開[あ]ける)",
+            "ask permission to open the window (窓[まど] · 開[あ]ける)"
+          ]
+        ],
+        "accepted": [
+          [
+            "窓[まど]を開[あ]けてもいいですか"
+          ],
+          [
+            "まどをあけてもいいですか"
+          ]
+        ],
+        "sample": "すみません、窓[まど]を開[あ]けてもいいですか。",
+        "traps": [
+          {
+            "patterns": [
+              "窓[まど]を開[あ]けてください",
+              "まどをあけてください"
+            ],
+            "feedback": [
+              "開[あ]けてください meminta lawan bicara membukanya. Untuk meminta izin membuka sendiri, gunakan 窓[まど]を開[あ]けてもいいですか.",
+              "開[あ]けてください asks the other person to open it. To ask permission to open it yourself, use 窓[まど]を開[あ]けてもいいですか."
+            ]
+          },
+          {
+            "patterns": [
+              "窓[まど]を開[あ]けてもいいです",
+              "まどをあけてもいいです"
+            ],
+            "feedback": [
+              "Tambahkan か di akhir agar menjadi kalimat tanya izin: 窓[まど]を開[あ]けてもいいですか.",
+              "Add か at the end to make it a permission question: 窓[まど]を開[あ]けてもいいですか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

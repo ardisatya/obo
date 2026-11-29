@@ -134,38 +134,128 @@ export default {
       ]
     },
     {
-      "prompt": "Perbaiki penghubung nomina kelas.",
-      "stem": "授業[じゅぎょう]な前[まえ]に会[あ]います。",
-      "options": [
-        "授業[じゅぎょう]ます前[まえ]に会[あ]います。",
-        "授業[じゅぎょう]だ前[まえ]に会[あ]います。",
-        "授業[じゅぎょう]に前[まえ]に会[あ]います。",
-        "授業[じゅぎょう]の前[まえ]に会[あ]います。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan minum kopi sebelum keberangkatan.",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]、",
+        "after": "飲[の]みます。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        2,
+        1,
+        0,
+        3
       ],
-      "answer": 3,
+      "options": [
+        "前[まえ]に",
+        "の",
+        "出発[しゅっぱつ]",
+        "コーヒーを"
+      ],
+      "answer": 1,
       "feedback": [
-        "ます tidak melekat pada nomina 授業[じゅぎょう].",
-        "だ menutup predikat nomina. Pakai penghubung nomina sebelum kata waktu 前[まえ].",
-        "に bukan penghubung nomina dan 前[まえ].",
-        "の sesuai untuk nama acara sebelum 前[まえ]に."
+        "前[まえ]に menempati slot ketiga setelah 出発[しゅっぱつ]の.",
+        "Tepat. Urutannya 明日[あした]、出発[しゅっぱつ]の前[まえ]にコーヒーを飲[の]みます。",
+        "出発[しゅっぱつ] mengawali keterangan waktu di slot pertama.",
+        "コーヒーを adalah objek di slot keempat sebelum 飲[の]みます."
       ]
     },
     {
-      "prompt": "Pilih pasangan frasa nomina dan verba yang mengikuti pola dasar.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut menggunakan pola N + の + 前[まえ]に.",
       "stem": "",
-      "options": [
-        "食事[しょくじ]の前[まえ]に／食[た]べる前[まえ]に",
-        "食事[しょくじ]な前[まえ]に／食[た]べます前[まえ]に",
-        "食事[しょくじ]に前[まえ]に／食[た]べるの前[まえ]に",
-        "食事[しょくじ]ます前[まえ]に／食[た]べた前[まえ]に"
-      ],
-      "answer": 0,
-      "feedback": [
-        "Nomina memakai の dan verba kamus langsung diikuti 前[まえ]に.",
-        "な pada nomina dan ます sebelum 前[まえ] tidak sesuai.",
-        "に pada nomina dan の setelah verba sama-sama tidak sesuai pola ini.",
-        "ます tidak mengikuti nomina dan bentuk た tidak mengisi pola sebelum."
-      ]
+      "explanation": "Hubungkan nomina 映画[えいが] dengan 前[まえ]に memakai partikel の: 映画[えいが]の前[まえ]に.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、ジュースを買[か]いました。"
+          }
+        ],
+        "cues": [
+          "sebelum film (映画[えいが])"
+        ],
+        "accepted": [
+          [
+            "映画[えいが]の前[まえ]に"
+          ],
+          [
+            "えいがのまえに"
+          ]
+        ],
+        "sample": "映画[えいが]の前[まえ]に、ジュースを買[か]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "映画[えいが]前[まえ]に",
+              "えいがまえに"
+            ],
+            "feedback": "Di antara nomina dan 前[まえ]に wajib ada partikel の: 映画[えいが]の前[まえ]に."
+          },
+          {
+            "patterns": [
+              "映画[えいが]に前[まえ]に",
+              "えいがにまえに"
+            ],
+            "feedback": "Gunakan の untuk menghubungkan nomina dengan 前[まえ]に, bukan に: 映画[えいが]の前[まえ]に."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu bahwa kamu menyiapkan barang bawaan sebelum perjalanan.",
+      "stem": "",
+      "explanation": "Pasangkan nomina 旅行[りょこう] dengan の前[まえ]に: 旅行[りょこう]の前[まえ]に.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いつ荷物[にもつ]を準備[じゅんび]しますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "、準備[じゅんび]します。"
+          }
+        ],
+        "cues": [
+          "sebelum perjalanan (旅行[りょこう])"
+        ],
+        "accepted": [
+          [
+            "旅行[りょこう]の前[まえ]に"
+          ],
+          [
+            "りょこうのまえに"
+          ]
+        ],
+        "sample": "旅行[りょこう]の前[まえ]に、準備[じゅんび]します。",
+        "traps": [
+          {
+            "patterns": [
+              "旅行[りょこう]前[まえ]に",
+              "りょこうまえに"
+            ],
+            "feedback": "Jangan hilangkan の setelah nomina 旅行[りょこう]: 旅行[りょこう]の前[まえ]に."
+          },
+          {
+            "patterns": [
+              "旅行[りょこう]は前[まえ]に",
+              "りょこうはまえに"
+            ],
+            "feedback": "Hubungkan 旅行[りょこう] dan 前[まえ]に dengan の, bukan は: 旅行[りょこう]の前[まえ]に."
+          }
+        ]
+      }
     }
   ],
   "meaningPage": {
@@ -383,11 +473,15 @@ export default {
           },
           {
             "questionId": "G072-Q6",
-            "heading": "Perbaiki penghubung nama acara."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G072-Q7",
-            "heading": "Bandingkan bentuk nomina dan verba."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G072-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

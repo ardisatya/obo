@@ -134,38 +134,128 @@ export default {
       ]
     },
     {
-      "prompt": "Bukaan rak menghadap ke tengah kamar. Sora meletakkan kunci di lantai pada sisi bukaan. Perbaiki susunan frasa lokasi pada kalimat berikut dengan mempertahankan kunci, rak, dan sisi depan.",
-      "stem": "棚[たな]にの前[まえ]鍵[かぎ]があります。",
-      "options": [
-        "棚[たな]の中[なか]に鍵[かぎ]があります。",
-        "棚[たな]にの前[まえ]に鍵[かぎ]があります。",
-        "棚[たな]の前[まえ]が鍵[かぎ]にあります。",
-        "棚[たな]の前[まえ]に鍵[かぎ]があります。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menjelaskan bahwa kantor pos berada di depan stasiun.",
+      "stem": "",
+      "starOrder": {
+        "before": "郵便局[ゆうびんきょく]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Susunannya benar untuk bagian dalam rak. Kuncinya ada di lantai pada sisi bukaan, jadi pilih 前[まえ].",
-        "に yang pertama memisahkan rak dari の. Satukan 棚[たな]の前[まえ], lalu pakai satu に setelah frasa itu.",
-        "が menandai bagian depan rak sebagai benda, dan に menjadikan kunci sebagai lokasi. Susun frasa rak sebagai lokasi dan sebut kuncinya dengan が.",
-        "Tepat. 棚[たな]の前[まえ] adalah frasa posisi yang utuh. Tambahkan に setelahnya dan sebut benda dengan 鍵[かぎ]が."
-      ]
-    },
-    {
-      "prompt": "Mei akan mengambil kotak dari area masuk rumah, 玄関[げんかん]. Di sana ada rak dengan bukaan menghadap pintu masuk dan punggung menghadap dinding. Baca catatan tentang rak itu. Bagian mana yang perlu Mei periksa untuk menemukan kotak?",
-      "stem": "棚[たな]の後[うし]ろに箱[はこ]があります。棚[たな]の前[まえ]にかばんがあります。",
       "options": [
-        "Celah antara punggung rak dan dinding.",
-        "Lantai di sisi bukaan rak.",
-        "Bagian dalam rak.",
-        "Di atas rak."
+        "の",
+        "駅[えき]",
+        "にあります",
+        "前[まえ]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. Kalimat pertama menempatkan kotak di belakang rak, yaitu pada celah di sisi punggung rak.",
-        "Sisi bukaan adalah bagian depan rak. Catatan menyebut tas berada pada sisi itu.",
-        "Jika kotak ada di bagian dalam rak, catatan bisa memakai 棚[たな]の中[なか]に. Kalimatnya memakai 後[うし]ろ.",
-        "上[うえ] akan menunjuk bagian atas rak. Catatan memakai 後[うし]ろ untuk mengarahkan Mei ke sisi punggung."
+        "Tepat. Urutannya 郵便局[ゆうびんきょく]は駅[えき]の前[まえ]にあります。",
+        "駅[えき] menjadi bangunan acuan di slot pertama sebelum の.",
+        "にあります menutup kalimat lokasi benda/bangunan di slot terakhir.",
+        "前[まえ] menyebut posisi di depan pada slot ketiga."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Jelaskan bahwa payung terletak di belakang pintu.",
+      "stem": "",
+      "explanation": "Gabungkan benda acuan ドア dengan の + 後[うし]ろ.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "傘[かさ]は",
+            "after": "にあります。"
+          }
+        ],
+        "cues": [
+          "di belakang pintu (ドア)"
+        ],
+        "accepted": [
+          [
+            "ドアの後[うし]ろ"
+          ],
+          [
+            "ドアのうしろ"
+          ]
+        ],
+        "sample": "傘[かさ]はドアの後[うし]ろにあります。",
+        "traps": [
+          {
+            "patterns": [
+              "ドア後[うし]ろ",
+              "ドアうしろ"
+            ],
+            "feedback": "Hubungkan ドア dan 後[うし]ろ dengan partikel の: ドアの後[うし]ろ."
+          },
+          {
+            "patterns": [
+              "ドアの前[まえ]",
+              "ドアのまえ"
+            ],
+            "feedback": "前[まえ] berarti “di depan”. Untuk “di belakang”, gunakan 後[うし]ろ: ドアの後[うし]ろ."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Tamumu menanyakan letak tempat sampah. Jawab bahwa tempat sampah ada di depan kulkas.",
+      "stem": "",
+      "explanation": "Lengkapi 冷蔵庫[れいぞうこ] dengan の前[まえ] untuk menyatakan “di depan kulkas”.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ゴミ箱[ばこ]はどこにありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "冷蔵庫[れいぞうこ]",
+            "after": "にありますよ。"
+          }
+        ],
+        "cues": [
+          "di depan (kulkas)"
+        ],
+        "accepted": [
+          [
+            "の前[まえ]"
+          ],
+          [
+            "のまえ"
+          ]
+        ],
+        "sample": "冷蔵庫[れいぞうこ]の前[まえ]にありますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "前[まえ]",
+              "まえ"
+            ],
+            "feedback": "Tambahkan partikel の setelah 冷蔵庫[れいぞうこ]: の前[まえ]."
+          },
+          {
+            "patterns": [
+              "の後[うし]ろ",
+              "のうしろ"
+            ],
+            "feedback": "後[うし]ろ berarti “di belakang”, bukan “di depan”. Gunakan の前[まえ]."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan keberadaan benda di depan atau di belakang sebuah acuan yang arahnya jelas.",
@@ -418,11 +508,15 @@ export default {
           },
           {
             "questionId": "G090-Q6",
-            "heading": "Lengkapi frasa sebelum に"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G090-Q7",
-            "heading": "Baca catatan di area masuk"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G090-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

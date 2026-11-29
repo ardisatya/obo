@@ -142,38 +142,128 @@ export default {
       ]
     },
     {
-      "prompt": "Rumahmu dekat stasiun. Perbaiki penanda lokasi pada kalimat ini sambil mempertahankan maknanya.",
-      "stem": "私[わたし]の家[いえ]は駅[えき]の近[ちか]くをあります。",
-      "options": [
-        "私[わたし]の家[いえ]は駅[えき]の近[ちか]くがあります。",
-        "私[わたし]の家[いえ]は駅[えき]の近[ちか]くにあります。",
-        "私[わたし]の家[いえ]は駅[えき]を近[ちか]くにあります。",
-        "私[わたし]の家[いえ]は駅[えき]の中[なか]にあります。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kedai kopi berada tepat di sebelah bank.",
+      "stem": "",
+      "starOrder": {
+        "before": "喫茶店[きっさてん]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        2,
+        3
       ],
-      "answer": 1,
+      "options": [
+        "の",
+        "銀行[ぎんこう]",
+        "隣[となり]",
+        "にあります"
+      ],
+      "answer": 2,
       "feedback": [
-        "が memperlakukan area dekat stasiun sebagai hal yang ada. Kalimat ini perlu menandai area itu sebagai lokasi rumah.",
-        "Tepat. に mengikuti seluruh frasa 駅[えき]の近[ちか]く untuk menandai letak rumah.",
-        "を antara stasiun dan kata posisi perlu diganti dengan の agar terbentuk satu frasa lokasi.",
-        "中[なか] mengubah faktanya menjadi lokasi di dalam stasiun."
+        "の menghubungkan 銀行[ぎんこう] dengan 隣[となり] di slot kedua.",
+        "銀行[ぎんこう] menjadi bangunan acuan di slot pertama.",
+        "Tepat. Urutannya 喫茶店[きっさてん]は銀行[ぎんこう]の隣[となり]にあります。",
+        "にあります menutup pernyataan lokasi di slot terakhir."
       ]
     },
     {
-      "prompt": "Baca catatan ini. Tempat mana yang disebut tepat di sebelah minimarket?",
-      "stem": "駅[えき]の近[ちか]くにコンビニがあります。コンビニの隣[となり]に銀行[ぎんこう]があります。",
-      "options": [
-        "Stasiun.",
-        "Sekolah.",
-        "Rumah.",
-        "Bank."
-      ],
-      "answer": 3,
-      "feedback": [
-        "Kalimat pertama menyatakan jarak antara minimarket dan stasiun melalui 近[ちか]く. Hubungan bersebelahan tidak disebut.",
-        "Sekolah tidak muncul dalam kalimat yang memakai コンビニの隣[となり].",
-        "Catatan menyebut stasiun, minimarket, dan bank. Tidak ada petunjuk tentang rumah.",
-        "Tepat. コンビニの隣[となり]に銀行[ぎんこう]があります menempatkan bank tepat di sebelah minimarket."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Sampaikan bahwa taman berada di area sekitar dekat sekolah (tidak harus persis berdempetan).",
+      "stem": "",
+      "explanation": "Gunakan 学校[がっこう] + の + 近[ちか]く untuk menyatakan “di dekat sekolah”.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "公園[こうえん]は",
+            "after": "にあります。"
+          }
+        ],
+        "cues": [
+          "di dekat sekolah (学校[がっこう])"
+        ],
+        "accepted": [
+          [
+            "学校[がっこう]の近[ちか]く"
+          ],
+          [
+            "がっこうのちかく"
+          ]
+        ],
+        "sample": "公園[こうえん]は学校[がっこう]の近[ちか]くにあります。",
+        "traps": [
+          {
+            "patterns": [
+              "学校[がっこう]の隣[となり]",
+              "がっこうのとなり"
+            ],
+            "feedback": "隣[となり] berarti “persis di sebelah”. Untuk area sekitar “dekat”, gunakan 学校[がっこう]の近[ちか]く."
+          },
+          {
+            "patterns": [
+              "学校[がっこう]近[ちか]く",
+              "がっこうちかく"
+            ],
+            "feedback": "Sisipkan partikel の antara 学校[がっこう] dan 近[ちか]く: 学校[がっこう]の近[ちか]く."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Seseorang menanyakan letak kamar Ken. Jelaskan bahwa kamar Ken berada tepat di sebelah kamarmu.",
+      "stem": "",
+      "explanation": "Gunakan の隣[となり] setelah わたしの部屋[へや] untuk menyatakan “tepat di sebelah”.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ケンさんの部屋[へや]はどこですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "わたしの部屋[へや]",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "tepat di sebelah (kamar saya)"
+        ],
+        "accepted": [
+          [
+            "の隣[となり]"
+          ],
+          [
+            "のとなり"
+          ]
+        ],
+        "sample": "わたしの部屋[へや]の隣[となり]です。",
+        "traps": [
+          {
+            "patterns": [
+              "隣[となり]",
+              "となり"
+            ],
+            "feedback": "Tambahkan partikel の setelah 部屋[へや]: の隣[となり]."
+          },
+          {
+            "patterns": [
+              "の近[ちか]く",
+              "のちかく"
+            ],
+            "feedback": "近[ちか]く berarti “dekat secara umum”. Untuk dua kamar berdampingan, gunakan の隣[となり]."
+          }
+        ]
+      }
     }
   ],
   "meaningPage": {
@@ -374,11 +464,15 @@ export default {
           },
           {
             "questionId": "G092-Q6",
-            "heading": "Perbaiki penanda lokasi"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G092-Q7",
-            "heading": "Baca catatan lingkungan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G092-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

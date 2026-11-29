@@ -292,11 +292,15 @@ export default {
           },
           {
             "questionId": "G102-Q6",
-            "heading": "Pembaruan dari panitia"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G102-Q7",
-            "heading": "Daftar persiapan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G102-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -482,38 +486,142 @@ export default {
       ]
     },
     {
-      "prompt": "Mika ingin menulis “Surelnya sudah saya kirim.” Perbaiki bentuk verba pada pesannya sambil mempertahankan maksud tersebut.",
-      "stem": "メールはもう送[おく]るました。",
-      "options": [
-        "メールはもう送[おく]ります。",
-        "メールはもう送[おく]りましたです。",
-        "メールはもう送[おく]りました。",
-        "メールはもう送[おく]りましたか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa PR hari ini sudah selesai.",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]の",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        3,
+        0,
+        1
       ],
-      "answer": 2,
-      "feedback": [
-        "送[おく]ります adalah bentuk sopan yang bisa menyatakan tindakan mendatang sesuai konteks. Mika mengabarkan pengiriman yang sudah terjadi, jadi pakai ました.",
-        "送[おく]りました sudah tepat sebagai predikat sopan lampau. Hapus です di akhir.",
-        "Pertahankan pangkal 送[おく]り dari 送[おく]ります. Tambahkan ました untuk melaporkan pengiriman yang sudah terjadi.",
-        "か menjadikan kalimat ini pertanyaan. Mika bermaksud memberi kabar tentang pengiriman."
-      ]
-    },
-    {
-      "prompt": "Dalam persiapan klub, Yui sudah menyerahkan formulir. Lengkapi pesannya dengan menyebut penyerahan dan memakai kata yang secara eksplisit berarti “sudah”.",
-      "stem": "フォームは＿＿＿。",
       "options": [
-        "もう出[だ]しました",
-        "出[だ]しました",
-        "まだ出[だ]していません",
-        "もう出[だ]しましたか"
+        "もう",
+        "終[お]わりました",
+        "宿題[しゅくだい]",
+        "は"
       ],
       "answer": 0,
       "feedback": [
-        "出[だ]しました melaporkan penyerahan formulir dan もう menyatakan status “sudah” secara eksplisit.",
-        "出[だ]しました sah untuk melaporkan bahwa formulir diserahkan. Tambahkan もう untuk memenuhi permintaan menyatakan “sudah” secara eksplisit.",
-        "まだ出[だ]していません berarti formulir belum diserahkan. Yui sudah menyerahkannya.",
-        "もう出[だ]しましたか meminta konfirmasi. Yui sedang mengabarkan statusnya."
+        "Tepat. Urutannya 今日[きょう]の宿題[しゅくだい]はもう終[お]わりました。",
+        "終[お]わりました menutup pernyataan yang sudah selesai di slot terakhir.",
+        "宿題[しゅくだい] melengkapi frasa 今日[きょう]の宿題[しゅくだい] di slot pertama.",
+        "は menandai topik kalimat di slot kedua."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa buku perpustakaan sudah kamu kembalikan.",
+      "stem": "",
+      "explanation": "Pasangkan もう (“sudah”) dengan bentuk lampau sopan Vました: もう返[かえ]しました.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "図書館[としょかん]の本[ほん]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sudah mengembalikan (返[かえ]す) · sopan"
+        ],
+        "accepted": [
+          [
+            "もう返[かえ]しました"
+          ],
+          [
+            "もうかえしました"
+          ]
+        ],
+        "sample": "図書館[としょかん]の本[ほん]はもう返[かえ]しました。",
+        "traps": [
+          {
+            "patterns": [
+              "まだ返[かえ]しました",
+              "まだかえしました"
+            ],
+            "feedback": "まだ berarti “belum/masih”. Untuk “sudah”, gunakan もう diikuti 返[かえ]しました."
+          },
+          {
+            "patterns": [
+              "もう返[かえ]します",
+              "もうかえします"
+            ],
+            "feedback": "Tindakan yang sudah selesai memakai bentuk lampau Vました: もう返[かえ]しました."
+          },
+          {
+            "patterns": [
+              "もう返[かえ]しています",
+              "もうかえしています"
+            ],
+            "feedback": "Untuk menyatakan sudah selesai dikembalikan, gunakan もう返[かえ]しました."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu sudah sarapan. Jawab dengan sopan bahwa kamu sudah makan.",
+      "stem": "",
+      "explanation": "Gunakan もう diikuti bentuk lampau sopan 食[た]べました: もう食[た]べました.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "朝[あさ]ごはんは食[た]べましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sudah makan (食[た]べる) · sopan"
+        ],
+        "accepted": [
+          [
+            "もう食[た]べました"
+          ],
+          [
+            "もうたべました"
+          ]
+        ],
+        "sample": "はい、もう食[た]べました。",
+        "traps": [
+          {
+            "patterns": [
+              "まだ食[た]べました",
+              "まだたべました"
+            ],
+            "feedback": "Gunakan もう (“sudah”), bukan まだ, di depan 食[た]べました."
+          },
+          {
+            "patterns": [
+              "もう食[た]べます",
+              "もうたべます"
+            ],
+            "feedback": "Karena sarapannya sudah selesai, gunakan bentuk lampau 食[た]べました: もう食[た]べました."
+          },
+          {
+            "patterns": [
+              "もう食[た]べています",
+              "もうたべています"
+            ],
+            "feedback": "もう食[た]べています berarti sudah sedang makan. Untuk “sudah selesai makan”, gunakan もう食[た]べました."
+          }
+        ]
+      }
     }
   ],
   "formation": {

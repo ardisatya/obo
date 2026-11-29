@@ -377,11 +377,15 @@ export default {
           },
           {
             "questionId": "G073-Q6",
-            "heading": "Memeriksa catatan kemarin"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G073-Q7",
-            "heading": "Kabar tentang kedatangan Mika"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G073-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -562,38 +566,130 @@ export default {
       ]
     },
     {
-      "prompt": "Catatan ini dimaksudkan untuk mengatakan “Kemarin aku melihat foto” dalam ragam biasa. Kata kerjanya 見[み]る (Grup 2). Pilih perbaikannya.",
-      "stem": "昨日[きのう]、写真[しゃしん]を見[み]った。",
-      "options": [
-        "昨日[きのう]、写真[しゃしん]を見[み]た。",
-        "昨日[きのう]、写真[しゃしん]を見[み]るた。",
-        "昨日[きのう]、写真[しゃしん]を見[み]ました。",
-        "昨日[きのう]、写真[しゃしん]を買[か]った。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat lampau ragam biasa tentang pemesanan hotel.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 0,
+      "options": [
+        "ホテルを",
+        "の",
+        "予約[よやく]した",
+        "京都[きょうと]"
+      ],
+      "answer": 2,
       "feedback": [
-        "見[み]る termasuk Grup 2. Ganti る dengan た untuk menghasilkan 見[み]た.",
-        "Bentuk ini masih menyimpan る sebelum た. Untuk 見[み]る, lepaskan る, lalu tambahkan た.",
-        "見[み]ました adalah bentuk lampau sopan yang gramatikal. Catatan ini meminta bentuk biasa.",
-        "買[か]った gramatikal, tetapi berarti “membeli”. Catatan ini perlu menyebut kegiatan melihat foto."
+        "ホテルを adalah objek langsung di slot ketiga sebelum kata kerja.",
+        "の menghubungkan 京都[きょうと] dengan ホテル di slot kedua.",
+        "Tepat. Urutannya 昨日[きのう]、京都[きょうと]のホテルを予約[よやく]した。",
+        "京都[きょうと] mengawali frasa nomina di slot pertama."
       ]
     },
     {
-      "prompt": "Kamu ingin memberi tahu teman dekat bahwa Mika datang kemarin. Bentuk kamusnya 来[く]る (Grup 3). Lengkapi pesannya dalam ragam biasa.",
-      "stem": "昨日[きのう]、ミカさんは＿＿。",
-      "options": [
-        "来[く]る",
-        "来[き]ました",
-        "帰[かえ]った",
-        "来[き]た"
-      ],
-      "answer": 3,
-      "feedback": [
-        "来[く]る adalah bentuk biasa nonlampau. Pesan ini melaporkan kedatangan kemarin.",
-        "来[き]ました gramatikal dan melaporkan kedatangan dalam ragam sopan. Pesan ini meminta ragam biasa.",
-        "帰[かえ]った adalah bentuk lampau biasa dari 帰[かえ]る, yang berarti “pulang”. Pesanmu perlu menyebut bahwa Mika datang.",
-        "来[く]る termasuk Grup 3 dan berubah menjadi 来[き]た. Bentuk ini melaporkan bahwa Mika datang kemarin dalam ragam biasa."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi catatan pribadi tentang pembelian tiket kemarin dalam bentuk た (Vた).",
+      "stem": "",
+      "explanation": "Kata kerja 買[か]います (berakhiran う) berubah menjadi 買[か]った pada bentuk lampau biasa.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]、駅[えき]で切符[きっぷ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "membeli (買[か]いました) · bentuk た"
+        ],
+        "accepted": [
+          [
+            "買[か]った"
+          ],
+          [
+            "かった"
+          ]
+        ],
+        "sample": "昨日[きのう]、駅[えき]で切符[きっぷ]を買[か]った。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]いた",
+              "かいた"
+            ],
+            "feedback": "Kata kerja berakhiran う seperti 買[か]う memakai った: 買[か]った."
+          },
+          {
+            "patterns": [
+              "買[か]いました",
+              "かいました"
+            ],
+            "feedback": "買[か]いました adalah ragam sopan; ubah menjadi bentuk た ragam biasa: 買[か]った."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Balas pertanyaan teman dekatmu dalam ragam biasa bahwa kamu minum kopi di bandara.",
+      "stem": "",
+      "explanation": "Kata kerja berakhiran む seperti 飲[の]む berubah menjadi んだ pada bentuk た: 飲[の]んだ.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昨日[きのう]、空港[くうこう]で何[なに]をした？"
+          }
+        ],
+        "template": [
+          {
+            "before": "コーヒーを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "minum (飲[の]みます) · bentuk た"
+        ],
+        "accepted": [
+          [
+            "飲[の]んだ"
+          ],
+          [
+            "のんだ"
+          ]
+        ],
+        "sample": "コーヒーを飲[の]んだ。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]みた",
+              "のみた",
+              "飲[の]んた",
+              "のんた"
+            ],
+            "feedback": "Kata kerja berakhiran む memakai んだ (bersuara だ): 飲[の]んだ."
+          },
+          {
+            "patterns": [
+              "飲[の]みました",
+              "のみました"
+            ],
+            "feedback": "Dalam obrolan santai dengan teman dekat, gunakan bentuk た biasa: 飲[の]んだ."
+          }
+        ]
+      }
     }
   ],
   "formation": {

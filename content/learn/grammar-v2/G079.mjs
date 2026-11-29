@@ -260,11 +260,15 @@ export default {
           },
           {
             "questionId": "G079-Q6",
-            "heading": "Menyunting catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G079-Q7",
-            "heading": "Rencana makan bersama"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G079-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -450,38 +454,140 @@ export default {
       ]
     },
     {
-      "prompt": "Pesan dikirim saat kamu sudah sampai di stasiun. Ganti 着[つ]きましたとき dengan bagian waktu yang sesuai pola standar yang dipelajari.",
-      "stem": "駅[えき]に着[つ]きましたとき、友達[ともだち]にメッセージを送[おく]りました。",
-      "options": [
-        "着[つ]いたとき",
-        "着[つ]くとき",
-        "着[つ]いてとき",
-        "着[つ]きますとき"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu bertemu teman saat datang ke Jepang.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "会[あ]いました。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 0,
+      "options": [
+        "とき、",
+        "来[き]た",
+        "友達[ともだち]に",
+        "日本[にほん]へ"
+      ],
+      "answer": 1,
       "feedback": [
-        "着[つ]いた adalah bentuk biasa yang sesuai dengan situasi sudah sampai. とき mengaitkan pengiriman dengan momen kedatangan.",
-        "着[つ]くとき gramatikal. Pada situasi ini, petunjuk “sudah sampai” mengarahkan kita ke 着[つ]いたとき.",
-        "着[つ]いて adalah bentuk て. Dalam pola ini, とき mengikuti bentuk biasa seperti 着[つ]いた.",
-        "着[つ]きます masih berbentuk sopan. Bagian waktu pada pola yang dipelajari memakai bentuk biasa, sementara kesopanan kalimat terlihat pada 送[おく]りました."
+        "とき、 mengikuti 来[き]た di slot ketiga untuk menandai waktu.",
+        "Tepat. Urutannya 昨日[きのう]、日本[にほん]へ来[き]たとき、友達[ともだち]に会[あ]いました。",
+        "友達[ともだち]に berada di slot keempat sebelum 会[あ]いました.",
+        "日本[にほん]へ mengawali klausa waktu di slot pertama."
       ]
     },
     {
-      "prompt": "Emma dijadwalkan tiba besok. Kamu membaca catatan tentang makan bersama. いっしょに berarti “bersama”. Menurut catatan itu, kapan mereka akan makan?",
-      "stem": "明日[あした]、エマさんが来[き]たとき、いっしょにご飯[はん]を食[た]べます。",
-      "options": [
-        "Besok, saat Emma masih dalam perjalanan.",
-        "Besok, setelah Emma tiba hari ini.",
-        "Hari ini, saat Emma sudah tiba.",
-        "Besok, saat Emma sudah tiba."
-      ],
-      "answer": 3,
-      "feedback": [
-        "来[き]たとき menempatkan waktu makan saat Emma sudah tiba. Perjalanan Emma sudah selesai pada momen itu.",
-        "明日[あした] menempatkan rencana ini pada besok. Kedatangan Emma menjadi acuan untuk makan bersama pada hari yang sama.",
-        "Tahap kedatangannya tepat. Kata 明日[あした] berarti “besok” dan menempatkan rencana makan pada besok.",
-        "明日[あした] dan 食[た]べます menempatkan acara makan pada besok. 来[き]たとき menunjukkan bahwa saat itu Emma sudah tiba."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat kebiasaan mematikan lampu tepat sebelum keluar kamar.",
+      "stem": "",
+      "explanation": "Karena mematikan lampu dilakukan sebelum melangkah keluar, gunakan bentuk kamus 出[で]るとき.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "部屋[へや]を",
+            "after": "、電気[でんき]を消[け]します。"
+          }
+        ],
+        "cues": [
+          "ketika akan keluar (出[で]ます)"
+        ],
+        "accepted": [
+          [
+            "出[で]るとき"
+          ],
+          [
+            "でるとき"
+          ],
+          [
+            "出[で]るときに"
+          ],
+          [
+            "でるときに"
+          ]
+        ],
+        "sample": "部屋[へや]を出[で]るとき、電気[でんき]を消[け]します。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]たとき",
+              "でたとき"
+            ],
+            "feedback": "出[で]たとき berarti setelah keluar dari kamar. Untuk sebelum keluar, gunakan 出[で]るとき."
+          },
+          {
+            "patterns": [
+              "出[で]ますとき",
+              "でますとき"
+            ],
+            "feedback": "Sebelum とき gunakan bentuk biasa, bukan bentuk ます: 出[で]るとき."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu bahwa foto itu diambil saat kamu pergi ke Kyoto.",
+      "stem": "",
+      "explanation": "Karena foto diambil setelah tiba dan berada di Kyoto, gunakan bentuk た: 行[い]ったとき.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いつこの写真[しゃしん]を撮[と]りましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "京都[きょうと]へ",
+            "after": "、撮[と]りました。"
+          }
+        ],
+        "cues": [
+          "ketika pergi (行[い]きます · saat sudah di sana)"
+        ],
+        "accepted": [
+          [
+            "行[い]ったとき"
+          ],
+          [
+            "いったとき"
+          ],
+          [
+            "行[い]ったときに"
+          ],
+          [
+            "いったときに"
+          ]
+        ],
+        "sample": "京都[きょうと]へ行[い]ったとき、撮[と]りました。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]くとき",
+              "いくとき"
+            ],
+            "feedback": "行[い]くとき berarti dalam perjalanan sebelum sampai. Untuk saat sudah di Kyoto, gunakan 行[い]ったとき."
+          },
+          {
+            "patterns": [
+              "行[い]きましたとき",
+              "いきましたとき"
+            ],
+            "feedback": "Di depan とき gunakan bentuk biasa 行[い]った, bukan 行[い]きました: 行[い]ったとき."
+          }
+        ]
+      }
     }
   ],
   "formation": {

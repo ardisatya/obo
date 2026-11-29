@@ -299,11 +299,15 @@ export default {
           },
           {
             "questionId": "G086-Q6",
-            "heading": "Menyunting peraturan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G086-Q7",
-            "heading": "Di dekat pajangan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G086-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -479,38 +483,128 @@ export default {
       ]
     },
     {
-      "prompt": "Pengelola ingin menulis aturan bahwa pengunjung tidak boleh minum teh di ruangan ini. お茶[ちゃ] berarti “teh”. Pilih pengganti untuk bagian yang keliru.",
-      "stem": "この部屋[へや]でお茶[ちゃ]を飲[の]みますはいけません。",
-      "options": [
-        "飲[の]んてはいけません",
-        "飲[の]むはいけません",
-        "飲[の]まないはいけません",
-        "飲[の]んではいけません"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi aturan larangan masuk ruangan sambil memakai sepatu.",
+      "stem": "",
+      "starOrder": {
+        "before": "この部屋[へや]には、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "入[はい]って",
+        "靴[くつ]のまま",
+        "いけません",
+        "は"
+      ],
+      "answer": 0,
       "feedback": [
-        "Akhiran bentuk て dari 飲[の]む adalah んで. Gunakan 飲[の]んで sebelum はいけません.",
-        "飲[の]む adalah bentuk kamus. Ubah dulu menjadi 飲[の]んで.",
-        "飲[の]まない adalah bentuk ない. Pola larangan ini memerlukan bentuk て dari 飲[の]む.",
-        "飲[の]んで adalah bentuk て yang tepat. Tambahkan はいけません untuk menyatakan larangan."
+        "Tepat. Urutannya この部屋[へや]には、靴[くつ]のまま入[はい]ってはいけません。",
+        "靴[くつ]のまま menerangkan kondisi memakai sepatu di slot pertama.",
+        "いけません menutup pola larangan di slot terakhir.",
+        "は menghubungkan bentuk て dengan いけません di slot ketiga."
       ]
     },
     {
-      "prompt": "Di dekat patung ada papan peraturan. Lengkapi kalimat yang menyatakan bahwa menyentuh patung ini dilarang. 像[ぞう] berarti “patung”, dan bentuk て dari 触[さわ]る (“menyentuh”) adalah 触[さわ]って.",
-      "stem": "この像[ぞう]に（　）。",
-      "options": [
-        "触[さわ]ってはいけます",
-        "触[さわ]ってはいけません",
-        "触[さわ]るはいけません",
-        "触[さわ]ります"
-      ],
-      "answer": 1,
-      "feedback": [
-        "Bentuk て-nya sudah tepat. Untuk menyatakan larangan, gunakan rangkaian はいけません secara utuh.",
-        "触[さわ]って diikuti はいけません. Kalimat ini melarang pengunjung menyentuh patung tersebut.",
-        "触[さわ]る masih berbentuk kamus. Pakai bentuk て 触[さわ]って sebelum はいけません.",
-        "触[さわ]ります gramatikal sebagai pernyataan tentang tindakan menyentuh. Papan peraturan perlu menyatakan bahwa tindakan itu dilarang."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Nyatakan aturan bahwa pengunjung dilarang makan roti di dalam museum seni.",
+      "stem": "",
+      "explanation": "Ubah 食[た]べる ke bentuk て menjadi 食[た]べて lalu tambahkan はいけません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "美術館[びじゅつかん]の中[なか]でパンを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "larangan makan (食[た]べる)"
+        ],
+        "accepted": [
+          [
+            "食[た]べてはいけません"
+          ],
+          [
+            "たべてはいけません"
+          ]
+        ],
+        "sample": "美術館[びじゅつかん]の中[なか]でパンを食[た]べてはいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べるはいけません",
+              "たべるはいけません"
+            ],
+            "feedback": "Gunakan bentuk て sebelum はいけません: 食[た]べてはいけません."
+          },
+          {
+            "patterns": [
+              "食[た]べてもいけません",
+              "たべてもいけません"
+            ],
+            "feedback": "Pola larangan memakai partikel は, bukan も: 食[た]べてはいけません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Pengunjung bertanya apakah ia boleh berenang di kolam ini hari ini. Sampaikan aturan bahwa hari ini dilarang berenang di sini.",
+      "stem": "",
+      "explanation": "Kata kerja 泳[およ]ぐ berakhiran ぐ sehingga bentuk て adalah 泳[およ]いで, lalu tambahkan はいけません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このプールで泳[およ]いでもいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、今日[きょう]はここで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "melarang berenang (泳[およ]ぐ)"
+        ],
+        "accepted": [
+          [
+            "泳[およ]いではいけません"
+          ],
+          [
+            "およいではいけません"
+          ]
+        ],
+        "sample": "いいえ、今日[きょう]はここで泳[およ]いではいけません。",
+        "traps": [
+          {
+            "patterns": [
+              "泳[およ]いてはいけません",
+              "およいてはいけません"
+            ],
+            "feedback": "Kata kerja berakhiran ぐ seperti 泳[およ]ぐ berubah menjadi いで (bersuara): 泳[およ]いではいけません."
+          },
+          {
+            "patterns": [
+              "泳[およ]ぐはいけません",
+              "およぐはいけません"
+            ],
+            "feedback": "Ubah 泳[およ]ぐ ke bentuk て sebelum はいけません: 泳[およ]いではいけません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

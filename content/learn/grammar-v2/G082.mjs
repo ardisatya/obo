@@ -311,11 +311,15 @@ export default {
           },
           {
             "questionId": "G082-Q6",
-            "heading": "Menyunting petunjuk"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G082-Q7",
-            "heading": "Arahan dari petugas"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G082-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -501,38 +505,128 @@ export default {
       ]
     },
     {
-      "prompt": "Petugas ingin meminta peserta menulis nama. Perbaiki bagian yang keliru pada petunjuk berikut.",
-      "stem": "名前[なまえ]を書[か]いでください。",
-      "options": [
-        "書[か]いてください",
-        "書[か]くください",
-        "書[か]いでください",
-        "書[か]いて"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi permintaan sopan untuk menulis nama pada kertas ini.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        2,
+        3
       ],
-      "answer": 0,
+      "options": [
+        "名前[なまえ]を",
+        "この紙[かみ]に",
+        "書[か]いて",
+        "ください"
+      ],
+      "answer": 2,
       "feedback": [
-        "Bentuk て dari 書[か]く adalah 書[か]いて. Tambahkan ください untuk menyampaikan instruksi sopan.",
-        "書[か]く masih berbentuk kamus. Ubah ke 書[か]いて sebelum menambahkan ください.",
-        "Untuk verba ini, bentuk yang tepat adalah 書[か]いて. Akhiran いで pada pilihan ini merupakan kesalahan pembentukan.",
-        "書[か]いて adalah bentuk て yang benar dan bisa dipakai sendiri sebagai permintaan informal dalam percakapan. Petunjuk sopan ini memerlukan ください."
+        "名前[なまえ]を menjadi objek kata kerja di slot kedua setelah この紙[かみ]に.",
+        "この紙[かみ]に menyebut tempat menulis di slot pertama.",
+        "Tepat. Urutannya すみません、この紙[かみ]に名前[なまえ]を書[か]いてください。",
+        "ください menutup permintaan sopan di slot terakhir."
       ]
     },
     {
-      "prompt": "Petugas yang berdiri di pintu masuk meminta pengunjung di area tunggu untuk datang ke pintu masuk. Pilih kalimat yang sesuai.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Ruangan terasa hangat. Minta temanmu dengan sopan untuk membuka jendela.",
       "stem": "",
-      "options": [
-        "入口[いりぐち]で待[ま]ってください。",
-        "入口[いりぐち]に来[く]るください。",
-        "入口[いりぐち]に来[き]ます。",
-        "入口[いりぐち]に来[き]てください。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "待[ま]ってください gramatikal dan mengarahkan pengunjung untuk menunggu di pintu masuk. Petugas dalam soal meminta mereka datang ke sana.",
-        "来[く]る adalah bentuk kamus. Gunakan bentuk て, yaitu 来[き]て, sebelum ください.",
-        "来[き]ます dapat menyatakan bahwa seseorang akan datang. Instruksi petugas meminta pengunjung untuk datang menggunakan 来[き]てください.",
-        "入口[いりぐち]に menunjuk pintu masuk sebagai tujuan. 来[き]てください meminta pengunjung datang ke sana."
-      ]
+      "explanation": "Ubah kata kerja 開[あ]ける ke bentuk て menjadi 開[あ]けて lalu tambahkan ください.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あついですね。窓[まど]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "meminta membuka (開[あ]ける) dengan sopan"
+        ],
+        "accepted": [
+          [
+            "開[あ]けてください"
+          ],
+          [
+            "あけてください"
+          ]
+        ],
+        "sample": "あついですね。窓[まど]を開[あ]けてください。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けるください",
+              "あけるください"
+            ],
+            "feedback": "Ubah 開[あ]ける ke bentuk て dulu sebelum ください: 開[あ]けてください."
+          },
+          {
+            "patterns": [
+              "開[あ]けますください",
+              "あけますください"
+            ],
+            "feedback": "ください tidak disambung dari bentuk ます, melainkan bentuk て: 開[あ]けてください."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Pengunjung ingin membuat kartu perpustakaan. Minta dia menulis alamatnya di formulir dengan sopan.",
+      "stem": "",
+      "explanation": "Kata kerja 書[か]く berubah menjadi bentuk て 書[か]いて, lalu diikuti ください.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "図書館[としょかん]のカードを作[つく]りたいです。"
+          }
+        ],
+        "template": [
+          {
+            "before": "では、ここに住所[じゅうしょ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "meminta menulis (書[か]く) dengan sopan"
+        ],
+        "accepted": [
+          [
+            "書[か]いてください"
+          ],
+          [
+            "かいてください"
+          ]
+        ],
+        "sample": "では、ここに住所[じゅうしょ]を書[か]いてください。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]くください",
+              "かくください"
+            ],
+            "feedback": "Gunakan bentuk て sebelum ください, bukan bentuk kamus: 書[か]いてください."
+          },
+          {
+            "patterns": [
+              "書[か]ってください",
+              "かってください"
+            ],
+            "feedback": "Kata kerja berakhiran く seperti 書[か]く berubah menjadi いて, bukan って: 書[か]いてください."
+          }
+        ]
+      }
     }
   ],
   "formation": {

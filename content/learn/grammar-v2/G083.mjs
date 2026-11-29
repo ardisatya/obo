@@ -299,11 +299,15 @@ export default {
           },
           {
             "questionId": "G083-Q6",
-            "heading": "Menyunting catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G083-Q7",
-            "heading": "Saat merapikan ruangan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G083-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -479,38 +483,128 @@ export default {
       ]
     },
     {
-      "prompt": "Petugas sedang menyunting petunjuk agar pengunjung tidak masuk ke ruangan ini. Pilih pengganti untuk bagian yang keliru.",
-      "stem": "この部屋[へや]に入[はい]らないください。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi imbauan sopan agar tidak berbicara dengan suara keras di perpustakaan.",
+      "stem": "",
+      "starOrder": {
+        "before": "図書館[としょかん]の中[なか]では、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
       "options": [
-        "入[はい]ってください",
-        "入[はい]らないください",
-        "入[はい]るでください",
-        "入[はい]らないでください"
+        "ください",
+        "大[おお]きい",
+        "声[こえ]で",
+        "話[はな]さないで"
       ],
       "answer": 3,
       "feedback": [
-        "入[はい]ってください gramatikal untuk mempersilakan pengunjung masuk. Petunjuk ini meminta pengunjung menghindari tindakan masuk.",
-        "入[はい]らない sudah tepat sebagai bentuk ない. Tambahkan で sebelum ください.",
-        "入[はい]る masih bentuk kamus. Ubah menjadi 入[はい]らない sebelum menambahkan でください.",
-        "入[はい]らない diikuti でください. Bentuk ini sesuai untuk meminta pengunjung agar tidak masuk."
+        "ください menutup permintaan negatif sopan di slot terakhir.",
+        "大[おお]きい menerangkan 声[こえ]で di slot pertama.",
+        "声[こえ]で menerangkan cara berbicara di slot kedua.",
+        "Tepat. Urutannya 図書館[としょかん]の中[なか]では、大[おお]きい声[こえ]で話[はな]さないでください。"
       ]
     },
     {
-      "prompt": "Temanmu hendak memindahkan kursi, padahal kursi itu masih dipakai. Kamu memintanya agar kursi itu dibiarkan di tempatnya. いす berarti “kursi”, dan 動[うご]かさない adalah bentuk ない dari 動[うご]かす (“memindahkan”). Lengkapi ucapannya.",
-      "stem": "このいすを（　）。",
-      "options": [
-        "動[うご]かしてください",
-        "動[うご]かさないでください",
-        "動[うご]かさでください",
-        "動[うご]かすください"
-      ],
-      "answer": 1,
-      "feedback": [
-        "動[うご]かしてください gramatikal untuk meminta teman memindahkan kursi. Dalam situasi ini, kursinya perlu tetap di tempat.",
-        "動[うご]かさない tetap utuh dan diikuti でください. Hasilnya meminta teman agar tidak memindahkan kursi.",
-        "動[うご]かさ belum menjadi bentuk ない yang utuh. Pertahankan ない sebelum menambahkan でください.",
-        "動[うご]かす masih bentuk kamus. Untuk permintaan ini, gunakan 動[うご]かさない lalu tambahkan でください."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Langit mendung. Ingatkan temanmu dengan sopan agar tidak melupakan payungnya.",
+      "stem": "",
+      "explanation": "Ubah 忘[わす]れる ke bentuk ない menjadi 忘[わす]れない lalu tambahkan でください.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "雨[あめ]が降[ふ]るかもしれません。傘[かさ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "meminta agar tidak lupa (忘[わす]れる)"
+        ],
+        "accepted": [
+          [
+            "忘[わす]れないでください"
+          ],
+          [
+            "わすれないでください"
+          ]
+        ],
+        "sample": "雨[あめ]が降[ふ]るかもしれません。傘[かさ]を忘[わす]れないでください。",
+        "traps": [
+          {
+            "patterns": [
+              "忘[わす]れるないでください",
+              "わすれるないでください"
+            ],
+            "feedback": "Pada kata kerja kelompok 2 忘[わす]れる, buang る sebelum ないでください: 忘[わす]れないでください."
+          },
+          {
+            "patterns": [
+              "忘[わす]れてないでください",
+              "わすれてないでください"
+            ],
+            "feedback": "Jangan gabungkan bentuk て dengan ないで; gunakan bentuk ない + でください: 忘[わす]れないでください."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah ia boleh membuka kotak hadiah. Minta dia dengan sopan agar belum membukanya sekarang.",
+      "stem": "",
+      "explanation": "Gunakan bentuk ない dari 開[あ]ける yaitu 開[あ]けない diikuti でください.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この箱[はこ]を開[あ]けてもいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、まだ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "meminta agar tidak membuka (開[あ]ける)"
+        ],
+        "accepted": [
+          [
+            "開[あ]けないでください"
+          ],
+          [
+            "あけないでください"
+          ]
+        ],
+        "sample": "すみません、まだ開[あ]けないでください。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けてください",
+              "あけてください"
+            ],
+            "feedback": "開[あ]けてください justru meminta membuka. Untuk melarang dengan sopan, gunakan 開[あ]けないでください."
+          },
+          {
+            "patterns": [
+              "開[あ]きないでください",
+              "あきないでください"
+            ],
+            "feedback": "開[あ]ける termasuk kelompok 2 sehingga bentuk ない adalah 開[あ]けない: 開[あ]けないでください."
+          }
+        ]
+      }
     }
   ],
   "formation": {

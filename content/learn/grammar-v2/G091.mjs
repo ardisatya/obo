@@ -140,38 +140,128 @@ export default {
       ]
     },
     {
-      "prompt": "Gunakan arah pada foto yang diambil dari pintu. Dari kiri ke kanan tampak kotak, lalu rak. Perbaiki kalimat berikut dengan tetap membahas kotak di kiri rak dan memakai predikat あります.",
-      "stem": "箱[はこ]は棚[たな]の左[ひだり]をあります。",
-      "options": [
-        "箱[はこ]は棚[たな]の左[ひだり]をあります。",
-        "箱[はこ]は棚[たな]の右[みぎ]にあります。",
-        "棚[たな]は箱[はこ]の右[みぎ]にあります。",
-        "箱[はこ]は棚[たな]の左[ひだり]にあります。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa vas bunga ada di sebelah kiri televisi.",
+      "stem": "",
+      "starOrder": {
+        "before": "花瓶[かびん]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        0,
+        3,
+        2,
+        1
       ],
-      "answer": 3,
+      "options": [
+        "テレビ",
+        "にあります",
+        "左[ひだり]",
+        "の"
+      ],
+      "answer": 2,
       "feedback": [
-        "Urutan benda dan sisinya tepat. Untuk menandai lokasi sebelum あります, gunakan に.",
-        "Partikel に tepat. Pada foto, kotak berada di kiri rak, sehingga sisinya perlu diperbaiki.",
-        "Kalimat ini cocok dengan foto, tetapi menjelaskan letak rak. Soal meminta agar kotak tetap menjadi benda yang letaknya dijelaskan.",
-        "Tepat. に menandai 棚[たな]の左[ひだり] sebagai lokasi kotak. Benda, acuan, dan sisinya tetap sesuai."
+        "テレビ menjadi benda acuan di slot pertama sebelum の.",
+        "にあります menutup kalimat letak benda di slot terakhir.",
+        "Tepat. Urutannya 花瓶[かびん]はテレビの左[ひだり]にあります。",
+        "の menghubungkan テレビ dengan 左[ひだり] di slot kedua."
       ]
     },
     {
-      "prompt": "Ketiga benda dalam catatan kamar berikut tergambar dalam satu baris. Gunakan sisi kiri dan kanan pada denah yang sedang dilihat. Apa urutannya dari kiri ke kanan?",
-      "stem": "ソファはテーブルの左[ひだり]にあります。棚[たな]はテーブルの右[みぎ]にあります。",
-      "options": [
-        "Sofa, meja, rak.",
-        "Rak, meja, sofa.",
-        "Meja, sofa, rak.",
-        "Sofa, rak, meja."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. Kedua kalimat memakai meja sebagai acuan. Sofa berada di kirinya dan rak berada di kanannya.",
-        "Urutan ini menukar kedua sisi. Kalimat pertama meletakkan sofa di kiri meja dan kalimat kedua meletakkan rak di kanan meja.",
-        "テーブルの左[ひだり] menempatkan sofa sebelum meja dalam urutan dari kiri ke kanan.",
-        "テーブルの右[みぎ] menempatkan rak setelah meja dalam urutan dari kiri ke kanan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Jelaskan bahwa lampu meja berada di sebelah kanan komputer.",
+      "stem": "",
+      "explanation": "Susun benda acuan パソコン diikuti の + 右[みぎ].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ランプは",
+            "after": "にあります。"
+          }
+        ],
+        "cues": [
+          "di sebelah kanan komputer (パソコン)"
+        ],
+        "accepted": [
+          [
+            "パソコンの右[みぎ]"
+          ],
+          [
+            "パソコンのみぎ"
+          ]
+        ],
+        "sample": "ランプはパソコンの右[みぎ]にあります。",
+        "traps": [
+          {
+            "patterns": [
+              "パソコン右[みぎ]",
+              "パソコンみぎ"
+            ],
+            "feedback": "Sisipkan partikel の di antara パソコン dan 右[みぎ]: パソコンの右[みぎ]."
+          },
+          {
+            "patterns": [
+              "パソコンの左[ひだり]",
+              "パソコンのひだり"
+            ],
+            "feedback": "左[ひだり] berarti “kiri”. Untuk “kanan”, gunakan 右[みぎ]: パソコンの右[みぎ]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah jam ada di kanan atau kiri rak buku. Jawab bahwa jam ada di sebelah kiri rak buku.",
+      "stem": "",
+      "explanation": "Pasangkan の + 左[ひだり] setelah 本棚[ほんだな].",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "時計[とけい]は本棚[ほんだな]の右[みぎ]ですか、左[ひだり]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "本棚[ほんだな]",
+            "after": "にあります。"
+          }
+        ],
+        "cues": [
+          "di sebelah kiri (rak buku)"
+        ],
+        "accepted": [
+          [
+            "の左[ひだり]"
+          ],
+          [
+            "のひだり"
+          ]
+        ],
+        "sample": "本棚[ほんだな]の左[ひだり]にあります。",
+        "traps": [
+          {
+            "patterns": [
+              "左[ひだり]",
+              "ひだり"
+            ],
+            "feedback": "Jangan lupa partikel の setelah 本棚[ほんだな]: の左[ひだり]."
+          },
+          {
+            "patterns": [
+              "の右[みぎ]",
+              "のみぎ"
+            ],
+            "feedback": "右[みぎ] berarti “kanan”. Untuk “kiri”, gunakan の左[ひだり]."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menjelaskan posisi benda di kanan atau kiri suatu acuan dari sudut pandang yang disepakati.",
@@ -449,11 +539,15 @@ export default {
           },
           {
             "questionId": "G091-Q6",
-            "heading": "Perbaiki partikel lokasi"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G091-Q7",
-            "heading": "Susun posisi dari dua petunjuk"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G091-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

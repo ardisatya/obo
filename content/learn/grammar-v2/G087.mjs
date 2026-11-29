@@ -304,11 +304,15 @@ export default {
           },
           {
             "questionId": "G087-Q6",
-            "heading": "Pengumuman jamuan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G087-Q7",
-            "heading": "Kunjungan singkat"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G087-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -489,38 +493,143 @@ export default {
       ]
     },
     {
-      "prompt": "Panitia ingin memberi tahu bahwa hidangan boleh dimakan atau dilewati. Perbaiki kalimat pada pengumuman ini agar sesuai dengan maksudnya.",
-      "stem": "食[た]べないてもいいです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu tidak perlu melepas sepatu di ruangan ini.",
+      "stem": "",
+      "starOrder": {
+        "before": "この部屋[へや]では、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "食[た]べないくてもいいです。",
-        "食[た]べてはいけません。",
-        "食[た]べなくでもいいです。",
-        "食[た]べなくてもいいです。"
+        "も",
+        "靴[くつ]を",
+        "いいです",
+        "脱[ぬ]がなくて"
       ],
       "answer": 3,
       "feedback": [
-        "Akhiran い pada 食[た]べない masih terbawa. Bentuk antaranya diperoleh dengan mengganti い itu dengan くて.",
-        "Bentuk ini benar untuk melarang orang makan. Dalam pengumuman ini, orang masih boleh makan.",
-        "Akhiran くで keliru. Dari 食[た]べない, bentuk antaranya adalah 食[た]べなくて dengan て.",
-        "食[た]べない berubah menjadi 食[た]べなくて, lalu ditambah もいいです. Hasilnya menyatakan bahwa peserta tidak perlu makan hidangan itu."
+        "も menghubungkan 脱[ぬ]がなくて dengan いいです di slot ketiga.",
+        "靴[くつ]を menjadi objek kata kerja di slot pertama.",
+        "いいです menutup pola ketidakhadiran kewajiban di slot terakhir.",
+        "Tepat. Urutannya この部屋[へや]では、靴[くつ]を脱[ぬ]がなくてもいいです。"
       ]
     },
     {
-      "prompt": "Pintu stan boleh dibiarkan terbuka atau ditutup. Petugas ingin memberi tahu pengunjung bahwa pintu boleh dibiarkan terbuka. Pilih pelengkap kalimatnya. ドア berarti “pintu”.",
-      "stem": "ドアを＿＿＿。",
-      "options": [
-        "閉[し]めてはいけません",
-        "閉[し]めなくてもいいです",
-        "閉[し]めないてもいいです",
-        "閉[し]めません"
-      ],
-      "answer": 1,
-      "feedback": [
-        "Ungkapan ini gramatikal dan melarang pengunjung menutup pintu. Dalam situasi ini, pengunjung masih boleh menutupnya.",
-        "閉[し]めなくてもいいです menyatakan bahwa pengunjung boleh melewati tindakan menutup pintu. Bentuk ini berasal dari 閉[し]めない → 閉[し]めなくて.",
-        "Bentuk ini keliru karena い pada 閉[し]めない belum diubah menjadi くて.",
-        "閉[し]めません menyatakan bahwa seseorang tidak menutup pintu. Kalimat yang dibutuhkan perlu menjelaskan bahwa menutup pintu bukan kewajiban."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Beri tahu temanmu bahwa karena hari ini gratis, ia tidak perlu membeli tiket.",
+      "stem": "",
+      "explanation": "Ubah 買[か]う ke bentuk ない menjadi 買[か]わない, ganti い menjadi くて, lalu tambahkan もいいです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今日[きょう]は無料[むりょう]ですから、切符[きっぷ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak perlu membeli (買[か]う)"
+        ],
+        "accepted": [
+          [
+            "買[か]わなくてもいいです"
+          ],
+          [
+            "かわなくてもいいです"
+          ],
+          [
+            "買[か]わなくてもいいですよ"
+          ],
+          [
+            "かわなくてもいいですよ"
+          ]
+        ],
+        "sample": "今日[きょう]は無料[むりょう]ですから、切符[きっぷ]を買[か]わなくてもいいです。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]あなくてもいいです",
+              "かあなくてもいいです"
+            ],
+            "feedback": "Kata kerja berakhiran う seperti 買[か]う berubah ke baris わ pada bentuk ない: 買[か]わなくてもいいです."
+          },
+          {
+            "patterns": [
+              "買[か]わないでもいいです",
+              "かわないでもいいです"
+            ],
+            "feedback": "Gunakan pola 〜なくてもいいです untuk menyatakan “tidak perlu”: 買[か]わなくてもいいです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Teman sekelas bertanya apakah besok harus membawa kamus. Jawab bahwa ia tidak perlu membawanya.",
+      "stem": "",
+      "explanation": "Kata kerja tidak beraturan 持[も]って来[く]る berubah menjadi 持[も]って来[こ]なくて + もいいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]、辞書[じしょ]を持[も]って来[こ]なければなりませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak perlu membawa (持[も]って来[く]る)"
+        ],
+        "accepted": [
+          [
+            "持[も]って来[こ]なくてもいいです"
+          ],
+          [
+            "もってこなくてもいいです"
+          ],
+          [
+            "持[も]ってこなくてもいいです"
+          ],
+          [
+            "持[も]って来[こ]なくてもいいですよ"
+          ],
+          [
+            "もってこなくてもいいですよ"
+          ]
+        ],
+        "sample": "いいえ、持[も]って来[こ]なくてもいいです。",
+        "traps": [
+          {
+            "patterns": [
+              "持[も]って来[き]なくてもいいです",
+              "もってきなくてもいいです"
+            ],
+            "feedback": "Bentuk ない dari 来[く]る dibaca こない, bukan きない: 持[も]って来[こ]なくてもいいです."
+          },
+          {
+            "patterns": [
+              "持[も]って来[く]なくてもいいです",
+              "もってくなくてもいいです"
+            ],
+            "feedback": "Ubah 来[く]る ke bentuk ない yang tepat yaitu 来[こ]ない: 持[も]って来[こ]なくてもいいです."
+          }
+        ]
+      }
     }
   ],
   "formation": {

@@ -292,11 +292,15 @@ export default {
           },
           {
             "questionId": "G100-Q6",
-            "heading": "Kalimat perkenalan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G100-Q7",
-            "heading": "Kesukaan Sora"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G100-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -472,38 +476,146 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang anggota kelompok ingin mengatakan “Saya suka mengoleksi buku kumpulan foto.” Manakah perbaikan yang sesuai dengan maksudnya?",
-      "stem": "写真集[しゃしんしゅう]を集[あつ]めますのが好[す]きです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu suka memasak.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        2,
+        0,
+        1
+      ],
       "options": [
-        "写真集[しゃしんしゅう]を集[あつ]めるのが好[す]きです。",
-        "写真集[しゃしんしゅう]を集[あつ]めるが好[す]きです。",
-        "写真集[しゃしんしゅう]が好[す]きです。",
-        "写真集[しゃしんしゅう]を集[あつ]めてのが好[す]きです。"
+        "のが",
+        "好[す]き",
+        "作[つく]る",
+        "料理[りょうり]を"
       ],
       "answer": 0,
       "feedback": [
-        "集[あつ]める adalah bentuk kamus. Objek 写真集[しゃしんしゅう]を tetap di dalam kegiatan, lalu の diikuti が好[す]きです.",
-        "集[あつ]める sudah berbentuk kamus. Frasa kegiatan ini masih perlu の sebelum が.",
-        "Kalimat ini gramatikal dan berarti “Saya suka buku kumpulan foto.” Untuk menyampaikan maksud penutur, pertahankan kegiatan mengoleksinya.",
-        "集[あつ]めて adalah bentuk て. Pada pola ini, gunakan 集[あつ]める sebelum の."
+        "Tepat. Urutannya わたしは料理[りょうり]を作[つく]るのが好[す]きです。",
+        "好[す]き menempati slot terakhir tepat sebelum です.",
+        "作[つく]る dalam bentuk kamus berada di slot kedua sebelum のが.",
+        "料理[りょうり]を menjadi objek di slot pertama sebelum 作[つく]る."
       ]
     },
     {
-      "prompt": "Sora ingin mengatakan “Saya suka berolahraga di rumah.” Lengkapi kalimatnya. 家[いえ]で berarti “di rumah”, dan 運動[うんどう]する berarti “berolahraga”.",
-      "stem": "家[いえ]で＿＿＿が好[す]きです。",
-      "options": [
-        "運動[うんどう]しますの",
-        "運動[うんどう]するの",
-        "運動[うんどう]する",
-        "ゲームをするの"
-      ],
-      "answer": 1,
-      "feedback": [
-        "運動[うんどう]します adalah bentuk sopan. Sebelum の pada pola ini, verba yang dibutuhkan adalah bentuk kamus.",
-        "運動[うんどう]する tetap utuh sebelum の. 家[いえ]で memberi tempat kegiatan, sehingga yang disukai adalah berolahraga di rumah.",
-        "運動[うんどう]する sudah berbentuk kamus. Tambahkan の untuk merangkai seluruh kegiatan sebelum が.",
-        "ゲームをするの menyebut kegiatan bermain gim. Kalimatnya bisa dipakai untuk menyebut kesukaan bermain gim di rumah. Sora ingin menyebut berolahraga."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu suka berenang di laut.",
+      "stem": "",
+      "explanation": "Gunakan bentuk kamus 泳[およ]ぐ + のが好[す]き sebelum です.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは海[うみ]で",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "suka berenang (泳[およ]ぐ · 好[す]き)"
+        ],
+        "accepted": [
+          [
+            "泳[およ]ぐのが好[す]き"
+          ],
+          [
+            "およぐのがすき"
+          ]
+        ],
+        "sample": "わたしは海[うみ]で泳[およ]ぐのが好[す]きです。",
+        "traps": [
+          {
+            "patterns": [
+              "泳[およ]ぐが好[す]き",
+              "およぐがすき",
+              "泳[およ]ぐは好[す]き",
+              "およぐはすき"
+            ],
+            "feedback": "Sisipkan の untuk mengubah kata kerja 泳[およ]ぐ menjadi nomina sebelum が好[す]き: 泳[およ]ぐのが好[す]き."
+          },
+          {
+            "patterns": [
+              "泳[およ]ぎますのが好[す]き",
+              "およぎますのがすき",
+              "泳[およ]いでのが好[す]き",
+              "およいでのがすき"
+            ],
+            "feedback": "Di depan のが好[す]き, gunakan bentuk kamus 泳[およ]ぐ, bukan bentuk ます atau て."
+          },
+          {
+            "patterns": [
+              "泳[およ]ぐのを好[す]き",
+              "およぐのをすき"
+            ],
+            "feedback": "好[す]き berpasangan dengan partikel が, bukan を: 泳[およ]ぐのが好[す]き."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan hobimu. Jawab dengan sopan bahwa kamu suka mengambil foto.",
+      "stem": "",
+      "explanation": "Pasangkan bentuk kamus 撮[と]る dengan のが好[す]きです: 撮[と]るのが好[す]きです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "趣味[しゅみ]は何[なん]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "写真[しゃしん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "suka memotret (撮[と]る · 好[す]き) · sopan"
+        ],
+        "accepted": [
+          [
+            "撮[と]るのが好[す]きです"
+          ],
+          [
+            "とるのがすきです"
+          ]
+        ],
+        "sample": "写真[しゃしん]を撮[と]るのが好[す]きです。",
+        "traps": [
+          {
+            "patterns": [
+              "撮[と]るが好[す]きです",
+              "とるがすきです"
+            ],
+            "feedback": "Tambahkan の setelah kata kerja 撮[と]る sebelum が好[す]きです: 撮[と]るのが好[す]きです."
+          },
+          {
+            "patterns": [
+              "撮[と]りますのが好[す]きです",
+              "とりますのがすきです"
+            ],
+            "feedback": "Gunakan bentuk kamus 撮[と]る (bukan 撮[と]ります) sebelum のが: 撮[と]るのが好[す]きです."
+          },
+          {
+            "patterns": [
+              "撮[と]るのを好[す]きです",
+              "とるのをすきです"
+            ],
+            "feedback": "Gunakan partikel が di depan 好[す]きです: 撮[と]るのが好[す]きです."
+          }
+        ]
+      }
     }
   ],
   "formation": {

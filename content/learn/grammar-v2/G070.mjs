@@ -135,38 +135,128 @@ export default {
       ]
     },
     {
-      "prompt": "Hana akan pergi ke supermarket untuk berbelanja lusa. Perbaiki partikel setelah 買[か]い物[もの] sambil mempertahankan waktu, tempat, kegiatan, dan bentuk sopan untuk rencananya.",
-      "stem": "明後日[あさって]、スーパーへ買[か]い物[もの]を行[い]きます。",
-      "options": [
-        "明後日[あさって]、スーパーへ買[か]い物[もの]で行[い]きます。",
-        "明後日[あさって]、スーパーへ買[か]い物[もの]に行[い]きました。",
-        "明後日[あさって]、スーパーへ買[か]い物[もの]を行[い]きます。",
-        "明後日[あさって]、スーパーへ買[か]い物[もの]に行[い]きます。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan tujuan perjalanan ke Kyoto.",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]、",
+        "after": "行[い]きます。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        3,
+        0,
+        1,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "へ",
+        "旅行[りょこう]",
+        "に",
+        "京都[きょうと]"
+      ],
+      "answer": 2,
       "feedback": [
-        "Rencana Hana adalah pergi untuk berbelanja. Setelah nomina kegiatan, pola yang diminta memakai に.",
-        "に sudah diletakkan setelah kegiatan. Namun, 行[い]きました menyebut perjalanan yang sudah terjadi, sedangkan Hana berencana pergi lusa.",
-        "を masih terbawa dari kalimat awal. Gunakan に setelah 買[か]い物[もの] untuk menunjukkan tujuan pergi.",
-        "Tepat. スーパーへ tetap menyebut tempat, 買[か]い物[もの]に menyatakan tujuan, dan 行[い]きます sesuai dengan rencana lusa."
+        "へ menandai arah tujuan 京都[きょうと] di slot kedua.",
+        "旅行[りょこう] adalah nomina tujuan kegiatan di slot ketiga.",
+        "Tepat. Urutannya 明日[あした]、京都[きょうと]へ旅行[りょこう]に行[い]きます。",
+        "京都[きょうと] mengawali keterangan tempat di slot pertama."
       ]
     },
     {
-      "prompt": "Yui (A) bertanya tentang rencana besok kepada Sora (B). Mereka belum membicarakan nama tempat. Informasi apa yang Sora berikan lewat jawabannya?",
-      "stem": "A: 明日[あした]は何[なに]をしますか。\nB: 旅行[りょこう]に行[い]きます。",
-      "options": [
-        "Sora berencana pergi berwisata besok. Tempatnya belum disebut.",
-        "Sora sudah pergi berwisata kemarin.",
-        "Yui berencana pergi berwisata besok.",
-        "Sora berencana pergi berbelanja besok."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 旅行[りょこう]に menyebut tujuan berwisata. Waktu besok sudah jelas dari pertanyaan, sementara tempat wisata belum disebut.",
-        "Sora memakai 行[い]きます dalam pembicaraan tentang besok. Jawabannya menyebut rencana yang masih akan dilakukan.",
-        "Yui yang bertanya. Sora yang menjawab dengan rencananya sendiri.",
-        "旅行[りょこう] adalah wisata atau perjalanan. Tujuan berbelanja disebut dengan 買[か]い物[もの]に."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan tujuan pergi makan bersama teman.",
+      "stem": "",
+      "explanation": "Pasangkan nomina kegiatan 食事[しょくじ] dengan partikel に sebelum 行[い]きます.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "週末[しゅうまつ]、友達[ともだち]と",
+            "after": "行[い]きます。"
+          }
+        ],
+        "cues": [
+          "untuk makan (食事[しょくじ])"
+        ],
+        "accepted": [
+          [
+            "食事[しょくじ]に"
+          ],
+          [
+            "しょくじに"
+          ]
+        ],
+        "sample": "週末[しゅうまつ]、友達[ともだち]と食事[しょくじ]に行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "食事[しょくじ]を",
+              "しょくじを"
+            ],
+            "feedback": "Partikel penanda tujuan sebelum 行[い]きます adalah に, bukan を: 食事[しょくじ]に."
+          },
+          {
+            "patterns": [
+              "食事[しょくじ]で",
+              "しょくじで"
+            ],
+            "feedback": "Gunakan に setelah nomina kegiatan untuk menyatakan tujuan pergi: 食事[しょくじ]に."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu secara sopan bahwa kamu pergi untuk berbelanja.",
+      "stem": "",
+      "explanation": "Gunakan pola nomina kegiatan + に + 行[い]きます: 買[か]い物[もの]に行[い]きます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]、町[まち]へ行[い]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pergi untuk berbelanja (買[か]い物[もの]) · sopan"
+        ],
+        "accepted": [
+          [
+            "買[か]い物[もの]に行[い]きます"
+          ],
+          [
+            "かいものにいきます"
+          ]
+        ],
+        "sample": "はい、買[か]い物[もの]に行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]い物[もの]を行[い]きます",
+              "かいものをいきます"
+            ],
+            "feedback": "Untuk tujuan pergi, gunakan に bukan を: 買[か]い物[もの]に行[い]きます."
+          },
+          {
+            "patterns": [
+              "買[か]い物[もの]で行[い]きます",
+              "かいものでいきます"
+            ],
+            "feedback": "で menandai tempat/alat, bukan tujuan pergi. Gunakan 買[か]い物[もの]に行[い]きます."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan kegiatan yang menjadi tujuan pergi dengan N kegiatan + に + 行[い]きます.",
@@ -437,11 +527,15 @@ export default {
           },
           {
             "questionId": "G070-Q6",
-            "heading": "Perbaiki partikel tujuan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G070-Q7",
-            "heading": "Pahami rencana wisata"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G070-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

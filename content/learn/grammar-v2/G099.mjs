@@ -301,11 +301,15 @@ export default {
           },
           {
             "questionId": "G099-Q6",
-            "heading": "Catatan tentang Yui"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G099-Q7",
-            "heading": "Di meja belajar"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G099-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -496,38 +500,139 @@ export default {
       ]
     },
     {
-      "prompt": "Yui sedang mengobrol. Kamu perlu mengoreksi catatan yang menyatakan bahwa ia tidak sedang membaca buku. Pilih bentuk kata kerja yang tepat.",
-      "stem": "ユイさんは本[ほん]を読[よ]んていません。",
-      "options": [
-        "読[よ]んでいません",
-        "読[よ]んでいます",
-        "読[よ]みていません",
-        "読[よ]んでませんです"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk melaporkan bahwa di luar sekarang tidak sedang turun hujan.",
+      "stem": "",
+      "starOrder": {
+        "before": "今[いま]、外[そと]は",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        0,
+        3,
+        2,
+        1
       ],
-      "answer": 0,
+      "options": [
+        "雨[あめ]",
+        "いません",
+        "降[ふ]って",
+        "が"
+      ],
+      "answer": 1,
       "feedback": [
-        "Bentuk て dari 読[よ]む adalah 読[よ]んで. Pertahankan で dan sambungkan langsung dengan いません.",
-        "読[よ]んで sudah benar. Dengan います, kalimat justru menyatakan bahwa Yui sedang membaca.",
-        "読[よ]みて keliru sebagai bentuk て dari 読[よ]む. Gunakan 読[よ]んで sebelum いません.",
-        "Tambahan です setelah ません keliru. Gunakan bentuk lengkap 読[よ]んでいません untuk laporan negatif sopan ini."
+        "雨[あめ] menjadi subjek di slot pertama sebelum partikel が.",
+        "Tepat. Urutannya 今[いま]、外[そと]は雨[あめ]が降[ふ]っていません。",
+        "降[ふ]って menempati slot ketiga sebelum いません.",
+        "が menandai subjek 雨[あめ] di slot kedua."
       ]
     },
     {
-      "prompt": "Sora sedang makan roti di meja belajar. Buku dan alat tulisnya masih tersimpan di tas. Temanmu bertanya apakah ia sedang belajar. Lengkapi jawaban sesuai pengamatanmu.",
-      "stem": "ソラさんは今[いま]、＿＿＿。",
-      "options": [
-        "勉強[べんきょう]しています",
-        "勉強[べんきょう]しますいません",
-        "勉強[べんきょう]していません",
-        "食[た]べていません"
-      ],
-      "answer": 2,
-      "feedback": [
-        "Bentuk ini gramatikal dan menyatakan bahwa Sora sedang belajar. Yang sedang kamu lihat adalah Sora makan roti.",
-        "います atau いません mengikuti bentuk て. 勉強[べんきょう]しますいません keliru karena memakai します sebelum いません.",
-        "勉強[べんきょう]して adalah bentuk て yang tepat. Dengan いません, jawabannya menyatakan bahwa Sora tidak sedang belajar.",
-        "Susunannya gramatikal dan menyatakan bahwa Sora tidak sedang makan. Temanmu menanyakan kegiatan belajar, dan Sora justru sedang makan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu tidak memiliki sepeda.",
+      "stem": "",
+      "explanation": "Bentuk negatif dari keadaan memiliki (持[も]っています) adalah 持[も]っていません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは自転車[じてんしゃ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak memiliki (持[も]つ) · negatif sopan"
+        ],
+        "accepted": [
+          [
+            "持[も]っていません"
+          ],
+          [
+            "もっていません"
+          ]
+        ],
+        "sample": "わたしは自転車[じてんしゃ]を持[も]っていません。",
+        "traps": [
+          {
+            "patterns": [
+              "持[も]ちません",
+              "もちません"
+            ],
+            "feedback": "持[も]ちません berarti tidak akan membawa. Untuk menyatakan tidak memiliki sebagai keadaan, gunakan 持[も]っていません."
+          },
+          {
+            "patterns": [
+              "持[も]ていません",
+              "もていません",
+              "持[も]ってありません",
+              "もってありません"
+            ],
+            "feedback": "Gunakan bentuk て 持[も]って diikuti いません: 持[も]っていません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu mengira kakak perempuanmu sekarang di Osaka. Jawab bahwa sekarang ia tidak tinggal di Osaka.",
+      "stem": "",
+      "explanation": "Ubah 住[す]む menjadi bentuk negatif keadaan 住[す]んでいません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お姉[ねえ]さんは今[いま]、大阪[おおさか]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、今[いま]は大阪[おおさか]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak tinggal (住[す]む) · negatif sopan"
+        ],
+        "accepted": [
+          [
+            "住[す]んでいません"
+          ],
+          [
+            "すんでいません"
+          ]
+        ],
+        "sample": "いいえ、今[いま]は大阪[おおさか]に住[す]んでいません。",
+        "traps": [
+          {
+            "patterns": [
+              "住[す]んでいます",
+              "すんでいます"
+            ],
+            "feedback": "いいえ memerlukan bentuk negatif: 住[す]んでいません."
+          },
+          {
+            "patterns": [
+              "住[す]みません",
+              "すみません"
+            ],
+            "feedback": "Untuk menyatakan keadaan tidak sedang tinggal saat ini, gunakan 住[す]んでいません."
+          },
+          {
+            "patterns": [
+              "住[す]んでありません",
+              "すんでありません",
+              "住[す]ていません",
+              "すていません"
+            ],
+            "feedback": "Bentuk negatif Vています memakai いません dengan 住[す]んで: 住[す]んでいません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

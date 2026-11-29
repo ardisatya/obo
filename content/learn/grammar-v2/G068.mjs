@@ -333,11 +333,15 @@ export default {
           },
           {
             "questionId": "G068-Q6",
-            "heading": "Memeriksa kalimat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G068-Q7",
-            "heading": "Kabar dari Mika"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G068-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -518,38 +522,140 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin menulis “Besok aku pulang” dalam ragam biasa. Kata kerja yang kamu kenal adalah 帰[かえ]ります (Grup 1). Pilih perbaikan untuk catatan ini.",
-      "stem": "明日[あした]、帰[かえ]りる。",
-      "options": [
-        "明日[あした]、帰[かえ]り。",
-        "明日[あした]、帰[かえ]ります。",
-        "明日[あした]、帰[かえ]るます。",
-        "明日[あした]、帰[かえ]る。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi catatan rencana perjalanan dalam ragam biasa.",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]、",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "切符[きっぷ]を",
+        "旅行[りょこう]",
+        "買[か]う",
+        "の"
+      ],
+      "answer": 2,
       "feedback": [
-        "帰[かえ]り adalah pangkal bentuk ます. Untuk predikat biasa dalam kalimat ini, ubah り menjadi る.",
-        "帰[かえ]ります menyatakan rencana pulang dalam ragam sopan. Untuk catatan ini, tugasnya meminta bentuk biasa.",
-        "帰[かえ]る sudah merupakan bentuk kamusnya. Penambahan ます setelah 帰[かえ]る menghasilkan bentuk yang tidak gramatikal.",
-        "Untuk kata kerja Grup 1 ini, lepaskan ます dari 帰[かえ]ります dan ubah り menjadi る. Hasilnya 帰[かえ]る."
+        "切符[きっぷ]を adalah objek langsung di slot ketiga sebelum kata kerja.",
+        "旅行[りょこう] mengawali frasa nomina di slot pertama.",
+        "Tepat. Urutannya 明日[あした]、旅行[りょこう]の切符[きっぷ]を買[か]う。",
+        "の menghubungkan 旅行[りょこう] dengan 切符[きっぷ] di slot kedua."
       ]
     },
     {
-      "prompt": "Mika mengatakan bahwa ia akan datang besok. Kamu ingin mencatat kabar itu dalam ragam biasa. Bentuk sopan yang kamu kenal adalah 来[き]ます. Lengkapi catatanmu.",
-      "stem": "明日[あした]、ミカさんは＿＿。",
-      "options": [
-        "行[い]く",
-        "来[く]る",
-        "来[き]ます",
-        "帰[かえ]る"
-      ],
-      "answer": 1,
-      "feedback": [
-        "行[い]く berarti “pergi”. Catatanmu menyampaikan bahwa Mika akan datang.",
-        "来[く]る adalah pasangan bentuk biasa dari 来[き]ます. Bacaan kanjinya berubah dari き menjadi く.",
-        "来[き]ます menyampaikan tindakan datang dalam ragam sopan. Catatan yang diminta memakai bentuk biasa.",
-        "帰[かえ]る berarti “pulang”. Tindakan yang diminta adalah datang."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi catatan pribadi berikut dengan bentuk kamus (Vる) yang tepat.",
+      "stem": "",
+      "explanation": "Ubah 読[よ]みます menjadi bentuk kamus 読[よ]む untuk catatan pribadi.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今夜[こんや]、ガイドブックを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "membaca (読[よ]みます) · bentuk kamus"
+        ],
+        "accepted": [
+          [
+            "読[よ]む"
+          ],
+          [
+            "よむ"
+          ]
+        ],
+        "sample": "今夜[こんや]、ガイドブックを読[よ]む。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]みます",
+              "よみます"
+            ],
+            "feedback": "Untuk catatan pribadi ragam biasa, gunakan bentuk kamus 読[よ]む, bukan 読[よ]みます."
+          },
+          {
+            "patterns": [
+              "読[よ]み",
+              "よみ"
+            ],
+            "feedback": "読[よ]み hanya akar kata kerja. Bentuk kamusnya adalah 読[よ]む."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan teman dekatmu dalam ragam biasa bahwa kamu akan pergi.",
+      "stem": "",
+      "explanation": "Gunakan bentuk kamus 行[い]く setelah うん untuk mengiyakan dalam ragam biasa.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "来週[らいしゅう]、京都[きょうと]へ行[い]く？"
+          }
+        ],
+        "template": [
+          {
+            "before": "うん、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pergi (行[い]きます) · ragam biasa"
+        ],
+        "accepted": [
+          [
+            "行[い]く"
+          ],
+          [
+            "いく"
+          ],
+          [
+            "京都[きょうと]へ行[い]く"
+          ],
+          [
+            "きょうとへいく"
+          ],
+          [
+            "京都[きょうと]に行[い]く"
+          ],
+          [
+            "きょうとにいく"
+          ]
+        ],
+        "sample": "うん、行[い]く。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きます",
+              "いきます"
+            ],
+            "feedback": "Karena berbicara santai dengan teman dekat setelah うん, gunakan 行[い]く."
+          },
+          {
+            "patterns": [
+              "行[い]き",
+              "いき"
+            ],
+            "feedback": "行[い]き bukan bentuk penutup kalimat; gunakan bentuk kamus 行[い]く."
+          }
+        ]
+      }
     }
   ],
   "formation": {

@@ -299,11 +299,15 @@ export default {
           },
           {
             "questionId": "G084-Q6",
-            "heading": "Pesan di ruang istirahat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G084-Q7",
-            "heading": "Di meja peminjaman"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G084-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -484,38 +488,140 @@ export default {
       ]
     },
     {
-      "prompt": "Pengelola ingin menyampaikan bahwa pengunjung boleh minum teh di ruangan ini. お茶[ちゃ] berarti “teh”. Pilih pengganti untuk bagian izin yang keliru.",
-      "stem": "この部屋[へや]でお茶[ちゃ]を飲[の]んてもいいです。",
-      "options": [
-        "飲[の]んてもいいです",
-        "飲[の]むもいいです",
-        "飲[の]んでください",
-        "飲[の]んでもいいです"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat izin untuk memotret di ruangan ini.",
+      "stem": "",
+      "starOrder": {
+        "before": "この部屋[へや]では、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "撮[と]って",
+        "写真[しゃしん]を",
+        "いいです",
+        "も"
+      ],
+      "answer": 0,
       "feedback": [
-        "Bentuk て dari 飲[の]む berakhir dengan んで. Ganti 飲[の]んて dengan 飲[の]んで.",
-        "飲[の]む masih berbentuk kamus. Gunakan 飲[の]んで sebelum menambahkan もいいです.",
-        "飲[の]んでください gramatikal untuk meminta orang minum. Pengelola ingin memberi izin minum.",
-        "飲[の]んで adalah bentuk て yang benar. Setelah もいいです ditambahkan, kalimat menyatakan izin untuk minum."
+        "Tepat. Urutannya この部屋[へや]では、写真[しゃしん]を撮[と]ってもいいです。",
+        "写真[しゃしん]を menjadi objek di slot pertama sebelum kata kerja.",
+        "いいです menutup kalimat izin di slot terakhir.",
+        "も menghubungkan bentuk て dengan いいです di slot ketiga."
       ]
     },
     {
-      "prompt": "Petugas perpustakaan memberi izin kepada pengunjung untuk meminjam buku yang ditunjuk. 借[か]りる berarti “meminjam”, dengan bentuk て 借[か]りて. Lengkapi ucapan petugas.",
-      "stem": "この本[ほん]を（　）。",
-      "options": [
-        "借[か]りてください",
-        "借[か]りてもいいです",
-        "借[か]りるもいいです",
-        "読[よ]んでもいいです"
-      ],
-      "answer": 1,
-      "feedback": [
-        "借[か]りてください gramatikal untuk meminta pengunjung meminjam buku itu. Petugas di sini hanya menyampaikan izin.",
-        "借[か]りて diikuti もいいです untuk menyatakan bahwa pengunjung boleh meminjam buku itu.",
-        "借[か]りる masih berbentuk kamus. Pertahankan 借[か]りて sebagai dasar sebelum menambahkan もいいです.",
-        "読[よ]んでもいいです gramatikal untuk mengizinkan membaca buku. Kalimat yang diminta perlu menyatakan izin meminjam."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Beri tahu tamumu bahwa ia boleh memakai pulpen di atas meja.",
+      "stem": "",
+      "explanation": "Ubah 使[つか]う ke bentuk て menjadi 使[つか]って lalu tambahkan もいいです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "机[つくえ]の上[うえ]のペンを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "memberi izin memakai (使[つか]う)"
+        ],
+        "accepted": [
+          [
+            "使[つか]ってもいいです"
+          ],
+          [
+            "つかってもいいです"
+          ],
+          [
+            "使[つか]ってもいいですよ"
+          ],
+          [
+            "つかってもいいですよ"
+          ]
+        ],
+        "sample": "机[つくえ]の上[うえ]のペンを使[つか]ってもいいです。",
+        "traps": [
+          {
+            "patterns": [
+              "使[つか]うてもいいです",
+              "つかうてもいいです"
+            ],
+            "feedback": "Ubah 使[つか]う ke bentuk て dulu: 使[つか]ってもいいです."
+          },
+          {
+            "patterns": [
+              "使[つか]ってもいいですか",
+              "つかってもいいですか"
+            ],
+            "feedback": "Tambahan か mengubah kalimat menjadi pertanyaan, bukan memberi izin. Gunakan 使[つか]ってもいいです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Pengunjung bertanya apakah ia boleh beristirahat sebentar di ruang tunggu. Beri izin dengan sopan.",
+      "stem": "",
+      "explanation": "Kata kerja 休[やす]む berakhiran む sehingga bentuk て adalah 休[やす]んで, lalu diikuti もいいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ここで少[すこ]し休[やす]んでもいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、どうぞ。ここで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "memberi izin beristirahat (休[やす]む)"
+        ],
+        "accepted": [
+          [
+            "休[やす]んでもいいです"
+          ],
+          [
+            "やすんでもいいです"
+          ],
+          [
+            "休[やす]んでもいいですよ"
+          ],
+          [
+            "やすんでもいいですよ"
+          ]
+        ],
+        "sample": "はい、どうぞ。ここで休[やす]んでもいいです。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]ってもいいです",
+              "やすってもいいです"
+            ],
+            "feedback": "Kata kerja berakhiran む seperti 休[やす]む berubah menjadi んで, bukan って: 休[やす]んでもいいです."
+          },
+          {
+            "patterns": [
+              "休[やす]むもいいです",
+              "やすむもいいです"
+            ],
+            "feedback": "Ubah 休[やす]む ke bentuk て sebelum もいいです: 休[やす]んでもいいです."
+          }
+        ]
+      }
     }
   ],
   "formation": {

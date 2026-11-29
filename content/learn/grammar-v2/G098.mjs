@@ -279,11 +279,15 @@ export default {
           },
           {
             "questionId": "G098-Q6",
-            "heading": "Catatan tentang pakaian"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G098-Q7",
-            "heading": "Di pintu masuk"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G098-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -464,38 +468,130 @@ export default {
       ]
     },
     {
-      "prompt": "Yui sudah mengenakan kemeja. Perbaiki bagian kata kerja pada catatan berikut.",
-      "stem": "ユイさんはシャツを着[き]っています。",
-      "options": [
-        "着[き]きています",
-        "着[き]ています",
-        "着[き]ていますか",
-        "着[き]ります"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kakak perempuanmu sekarang tinggal di Kyoto.",
+      "stem": "",
+      "starOrder": {
+        "before": "姉[あね]は今[いま]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        1,
+        2,
+        0
       ],
-      "answer": 1,
+      "options": [
+        "います",
+        "に",
+        "住[す]んで",
+        "京都[きょうと]"
+      ],
+      "answer": 2,
       "feedback": [
-        "着[き]きて keliru sebagai bentuk て dari 着[き]る. Bentuk yang tepat sebelum います adalah 着[き]て.",
-        "Bentuk て dari 着[き]る adalah 着[き]て. Setelah ditambah います, kalimat memberi tahu pakaian yang sudah Yui kenakan.",
-        "着[き]ていますか gramatikal sebagai pertanyaan. Catatan ini perlu menyatakan pakaian yang Yui kenakan.",
-        "着[き]ります keliru sebagai konjugasi 着[き]る. Mulailah dari bentuk て, yaitu 着[き]て, untuk melaporkan keadaan pada contoh ini."
+        "います menutup pola keadaan hasil Vています di slot terakhir.",
+        "に menandai tempat tinggal di slot kedua setelah 京都[きょうと].",
+        "Tepat. Urutannya 姉[あね]は今[いま]、京都[きょうと]に住[す]んでいます。",
+        "京都[きょうと] menempati slot pertama sebelum partikel に."
       ]
     },
     {
-      "prompt": "Temanmu mencari Ren. Kamu melihat Ren sudah berdiri tegak di pintu masuk. Lengkapi kalimat untuk memberi tahu posisi Ren.",
-      "stem": "レンさんは入口[いりぐち]に＿＿＿。",
-      "options": [
-        "立[た]ちています",
-        "座[すわ]っています",
-        "立[た]ちます",
-        "立[た]っています"
-      ],
-      "answer": 3,
-      "feedback": [
-        "立[た]ちて keliru sebagai bentuk て dari 立[た]つ. Pakai 立[た]って sebelum います.",
-        "座[すわ]っています gramatikal untuk menyatakan posisi duduk. Ren terlihat sudah berdiri tegak.",
-        "立[た]ちます gramatikal, misalnya saat memberi tahu bahwa seseorang akan berdiri. Yang diminta di sini adalah laporan tentang posisi Ren saat ini.",
-        "立[た]つ berubah menjadi 立[た]って. Dengan penambahan います, kalimat menyatakan bahwa Ren berada dalam posisi berdiri."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kakak laki-lakimu sudah berstatus menikah.",
+      "stem": "",
+      "explanation": "Untuk menyatakan status “sudah menikah” saat ini, gunakan bentuk keadaan hasil 結婚[けっこん]しています.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "兄[あに]はもう",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "berstatus menikah (結婚[けっこん]する) · sopan"
+        ],
+        "accepted": [
+          [
+            "結婚[けっこん]しています"
+          ],
+          [
+            "けっこんしています"
+          ]
+        ],
+        "sample": "兄[あに]はもう結婚[けっこん]しています。",
+        "traps": [
+          {
+            "patterns": [
+              "結婚[けっこん]します",
+              "けっこんします"
+            ],
+            "feedback": "結婚[けっこん]します berarti akan menikah. Untuk status saat ini (“sudah menikah”), gunakan 結婚[けっこん]しています."
+          },
+          {
+            "patterns": [
+              "結婚[けっこん]すています",
+              "けっこんすています",
+              "結婚[けっこん]でいます",
+              "けっこんでいます"
+            ],
+            "feedback": "Bentuk て dari 結婚[けっこん]する adalah 結婚[けっこん]して, sehingga menjadi 結婚[けっこん]しています."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan apakah kamu mengetahui nomor telepon Tanaka. Jawab dengan sopan bahwa kamu tahu.",
+      "stem": "",
+      "explanation": "Keadaan “tahu / sudah mengetahui” dinyatakan dengan 知[し]っています (bukan 知[し]ります).",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "田中[たなか]さんの電話番号[でんわばんごう]、わかりますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tahu (知[し]る) · sopan"
+        ],
+        "accepted": [
+          [
+            "知[し]っています"
+          ],
+          [
+            "しっています"
+          ]
+        ],
+        "sample": "はい、知[し]っています。",
+        "traps": [
+          {
+            "patterns": [
+              "知[し]ります",
+              "しります"
+            ],
+            "feedback": "知[し]ります berarti akan mencari tahu. Untuk menyatakan keadaan sudah tahu sekarang, gunakan 知[し]っています."
+          },
+          {
+            "patterns": [
+              "知[し]ています",
+              "しています"
+            ],
+            "feedback": "知[し]る adalah kata kerja kelompok 1, jadi bentuk て-nya 知[し]って (bukan 知[し]て): 知[し]っています."
+          }
+        ]
+      }
     }
   ],
   "formation": {

@@ -270,11 +270,15 @@ export default {
           },
           {
             "questionId": "G071-Q6",
-            "heading": "Memeriksa catatan kemarin"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G071-Q7",
-            "heading": "Persiapan sebelum bertemu Mika"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G071-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -470,38 +474,134 @@ export default {
       ]
     },
     {
-      "prompt": "Catatan ini harus menyatakan bahwa kemarin kamu membaca buku sebelum tidur. Pilih perbaikan yang sesuai.",
-      "stem": "昨日[きのう]、寝[ね]ます前[まえ]に、本[ほん]を読[よ]みました。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan kegiatan yang dilakukan sebelum pergi ke stasiun.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "見[み]ました。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
+      ],
       "options": [
-        "昨日[きのう]、寝[ね]ました前[まえ]に、本[ほん]を読[よ]みました。",
-        "昨日[きのう]、寝[ね]る前[まえ]に、本[ほん]を読[よ]みました。",
-        "昨日[きのう]、寝[ね]る前[まえ]に、本[ほん]を読[よ]みます。",
-        "昨日[きのう]、本[ほん]を読[よ]む前[まえ]に、寝[ね]ました。"
+        "前[まえ]に、",
+        "行[い]く",
+        "地図[ちず]を",
+        "駅[えき]へ"
       ],
       "answer": 1,
       "feedback": [
-        "寝[ね]ました adalah bentuk sopan lampau. Sebagai kegiatan patokan pada pola ini, kata kerja tidur memakai bentuk kamus 寝[ね]る.",
-        "寝[ね]る tetap berbentuk kamus sebelum 前[まえ]に. 読[よ]みました melaporkan bahwa kamu membaca lebih dulu pada waktu lampau.",
-        "寝[ね]る sudah tepat. 読[よ]みます bisa dipakai untuk rutinitas atau rencana. Laporan tentang kegiatan membaca kemarin memakai 読[よ]みました.",
-        "Kalimat ini gramatikal, tetapi artinya kamu tidur lebih dulu. Situasinya meminta kegiatan membaca dilakukan lebih dulu."
+        "前[まえ]に、 mengikuti bentuk kamus 行[い]く di slot ketiga.",
+        "Tepat. Urutannya 昨日[きのう]、駅[えき]へ行[い]く前[まえ]に、地図[ちず]を見[み]ました。",
+        "地図[ちず]を berada di slot keempat sebagai objek sebelum 見[み]ました.",
+        "駅[えき]へ mengawali klausa waktu di slot pertama."
       ]
     },
     {
-      "prompt": "Besok Mika akan datang. Kamu berencana menyiapkan barang bawaan sebelum ia datang. Lengkapi kalimat sopan ini.",
-      "stem": "明日[あした]、ミカさんが＿＿前[まえ]に、荷物[にもつ]を準備[じゅんび]します。",
-      "options": [
-        "来[き]ます",
-        "行[い]く",
-        "来[き]ました",
-        "来[く]る"
-      ],
-      "answer": 3,
-      "feedback": [
-        "来[き]ます adalah bentuk sopan dari “datang”. Untuk kegiatan patokan sebelum 前[まえ]に, pakai bentuk kamus.",
-        "行[い]く berbentuk kamus dan berarti “pergi”. Kegiatan patokan yang diminta adalah Mika datang.",
-        "来[き]ました menyatakan bahwa seseorang sudah datang. Pada pola ini, kegiatan patokan memakai bentuk kamus 来[く]る.",
-        "来[く]る adalah bentuk kamus dari “datang”. Frasa itu membuat kedatangan Mika menjadi kegiatan patokan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat tentang persiapan sebelum pergi ke Jepang berikut.",
+      "stem": "",
+      "explanation": "Di depan 前[まえ]に, kata kerja selalu memakai bentuk kamus 行[い]く meski kalimat utamanya lampau.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "日本[にほん]へ",
+            "after": "、ガイドブックを読[よ]みました。"
+          }
+        ],
+        "cues": [
+          "sebelum pergi (行[い]きます)"
+        ],
+        "accepted": [
+          [
+            "行[い]く前[まえ]に"
+          ],
+          [
+            "いくまえに"
+          ]
+        ],
+        "sample": "日本[にほん]へ行[い]く前[まえ]に、ガイドブックを読[よ]みました。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]った前[まえ]に",
+              "いったまえに"
+            ],
+            "feedback": "Sebelum 前[まえ]に selalu pakai bentuk kamus, bukan bentuk た: 行[い]く前[まえ]に."
+          },
+          {
+            "patterns": [
+              "行[い]きます前[まえ]に",
+              "いきますまえに"
+            ],
+            "feedback": "Ubah 行[い]きます menjadi bentuk kamus sebelum 前[まえ]に: 行[い]く前[まえ]に."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan berikut untuk menyatakan bahwa kamu mencuci tangan sebelum makan.",
+      "stem": "",
+      "explanation": "Gunakan bentuk kamus 食[た]べる diikuti 前[まえ]に: 食[た]べる前[まえ]に.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いつ手[て]を洗[あら]いますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "、洗[あら]います。"
+          }
+        ],
+        "cues": [
+          "sebelum makan (食[た]べます)"
+        ],
+        "accepted": [
+          [
+            "食[た]べる前[まえ]に"
+          ],
+          [
+            "たべるまえに"
+          ],
+          [
+            "ご飯[はん]を食[た]べる前[まえ]に"
+          ],
+          [
+            "ごはんをたべるまえに"
+          ]
+        ],
+        "sample": "食[た]べる前[まえ]に、洗[あら]います。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べます前[まえ]に",
+              "たべますまえに"
+            ],
+            "feedback": "Pakai bentuk kamus sebelum 前[まえ]に, bukan bentuk ます: 食[た]べる前[まえ]に."
+          },
+          {
+            "patterns": [
+              "食[た]べた前[まえ]に",
+              "たべたまえに"
+            ],
+            "feedback": "Di depan 前[まえ]に selalu gunakan Vる, bukan Vた: 食[た]べる前[まえ]に."
+          }
+        ]
+      }
     }
   ],
   "formation": {

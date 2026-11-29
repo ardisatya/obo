@@ -279,11 +279,15 @@ export default {
           },
           {
             "questionId": "G077-Q6",
-            "heading": "Memeriksa catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G077-Q7",
-            "heading": "Rencana malam hari"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G077-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -474,38 +478,128 @@ export default {
       ]
     },
     {
-      "prompt": "Catatanmu harus menyatakan “Kemarin, setelah membeli hadiah, aku bertemu teman.” Pilih perbaikan yang menyatakan hubungan itu secara eksplisit.",
-      "stem": "昨日[きのう]、プレゼントを買[か]いますてから、友達[ともだち]に会[あ]いました。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu mengerjakan PR setelah makan malam.",
+      "stem": "",
+      "starOrder": {
+        "before": "いつも",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        2,
+        1,
+        0,
+        3
+      ],
       "options": [
-        "昨日[きのう]、プレゼントを買[か]いてから、友達[ともだち]に会[あ]いました。",
-        "昨日[きのう]、プレゼントを買[か]ってから、友達[ともだち]に会[あ]いました。",
-        "昨日[きのう]、プレゼントを買[か]って、友達[ともだち]に会[あ]いました。",
-        "昨日[きのう]、友達[ともだち]に会[あ]ってから、プレゼントを買[か]いました。"
+        "宿題[しゅくだい]を",
+        "食[た]べてから、",
+        "晩[ばん]ご飯[はん]を",
+        "します"
       ],
       "answer": 1,
       "feedback": [
-        "Akhiran いて dipakai pada banyak kata kerja berakhiran く. 買[か]う berakhir dengan う, sehingga bentuk yang dipakai di sini adalah 買[か]って sebelum から.",
-        "買[か]ってから menjadikan pembelian hadiah sebagai acuan waktu. 会[あ]いました mempertahankan bentuk akhir untuk laporan kemarin.",
-        "Kalimat ini gramatikal sebagai rangkaian dua kegiatan. Tugasnya meminta pembelian hadiah menjadi acuan waktu yang disebut secara eksplisit.",
-        "Kalimat ini gramatikal, tetapi 会[あ]ってから menempatkan pertemuan lebih dulu. Catatanmu perlu menempatkan pembelian hadiah lebih dulu."
+        "宿題[しゅくだい]を adalah objek kegiatan kedua di slot ketiga.",
+        "Tepat. Urutannya いつも晩[ばん]ご飯[はん]を食[た]べてから、宿題[しゅくだい]をします。",
+        "晩[ばん]ご飯[はん]を mengawali kegiatan pertama di slot pertama.",
+        "します menutup kalimat kegiatan kedua di slot keempat."
       ]
     },
     {
-      "prompt": "Sebelum tidur, kamu berencana membaca buku. Lengkapi bagian kosong untuk menyatakan secara eksplisit “setelah membaca”. 本[ほん] berarti “buku” dan 寝[ね]る berarti “tidur” atau “beranjak tidur”.",
-      "stem": "本[ほん]を（　）、寝[ね]ます。",
-      "options": [
-        "読[よ]んてから",
-        "読[よ]んで",
-        "読[よ]むてから",
-        "読[よ]んでから"
-      ],
-      "answer": 3,
-      "feedback": [
-        "読[よ]む memakai bentuk て berakhiran んで. Gunakan で sebelum から pada kata kerja ini.",
-        "読[よ]んで dapat merangkai kegiatan membaca dan tidur. Tugasnya meminta kegiatan membaca dinyatakan secara eksplisit sebagai acuan waktu tidur.",
-        "読[よ]む perlu diubah ke bentuk て. Gunakan 読[よ]んで, lalu tambahkan から.",
-        "読[よ]んで adalah bentuk て dari 読[よ]む. Tambahkan から untuk menyatakan bahwa tidur direncanakan sesudah membaca."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menegaskan bahwa makan dilakukan setelah film selesai.",
+      "stem": "",
+      "explanation": "Gunakan bentuk て diikuti から: 見[み]てから.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "映画[えいが]を",
+            "after": "、友達[ともだち]と食事[しょくじ]しました。"
+          }
+        ],
+        "cues": [
+          "setelah menonton (見[み]ます)"
+        ],
+        "accepted": [
+          [
+            "見[み]てから"
+          ],
+          [
+            "みてから"
+          ]
+        ],
+        "sample": "映画[えいが]を見[み]てから、友達[ともだち]と食事[しょくじ]しました。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]たから",
+              "みたから"
+            ],
+            "feedback": "見[み]たから berarti “karena sudah menonton”, bukan “setelah menonton”. Gunakan 見[み]てから."
+          },
+          {
+            "patterns": [
+              "見[み]るから",
+              "みるから"
+            ],
+            "feedback": "Untuk urutan “setelah melakukan”, tempelkan から pada bentuk て: 見[み]てから."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu bahwa kamu keluar setelah menulis surat.",
+      "stem": "",
+      "explanation": "Bentuk て dari 書[か]く adalah 書[か]いて, lalu tambahkan から: 書[か]いてから.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いつ出[で]かけますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "手紙[てがみ]を",
+            "after": "、出[で]かけます。"
+          }
+        ],
+        "cues": [
+          "setelah menulis (書[か]きます)"
+        ],
+        "accepted": [
+          [
+            "書[か]いてから"
+          ],
+          [
+            "かいてから"
+          ]
+        ],
+        "sample": "手紙[てがみ]を書[か]いてから、出[で]かけます。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]いたから",
+              "かいたから"
+            ],
+            "feedback": "書[か]いたから menyatakan alasan (“karena menulis”). Untuk urutan waktu gunakan 書[か]いてから."
+          },
+          {
+            "patterns": [
+              "書[か]きてから",
+              "かきてから"
+            ],
+            "feedback": "Kata kerja berakhiran く berubah menjadi いて pada bentuk て: 書[か]いてから."
+          }
+        ]
+      }
     }
   ],
   "formation": {

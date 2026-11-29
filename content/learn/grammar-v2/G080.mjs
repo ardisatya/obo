@@ -274,11 +274,15 @@ export default {
           },
           {
             "questionId": "G080-Q6",
-            "heading": "Menyunting catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G080-Q7",
-            "heading": "Cerita tentang Rina"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G080-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -464,38 +468,128 @@ export default {
       ]
     },
     {
-      "prompt": "Catatan ini bermaksud mengatakan bahwa kamu membaca sambil mendengarkan musik. Pilih pengganti yang tepat untuk 聞[き]きますながら.",
-      "stem": "音楽[おんがく]を聞[き]きますながら、本[ほん]を読[よ]みました。",
-      "options": [
-        "聞[き]きながら",
-        "聞[き]きますながら",
-        "聞[き]くながら",
-        "聞[き]いてから"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan berjalan di taman sambil mendengarkan musik.",
+      "stem": "",
+      "starOrder": {
+        "before": "いつも",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 0,
+      "options": [
+        "公園[こうえん]を",
+        "聞[き]きながら、",
+        "歩[ある]きます",
+        "音楽[おんがく]を"
+      ],
+      "answer": 1,
       "feedback": [
-        "Lepas ます dari 聞[き]きます untuk mendapat 聞[き]き. Setelah ditambah ながら, mendengarkan musik menjadi kegiatan yang menyertai membaca.",
-        "Bentuk ini masih memuat ます sebelum ながら. Lepas akhiran ます seluruhnya.",
-        "聞[き]く adalah bentuk kamus. Untuk menyatakan “sambil mendengarkan”, gunakan pangkal 聞[き]き sebelum ながら.",
-        "聞[き]いてから gramatikal untuk menyampaikan urutan setelah mendengarkan. Catatan ini perlu menyatakan bahwa membaca dan mendengarkan berlangsung bersamaan."
+        "公園[こうえん]を adalah tempat berjalan di slot ketiga sebelum 歩[ある]きます.",
+        "Tepat. Urutannya いつも音楽[おんがく]を聞[き]きながら、公園[こうえん]を歩[ある]きます。",
+        "歩[ある]きます adalah kegiatan utama yang menutup kalimat di slot keempat.",
+        "音楽[おんがく]を mengawali kegiatan penyerta di slot pertama."
       ]
     },
     {
-      "prompt": "Berdasarkan kalimat ini, siapa yang belajar dan siapa yang minum teh?",
-      "stem": "リナさんはお茶[ちゃ]を飲[の]みながら、勉強[べんきょう]しました。",
-      "options": [
-        "Rina belajar. Temannya minum teh.",
-        "Teman Rina belajar. Rina minum teh.",
-        "Rina dan temannya belajar dan minum teh bersama.",
-        "Rina belajar dan juga minum teh."
-      ],
-      "answer": 3,
-      "feedback": [
-        "Rina memang belajar. 飲[の]みながら menunjukkan bahwa Rina juga minum teh ketika belajar.",
-        "Rina memang minum teh. 勉強[べんきょう]しました menyebut kegiatan utama yang juga dilakukan Rina.",
-        "Kalimat hanya menyebut リナさん sebagai pelaku kedua kegiatan.",
-        "リナさん adalah pelaku kedua kegiatan. Ia belajar sambil minum teh."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat tentang makan kue sambil mengobrol dengan teman.",
+      "stem": "",
+      "explanation": "Hilangkan ます dari 話[はな]します lalu tambahkan ながら: 話[はな]しながら.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "カフェで友達[ともだち]と",
+            "after": "、ケーキを食[た]べました。"
+          }
+        ],
+        "cues": [
+          "sambil mengobrol (話[はな]します)"
+        ],
+        "accepted": [
+          [
+            "話[はな]しながら"
+          ],
+          [
+            "はなしながら"
+          ]
+        ],
+        "sample": "カフェで友達[ともだち]と話[はな]しながら、ケーキを食[た]べました。",
+        "traps": [
+          {
+            "patterns": [
+              "話[はな]すながら",
+              "はなすながら"
+            ],
+            "feedback": "ながら menempel pada akar ます, bukan bentuk kamus: 話[はな]しながら."
+          },
+          {
+            "patterns": [
+              "話[はな]してながら",
+              "はなしてながら"
+            ],
+            "feedback": "Gunakan akar ます sebelum ながら, bukan bentuk て: 話[はな]しながら."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan berikut bahwa kamu sarapan sambil menonton berita.",
+      "stem": "",
+      "explanation": "Ambil akar ます dari 見[み]ます lalu sambungkan dengan ながら: 見[み]ながら.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "朝[あさ]、よくニュースを見[み]ますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、ニュースを",
+            "after": "、朝[あさ]ご飯[はん]を食[た]べます。"
+          }
+        ],
+        "cues": [
+          "sambil menonton (見[み]ます)"
+        ],
+        "accepted": [
+          [
+            "見[み]ながら"
+          ],
+          [
+            "みながら"
+          ]
+        ],
+        "sample": "はい、ニュースを見[み]ながら、朝[あさ]ご飯[はん]を食[た]べます。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]るながら",
+              "みるながら"
+            ],
+            "feedback": "ながら menempel pada akar ます 見[み], bukan bentuk kamus 見[み]る: 見[み]ながら."
+          },
+          {
+            "patterns": [
+              "見[み]てながら",
+              "みてながら"
+            ],
+            "feedback": "Jangan pakai bentuk て sebelum ながら; gunakan 見[み]ながら."
+          }
+        ]
+      }
     }
   ],
   "formation": {

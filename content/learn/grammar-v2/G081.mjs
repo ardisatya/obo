@@ -292,11 +292,15 @@ export default {
           },
           {
             "questionId": "G081-Q6",
-            "heading": "Membeli roti"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G081-Q7",
-            "heading": "Memilih kegiatan siang hari"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G081-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -477,38 +481,128 @@ export default {
       ]
     },
     {
-      "prompt": "Temanmu menjaga barang di bangku dan kamu menawarkan diri membeli roti. パン berarti “roti”. Pilih perbaikan yang mempertahankan tawaran dalam bentuk pertanyaan.",
-      "stem": "パンを買[か]うましょうか？",
-      "options": [
-        "パンを買[か]いますか？",
-        "パンを買[か]いましょうか？",
-        "パンを買[か]いますましょうか？",
-        "パンを買[か]いましょう。"
-      ],
-      "answer": 1,
-      "feedback": [
-        "買[か]いますか gramatikal sebagai pertanyaan, misalnya untuk menanyakan apakah temanmu akan membeli roti. Tawaran dari penutur dalam situasi ini memakai 買[か]いましょうか.",
-        "Lepas ます dari 買[か]います, lalu tambahkan ましょうか pada 買[か]い. Hasilnya sesuai untuk menawarkan diri membeli roti.",
-        "Akhiran ます masih ada. Ganti seluruh ます dengan ましょうか.",
-        "買[か]いましょう gramatikal sebagai ajakan langsung untuk membeli. Tugas ini meminta tawaran dalam bentuk pertanyaan dengan か."
-      ]
-    },
-    {
-      "prompt": "Kamu dan temanmu sama-sama belum makan. Kalian sedang memilih kegiatan siang ini. Kamu ingin mengusulkan makan bersama dalam bentuk pertanyaan agar temanmu bisa menanggapi.",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menawarkan bantuan membawakan tas temanmu.",
       "stem": "",
+      "starOrder": {
+        "before": "重[おも]そうですね。",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3
+      ],
       "options": [
-        "一緒[いっしょ]に食[た]べましょう。",
-        "一緒[いっしょ]に公園[こうえん]へ行[い]きましょうか？",
-        "一緒[いっしょ]に食[た]べます。",
-        "一緒[いっしょ]に食[た]べましょうか？"
+        "かばんを",
+        "持[も]ち",
+        "その",
+        "ましょうか"
       ],
       "answer": 3,
       "feedback": [
-        "Kegiatan makan bersama sesuai dan bentuk ini gramatikal sebagai ajakan langsung. Tugasnya meminta usulan yang secara eksplisit berbentuk pertanyaan.",
-        "Usulannya berbentuk pertanyaan dan melibatkan kalian berdua. Kegiatan yang diusulkan adalah pergi ke taman. Konteks tugas meminta usulan untuk makan bersama.",
-        "食[た]べます dapat dipakai untuk menyatakan rencana makan bersama. Pada tugas ini, kamu mengajukan usulan dan menanyakan tanggapan temanmu.",
-        "一緒[いっしょ]に memperjelas bahwa kalian berdua akan makan. 食[た]べましょうか mengajukan usulan itu sebagai pertanyaan."
+        "かばんを berada di slot kedua setelah その.",
+        "持[も]ち adalah akar kata kerja di slot ketiga sebelum ましょうか.",
+        "その menerangkan かばん di slot pertama.",
+        "Tepat. Urutannya 重[おも]そうですね。そのかばんを持[も]ちましょうか。"
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menawarkan diri membuka jendela.",
+      "stem": "",
+      "explanation": "Ubah 開[あ]けます menjadi 開[あ]けましょうか untuk menawarkan bantuan secara sopan.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "暑[あつ]いですね。窓[まど]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menawarkan membuka (開[あ]けます)"
+        ],
+        "accepted": [
+          [
+            "開[あ]けましょうか"
+          ],
+          [
+            "あけましょうか"
+          ]
+        ],
+        "sample": "暑[あつ]いですね。窓[まど]を開[あ]けましょうか。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けましょう",
+              "あけましょう"
+            ],
+            "feedback": "Tambahkan か agar menjadi tawaran bantuan yang sopan: 開[あ]けましょうか."
+          },
+          {
+            "patterns": [
+              "開[あ]けますか",
+              "あけますか"
+            ],
+            "feedback": "開[あ]けますか menanyakan apakah lawan bicara akan membukanya. Untuk menawarkan bantuan, gunakan 開[あ]けましょうか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu membawa barang berat. Tawarkan bantuanmu dengan sopan.",
+      "stem": "",
+      "explanation": "Gunakan pola Vましょうか dengan akar 手伝[てつだ]い: 手伝[てつだ]いましょうか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この荷物[にもつ]はとても重[おも]いです。"
+          }
+        ],
+        "template": [
+          {
+            "before": "わたしが",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menawarkan membantu (手伝[てつだ]います)"
+        ],
+        "accepted": [
+          [
+            "手伝[てつだ]いましょうか"
+          ],
+          [
+            "てつだいましょうか"
+          ]
+        ],
+        "sample": "わたしが手伝[てつだ]いましょうか。",
+        "traps": [
+          {
+            "patterns": [
+              "手伝[てつだ]いますか",
+              "てつだいますか"
+            ],
+            "feedback": "Untuk menawarkan bantuan secara ramah, gunakan ましょうか: 手伝[てつだ]いましょうか."
+          },
+          {
+            "patterns": [
+              "手伝[てつだ]いましょう",
+              "てつだいましょう"
+            ],
+            "feedback": "Sertakan か di akhir agar menanyakan kesediaan lawan bicara: 手伝[てつだ]いましょうか."
+          }
+        ]
+      }
     }
   ],
   "formation": {

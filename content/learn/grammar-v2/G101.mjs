@@ -293,11 +293,15 @@ export default {
           },
           {
             "questionId": "G101-Q6",
-            "heading": "Pesan tentang bacaan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G101-Q7",
-            "heading": "Giliran Mika"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G101-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -483,38 +487,156 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin membalas pesan teman dengan mengatakan bahwa kamu belum membaca surelnya. Perbaiki kalimat berikut dengan mempertahankan maksud itu.",
-      "stem": "メールはまだ読[よ]みていません。",
-      "options": [
-        "メールはまだ読[よ]んでいません。",
-        "メールはまだ読[よ]んていません。",
-        "メールはまだ読[よ]んでいませんです。",
-        "メールはまだ読[よ]むいません。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk memberi tahu bahwa busnya belum datang.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        2,
+        1,
+        0
       ],
-      "answer": 0,
+      "options": [
+        "来[き]ていません",
+        "まだ",
+        "は",
+        "バス"
+      ],
+      "answer": 1,
       "feedback": [
-        "読[よ]んで adalah bentuk て yang tepat. Sambungkan langsung dengan いません untuk menyatakan bahwa surelnya belum dibaca.",
-        "Akhiran pada bentuk て dari 読[よ]む adalah んで. Ganti んて dengan んで sebelum menambahkan いません.",
-        "読[よ]んでいません sudah lengkap dan sopan. Hapus です di akhir kalimat.",
-        "読[よ]む masih berbentuk kamus. Ubah dulu menjadi 読[よ]んで sebelum menambahkan いません."
+        "来[き]ていません menutup pola “belum datang” di slot terakhir.",
+        "Tepat. Urutannya すみません、バスはまだ来[き]ていません。",
+        "は menandai topik バス di slot kedua.",
+        "バス menempati slot pertama sebelum partikel topik は."
       ]
     },
     {
-      "prompt": "Mika sudah berada di lokasi pertunjukan dan sedang menunggu giliran. Ia belum memainkan gitar pada acara itu. Lengkapi kalimat untuk memberi kabar. ギター berarti “gitar”, dan 弾[ひ]く berarti “memainkan” alat musik berdawai.",
-      "stem": "ミカさんは＿＿＿。",
-      "options": [
-        "まだギターを弾[ひ]きていません",
-        "まだ来[き]ていません",
-        "まだギターを弾[ひ]いていませんです",
-        "まだギターを弾[ひ]いていません"
-      ],
-      "answer": 3,
-      "feedback": [
-        "弾[ひ]く berubah menjadi 弾[ひ]いて pada bentuk て. Bagian 弾[ひ]きて perlu diperbaiki sebelum disambungkan dengan いません.",
-        "まだ来[き]ていません adalah bentuk yang benar untuk “belum datang”. Mika sudah berada di lokasi. Tahap yang dicek adalah apakah ia sudah bermain gitar.",
-        "弾[ひ]いていません sudah berbentuk sopan. Akhiri predikatnya dengan いません.",
-        "弾[ひ]いて + いません membentuk predikat yang tepat. まだ memberi tahu bahwa Mika belum memainkan gitar hingga saat ini."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu belum makan siang.",
+      "stem": "",
+      "explanation": "Pasangkan まだ (“belum”) dengan bentuk Vていません: まだ昼[ひる]ごはんを食[た]べていません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "belum makan siang (昼[ひる]ごはん · 食[た]べる) · sopan"
+        ],
+        "accepted": [
+          [
+            "まだ昼[ひる]ごはんを食[た]べていません"
+          ],
+          [
+            "まだひるごはんをたべていません"
+          ],
+          [
+            "昼[ひる]ごはんをまだ食[た]べていません"
+          ],
+          [
+            "ひるごはんをまだたべていません"
+          ],
+          [
+            "昼[ひる]ごはんはまだ食[た]べていません"
+          ],
+          [
+            "ひるごはんはまだたべていません"
+          ]
+        ],
+        "sample": "わたしはまだ昼[ひる]ごはんを食[た]べていません。",
+        "traps": [
+          {
+            "patterns": [
+              "まだ昼[ひる]ごはんを食[た]べませんでした",
+              "まだひるごはんをたべませんでした",
+              "昼[ひる]ごはんをまだ食[た]べませんでした",
+              "ひるごはんをまだたべませんでした"
+            ],
+            "feedback": "Untuk makna “belum”, まだ berpasangan dengan 食[た]べていません, bukan 食[た]べませんでした."
+          },
+          {
+            "patterns": [
+              "もう昼[ひる]ごはんを食[た]べていません",
+              "もうひるごはんをたべていません"
+            ],
+            "feedback": "もう berarti “sudah”. Untuk “belum”, gunakan まだ diikuti 食[た]べていません."
+          },
+          {
+            "patterns": [
+              "まだ昼[ひる]ごはんを食[た]べません",
+              "まだひるごはんをたべません"
+            ],
+            "feedback": "Gunakan 食[た]べていません untuk menyatakan tindakan yang belum dilakukan hingga sekarang."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu sudah membeli tiket. Jawab dengan sopan bahwa kamu belum membelinya.",
+      "stem": "",
+      "explanation": "Gunakan pola まだ + Vていません dengan bentuk て dari 買[か]う (買[か]って): まだ買[か]っていません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "切符[きっぷ]は買[か]いましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "belum membeli (買[か]う) · sopan"
+        ],
+        "accepted": [
+          [
+            "まだ買[か]っていません"
+          ],
+          [
+            "まだかっていません"
+          ]
+        ],
+        "sample": "いいえ、まだ買[か]っていません。",
+        "traps": [
+          {
+            "patterns": [
+              "まだ買[か]いませんでした",
+              "まだかいませんでした"
+            ],
+            "feedback": "“Belum” dalam bahasa Jepang memakai まだ + Vていません (まだ買[か]っていません), bukan Vませんでした."
+          },
+          {
+            "patterns": [
+              "まだ買[か]いません",
+              "まだかいません"
+            ],
+            "feedback": "Gunakan bentuk Vていません agar bermakna belum dilakukan sampai sekarang: まだ買[か]っていません."
+          },
+          {
+            "patterns": [
+              "もう買[か]っていません",
+              "もうかっていません"
+            ],
+            "feedback": "Gunakan まだ (bukan もう) untuk menyatakan “belum”: まだ買[か]っていません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

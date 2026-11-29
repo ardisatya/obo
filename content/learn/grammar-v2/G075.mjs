@@ -362,11 +362,15 @@ export default {
           },
           {
             "questionId": "G075-Q6",
-            "heading": "Memeriksa catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G075-Q7",
-            "heading": "Pesan sebelum berangkat"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G075-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -530,38 +534,128 @@ export default {
       ]
     },
     {
-      "prompt": "Catatan berikut bermaksud menyebut pergi ke stasiun dan menunggu di sana. Perbaiki bagian yang menggunakan bentuk て dari 行[い]く.",
-      "stem": "駅[えき]へ行[い]いて、待[ま]ちます。",
-      "options": [
-        "行[い]って",
-        "行[い]んで",
-        "行[い]きて",
-        "行[い]った"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut dengan bentuk て yang tepat.",
+      "stem": "",
+      "starOrder": {
+        "before": "駅[えき]の",
+        "after": "歩[ある]きます。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        0,
+        2,
+        1
       ],
-      "answer": 0,
+      "options": [
+        "友達[ともだち]を",
+        "いっしょに",
+        "待[ま]って、",
+        "前[まえ]で"
+      ],
+      "answer": 2,
       "feedback": [
-        "行[い]く mempunyai perubahan khusus く → って. Ganti bagian yang keliru dengan 行[い]って.",
-        "行[い]んで menerapkan perubahan untuk む・ぶ・ぬ. 行[い]く memiliki akhiran く dan bentuk khusus 行[い]って.",
-        "行[い]きて tidak tepat dalam konjugasi yang sedang dipelajari. Dari bentuk kamus 行[い]く, gunakan pasangan khusus 行[い]って.",
-        "行[い]った adalah bentuk た yang benar. Untuk mengisi bagian penghubung ini, gunakan bentuk て."
+        "友達[ともだち]を adalah objek di slot kedua sebelum 待[ま]って、.",
+        "いっしょに menempati slot keempat tepat sebelum 歩[ある]きます.",
+        "Tepat. Urutannya 駅[えき]の前[まえ]で友達[ともだち]を待[ま]って、いっしょに歩[ある]きます。",
+        "前[まえ]で melengkapi lokasi 駅[えき]の前[まえ]で di slot pertama."
       ]
     },
     {
-      "prompt": "Kamu akan mengirim pesan, lalu berangkat. Lengkapi kalimat dengan bentuk て dari 送[おく]る (mengirim, Grup 1).",
-      "stem": "メッセージを（　）、出[で]かけます。",
-      "options": [
-        "送[おく]るて",
-        "送[おく]て",
-        "送[おく]った",
-        "送[おく]って"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Untuk 送[おく]る, ubah kana terakhirnya. Menambahkan て langsung setelah bentuk kamus menghasilkan bentuk yang keliru.",
-        "Perubahan る → て berlaku pada kata kerja Grup 2. 送[おく]る termasuk Grup 1 dan memakai っ kecil sebelum て.",
-        "送[おく]った adalah bentuk た yang benar. Kalimat ini meminta bentuk て dari 送[おく]る.",
-        "Ganti る dengan って pada kata kerja Grup 1 ini. Hasilnya 送[おく]って."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Ubah kata kerja 飲[の]みます menjadi bentuk て untuk menyambungkan kegiatan.",
+      "stem": "",
+      "explanation": "Kata kerja berakhiran む seperti 飲[の]む berubah menjadi んで pada bentuk て: 飲[の]んで.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "喫茶店[きっさてん]でコーヒーを",
+            "after": "、話[はな]します。"
+          }
+        ],
+        "cues": [
+          "minum (飲[の]みます) · bentuk て"
+        ],
+        "accepted": [
+          [
+            "飲[の]んで"
+          ],
+          [
+            "のんで"
+          ]
+        ],
+        "sample": "喫茶店[きっさてん]でコーヒーを飲[の]んで、話[はな]します。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]みて",
+              "のみて"
+            ],
+            "feedback": "飲[の]む adalah kata kerja kelompok 1 berakhiran む, sehingga bentuk て-nya 飲[の]んで."
+          },
+          {
+            "patterns": [
+              "飲[の]んて",
+              "のんて"
+            ],
+            "feedback": "Setelah ん dari kata kerja む・ぶ・ぬ, gunakan で (bersuara): 飲[の]んで."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Lengkapi jawaban berikut dengan bentuk て dari 座[すわ]ります.",
+      "stem": "",
+      "explanation": "Kata kerja kelompok 1 berakhiran る seperti 座[すわ]る berubah menjadi って: 座[すわ]って.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "公園[こうえん]で何[なに]をしますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ベンチに",
+            "after": "、休[やす]みます。"
+          }
+        ],
+        "cues": [
+          "duduk (座[すわ]ります) · bentuk て"
+        ],
+        "accepted": [
+          [
+            "座[すわ]って"
+          ],
+          [
+            "すわって"
+          ]
+        ],
+        "sample": "ベンチに座[すわ]って、休[やす]みます。",
+        "traps": [
+          {
+            "patterns": [
+              "座[すわ]りて",
+              "すわりて"
+            ],
+            "feedback": "座[すわ]る termasuk kelompok 1 berakhiran る, jadi bentuk て-nya 座[すわ]って."
+          },
+          {
+            "patterns": [
+              "座[すわ]て",
+              "すわて"
+            ],
+            "feedback": "Jangan lewatkan konsonan ganda っ sebelum て: 座[すわ]って."
+          }
+        ]
+      }
     }
   ],
   "formation": {

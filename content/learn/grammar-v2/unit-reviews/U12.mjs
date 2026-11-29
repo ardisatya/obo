@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N5-U12-P1",
+  "title": [
+    "Akhir pekan bersama teman",
+    "A weekend with friends"
+  ],
+  "segments": [
+    "土曜日[どようび]、駅[えき]で友達[ともだち]に",
+    {
+      "blank": 1
+    },
+    "、公園[こうえん]へ行[い]きました。公園[こうえん]で音楽[おんがく]を",
+    {
+      "blank": 2
+    },
+    "、サンドイッチを食[た]べました。昼[ひる]ご飯[はん]を食[た]べて",
+    {
+      "blank": 3
+    },
+    "、写真[しゃしん]を撮[と]ったり、ボートに乗[の]ったり",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U12-MR",
   "unitId": "U12",
   "title": [
     "Mini-review Unit 12 · Berkegiatan bersama teman",
-    "Unit 12 Mini-review · Setting out with a friend"
+    "Unit 12 Mini-review · Activities with friends"
   ],
   "questions": [
     {
@@ -11,362 +38,671 @@ export default {
       "objectiveId": "G075",
       "skill": "form",
       "prompt": [
-        "Kamu ingin mengatakan bahwa kamu minum kopi di kafe, lalu pergi ke stasiun. Pilih bentuk て yang benar dari kata kerja 飲[の]む.",
-        "You want to say that you drink coffee at a cafe and then go to the station. Choose the right て-form of the verb 飲[の]む."
+        "Pilih bentuk て yang tepat dari 読[よ]みます untuk menyambungkan dua kegiatan di perpustakaan.",
+        "Choose the right て-form of 読[よ]みます to link two actions at the library."
       ],
-      "stem": "カフェでコーヒーを＿＿、駅[えき]へ行[い]きます。",
+      "stem": "A：昨日[きのう]、何[なに]をしましたか。\nB：図書館[としょかん]で本[ほん]を＿＿、ノートに書[か]きました。",
       "options": [
-        "飲[の]みて",
-        "飲[の]んて",
-        "飲[の]んで",
-        "飲[の]って"
+        "読[よ]んで",
+        "読[よ]んて",
+        "読[よ]みて",
+        "読[よ]いて"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "飲[の]む adalah kata kerja kelompok satu berakhiran む, sehingga tidak dibentuk dari pangkal 飲[の]み + て.",
-          "飲[の]む is a group-one verb ending in む, so it is not formed as 飲[の]み + て."
+          "Tepat. Kata kerja berakhiran む seperti 読[よ]む berubah menjadi 読[よ]んで.",
+          "Correct. Verbs ending in む like 読[よ]む change to 読[よ]んで."
         ],
         [
-          "Setelah む berubah menjadi ん, bunyi て ikut berubah menjadi で, bukan tetap て.",
-          "After む changes to ん, て voices to で rather than staying て."
+          "Setelah ん pada kata kerja む・ぶ・ぬ, gunakan で (bersuara), bukan て.",
+          "After ん in む・ぶ・ぬ verbs, use voiced で rather than て."
         ],
         [
-          "Tepat. Kata kerja kelompok satu berakhiran む, ぶ, atau ぬ berubah menjadi んで pada bentuk て, sehingga 飲[の]む menjadi 飲[の]んで.",
-          "Correct. Group-one verbs ending in む, ぶ, or ぬ change to んで in the て-form, so 飲[の]む becomes 飲[の]んで."
+          "読[よ]む termasuk kelompok 1, jadi tidak cukup mengganti ます dengan て.",
+          "読[よ]む is a group 1 verb, so you cannot simply replace ます with て."
         ],
         [
-          "Akhiran って dipakai untuk akhiran う, つ, atau る kelompok satu, bukan untuk 飲[の]む.",
-          "The って ending is for group-one う, つ, or る verbs, not for 飲[の]む."
+          "いて adalah perubahan untuk akhiran く, bukan む.",
+          "いて is the change for verbs ending in く, not む."
         ]
       ]
     },
     {
       "id": "U12-MR-Q2",
       "objectiveId": "G076",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Kamu menceritakan dua kegiatan berurutan kemarin: berjalan di taman, lalu beristirahat di kafe. Pilih bentuk yang tepat untuk merangkai kata kerja pertama.",
-        "You are describing two sequential activities yesterday: walking in the park, then resting at a cafe. Choose the right form to connect the first verb."
+        "Pilih bentuk kata kerja yang tepat untuk merangkai dua kegiatan pagi secara berurutan.",
+        "Choose the right verb form to chain two morning activities in sequence."
       ],
-      "stem": "昨日[きのう]、公園[こうえん]を＿＿、カフェで休[やす]みました。",
+      "stem": "毎朝[まいあさ]、顔[かお]を＿＿、朝[あさ]ご飯[はん]を食[た]べます。",
       "options": [
-        "歩[ある]いて",
-        "歩[ある]きました",
-        "歩[ある]いた",
-        "歩[ある]く"
+        "洗[あら]います",
+        "洗[あら]って",
+        "洗[あら]いて",
+        "洗[あら]った"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Dalam rangkaian V1て、V2ます, kata kerja pertama memakai bentuk て (歩[ある]いて), sedangkan kala lampau cukup ditandai di kata kerja akhir 休[やす]みました.",
-          "Correct. In V1て、V2ます sequences, the first verb uses the て-form (歩[ある]いて), while past tense is marked only on the final verb 休[やす]みました."
+          "洗[あら]います memutus kalimat; untuk merangkai kegiatan gunakan bentuk て.",
+          "洗[あら]います ends a clause; to chain actions use the て-form."
         ],
         [
-          "Bentuk sopan 歩[ある]きました menutup kalimat sehingga tidak dipakai untuk menyambung langsung ke klausa kedua dengan koma.",
-          "The polite form 歩[ある]きました ends a sentence and is not used to join directly into a second clause with a comma."
+          "Tepat. 洗[あら]って、朝[あさ]ご飯[はん]を食[た]べます merangkai dua kegiatan secara berurutan.",
+          "Correct. 洗[あら]って、朝[あさ]ご飯[はん]を食[た]べます links the two actions in order."
         ],
         [
-          "Bentuk lampau 歩[ある]いた tidak dipakai untuk merangkai dua kegiatan berurutan sebelum koma.",
-          "The past form 歩[ある]いた is not used to chain two sequential actions before a comma."
+          "Kata kerja berakhiran う seperti 洗[あら]う berubah menjadi って, bukan いて.",
+          "Verbs ending in う like 洗[あら]う change to って, not いて."
         ],
         [
-          "Bentuk kamus 歩[ある]く tidak merangkai dua kegiatan berurutan seperti bentuk て.",
-          "The dictionary form 歩[ある]く does not link sequential actions the way the て-form does."
+          "洗[あら]った adalah bentuk lampau biasa, bukan penghubung kegiatan berurutan.",
+          "洗[あら]った is plain past, not a sequential action connector."
         ]
       ]
     },
     {
       "id": "U12-MR-Q3",
-      "objectiveId": "G077",
+      "objectiveId": "G079",
       "skill": "nuance",
       "prompt": [
-        "Kamu ingin menegaskan bahwa kamu akan pergi ke perpustakaan tepat setelah selesai makan siang. Pilih bentuk yang menyatakan urutan “setelah melakukan”.",
-        "You want to emphasize that you will go to the library right after finishing lunch. Choose the form that expresses “after doing.”"
+        "Kemarin kamu membeli roti di stasiun saat dalam perjalanan pulang sebelum sampai di rumah. Pilih bentuk yang tepat.",
+        "Yesterday you bought bread at the station on your way home before arriving. Choose the right form."
       ],
-      "stem": "昼[ひる]ご飯[はん]を＿＿、図書館[としょかん]へ行[い]きます。",
+      "stem": "昨日[きのう]、家[いえ]へ＿＿とき、駅[えき]でパンを買[か]いました。",
       "options": [
-        "食[た]べながら",
-        "食[た]べたり",
-        "食[た]べる前[まえ]に",
-        "食[た]べてから"
+        "帰[かえ]った",
+        "帰[かえ]ります",
+        "帰[かえ]る",
+        "帰[かえ]って"
       ],
-      "answer": 3,
+      "answer": 2,
       "feedback": [
         [
-          "食[た]べながら berarti melakukan dua hal bersamaan (“sambil makan”), bukan setelah selesai makan.",
-          "食[た]べながら means doing two things at the same time (“while eating”), not after finishing eating."
+          "帰[かえ]ったとき berarti setelah sampai di rumah, tidak cocok dengan membeli roti di stasiun.",
+          "帰[かえ]ったとき means after arriving home, which conflicts with buying bread at the station."
         ],
         [
-          "食[た]べたり dipakai untuk menyebut contoh kegiatan bersama する, bukan urutan “setelah”.",
-          "食[た]べたり is used for listing example activities with する, not an “after” sequence."
+          "Bentuk sopan 帰[かえ]ります tidak dipakai langsung di depan とき.",
+          "The polite form 帰[かえ]ります is not used directly before とき."
         ],
         [
-          "食[た]べる前[まえ]に berarti “sebelum makan siang”, berlawanan dengan urutan yang diminta.",
-          "食[た]べる前[まえ]に means “before eating lunch,” the opposite of the requested order."
+          "Tepat. 家[いえ]へ帰[かえ]るとき menyatakan “saat dalam perjalanan pulang (sebelum sampai)”.",
+          "Correct. 家[いえ]へ帰[かえ]るとき means “on the way home (before arriving).”"
         ],
         [
-          "Tepat. Vてから (食[た]べてから) menegaskan bahwa kegiatan pertama selesai dulu sebelum kegiatan berikutnya.",
-          "Correct. Vてから (食[た]べてから) emphasizes that the first action finishes before the next one begins."
+          "Bentuk て tidak ditempelkan langsung sebelum とき.",
+          "The て-form does not attach directly before とき."
         ]
       ]
     },
     {
       "id": "U12-MR-Q4",
-      "objectiveId": "G078",
+      "objectiveId": "G080",
       "skill": "form",
       "prompt": [
-        "Kamu memberi contoh kegiatan yang biasa dilakukan pada hari Minggu, seperti membersihkan kamar dan membaca buku. Lengkapi pola Vたり、Vたりする dengan benar.",
-        "You are giving examples of activities you usually do on Sundays, such as cleaning your room and reading books. Complete the Vたり、Vたりする pattern accurately."
+        "Pilih bentuk Vながら yang tepat untuk menyatakan melihat foto sambil minum teh.",
+        "Choose the right Vながら form to say you looked at photos while drinking tea."
       ],
-      "stem": "日曜日[にちようび]は、部屋[へや]を掃除[そうじ]したり、本[ほん]を＿＿。",
+      "stem": "友達[ともだち]とお茶[ちゃ]を＿＿、旅行[りょこう]の写真[しゃしん]を見[み]ました。",
       "options": [
-        "読[よ]むたりします",
-        "読[よ]んだりします",
-        "読[よ]んだり",
-        "読[よ]んでします"
+        "飲[の]むながら",
+        "飲[の]んでながら",
+        "飲[の]んだながら",
+        "飲[の]みながら"
       ],
-      "answer": 1,
+      "answer": 3,
       "feedback": [
         [
-          "たり tidak ditempelkan pada bentuk kamus 読[よ]む, melainkan pada bentuk た.",
-          "たり is not attached to the dictionary form 読[よ]む; it attaches to the た-form."
+          "ながら tidak menempel pada bentuk kamus 飲[の]む.",
+          "ながら does not attach to the dictionary form 飲[の]む."
         ],
         [
-          "Tepat. Bentuk た dari 読[よ]む adalah 読[よ]んだ, lalu ditambah り dan ditutup dengan します menjadi 読[よ]んだりします.",
-          "Correct. The た-form of 読[よ]む is 読[よ]んだ, followed by り and closed with します to form 読[よ]んだりします."
+          "ながら menempel pada akar ます, bukan bentuk て 飲[の]んで.",
+          "ながら attaches to the ます-stem, not the て-form 飲[の]んで."
         ],
         [
-          "Pola Vたり、Vたりする harus ditutup dengan kata kerja する (します) agar kalimat lengkap.",
-          "The Vたり、Vたりする pattern must end with the verb する (します) to complete the sentence."
+          "Bentuk lampau 飲[の]んだ tidak dipakai di depan ながら.",
+          "The past form 飲[の]んだ is not used before ながら."
         ],
         [
-          "読[よ]んでします keliru karena memakai bentuk て, bukan pola たり.",
-          "読[よ]んでします is incorrect because it uses the て-form instead of the たり pattern."
+          "Tepat. Akar ます 飲[の]み + ながら membentuk 飲[の]みながら.",
+          "Correct. The ます-stem 飲[の]み + ながら forms 飲[の]みながら."
         ]
       ]
     },
     {
       "id": "U12-MR-Q5",
-      "objectiveId": "G079",
-      "skill": "nuance",
+      "objectiveId": "G081",
+      "skill": "context",
       "prompt": [
-        "Kemarin kamu membeli kue dalam perjalanan menuju rumah teman, sebelum tiba di sana. Pilih bentuk kata kerja sebelum とき yang sesuai dengan waktu kejadian itu.",
-        "Yesterday you bought a cake on your way to your friend’s house, before arriving there. Choose the verb form before とき that matches that timing."
+        "Ruangan terasa gelap. Kamu ingin menawarkan diri menyalakan lampu. Pilih ucapan yang tepat.",
+        "The room feels dark. You want to offer to turn on the light. Choose the right phrase."
       ],
-      "stem": "友達[ともだち]の家[いえ]へ＿＿とき、ケーキを買[か]いました。",
+      "stem": "A：部屋[へや]が暗[くら]いですね。\nB：電気[でんき]を＿＿。",
       "options": [
-        "行[い]った",
-        "行[い]きます",
-        "行[い]く",
-        "行[い]って"
+        "つけましょうか",
+        "つけますか",
+        "つけましたか",
+        "つけませんでした"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "行[い]ったとき berarti setelah kamu tiba di rumah teman, bukan sebelum sampai di sana.",
-          "行[い]ったとき means after you arrived at your friend’s house, not before getting there."
+          "Tepat. つけましょうか menawarkan bantuan dengan sopan (“Mau saya nyalakan?”).",
+          "Correct. つけましょうか politely offers help (“Shall I turn it on?”)."
         ],
         [
-          "Di depan とき dipakai bentuk biasa, bukan bentuk sopan 行[い]きます.",
-          "Plain forms are used before とき, not the polite form 行[い]きます."
+          "つけますか menanyakan apakah lawan bicara yang akan menyalakan lampu.",
+          "つけますか asks whether the listener will turn on the light."
         ],
         [
-          "Tepat. Bentuk kamus 行[い]く + とき menunjukkan kegiatan membeli kue dilakukan saat hendak atau dalam perjalanan menuju rumah teman.",
-          "Correct. The dictionary form 行[い]く + とき shows the cake was bought when heading to or on the way to the friend’s house."
+          "つけましたか menanyakan apakah lampu sudah dinyalakan.",
+          "つけましたか asks whether the light was already turned on."
         ],
         [
-          "Bentuk て (行[い]って) tidak dipakai langsung di depan とき.",
-          "The て-form (行[い]って) is not used directly before とき."
+          "つけませんでした menyatakan kamu tidak menyalakannya, bukan menawarkan bantuan.",
+          "つけませんでした states you did not turn it on rather than offering help."
         ]
       ]
     },
     {
       "id": "U12-MR-Q6",
-      "objectiveId": "G080",
-      "skill": "context",
+      "objectiveId": "G075",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Baca percakapan tentang kebiasaan pagi berikut. Pilih bentuk Vながら yang tepat untuk menyatakan membuat sarapan sambil mendengarkan radio.",
-        "Read the conversation about morning habits below. Choose the right Vながら form to express making breakfast while listening to the radio."
+        "Susun empat potongan berikut untuk merangkai kegiatan menonton film lalu pergi ke kafe.",
+        "Arrange the four pieces to link watching a movie and then going to a cafe."
       ],
-      "stem": "A: 朝[あさ]ご飯[はん]を作[つく]るとき、いつも何[なに]をしますか。\nB: ラジオを＿＿、作[つく]ります。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "行[い]きました。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ],
       "options": [
-        "聞[き]きながら",
-        "聞[き]くながら",
-        "聞[き]いてながら",
-        "聞[き]いてから"
+        "映画[えいが]を",
+        "友達[ともだち]と",
+        "見[み]て、",
+        "カフェへ"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. ながら ditempelkan pada pangkal bentuk ます (聞[き]き) untuk menyatakan dua kegiatan yang berlangsung bersamaan.",
-          "Correct. ながら attaches to the ます-stem (聞[き]き) to express two simultaneous actions."
+          "映画[えいが]を adalah objek langsung di slot kedua sebelum 見[み]て、.",
+          "映画[えいが]を is the direct object in slot 2 before 見[み]て、."
         ],
         [
-          "ながら tidak ditempelkan pada bentuk kamus 聞[き]く.",
-          "ながら does not attach to the dictionary form 聞[き]く."
+          "友達[ともだち]と mengawali kalimat di slot pertama.",
+          "友達[ともだち]と starts the sentence in slot 1."
         ],
         [
-          "ながら tidak ditempelkan pada bentuk て (聞[き]いて).",
-          "ながら does not attach to the て-form (聞[き]いて)."
+          "Tepat. Urutannya 昨日[きのう]、友達[ともだち]と映画[えいが]を見[み]て、カフェへ行[い]きました。",
+          "Correct. The order is 昨日[きのう]、友達[ともだち]と映画[えいが]を見[み]て、カフェへ行[い]きました。"
         ],
         [
-          "聞[き]いてから berarti selesai mendengarkan radio dulu baru memasak, bukan dilakukan bersamaan.",
-          "聞[き]いてから means finishing listening to the radio first before cooking, not doing both at once."
+          "カフェへ adalah tujuan di slot keempat sebelum 行[い]きました.",
+          "カフェへ is the destination in slot 4 before 行[い]きました."
         ]
       ]
     },
     {
       "id": "U12-MR-Q7",
-      "objectiveId": "G081",
-      "skill": "context",
+      "objectiveId": "G078",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Temanmu tampak kesulitan mengangkat kotak yang berat. Pilih ungkapan yang tepat untuk menawarkan bantuan membawakannya.",
-        "Your friend is having trouble lifting a heavy box. Choose the right expression to offer to carry it for them."
+        "Susun empat potongan berikut untuk menceritakan contoh kegiatan saat liburan musim panas.",
+        "Arrange the four pieces to share example activities from summer vacation."
       ],
-      "stem": "A: この箱[はこ]、とても重[おも]いですね。\nB: ＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "夏[なつ]休[やす]みに、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "箱[はこ]を持[も]ちましたか",
-        "箱[はこ]を持[も]ちませんか",
-        "箱[はこ]を持[も]ちます",
-        "わたしが持[も]ちましょうか"
+        "泳[およ]いだり、",
+        "海[うみ]で",
+        "登[のぼ]ったりしました",
+        "山[やま]に"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "持[も]ちましたか hanya menanyakan apakah A sudah membawa kotak itu di waktu lampau.",
-          "持[も]ちましたか only asks whether A carried the box in the past."
+          "Tepat. Urutannya 夏[なつ]休[やす]みに、海[うみ]で泳[およ]いだり、山[やま]に登[のぼ]ったりしました。",
+          "Correct. The order is 夏[なつ]休[やす]みに、海[うみ]で泳[およ]いだり、山[やま]に登[のぼ]ったりしました。"
         ],
         [
-          "持[も]ちませんか adalah ajakan kepada lawan bicara untuk ikut membawa, bukan tawaran B untuk membantu membawakan.",
-          "持[も]ちませんか invites the listener to carry it rather than offering B’s own help."
+          "海[うみ]で adalah lokasi berenang di slot pertama.",
+          "海[うみ]で is the swimming location in slot 1."
         ],
         [
-          "持[も]ちます hanya pernyataan biasa tanpa nuansa menawarkan bantuan secara sopan.",
-          "持[も]ちます is a plain statement without the polite nuance of offering help."
+          "登[のぼ]ったりしました menutup rangkaian contoh lampau di slot keempat.",
+          "登[のぼ]ったりしました closes the past example list in slot 4."
         ],
         [
-          "Tepat. Vましょうか (持[も]ちましょうか) dipakai untuk menawarkan bantuan secara sopan kepada lawan bicara.",
-          "Correct. Vましょうか (持[も]ちましょうか) is used to politely offer help to the listener."
+          "山[やま]に mengawali contoh kedua di slot ketiga sebelum 登[のぼ]ったりしました.",
+          "山[やま]に starts the second example in slot 3 before 登[のぼ]ったりしました."
         ]
       ]
     },
     {
       "id": "U12-MR-Q8",
-      "objectiveId": "G078",
-      "skill": "correction",
+      "objectiveId": "G079",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat berikut salah membentuk pola Vたり、Vたりする. Pilih perbaikan yang tepat.",
-        "The sentence below forms the Vたり、Vたりする pattern incorrectly. Choose the right correction."
+        "Susun empat potongan berikut untuk menyatakan memberikan oleh-oleh saat bertemu teman Jepang.",
+        "Arrange the four pieces to say you handed over a souvenir when you met your Japanese friend."
       ],
-      "stem": "土曜日[どようび]はカフェで本[ほん]を読[よ]むたり、ケーキを食[た]べるたりします。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "お土産[みやげ]を渡[わた]しました。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "c",
+        "d"
+      ],
       "options": [
-        "土曜日[どようび]はカフェで本[ほん]を読[よ]んでたり、ケーキを食[た]べてたりします。",
-        "土曜日[どようび]はカフェで本[ほん]を読[よ]んだり、ケーキを食[た]べたりします。",
-        "土曜日[どようび]はカフェで本[ほん]を読[よ]んだり、ケーキを食[た]べたりです。",
-        "土曜日[どようび]はカフェで本[ほん]を読[よ]みたり、ケーキを食[た]べたりします。"
+        "友達[ともだち]に",
+        "日本[にほん]の",
+        "会[あ]った",
+        "とき、"
       ],
-      "answer": 1,
+      "answer": 2,
       "feedback": [
         [
-          "Bentuk て (読[よ]んで, 食[た]べて) tidak dipakai sebelum たり; gunakan bentuk た.",
-          "The て-form (読[よ]んで, 食[た]べて) is not used before たり; use the た-form."
+          "友達[ともだち]に berada di slot kedua setelah 日本[にほん]の.",
+          "友達[ともだち]に goes in slot 2 after 日本[にほん]の."
         ],
         [
-          "Tepat. 読[よ]む menjadi 読[よ]んだり dan 食[た]べる menjadi 食[た]べたり, lalu ditutup dengan します.",
-          "Correct. 読[よ]む becomes 読[よ]んだり and 食[た]べる becomes 食[た]べたり, ending with します."
+          "日本[にほん]の menerangkan 友達[ともだち] di slot pertama.",
+          "日本[にほん]の modifies 友達[ともだち] in slot 1."
         ],
         [
-          "Pola Vたり、Vたり harus ditutup dengan します (する), bukan です.",
-          "The Vたり、Vたり pattern must end with します (する), not です."
+          "Tepat. Urutannya 昨日[きのう]、日本[にほん]の友達[ともだち]に会[あ]ったとき、お土産[みやげ]を渡[わた]しました。",
+          "Correct. The order is 昨日[きのう]、日本[にほん]の友達[ともだち]に会[あ]ったとき、お土産[みやげ]を渡[わた]しました。"
         ],
         [
-          "読[よ]みたり keliru karena pangkal ます tidak dipakai sebelum たり; bentuk た dari 読[よ]む adalah 読[よ]んだ.",
-          "読[よ]みたり is wrong because the ます-stem is not used before たり; the た-form of 読[よ]む is 読[よ]んだ."
+          "とき、 menutup klausa waktu di slot keempat setelah 会[あ]った.",
+          "とき、 closes the time clause in slot 4 after 会[あ]った."
         ]
       ]
     },
     {
       "id": "U12-MR-Q9",
-      "objectiveId": "G079",
-      "skill": "correction",
+      "objectiveId": "G076",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Kalimat berikut keliru memakai bentuk sopan di depan とき. Pilih perbaikan yang benar untuk menyatakan membeli tiket sebelum naik kereta.",
-        "The sentence below wrongly uses a polite form before とき. Choose the right correction to say you bought a ticket before getting on the train."
+        "Pilih bentuk kata kerja yang tepat untuk mengisi bagian ① agar merangkai dua kegiatan berurutan.",
+        "Choose the right verb form for blank ① to chain the two sequential actions."
       ],
-      "stem": "電車[でんしゃ]に乗[の]りますとき、切符[きっぷ]を買[か]いました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "電車[でんしゃ]に乗[の]ってとき、切符[きっぷ]を買[か]いました。",
-        "電車[でんしゃ]に乗[の]りとき、切符[きっぷ]を買[か]いました。",
-        "電車[でんしゃ]に乗[の]るとき、切符[きっぷ]を買[か]いました。",
-        "電車[でんしゃ]に乗[の]りましたとき、切符[きっぷ]を買[か]いました。"
+        "会[あ]って",
+        "会[あ]いて",
+        "会[あ]います",
+        "会[あ]った"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk て (乗[の]って) tidak dipakai di depan とき.",
-          "The て-form (乗[の]って) is not used before とき."
+          "Tepat. 友達[ともだち]に会[あ]って、公園[こうえん]へ行[い]きました merangkai dua kegiatan secara berurutan.",
+          "Correct. 友達[ともだち]に会[あ]って、公園[こうえん]へ行[い]きました chains the two actions in order."
         ],
         [
-          "Pangkal bentuk ます (乗[の]り) tidak dapat berdiri langsung sebelum とき.",
-          "The ます-stem (乗[の]り) cannot stand directly before とき."
+          "Kata kerja berakhiran う seperti 会[あ]う berubah menjadi って, bukan いて.",
+          "Verbs ending in う like 会[あ]う change to って, not いて."
         ],
         [
-          "Tepat. Bentuk kamus 乗[の]る + とき dipakai karena membeli tiket terjadi saat hendak naik kereta.",
-          "Correct. The dictionary form 乗[の]る + とき is used because buying the ticket happened when about to board the train."
+          "会[あ]います tidak menyambungkan dua klausa kegiatan dalam satu kalimat.",
+          "会[あ]います does not link two action clauses in one sentence."
         ],
         [
-          "Bentuk sopan lampau 乗[の]りました tidak dipakai di depan とき, dan secara makna tiket dibeli sebelum naik.",
-          "The polite past form 乗[の]りました is not used before とき, and in meaning the ticket was bought before boarding."
+          "会[あ]った adalah bentuk lampau biasa, bukan penghubung Vて、Vます.",
+          "会[あ]った is plain past, not the Vて、Vます connector."
         ]
       ]
     },
     {
       "id": "U12-MR-Q10",
-      "objectiveId": "G077",
-      "skill": "exam",
+      "objectiveId": "G080",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan singkat berikut, lalu pilih pernyataan yang sesuai dengan urutan dan isi kegiatannya.",
-        "Read the short note below and choose the statement that matches the order and content of the activities."
+        "Pilih bentuk yang tepat untuk bagian ② (makan sandwich sambil mendengarkan musik).",
+        "Choose the right form for blank ② (eating sandwiches while listening to music)."
       ],
-      "stem": "昨日[きのう]はケンさんと会[あ]ってから、カフェへ行[い]きました。コーヒーを飲[の]みながら、写真[しゃしん]を見[み]ました。それから、公園[こうえん]を歩[ある]いたり、お土産[みやげ]を買[か]ったりしました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Penulis bertemu Ken lebih dulu, lalu pergi ke kafe dan melihat foto sambil minum kopi.",
-          "The writer met Ken first, then went to a cafe and looked at photos while drinking coffee."
-        ],
-        [
-          "Penulis pergi ke kafe lebih dulu, lalu baru bertemu Ken di taman.",
-          "The writer went to the cafe first, and only later met Ken in the park."
-        ],
-        [
-          "Penulis minum kopi setelah selesai melihat semua foto.",
-          "The writer drank coffee after finishing looking at all the photos."
-        ],
-        [
-          "Penulis hanya berjalan di taman dan tidak membeli oleh-oleh.",
-          "The writer only walked in the park and did not buy souvenirs."
-        ]
+        "聞[き]くながら",
+        "聞[き]きながら",
+        "聞[き]いてながら",
+        "聞[き]きますながら"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. 会[あ]ってから menunjukkan bertemu Ken lebih dulu, lalu 飲[の]みながら berarti melihat foto bersamaan dengan minum kopi.",
-          "Correct. 会[あ]ってから shows meeting Ken came first, and 飲[の]みながら means looking at photos while drinking coffee."
+          "ながら tidak ditempelkan pada bentuk kamus 聞[き]く.",
+          "ながら does not attach to the dictionary form 聞[き]く."
         ],
         [
-          "Urutan ini terbalik; ケンさんと会[あ]ってから、カフェへ行[い]きました berarti bertemu Ken lebih dulu sebelum ke kafe.",
-          "This order is reversed; ケンさんと会[あ]ってから、カフェへ行[い]きました means meeting Ken before going to the cafe."
+          "Tepat. 音楽[おんがく]を聞[き]きながら menyatakan dua kegiatan bersamaan.",
+          "Correct. 音楽[おんがく]を聞[き]きながら expresses two simultaneous actions."
         ],
         [
-          "飲[の]みながら menyatakan minum kopi dan melihat foto dilakukan bersamaan, bukan berurutan.",
-          "飲[の]みながら indicates drinking coffee and looking at photos happened at the same time, not sequentially."
+          "Gunakan akar ます sebelum ながら, bukan bentuk て 聞[き]いて.",
+          "Use the ます-stem before ながら, not the て-form 聞[き]いて."
         ],
         [
-          "お土産[みやげ]を買[か]ったりしました menunjukkan bahwa membeli oleh-oleh termasuk kegiatan yang dilakukan.",
-          "お土産[みやげ]を買[か]ったりしました shows that buying souvenirs was among the activities done."
+          "Hilangkan ます sebelum menempelkan ながら.",
+          "Drop ます before attaching ながら."
         ]
       ]
+    },
+    {
+      "id": "U12-MR-Q11",
+      "objectiveId": "G077",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih kata penghubung yang tepat untuk bagian ③ agar bermakna “setelah makan siang”.",
+        "Choose the right connector for blank ③ to mean “after eating lunch.”"
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "前[まえ]に",
+        "ながら",
+        "から",
+        "とき"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "前[まえ]に mengikuti bentuk kamus Vる, bukan bentuk て 食[た]べて.",
+          "前[まえ]に follows the dictionary form Vる, not the て-form 食[た]べて."
+        ],
+        [
+          "ながら mengikuti akar ます, bukan bentuk て 食[た]べて.",
+          "ながら follows the ます-stem, not the て-form 食[た]べて."
+        ],
+        [
+          "Tepat. 食[た]べてから menyatakan kegiatan berikutnya dilakukan setelah makan siang selesai.",
+          "Correct. 食[た]べてから shows the next activities happened after finishing lunch."
+        ],
+        [
+          "とき tidak ditempelkan langsung pada bentuk て 食[た]べて.",
+          "とき does not attach directly to the て-form 食[た]べて."
+        ]
+      ]
+    },
+    {
+      "id": "U12-MR-Q12",
+      "objectiveId": "G078",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih penutup pola VたりVたり yang tepat untuk bagian ④ (cerita hari Sabtu lalu).",
+        "Choose the right ending for the VたりVたり pattern in blank ④ (a story from Saturday)."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "します",
+        "です",
+        "でした",
+        "しました"
+      ],
+      "answer": 3,
+      "feedback": [
+        [
+          "します adalah bentuk non-lampau, tidak selaras dengan cerita lampau 行[い]きました dan 食[た]べました.",
+          "します is non-past and does not match the past narrative 行[い]きました and 食[た]べました."
+        ],
+        [
+          "Pola VたりVたり ditutup dengan する/しました, bukan です.",
+          "The VたりVたり pattern closes with する/しました, not です."
+        ],
+        [
+          "でした tidak dipakai untuk menutup pola VたりVたり.",
+          "でした is not used to close the VたりVたり pattern."
+        ],
+        [
+          "Tepat. 撮[と]ったり、乗[の]ったりしました menutup daftar contoh kegiatan lampau.",
+          "Correct. 撮[と]ったり、乗[の]ったりしました closes the past list of example activities."
+        ]
+      ]
+    },
+    {
+      "id": "U12-MR-Q13",
+      "objectiveId": "G077",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi ajakan berikut agar bermakna makan sandwich setelah mencuci tangan.",
+        "Complete this invitation to mean eating sandwiches after washing hands."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 洗[あら]います menjadi bentuk て 洗[あら]って lalu tambahkan から: 洗[あら]ってから.",
+        "Change 洗[あら]います to the て-form 洗[あら]って and add から: 洗[あら]ってから."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "手[て]を",
+            "after": "、サンドイッチを食[た]べましょう。"
+          }
+        ],
+        "cues": [
+          [
+            "setelah mencuci (洗[あら]います)",
+            "after washing (洗[あら]います)"
+          ]
+        ],
+        "accepted": [
+          [
+            "洗[あら]ってから"
+          ],
+          [
+            "あらってから"
+          ]
+        ],
+        "sample": "手[て]を洗[あら]ってから、サンドイッチを食[た]べましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "洗[あら]ったから",
+              "あらったから"
+            ],
+            "feedback": [
+              "洗[あら]ったから berarti “karena sudah mencuci”. Untuk “setelah”, gunakan 洗[あら]ってから.",
+              "洗[あら]ったから means “because I washed.” For “after,” use 洗[あら]ってから."
+            ]
+          },
+          {
+            "patterns": [
+              "洗[あら]いてから",
+              "あらいてから"
+            ],
+            "feedback": [
+              "洗[あら]う berakhiran う, jadi bentuk て-nya 洗[あら]って: 洗[あら]ってから.",
+              "洗[あら]う ends in う, so its て-form is 洗[あら]って: 洗[あら]ってから."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U12-MR-Q14",
+      "objectiveId": "G079",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu bertemu Ken saat turun dari bus kemarin.",
+        "Complete this sentence to say you met Ken when you got off the bus yesterday."
+      ],
+      "stem": "",
+      "explanation": [
+        "Karena bertemu Ken setelah turun dari bus, gunakan bentuk た dari 降[お]ります + とき: 降[お]りたとき.",
+        "Since you met Ken upon getting off the bus, use the た-form of 降[お]ります + とき: 降[お]りたとき."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]、バスを",
+            "after": "、ケンさんに会[あ]いました。"
+          }
+        ],
+        "cues": [
+          [
+            "ketika sudah turun (降[お]ります)",
+            "when I got off (降[お]ります)"
+          ]
+        ],
+        "accepted": [
+          [
+            "降[お]りたとき"
+          ],
+          [
+            "おりたとき"
+          ],
+          [
+            "降[お]りたときに"
+          ],
+          [
+            "おりたときに"
+          ]
+        ],
+        "sample": "昨日[きのう]、バスを降[お]りたとき、ケンさんに会[あ]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "降[お]りますとき",
+              "おりますとき"
+            ],
+            "feedback": [
+              "Di depan とき gunakan bentuk biasa, bukan bentuk ます: 降[お]りたとき.",
+              "Before とき use the plain form, not the ます-form: 降[お]りたとき."
+            ]
+          },
+          {
+            "patterns": [
+              "降[お]りるとき",
+              "おりるとき"
+            ],
+            "feedback": [
+              "Untuk saat sudah turun dari bus, gunakan bentuk た: 降[お]りたとき.",
+              "For once you have stepped off the bus, use the た-form: 降[お]りたとき."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U12-MR-Q15",
+      "objectiveId": "G081",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Temanmu merasa di luar dingin. Tawarkan diri secara sopan untuk menutup jendela.",
+        "Your friend remarks that it is cold outside. Politely offer to close the window."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan pola Vましょうか dengan 閉[し]めます: 閉[し]めましょうか.",
+        "Use Vましょうか with 閉[し]めます: 閉[し]めましょうか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あ、外[そと]は寒[さむ]いですね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "窓[まど]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menawarkan menutup (閉[し]めます)",
+            "offer to close (閉[し]めます)"
+          ]
+        ],
+        "accepted": [
+          [
+            "閉[し]めましょうか"
+          ],
+          [
+            "しめましょうか"
+          ]
+        ],
+        "sample": "窓[まど]を閉[し]めましょうか。",
+        "traps": [
+          {
+            "patterns": [
+              "閉[し]めますか",
+              "しめますか"
+            ],
+            "feedback": [
+              "閉[し]めますか menanyakan apakah lawan bicara akan menutupnya. Untuk menawarkan bantuan, gunakan 閉[し]めましょうか.",
+              "閉[し]めますか asks whether the listener will close it. To offer help, use 閉[し]めましょうか."
+            ]
+          },
+          {
+            "patterns": [
+              "閉[し]めましょう",
+              "しめましょう"
+            ],
+            "feedback": [
+              "Tambahkan か di akhir agar menjadi tawaran bantuan sopan: 閉[し]めましょうか.",
+              "Add か at the end to make it a polite offer of help: 閉[し]めましょうか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

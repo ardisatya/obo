@@ -1,148 +1,175 @@
+const passage = {
+  "id": "N5-U14-P1",
+  "title": [
+    "Kamar baru milik Hana",
+    "Hana’s new room"
+  ],
+  "segments": [
+    "これはわたしの新[あたら]しい部屋[へや]です。窓[まど]",
+    {
+      "blank": 1
+    },
+    "に大[おお]きい机[つくえ]があります。本棚[ほんだな]は机[つくえ]の左[ひだり]に",
+    {
+      "blank": 2
+    },
+    "。時計[とけい]は本棚[ほんだな]の",
+    {
+      "blank": 3
+    },
+    "にあります。そして、白[しろ]い猫[ねこ]がいつもベッドの上[うえ]に",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U14-MR",
   "unitId": "U14",
   "title": [
     "Mini-review Unit 14 · Rumah dan letak benda",
-    "Unit 14 Mini-review · Home and place of objects"
+    "Unit 14 Mini-review · Home and object locations"
   ],
   "questions": [
     {
       "id": "U14-MR-Q1",
       "objectiveId": "G089",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Dompetmu berada di dalam tas. Pilih kata posisi yang tepat untuk melengkapi kalimat berikut.",
-        "Your wallet is inside your bag. Choose the right position word to complete the sentence below."
+        "Kamu merogoh saku dan menemukan tiket kereta di dalamnya. Pilih frasa letak yang tepat.",
+        "You reach into your pocket and find your train ticket inside. Choose the right location phrase."
       ],
-      "stem": "かばんの（　）にさいふがあります。",
+      "stem": "切符[きっぷ]はポケット＿＿にあります。",
       "options": [
-        "上[うえ]",
-        "中[なか]",
-        "下[した]",
-        "前[まえ]"
+        "の中[なか]",
+        "の上[うえ]",
+        "の下[した]",
+        "の前[まえ]"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "上[うえ] berarti “di atas”, bukan di bagian dalam tas.",
-          "上[うえ] means “on top of,” not inside the bag."
+          "Tepat. ポケットの中[なか] menyatakan bahwa tiket ada di dalam saku.",
+          "Correct. ポケットの中[なか] states that the ticket is inside the pocket."
         ],
         [
-          "Tepat. かばんの中[なか]に berarti “di dalam tas”.",
-          "Correct. かばんの中[なか]に means “inside the bag.”"
+          "の上[うえ] berarti “di atas”, bukan “di dalam” saku.",
+          "の上[うえ] means “on top of,” not “inside” the pocket."
         ],
         [
-          "下[した] berarti “di bawah”, sehingga merujuk pada ruang di bawah tas.",
-          "下[した] means “under,” referring to the space beneath the bag."
+          "の下[した] berarti “di bawah”, tidak sesuai dengan situasi di dalam saku.",
+          "の下[した] means “under,” which does not fit being inside a pocket."
         ],
         [
-          "前[まえ] berarti “di depan”, bukan di dalam tas.",
-          "前[まえ] means “in front of,” not inside the bag."
+          "の前[まえ] berarti “di depan”, bukan “di dalam”.",
+          "の前[まえ] means “in front of,” not “inside.”"
         ]
       ]
     },
     {
       "id": "U14-MR-Q2",
-      "objectiveId": "G090",
-      "skill": "nuance",
+      "objectiveId": "G091",
+      "skill": "context",
       "prompt": [
-        "Kamu menjelaskan bahwa ada pohon besar tepat di depan rumah. Pilih kata posisi yang tepat.",
-        "You are explaining that there is a big tree right in front of the house. Choose the right position word."
+        "Di meja, dari kiri ke kanan tersusun lampu, komputer, lalu gelas. Pilih letak gelas dengan komputer sebagai acuan.",
+        "On the desk from left to right are a lamp, a computer, and a cup. Choose the cup’s position relative to the computer."
       ],
-      "stem": "家[いえ]の（　）に大[おお]きい木[き]があります。",
+      "stem": "コップはパソコン＿＿にあります。",
       "options": [
-        "後[うし]ろ",
-        "中[なか]",
-        "下[した]",
-        "前[まえ]"
+        "の左[ひだり]",
+        "の右[みぎ]",
+        "の後[うし]ろ",
+        "の下[した]"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "後[うし]ろ berarti “di belakang”, berlawanan dengan posisi di depan rumah.",
-          "後[うし]ろ means “behind,” the opposite of in front of the house."
+          "の左[ひだり] adalah posisi lampu, bukan gelas.",
+          "の左[ひだり] is the lamp’s position, not the cup’s."
         ],
         [
-          "中[なか] berarti “di dalam”, bukan di bagian depan rumah.",
-          "中[なか] means “inside,” not in front of the house."
+          "Tepat. コップ berada di sebelah kanan パソコン sehingga memakai の右[みぎ].",
+          "Correct. コップ is to the right of パソコン, so use の右[みぎ]."
         ],
         [
-          "下[した] berarti “di bawah”, tidak sesuai untuk letak pohon di depan rumah.",
-          "下[した] means “under,” which does not fit a tree in front of a house."
+          "の後[うし]ろ berarti “di belakang”, padahal gelas sejajar di sisi kanan.",
+          "の後[うし]ろ means “behind,” whereas the cup sits to the right."
         ],
         [
-          "Tepat. 家[いえ]の前[まえ]に berarti “di depan rumah”.",
-          "Correct. 家[いえ]の前[まえ]に means “in front of the house.”"
+          "の下[した] berarti “di bawah”, bukan di sebelah kanan.",
+          "の下[した] means “under,” not to the right."
         ]
       ]
     },
     {
       "id": "U14-MR-Q3",
-      "objectiveId": "G091",
+      "objectiveId": "G092",
       "skill": "nuance",
       "prompt": [
-        "Kamu memberi petunjuk bahwa lampu berada di sebelah kiri televisi. Pilih kata posisi yang tepat.",
-        "You are pointing out that the lamp is to the left of the television. Choose the right position word."
+        "Toko roti dan toko buku berdiri persis berdampingan tanpa bangunan lain di antaranya. Pilih kata posisi yang paling tepat.",
+        "The bakery and the bookstore stand directly side by side with no building between them. Choose the best position word."
       ],
-      "stem": "ランプはテレビの（　）にあります。",
+      "stem": "パン屋[や]は本屋[ほんや]の＿＿にあります。",
       "options": [
-        "左[ひだり]",
-        "右[みぎ]",
+        "上[うえ]",
         "中[なか]",
+        "隣[となり]",
         "下[した]"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. テレビの左[ひだり]に berarti “di sebelah kiri televisi”.",
-          "Correct. テレビの左[ひだり]に means “to the left of the television.”"
+          "上[うえ] berarti “di atas”, bukan bangunan yang berdampingan.",
+          "上[うえ] means “above,” not standing side by side."
         ],
         [
-          "右[みぎ] berarti “sebelah kanan”, berlawanan dengan “sebelah kiri”.",
-          "右[みぎ] means “right,” the opposite of “left.”"
+          "中[なか] berarti “di dalam”, bukan di sebelah.",
+          "中[なか] means “inside,” not next door."
         ],
         [
-          "中[なか] berarti “di dalam”, bukan di sisi kiri televisi.",
-          "中[なか] means “inside,” not on the left side of the television."
+          "Tepat. 隣[となり] secara khusus menyatakan posisi tepat di sebelah.",
+          "Correct. 隣[となり] specifically expresses being right next door."
         ],
         [
-          "下[した] berarti “di bawah”, bukan di sebelah kiri.",
-          "下[した] means “under,” not to the left."
+          "下[した] berarti “di bawah”, bukan berdampingan.",
+          "下[した] means “below,” not side by side."
         ]
       ]
     },
     {
       "id": "U14-MR-Q4",
-      "objectiveId": "G092",
-      "skill": "nuance",
+      "objectiveId": "G093",
+      "skill": "form",
       "prompt": [
-        "Toko roti tidak tepat bersebelahan dengan taman, tetapi berada di sekitar area dekat taman. Pilih kata posisi yang paling sesuai.",
-        "The bakery is not directly adjacent to the park, but it is in the area near the park. Choose the most accurate position word."
+        "Saat bertamu ke rumah teman, kamu ingin menanyakan di mana letak toilet. Pilih pertanyaan yang benar.",
+        "While visiting a friend’s home, you want to ask where the restroom is. Choose the correct question."
       ],
-      "stem": "パン屋[や]は公園[こうえん]の（　）にあります。",
+      "stem": "A：すみません、トイレは＿＿。\nB：あのドアの右[みぎ]にあります。",
       "options": [
-        "中[なか]",
-        "隣[となり]",
-        "近[ちか]く",
-        "上[うえ]"
+        "どこにいますか",
+        "どこでありますか",
+        "どれにありますか",
+        "どこにありますか"
       ],
-      "answer": 2,
+      "answer": 3,
       "feedback": [
         [
-          "中[なか] berarti “di dalam taman”, padahal toko roti berada di area sekitar luar taman.",
-          "中[なか] means “inside the park,” whereas the bakery is in the surrounding area."
+          "います dipakai untuk makhluk hidup, bukan ruangan seperti トイレ.",
+          "います is used for living beings, not rooms like トイレ."
         ],
         [
-          "隣[となり] dipakai jika letaknya tepat bersebelahan langsung dengan taman.",
-          "隣[となり] is used when something is directly next to the park."
+          "Lokasi keberadaan bersama あります memakai partikel に, bukan で.",
+          "Existence location with あります takes に, not で."
         ],
         [
-          "Tepat. 公園[こうえん]の近[ちか]くに menyatakan lokasi di dekat atau sekitar taman tanpa harus bersebelahan persis.",
-          "Correct. 公園[こうえん]の近[ちか]くに expresses a location near the park without needing to be directly adjacent."
+          "どれ menanyakan pilihan benda (“yang mana”), bukan lokasi (“di mana”).",
+          "どれ asks “which one,” not a location (“where”)."
         ],
         [
-          "上[うえ] berarti “di atas”, tidak sesuai untuk letak toko terhadap taman.",
-          "上[うえ] means “on top of,” which does not fit a shop’s position relative to a park."
+          "Tepat. どこにありますか menanyakan lokasi ruangan atau benda dengan tepat.",
+          "Correct. どこにありますか properly asks where a room or object is located."
         ]
       ]
     },
@@ -151,222 +178,531 @@ export default {
       "objectiveId": "G095",
       "skill": "nuance",
       "prompt": [
-        "Kucing peliharaanmu berada di bawah meja. Pilih predikat keberadaan yang tepat untuk hewan.",
-        "Your pet cat is under the table. Choose the right existence verb for an animal."
+        "Temanmu bertanya di mana anjingmu berada. Kamu melihatnya di bawah meja. Pilih kata kerja yang tepat.",
+        "Your friend asks where your dog is. You see it under the table. Choose the right verb."
       ],
-      "stem": "猫[ねこ]はテーブルの下[した]に＿＿。",
+      "stem": "A：犬[いぬ]はどこにいますか。\nB：テーブルの下[した]に＿＿。",
       "options": [
-        "あります",
         "います",
+        "あります",
         "です",
-        "行[い]きます"
+        "します"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "あります dipakai untuk benda mati, bukan untuk orang atau hewan seperti 猫[ねこ].",
-          "あります is used for inanimate objects, not for people or animals like 猫[ねこ]."
+          "Tepat. 犬[いぬ] adalah hewan (makhluk hidup), sehingga keberadaannya memakai います.",
+          "Correct. 犬[いぬ] is an animal (living being), so its existence takes います."
         ],
         [
-          "Tepat. Untuk menyatakan keberadaan orang dan hewan, gunakan います setelah lokasi + に.",
-          "Correct. To state the location of people and animals, use います after location + に."
+          "あります dipakai untuk benda mati, bukan untuk 犬[いぬ].",
+          "あります is for inanimate objects, not for 犬[いぬ]."
         ],
         [
-          "です tidak dipakai setelah partikel lokasi に untuk menyatakan keberadaan di suatu tempat.",
-          "です is not used after the location particle に to express being located somewhere."
+          "Partikel に tidak langsung diikuti です tanpa kata kerja keberadaan います.",
+          "The particle に does not take です directly without the existence verb います."
         ],
         [
-          "行[い]きます berarti “pergi”, bukan menyatakan keberadaan kucing di bawah meja.",
-          "行[い]きます means “go,” not that the cat is located under the table."
+          "します berarti “melakukan”, bukan menyatakan keberadaan di suatu tempat.",
+          "します means “to do,” not existing at a location."
         ]
       ]
     },
     {
       "id": "U14-MR-Q6",
-      "objectiveId": "G093",
-      "skill": "context",
+      "objectiveId": "G090",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Hujan mulai turun dan kamu mencari payungmu (傘[かさ]). Pilih ungkapan yang tepat untuk menanyakan letak benda tersebut.",
-        "It has started to rain and you are looking for your umbrella (傘[かさ]). Choose the right expression to ask where the object is."
+        "Susun empat potongan berikut untuk menyatakan bahwa sepeda berada di belakang rumah.",
+        "Arrange the four pieces to say that the bicycle is behind the house."
       ],
-      "stem": "A: すみません、傘[かさ]は＿＿。\nB: ドアの隣[となり]にありますよ。",
+      "stem": "",
+      "starOrder": {
+        "before": "自転車[じてんしゃ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "どこにありますか",
-        "どこにいますか",
-        "どこでありますか",
-        "だれにありますか"
+        "の",
+        "家[いえ]",
+        "にあります",
+        "後[うし]ろ"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. Pola N + はどこにありますか dipakai untuk menanyakan letak benda mati seperti 傘[かさ].",
-          "Correct. The pattern N + はどこにありますか is used to ask where an inanimate object like 傘[かさ] is."
+          "の menghubungkan 家[いえ] dengan 後[うし]ろ di slot kedua.",
+          "の links 家[いえ] to 後[うし]ろ in slot 2."
         ],
         [
-          "います dipakai untuk orang dan hewan, bukan untuk benda seperti 傘[かさ].",
-          "います is used for people and animals, not for objects like 傘[かさ]."
+          "家[いえ] menjadi bangunan acuan di slot pertama sebelum の.",
+          "家[いえ] is the reference building in slot 1 before の."
         ],
         [
-          "Lokasi keberadaan bersama あります ditandai dengan に, bukan で.",
-          "A location of existence with あります is marked with に, not で."
+          "にあります menutup kalimat lokasi benda di slot terakhir.",
+          "にあります closes the object location sentence in the final slot."
         ],
         [
-          "だれ menanyakan “siapa”, bukan menanyakan tempat “di mana”.",
-          "だれ asks “who,” not the location “where.”"
+          "Tepat. Urutannya 自転車[じてんしゃ]は家[いえ]の後[うし]ろにあります。",
+          "Correct. The order is 自転車[じてんしゃ]は家[いえ]の後[うし]ろにあります。"
         ]
       ]
     },
     {
       "id": "U14-MR-Q7",
-      "objectiveId": "G094",
-      "skill": "context",
+      "objectiveId": "G092",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Temanmu menanyakan letak buku catatan barunya. Pilih bagian akhir kalimat yang tepat untuk menjawab bahwa buku itu ada di sebelah kanan meja.",
-        "Your friend asks where their new notebook is. Choose the right ending to reply that it is to the right of the desk."
+        "Susun empat potongan berikut untuk menyatakan bahwa supermarket berada di dekat stasiun.",
+        "Arrange the four pieces to say that the supermarket is near the station."
       ],
-      "stem": "A: 新[あたら]しいノートはどこにありますか。\nB: 机[つくえ]の右[みぎ]＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "スーパーは",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "であります",
-        "をあります",
-        "にいます",
-        "にあります"
+        "の",
+        "駅[えき]",
+        "にあります",
+        "近[ちか]く"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "Partikel で menandai tempat aksi berlangsung, bukan tempat keberadaan benda bersama あります.",
-          "The particle で marks where an action takes place, not where an object exists with あります."
+          "Tepat. Urutannya スーパーは駅[えき]の近[ちか]くにあります。",
+          "Correct. The order is スーパーは駅[えき]の近[ちか]くにあります。"
         ],
         [
-          "を menandai objek langsung kata kerja, bukan lokasi keberadaan benda.",
-          "を marks a direct object, not a location of existence."
+          "駅[えき] menjadi tempat acuan di slot pertama sebelum の.",
+          "駅[えき] is the reference place in slot 1 before の."
         ],
         [
-          "ノート adalah benda mati, sehingga predikatnya harus あります, bukan います.",
-          "ノート is an inanimate object, so the predicate must be あります, not います."
+          "にあります menutup kalimat lokasi di slot terakhir.",
+          "にあります closes the location sentence in the final slot."
         ],
         [
-          "Tepat. N + は + 場所[ばしょ] + にあります memakai に sebelum あります untuk menyatakan letak benda.",
-          "Correct. N + は + 場所[ばしょ] + にあります uses に before あります to state an object’s location."
+          "近[ちか]く menyebut posisi “di dekat” pada slot ketiga.",
+          "近[ちか]く states the “near” position in slot 3."
         ]
       ]
     },
     {
       "id": "U14-MR-Q8",
-      "objectiveId": "G089",
-      "skill": "correction",
+      "objectiveId": "G094",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat berikut kekurangan partikel penghubung pada frasa lokasinya. Pilih perbaikan yang tepat.",
-        "The sentence below is missing a linking particle in its location phrase. Choose the right correction."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamus ada di atas meja.",
+        "Arrange the four pieces to say that the dictionary is on top of the desk."
       ],
-      "stem": "机[つくえ]上[うえ]に辞書[じしょ]があります。",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
       "options": [
-        "机[つくえ]に上[うえ]の辞書[じしょ]があります。",
-        "机[つくえ]の上[うえ]で辞書[じしょ]があります。",
-        "机[つくえ]の上[うえ]に辞書[じしょ]があります。",
-        "机[つくえ]の上[うえ]に辞書[じしょ]がいます。"
+        "机[つくえ]の",
+        "上[うえ]に",
+        "辞書[じしょ]は",
+        "あります"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "Posisi に dan の terbalik; の menghubungkan 机[つくえ] dan 上[うえ], lalu に diletakkan setelah seluruh frasa posisi.",
-          "The positions of に and の are reversed; の links 机[つくえ] and 上[うえ], and に comes after the entire position phrase."
+          "机[つくえ]の menjadi benda acuan di slot kedua sebelum 上[うえ]に.",
+          "机[つくえ]の is the reference object in slot 2 before 上[うえ]に."
         ],
         [
-          "Bersama あります, partikel lokasi harus に, bukan で.",
-          "With あります, the location particle must be に, not で."
+          "Tepat. Urutannya 辞書[じしょ]は机[つくえ]の上[うえ]にあります。",
+          "Correct. The order is 辞書[じしょ]は机[つくえ]の上[うえ]にあります。"
         ],
         [
-          "Tepat. Pola N + の + 上[うえ] + に menghubungkan 机[つくえ] dengan 上[うえ] memakai の, lalu ditutup dengan に.",
-          "Correct. The pattern N + の + 上[うえ] + に links 机[つくえ] and 上[うえ] with の, followed by に."
+          "辞書[じしょ]は menjadi topik benda di slot pertama.",
+          "辞書[じしょ]は is the object topic in slot 1."
         ],
         [
-          "辞書[じしょ] adalah benda mati, sehingga harus memakai あります, bukan います.",
-          "辞書[じしょ] is an inanimate object, so it must use あります, not います."
+          "あります menutup pernyataan keberadaan benda di slot terakhir.",
+          "あります closes the inanimate existence statement in the final slot."
         ]
       ]
     },
     {
       "id": "U14-MR-Q9",
-      "objectiveId": "G095",
-      "skill": "correction",
+      "objectiveId": "G090",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Kalimat berikut keliru memilih kata kerja keberadaan untuk anggota keluarga. Pilih perbaikan yang benar.",
-        "The sentence below uses the wrong existence verb for a family member. Choose the right correction."
+        "Pilih bentuk yang tepat untuk bagian ① guna menyatakan bahwa meja besar terletak di depan jendela.",
+        "Choose the right form for blank ① to state that a large desk is in front of the window."
       ],
-      "stem": "弟[おとうと]は今[いま]、庭[にわ]にあります。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "弟[おとうと]は今[いま]、庭[にわ]にいます。",
-        "弟[おとうと]は今[いま]、庭[にわ]でいます。",
-        "弟[おとうと]は今[いま]、庭[にわ]をいます。",
-        "弟[おとうと]は今[いま]、庭[にわ]へあります。"
+        "の前[まえ]",
+        "前[まえ]",
+        "は前[まえ]",
+        "で前[まえ]"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. 弟[おとうと] adalah orang, sehingga keberadaannya dinyatakan dengan 庭[にわ]にいます.",
-          "Correct. 弟[おとうと] is a person, so his location is stated with 庭[にわ]にいます."
+          "Tepat. 窓[まど]の前[まえ] menghubungkan 窓[まど] dan 前[まえ] dengan partikel の.",
+          "Correct. 窓[まど]の前[まえ] connects 窓[まど] and 前[まえ] with the particle の."
         ],
         [
-          "Lokasi keberadaan bersama います memakai partikel に, bukan で.",
-          "Location of existence with います uses the particle に, not で."
+          "Partikel の wajib hadir antara nomina 窓[まど] dan kata posisi 前[まえ].",
+          "The particle の is required between 窓[まど] and the position word 前[まえ]."
         ],
         [
-          "Partikel を tidak dipakai untuk menandai lokasi keberadaan bersama います.",
-          "The particle を is not used to mark a location of existence with います."
+          "は menandai topik kalimat, bukan menggabungkan 窓[まど] dengan 前[まえ].",
+          "は marks a topic rather than linking 窓[まど] to 前[まえ]."
         ],
         [
-          "へ menandai arah pergerakan, dan あります tidak dipakai untuk orang.",
-          "へ marks direction of movement, and あります is not used for people."
+          "で tidak menghubungkan dua nomina posisi seperti 窓[まど] dan 前[まえ].",
+          "で does not link two location nouns like 窓[まど] and 前[まえ]."
         ]
       ]
     },
     {
       "id": "U14-MR-Q10",
-      "objectiveId": "G091",
-      "skill": "exam",
+      "objectiveId": "G094",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca deskripsi kamar berikut, lalu pilih pernyataan yang benar sesuai isinya.",
-        "Read the room description below and choose the statement that accurately matches it."
+        "Pilih kata kerja yang tepat untuk bagian ② guna menyatakan keberadaan rak buku.",
+        "Choose the right verb for blank ② to state where the bookshelf is located."
       ],
-      "stem": "部屋[へや]の中[なか]にベッドがあります。ベッドの左[ひだり]に机[つくえ]があります。机[つくえ]の上[うえ]にパソコンがあります。ベッドの隣[となり]に猫[ねこ]がいます。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
+        "います",
+        "あります",
+        "します",
+        "いきます"
+      ],
+      "answer": 1,
+      "feedback": [
         [
-          "Komputer ada di atas tempat tidur.",
-          "The computer is on top of the bed."
+          "います dipakai untuk orang atau hewan, sedangkan 本棚[ほんだな] adalah benda mati.",
+          "います is for people or animals, whereas 本棚[ほんだな] is inanimate."
         ],
         [
-          "Meja berada di sebelah kanan tempat tidur.",
-          "The desk is to the right of the bed."
+          "Tepat. 本棚[ほんだな] adalah benda mati sehingga memakai あります.",
+          "Correct. 本棚[ほんだな] is inanimate and takes あります."
         ],
         [
-          "Kucing berada di atas meja di samping komputer.",
-          "The cat is on top of the desk next to the computer."
+          "します berarti “melakukan”, bukan menyatakan keberadaan rak buku.",
+          "します means “to do,” not the bookshelf’s location."
         ],
         [
-          "Meja berada di sebelah kiri tempat tidur, dan kucing ada di sebelah tempat tidur.",
-          "The desk is to the left of the bed, and the cat is next to the bed."
+          "いきます berarti “pergi”, tidak menyatakan letak benda.",
+          "いきます means “to go,” not where an object is."
         ]
+      ]
+    },
+    {
+      "id": "U14-MR-Q11",
+      "objectiveId": "G089",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Jam diletakkan di bagian atas rak buku. Pilih kata posisi yang tepat untuk bagian ③.",
+        "The clock is placed on top of the bookshelf. Choose the right position word for blank ③."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "下[した]",
+        "中[なか]",
+        "上[うえ]",
+        "隣[となり]"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "下[した] berarti “di bawah”, bukan di atas rak buku.",
+          "下[した] means “under,” not on top of the bookshelf."
+        ],
+        [
+          "中[なか] berarti “di dalam”, bukan di permukaan atas.",
+          "中[なか] means “inside,” not on top."
+        ],
+        [
+          "Tepat. 本棚[ほんだな]の上[うえ] menyatakan bahwa jam berada di atas rak buku.",
+          "Correct. 本棚[ほんだな]の上[うえ] states that the clock is on top of the bookshelf."
+        ],
+        [
+          "隣[となり] berarti “di sebelah”, bukan di atas.",
+          "隣[となり] means “next to,” not on top."
+        ]
+      ]
+    },
+    {
+      "id": "U14-MR-Q12",
+      "objectiveId": "G095",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih kata kerja keberadaan yang tepat untuk bagian ④ karena subjeknya adalah seekor kucing putih.",
+        "Choose the right existence verb for blank ④ because the subject is a white cat."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "あります",
+        "です",
+        "します",
+        "います"
       ],
       "answer": 3,
       "feedback": [
         [
-          "机[つくえ]の上[うえ]にパソコンがあります menyatakan komputer ada di atas meja, bukan di atas tempat tidur.",
-          "机[つくえ]の上[うえ]にパソコンがあります states the computer is on the desk, not on the bed."
+          "あります dipakai untuk benda mati, bukan untuk 白[しろ]い猫[ねこ].",
+          "あります is for inanimate objects, not for 白[しろ]い猫[ねこ]."
         ],
         [
-          "ベッドの左[ひだり]に机[つくえ]があります berarti meja ada di sebelah kiri tempat tidur, bukan kanan.",
-          "ベッドの左[ひだり]に机[つくえ]があります means the desk is to the left of the bed, not the right."
+          "です tidak menggantikan kata kerja keberadaan setelah partikel に.",
+          "です cannot replace the existence verb after the particle に."
         ],
         [
-          "Kalimat terakhir menyebut kucing ada di sebelah tempat tidur (ベッドの隣[となり]), bukan di atas meja.",
-          "The last sentence states the cat is next to the bed (ベッドの隣[となり]), not on the desk."
+          "します berarti “melakukan”, bukan keberadaan di atas tempat tidur.",
+          "します means “to do,” not being on the bed."
         ],
         [
-          "Tepat. ベッドの左[ひだり]に机[つくえ]があります dan ベッドの隣[となり]に猫[ねこ]がいます cocok dengan pernyataan ini.",
-          "Correct. ベッドの左[ひだり]に机[つくえ]があります and ベッドの隣[となり]に猫[ねこ]がいます match this statement."
+          "Tepat. 白[しろ]い猫[ねこ] adalah makhluk hidup sehingga memakai います.",
+          "Correct. 白[しろ]い猫[ねこ] is a living creature and takes います."
         ]
       ]
+    },
+    {
+      "id": "U14-MR-Q13",
+      "objectiveId": "G091",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kursi berada di sebelah kiri meja.",
+        "Complete this sentence to say that the chair is to the left of the desk."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gabungkan nomina acuan 机[つくえ] dengan の + 左[ひだり].",
+        "Combine the reference noun 机[つくえ] with の + 左[ひだり]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "椅子[いす]は",
+            "after": "にあります。"
+          }
+        ],
+        "cues": [
+          [
+            "di sebelah kiri meja (机[つくえ])",
+            "to the left of the desk (机[つくえ])"
+          ]
+        ],
+        "accepted": [
+          [
+            "机[つくえ]の左[ひだり]"
+          ],
+          [
+            "つくえのひだり"
+          ]
+        ],
+        "sample": "椅子[いす]は机[つくえ]の左[ひだり]にあります。",
+        "traps": [
+          {
+            "patterns": [
+              "机[つくえ]左[ひだり]",
+              "つくえひだり"
+            ],
+            "feedback": [
+              "Sisipkan partikel の di antara 机[つくえ] dan 左[ひだり]: 机[つくえ]の左[ひだり].",
+              "Insert の between 机[つくえ] and 左[ひだり]: 机[つくえ]の左[ひだり]."
+            ]
+          },
+          {
+            "patterns": [
+              "机[つくえ]の右[みぎ]",
+              "つくえのみぎ"
+            ],
+            "feedback": [
+              "右[みぎ] berarti “kanan”. Untuk “kiri”, gunakan 机[つくえ]の左[ひだり].",
+              "右[みぎ] means “right.” For “left,” use 机[つくえ]の左[ひだり]."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U14-MR-Q14",
+      "objectiveId": "G093",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Kalian hendak keluar rumah, tetapi kamu tidak menemukan kunci. Tanyakan di mana kunci berada.",
+        "You are about to head out, but you cannot find the key. Ask where the key is."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan pola 鍵[かぎ]はどこにありますか untuk menanyakan letak benda.",
+        "Use 鍵[かぎ]はどこにありますか to ask where an object is."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "そろそろ出[で]かけましょう。"
+          }
+        ],
+        "template": [
+          {
+            "before": "あ、ちょっと待[ま]ってください。",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menanyakan letak kunci (鍵[かぎ])",
+            "ask where the key (鍵[かぎ]) is"
+          ]
+        ],
+        "accepted": [
+          [
+            "鍵[かぎ]はどこにありますか"
+          ],
+          [
+            "かぎはどこにありますか"
+          ]
+        ],
+        "sample": "あ、ちょっと待[ま]ってください。鍵[かぎ]はどこにありますか。",
+        "traps": [
+          {
+            "patterns": [
+              "鍵[かぎ]はどこにいますか",
+              "かぎはどこにいますか"
+            ],
+            "feedback": [
+              "鍵[かぎ] adalah benda mati sehingga memakai ありますか: 鍵[かぎ]はどこにありますか.",
+              "鍵[かぎ] is an inanimate object and takes ありますか: 鍵[かぎ]はどこにありますか."
+            ]
+          },
+          {
+            "patterns": [
+              "鍵[かぎ]はどこでありますか",
+              "かぎはどこでありますか"
+            ],
+            "feedback": [
+              "Gunakan partikel に bersama あります, bukan で: 鍵[かぎ]はどこにありますか.",
+              "Use に with あります, not で: 鍵[かぎ]はどこにありますか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U14-MR-Q15",
+      "objectiveId": "G095",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Seseorang menanyakan di mana adik perempuanmu berada. Jawab bahwa ia berada di ruang keluarga.",
+        "Someone asks where your younger sister is. Reply that she is in the living room."
+      ],
+      "stem": "",
+      "explanation": [
+        "Sebut ruangan 居間[いま] diikuti にいます untuk menyatakan keberadaan orang.",
+        "Name the room 居間[いま] followed by にいます to state where a person is."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "妹[いもうと]さんはどこにいますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "妹[いもうと]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "berada di ruang keluarga (居間[いま])",
+            "is in the living room (居間[いま])"
+          ]
+        ],
+        "accepted": [
+          [
+            "居間[いま]にいます"
+          ],
+          [
+            "いまにいます"
+          ]
+        ],
+        "sample": "妹[いもうと]は居間[いま]にいます。",
+        "traps": [
+          {
+            "patterns": [
+              "居間[いま]にあります",
+              "いまにあります"
+            ],
+            "feedback": [
+              "妹[いもうと] adalah manusia sehingga memakai います, bukan あります: 居間[いま]にいます.",
+              "妹[いもうと] is a person and uses います, not あります: 居間[いま]にいます."
+            ]
+          },
+          {
+            "patterns": [
+              "居間[いま]でいます",
+              "いまでいます"
+            ],
+            "feedback": [
+              "Lokasi keberadaan bersama います memakai partikel に, bukan で: 居間[いま]にいます.",
+              "Existence location with います uses に, not で: 居間[いま]にいます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

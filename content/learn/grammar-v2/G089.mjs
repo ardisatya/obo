@@ -135,38 +135,128 @@ export default {
       ]
     },
     {
-      "prompt": "Sora menyimpan sebuah buku di dalam tas. Perbaiki letak に pada kalimat berikut. Pertahankan buku, tas, dan posisi di dalam.",
-      "stem": "かばんにの中[なか]本[ほん]があります。",
-      "options": [
-        "かばんの上[うえ]に本[ほん]があります。",
-        "かばんにの中[なか]が本[ほん]あります。",
-        "かばんの中[なか]が本[ほん]にあります。",
-        "かばんの中[なか]に本[ほん]があります。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan ada kunci kecil di atas meja.",
+      "stem": "",
+      "starOrder": {
+        "before": "あ、",
+        "after": "があります。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Posisi に sudah tepat. 上[うえ] menyebut bagian atas tas, sedangkan buku disimpan di dalam.",
-        "に masih muncul sebelum の. Bentuk frasa かばんの中[なか] dulu, lalu letakkan に setelah frasa itu.",
-        "が di sini menandai bagian dalam tas sebagai benda yang ada. Tugas meminta かばんの中[なか] sebagai lokasi dan 本[ほん] sebagai bendanya.",
-        "Tepat. に muncul setelah seluruh かばんの中[なか]. 本[ほん]が menyebut buku sebagai benda yang ada di sana."
-      ]
-    },
-    {
-      "prompt": "Ken akan membantu Rin mengambil tas dari kamar. Baca catatan Rin tentang lokasi kunci dan tas. Di mana Ken perlu mencari tas?",
-      "stem": "箱[はこ]の下[した]に鍵[かぎ]があります。机[つくえ]の上[うえ]にかばんがあります。",
       "options": [
-        "Di atas meja.",
-        "Di bawah kotak.",
-        "Di bawah meja.",
-        "Di dalam kotak."
+        "上[うえ]に",
+        "机[つくえ]の",
+        "鍵[かぎ]",
+        "小[ちい]さい"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. Kalimat kedua menyebut かばんが sebagai bendanya dan 机[つくえ]の上[うえ]に sebagai tempatnya.",
-        "箱[はこ]の下[した]に adalah lokasi kunci dalam kalimat pertama. Ken sedang mencari tas.",
-        "Meja memang menjadi acuan untuk tas. Kata 上[うえ] menunjuk bagian atas meja.",
-        "Catatan menyebut bagian bawah kotak untuk kunci. Untuk tas, acuannya adalah meja."
+        "Tepat. Urutannya あ、机[つくえ]の上[うえ]に小[ちい]さい鍵[かぎ]があります。",
+        "机[つくえ]の menjadi benda acuan di slot pertama sebelum 上[うえ]に.",
+        "鍵[かぎ] adalah benda yang berada di sana pada slot terakhir.",
+        "小[ちい]さい menerangkan 鍵[かぎ] pada slot ketiga."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Jelaskan bahwa dompet berada di dalam tas.",
+      "stem": "",
+      "explanation": "Gabungkan benda acuan かばん dengan の + 中[なか].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "財布[さいふ]は",
+            "after": "にあります。"
+          }
+        ],
+        "cues": [
+          "di dalam tas (かばん)"
+        ],
+        "accepted": [
+          [
+            "かばんの中[なか]"
+          ],
+          [
+            "かばんのなか"
+          ]
+        ],
+        "sample": "財布[さいふ]はかばんの中[なか]にあります。",
+        "traps": [
+          {
+            "patterns": [
+              "かばん中[なか]",
+              "かばんなか"
+            ],
+            "feedback": "Sisipkan partikel の di antara かばん dan 中[なか]: かばんの中[なか]."
+          },
+          {
+            "patterns": [
+              "かばんの上[うえ]",
+              "かばんのうえ"
+            ],
+            "feedback": "上[うえ] berarti “di atas”. Untuk “di dalam”, gunakan 中[なか]: かばんの中[なか]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu mencari sandal rumahnya. Beri tahu bahwa sandal itu ada di bawah tempat tidur.",
+      "stem": "",
+      "explanation": "Pasangkan の + 下[した] setelah ベッド untuk menyatakan “di bawah tempat tidur”.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "わたしのスリッパはどこにありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ベッド",
+            "after": "にありますよ。"
+          }
+        ],
+        "cues": [
+          "di bawah (tempat tidur)"
+        ],
+        "accepted": [
+          [
+            "の下[した]"
+          ],
+          [
+            "のした"
+          ]
+        ],
+        "sample": "ベッドの下[した]にありますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "下[した]",
+              "した"
+            ],
+            "feedback": "Jangan lupa partikel の antara ベッド dan 下[した]: の下[した]."
+          },
+          {
+            "patterns": [
+              "の上[うえ]",
+              "のうえ"
+            ],
+            "feedback": "上[うえ] berarti “di atas”, sedangkan sandal ada “di bawah”: の下[した]."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan posisi benda yang berada di atas, di bawah, atau di dalam benda acuan dengan あります。",
@@ -434,11 +524,15 @@ export default {
           },
           {
             "questionId": "G089-Q6",
-            "heading": "Letakkan に pada tempatnya"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G089-Q7",
-            "heading": "Baca catatan kamar"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G089-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

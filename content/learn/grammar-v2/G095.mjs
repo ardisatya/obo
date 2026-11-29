@@ -256,11 +256,15 @@ export default {
           },
           {
             "questionId": "G095-Q6",
-            "heading": "Petunjuk letak anjing"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G095-Q7",
-            "heading": "Bertemu di taman"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G095-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -441,38 +445,128 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin memberi tahu bahwa anjing ada di sebelah meja. Partikel apa yang perlu menggantikan で?",
-      "stem": "犬[いぬ]はテーブルの隣[となり]でいます。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa adik laki-lakimu berada di dalam kamar.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしの",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "に",
-        "の",
-        "を",
-        "が"
+        "中[なか]に",
+        "弟[おとうと]は",
+        "います",
+        "部屋[へや]の"
       ],
       "answer": 0,
       "feedback": [
-        "に menandai lokasi keberadaan anjing. Letakkan setelah seluruh frasa テーブルの隣[となり].",
-        "の sudah menghubungkan テーブル dengan 隣[となり]. Setelah frasa itu lengkap, gunakan に untuk menandainya sebagai lokasi.",
-        "を lazim menandai objek tindakan. Di kalimat ini テーブルの隣[となり] menyebut lokasi keberadaan anjing, sehingga perlu に.",
-        "が dapat menandai orang atau hewan yang ada. Bagian yang sedang diperbaiki mengikuti frasa tempat, sehingga partikel yang tepat adalah に."
+        "Tepat. Urutannya わたしの弟[おとうと]は部屋[へや]の中[なか]にいます。",
+        "弟[おとうと]は menandai orang yang dibahas sebagai topik di slot pertama.",
+        "います menyatakan keberadaan makhluk hidup di slot terakhir.",
+        "部屋[へや]の menjadi acuan lokasi di slot kedua sebelum 中[なか]に."
       ]
     },
     {
-      "prompt": "Kakakmu bertanya di mana temanmu menunggu. Temanmu ada di taman umum. Lengkapi kalimatnya. 公園[こうえん] berarti “taman umum”.",
-      "stem": "友達[ともだち]は＿＿＿。",
-      "options": [
-        "庭[にわ]にいます",
-        "公園[こうえん]でいます",
-        "公園[こうえん]にいます",
-        "公園[こうえん]にあります"
-      ],
-      "answer": 2,
-      "feedback": [
-        "Susunannya gramatikal, tetapi 庭[にわ] menunjuk halaman atau taman rumah. Di sini yang dimaksud adalah taman umum.",
-        "公園[こうえん] menyebut tempat yang benar. Pada pola lokasi keberadaan ini, gunakan に setelah nama tempat.",
-        "公園[こうえん]に menunjukkan taman umum sebagai tempat temanmu berada. います sesuai untuk orang.",
-        "公園[こうえん]に sudah tepat sebagai lokasi. Karena topiknya temanmu, gunakan います untuk menyatakan keberadaan orang."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Sampaikan bahwa kucing berada di atas tempat tidur.",
+      "stem": "",
+      "explanation": "Karena 猫[ねこ] adalah makhluk hidup, gunakan 上[うえ]にいます.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "猫[ねこ]はベッドの",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "berada di atas (上[うえ]) · makhluk hidup"
+        ],
+        "accepted": [
+          [
+            "上[うえ]にいます"
+          ],
+          [
+            "うえにいます"
+          ]
+        ],
+        "sample": "猫[ねこ]はベッドの上[うえ]にいます。",
+        "traps": [
+          {
+            "patterns": [
+              "上[うえ]にあります",
+              "うえにあります"
+            ],
+            "feedback": "猫[ねこ] adalah hewan (makhluk hidup), jadi gunakan います: 上[うえ]にいます."
+          },
+          {
+            "patterns": [
+              "上[うえ]でいます",
+              "うえでいます"
+            ],
+            "feedback": "Partikel lokasi keberadaan bersama います adalah に, bukan で: 上[うえ]にいます."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Ayahmu menanyakan keberadaan ibumu. Jawab bahwa ibu sedang berada di halaman rumah.",
+      "stem": "",
+      "explanation": "Sebut lokasi 庭[にわ] diikuti にいます untuk menyatakan keberadaan orang.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お母[かあ]さんはどこにいますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "母[はは]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "berada di halaman (庭[にわ])"
+        ],
+        "accepted": [
+          [
+            "庭[にわ]にいます"
+          ],
+          [
+            "にわにいます"
+          ]
+        ],
+        "sample": "母[はは]は庭[にわ]にいます。",
+        "traps": [
+          {
+            "patterns": [
+              "庭[にわ]にあります",
+              "にわにあります"
+            ],
+            "feedback": "Untuk manusia gunakan います, bukan あります: 庭[にわ]にいます."
+          },
+          {
+            "patterns": [
+              "庭[にわ]でいます",
+              "にわでいます"
+            ],
+            "feedback": "Lokasi keberadaan memakai partikel に, bukan で: 庭[にわ]にいます."
+          }
+        ]
+      }
     }
   ],
   "formation": {

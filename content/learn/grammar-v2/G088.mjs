@@ -293,11 +293,15 @@ export default {
           },
           {
             "questionId": "G088-Q6",
-            "heading": "Pesan tentang tiket"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G088-Q7",
-            "heading": "Meja petugas"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G088-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -483,38 +487,126 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang peserta harus membeli tiket sendiri karena tiketnya belum termasuk biaya kegiatan. Perbaiki kalimat yang menyampaikan keharusan itu.",
-      "stem": "切符[きっぷ]を買[か]わないなければなりません。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan kewajiban mengembalikan buku ini paling lambat hari Jumat.",
+      "stem": "",
+      "starOrder": {
+        "before": "金曜日[きんようび]までに、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
+      ],
       "options": [
-        "切符[きっぷ]を買[か]わなければなりません。",
-        "切符[きっぷ]を買[か]わなければなります。",
-        "切符[きっぷ]を買[か]うなければなりません。",
-        "切符[きっぷ]を買[か]わなくてもいいです。"
+        "なければ",
+        "返[かえ]さ",
+        "なりません",
+        "この本[ほん]を"
       ],
       "answer": 0,
       "feedback": [
-        "Ganti い terakhir pada 買[か]わない dengan ければ. Setelah なりません ditambahkan, kalimat menyatakan bahwa tiket harus dibeli.",
-        "買[か]わなければ sudah tepat. Untuk menyatakan kewajiban dalam pola ini, akhiri dengan なりません. なります di sini keliru untuk maksud tersebut.",
-        "買[か]う masih berbentuk kamus, sehingga sambungannya keliru. Mulailah dari 買[か]わない agar わ masuk ke bentuk 買[か]わなければ.",
-        "Kalimat ini gramatikal, tetapi artinya tiket tidak perlu dibeli. Pada situasi ini, peserta wajib membeli tiket sendiri."
+        "Tepat. Urutannya 金曜日[きんようび]までに、この本[ほん]を返[かえ]さなければなりません。",
+        "返[かえ]さ adalah pangkal ない dari 返[かえ]す di slot kedua sebelum なければ.",
+        "なりません menutup pola kewajiban di slot terakhir.",
+        "この本[ほん]を menjadi objek di slot pertama."
       ]
     },
     {
-      "prompt": "Setelah mengisi lembar pilihan kegiatan, peserta harus menyerahkannya kepada petugas. Formulir yang belum diserahkan belum diproses. Pilih pelengkap kalimatnya. 受付[うけつけ] berarti “meja penerimaan”.",
-      "stem": "受付[うけつけ]に紙[かみ]を＿＿＿。",
-      "options": [
-        "出[だ]さなくてもいいです",
-        "出[だ]すなければなりません",
-        "出[だ]さなければなりません",
-        "出[だ]さないなければなりません"
-      ],
-      "answer": 2,
-      "feedback": [
-        "Ungkapan ini gramatikal dan membolehkan peserta melewati penyerahan kertas. Di meja petugas, penyerahan adalah syarat agar formulir diproses.",
-        "Bentuk ini keliru karena 出[だ]す masih berbentuk kamus. Dasar pembentukannya adalah 出[だ]さない.",
-        "出[だ]さない menjadi 出[だ]さなければ, lalu diikuti なりません. Peserta harus menyerahkan kertasnya kepada petugas.",
-        "Bentuk ini menumpuk なければ di belakang 出[だ]さない. Ganti い terakhir dengan ければ agar bentuknya menjadi 出[だ]さなければ."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Sampaikan bahwa kamu harus menyerahkan PR paling lambat besok.",
+      "stem": "",
+      "explanation": "Ubah 出[だ]す ke pangkal ない menjadi 出[だ]さ lalu tambahkan なければなりません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]までに宿題[しゅくだい]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "harus menyerahkan (出[だ]す)"
+        ],
+        "accepted": [
+          [
+            "出[だ]さなければなりません"
+          ],
+          [
+            "ださなければなりません"
+          ]
+        ],
+        "sample": "明日[あした]までに宿題[しゅくだい]を出[だ]さなければなりません。",
+        "traps": [
+          {
+            "patterns": [
+              "出[だ]しなければなりません",
+              "だしなければなりません"
+            ],
+            "feedback": "出[だ]す memakai pangkal ない yaitu 出[だ]さ, bukan pangkal ます 出[だ]し: 出[だ]さなければなりません."
+          },
+          {
+            "patterns": [
+              "出[だ]さなくてなりません",
+              "ださなくてなりません"
+            ],
+            "feedback": "Untuk kewajiban gunakan なければなりません, bukan なくてなりません: 出[だ]さなければなりません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu mengajak menonton film malam ini, tetapi kamu harus belajar di rumah. Tolak ajakan itu dengan sopan.",
+      "stem": "",
+      "explanation": "Kata kerja する berubah menjadi し + なければなりません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今[いま]から映画[えいが]を見[み]に行[い]きませんか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、今晩[こんばん]は家[いえ]で勉強[べんきょう]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "harus melakukan (する)"
+        ],
+        "accepted": [
+          [
+            "しなければなりません"
+          ],
+          [
+            "をしなければなりません"
+          ]
+        ],
+        "sample": "すみません、今晩[こんばん]は家[いえ]で勉強[べんきょう]しなければなりません。",
+        "traps": [
+          {
+            "patterns": [
+              "すなければなりません"
+            ],
+            "feedback": "Bentuk ない dari する adalah しない sehingga menjadi しなければなりません."
+          },
+          {
+            "patterns": [
+              "しなくてもいいです"
+            ],
+            "feedback": "しなくてもいいです berarti “tidak perlu”, sedangkan di sini kamu “harus” belajar: しなければなりません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

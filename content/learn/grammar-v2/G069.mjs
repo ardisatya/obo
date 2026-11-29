@@ -355,11 +355,15 @@ export default {
           },
           {
             "questionId": "G069-Q6",
-            "heading": "Memeriksa kalimat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G069-Q7",
-            "heading": "Kabar dari Mika"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G069-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -540,38 +544,142 @@ export default {
       ]
     },
     {
-      "prompt": "Kalimat catatan ini dimaksudkan untuk menyatakan bahwa besok kamu tidak akan pulang, dalam ragam biasa. Bentuk kamusnya adalah 帰[かえ]る (Grup 1). Pilih perbaikannya.",
-      "stem": "明日[あした]は帰[かえ]ない。",
-      "options": [
-        "明日[あした]は帰[かえ]らない。",
-        "明日[あした]は帰[かえ]りない。",
-        "明日[あした]は帰[かえ]るない。",
-        "明日[あした]は帰[かえ]りません。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat penyangkalan ragam biasa.",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]は、",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 0,
+      "options": [
+        "を",
+        "大[おお]きい",
+        "使[つか]わない",
+        "かばん"
+      ],
+      "answer": 2,
       "feedback": [
-        "Pada 帰[かえ]る, ubah る menjadi ら sebelum menambahkan ない. Hasilnya sesuai dengan rencana negatif dalam ragam biasa.",
-        "帰[かえ]り dipakai pada 帰[かえ]ります. Untuk bentuk ない dari kata kerja ini, bagian yang diperlukan adalah 帰[かえ]ら.",
-        "Menempelkan ない langsung pada 帰[かえ]る menghasilkan bentuk yang tidak gramatikal. Akhiran る perlu berubah menjadi ら.",
-        "帰[かえ]りません menyatakan rencana negatif yang tepat dalam ragam sopan. Catatan yang diminta memakai ragam biasa."
+        "を menandai objek langsung di slot ketiga tepat sebelum kata kerja.",
+        "大[おお]きい menerangkan かばん di slot pertama.",
+        "Tepat. Urutannya 明日[あした]は、大[おお]きいかばんを使[つか]わない。",
+        "かばん berada di slot kedua setelah kata sifat 大[おお]きい."
       ]
     },
     {
-      "prompt": "Mika akan absen besok. Kamu ingin memberi tahu teman dekat bahwa Mika tidak akan datang. Bentuk kamus untuk “datang” adalah 来[く]る. Lengkapi pesan dalam ragam biasa.",
-      "stem": "明日[あした]、ミカさんは＿＿。",
-      "options": [
-        "来[く]る",
-        "来[き]ます",
-        "行[い]かない",
-        "来[こ]ない"
-      ],
-      "answer": 3,
-      "feedback": [
-        "来[く]る adalah bentuk kamus yang menyatakan kedatangan. Pesan ini menyatakan bahwa Mika tidak datang.",
-        "来[き]ます menyatakan kedatangan dalam ragam sopan. Soal meminta bentuk negatif dalam ragam biasa.",
-        "行[い]かない gramatikal dan berarti “tidak pergi”. Pesan ini menyatakan bahwa Mika tidak datang.",
-        "来[く]る termasuk Grup 3. Pasangannya adalah 来[こ]ない, bentuk biasa untuk menyatakan bahwa Mika tidak akan datang."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi catatan berikut dengan bentuk negatif biasa (Vない) yang tepat.",
+      "stem": "",
+      "explanation": "Kata kerja 乗[の]ります (kelompok 1) berubah menjadi 乗[の]らない pada bentuk ない.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今回[こんかい]は飛行機[ひこうき]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak naik (乗[の]ります) · bentuk ない"
+        ],
+        "accepted": [
+          [
+            "乗[の]らない"
+          ],
+          [
+            "のらない"
+          ]
+        ],
+        "sample": "今回[こんかい]は飛行機[ひこうき]に乗[の]らない。",
+        "traps": [
+          {
+            "patterns": [
+              "乗[の]りない",
+              "のりない"
+            ],
+            "feedback": "乗[の]る adalah kata kerja kelompok 1, jadi bunyi り berubah menjadi ら: 乗[の]らない."
+          },
+          {
+            "patterns": [
+              "乗[の]りません",
+              "のりません"
+            ],
+            "feedback": "乗[の]りません adalah ragam sopan; untuk ragam biasa gunakan 乗[の]らない."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab teman dekatmu dalam ragam biasa bahwa kamu tidak akan membeli payung.",
+      "stem": "",
+      "explanation": "Untuk kata kerja berakhiran う seperti 買[か]う, ubah う menjadi わ lalu tambah ない: 買[か]わない.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]、傘[かさ]を買[か]う？"
+          }
+        ],
+        "template": [
+          {
+            "before": "ううん、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak membeli (買[か]います) · ragam biasa"
+        ],
+        "accepted": [
+          [
+            "買[か]わない"
+          ],
+          [
+            "かわない"
+          ],
+          [
+            "傘[かさ]は買[か]わない"
+          ],
+          [
+            "かさはかわない"
+          ],
+          [
+            "傘[かさ]を買[か]わない"
+          ],
+          [
+            "かさをかわない"
+          ]
+        ],
+        "sample": "ううん、買[か]わない。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]あない",
+              "かあない",
+              "買[か]いない",
+              "かいない"
+            ],
+            "feedback": "Kata kerja berakhiran う berubah menjadi わ sebelum ない: 買[か]わない."
+          },
+          {
+            "patterns": [
+              "買[か]いません",
+              "かいません"
+            ],
+            "feedback": "ううん dipakai dalam obrolan santai; pasangkan dengan 買[か]わない."
+          }
+        ]
+      }
     }
   ],
   "formation": {

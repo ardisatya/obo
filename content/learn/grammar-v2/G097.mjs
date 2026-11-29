@@ -303,11 +303,15 @@ export default {
           },
           {
             "questionId": "G097-Q6",
-            "heading": "Catatan tentang bacaan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G097-Q7",
-            "heading": "Cerita tentang kegiatan pagi"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G097-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -493,38 +497,132 @@ export default {
       ]
     },
     {
-      "prompt": "Dalam catatan tentang kebiasaan membaca, perbaiki bagian kata kerja pada kalimat berikut.",
-      "stem": "毎週[まいしゅう]本[ほん]を読[よ]んています。",
-      "options": [
-        "読[よ]みています",
-        "読[よ]んでします",
-        "読[よ]んでますいます",
-        "読[よ]んでいます"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan kebiasaan berenang setiap minggu.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは毎週[まいしゅう]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "泳[およ]いで",
+        "プール",
+        "います",
+        "で"
+      ],
+      "answer": 0,
       "feedback": [
-        "読[よ]みて keliru sebagai bentuk て dari 読[よ]む. Gunakan 読[よ]んで sebelum menambahkan います.",
-        "読[よ]んで sudah benar. Sambungan dengan します keliru untuk pola ini. Gunakan います setelah 読[よ]んで.",
-        "Ada ます yang tersisip setelah 読[よ]んで. Untuk bentuk lengkap, sambungkan 読[よ]んで langsung dengan います.",
-        "Bentuk て dari 読[よ]む adalah 読[よ]んで. Pertahankan で, lalu tambahkan います."
+        "Tepat. Urutannya わたしは毎週[まいしゅう]、プールで泳[およ]いでいます。",
+        "プール menempati slot pertama sebagai tempat sebelum partikel で.",
+        "います menutup pola Vています pada slot terakhir.",
+        "で menandai lokasi kegiatan pada slot kedua setelah プール."
       ]
     },
     {
-      "prompt": "Sora punya kebiasaan berjalan kaki di taman setiap pagi. Lengkapi kalimat yang melaporkan kebiasaannya. 公園[こうえん] berarti “taman umum”. Kata kerja 歩[ある]く berarti “berjalan kaki” dan termasuk Grup 1.",
-      "stem": "ソラさんは毎朝[まいあさ]公園[こうえん]で＿＿＿。",
-      "options": [
-        "歩[ある]いていますか",
-        "歩[ある]いています",
-        "歩[ある]いてします",
-        "歩[ある]きています"
-      ],
-      "answer": 1,
-      "feedback": [
-        "Bentuk ini gramatikal sebagai pertanyaan karena ada か di akhir. Situasinya meminta laporan tentang kebiasaan Sora.",
-        "歩[ある]いて diikuti langsung oleh います. Bersama 毎朝[まいあさ], bentuk ini menyatakan kebiasaan Sora berjalan kaki setiap pagi.",
-        "歩[ある]いて sudah benar sebagai bentuk て. Untuk menyatakan rutinitas dengan pola ini, sambungkan dengan います.",
-        "歩[ある]きて keliru sebagai bentuk て dari 歩[ある]く. Bentuk yang tepat adalah 歩[ある]いて."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu rutin belajar bahasa Jepang setiap hari.",
+      "stem": "",
+      "explanation": "Gunakan bentuk て dari 勉強[べんきょう]する (勉強[べんきょう]して) + います untuk kebiasaan berulang: 勉強[べんきょう]しています.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは毎日[まいにち]、日本語[にほんご]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "rutin belajar (勉強[べんきょう]する) setiap hari · sopan"
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]しています"
+          ],
+          [
+            "べんきょうしています"
+          ]
+        ],
+        "sample": "わたしは毎日[まいにち]、日本語[にほんご]を勉強[べんきょう]しています。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]しました",
+              "べんきょうしました"
+            ],
+            "feedback": "勉強[べんきょう]しました hanya menyatakan kejadian lampau. Untuk kebiasaan yang terus dilakukan setiap hari, gunakan 勉強[べんきょう]しています."
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]すています",
+              "べんきょうすています",
+              "勉強[べんきょう]しますています",
+              "べんきょうしますています"
+            ],
+            "feedback": "Bentuk て dari する adalah して, sehingga menjadi 勉強[べんきょう]しています."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan kegiatan rutinmu setiap akhir pekan. Jawab bahwa kamu rutin bekerja di supermarket.",
+      "stem": "",
+      "explanation": "Gunakan bentuk て dari 働[はたら]く (働[はたら]いて) diikuti います untuk kebiasaan rutin: 働[はたら]いています.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "週末[しゅうまつ]はいつも何[なに]をしていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "スーパーで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "rutin bekerja (働[はたら]く) setiap akhir pekan · sopan"
+        ],
+        "accepted": [
+          [
+            "働[はたら]いています"
+          ],
+          [
+            "はたらいています"
+          ]
+        ],
+        "sample": "スーパーで働[はたら]いています。",
+        "traps": [
+          {
+            "patterns": [
+              "働[はたら]きました",
+              "はたらきました"
+            ],
+            "feedback": "働[はたら]きました menyatakan masa lalu. Untuk kegiatan rutin setiap akhir pekan, gunakan 働[はたら]いています."
+          },
+          {
+            "patterns": [
+              "働[はたら]っています",
+              "はたらっています",
+              "働[はたら]きています",
+              "はたらきています"
+            ],
+            "feedback": "Bentuk て dari 働[はたら]く adalah 働[はたら]いて, sehingga menjadi 働[はたら]いています."
+          }
+        ]
+      }
     }
   ],
   "formation": {

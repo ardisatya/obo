@@ -134,38 +134,130 @@ export default {
       ]
     },
     {
-      "prompt": "Ken dan Mei sedang bercakap santai. Ken ingin mengatakan bahwa Nao seorang pelajar. Perbaiki kalimatnya menjadi pernyataan lengkap dengan satu penutup ragam biasa. Pertahankan tokoh dan statusnya.",
-      "stem": "ナオさんは学生[がくせい]だです。",
-      "options": [
-        "ナオさんは学生[がくせい]です。",
-        "ナオさんは先生[せんせい]だ。",
-        "ナオさんは学生[がくせい]だです。",
-        "ナオさんは学生[がくせい]だ。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat ragam biasa dengan N + だ.",
+      "stem": "",
+      "starOrder": {
+        "before": "次[つぎ]の",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        3,
+        0,
+        2,
+        1
       ],
-      "answer": 3,
+      "options": [
+        "の",
+        "京都[きょうと]だ",
+        "場所[ばしょ]は",
+        "旅行[りょこう]"
+      ],
+      "answer": 1,
       "feedback": [
-        "Kalimatnya gramatikal dan Nao tetap berstatus pelajar. Dengan です, penutupnya masih dalam ragam sopan.",
-        "Penutup だ sudah sesuai dengan ragam biasa. 先生[せんせい] menyatakan bahwa Nao seorang guru, sementara status yang diminta adalah pelajar.",
-        "Bentuk ini masih menumpuk だ dan です. Pilih satu penutup sesuai ragam yang diminta.",
-        "Tepat. 学生[がくせい] tetap menyebut status Nao dan langsung diikuti だ."
+        "の menghubungkan 旅行[りょこう] dengan 場所[ばしょ] di slot kedua.",
+        "Tepat. Urutannya 次[つぎ]の旅行[りょこう]の場所[ばしょ]は京都[きょうと]だ。",
+        "場所[ばしょ]は menandai topik di slot ketiga sebelum predikat.",
+        "旅行[りょこう] mengikuti 次[つぎ]の di slot pertama."
       ]
     },
     {
-      "prompt": "Mio (A) dan Yui (B), dua teman dekat, sedang memeriksa dokumen perjalanan. Mio menunjuk berkas reservasi. Yui membaca informasi dari tiket. Informasi apa yang disampaikan Yui?",
-      "stem": "A: これはホテルの予約[よやく]だ。\nB: うん。出発[しゅっぱつ]は明後日[あさって]だ。",
-      "options": [
-        "Mereka berangkat lusa.",
-        "Mereka berangkat besok.",
-        "Mereka sampai di tujuan lusa.",
-        "Mereka harus memesan hotel lusa."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 出発[しゅっぱつ] menyebut keberangkatan dan 明後日[あさって] berarti lusa.",
-        "Ucapan Yui memakai 明後日[あさって], yang berarti lusa. Besok disebut 明日[あした].",
-        "Lusa sudah tepat. Namun 出発[しゅっぱつ] merujuk pada keberangkatan, sedangkan waktu tiba tidak disebut.",
-        "Mio menyebut berkas reservasi. Yui memberi tanggal keberangkatan, tanpa menyebut jadwal untuk memesan hotel."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi catatan cuaca berikut menggunakan ragam biasa N + だ.",
+      "stem": "",
+      "explanation": "Tempelkan だ langsung di belakang nomina 晴[は]れ untuk pernyataan ragam biasa.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]の天気[てんき]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "cerah (晴[は]れ) · ragam biasa"
+        ],
+        "accepted": [
+          [
+            "晴[は]れだ"
+          ],
+          [
+            "はれだ"
+          ]
+        ],
+        "sample": "明日[あした]の天気[てんき]は晴[は]れだ。",
+        "traps": [
+          {
+            "patterns": [
+              "晴[は]れです",
+              "はれです"
+            ],
+            "feedback": "晴[は]れです adalah ragam sopan; untuk ragam biasa gunakan 晴[は]れだ."
+          },
+          {
+            "patterns": [
+              "晴[は]れの",
+              "はれの",
+              "晴[は]れな",
+              "はれな"
+            ],
+            "feedback": "Untuk menutup kalimat pernyataan nomina ragam biasa, gunakan だ: 晴[は]れだ."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan teman dekatmu secara santai bahwa besok adalah hari Jumat.",
+      "stem": "",
+      "explanation": "Gunakan nomina hari 金曜日[きんようび] diikuti だ: 金曜日[きんようび]だ.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]は何曜日[なんようび]？"
+          }
+        ],
+        "template": [
+          {
+            "before": "明日[あした]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "hari Jumat (金曜日[きんようび]) · ragam biasa"
+        ],
+        "accepted": [
+          [
+            "金曜日[きんようび]だ"
+          ],
+          [
+            "きんようびだ"
+          ]
+        ],
+        "sample": "明日[あした]は金曜日[きんようび]だ。",
+        "traps": [
+          {
+            "patterns": [
+              "金曜日[きんようび]です",
+              "きんようびです"
+            ],
+            "feedback": "Dalam obrolan santai dengan teman dekat, ubah です menjadi だ: 金曜日[きんようび]だ."
+          },
+          {
+            "patterns": [
+              "金曜日[きんようび]な",
+              "きんようびな"
+            ],
+            "feedback": "な tidak dipakai untuk menutup kalimat pernyataan biasa; gunakan 金曜日[きんようび]だ."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan informasi lewat predikat nomina afirmatif nonlampau dalam ragam biasa.",
@@ -443,11 +535,15 @@ export default {
           },
           {
             "questionId": "G074-Q6",
-            "heading": "Perbaiki penutup predikat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G074-Q7",
-            "heading": "Baca informasi pada tiket"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G074-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

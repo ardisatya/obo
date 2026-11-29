@@ -251,11 +251,15 @@ export default {
           },
           {
             "questionId": "G094-Q6",
-            "heading": "Letak tas"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G094-Q7",
-            "heading": "Menata peralatan dapur"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G094-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -436,38 +440,134 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin mengatakan bahwa tasnya ada di dekat tempat tidur. Ganti partikel で pada kalimat berikut agar sesuai.",
-      "stem": "かばんはベッドの近[ちか]くであります。",
-      "options": [
-        "の",
-        "が",
-        "を",
-        "に"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa koran ada di atas meja.",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "上[うえ]に",
+        "新聞[しんぶん]は",
+        "あります",
+        "テーブルの"
+      ],
+      "answer": 0,
       "feedback": [
-        "の pada ベッドの近[ちか]く sudah menghubungkan patokan dengan posisinya. Setelah frasa itu lengkap, gunakan partikel penanda lokasi keberadaan.",
-        "が bisa menandai benda yang ada dalam kalimat keberadaan. Di sini, ベッドの近[ちか]く adalah tempat tas itu berada.",
-        "を lazim menandai objek dalam kalimat tentang tindakan. Setelah ベッドの近[ちか]く, kamu perlu partikel yang menandai tempat keberadaan tas.",
-        "に diletakkan setelah frasa tempat utuh, yaitu ベッドの近[ちか]く. Kalimatnya menjadi かばんはベッドの近[ちか]くにあります。"
+        "Tepat. Urutannya 新聞[しんぶん]はテーブルの上[うえ]にあります。",
+        "新聞[しんぶん]は menandai benda yang dibahas sebagai topik di slot pertama.",
+        "あります menyatakan keberadaan benda mati di slot terakhir.",
+        "テーブルの menjadi benda acuan di slot kedua sebelum 上[うえ]に."
       ]
     },
     {
-      "prompt": "Temanmu sedang mencari pemanggang roti. Letaknya di dekat kulkas. Lengkapi kalimat berikut untuk memberi tahu letaknya. トースター berarti “pemanggang roti”.",
-      "stem": "トースターは＿＿＿。",
-      "options": [
-        "冷蔵庫[れいぞうこ]の近[ちか]くあります",
-        "冷蔵庫[れいぞうこ]の近[ちか]くにあります",
-        "冷蔵庫[れいぞうこ]の近[ちか]くであります",
-        "冷蔵庫[れいぞうこ]の上[うえ]にあります"
-      ],
-      "answer": 1,
-      "feedback": [
-        "Frasa 冷蔵庫[れいぞうこ]の近[ちか]く sudah menyebut tempat yang tepat. Bentuk ini masih kurang に sebelum あります.",
-        "冷蔵庫[れいぞうこ]の近[ちか]く membentuk frasa “dekat kulkas”. に menandai seluruh frasa sebagai tempat pemanggang roti berada.",
-        "Frasa tempatnya sudah tepat. Pada kalimat letak benda ini, ganti で dengan に untuk menandai lokasi keberadaan.",
-        "Susunan kalimatnya gramatikal. 冷蔵庫[れいぞうこ]の上[うえ] akan mengarahkan temanmu ke atas kulkas."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Beri tahu temanmu bahwa kulkas berada di dapur.",
+      "stem": "",
+      "explanation": "Tandai lokasi 台所[だいどころ] dengan partikel に lalu tutup dengan あります.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "冷蔵庫[れいぞうこ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "berada di dapur (台所[だいどころ])"
+        ],
+        "accepted": [
+          [
+            "台所[だいどころ]にあります"
+          ],
+          [
+            "だいどころにあります"
+          ]
+        ],
+        "sample": "冷蔵庫[れいぞうこ]は台所[だいどころ]にあります。",
+        "traps": [
+          {
+            "patterns": [
+              "台所[だいどころ]にいます",
+              "だいどころにいます"
+            ],
+            "feedback": "冷蔵庫[れいぞうこ] adalah benda mati, jadi gunakan あります: 台所[だいどころ]にあります."
+          },
+          {
+            "patterns": [
+              "台所[だいどころ]であります",
+              "だいどころであります"
+            ],
+            "feedback": "Lokasi keberadaan benda memakai partikel に, bukan で: 台所[だいどころ]にあります."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Tamumu menanyakan letak payung. Jawab bahwa payung ada di area pintu masuk rumah.",
+      "stem": "",
+      "explanation": "Gunakan lokasi 玄関[げんかん] + にあります untuk menjawab letak benda.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、傘[かさ]はどこにありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "傘[かさ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "berada di pintu masuk rumah (玄関[げんかん])"
+        ],
+        "accepted": [
+          [
+            "玄関[げんかん]にあります"
+          ],
+          [
+            "げんかんにあります"
+          ],
+          [
+            "玄関[げんかん]にありますよ"
+          ],
+          [
+            "げんかんにありますよ"
+          ]
+        ],
+        "sample": "傘[かさ]は玄関[げんかん]にあります。",
+        "traps": [
+          {
+            "patterns": [
+              "玄関[げんかん]にいます",
+              "げんかんにいます"
+            ],
+            "feedback": "傘[かさ] adalah benda mati sehingga memakai あります: 玄関[げんかん]にあります."
+          },
+          {
+            "patterns": [
+              "玄関[げんかん]であります",
+              "げんかんであります"
+            ],
+            "feedback": "Gunakan partikel に bersama あります, bukan で: 玄関[げんかん]にあります."
+          }
+        ]
+      }
     }
   ],
   "formation": {

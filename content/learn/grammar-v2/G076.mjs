@@ -248,11 +248,15 @@ export default {
           },
           {
             "questionId": "G076-Q6",
-            "heading": "Memeriksa sebuah pesan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G076-Q7",
-            "heading": "Persiapan sebelum keluar rumah"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G076-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -443,38 +447,134 @@ export default {
       ]
     },
     {
-      "prompt": "Pesan berikut bermaksud mengatakan bahwa kamu akan pergi ke stasiun lalu menunggu di sana. Perbaiki sambungannya menjadi satu kalimat sopan.",
-      "stem": "駅[えき]へ行[い]きます、駅[えき]で待[ま]ちます。",
-      "options": [
-        "駅[えき]へ行[い]きます。それから、駅[えき]で待[ま]ちます。",
-        "駅[えき]で待[ま]って、駅[えき]へ行[い]きます。",
-        "駅[えき]へ行[い]きます、駅[えき]で待[ま]って。",
-        "駅[えき]へ行[い]って、駅[えき]で待[ま]ちます。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk merangkai dua kegiatan berurutan kemarin.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        1,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "本[ほん]を",
+        "行[い]って、",
+        "借[か]りました",
+        "図書館[としょかん]へ"
+      ],
+      "answer": 1,
       "feedback": [
-        "Versi dengan それから sah dan menyampaikan urutan yang tepat. Tugas ini meminta satu kalimat.",
-        "Penyambungannya gramatikal. Karena 待[ま]って ada di awal, penutur menunggu lebih dulu. Pesanmu perlu menyebut pergi ke stasiun lebih dulu.",
-        "Bagian pertama masih berakhir dengan 行[い]きます. Bentuk penghubung seharusnya dipakai pada kegiatan pertama, lalu kalimat ditutup dengan 待[ま]ちます.",
-        "行[い]って menyambungkan kegiatan pergi ke stasiun ke kegiatan menunggu. 待[ま]ちます menjadi kata kerja akhir dalam ragam sopan."
+        "本[ほん]を adalah objek langsung di slot ketiga sebelum 借[か]りました.",
+        "Tepat. Urutannya 昨日[きのう]、図書館[としょかん]へ行[い]って、本[ほん]を借[か]りました。",
+        "借[か]りました menutup kalimat lampau di slot keempat.",
+        "図書館[としょかん]へ mengawali kegiatan pertama di slot pertama."
       ]
     },
     {
-      "prompt": "Kamu berencana mengirim pesan sebelum berangkat. Isi kedua bagian agar rencana disampaikan dalam satu kalimat sopan. Kata kerja yang berarti “mengirim” adalah 送[おく]る.",
-      "stem": "メッセージを（　）、（　）。",
-      "options": [
-        "送[おく]って ／ 出[で]かけます",
-        "送[おく]ります ／ 出[で]かけます",
-        "送[おく]って ／ 出[で]かけました",
-        "送[おく]ります ／ 出[で]かけて"
-      ],
-      "answer": 0,
-      "feedback": [
-        "送[おく]って menyebut kegiatan mengirim pesan lebih dulu dan menyambungkannya ke 出[で]かけます, kegiatan kedua dalam rencana.",
-        "Kedua kata kerja memakai ます. Untuk menyambung kegiatan pertama ke kegiatan berikutnya dalam pola ini, gunakan 送[おく]って di bagian pertama.",
-        "Sambungannya sudah tepat. 出[で]かけました menjadikan kalimat sebuah laporan lampau, sedangkan situasinya meminta rencana.",
-        "Bentuk て ditempatkan pada kata kerja kedua. Untuk kalimat yang diminta, gunakan bentuk て pada kegiatan pertama dan tutup dengan ます."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat rangkaian kegiatan berikut menggunakan bentuk て dari 行[い]きます.",
+      "stem": "",
+      "explanation": "行[い]く adalah pengecualian kelompok 1: bentuk て-nya 行[い]って, bukan 行[い]いて.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]、レストランへ",
+            "after": "、パスタを食[た]べました。"
+          }
+        ],
+        "cues": [
+          "pergi (行[い]きます) lalu ..."
+        ],
+        "accepted": [
+          [
+            "行[い]って"
+          ],
+          [
+            "いって"
+          ]
+        ],
+        "sample": "昨日[きのう]、レストランへ行[い]って、パスタを食[た]べました。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]いて",
+              "いいて"
+            ],
+            "feedback": "行[い]く adalah pengecualian: bentuk て-nya 行[い]って, bukan 行[い]いて."
+          },
+          {
+            "patterns": [
+              "行[い]きました",
+              "いきました"
+            ],
+            "feedback": "Untuk menyambung dua kegiatan dalam satu kalimat, ubah kata kerja pertama ke bentuk て: 行[い]って."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu dengan merangkai dua kegiatan sopan dalam satu kalimat.",
+      "stem": "",
+      "explanation": "Gunakan pola Vて、Vます: 行[い]って、靴[くつ]を買[か]います.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日曜日[にちようび]、何[なに]をしますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "町[まち]へ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pergi (行[い]きます) lalu membeli sepatu (靴[くつ]を買[か]います) · sopan"
+        ],
+        "accepted": [
+          [
+            "行[い]って、靴[くつ]を買[か]います"
+          ],
+          [
+            "いって、くつをかいます"
+          ],
+          [
+            "行[い]って靴[くつ]を買[か]います"
+          ],
+          [
+            "いってくつをかいます"
+          ]
+        ],
+        "sample": "町[まち]へ行[い]って、靴[くつ]を買[か]います。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]いて、靴[くつ]を買[か]います",
+              "いいて、くつをかいます"
+            ],
+            "feedback": "Bentuk て dari 行[い]く adalah 行[い]って: 行[い]って、靴[くつ]を買[か]います."
+          },
+          {
+            "patterns": [
+              "行[い]きます、靴[くつ]を買[か]います",
+              "いきます、くつをかいます"
+            ],
+            "feedback": "Sambungkan kegiatan pertama dengan bentuk て: 行[い]って、靴[くつ]を買[か]います."
+          }
+        ]
+      }
     }
   ],
   "formation": {

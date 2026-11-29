@@ -297,11 +297,15 @@ export default {
           },
           {
             "questionId": "G078-Q6",
-            "heading": "Periksa satu bagian"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G078-Q7",
-            "heading": "Catatan di rumah"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G078-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -532,38 +536,130 @@ export default {
       ]
     },
     {
-      "prompt": "Kalimat berikut bermaksud menyebut menonton film dan mendengarkan musik sebagai dua contoh kegiatan. Pilih pengganti yang tepat untuk bagian 聞[き]くたり.",
-      "stem": "映画[えいが]を見[み]たり、音楽[おんがく]を聞[き]くたりします。",
-      "options": [
-        "聞[き]いたり",
-        "聞[き]きたり",
-        "聞[き]いて",
-        "聞[き]ったり"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut dua contoh kegiatan hari Minggu.",
+      "stem": "",
+      "starOrder": {
+        "before": "日曜日[にちようび]は、",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3
       ],
-      "answer": 0,
+      "options": [
+        "聞[き]いたり、",
+        "本[ほん]を",
+        "音楽[おんがく]を",
+        "読[よ]んだりします"
+      ],
+      "answer": 3,
       "feedback": [
-        "Bentuk た dari 聞[き]く adalah 聞[き]いた. Tambahkan り untuk mendapatkan 聞[き]いたり.",
-        "聞[き]き adalah bagian yang dipakai pada 聞[き]きます. Bentuk untuk daftar ini dibangun dari 聞[き]いた.",
-        "聞[き]いて adalah bentuk て yang gramatikal dalam susunan yang sesuai. Di sini, kegiatan mendengarkan perlu ditandai sebagai contoh kedua.",
-        "聞[き]く memakai akhiran いた pada bentuk た. Akhiran った muncul pada verba lain, misalnya 撮[と]った dari 撮[と]る."
+        "聞[き]いたり、 melengkapi contoh pertama 音楽[おんがく]を聞[き]いたり、 di slot kedua.",
+        "本[ほん]を mengawali contoh kedua di slot ketiga sebelum 読[よ]んだりします.",
+        "音楽[おんがく]を berada di slot pertama sebagai objek dari 聞[き]いたり、.",
+        "Tepat. Urutannya 日曜日[にちようび]は、音楽[おんがく]を聞[き]いたり、本[ほん]を読[よ]んだりします。"
       ]
     },
     {
-      "prompt": "Kemarin kamu sarapan dan minum kopi di rumah. Sajikan keduanya sebagai contoh dalam satu kalimat sopan lengkap. 朝[あさ]ご飯[はん] berarti “sarapan”. Pilih isian yang sesuai.",
-      "stem": "昨日[きのう]は家[いえ]で朝[あさ]ご飯[はん]を（　）。",
-      "options": [
-        "食[た]べたり、コーヒーを飲[の]んだりします",
-        "食[た]べたり、コーヒーを飲[の]んたりしました",
-        "食[た]べたり、コーヒーを飲[の]んだりしました",
-        "食[た]べて、コーヒーを飲[の]みました"
-      ],
-      "answer": 2,
-      "feedback": [
-        "Kedua kegiatan sudah berbentuk contoh. Untuk laporan yang waktunya 昨日[きのう], pakai penutup lampau しました.",
-        "Penutup しました sesuai. Bentuk た dari 飲[の]む adalah 飲[の]んだ, sehingga だ tetap muncul setelah り ditambahkan.",
-        "食[た]べたり dan 飲[の]んだり memberi dua contoh. しました menutup laporan kemarin dengan sopan.",
-        "食[た]べて dan 飲[の]みました bisa merangkai dua kegiatan lampau. Tugas ini meminta sarapan dan minum kopi disajikan sebagai dua contoh."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat contoh kegiatan akhir pekan berikut dengan pola VたりVたりします.",
+      "stem": "",
+      "explanation": "Bentuk たり dari 見[み]ます adalah 見[み]たり, lalu tutup pola dengan します: 見[み]たりします.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "週末[しゅうまつ]は友達[ともだち]と買[か]い物[もの]をしたり、映画[えいが]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menonton (見[み]ます) dan lain-lain · sopan"
+        ],
+        "accepted": [
+          [
+            "見[み]たりします"
+          ],
+          [
+            "みたりします"
+          ]
+        ],
+        "sample": "週末[しゅうまつ]は友達[ともだち]と買[か]い物[もの]をしたり、映画[えいが]を見[み]たりします。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]たりです",
+              "みたりです"
+            ],
+            "feedback": "Pola VたりVたり selalu ditutup dengan する/します, bukan です: 見[み]たりします."
+          },
+          {
+            "patterns": [
+              "見[み]てします",
+              "みてします",
+              "見[み]たり",
+              "みたり"
+            ],
+            "feedback": "Gunakan bentuk たり lalu tutup dengan します: 見[み]たりします."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Ceritakan dua contoh kegiatan di pesta kemarin secara sopan (lampau).",
+      "stem": "",
+      "explanation": "Ubah 歌[うた]います menjadi 歌[うた]ったり lalu tutup bentuk lampau dengan しました: 歌[うた]ったりしました.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昨日[きのう]のパーティーで何[なに]をしましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "料理[りょうり]を食[た]べたり、歌[うた]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "bernyanyi (歌[うた]います) dan lain-lain · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "歌[うた]ったりしました"
+          ],
+          [
+            "うたったりしました"
+          ]
+        ],
+        "sample": "料理[りょうり]を食[た]べたり、歌[うた]を歌[うた]ったりしました。",
+        "traps": [
+          {
+            "patterns": [
+              "歌[うた]ったりします",
+              "うたったりします"
+            ],
+            "feedback": "Karena acaranya kemarin (昨日[きのう]), tutup dengan bentuk lampau しました: 歌[うた]ったりしました."
+          },
+          {
+            "patterns": [
+              "歌[うた]いたりしました",
+              "うたいたりしました"
+            ],
+            "feedback": "歌[うた]う berakhiran う, jadi bentuk たり-nya 歌[うた]ったりしました."
+          }
+        ]
+      }
     }
   ],
   "formation": {
