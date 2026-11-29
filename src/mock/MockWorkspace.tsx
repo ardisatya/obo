@@ -498,6 +498,7 @@ export default function MockWorkspace({session,active,busy,onBack,onSaveDraft,on
        }
       };
 
+      const shortAfter=Boolean(star.after&&star.after.replace(/\[[^\]]+\]/gu,'').trim().length<=3);
       return <div className="mock-star-order">
        <div className="star-order-frame">
         {star.before&&<span className="star-order-context" lang="ja"><Japanese text={star.before}/></span>}
@@ -506,7 +507,7 @@ export default function MockWorkspace({session,active,busy,onBack,onSaveDraft,on
           const optId=slots[slotIndex];
           const opt=optId?byId.get(optId):undefined;
           const isStar=slotIndex===star.starSlot;
-          return <button
+          const slotBtn=<button
            key={slotIndex}
            type="button"
            className={`star-slot${isStar?' is-star':''}${opt?' is-filled':''}${targetSlot===slotIndex?' is-target':''}`}
@@ -516,9 +517,13 @@ export default function MockWorkspace({session,active,busy,onBack,onSaveDraft,on
            <span className="star-slot-badge" aria-hidden="true">{isStar?<Star size={13} fill="currentColor"/>:slotIndex+1}</span>
            <span className="star-slot-text" lang="ja">{opt?<Japanese text={opt.text}/>:'＿＿'}</span>
           </button>;
+          if(slotIndex===3&&shortAfter&&star.after){
+           return <span key={slotIndex} className="star-slot-tail">{slotBtn}<span className="star-order-context" lang="ja"><Japanese text={star.after}/></span></span>;
+          }
+          return slotBtn;
          })}
         </div>
-        {star.after&&<span className="star-order-context" lang="ja"><Japanese text={star.after}/></span>}
+        {star.after&&!shortAfter&&<span className="star-order-context" lang="ja"><Japanese text={star.after}/></span>}
        </div>
        <div className="star-order-tray">
         {question.options.map((opt,oi)=><button

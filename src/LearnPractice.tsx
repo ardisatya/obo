@@ -96,7 +96,7 @@ export default function Practice({practice,focusRequest,busy,onAnswer,onRestart,
    <button className={needsReview?'secondary-button':'text-button'} disabled={busy} onClick={()=>onOpenObjective!(item.objectiveId)}>{t('Tinjau materi','Review lesson')}<ArrowRight size={14}/></button>
   </li>;})}</ul>
  </section>;
- return <section ref={containerRef} className={`learn-practice ${stacked||lesson?'lesson-practice':''} ${spotlight?'question-spotlight-practice':''} ${tutor?'tutor-practice':''} ${active.kind==='cloze'?'has-cloze':''}`} aria-label={label}>
+ return <section ref={containerRef} className={`learn-practice ${stacked||lesson?'lesson-practice':''} ${recap?'is-review':''} ${spotlight?'question-spotlight-practice':''} ${tutor?'tutor-practice':''} ${active.kind==='cloze'?'has-cloze':''}`} aria-label={label}>
   {!tutor&&!strand&&<div className="learn-practice-header">{spotlight?<><button className="text-button" disabled={busy} onClick={spotlight.onExit}><ArrowLeft size={16}/>{t("Kembali ke unit","Back to unit")}</button><div><h1 ref={spotlight.headingRef} tabIndex={-1}>{label}</h1><p className="question-spotlight-context">{spotlight.context}</p></div></>:<h2>{label}</h2>}<span>{t(`${practice.answers.length} / ${practice.questions.length} dijawab`,`${practice.answers.length} / ${practice.questions.length} answered`)}</span></div>}
   {usesOriginalLanguage&&<p className="learn-muted">{hasTranslatedPrompts?t('Pilihan jawaban dan pembahasan memakai bahasa aslinya.','Answer choices and feedback use their original language.'):t('Latihan ini memakai bahasa aslinya.','This attempt uses its original language.')}</p>}
   {!lesson&&(recap?<div className="learn-progress-track">

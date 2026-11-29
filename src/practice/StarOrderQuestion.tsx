@@ -64,6 +64,8 @@ export default function StarOrderQuestion({ question, objectiveId, submitted, bu
     onSubmit(slots as string[]);
   }
 
+  const shortAfter = Boolean(star.after && star.after.replace(/\[[^\]]+\]/gu, '').trim().length <= 3);
+
   return (
     <div className="star-order">
       <div className="star-order-frame" role="group" aria-label={t('Susunan kalimat empat bagian', 'Four-slot sentence order')}>
@@ -79,7 +81,7 @@ export default function StarOrderQuestion({ question, objectiveId, submitted, bu
             const isStar = slotIndex === star.starSlot;
             const isTarget = !submitted && targetSlot === slotIndex;
             const slotCorrect = submitted?.correctOrder ? submitted.correctOrder[slotIndex] === optionId : undefined;
-            return (
+            const slotButton = (
               <button
                 key={slotIndex}
                 type="button"
@@ -100,9 +102,20 @@ export default function StarOrderQuestion({ question, objectiveId, submitted, bu
                 </span>
               </button>
             );
+            if (slotIndex === 3 && shortAfter && star.after) {
+              return (
+                <span key={slotIndex} className="star-slot-tail">
+                  {slotButton}
+                  <span className="star-order-context">
+                    <Japanese text={star.after} objectiveId={objectiveId} />
+                  </span>
+                </span>
+              );
+            }
+            return slotButton;
           })}
         </div>
-        {star.after && (
+        {star.after && !shortAfter && (
           <span className="star-order-context">
             <Japanese text={star.after} objectiveId={objectiveId} />
           </span>

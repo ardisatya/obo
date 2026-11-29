@@ -1,9 +1,10 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Check, Keyboard } from 'lucide-react';
+import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Check, Keyboard, Lightbulb } from 'lucide-react';
 import type { LearnFeedback, LearnQuestion } from '../learn-shared';
 import { Japanese, LessonText } from '../LearnJapanese';
 import { convertRomajiAtCursor, flushRomajiToHiragana } from '../romaji-kana';
 import { useLanguage } from '../language';
+import { splitDialogueSituation } from './dialogue-situation';
 
 const ROMAJI_PREF_KEY = 'obo.learn.romajiKana';
 
@@ -37,8 +38,11 @@ export default function ProductionQuestion({ question, objectiveId, submitted, b
   const prod = question.production!;
   const [values, setValues] = useState<string[]>(() => prod.template.map(() => ''));
   const [romajiMode, setRomajiMode] = useState<boolean>(readRomajiPref);
+  const [showHint, setShowHint] = useState<boolean>(false);
   const composingRef = useRef<boolean[]>(prod.template.map(() => false));
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const isDialogue = prod.mode === 'dialogue-response';
+  const parsedCue = useMemo(() => splitDialogueSituation(prod.cues), [prod.cues]);
 
   const displayedValues = submitted?.submittedInputs ?? values;
   const canSubmit = !submitted && !busy && values.every(value => value.trim().length > 0);
@@ -144,16 +148,37 @@ export default function ProductionQuestion({ question, objectiveId, submitted, b
         </div>
 
         <div className="production-cue-strip" aria-label={t('Petunjuk situasi', 'Situation cues')}>
-          <span className="production-cues-label">
-            {prod.mode === 'dialogue-response' ? t('Situasi', 'Situation') : t('Bahan', 'Cue')}
-          </span>
-          <div className="production-cue-list">
-            {prod.cues.map((cue, index) => (
-              <span key={index} className="production-cue-item">
-                <LessonText text={cue} objectiveId={objectiveId} />
-              </span>
-            ))}
+          <div className="production-cue-row">
+            <span className="production-cues-label">
+              {isDialogue ? t('Situasi', 'Situation') : t('Bahan', 'Cue')}
+            </span>
+            <div className="production-cue-list">
+              <span className="production-cue-item">{parsedCue.situation}</span>
+            </div>
+            {parsedCue.hints.length > 0 && (
+              <button
+                type="button"
+                className={`production-hint-toggle${showHint ? ' is-open' : ''}`}
+                aria-expanded={showHint}
+                onClick={() => setShowHint(prev => !prev)}
+              >
+                <Lightbulb size={14} aria-hidden="true" />
+                <span>{showHint ? t('Sembunyikan petunjuk', 'Hide hint') : t('Petunjuk kata', 'Word hint')}</span>
+              </button>
+            )}
           </div>
+          {showHint && parsedCue.hints.length > 0 && (
+            <div className="production-hint-reveal" role="note" aria-label={t('Petunjuk kata bahasa Jepang', 'Japanese word hint')}>
+              <span className="production-hint-reveal-label">{t('Kata Jepang', 'Japanese')}</span>
+              <div className="production-hint-chips">
+                {parsedCue.hints.map((word, idx) => (
+                  <span key={idx} className="production-hint-chip">
+                    <Japanese text={word} objectiveId={objectiveId} />
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
           {prod.hint && (
             <p className="production-hint">
               <LessonText text={prod.hint} objectiveId={objectiveId} />

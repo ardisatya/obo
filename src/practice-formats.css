@@ -77,39 +77,49 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px 8px;
-  padding: 20px 22px;
+  padding: 18px 20px;
   background: var(--surface-subtle);
   border-radius: var(--radius-popover);
   font-family: var(--font-japanese);
-  font-size: 21px;
-  line-height: 2;
+  font-size: 19px;
+  line-height: 1.85;
 }
 
 .star-order-context {
   color: var(--ink);
+  line-height: 1.85;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .star-order-slots {
+  display: contents;
+}
+
+.star-slot-tail {
   display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  max-width: 100%;
 }
 
 .star-slot {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  min-width: 88px;
-  padding: 8px 14px;
+  min-height: 50px;
+  min-width: 78px;
+  max-width: 100%;
+  padding: 6px 12px;
+  box-sizing: border-box;
   border: 1.5px dashed var(--border);
   border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-japanese);
-  font-size: 19px;
-  line-height: 1.6;
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: left;
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
@@ -168,6 +178,9 @@
 
 .star-slot-text {
   color: inherit;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
 }
 
 .star-order-hint {
@@ -187,15 +200,17 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 58px;
-  padding: 12px 16px;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 14px;
   text-align: left;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--ink);
-  font-size: 20px;
-  line-height: 1.7;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
 }
@@ -271,6 +286,7 @@
 .star-solution-piece {
   display: inline-flex;
   align-items: center;
+  vertical-align: baseline;
   gap: 3px;
   margin: 0 2px;
 }
@@ -509,12 +525,18 @@
 
 .production-cue-strip {
   display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px 14px;
+  flex-direction: column;
+  gap: 10px;
   padding: 12px 24px 14px;
   border-top: 1px solid var(--border);
   background: color-mix(in srgb, var(--surface) 45%, transparent);
+}
+
+.production-cue-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
 }
 
 .production-cues-label {
@@ -531,6 +553,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
+  flex: 1;
+  min-width: 0;
 }
 
 .production-cue-item {
@@ -546,8 +570,74 @@
   font-weight: 700;
 }
 
+.production-hint-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 var(--text-xs) var(--font-ui);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.production-hint-toggle:hover {
+  background: var(--sand);
+  border-color: var(--focus);
+}
+
+.production-hint-toggle.is-open {
+  background: var(--sand);
+  border-color: var(--focus);
+  color: var(--ink);
+}
+
+.production-hint-reveal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: var(--sand);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.production-hint-reveal-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.production-hint-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.production-hint-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-japanese);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
 .production-hint {
-  flex-basis: 100%;
   margin: 0;
   font-size: var(--text-xs);
   color: var(--muted);
@@ -633,6 +723,71 @@
   color: var(--ink);
 }
 
+/* Compact feedback & solution boxes inside Mini-Reviews / Cumulative Reviews */
+.learn-practice.is-review .learn-question {
+  padding: 20px 0 16px;
+}
+
+.learn-practice.is-review .learn-feedback {
+  margin-top: 12px;
+  padding: 12px 16px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.learn-practice.is-review .learn-feedback > strong {
+  font-size: var(--text-sm);
+}
+
+.learn-practice.is-review .learn-feedback > p {
+  margin-top: 4px;
+}
+
+.learn-practice.is-review .learn-feedback-model {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 6px 0;
+  padding: 6px 0;
+}
+
+.learn-practice.is-review .learn-feedback-model-label {
+  margin-bottom: 0;
+  font-size: 11px;
+}
+
+.learn-practice.is-review .learn-feedback-model-ja {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.learn-practice.is-review .learn-feedback-source {
+  margin-top: 8px;
+  padding-top: 8px;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.learn-practice.is-review .learn-feedback-source .text-button {
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: var(--text-xs);
+}
+
+.learn-practice.is-review .star-order-solution {
+  padding: 10px 14px;
+}
+
+.learn-practice.is-review .star-order-solution-label {
+  margin-bottom: 2px;
+}
+
+.learn-practice.is-review .star-order-solution-sentence {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
 .lesson-writing-toolbar {
   display: flex;
   align-items: center;
@@ -667,6 +822,7 @@
   .star-slot,
   .star-chip,
   .production-input,
+  .production-hint-toggle,
   .romaji-toggle {
     transition: none;
   }
