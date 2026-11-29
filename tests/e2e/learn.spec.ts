@@ -17,7 +17,7 @@ test('offline catalog exposes20units and optional kana, unavailablelevels, sourc
  await expect(page.getByRole('button',{name:'N4 Belum tersedia',exact:true})).toBeDisabled();
  await page.screenshot({path:'.impeccable/review/learn-desktop-catalog.png',animations:'disabled'});
  await page.getByRole('button',{name:'Tema gelap',exact:true}).click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');await page.screenshot({path:'.impeccable/review/learn-desktop-dark-catalog.png',animations:'disabled'});await page.getByRole('button',{name:'Tema terang',exact:true}).click();
- await page.getByRole('button',{name:'Kenali kana',exact:true}).click();await expect(page.getByRole('heading',{name:'Kenali hiragana & katakana.'})).toBeVisible();await page.getByRole('button',{name:'Semua unit',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Kenali kana',exact:true})).toHaveCount(0);await expect(page.getByText('Semua 20 unit terbuka',{exact:true})).toHaveCount(0);await expect(page.locator('.offline-note')).toHaveCount(0);await expect(page).toHaveTitle('Obo — Japanese Learning');
  await page.locator('.curriculum-unit').first().click();await page.getByRole('button',{name:'Lihat 6 materi',exact:true}).click();await expect(page.locator('.unit-objective')).toHaveCount(course.units[0].grammarTarget);
  await page.getByRole('tab',{name:'Kosakata',exact:true}).click();await expect(page.locator('.vocabulary-session-row')).toHaveCount(8);await expect(page.getByRole('button',{name:'Lihat seluruh 40 kata',exact:true})).toHaveCount(0);
  await referenceUnits(app);

@@ -7,13 +7,13 @@ import {useLanguage} from './language';
 import {prefersReducedMotion,useDelayedFlag,type SlideDirection} from './motion';
 import './curriculum-index.css';
 
-type Props={catalog:Catalog;initialPreview?:LearnUnitPreview|null;onUnit:(id:string)=>void;onLesson:(id:string)=>void;onReview:(id:string)=>void;onKana:()=>void};
+type Props={catalog:Catalog;initialPreview?:LearnUnitPreview|null;onUnit:(id:string)=>void;onLesson:(id:string)=>void;onReview:(id:string)=>void};
 const message=(error:unknown)=>String(error instanceof Error?error.message:error).replace(/^Error invoking remote method '[^']+': Error: /,'');
 export function initialCatalogUnit(catalog:Catalog){
  const position=catalog.progress.position;
  return position?.unitId??catalog.reviews.find(r=>r.id===position?.reviewId)?.unitIds.at(-1)??catalog.units.find(u=>catalog.progress.units[u.id].completed<catalog.progress.units[u.id].total)?.id??catalog.units[0].id;
 }
-export default function LearnCatalog({catalog,initialPreview,onUnit,onLesson,onReview,onKana}:Props){
+export default function LearnCatalog({catalog,initialPreview,onUnit,onLesson,onReview}:Props){
  const {t,language}=useLanguage();
  const level=catalog.courseId==='jlpt-n4'?'N4':'N5';
  const availableLevels=catalog.levels.filter(item=>item.available);
@@ -77,7 +77,6 @@ export default function LearnCatalog({catalog,initialPreview,onUnit,onLesson,onR
       <span className="curriculum-unit-count">{t(`${done.total} materi`,`${done.total} ${enUnitLessons}`)}</span><span className="curriculum-unit-progress">{done.completed}/{done.total}<span className={`curriculum-completion ${complete?'complete':''}`}>{complete&&<Check size={16}/>}</span></span>
      </button></li>;})}</ol>
     </div>
-    {level==='N5'&&<footer className="curriculum-index-footer"><span><Check size={16}/><span>{t(`Semua ${catalog.units.length} unit terbuka`,`All ${catalog.units.length} units are open`)}</span></span><button className="text-button" onClick={onKana}>{t('Kenali kana','Learn kana')}<ArrowRight size={15}/></button></footer>}
    </section>
    <aside className="curriculum-inspector" id="curriculum-inspector" aria-label={t("Pratinjau unit","Unit preview")}>
     <header><h2>{unit.title}</h2><p>Unit {unit.id.slice(1)} · {counts.completed}/{counts.total} {t('materi',counts.total===1?'lesson':'lessons')}</p></header>

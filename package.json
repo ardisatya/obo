@@ -2,7 +2,7 @@
   "name": "obo-reader",
   "version": "1.7.1",
   "private": true,
-  "description": "Reading dan Learning Assistant Bahasa Jepang untuk Windows",
+  "description": "Aplikasi Belajar Bahasa Jepang untuk Windows",
   "author": "Obo",
   "main": "dist-electron/main.cjs",
   "scripts": {

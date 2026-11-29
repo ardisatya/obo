@@ -28,7 +28,7 @@ export async function generateExplanation(input: Input, signal: AbortSignal, fet
 export async function requestOpenRouter(input:Pick<Input,'key'|'model'|'language'> & {system:string;payload:object;maxTokens:number},signal:AbortSignal,fetcher:typeof fetch=fetch):Promise<string>{
   const english=input.language==='en';
   const response = await fetcher('https://openrouter.ai/api/v1/chat/completions', {
-    method:'POST', headers:{Authorization:`Bearer ${input.key}`,'Content-Type':'application/json','X-Title':'Obo Reading Assistant'},
+    method:'POST', headers:{Authorization:`Bearer ${input.key}`,'Content-Type':'application/json','X-Title':'Obo Japanese Learning'},
     signal, body:JSON.stringify({model:input.model,messages:[{role:'system',content:input.system},{role:'user',content:JSON.stringify(input.payload)}],max_tokens:input.maxTokens,stream:false}),
   });
   if(!response.ok) {

@@ -53,7 +53,7 @@ export function WorkspaceToolbar(props: ToolbarProps) {
       <button className={`study-nav ${props.studyActive ? 'active' : ''}`} aria-label={t('Hafalan', 'Study')} aria-current={props.studyActive?'page':undefined} onClick={props.onStudy}><Layers size={18}/><span>{t('Hafalan', 'Study')}</span></button>
     </nav>
     <div className="workspace-actions">
-      {props.book ? <>
+      {props.book && <>
         <button className={`learning-toggle ${props.learningOpen ? 'active' : ''}`} aria-label={props.learningOpen ? t('Tutup panel penjelasan AI', 'Close AI notes panel') : t('Buka panel penjelasan AI', 'Open AI notes panel')} aria-expanded={props.learningOpen} onClick={props.onLearningToggle}><Sparkles size={17} /><span>{t('Penjelasan AI', 'AI notes')}</span></button>
         <div className="toolbar-menu" ref={typography.container}>
           <button ref={typography.trigger} className={`icon-button ${props.typographyOpen ? 'active' : ''}`} aria-label={t('Atur tipografi', 'Reading typography')} title={t('Atur tipografi', 'Reading typography')} aria-expanded={props.typographyOpen} onClick={() => props.onTypographyToggle(!props.typographyOpen)}><Type size={21} /></button>
@@ -64,7 +64,7 @@ export function WorkspaceToolbar(props: ToolbarProps) {
             <label>{t('Lebar bacaan', 'Reading width')} <span>{props.settings.width}em</span><input aria-label={t('Lebar bacaan', 'Reading width')} type="range" min="24" max="44" value={props.settings.width} onChange={e => props.onSave({ width: +e.target.value })} /></label>
           </div>}
         </div>
-      </> : <span className="offline-note"><span className="status-dot" />{t('Buku & kamus lokal', 'Local books & dictionaries')}</span>}
+      </>}
       <IconButton label={props.settings?.theme === 'dark' ? t('Tema terang', 'Light theme') : t('Tema gelap', 'Dark theme')} onClick={() => props.onSave({ theme: props.settings?.theme === 'dark' ? 'light' : 'dark' })}>{props.settings?.theme === 'dark' ? <Sun size={21} /> : <Moon size={21} />}</IconButton>
       <IconButton label={t('Pengaturan', 'Settings')} active={props.settingsActive} onClick={props.onSettings}><SettingsIcon size={21} /></IconButton>
     </div>

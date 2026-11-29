@@ -21,7 +21,7 @@ test('all twenty authored units use the approved catalogs with actual full-cours
  await size(1536,1024);
  for(const [track,key,count]of [['Kosakata','vocabulary',800],['Kanji','kanji',100]]as const){
   await open(track);const catalog=await page.evaluate(key=>window.obo.lexicon.catalog(key),key);expect(catalog.availableTotal).toBe(count);expect(catalog.units.every(unit=>unit.available)).toBe(true);expect(catalog.completed).toBe(0);
-  const region=page.getByRole('region',{name:`Learn ${track}`,exact:true});await expect(region.getByText('Seluruh unit tersedia untuk dipelajari',{exact:true})).toBeVisible();await expect(region.getByRole('progressbar')).toHaveAttribute('max',String(count));
+  const region=page.getByRole('region',{name:`Learn ${track}`,exact:true});await expect(region.getByText('Seluruh unit tersedia untuk dipelajari',{exact:true})).toHaveCount(0);await expect(region.getByRole('progressbar')).toHaveAttribute('max',String(count));
   for(let n=1;n<=20;n++){await region.getByLabel(track==='Kosakata'?'Unit kosakata':'Unit kanji',{exact:true}).selectOption('U'+String(n).padStart(2,'0'));await expect(region.locator(key==='vocabulary'?'.vocabulary-session-row':'.kanji-catalog-row')).toHaveCount(key==='vocabulary'?8:5);await expect(region.getByRole('button',{name:'Mulai Sesi 1',exact:true})).toBeEnabled();await expect(region.getByText('Referensi sumber (Inggris)',{exact:true})).toHaveCount(0);}
   await region.getByLabel(track==='Kosakata'?'Unit kosakata':'Unit kanji',{exact:true}).selectOption('U02');await page.screenshot({path:`.impeccable/review/all-units-U02-${key}-1536.png`,animations:'disabled'});
  }
