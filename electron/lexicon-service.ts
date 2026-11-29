@@ -7,7 +7,7 @@ import {answerFields,courseIdSchema,createLearnResources,defaultCourseId,itemId,
 import type {Register} from './learn-service';
 
 const context=z.union([itemId,z.string().regex(/^U\d{2}-B\d{2}$/)]);
-const trackChoice=z.enum(['grammar','vocabulary','kanji','reading','listening']);
+const trackChoice=z.enum(['grammar','vocabulary','kanji','reading','listening','mock']);
 const position=z.object({view:z.enum(['unit','item','batch','practice']),unitId,itemId:itemId.optional(),contextId:context.optional()}).strict();
 const itemIds=z.array(itemId).min(1).max(40);
 const freshFlag=z.boolean().optional();

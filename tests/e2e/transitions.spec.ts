@@ -108,7 +108,7 @@ test('directional glides, sliding pills, ambient scenes, Settings, AI panel, Lea
     expect(barBox!.height).toBeCloseTo(7, 0);
     return { fontSize, subtitleFontSize };
   };
-  await expect(page.locator('.learn-track-stage > .learn-track-view')).toHaveCount(5);
+  await expect(page.locator('.learn-track-stage > .learn-track-view')).toHaveCount(6);
   const grammarMetrics = await measureProgress('#track-panel-grammar');
   await expect(page.locator('#track-panel-grammar .learn-course-progress p')).not.toContainText(/review/i);
   await page.getByRole('tab', { name: 'Kosakata', exact: true }).click();

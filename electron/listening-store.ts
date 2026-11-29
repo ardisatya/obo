@@ -94,6 +94,7 @@ function toPublicQuestion(
   id:o.id,
   ...(!question.audioOnlyOptions||opts.revealAudioOptionText?{text:o.text}:{}),
   ...(o.audioTurnId?{audioTurnId:o.audioTurnId}:{}),
+  ...(o.visualId?{visualId:o.visualId}:{}),
  }));
  return {
   id:question.id,

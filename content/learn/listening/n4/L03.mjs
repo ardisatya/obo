@@ -2,7 +2,7 @@ export default {
  id:'N4-L03',
  mondai:'utterance',
  unitRange:{from:'U01',to:'U15',label:{id:'Unit 01–15',en:'Units 01–15'}},
- title:{id:'Ekspresi Situasi: Kantor & Resepsionis Klinik',en:'Utterance Expressions: Office & Clinic Reception'},
+ title:{id:'Kantor & Resepsionis Klinik',en:'Office & Clinic Reception'},
  subtitle:{id:'Memilih tingkat kesopanan dan pola permintaan yang tepat kepada atasan atau staf (3 pilihan audio).',en:'Choose appropriate politeness and request forms for a boss or clinic staff (3 audio choices).'},
  estimatedMinutes:3,
  glossary:[
@@ -26,6 +26,7 @@ export default {
     speakerRole:'あなた（部下[ぶか]）',
     listenerRole:'上司[じょうし]（部長[ぶちょう]）',
     description:'午後[ごご]から熱[ねつ]が出[で]てつらいので、今日[きょう]は早[はや]く帰[かえ]りたいです。',
+    illustration:'office-fever',
    },
    turns:[
     {
@@ -90,6 +91,7 @@ export default {
     speakerRole:'あなた（患者[かんじゃ]）',
     listenerRole:'受付[うけつけ]の人[ひと]',
     description:'来週[らいしゅう]の火曜日[かようび]の予約[よやく]を、木曜日[もくようび]に変[か]えてほしいです。',
+    illustration:'clinic-reschedule',
    },
    turns:[
     {

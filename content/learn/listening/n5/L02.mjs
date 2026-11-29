@@ -2,7 +2,7 @@ export default {
  id:'N5-L02',
  mondai:'point',
  unitRange:{from:'U01',to:'U10',label:{id:'Unit 01–10',en:'Units 01–10'}},
- title:{id:'Poin Utama: Rencana Akhir Pekan & Hadiah',en:'Key Point: Weekend Plans & Birthday Gift'},
+ title:{id:'Rencana Akhir Pekan & Hadiah',en:'Weekend Plans & Birthday Gift'},
  subtitle:{id:'Menangkap alasan pembatalan dan pilihan akhir dari percakapan singkat.',en:'Identify cancellation reasons and final choices from short dialogues.'},
  estimatedMinutes:3,
  glossary:[

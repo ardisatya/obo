@@ -29,12 +29,14 @@ export type ListeningOptionPublic={
  id:string;
  text?:string;
  audioTurnId?:string;
+ visualId?:string;
 };
 
 export type ListeningOptionKey={
  id:string;
  text:string;
  audioTurnId?:string;
+ visualId?:string;
 };
 
 export type ListeningQuestionPublic={

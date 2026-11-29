@@ -2,7 +2,7 @@ export default {
  id:'N4-L02',
  mondai:'point',
  unitRange:{from:'U01',to:'U15',label:{id:'Unit 01–15',en:'Units 01–15'}},
- title:{id:'Poin Utama: Memilih Apartemen & Acara Perpisahan',en:'Key Point: Choosing an Apartment & Farewell Party'},
+ title:{id:'Memilih Apartemen & Acara Perpisahan',en:'Choosing an Apartment & Farewell Party'},
  subtitle:{id:'Menangkap alasan inti di balik keputusan dan kontras sebab-akibat N4.',en:'Identify core reasons behind decisions and N4 cause-contrast nuances.'},
  estimatedMinutes:4,
  glossary:[

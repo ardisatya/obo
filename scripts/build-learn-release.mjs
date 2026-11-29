@@ -7,6 +7,7 @@ import {buildN4} from './build-n4.mjs';
 import {buildEnglishN5} from './learn-english.mjs';
 import {buildReading} from './build-reading.mjs';
 import {buildListening} from './build-listening.mjs';
+import {buildMock} from './build-mock-exam.mjs';
 
 // Package only a fully reviewed set, staged outside the installed resource tree.
 const prefix=path.resolve(os.tmpdir(),'obo-learn-release-');
@@ -20,6 +21,7 @@ try{
  await buildEnglishN5(stage);
  await buildReading(stage);
  await buildListening(stage);
+ await buildMock(stage);
  if(process.argv.includes('--dist')){
   const npmCli=process.env.npm_execpath;
   if(!npmCli)throw Error('Run npm run dist to build the Windows release.');
@@ -44,6 +46,8 @@ try{
    extraResources:[
     {from:'resources',to:'resources',filter:['**/*','!syllabus/**','!content/**','!learn/**','!speaking/**','!**/.env*']},
     {from:path.join(stage,'learn'),to:'resources/learn'},
+    {from:'resources/learn/listening/audio',to:'resources/learn/listening/audio'},
+    {from:'resources/learn/mock/audio',to:'resources/learn/mock/audio'},
    ],
   }));
   const {build,Platform,Arch}=await import('electron-builder');

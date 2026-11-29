@@ -33,6 +33,16 @@ const api:OboApi={
     submitExam:input=>invoke('listening:submitExam',input),
     audio:input=>invoke('listening:audio',input),
   },
+  mock:{
+    catalog:course=>invoke('mock:catalog',course),
+    start:input=>invoke('mock:start',input),
+    session:(sessionId,course)=>invoke('mock:session',sessionId,course),
+    history:(examId,course)=>invoke('mock:history',examId,course),
+    saveDraft:input=>invoke('mock:saveDraft',input),
+    submitSection:input=>invoke('mock:submitSection',input),
+    advanceBreak:(sessionId,course)=>invoke('mock:advanceBreak',sessionId,course),
+    audio:input=>invoke('mock:audio',input),
+  },
   study: {
     defaults:()=>invoke('study:defaults'),decks:()=>invoke('study:decks'),createDeck:name=>invoke('study:createDeck',name),updateDeck:(id,input)=>invoke('study:updateDeck',id,input),deleteDeck:id=>invoke('study:deleteDeck',id),
     cards:id=>invoke('study:cards',id),saveVocabulary:input=>invoke('study:saveVocabulary',input),updateCard:input=>invoke('study:updateCard',input),deleteCard:id=>invoke('study:deleteCard',id),marks:(id,chapter)=>invoke('study:marks',id,chapter),

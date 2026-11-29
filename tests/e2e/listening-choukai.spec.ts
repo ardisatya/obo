@@ -42,12 +42,23 @@ test('Choukai (Mendengarkan): 5th Learn tab, all 4 Mondai sets, Clean Situation 
 
  if(artifactDir)await page.screenshot({path:path.join(artifactDir,'choukai-catalog.png'),animations:'disabled'});
 
+ // Open N5-L01 (課題理解 Task Comprehension) to verify 2x2 SVG picture options!
+ const taskCard=page.locator('.listening-card').filter({hasText:'Perpustakaan & Piknik'});
+ await taskCard.getByRole('button',{name:'Mode Latihan',exact:true}).click();
+ await expect(page.locator('.listening-options-visual .listening-visual-svg')).toHaveCount(4);
+ await page.getByRole('button',{name:'Soal berikutnya',exact:true}).click();
+ await expect(page.locator('.listening-options-visual .listening-visual-svg')).toHaveCount(4);
+ if(artifactDir)await page.screenshot({path:path.join(artifactDir,'choukai-visual-task.png'),animations:'disabled'});
+ await page.getByRole('button',{name:'Daftar paket',exact:true}).click();
+
  // Open N5-L03 (発話表現 Utterance Expressions) in Practice Mode.
- const utteranceCard=page.locator('.listening-card').filter({hasText:'Ekspresi Situasi: Di Kelas & Restoran'});
+ const utteranceCard=page.locator('.listening-card').filter({hasText:'Di Kelas & Restoran'});
  await utteranceCard.getByRole('button',{name:'Mode Latihan',exact:true}).click();
 
- // Clean Situation Card renders place, role flow, Japanese context, and N5-only translation toggles.
+ // Clean Situation Card renders JLPT line-art scene illustration, place, role flow, Japanese context, and N5-only translation toggles.
  await expect(page.locator('.listening-situation-card')).toBeVisible();
+ await expect(page.locator('.listening-situation-illustration img')).toBeVisible();
+ expect(await page.locator('.listening-situation-illustration img').evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
  await expect(page.getByRole('button',{name:'Terjemahkan situasi',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'Terjemahkan soal',exact:true})).toBeVisible();
  // Before answering, options are audio-only placeholders and transcript is locked.
@@ -85,7 +96,7 @@ test('Choukai (Mendengarkan): 5th Learn tab, all 4 Mondai sets, Clean Situation 
  await page.getByRole('tab',{name:'Mendengarkan',exact:true}).click();
  await expect(page.locator('.listening-card')).toHaveCount(4);
 
- const responseCard=page.locator('.listening-card').filter({hasText:'Respons Cepat: Percakapan Alami N4'});
+ const responseCard=page.locator('.listening-card').filter({hasText:'Percakapan Alami N4'});
  await responseCard.getByRole('button',{name:'Mode Ujian',exact:true}).click();
 
  // N4 Exam Mode: no translation buttons, global Furigana auto-disabled & OFF, transcript hidden, audio-only choices.

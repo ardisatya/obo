@@ -2,7 +2,7 @@ export default {
  id:'N5-L04',
  mondai:'response',
  unitRange:{from:'U01',to:'U10',label:{id:'Unit 01–10',en:'Units 01–10'}},
- title:{id:'Respons Cepat: Bantuan & Ajakan',en:'Quick Response: Offers & Invitations'},
+ title:{id:'Bantuan & Ajakan',en:'Offers & Invitations'},
  subtitle:{id:'Dengarkan satu ucapan singkat lalu pilih balasan paling alami (tanpa teks sebelum menjawab).',en:'Listen to a short utterance and choose the most natural reply (audio-only before submit).'},
  estimatedMinutes:2,
  glossary:[

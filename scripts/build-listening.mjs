@@ -136,6 +136,7 @@ function validateAndProjectSet(raw,courseId,maxObjective,lang){
     id:opt.id,
     text:opt.text,
     ...(opt.audioTurnId?{audioTurnId:opt.audioTurnId}:{}),
+    ...(opt.visualId?{visualId:opt.visualId}:{}),
    };
   });
   if(!optionIds.has(q.correctOptionId))throw Error(`${q.id} correctOptionId "${q.correctOptionId}" not in options`);

@@ -1,23 +1,24 @@
 /* Airy Focus Listening (Choukai) surfaces — reuses shared tokens from src/design-system.ts. */
-.listening-page{flex:1;min-width:0;min-height:0;overflow:auto;padding:var(--space-2) 0 var(--space-8);}
-.listening-shell{max-width:1180px;margin:0 auto;padding:0 var(--space-4);}
+.listening-page{flex:1;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 4px 16px;}
+.listening-shell{max-width:1320px;margin:0 auto;}
+.listening-catalog-shell{max-width:none;padding:var(--space-6) var(--space-10) var(--space-8);}
+.listening-catalog-shell progress{display:block;height:7px;border:0;border-radius:var(--radius-pill);overflow:hidden;background:var(--border);appearance:none;}
+.listening-catalog-shell progress::-webkit-progress-bar{background:var(--border);}
+.listening-catalog-shell progress::-webkit-progress-value{background:var(--focus);border-radius:var(--radius-pill);}
 
 /* Catalog */
-.listening-catalog{display:flex;flex-direction:column;gap:var(--space-5);}
-.listening-catalog-header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-6);padding:var(--space-5) var(--space-6);background:var(--surface);border-radius:var(--radius-panel);box-shadow:var(--shadow-surface);}
-.listening-catalog-header h1{margin:0;font-size:var(--text-heading);letter-spacing:-.025em;line-height:1.25;}
-.listening-progress-pill{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;padding:var(--space-3) var(--space-5);background:var(--mint);color:var(--mint-ink);border-radius:var(--radius-control);}
-.listening-progress-pill strong{font-size:var(--text-title);line-height:1.2;}
-.listening-progress-pill span{font-size:var(--text-xs);font-weight:600;}
+.listening-catalog{display:flex;flex-direction:column;}
+.listening-catalog .listening-heading{padding-bottom:0;}
+.listening-heading h1{margin-bottom:var(--space-2);}
 
-.listening-filter-row{display:flex;flex-wrap:wrap;gap:var(--space-2);}
+.listening-filter-row{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:var(--space-5) 0 var(--space-4);}
 .listening-filter-chip{min-height:40px;padding:var(--space-2) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);color:var(--muted);font:inherit;font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out);}
 .listening-filter-chip:hover:not([aria-pressed="true"]){background:var(--surface-subtle);color:var(--ink);}
 .listening-filter-chip[aria-pressed="true"]{background:var(--mint);border-color:var(--focus);color:var(--mint-ink);}
 
 .listening-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:var(--space-5);}
-.listening-card{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);background:var(--surface);border-radius:var(--radius-panel);box-shadow:var(--shadow-surface);border:1px solid transparent;}
-.listening-card.is-completed{border-color:var(--mint);}
+.listening-card{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-5) var(--space-6);background:var(--surface);border-radius:var(--radius-popover);border:1px solid var(--border);}
+.listening-card.is-completed{border-color:var(--focus);}
 .listening-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);}
 .listening-mondai-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:700;}
 .listening-mondai-badge.is-task{background:var(--mint);color:var(--mint-ink);}
@@ -71,6 +72,14 @@
 
 /* Clean Situation Card (発話表現) */
 .listening-situation-card{padding:var(--space-5) var(--space-6);background:var(--surface);border-radius:var(--radius-panel);box-shadow:var(--shadow-surface);border-top:4px solid var(--sand);display:flex;flex-direction:column;gap:var(--space-3);}
+.listening-situation-illustration{margin:0;border-radius:var(--radius-control);border:1px solid var(--border);background:#fff;overflow:hidden;display:grid;place-items:center;padding:var(--space-2);}
+.listening-situation-illustration img{display:block;width:100%;max-height:240px;object-fit:contain;}
+.listening-situation-illustration.is-mock{width:100%;max-width:460px;margin:0 auto;}
+.listening-situation-illustration.is-mock img{max-height:220px;}
+.listening-situation-illustration.is-review{max-width:380px;}
+.listening-situation-illustration.is-review img{max-height:190px;}
+[data-theme="dark"] .listening-situation-illustration{background:#151817;border-color:var(--border);}
+[data-theme="dark"] .listening-situation-illustration img{filter:invert(0.92) contrast(1.06);}
 .listening-situation-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-2);}
 .listening-place-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:var(--radius-pill);background:var(--surface-subtle);color:var(--ink);font-size:var(--text-xs);font-weight:600;}
 .listening-role-flow{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);color:var(--muted);}
@@ -99,11 +108,18 @@
 .listening-transcript-locked{padding:var(--space-6);background:var(--surface);border-radius:var(--radius-panel);box-shadow:var(--shadow-surface);display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-3);color:var(--muted);}
 .listening-transcript-locked p{margin:0;max-width:44ch;font-size:var(--text-sm);line-height:1.75;}
 
-/* Options row with per-choice replay button */
+/* Options row with per-choice replay button + 2x2 Visual Picture Grid (課題理解) */
 .listening-option-row{display:flex;align-items:stretch;gap:var(--space-2);}
 .listening-option-row .reading-option{flex:1;}
 .listening-choice-replay{flex-shrink:0;align-self:center;min-width:40px;min-height:40px;}
 .listening-audio-choice-placeholder{color:var(--muted);font-style:italic;}
+
+.reading-options.listening-options-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);}
+.listening-visual-cell{display:flex;}
+.reading-option.is-visual{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);padding:var(--space-4) var(--space-3) var(--space-3);min-height:142px;text-align:center;}
+.reading-option.is-visual .reading-option-badge{position:absolute;top:10px;left:10px;}
+.listening-visual-svg{display:block;width:100%;max-width:176px;height:104px;color:var(--ink);flex-shrink:0;}
+.listening-visual-caption{font-family:var(--font-japanese);font-size:var(--text-xs);line-height:1.55;color:var(--ink);text-align:center;}
 
 @media(max-width:1040px){
  .listening-workspace-grid{grid-template-columns:minmax(0,1fr);}
@@ -115,4 +131,5 @@
  .listening-card-grid{grid-template-columns:minmax(0,1fr);}
  .listening-player-card,.listening-situation-card,.listening-transcript-card{padding:var(--space-4);}
  .listening-turn-ja{font-size:16px;}
+ .reading-options.listening-options-visual{grid-template-columns:minmax(0,1fr);}
 }

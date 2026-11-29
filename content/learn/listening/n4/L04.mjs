@@ -2,7 +2,7 @@ export default {
  id:'N4-L04',
  mondai:'response',
  unitRange:{from:'U01',to:'U15',label:{id:'Unit 01–15',en:'Units 01–15'}},
- title:{id:'Respons Cepat: Percakapan Alami N4',en:'Quick Response: Natural N4 Conversation'},
+ title:{id:'Percakapan Alami N4',en:'Natural N4 Conversation'},
  subtitle:{id:'Menangkap nuansa penolakan halus, bentuk kasual, dan simpati secara spontan (3 pilihan audio).',en:'Catch subtle refusals, casual contractions, and empathetic replies spontaneously (3 audio choices).'},
  estimatedMinutes:3,
  glossary:[

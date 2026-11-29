@@ -1,6 +1,6 @@
 import type {LearnAnswerInput,LearnCourseId,LearnPractice,LearnQuestionKey,LearnUnit} from './learn-shared';
 import type {SaveCourseCardsResult} from './study-shared';
-export type LearnTrack='grammar'|'vocabulary'|'kanji'|'reading'|'listening';
+export type LearnTrack='grammar'|'vocabulary'|'kanji'|'reading'|'listening'|'mock';
 export type ItemTrack='vocabulary'|'kanji';
 export type LexiconExample={ja:string;translation:string;word?:string;reading?:string};
 export type LexiconItem={id:string;track:ItemTrack;unitId:string;term:string;reading:string;meaning:string;sourceMeaningEn:string;usage:string;examples:LexiconExample[];on?:string;kun?:string;available:boolean;questionCount:number};

@@ -15,6 +15,7 @@ import {registerLexicon} from './lexicon-service';
 import { registerLearn } from './learn-service';
 import { registerReading } from './reading-service';
 import { registerListening } from './listening-service';
+import { registerMock } from './mock-service';
 import type { SpeakingCredentials } from './speaking-service';
 import type { ExplainInput, Locator, Settings } from '../src/shared';
 import {localizeMessage} from '../src/language-messages';
@@ -111,6 +112,7 @@ async function initialize(){
   registerLexicon(register,store,learnResourcePath,studyService.saveCourseCards);
   registerReading(register,store,learnResourcePath);
   registerListening(register,store,learnResourcePath,dataPath,async()=>(await speakingCredentials()).voice);
+  registerMock(register,store,learnResourcePath,dataPath,async()=>(await speakingCredentials()).voice);
   const speakingService=__OBO_SPEAKING__?(await import('./speaking-service')).registerSpeaking(register,store,resourcePath,{credentials:speakingCredentials,controllers}):undefined;
   worker=new Worker(path.join(__dirname,'worker.cjs'),{workerData:{dataPath,resourcePath}});
   worker.on('message',({id,result,error})=>{const promise=pending.get(id);pending.delete(id);if(error)promise?.reject(new Error(error));else promise?.resolve(result);});

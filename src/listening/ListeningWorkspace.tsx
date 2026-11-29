@@ -8,6 +8,8 @@ import SaveVocabularyDialog from '../SaveVocabularyDialog';
 import ReadingDictionaryPopup,{type ReadingLookupRequest} from '../reading/ReadingDictionaryPopup';
 import ReadingGlossaryPopover from '../reading/ReadingGlossaryPopover';
 import {ListeningPlayer,type PlaybackSource} from './listening-player';
+import ListeningVisualOption,{hasListeningVisual,isPurePictureVisual} from './ListeningVisualOption';
+import {listeningSceneUrl} from './listening-scenes';
 import {useLanguage} from '../language';
 
 type Props={
@@ -343,21 +345,27 @@ export default function ListeningWorkspace({session,busy,onBack,onAnswer,onSubmi
      </div>}
     </section>}
 
-    {question?.situation&&<section className="listening-situation-card" aria-label={t('Kartu situasi','Situation card')}>
-     <div className="listening-situation-top">
-      <span className="listening-place-chip"><MapPin size={13} aria-hidden="true"/><Japanese text={question.situation.place}/></span>
-      {canTranslateN5&&question.situation.descriptionTranslation&&<button type="button" className="text-button reading-translate-btn" aria-pressed={showSituationTranslation} onClick={()=>setShowSituationTranslation(v=>!v)}>
-       <Languages size={14}/>{showSituationTranslation?t('Sembunyikan arti situasi','Hide situation'):t('Terjemahkan situasi','Translate situation')}
-      </button>}
-     </div>
-     <div className="listening-role-flow">
-      <span className="listening-role-pill is-speaker"><Japanese text={question.situation.speakerRole}/></span>
-      <ArrowRight size={16} aria-hidden="true"/>
-      <span className="listening-role-pill"><Japanese text={question.situation.listenerRole}/></span>
-     </div>
-     <p className="listening-situation-desc"><Japanese text={question.situation.description}/></p>
-     {canTranslateN5&&showSituationTranslation&&question.situation.descriptionTranslation&&<p className="reading-prompt-translation">{question.situation.descriptionTranslation}</p>}
-    </section>}
+    {question?.situation&&(()=>{
+     const sceneSrc=listeningSceneUrl(question.situation.illustration);
+     return <section className="listening-situation-card" aria-label={t('Kartu situasi','Situation card')}>
+      <div className="listening-situation-top">
+       <span className="listening-place-chip"><MapPin size={13} aria-hidden="true"/><Japanese text={question.situation.place}/></span>
+       {canTranslateN5&&question.situation.descriptionTranslation&&<button type="button" className="text-button reading-translate-btn" aria-pressed={showSituationTranslation} onClick={()=>setShowSituationTranslation(v=>!v)}>
+        <Languages size={14}/>{showSituationTranslation?t('Sembunyikan arti situasi','Hide situation'):t('Terjemahkan situasi','Translate situation')}
+       </button>}
+      </div>
+      {sceneSrc&&<figure className="listening-situation-illustration">
+       <img src={sceneSrc} alt={t(`Ilustrasi situasi di ${plainJapanese(question.situation.place)}`,`Situation illustration at ${plainJapanese(question.situation.place)}`)}/>
+      </figure>}
+      <div className="listening-role-flow">
+       <span className="listening-role-pill is-speaker"><Japanese text={question.situation.speakerRole}/></span>
+       <ArrowRight size={16} aria-hidden="true"/>
+       <span className="listening-role-pill"><Japanese text={question.situation.listenerRole}/></span>
+      </div>
+      <p className="listening-situation-desc"><Japanese text={question.situation.description}/></p>
+      {canTranslateN5&&showSituationTranslation&&question.situation.descriptionTranslation&&<p className="reading-prompt-translation">{question.situation.descriptionTranslation}</p>}
+     </section>;
+    })()}
 
     {question&&transcriptVisible?<section className="listening-transcript-card" aria-label={t('Transkrip dialog','Dialogue transcript')}>
      <header className="listening-transcript-head">
@@ -487,34 +495,40 @@ export default function ListeningWorkspace({session,busy,onBack,onAnswer,onSubmi
      <h2 className="reading-question-prompt"><LessonText text={question.prompt}/></h2>
      {canTranslateN5&&showPromptTranslation&&question.promptTranslation&&<p className="reading-prompt-translation">{question.promptTranslation}</p>}
 
-     <div className="reading-options" role="group" aria-label={t('Pilihan jawaban','Answer choices')}>
-      {question.options.map((option,optIdx)=>{
-       const isSelected=isExamActive?examDrafts[question.id]===option.id:currentAnswer?.optionId===option.id;
-       const isCorrect=Boolean(currentAnswer&&currentAnswer.correctOptionId===option.id);
-       const isWrong=Boolean(currentAnswer&&isSelected&&!currentAnswer.correct);
-       const stateClass=isCorrect?'is-correct':isWrong?'is-wrong':isSelected?'is-selected':'';
-       const revealedText=option.text??currentAnswer?.revealedOptionTexts?.[option.id];
-       const badge=question.audioOnlyOptions?String(optIdx+1):(optionLetters[optIdx]??String(optIdx+1));
-       const choiceTurn=option.audioTurnId?question.turns.find(item=>item.id===option.audioTurnId):undefined;
-       return <div key={option.id} className="listening-option-row">
-        <button
-         type="button"
-         className={`reading-option ${stateClass}`}
-         disabled={busy||(!isExamActive&&Boolean(currentAnswer))}
-         aria-pressed={isSelected}
-         onClick={()=>void handleSelectOption(option.id)}
-        >
-         <span className="reading-option-badge">{badge}</span>
-         <span className="reading-option-text">
-          {revealedText?<LessonText text={revealedText}/>:<span className="listening-audio-choice-placeholder">{t(`Pilihan audio ${optIdx+1}`,`Audio choice ${optIdx+1}`)}</span>}
-         </span>
-        </button>
-        {!isExamActive&&choiceTurn&&<button type="button" className="icon-button listening-choice-replay" aria-label={t(`Putar pilihan ${optIdx+1}`,`Play choice ${optIdx+1}`)} title={t(`Putar pilihan ${optIdx+1}`,`Play choice ${optIdx+1}`)} onClick={()=>void playSingleTurn(choiceTurn)}>
-         <Volume2 size={15}/>
-        </button>}
-       </div>;
-      })}
-     </div>
+     {(()=>{
+      const visualGrid=!question.audioOnlyOptions&&question.options.every(o=>hasListeningVisual(o.visualId));
+      return <div className={visualGrid?'reading-options listening-options-visual':'reading-options'} role="group" aria-label={t('Pilihan jawaban','Answer choices')}>
+       {question.options.map((option,optIdx)=>{
+        const isSelected=isExamActive?examDrafts[question.id]===option.id:currentAnswer?.optionId===option.id;
+        const isCorrect=Boolean(currentAnswer&&currentAnswer.correctOptionId===option.id);
+        const isWrong=Boolean(currentAnswer&&isSelected&&!currentAnswer.correct);
+        const stateClass=isCorrect?'is-correct':isWrong?'is-wrong':isSelected?'is-selected':'';
+        const revealedText=option.text??currentAnswer?.revealedOptionTexts?.[option.id];
+        const badge=question.audioOnlyOptions||visualGrid?String(optIdx+1):(optionLetters[optIdx]??String(optIdx+1));
+        const choiceTurn=option.audioTurnId?question.turns.find(item=>item.id===option.audioTurnId):undefined;
+        const hideCaption=visualGrid&&isPurePictureVisual(option.visualId)&&!currentAnswer&&!session.completed;
+        return <div key={option.id} className={visualGrid?'listening-visual-cell':'listening-option-row'}>
+         <button
+          type="button"
+          className={`reading-option${visualGrid?' is-visual':''} ${stateClass}`}
+          disabled={busy||(!isExamActive&&Boolean(currentAnswer))}
+          aria-pressed={isSelected}
+          aria-label={visualGrid&&hideCaption?t(`Pilihan gambar ${optIdx+1}`,`Picture choice ${optIdx+1}`):undefined}
+          onClick={()=>void handleSelectOption(option.id)}
+         >
+          <span className="reading-option-badge">{badge}</span>
+          {visualGrid&&option.visualId&&<ListeningVisualOption visualId={option.visualId}/>}
+          {(!visualGrid||!hideCaption)&&<span className={visualGrid?'listening-visual-caption':'reading-option-text'}>
+           {revealedText?<LessonText text={revealedText}/>:<span className="listening-audio-choice-placeholder">{t(`Pilihan audio ${optIdx+1}`,`Audio choice ${optIdx+1}`)}</span>}
+          </span>}
+         </button>
+         {!isExamActive&&choiceTurn&&<button type="button" className="icon-button listening-choice-replay" aria-label={t(`Putar pilihan ${optIdx+1}`,`Play choice ${optIdx+1}`)} title={t(`Putar pilihan ${optIdx+1}`,`Play choice ${optIdx+1}`)} onClick={()=>void playSingleTurn(choiceTurn)}>
+          <Volume2 size={15}/>
+         </button>}
+        </div>;
+       })}
+      </div>;
+     })()}
 
      {currentAnswer&&<div className={`reading-feedback ${currentAnswer.correct?'is-correct':'is-wrong'}`} role="status">
       <div className="reading-feedback-head">

@@ -4,6 +4,7 @@ import {initialCatalogUnit} from './LearnCatalog';
 import Lexicon from './Lexicon';
 import Reading from './reading/Reading';
 import Listening from './listening/Listening';
+import MockExam from './mock/MockExam';
 import {LearnScriptContext} from './LearnJapanese';
 import type {LearnScript} from './learn-script';
 import type {LearnTrack,ItemTrack,LexiconUnit,TrackCatalog,TrackState} from './lexicon-shared';
@@ -11,7 +12,7 @@ import type {LearnCatalog,LearnCourseId,LearnUnitPreview} from './learn-shared';
 import {useLanguage} from './language';
 import {prefersReducedMotion,useDelayedFlag,useSlidingIndicator,type SlideDirection} from './motion';
 import './learn-tracks.css';
-const trackOrder:Record<LearnTrack,number>={grammar:0,vocabulary:1,kanji:2,reading:3,listening:4};
+const trackOrder:Record<LearnTrack,number>={grammar:0,vocabulary:1,kanji:2,reading:3,listening:4,mock:5};
 const courseOrder:Record<LearnCourseId,number>={'jlpt-n5':0,'jlpt-n4':1};
 type FuriganaMode=Exclude<LearnScript,'kana'>;
 type CourseBundle={
@@ -58,9 +59,9 @@ export default function LearnTracks(props:Props){
 type WorkspaceProps=Props & {courses:LearnCourseId[]};
 function TrackWorkspace({active,script,onScriptChange,course,courses,onCourseChange,aiConfigured,onOpenSettings}:WorkspaceProps){
  const {t}=useLanguage();
- const tracks:{id:LearnTrack;label:string}[]=[{id:'grammar',label:'Grammar'},{id:'vocabulary',label:t('Kosakata','Vocabulary')},{id:'kanji',label:'Kanji'},{id:'reading',label:t('Membaca','Reading')},{id:'listening',label:t('Mendengarkan','Listening')}];
+ const tracks:{id:LearnTrack;label:string}[]=[{id:'grammar',label:'Grammar'},{id:'vocabulary',label:t('Kosakata','Vocabulary')},{id:'kanji',label:'Kanji'},{id:'reading',label:t('Membaca','Reading')},{id:'listening',label:t('Mendengarkan','Listening')},{id:'mock',label:t('Simulasi','Mock Test')}];
  const [bundle,setBundle]=useState<CourseBundle|null>(null),[courseDir,setCourseDir]=useState<SlideDirection>('fade'),[trackDir,setTrackDir]=useState<SlideDirection>('fade'),[leaving,setLeaving]=useState<{id:LearnTrack;dir:SlideDirection}|null>(null);
- const [courseError,setCourseError]=useState(''),[error,setError]=useState(''),[changing,setChanging]=useState(false),[busy,setBusy]=useState(false),[jump,setJump]=useState<{track:ItemTrack;unitId:string;nonce:number}>(),[grammarJump,setGrammarJump]=useState<{id:string;nonce:number}>(),[readingExamLocked,setReadingExamLocked]=useState(false),[listeningExamLocked,setListeningExamLocked]=useState(false);
+ const [courseError,setCourseError]=useState(''),[error,setError]=useState(''),[changing,setChanging]=useState(false),[busy,setBusy]=useState(false),[jump,setJump]=useState<{track:ItemTrack;unitId:string;nonce:number}>(),[grammarJump,setGrammarJump]=useState<{id:string;nonce:number}>(),[readingExamLocked,setReadingExamLocked]=useState(false),[listeningExamLocked,setListeningExamLocked]=useState(false),[mockExamLocked,setMockExamLocked]=useState(false);
  const [pendingScript,setPendingScript]=useState<FuriganaMode|null>(null);
  const [scriptError,setScriptError]=useState<{attempted:FuriganaMode;message:string}|null>(null);
  const state=bundle?.state??null;
@@ -148,7 +149,7 @@ function TrackWorkspace({active,script,onScriptChange,course,courses,onCourseCha
 
  function key(event:KeyboardEvent<HTMLButtonElement>,index:number){const count=tracks.length;const n=event.key==='ArrowRight'?(index+1)%count:event.key==='ArrowLeft'?(index+count-1)%count:event.key==='Home'?0:event.key==='End'?count-1:null;if(n===null)return;event.preventDefault();if(!lock.current){void select(tracks[n].id);tabs.current.get(tracks[n].id)?.focus();}}
 
- const furiganaLocked=(readingExamLocked&&state?.selected==='reading')||(listeningExamLocked&&state?.selected==='listening');
+ const furiganaLocked=(readingExamLocked&&state?.selected==='reading')||(listeningExamLocked&&state?.selected==='listening')||(mockExamLocked&&state?.selected==='mock');
  return <LearnScriptContext.Provider value={furiganaLocked?'kanji':shownScript}><div className="learn-tracks">
   {courseError&&<p className="learn-error" role="alert">{t('Level belum dapat dibuka.','Could not open this level.')} {courseError}</p>}
   <div className="learn-track-header">
@@ -162,7 +163,7 @@ function TrackWorkspace({active,script,onScriptChange,course,courses,onCourseCha
   {error&&<div className="learn-error" role="alert"><p>{t('Bagian Learn belum dapat dibuka.','Could not open the Learn workspace.')} {error}</p><button className="secondary-button" onClick={()=>state?void select(state.selected):void loadCourse(course)}>{t('Coba lagi','Try again')}</button></div>}
   {showStateLoading&&<p role="status">{t('Menyiapkan Learn…','Loading Learn…')}</p>}
   {bundle&&<div key={bundle.course} className="learn-course-view" data-dir={courseDir}><div className="learn-track-stage">{tracks.map(track=>{const selected=bundle.state.selected===track.id,isLeaving=leaving?.id===track.id&&!selected;return <div className={`learn-track-view${isLeaving?' is-leaving':''}`} data-dir={selected?trackDir:isLeaving?leaving.dir:undefined} role="tabpanel" tabIndex={-1} key={track.id} id={`track-panel-${track.id}`} aria-labelledby={`track-tab-${track.id}`} aria-hidden={!selected||undefined} hidden={!selected&&!isLeaving} inert={!selected}>
-   {track.id==='grammar'?<Grammar course={bundle.course} active={active&&selected} initialCatalog={bundle.grammarCatalog} initialUnitPreview={bundle.grammarPreview} jumpLesson={grammarJump} aiConfigured={aiConfigured} onOpenSettings={onOpenSettings}/>:track.id==='reading'?<Reading course={bundle.course} active={active&&selected} onOpenGrammar={openGrammarObjective} onExamLockChange={setReadingExamLocked}/>:track.id==='listening'?<Listening course={bundle.course} active={active&&selected} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setListeningExamLocked}/>:<Lexicon course={bundle.course} track={track.id} active={active&&selected} initialPosition={bundle.state.positions[track.id]} initialCatalog={bundle[track.id]?.catalog} initialUnit={bundle[track.id]?.unit} jump={jump?.track===track.id?jump:undefined}/>}
+   {track.id==='grammar'?<Grammar course={bundle.course} active={active&&selected} initialCatalog={bundle.grammarCatalog} initialUnitPreview={bundle.grammarPreview} jumpLesson={grammarJump} aiConfigured={aiConfigured} onOpenSettings={onOpenSettings}/>:track.id==='reading'?<Reading course={bundle.course} active={active&&selected} onOpenGrammar={openGrammarObjective} onExamLockChange={setReadingExamLocked}/>:track.id==='listening'?<Listening course={bundle.course} active={active&&selected} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setListeningExamLocked}/>:track.id==='mock'?<MockExam course={bundle.course} active={active&&selected} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setMockExamLocked}/>:<Lexicon course={bundle.course} track={track.id} active={active&&selected} initialPosition={bundle.state.positions[track.id]} initialCatalog={bundle[track.id]?.catalog} initialUnit={bundle[track.id]?.unit} jump={jump?.track===track.id?jump:undefined}/>}
   </div>;})}</div></div>}
  </div></LearnScriptContext.Provider>;
 }

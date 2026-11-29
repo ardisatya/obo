@@ -119,6 +119,32 @@ export function migrateDatabase(db:Database.Database){
    createdAt TEXT NOT NULL,
    UNIQUE(sessionId,questionId));
    PRAGMA user_version=9;`);
+  if(version<10)db.exec(`CREATE TABLE mock_sessions(
+   id TEXT PRIMARY KEY,
+   courseId TEXT NOT NULL,
+   examId TEXT NOT NULL,
+   format TEXT NOT NULL CHECK(format IN ('mini','full')),
+   timerMode TEXT NOT NULL CHECK(timerMode IN ('strict','pauseable')),
+   status TEXT NOT NULL CHECK(status IN ('section_1','break_1','section_2','break_2','section_3','completed')),
+   contentVersion TEXT NOT NULL,
+   snapshot TEXT NOT NULL,
+   stateJson TEXT NOT NULL,
+   resultJson TEXT,
+   createdAt TEXT NOT NULL,
+   updatedAt TEXT NOT NULL,
+   completedAt TEXT);
+   CREATE INDEX mock_sessions_exam ON mock_sessions(courseId,examId,createdAt DESC);
+   CREATE TABLE mock_answers(
+   submissionId TEXT PRIMARY KEY,
+   sessionId TEXT NOT NULL REFERENCES mock_sessions(id) ON DELETE CASCADE,
+   sectionIndex INTEGER NOT NULL CHECK(sectionIndex IN (0,1,2)),
+   questionId TEXT NOT NULL,
+   optionId TEXT NOT NULL,
+   response TEXT,
+   correct INTEGER NOT NULL,
+   createdAt TEXT NOT NULL,
+   UNIQUE(sessionId,questionId));
+   PRAGMA user_version=10;`);
   if((db.pragma('foreign_key_check') as unknown[]).length)throw Error('Migrasi gagal memvalidasi relasi data.');
  })();}finally{db.pragma('foreign_keys=ON');}
 }

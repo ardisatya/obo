@@ -2,7 +2,7 @@ export default {
  id:'N5-L03',
  mondai:'utterance',
  unitRange:{from:'U01',to:'U10',label:{id:'Unit 01–10',en:'Units 01–10'}},
- title:{id:'Ekspresi Situasi: Di Kelas & Restoran',en:'Utterance Expressions: Classroom & Restaurant'},
+ title:{id:'Di Kelas & Restoran',en:'Classroom & Restaurant'},
  subtitle:{id:'Memilih ungkapan sopan yang tepat sesuai situasi dan lawan bicara (3 pilihan audio).',en:'Choose the right polite expression for the situation and listener (3 audio choices).'},
  estimatedMinutes:3,
  glossary:[
@@ -33,6 +33,7 @@ export default {
      id:'Anda sedikit terlambat mengikuti pelajaran dan ingin masuk ke dalam kelas.',
      en:'You are slightly late for class and want to enter the classroom.',
     },
+    illustration:'classroom-late',
    },
    turns:[
     {
@@ -105,6 +106,7 @@ export default {
      id:'Anda sudah duduk di meja restoran, tetapi tidak ada daftar menu. Anda ingin memintanya kepada pelayan.',
      en:'You sat down at a restaurant table, but there is no menu. You want to ask the server for one.',
     },
+    illustration:'restaurant-menu',
    },
    turns:[
     {

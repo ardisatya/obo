@@ -129,6 +129,7 @@ export class ListeningPlayer{
   turns:ListeningTurn[];
   speed:number;
   callbacks?:SequenceCallbacks;
+  fetchAudio?:(turn:ListeningTurn)=>Promise<ListeningAudioResult>;
  }):Promise<boolean>{
   this.stop();
   const controller=new AbortController();
@@ -144,13 +145,15 @@ export class ListeningPlayer{
      if(signal.aborted)return false;
     }
     params.callbacks?.onTurnStart?.(turn,i);
-    const audio=await window.obo.listening.audio({
-     sessionId:params.sessionId,
-     courseId:params.courseId,
-     questionId:params.questionId,
-     turnId:turn.id,
-     speed:params.speed,
-    });
+    const audio=params.fetchAudio
+     ?await params.fetchAudio(turn)
+     :await window.obo.listening.audio({
+      sessionId:params.sessionId,
+      courseId:params.courseId,
+      questionId:params.questionId,
+      turnId:turn.id,
+      speed:params.speed,
+     });
     if(signal.aborted)return false;
     await this.playResolved(audio,params.speed,signal,params.callbacks?.onSource);
     if(signal.aborted)return false;

@@ -17,7 +17,7 @@
     "test:e2e": "playwright test",
     "dictionary:build": "node scripts/build-dictionary.mjs",
     "learn:check": "node scripts/check-learn.mjs",
-    "learn:build": "node scripts/build-learn.mjs && node scripts/build-lexicon.mjs && node scripts/build-reading.mjs && node scripts/build-listening.mjs",
+    "learn:build": "node scripts/build-learn.mjs && node scripts/build-lexicon.mjs && node scripts/build-reading.mjs && node scripts/build-listening.mjs && node scripts/build-mock-exam.mjs",
     "listening:audio": "node scripts/generate-listening-audio.mjs",
     "learn:publish:grammar": "node scripts/build-learn.mjs --grammar-v2",
     "learn:preview": "node scripts/build-learn-preview.mjs",

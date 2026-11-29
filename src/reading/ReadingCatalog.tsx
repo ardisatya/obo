@@ -68,23 +68,29 @@ export default function ReadingCatalogView({catalog,busy,onStart}:Props){
   </article>;
  };
 
- return <div className="reading-catalog">
-  <header className="reading-catalog-header">
-   <div>
-    <h1>{t('Membaca Jepang','Japanese Reading')}</h1>
-   </div>
-   <div className="reading-progress-pill" aria-label={t('Progres membaca','Reading progress')}>
-    <strong>{catalog.completed} / {catalog.total}</strong>
-    <span>{t('bacaan selesai','passages completed')}</span>
-   </div>
-  </header>
+ const totalQuestions=catalog.passages.reduce((sum,item)=>sum+item.questionCount,0);
+ const levelLabel=catalog.courseId==='jlpt-n4'?'N4':'N5';
 
-  <div className="reading-filter-row" role="group" aria-label={t('Filter jenis bacaan','Filter passage genre')}>
-   {filters.map(item=><button key={item.id} type="button" className="reading-filter-chip" aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
+ return <div className="learn-shell reading-catalog-shell">
+  <div className="reading-catalog">
+   <header className="lexicon-heading reading-heading">
+    <div>
+     <h1>{t('Membaca Jepang','Japanese Reading')}</h1>
+     <p>{t(`${catalog.total} bacaan ${levelLabel} · ${totalQuestions} soal`,`${catalog.total} ${levelLabel} passages · ${totalQuestions} questions`)}</p>
+    </div>
+   </header>
+   <div className="learn-course-progress">
+    <p><strong>{catalog.completed}</strong> {t(`dari ${catalog.total} bacaan selesai`,`of ${catalog.total} passages completed`)}</p>
+    <progress aria-label={t('Progres membaca','Reading progress')} value={catalog.completed} max={Math.max(1,catalog.total)}/>
+   </div>
+
+   <div className="reading-filter-row" role="group" aria-label={t('Filter jenis bacaan','Filter passage genre')}>
+    {filters.map(item=><button key={item.id} type="button" className="reading-filter-chip" aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
+   </div>
+
+   {visible.length
+    ?<div className="reading-card-grid">{visible.map(renderCard)}</div>
+    :<div className="reading-empty"><p>{t('Belum ada bacaan untuk kategori ini.','No passages are available in this category yet.')}</p></div>}
   </div>
-
-  {visible.length
-   ?<div className="reading-card-grid">{visible.map(renderCard)}</div>
-   :<div className="reading-empty"><p>{t('Belum ada bacaan untuk kategori ini.','No passages are available in this category yet.')}</p></div>}
  </div>;
 }

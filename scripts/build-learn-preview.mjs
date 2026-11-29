@@ -9,6 +9,7 @@ import {buildN4} from './build-n4.mjs';
 import {buildEnglishN5} from './learn-english.mjs';
 import {buildReading} from './build-reading.mjs';
 import {buildListening} from './build-listening.mjs';
+import {buildMock} from './build-mock-exam.mjs';
 
 /** Local authoring output only; never overwrites the reviewed installation resource. */
 export async function buildLearnPreview(outputRoot='.obo-preview'){
@@ -28,6 +29,7 @@ export async function buildLearnPreview(outputRoot='.obo-preview'){
  await buildEnglishN5(outputRoot,{draft:true});
  await buildReading(outputRoot);
  await buildListening(outputRoot);
+ await buildMock(outputRoot);
  console.log(`Pratinjau lokal Learn: ${course.objectives.length} materi dari sumber terbaru -> ${filename}`);
  return filename;
 }

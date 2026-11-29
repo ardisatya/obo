@@ -29,6 +29,7 @@ export type OboApi = {
   learn: import('./learn-shared').LearnApi;
   reading: import('./reading-shared').ReadingApi;
   listening: import('./listening-shared').ListeningApi;
+  mock: import('./mock-shared').MockApi;
   study: import('./study-shared').StudyApi;
   speaking?: import('./speaking-shared').SpeakingApi;
   books(): Promise<Book[]>;

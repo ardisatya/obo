@@ -27,9 +27,9 @@ export class ListeningAudioResolver{
   this.voice=deps.voiceService??new VoiceService();
  }
 
- private bundledCandidates(courseId:LearnCourseId,setId:string,turnId:string){
+ private bundledCandidates(courseId:LearnCourseId,setId:string,turnId:string,namespace:'listening'|'mock'='listening'){
   const level=courseId==='jlpt-n4'?'n4':'n5';
-  const dir=path.join(this.deps.resourcePath,'learn','listening','audio',level,setId);
+  const dir=path.join(this.deps.resourcePath,'learn',namespace,'audio',level,setId);
   return [
    {file:path.join(dir,`${turnId}.mp3`),mimeType:'audio/mpeg'},
    {file:path.join(dir,`${turnId}.wav`),mimeType:'audio/wav'},
@@ -47,10 +47,11 @@ export class ListeningAudioResolver{
   role:ListeningSpeakerRole;
   text:string;
   speed?:number;
+  namespace?:'listening'|'mock';
  }):Promise<ListeningAudioResult>{
   const plainText=plainJapanese(input.text);
   // 1. Pre-rendered bundled audio (100% offline, studio quality).
-  for(const candidate of this.bundledCandidates(input.courseId,input.setId,input.turnId)){
+  for(const candidate of this.bundledCandidates(input.courseId,input.setId,input.turnId,input.namespace??'listening')){
    const bytes=await readIfExists(candidate.file);
    if(bytes&&bytes.length>0){
     return {available:true,mimeType:candidate.mimeType,dataBase64:bytes.toString('base64'),source:'bundled'};

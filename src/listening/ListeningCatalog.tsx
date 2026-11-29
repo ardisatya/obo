@@ -75,23 +75,29 @@ export default function ListeningCatalogView({catalog,busy,onStart}:Props){
   </article>;
  };
 
- return <div className="listening-catalog">
-  <header className="listening-catalog-header">
-   <div>
-    <h1>{t('Mendengarkan Jepang','Japanese Listening')}</h1>
-   </div>
-   <div className="listening-progress-pill" aria-label={t('Progres mendengarkan','Listening progress')}>
-    <strong>{catalog.completed} / {catalog.total}</strong>
-    <span>{t('paket selesai','sets completed')}</span>
-   </div>
-  </header>
+ const totalQuestions=catalog.sets.reduce((sum,item)=>sum+item.questionCount,0);
+ const levelLabel=catalog.courseId==='jlpt-n4'?'N4':'N5';
 
-  <div className="listening-filter-row" role="group" aria-label={t('Filter jenis mondai','Filter mondai type')}>
-   {filters.map(item=><button key={item.id} type="button" className="listening-filter-chip" aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
+ return <div className="learn-shell listening-catalog-shell">
+  <div className="listening-catalog">
+   <header className="lexicon-heading listening-heading">
+    <div>
+     <h1>{t('Mendengarkan Jepang','Japanese Listening')}</h1>
+     <p>{t(`${catalog.total} paket ${levelLabel} · ${totalQuestions} soal`,`${catalog.total} ${levelLabel} sets · ${totalQuestions} questions`)}</p>
+    </div>
+   </header>
+   <div className="learn-course-progress">
+    <p><strong>{catalog.completed}</strong> {t(`dari ${catalog.total} paket selesai`,`of ${catalog.total} sets completed`)}</p>
+    <progress aria-label={t('Progres mendengarkan','Listening progress')} value={catalog.completed} max={Math.max(1,catalog.total)}/>
+   </div>
+
+   <div className="listening-filter-row" role="group" aria-label={t('Filter jenis mondai','Filter mondai type')}>
+    {filters.map(item=><button key={item.id} type="button" className="listening-filter-chip" aria-pressed={filter===item.id} onClick={()=>setFilter(item.id)}>{item.label}</button>)}
+   </div>
+
+   {visible.length
+    ?<div className="listening-card-grid">{visible.map(renderCard)}</div>
+    :<div className="listening-empty"><p>{t('Belum ada paket mendengarkan untuk kategori ini.','No listening sets are available in this category yet.')}</p></div>}
   </div>
-
-  {visible.length
-   ?<div className="listening-card-grid">{visible.map(renderCard)}</div>
-   :<div className="listening-empty"><p>{t('Belum ada paket mendengarkan untuk kategori ini.','No listening sets are available in this category yet.')}</p></div>}
  </div>;
 }
