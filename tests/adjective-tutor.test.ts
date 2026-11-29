@@ -19,9 +19,12 @@ async function render(script:'kana'|'kanji'='kanji',legacy=false,practice:any=nu
   lesson,progress:{read:false,completed:false,latest:null,best:null},busy:false,active:true,practice,focusRequest:0,script,scriptBusy:false,onScriptChange:noop,onStart:noop,onRestart:noop,onAnswer:noop,onLesson:noop,onBack:noop,
  })));
 }
-it('composes adjective tutor pages and preserves every scored question',()=>{
- expect((composeLessonV2(base,source).teaching as any).adjectivePages?.tutor).toBeDefined();
- expect(createHash('sha256').update(JSON.stringify(source.questions)).digest('hex')).toBe('67ea5d50d5ae7b21045313a12774d3c3940981bd96899ca46f67e054fdef7071');
+it('composes adjective tutor pages with synced multi-format practice headings',()=>{
+ const composed=composeLessonV2(base,source);
+ const tutor=(composed.teaching as any).adjectivePages?.tutor;
+ expect(tutor).toBeDefined();
+ expect(composed.questions.map(q=>q.kind??'mcq')).toEqual(['mcq','mcq','star-order','production','production']);
+ expect(tutor.practice.headings.map((h:any)=>h.questionId)).toEqual(composed.questions.map(q=>q.id));
 });
 it('renders the seven-page tutor, four adjective rows, two form corrections and an ungraded task',async()=>{
  const html=await render(),text=html.replace(/<[^>]+>/gu,'');

@@ -130,38 +130,128 @@ export default {
       ]
     },
     {
-      "prompt": "Nao dan Hana membandingkan kemeja putih dan merah. Nao lebih suka yang putih. Perbaiki letak のほうが sambil mempertahankan kemeja putih dan predikat 好[す]きです.",
-      "stem": "白[しろ]いシャツがのほう好[す]きです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu lebih menyukai teh.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "白[しろ]いシャツが好[す]きです。",
-        "赤[あか]いシャツのほうが好[す]きです。",
-        "白[しろ]いシャツがのほう好[す]きです。",
-        "白[しろ]いシャツのほうが好[す]きです。"
+        "が",
+        "お茶[ちゃ]",
+        "好[す]きです",
+        "のほう"
       ],
       "answer": 3,
       "feedback": [
-        "Kalimat ini wajar untuk menyatakan kesukaan pada kemeja putih. Soal meminta perbandingan yang ditandai dengan のほうが.",
-        "のほうが sudah tersusun dengan benar, tetapi 赤[あか]いシャツ mengubah pilihan Nao menjadi kemeja merah.",
-        "が masih terpisah dari のほう. Susun のほうが setelah 白[しろ]いシャツ dan sebelum predikat.",
-        "Tepat. 白[しろ]いシャツ tetap menjadi pilihan Nao, diikuti のほうが dan 好[す]きです."
+        "が menandai pilihan yang lebih disukai di slot ketiga.",
+        "お茶[ちゃ] menempati slot pertama sebelum のほう.",
+        "好[す]きです menutup predikat di slot terakhir.",
+        "Tepat. Urutannya わたしはお茶[ちゃ]のほうが好[す]きです。"
       ]
     },
     {
-      "prompt": "Di kios buku, Yui dan Sora sedang menimbang dua pilihan, buku tentang kereta dan buku tentang hewan. Sora meminta pendapat Yui. Yui menunjuk buku tentang kereta dan menjawab seperti di bawah. Apa maksud Yui?",
-      "stem": "この本[ほん]のほうが好[す]きです。",
-      "options": [
-        "Yui lebih suka buku tentang kereta.",
-        "Yui lebih suka buku tentang hewan.",
-        "Sora lebih suka buku tentang kereta.",
-        "Yui sudah membeli buku tentang kereta."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. この本[ほん] menunjuk buku tentang kereta. のほうが好[す]きです menyatakan bahwa itulah buku yang lebih disukai Yui.",
-        "Buku tentang hewan menjadi pembanding. Buku yang Yui tunjuk dan lebih ia sukai adalah buku tentang kereta.",
-        "Sora meminta pendapat. Yui yang menyampaikan pilihan lewat jawabannya.",
-        "Yui baru menyatakan kesukaan. Ucapannya belum menyebut apakah ia membeli buku itu."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Bandingkan tas putih dan tas hitam, lalu nyatakan bahwa tas hitam lebih murah.",
+      "stem": "",
+      "explanation": "Pasangkan nomina 黒[くろ]いかばん dengan のほうが lalu sifat 安[やす]いです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "白[しろ]いかばんと黒[くろ]いかばん、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tas hitam (黒[くろ]いかばん) lebih murah (安[やす]い)"
+        ],
+        "accepted": [
+          [
+            "黒[くろ]いかばんのほうが安[やす]いです"
+          ],
+          [
+            "くろいかばんのほうがやすいです"
+          ]
+        ],
+        "sample": "白[しろ]いかばんと黒[くろ]いかばん、黒[くろ]いかばんのほうが安[やす]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "黒[くろ]いかばんほうが安[やす]いです",
+              "くろいかばんほうがやすいです"
+            ],
+            "feedback": "Setelah nomina, wajib sisipkan の sebelum ほう: 黒[くろ]いかばんのほうが安[やす]いです."
+          },
+          {
+            "patterns": [
+              "黒[くろ]いかばんのほうは安[やす]いです",
+              "くろいかばんのほうはやすいです"
+            ],
+            "feedback": "Dalam pola perbandingan pilihan, gunakan が bukan は: 黒[くろ]いかばんのほうが安[やす]いです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu lebih suka kopi atau teh. Jawab bahwa kamu lebih suka kopi.",
+      "stem": "",
+      "explanation": "Gunakan pola Nのほうが好[す]きです: コーヒーのほうが好[す]きです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "コーヒーとお茶[ちゃ]、どちらが好[す]きですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "lebih suka kopi (コーヒー)"
+        ],
+        "accepted": [
+          [
+            "コーヒーのほうが好[す]きです"
+          ],
+          [
+            "コーヒーのほうがすきです"
+          ]
+        ],
+        "sample": "わたしはコーヒーのほうが好[す]きです。",
+        "traps": [
+          {
+            "patterns": [
+              "コーヒーほうが好[す]きです",
+              "コーヒーほうがすきです"
+            ],
+            "feedback": "Tambahkan の di antara コーヒー dan ほう: コーヒーのほうが好[す]きです."
+          },
+          {
+            "patterns": [
+              "コーヒーより好[す]きです",
+              "コーヒーよりすきです"
+            ],
+            "feedback": "コーヒーより berarti “daripada kopi” (membuat kopi jadi yang kalah). Gunakan コーヒーのほうが好[す]きです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan preferensi relatif dengan Nのほうが好[す]きです saat dua pilihan sudah jelas.",
@@ -414,11 +504,15 @@ export default {
           },
           {
             "questionId": "G059-Q6",
-            "heading": "Susun のほうが setelah pilihan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G059-Q7",
-            "heading": "Pahami buku yang dipilih"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G059-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

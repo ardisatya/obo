@@ -225,11 +225,15 @@ export default {
           },
           {
             "questionId": "G039-Q6",
-            "heading": "Bacaan jumlah relawan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G039-Q7",
-            "heading": "Anggota tim Yui"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G039-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -384,38 +388,127 @@ export default {
       ]
     },
     {
-      "prompt": "Mika mencatat bahwa ada dua relawan di ruang persiapan. Ia menulis bacaannya sebagai ににん. Pilih bentuk hiragana yang benar untuk jumlah yang sama.",
-      "stem": "ににん",
-      "options": [
-        "ににん",
-        "ひとり",
-        "ふたにん",
-        "ふたり"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa ada tiga mahasiswa di ruang kelas.",
+      "stem": "",
+      "starOrder": {
+        "before": "教室[きょうしつ]に",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Ini memakai に + にん. Dua orang memiliki bacaan khusus dalam hitungan dasar.",
-        "ひとり adalah bacaan untuk satu orang. Catatan Mika menyebut dua relawan.",
-        "ふた mengingatkan pada angka dua. Untuk dua orang, hafalkan bentuk lengkap ふたり.",
-        "Tepat. ふたり adalah bacaan khusus untuk dua orang."
-      ]
-    },
-    {
-      "prompt": "Tim Yui terdiri dari Yui, Nao, dan Mio. Pelatih Riku mendampingi mereka di ruangan. Petugas bertanya dari lorong tentang jumlah anggota tim, di luar pelatih. Lengkapi jawaban Yui.",
-      "stem": "A: チームは何人[なんにん]ですか。\nB: ＿＿です。",
       "options": [
         "三人[さんにん]",
-        "四人[よにん]",
-        "二人[ふたり]",
-        "一人[ひとり]"
+        "学生[がくせい]",
+        "います",
+        "が"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. Tiga anggota tim yang dihitung adalah Yui, Nao, dan Mio.",
-        "Empat adalah jumlah anggota dan pelatih di ruangan. Pertanyaan hanya meminta jumlah anggota tim.",
-        "Dua hanya mencakup dua dari tiga anggota. Yui tetap masuk hitungan karena ia anggota tim.",
-        "Satu orang belum mencakup seluruh tim. Nao dan Mio juga anggota bersama Yui."
+        "Tepat. Urutannya 教室[きょうしつ]に学生[がくせい]が三人[さんにん]います。",
+        "学生[がくせい] menempati slot pertama sebagai orang yang dihitung.",
+        "います menutup kalimat di slot terakhir setelah jumlah 三人[さんにん].",
+        "が menandai subjek 学生[がくせい] di slot kedua sebelum jumlah."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu memiliki dua adik laki-laki.",
+      "stem": "",
+      "explanation": "Dua orang dibaca 二人[ふたり], diikuti います untuk orang: 二人[ふたり]います.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは弟[おとうと]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "dua orang · sopan"
+        ],
+        "accepted": [
+          [
+            "二人[ふたり]います"
+          ],
+          [
+            "ふたりいます"
+          ]
+        ],
+        "sample": "わたしは弟[おとうと]が二人[ふたり]います。",
+        "traps": [
+          {
+            "patterns": [
+              "ににんいます"
+            ],
+            "feedback": "Untuk dua orang, bacaan khusus yang benar adalah ふたり, bukan ににん: 二人[ふたり]います."
+          },
+          {
+            "patterns": [
+              "二人[ふたり]あります",
+              "ふたりあります"
+            ],
+            "feedback": "Orang memakai います, bukan あります: 二人[ふたり]います."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan jumlah anggota keluargamu. Jawab secara sopan bahwa keluargamu berjumlah lima orang.",
+      "stem": "",
+      "explanation": "Sebut jumlah lima orang dengan 五人[ごにん] lalu tutup dengan です: 五人[ごにん]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ご家族[かぞく]は何人[なんにん]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "わたしの家族[かぞく]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "lima orang · sopan"
+        ],
+        "accepted": [
+          [
+            "五人[ごにん]です"
+          ],
+          [
+            "ごにんです"
+          ]
+        ],
+        "sample": "わたしの家族[かぞく]は五人[ごにん]です。",
+        "traps": [
+          {
+            "patterns": [
+              "五[いつ]つです",
+              "いつつです"
+            ],
+            "feedback": "Untuk menghitung orang, gunakan pencacah 人[にん] bukan つ: 五人[ごにん]です."
+          },
+          {
+            "patterns": [
+              "五人[ごにん]",
+              "ごにん"
+            ],
+            "feedback": "Tambahkan です di akhir agar jawaban terdengar sopan: 五人[ごにん]です."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menanyakan dan menjawab jumlah orang dalam suatu kelompok atau di suatu tempat dengan pencacah dan bacaan yang sesuai.",

@@ -256,11 +256,15 @@ export default {
           },
           {
             "questionId": "G064-Q6",
-            "heading": "Memeriksa catatan makan siang"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G064-Q7",
-            "heading": "Status seseorang"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G064-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -436,38 +440,143 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu sedang memperbaiki catatan tentang makan siang kemarin. Kamu ingin menyatakan bahwa menunya bukan kari. Pilih perbaikan yang menyampaikan maksud itu.",
-      "stem": "昨日[きのう]の昼[ひる]ご飯[はん]はカレーじゃでしたありません。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa hari Minggu lalu tidak hujan.",
+      "stem": "",
+      "starOrder": {
+        "before": "先週[せんしゅう]の",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        0,
+        3,
+        1
+      ],
       "options": [
-        "昨日[きのう]の昼[ひる]ご飯[はん]はカレーじゃありません。",
-        "昨日[きのう]の昼[ひる]ご飯[はん]はカレーでしたじゃありません。",
-        "昨日[きのう]の昼[ひる]ご飯[はん]はラーメンじゃありませんでした。",
-        "昨日[きのう]の昼[ひる]ご飯[はん]はカレーじゃありませんでした。"
+        "雨[あめ]",
+        "ありませんでした",
+        "日曜日[にちようび]は",
+        "じゃ"
       ],
       "answer": 3,
       "feedback": [
-        "カレーじゃありません cocok untuk penyangkalan nonlampau, misalnya ketika membahas menu hari ini. Catatan ini membutuhkan bentuk lampau.",
-        "Susunan でしたじゃありません tidak gramatikal untuk predikat ini. Letakkan でした setelah カレーじゃありません.",
-        "Akhiran negatif lampaunya tepat, tetapi kalimat ini menyangkal bahwa menunya ramen. Catatanmu bermaksud menyangkal kari.",
-        "カレー tetap menjadi kategori yang disangkal. Susun じゃありません setelah カレー, lalu tambahkan でした di akhir."
+        "雨[あめ] adalah nomina yang disangkal di slot kedua.",
+        "ありませんでした menutup penyangkalan lampau sopan di slot terakhir.",
+        "日曜日[にちようび]は menjadi topik waktu di slot pertama.",
+        "Tepat. Urutannya 先週[せんしゅう]の日曜日[にちようび]は雨[あめ]じゃありませんでした。"
       ]
     },
     {
-      "prompt": "Mina dan temannya membicarakan masa lalu. Tahun lalu, Ken bukan guru. Lengkapi laporan sopan tentang status Ken.",
-      "stem": "去年[きょねん]、ケンさんは＿＿。",
-      "options": [
-        "先生[せんせい]でした",
-        "先生[せんせい]じゃありませんでした",
-        "会社員[かいしゃいん]じゃありませんでした",
-        "先生[せんせい]じゃありません"
-      ],
-      "answer": 1,
-      "feedback": [
-        "先生[せんせい]でした secara sopan menyatakan bahwa Ken guru pada waktu lampau. Kalimat yang diminta menyangkal status itu.",
-        "先生[せんせい] berarti “guru”. じゃありませんでした menyangkal status itu pada waktu lampau yang dirujuk oleh 去年[きょねん].",
-        "Bentuknya gramatikal sebagai penyangkalan lampau. 会社員[かいしゃいん] berarti “pegawai perusahaan”, sedangkan status yang diminta adalah guru.",
-        "先生[せんせい]じゃありません gramatikal untuk penyangkalan nonlampau. Untuk melaporkan status pada tahun lalu, tambahkan でした."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa langit kemarin tidak mendung.",
+      "stem": "",
+      "explanation": "Pasangkan nomina 曇[くも]り dengan じゃありませんでした (atau ではありませんでした).",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]の空[そら]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak mendung (曇[くも]り) · lampau negatif sopan"
+        ],
+        "accepted": [
+          [
+            "曇[くも]りじゃありませんでした"
+          ],
+          [
+            "曇[くも]りではありませんでした"
+          ],
+          [
+            "くもりじゃありませんでした"
+          ],
+          [
+            "くもりではありませんでした"
+          ]
+        ],
+        "sample": "昨日[きのう]の空[そら]は曇[くも]りじゃありませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "曇[くも]りじゃありません",
+              "曇[くも]りではありません",
+              "くもりじゃありません",
+              "くもりではありません"
+            ],
+            "feedback": "Tambahkan でした agar sesuai dengan waktu 昨日[きのう]: 曇[くも]りじゃありませんでした."
+          },
+          {
+            "patterns": [
+              "曇[くも]りくなかったです",
+              "くもりくなかったです"
+            ],
+            "feedback": "曇[くも]り adalah nomina, bukan kata sifat-i. Gunakan 曇[くも]りじゃありませんでした."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu mengira hari Sabtu lalu adalah hari ulang tahunmu. Sangkal dengan sopan.",
+      "stem": "",
+      "explanation": "Sangkal nomina 誕生日[たんじょうび] dalam bentuk lampau sopan dengan じゃありませんでした (atau ではありませんでした).",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "土曜日[どようび]は誕生日[たんじょうび]でしたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "bukan hari ulang tahun (誕生日[たんじょうび]) · lampau negatif sopan"
+        ],
+        "accepted": [
+          [
+            "誕生日[たんじょうび]じゃありませんでした"
+          ],
+          [
+            "誕生日[たんじょうび]ではありませんでした"
+          ],
+          [
+            "たんじょうびじゃありませんでした"
+          ],
+          [
+            "たんじょうびではありませんでした"
+          ]
+        ],
+        "sample": "いいえ、誕生日[たんじょうび]じゃありませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "誕生日[たんじょうび]じゃありません",
+              "誕生日[たんじょうび]ではありません",
+              "たんじょうびじゃありません"
+            ],
+            "feedback": "Karena membicarakan hari Sabtu yang lalu, gunakan bentuk lampau: 誕生日[たんじょうび]じゃありませんでした."
+          },
+          {
+            "patterns": [
+              "誕生日[たんじょうび]でした",
+              "たんじょうびでした"
+            ],
+            "feedback": "いいえ harus diikuti penyangkalan lampau: 誕生日[たんじょうび]じゃありませんでした."
+          }
+        ]
+      }
     }
   ],
   "formation": {

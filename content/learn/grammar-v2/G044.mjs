@@ -228,11 +228,15 @@ export default {
           },
           {
             "questionId": "G044-Q6",
-            "heading": "Menulis kesukaan Mio"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G044-Q7",
-            "heading": "Dua informasi dari Aya"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G044-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -392,38 +396,128 @@ export default {
       ]
     },
     {
-      "prompt": "Nao sedang memperkenalkan Mio kepada teman baru. Ia ingin mengatakan bahwa Mio suka foto. Perbaiki penanda hal yang disukai pada tulisan Nao sambil mempertahankan orang, benda, dan maksud kalimat.",
-      "stem": "ミオさんは写真[しゃしん]を好[す]きです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu menyukai musik.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        2,
+        3,
+        0,
+        1
+      ],
       "options": [
-        "ミオさんは本[ほん]が好[す]きです。",
-        "ミオさんは写真[しゃしん]を見[み]ます。",
-        "ナオさんは写真[しゃしん]が好[す]きです。",
-        "ミオさんは写真[しゃしん]が好[す]きです。"
+        "好[す]き",
+        "です",
+        "音楽[おんがく]",
+        "が"
       ],
       "answer": 3,
       "feedback": [
-        "が sudah sesuai dengan pola kesukaan. 本[ほん] berarti buku. Pertahankan 写真[しゃしん] agar hal yang disukai tetap foto.",
-        "写真[しゃしん]を見[み]ます menyatakan kegiatan melihat foto. Gunakan 好[す]きです untuk menyatakan kesukaan Mio.",
-        "写真[しゃしん]が好[す]きです sudah menyatakan suka foto. Topik yang diminta adalah Mio, bukan Nao.",
-        "Tepat. ミオさんは menetapkan Mio sebagai topik dan 写真[しゃしん]が menyebut foto sebagai hal yang ia sukai."
+        "好[す]き menempati slot ketiga sebelum です.",
+        "です menutup kalimat sopan di slot terakhir.",
+        "音楽[おんがく] adalah hal yang disukai di slot pertama.",
+        "Tepat. Urutannya わたしは音楽[おんがく]が好[す]きです。"
       ]
     },
     {
-      "prompt": "Aya menulis dua informasi ini di kartu perkenalannya. Hal apa yang secara langsung ia sebut sebagai kesukaan?",
-      "stem": "私[わたし]は本[ほん]が好[す]きです。毎日[まいにち]、音楽[おんがく]を聞[き]きます。",
-      "options": [
-        "Buku.",
-        "Musik.",
-        "Buku dan musik.",
-        "Kereta."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 本[ほん]が diikuti 好[す]きです, jadi buku disebut sebagai kesukaan Aya.",
-        "Aya mengatakan ia mendengarkan musik setiap hari. Kalimat itu menyampaikan kegiatan.",
-        "Buku disebut sebagai kesukaan. Musik muncul dalam keterangan kegiatan, yang belum cukup untuk menyimpulkan bahwa Aya menyukainya.",
-        "Aya menyebut buku dan musik. Kereta tidak disebut pada kartu ini."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat perkenalan berikut untuk menyatakan secara sopan bahwa kamu suka film.",
+      "stem": "",
+      "explanation": "Tandai hal yang disukai 映画[えいが] dengan が lalu ikuti 好[す]きです: 映画[えいが]が好[す]きです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "suka film (映画[えいが]) · sopan"
+        ],
+        "accepted": [
+          [
+            "映画[えいが]が好[す]きです"
+          ],
+          [
+            "えいががすきです"
+          ]
+        ],
+        "sample": "わたしは映画[えいが]が好[す]きです。",
+        "traps": [
+          {
+            "patterns": [
+              "映画[えいが]を好[す]きです",
+              "えいがをすきです"
+            ],
+            "feedback": "好[す]き adalah adjektiva-な sehingga objek kesukaannya memakai が, bukan を: 映画[えいが]が好[す]きです."
+          },
+          {
+            "patterns": [
+              "映画[えいが]が好[す]きなです",
+              "えいががすきなです"
+            ],
+            "feedback": "Jangan tambahkan な sebelum です: 映画[えいが]が好[す]きです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Saat mengobrol di kafe, temanmu bertanya apa yang kamu sukai. Jawab bahwa kamu suka kopi.",
+      "stem": "",
+      "explanation": "Gunakan pola コーヒーが好[す]きです untuk menyebut minuman favoritmu.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "何[なに]が好[す]きですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "suka kopi (コーヒー) · sopan"
+        ],
+        "accepted": [
+          [
+            "コーヒーが好[す]きです"
+          ],
+          [
+            "コーヒーがすきです"
+          ]
+        ],
+        "sample": "わたしはコーヒーが好[す]きです。",
+        "traps": [
+          {
+            "patterns": [
+              "コーヒーを好[す]きです",
+              "コーヒーをすきです"
+            ],
+            "feedback": "Pasangan partikel untuk 好[す]きです adalah が, bukan を: コーヒーが好[す]きです."
+          },
+          {
+            "patterns": [
+              "コーヒーが好[す]きなです",
+              "コーヒーがすきなです"
+            ],
+            "feedback": "Tulis 好[す]きです langsung tanpa な: コーヒーが好[す]きです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan kesukaan terhadap nomina dengan Nが好[す]きです dan memperjelas pemilik kesukaan saat diperlukan.",

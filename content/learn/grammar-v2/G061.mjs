@@ -289,11 +289,15 @@ export default {
           },
           {
             "questionId": "G061-Q6",
-            "heading": "Memeriksa catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G061-Q7",
-            "heading": "Pesan tentang belanja"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G061-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -474,38 +478,142 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin menulis bahwa kamu belajar kemarin. Bentuk awalnya 勉強[べんきょう]します (belajar). Pilih perbaikan untuk kalimat berikut.",
-      "stem": "昨日[きのう]、勉強[べんきょう]しますました。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menceritakan kegiatan menonton film kemarin.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        3,
+        1,
+        0
+      ],
       "options": [
-        "昨日[きのう]、勉強[べんきょう]します。",
-        "昨日[きのう]、勉強[べんきょう]しました。",
-        "昨日[きのう]、勉強[べんきょう]ました。",
-        "昨日[きのう]、勉強[べんきょう]するました。"
+        "見[み]ました",
+        "映画[えいが]を",
+        "友達[ともだち]と",
+        "映画館[えいがかん]で"
       ],
       "answer": 1,
       "feedback": [
-        "勉強[べんきょう]します gramatikal pada konteks nonlampau. Catatan ini memakai 昨日[きのう] untuk melaporkan kegiatan kemarin.",
-        "Setelah ます dilepas, pangkalnya 勉強[べんきょう]し. Tambahkan ました untuk melaporkan kegiatan belajar kemarin.",
-        "Akhiran ました perlu mengikuti pangkal lengkap 勉強[べんきょう]し. Bentuk ini kehilangan し.",
-        "Bentuk ini menambahkan ました sesudah する. Dari 勉強[べんきょう]します, pakai pangkal 勉強[べんきょう]し sebelum ました."
+        "見[み]ました menutup kalimat lampau sopan di slot terakhir.",
+        "Tepat. Urutannya 昨日[きのう]、友達[ともだち]と映画館[えいがかん]で映画[えいが]を見[み]ました。",
+        "友達[ともだち]と menyebut teman yang ikut di slot pertama.",
+        "映画館[えいがかん]で menyebut tempat kegiatan pada slot kedua."
       ]
     },
     {
-      "prompt": "Seorang teman bertanya apa yang kamu beli minggu lalu. Kamu membeli buku. Lengkapi jawaban untuk melaporkan kegiatan itu. 買[か]います berarti “membeli”.",
-      "stem": "先週[せんしゅう]、本[ほん]を＿＿。",
-      "options": [
-        "買[か]います",
-        "買[か]ました",
-        "読[よ]みました",
-        "買[か]いました"
-      ],
-      "answer": 3,
-      "feedback": [
-        "買[か]います gramatikal dalam konteks nonlampau dan menyebut kegiatan membeli. Untuk melaporkan pembelian minggu lalu, gunakan akhiran lampau.",
-        "Bentuk ini menghilangkan い dari pangkal. Dari 買[か]います, pertahankan 買[か]い sebelum menambahkan ました.",
-        "読[よ]みました gramatikal sebagai laporan bahwa kamu membaca. Pertanyaannya meminta laporan tentang apa yang kamu beli.",
-        "買[か]いました mempertahankan pangkal 買[か]い dan memakai ました. Bersama 本[ほん]を dan 先週[せんしゅう], kalimatnya melaporkan pembelian buku minggu lalu."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi laporan akhir pekan berikut untuk mengatakan bahwa kamu makan sushi di restoran.",
+      "stem": "",
+      "explanation": "Ubah 食[た]べる menjadi bentuk lampau sopan 食[た]べました.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "日曜日[にちようび]にレストランですしを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "makan (食[た]べる) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "食[た]べました"
+          ],
+          [
+            "たべました"
+          ]
+        ],
+        "sample": "日曜日[にちようび]にレストランですしを食[た]べました。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べます",
+              "たべます"
+            ],
+            "feedback": "食[た]べます adalah bentuk kini/akan datang. Untuk kejadian hari Minggu lalu, gunakan 食[た]べました."
+          },
+          {
+            "patterns": [
+              "食[た]べたです",
+              "たべたです"
+            ],
+            "feedback": "Kata kerja lampau sopan memakai akhiran ました, bukan たです: 食[た]べました."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apa yang kamu lakukan pada hari Sabtu. Jawab dengan sopan bahwa kamu pergi ke laut.",
+      "stem": "",
+      "explanation": "Sebutkan tujuan 海[うみ]へ (atau 海[うみ]に) lalu tutup dengan bentuk lampau sopan 行[い]きました.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "土曜日[どようび]は何[なに]をしましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pergi (行[い]く) ke laut (海[うみ]) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "海[うみ]へ行[い]きました"
+          ],
+          [
+            "海[うみ]に行[い]きました"
+          ],
+          [
+            "うみへいきました"
+          ],
+          [
+            "うみにいきました"
+          ],
+          [
+            "海[うみ]へいきました"
+          ],
+          [
+            "海[うみ]にいきました"
+          ]
+        ],
+        "sample": "海[うみ]へ行[い]きました。",
+        "traps": [
+          {
+            "patterns": [
+              "海[うみ]へ行[い]きます",
+              "海[うみ]に行[い]きます",
+              "うみへいきます",
+              "うみにいきます"
+            ],
+            "feedback": "行[い]きます belum menunjukkan waktu lampau. Gunakan 行[い]きました untuk hari Sabtu yang sudah lewat."
+          },
+          {
+            "patterns": [
+              "海[うみ]を行[い]きました",
+              "うみをいきました"
+            ],
+            "feedback": "Gunakan partikel tujuan へ atau に untuk kata kerja 行[い]きます, bukan を: 海[うみ]へ行[い]きました."
+          }
+        ]
+      }
     }
   ],
   "formation": {

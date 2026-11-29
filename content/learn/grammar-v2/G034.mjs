@@ -256,11 +256,15 @@ export default {
           },
           {
             "questionId": "G034-Q6",
-            "heading": "Memeriksa catatan perkenalan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G034-Q7",
-            "heading": "Laporan dari ruang bermain"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G034-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -426,38 +430,128 @@ export default {
       ]
     },
     {
-      "prompt": "Seseorang ingin menulis “Saya punya adik perempuan”. Pilih perbaikan kalimat yang tetap menyampaikan maksud itu.",
-      "stem": "妹[いもうと]がいますです。",
-      "options": [
-        "妹[いもうと]です。",
-        "兄[あに]がいます。",
-        "妹[いもうと]いますです。",
-        "妹[いもうと]がいます。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu memiliki teman dari Jepang.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Kalimat ini gramatikal untuk mengidentifikasi seseorang sebagai adik perempuan. Untuk menyebut bahwa penutur punya adik perempuan, gunakan 妹[いもうと]がいます。",
-        "Kalimat ini gramatikal untuk mengatakan bahwa penutur punya kakak laki-laki. Orang yang ingin disebut adalah adik perempuan.",
-        "Akhiran いますです masih tidak gramatikal. Dalam susunan dasar, gunakan が setelah 妹[いもうと] dan akhiri dengan います.",
-        "妹[いもうと] dan が sudah tepat. Hapus です karena います sudah merupakan bentuk sopan."
-      ]
-    },
-    {
-      "prompt": "Temanmu mengira ruang bermain kosong. Kamu melihat anak usia sekolah sedang bermain. Pilih kata untuk melaporkan siapa yang ada di sana.",
-      "stem": "＿＿がいます。",
       "options": [
-        "子供[こども]",
-        "赤[あか]ちゃん",
-        "先生[せんせい]",
-        "妹[いもうと]"
+        "が",
+        "日本[にほん]の",
+        "います",
+        "友[とも]だち"
       ],
       "answer": 0,
       "feedback": [
-        "子供[こども] berarti “anak”. Dengan がいます, kalimatnya menyampaikan keberadaan anak yang kamu lihat.",
-        "赤[あか]ちゃんがいます gramatikal dan melaporkan kehadiran bayi. Orang yang kamu lihat adalah anak usia sekolah.",
-        "先生[せんせい]がいます gramatikal untuk melaporkan bahwa ada guru. Situasinya meminta laporan tentang anak yang terlihat.",
-        "妹[いもうと]がいます gramatikal, tetapi 妹[いもうと] menyebut adik perempuan sendiri. Situasi ini hanya menyebut anak yang sedang bermain."
+        "Tepat. Urutannya わたしは日本[にほん]の友[とも]だちがいます。",
+        "日本[にほん]の menerangkan 友[とも]だち pada slot pertama.",
+        "います menyatakan keberadaan orang di slot terakhir.",
+        "友[とも]だち menjadi nomina inti di slot kedua sebelum が."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk mengatakan secara sopan bahwa kamu memelihara kucing.",
+      "stem": "",
+      "explanation": "Kucing adalah makhluk hidup, jadi pasangkan 猫[ねこ] dengan がいます: 猫[ねこ]がいます.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "punya kucing (猫[ねこ]) · makhluk hidup · sopan"
+        ],
+        "accepted": [
+          [
+            "猫[ねこ]がいます"
+          ],
+          [
+            "ねこがいます"
+          ]
+        ],
+        "sample": "わたしは猫[ねこ]がいます。",
+        "traps": [
+          {
+            "patterns": [
+              "猫[ねこ]があります",
+              "ねこがあります"
+            ],
+            "feedback": "があります hanya untuk benda mati; hewan seperti 猫[ねこ] memakai がいます: 猫[ねこ]がいます."
+          },
+          {
+            "patterns": [
+              "猫[ねこ]をいます",
+              "ねこをいます"
+            ],
+            "feedback": "Verba keberadaan います memakai partikel が, bukan を: 猫[ねこ]がいます."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan apakah kamu punya saudara kandung. Jawab bahwa kamu punya adik perempuan.",
+      "stem": "",
+      "explanation": "Untuk anggota keluarga, gunakan nomina 妹[いもうと] diikuti がいます: 妹[いもうと]がいます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ご兄弟[きょうだい]はいますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "punya adik perempuan (妹[いもうと]) · sopan"
+        ],
+        "accepted": [
+          [
+            "妹[いもうと]がいます"
+          ],
+          [
+            "いもうとがいます"
+          ]
+        ],
+        "sample": "はい、妹[いもうと]がいます。",
+        "traps": [
+          {
+            "patterns": [
+              "妹[いもうと]があります",
+              "いもうとがあります"
+            ],
+            "feedback": "Orang memakai います, bukan あります: 妹[いもうと]がいます."
+          },
+          {
+            "patterns": [
+              "妹[いもうと]をいます",
+              "いもうとをいます"
+            ],
+            "feedback": "Gunakan partikel が sebelum います: 妹[いもうと]がいます."
+          }
+        ]
+      }
     }
   ],
   "formation": {

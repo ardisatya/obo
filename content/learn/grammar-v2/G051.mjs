@@ -135,38 +135,136 @@ export default {
       ]
     },
     {
-      "prompt": "Kantin menyediakan satu pilihan makan siang, yaitu udon atau ramen. Perbaiki letak か agar petugas menyatakan dua alternatif itu dalam satu pernyataan sopan.",
-      "stem": "ランチはうどんラーメンですか。",
-      "options": [
-        "ランチはうどんとラーメンです。",
-        "うどんですか、ラーメンですか。",
-        "ランチはうどんラーメンですか。",
-        "ランチはうどんかラーメンです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa setiap pagi kamu makan roti atau nasi.",
+      "stem": "",
+      "starOrder": {
+        "before": "朝[あさ]はいつもパン",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        0,
+        1,
+        3,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "か",
+        "ご飯[はん]",
+        "食[た]べます",
+        "を"
+      ],
+      "answer": 1,
       "feedback": [
-        "と mencantumkan udon dan ramen bersama. Aturan kantin menyebut keduanya sebagai alternatif, jadi penghubungnya か.",
-        "Kedua nama disebut sebagai pilihan dalam satu pertanyaan. Tugas meminta pernyataan tentang dua pilihan.",
-        "か masih menempel pada です di akhir. Taruh か di antara うどん dan ラーメン untuk menghubungkan dua pilihan.",
-        "Tepat. か berada di antara udon dan ramen. です menutup pernyataan tentang pilihan makan siang."
+        "か mengikuti パン di slot pertama untuk menandai pilihan “atau”.",
+        "Tepat. Urutannya 朝[あさ]はいつもパンかご飯[はん]を食[た]べます。",
+        "食[た]べます menutup kalimat di slot terakhir.",
+        "を menandai objek makanan di slot ketiga sebelum 食[た]べます."
       ]
     },
     {
-      "prompt": "Paket di bawah ini mencakup satu hidangan dan minuman yang tercantum. Mio memilih kari. Isi paket mana yang sesuai dengan pilihan Mio dan keterangan menu?",
-      "stem": "食[た]べ物[もの]はカレーかうどんです。飲[の]み物[もの]は水[みず]です。",
-      "options": [
-        "Kari dan air.",
-        "Kari, udon, dan air.",
-        "Udon dan air.",
-        "Kari dan kopi."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. Kari adalah salah satu dari dua alternatif hidangan. Air adalah minuman yang tercantum.",
-        "か menyajikan kari dan udon sebagai alternatif. Sesuai aturan, Mio mendapat satu hidangan.",
-        "Udon memang tersedia, tetapi Mio memilih kari. Minuman yang tercantum adalah air.",
-        "Kari sesuai dengan pilihan Mio. Minuman yang tercantum adalah 水[みず], yaitu air."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi keterangan menu berikut: minuman paketnya adalah jus atau teh (pilih salah satu).",
+      "stem": "",
+      "explanation": "Hubungkan dua pilihan ジュース dan お茶[ちゃ] dengan か: ジュースかお茶[ちゃ].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "セットの飲[の]み物[もの]は",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "jus (ジュース) atau teh (お茶[ちゃ]) · salah satu"
+        ],
+        "accepted": [
+          [
+            "ジュースかお茶[ちゃ]"
+          ],
+          [
+            "ジュースかおちゃ"
+          ],
+          [
+            "お茶[ちゃ]かジュース"
+          ],
+          [
+            "おちゃかジュース"
+          ]
+        ],
+        "sample": "セットの飲[の]み物[もの]はジュースかお茶[ちゃ]です。",
+        "traps": [
+          {
+            "patterns": [
+              "ジュースとお茶[ちゃ]",
+              "ジュースとおちゃ",
+              "お茶[ちゃ]とジュース"
+            ],
+            "feedback": "と berarti keduanya sekaligus (“dan”). Untuk pilihan salah satu, gunakan か: ジュースかお茶[ちゃ]."
+          },
+          {
+            "patterns": [
+              "ジュースやお茶[ちゃ]",
+              "ジュースやおちゃ",
+              "お茶[ちゃ]やジュース"
+            ],
+            "feedback": "や dipakai untuk daftar contoh terbuka, bukan pilihan salah satu. Gunakan か: ジュースかお茶[ちゃ]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apa yang akan kamu makan siang ini. Jawab bahwa kamu akan makan udon atau ramen.",
+      "stem": "",
+      "explanation": "Hubungkan kedua pilihan makanan dengan partikel か: うどんかラーメン.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昼[ひる]ご飯[はん]は何[なに]を食[た]べますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "うーん、",
+            "after": "を食[た]べます。"
+          }
+        ],
+        "cues": [
+          "udon (うどん) atau ramen (ラーメン) · salah satu"
+        ],
+        "accepted": [
+          [
+            "うどんかラーメン"
+          ],
+          [
+            "ラーメンかうどん"
+          ]
+        ],
+        "sample": "うーん、うどんかラーメンを食[た]べます。",
+        "traps": [
+          {
+            "patterns": [
+              "うどんとラーメン",
+              "ラーメンとうどん"
+            ],
+            "feedback": "と berarti kamu akan makan keduanya. Untuk menyatakan pilihan “atau”, gunakan か: うどんかラーメン."
+          },
+          {
+            "patterns": [
+              "うどんやラーメン",
+              "ラーメンやうどん"
+            ],
+            "feedback": "や hanya menyebut contoh. Untuk pilihan antara dua menu, gunakan か: うどんかラーメン."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan dua alternatif dengan か di antara nomina dan membedakannya dari daftar dengan と serta か di akhir pertanyaan.",
@@ -436,11 +534,15 @@ export default {
           },
           {
             "questionId": "G051-Q6",
-            "heading": "Perbaiki letak か"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G051-Q7",
-            "heading": "Cocokkan pesanan dengan menu"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G051-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

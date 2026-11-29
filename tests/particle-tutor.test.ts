@@ -23,7 +23,8 @@ async function render(script:'kana'|'kanji'='kanji',legacy=false,practice:any=nu
 it('loads the particles tutor without changing any scored question',()=>{
  const lesson=composeLessonV2(base,source);
  expect((lesson.teaching as any).particlePages.tutor).toBeDefined();
- expect(createHash('sha256').update(JSON.stringify(source.questions)).digest('hex')).toBe('57f5a6fc0ccfef168c807cd5d7179f79b38ba1a374775f7f7248b9812b841f02');
+ expect(lesson.questions.map(q=>q.kind??'mcq')).toEqual(['mcq','mcq','star-order','production','production']);
+ expect((lesson.teaching as any).particlePages.tutor.practice.headings.map((h:any)=>h.questionId)).toEqual(lesson.questions.map(q=>q.id));
 });
 it('renders the missing meaning and formation pages from their new mockups',async()=>{
  const html=await render(),text=html.replace(/<[^>]+>/gu,'');

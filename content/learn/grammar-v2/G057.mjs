@@ -128,38 +128,138 @@ export default {
       ]
     },
     {
-      "prompt": "Perbaiki bacaan satu batang tanpa mengubah jumlah.",
-      "stem": "ペンをいちほんください。",
-      "options": [
-        "ペンをにほんください。",
-        "ペンをいっぽんください。",
-        "ペンをさんぼんください。",
-        "ペンをいちまいください。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk meminta satu buah payung memakai pencacah benda panjang.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        0,
+        3,
+        1
       ],
-      "answer": 1,
+      "options": [
+        "を",
+        "ください",
+        "傘[かさ]",
+        "一本[いっぽん]"
+      ],
+      "answer": 3,
       "feedback": [
-        "にほん mengubah jumlah menjadi dua.",
-        "いっぽん adalah bacaan satu pena.",
-        "さんぼん mengubah jumlah menjadi tiga.",
-        "いちまい adalah satu lembar, bukan bacaan 一本[いっぽん]."
+        "を menandai 傘[かさ] sebagai objek di slot kedua.",
+        "ください menutup kalimat permintaan di slot terakhir.",
+        "傘[かさ] menempati slot pertama sebelum partikel を.",
+        "Tepat. Urutannya すみません、傘[かさ]を一本[いっぽん]ください。"
       ]
     },
     {
-      "prompt": "Pilih bacaan enam batang.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan ada tiga batang pensil di atas meja.",
       "stem": "",
-      "options": [
-        "ろくほん",
-        "ろくぼん",
-        "ろっぽん",
-        "ろくまい"
-      ],
-      "answer": 2,
-      "feedback": [
-        "ろくほん bukan bacaan enam pada 本[ほん].",
-        "Di depan 本[ほん], ろく menjadi ろっ dan ほん menjadi ぽん. Bacaan lengkapnya ろっぽん.",
-        "六本[ろっぽん] dibaca ろっぽん.",
-        "ろくまい menghitung enam lembar."
-      ]
+      "explanation": "Pensil dihitung dengan 本[ほん], dan angka tiga berubah bunyi menjadi 三本[さんぼん].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "机[つくえ]の上[うえ]に鉛筆[えんぴつ]が",
+            "after": "あります。"
+          }
+        ],
+        "cues": [
+          "tiga batang (pencacah benda panjang)"
+        ],
+        "accepted": [
+          [
+            "三本[さんぼん]"
+          ],
+          [
+            "さんぼん"
+          ]
+        ],
+        "sample": "机[つくえ]の上[うえ]に鉛筆[えんぴつ]が三本[さんぼん]あります。",
+        "traps": [
+          {
+            "patterns": [
+              "さんほん",
+              "三本[さんほん]"
+            ],
+            "feedback": "Perhatikan perubahan bunyi pada angka 3 dengan 本[ほん]: dibaca 三本[さんぼん], bukan さんほん."
+          },
+          {
+            "patterns": [
+              "三枚[さんまい]",
+              "三個[さんこ]",
+              "さんまい",
+              "さんこ"
+            ],
+            "feedback": "Pensil berbentuk panjang dan ramping, sehingga pencacahnya 本[ほん]: 三本[さんぼん]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Penjual menanyakan berapa botol air yang ingin kamu beli. Minta satu botol dengan sopan.",
+      "stem": "",
+      "explanation": "Satu botol dibaca 一本[いっぽん] (bukan いちほん), lalu tutup dengan ください atau です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お水[みず]は何本[なんぼん]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "satu botol (pencacah benda panjang) · sopan"
+        ],
+        "accepted": [
+          [
+            "一本[いっぽん]ください"
+          ],
+          [
+            "いっぽんください"
+          ],
+          [
+            "一本[いっぽん]です"
+          ],
+          [
+            "いっぽんです"
+          ]
+        ],
+        "sample": "一本[いっぽん]ください。",
+        "traps": [
+          {
+            "patterns": [
+              "いちほんください",
+              "いちほんです"
+            ],
+            "feedback": "Perhatikan perubahan bunyi angka 1 dengan 本[ほん]: dibaca いっぽん, yaitu 一本[いっぽん]ください."
+          },
+          {
+            "patterns": [
+              "一枚[いちまい]ください",
+              "一個[いっこ]ください",
+              "一枚[いちまい]です",
+              "一個[いっこ]です"
+            ],
+            "feedback": "Minuman botolan dihitung memakai 本[ほん]: 一本[いっぽん]ください."
+          }
+        ]
+      }
     }
   ],
   "meaningPage": {
@@ -377,11 +477,15 @@ export default {
           },
           {
             "questionId": "G057-Q6",
-            "heading": "Perbaiki bacaan satu batang."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G057-Q7",
-            "heading": "Pilih bacaan untuk enam."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G057-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

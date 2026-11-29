@@ -265,11 +265,15 @@ export default {
           },
           {
             "questionId": "G033-Q6",
-            "heading": "Memperbaiki pertanyaan identitas"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G033-Q7",
-            "heading": "Menjawab berdasarkan rencana yang diberikan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G033-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -442,38 +446,136 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu tahu ada anggota keluarga temanmu yang akan datang. Kamu ingin bertanya secara netral siapa orangnya. Pilih revisi yang meminta identitas orang yang akan datang.",
-      "stem": "誰[だれ]は来[き]ますか。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa ibu yang memasak hari ini.",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
+      ],
       "options": [
-        "誰[だれ]が来[き]ますか。",
-        "何時[なんじ]に来[き]ますか。",
-        "誰[だれ]と来[き]ますか。",
-        "誰[だれ]が来[き]ませんか。"
+        "が",
+        "母[はは]",
+        "作[つく]ります",
+        "料理[りょうり]を"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. Pada pertanyaan netral ini, 誰[だれ] adalah subjek yang identitasnya dicari. が mengikuti kata tanya itu.",
-        "何時[なんじ]に menanyakan waktu kedatangan. Pertanyaan yang dibutuhkan mencari orangnya.",
-        "誰[だれ]と menanyakan pendamping, yaitu dengan siapa seseorang datang. Soal meminta identitas orang yang datang.",
-        "誰[だれ]が menanyakan identitas subjek. 来[き]ません mengubah pertanyaan menjadi siapa yang tidak datang."
+        "Tepat. Urutannya 今日[きょう]は母[はは]が料理[りょうり]を作[つく]ります。",
+        "母[はは] menempati slot pertama sebagai pelaku yang disorot.",
+        "作[つく]ります menutup predikat di slot terakhir.",
+        "料理[りょうり]を adalah objek langsung di slot ketiga sebelum 作[つく]ります."
       ]
     },
     {
-      "prompt": "Temanmu akan menerima tamu pada acara keluarga. Kakekmu akan datang pukul sepuluh. Kakak perempuanmu akan datang pukul sembilan. Pilih jawaban dengan が yang menyebut siapa yang akan datang pukul sepuluh.",
-      "stem": "誰[だれ]が十時[じゅうじ]に来[き]ますか。",
-      "options": [
-        "姉[あね]が十時[じゅうじ]に来[き]ます。",
-        "祖父[そふ]が九時[くじ]に来[き]ます。",
-        "祖父[そふ]が十時[じゅうじ]に来[き]ます。",
-        "祖父[そふ]が十時[じゅうじ]に帰[かえ]ります。"
-      ],
-      "answer": 2,
-      "feedback": [
-        "十時[じゅうじ]に menyebut jam yang ditanyakan. 姉[あね] adalah kakak perempuan, dan ia datang pukul sembilan.",
-        "祖父[そふ]が menyebut kakek. 九時[くじ]に berarti pukul sembilan, sementara kakek datang pukul sepuluh.",
-        "Tepat. 祖父[そふ]が menyebut kakek sebagai subjek, dan 十時[じゅうじ]に来[き]ます cocok dengan jadwal kedatangannya.",
-        "Orang dan jamnya cocok. 帰[かえ]ります berarti pulang, sementara pertanyaannya meminta siapa yang akan datang."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Seseorang dari keluargamu akan pergi ke Tokyo. Lengkapi kalimat berikut untuk menandai kakak laki-lakimu sebagai orang yang pergi.",
+      "stem": "",
+      "explanation": "Gunakan partikel が setelah 兄[あに] untuk menandai subjek yang diidentifikasi: 兄[あに]が.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "東京[とうきょう]へ行[い]きます。"
+          }
+        ],
+        "cues": [
+          "kakak laki-laki (兄[あに]) · menandai siapa yang pergi"
+        ],
+        "accepted": [
+          [
+            "兄[あに]が"
+          ],
+          [
+            "あにが"
+          ]
+        ],
+        "sample": "兄[あに]が東京[とうきょう]へ行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "兄[あに]は",
+              "あには"
+            ],
+            "feedback": "Untuk menyorot siapa pelaku yang pergi, gunakan partikel subjek が, bukan は: 兄[あに]が."
+          },
+          {
+            "patterns": [
+              "兄[あに]を",
+              "あにを"
+            ],
+            "feedback": "を menandai objek kata kerja, sedangkan pelaku tindakan memakai が: 兄[あに]が."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya siapa yang akan minum kopi. Jawab bahwa ayahmu yang akan meminumnya.",
+      "stem": "",
+      "explanation": "Saat menjawab pertanyaan 誰[だれ]が, tandai pelaku 父[ちち] dengan が lalu ikuti verba 飲[の]みます: 父[ちち]が飲[の]みます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "誰[だれ]がコーヒーを飲[の]みますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ayah saya (父[ちち]) yang minum (飲[の]みます)"
+        ],
+        "accepted": [
+          [
+            "父[ちち]が飲[の]みます"
+          ],
+          [
+            "ちちがのみます"
+          ],
+          [
+            "父[ちち]がコーヒーを飲[の]みます"
+          ],
+          [
+            "ちちがコーヒーをのみます"
+          ]
+        ],
+        "sample": "父[ちち]が飲[の]みます。",
+        "traps": [
+          {
+            "patterns": [
+              "父[ちち]は飲[の]みます",
+              "ちちはのみます",
+              "父[ちち]はコーヒーを飲[の]みます",
+              "ちちはコーヒーをのみます"
+            ],
+            "feedback": "Jawaban untuk pertanyaan 誰[だれ]が memakai が setelah pelaku, bukan は: 父[ちち]が飲[の]みます."
+          },
+          {
+            "patterns": [
+              "父[ちち]を飲[の]みます",
+              "ちちをのみます"
+            ],
+            "feedback": "父[ちち] adalah subjek yang minum, jadi pakai が bukan を: 父[ちち]が飲[の]みます."
+          }
+        ]
+      }
     }
   ],
   "summary": [

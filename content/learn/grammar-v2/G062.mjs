@@ -289,11 +289,15 @@ export default {
           },
           {
             "questionId": "G062-Q6",
-            "heading": "Memeriksa catatan hari Sabtu"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G062-Q7",
-            "heading": "Kabar tentang Mina"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G062-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -474,38 +478,141 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu membuat catatan bahwa Sabtu lalu kamu tidak makan kari. Bentuk awalnya 食[た]べません (tidak makan). Pilih perbaikan kalimatnya.",
-      "stem": "土曜日[どようび]はカレーを食[た]べませでした。",
-      "options": [
-        "土曜日[どようび]はカレーを食[た]べませんでした。",
-        "土曜日[どようび]はカレーを食[た]べました。",
-        "土曜日[どようび]はカレーを食[た]べません。",
-        "土曜日[どようび]はカレーを食[た]べますませんでした。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa kamu tidak minum kopi tadi pagi.",
+      "stem": "",
+      "starOrder": {
+        "before": "今朝[けさ]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 0,
+      "options": [
+        "飲[の]み",
+        "コーヒー",
+        "ませんでした",
+        "を"
+      ],
+      "answer": 3,
       "feedback": [
-        "Pertahankan ん pada 食[た]べません, lalu tambahkan でした. Bentuk ini melaporkan bahwa kamu tidak makan kari pada Sabtu lalu.",
-        "食[た]べました sudah tepat sebagai bentuk lampau afirmatif. Kalimat ini menyatakan bahwa kamu makan kari pada hari itu.",
-        "食[た]べません gramatikal untuk konteks nonlampau. Catatan ini membahas Sabtu yang sudah lewat.",
-        "食[た]べますませんでした menumpuk ます dan ません. Mulai dari 食[た]べません, lalu tambahkan でした."
+        "飲[の]み adalah batang bentuk ます pada slot ketiga sebelum ませんでした.",
+        "コーヒー menjadi objek di slot pertama sebelum を.",
+        "ませんでした menutup bentuk lampau negatif sopan di slot terakhir.",
+        "Tepat. Urutannya 今朝[けさ]はコーヒーを飲[の]みませんでした。"
       ]
     },
     {
-      "prompt": "Kelas belajar bersama diadakan minggu lalu. Mina tidak datang saat itu. Lengkapi laporan berikut. Bentuk awalnya 来[き]ません (tidak datang).",
-      "stem": "先週[せんしゅう]、ミナさんは＿＿。",
-      "options": [
-        "来[き]ません",
-        "来[き]ました",
-        "来[き]ませんでした",
-        "来[き]ませんました"
-      ],
-      "answer": 2,
-      "feedback": [
-        "来[き]ません adalah bentuk negatif nonlampau. Untuk laporan minggu lalu, tambahkan でした.",
-        "来[き]ました melaporkan bahwa Mina datang. Laporan yang diminta menyatakan bahwa Mina tidak datang.",
-        "来[き]ません tetap utuh dan diikuti でした. Bentuk ini melaporkan bahwa Mina tidak datang minggu lalu.",
-        "来[き]ません sudah menyatakan penyangkalan. Untuk membentuk lampau, tambahkan でした setelah ません."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu tidak keluar rumah karena kemarin hujan.",
+      "stem": "",
+      "explanation": "Ubah 出[で]かける menjadi bentuk lampau negatif sopan 出[で]かけませんでした.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]は雨[あめ]でしたから、どこへも",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak keluar (出[で]かける) · lampau negatif sopan"
+        ],
+        "accepted": [
+          [
+            "出[で]かけませんでした"
+          ],
+          [
+            "でかけませんでした"
+          ]
+        ],
+        "sample": "昨日[きのう]は雨[あめ]でしたから、どこへも出[で]かけませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]かけません",
+              "でかけません"
+            ],
+            "feedback": "Tambahkan でした di belakang ません untuk waktu lampau: 出[で]かけませんでした."
+          },
+          {
+            "patterns": [
+              "出[で]かけました",
+              "でかけました"
+            ],
+            "feedback": "どこへも berpasangan dengan bentuk negatif: 出[で]かけませんでした."
+          },
+          {
+            "patterns": [
+              "出[で]かけないでした",
+              "でかけないでした"
+            ],
+            "feedback": "Bentuk lampau negatif sopan untuk kata kerja adalah ませんでした: 出[で]かけませんでした."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu belajar bahasa Jepang pada hari Minggu. Jawab dengan sopan bahwa kamu tidak belajar.",
+      "stem": "",
+      "explanation": "Bentuk lampau negatif sopan dari 勉強[べんきょう]する adalah 勉強[べんきょう]しませんでした.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日曜日[にちようび]に日本語[にほんご]を勉強[べんきょう]しましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak belajar (勉強[べんきょう]する) · lampau negatif sopan"
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]しませんでした"
+          ],
+          [
+            "べんきょうしませんでした"
+          ],
+          [
+            "日本語[にほんご]を勉強[べんきょう]しませんでした"
+          ],
+          [
+            "にほんごをべんきょうしませんでした"
+          ]
+        ],
+        "sample": "いいえ、勉強[べんきょう]しませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]しません",
+              "べんきょうしません"
+            ],
+            "feedback": "勉強[べんきょう]しません adalah bentuk kini/akan datang. Tambahkan でした: 勉強[べんきょう]しませんでした."
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]しました",
+              "べんきょうしました"
+            ],
+            "feedback": "いいえ memerlukan penyangkalan lampau: 勉強[べんきょう]しませんでした."
+          }
+        ]
+      }
     }
   ],
   "formation": {

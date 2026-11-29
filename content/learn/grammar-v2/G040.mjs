@@ -246,11 +246,15 @@ export default {
           },
           {
             "questionId": "G040-Q6",
-            "heading": "Pertahankan makna saat memperbaiki bentuk."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G040-Q7",
-            "heading": "Lengkapi deskripsi positif sopan."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G040-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -414,38 +418,126 @@ export default {
       ]
     },
     {
-      "prompt": "Pemula ingin menyatakan “Rumah itu besar” secara sopan. Pilih perbaikan yang mempertahankan maknanya.",
-      "stem": "あの家[いえ]は大[おお]きいなです。",
-      "options": [
-        "あの家[いえ]は大[おお]きです。",
-        "あの家[いえ]は大[おお]きいです。",
-        "あの家[いえ]は大[おお]きいます。",
-        "あの家[いえ]は小[ちい]さいです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa buku ini sangat menarik.",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        1,
+        3,
+        0
       ],
-      "answer": 1,
-      "feedback": [
-        "い terakhir harus tetap ada pada predikat positif 大[おお]きいです.",
-        "Tepat. Hapus な yang tidak diperlukan dan pertahankan 大[おお]きい sebelum です.",
-        "ます tidak menutup predikat kata sifat い pada pola ini.",
-        "Kalimat ini gramatikal, tetapi berarti rumah itu kecil sehingga mengubah deskripsi yang dimaksud."
-      ]
-    },
-    {
-      "prompt": "Lengkapi deskripsi positif sopan buku yang menarik.",
-      "stem": "この本[ほん]は面白[おもしろ]い＿＿。",
       "options": [
-        "ます",
-        "なです",
-        "か",
-        "です"
+        "です",
+        "とても",
+        "この本[ほん]は",
+        "面白[おもしろ]い"
       ],
       "answer": 3,
       "feedback": [
-        "ます dipakai dengan pangkal kata kerja, bukan langsung setelah 面白[おもしろ]い.",
-        "な tidak disisipkan antara kata sifat い dan です.",
-        "か saja tidak membentuk pernyataan positif sopan yang diminta; juga mengubahnya menjadi pertanyaan.",
-        "Tepat. 面白[おもしろ]いです mempertahankan い dan menutup deskripsi dengan sopan."
+        "です menutup kalimat adjektiva-い sopan di slot terakhir.",
+        "とても (“sangat”) berada di slot kedua sebelum adjektiva.",
+        "この本[ほん]は menjadi topik kalimat di slot pertama.",
+        "Tepat. Urutannya この本[ほん]はとても面白[おもしろ]いです。"
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk mengatakan secara sopan bahwa hari ini panas.",
+      "stem": "",
+      "explanation": "Pertahankan akhiran い pada 暑[あつ]い lalu tambahkan です: 暑[あつ]いです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今日[きょう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "panas (暑[あつ]い) · sopan"
+        ],
+        "accepted": [
+          [
+            "暑[あつ]いです"
+          ],
+          [
+            "あついです"
+          ]
+        ],
+        "sample": "今日[きょう]は暑[あつ]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "暑[あつ]い",
+              "あつい"
+            ],
+            "feedback": "Tambahkan です di belakang 暑[あつ]い agar menjadi bentuk sopan: 暑[あつ]いです."
+          },
+          {
+            "patterns": [
+              "あつです"
+            ],
+            "feedback": "Jangan hapus huruf い sebelum です pada adjektiva-い: 暑[あつ]いです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan kesanmu tentang sebuah film. Jawab secara sopan bahwa film itu sangat menyenangkan.",
+      "stem": "",
+      "explanation": "Gunakan adjektiva-い 楽[たの]しい diikuti です secara langsung: 楽[たの]しいです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この映画[えいが]はどうですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menyenangkan (楽[たの]しい) · sopan"
+        ],
+        "accepted": [
+          [
+            "楽[たの]しいです"
+          ],
+          [
+            "たのしいです"
+          ]
+        ],
+        "sample": "とても楽[たの]しいです。",
+        "traps": [
+          {
+            "patterns": [
+              "たのしです"
+            ],
+            "feedback": "Pertahankan akhiran い sebelum です: 楽[たの]しいです."
+          },
+          {
+            "patterns": [
+              "楽[たの]しいなです",
+              "たのしいなです"
+            ],
+            "feedback": "Adjektiva-い tidak memakai な sebelum です: 楽[たの]しいです."
+          }
+        ]
+      }
     }
   ]
 };

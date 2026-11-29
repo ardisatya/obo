@@ -256,11 +256,15 @@ export default {
           },
           {
             "questionId": "G037-Q6",
-            "heading": "Memeriksa catatan perlengkapan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G037-Q7",
-            "heading": "Kabar dari rumah"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G037-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -436,38 +440,136 @@ export default {
       ]
     },
     {
-      "prompt": "Catatan perlengkapan ini dimaksudkan untuk menyampaikan “Ada buku di ruang kelas”. Pilih perbaikan yang tetap menyebut bendanya sekaligus tempatnya.",
-      "stem": "教室[きょうしつ]で本[ほん]があります。",
-      "options": [
-        "本[ほん]があります。",
-        "教室[きょうしつ]に本[ほん]があります。",
-        "教室[きょうしつ]が本[ほん]にあります。",
-        "家[いえ]に本[ほん]があります。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa ada buku di atas meja.",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        2,
+        3,
+        0
       ],
-      "answer": 1,
-      "feedback": [
-        "本[ほん]があります gramatikal dan menyebut bukunya. Catatan yang diminta juga harus menyebut ruang kelas.",
-        "教室[きょうしつ]に menandai tempat keberadaan buku. 本[ほん]が menunjukkan benda yang ada. Kedua informasi tetap tersampaikan.",
-        "Susunan ini menukar peran ruang kelas dan buku. に perlu mengikuti ruang kelas sebagai tempat, dan が perlu mengikuti buku sebagai benda yang ada.",
-        "Kalimat ini gramatikal untuk menyebut buku di rumah. Lokasi yang diminta adalah ruang kelas."
-      ]
-    },
-    {
-      "prompt": "Kamu baru memastikan ada peta di rumah. Temanmu belum tahu tempatnya. Lengkapi kabar yang akan kamu kirim agar ia tahu benda dan lokasinya.",
-      "stem": "家[いえ]＿＿地図[ちず]＿＿あります。",
       "options": [
-        "が ／ に",
-        "で ／ が",
-        "に ／ を",
-        "に ／ が"
+        "があります",
+        "机[つくえ]の上[うえ]",
+        "に",
+        "本[ほん]"
       ],
       "answer": 3,
       "feedback": [
-        "Urutan ini menukar fungsi kedua partikel. 家[いえ] perlu diikuti に sebagai tempat, lalu 地図[ちず] diikuti が sebagai benda yang ada.",
-        "が sudah tepat untuk peta. Pakai に setelah 家[いえ] untuk menyatakan tempat peta berada dalam pola ini.",
-        "に sudah tepat untuk rumah. Dalam pola keberadaan, peta diikuti が karena peta adalah benda yang dinyatakan ada.",
-        "家[いえ]に menyebut rumah sebagai tempat dan 地図[ちず]が menyebut peta. あります melengkapi laporan bahwa ada peta di rumah."
+        "があります menutup pernyataan keberadaan benda di slot terakhir.",
+        "机[つくえ]の上[うえ] menyebut posisi tempat di slot pertama.",
+        "に menandai tempat keberadaan di slot kedua.",
+        "Tepat. Urutannya 机[つくえ]の上[うえ]に本[ほん]があります。"
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk memberi tahu bahwa ada bank di depan stasiun.",
+      "stem": "",
+      "explanation": "Gunakan に setelah tempat 駅[えき]の前[まえ] dan が setelah benda/bangunan 銀行[ぎんこう]: 駅[えき]の前[まえ]に銀行[ぎんこう]が.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "あります。"
+          }
+        ],
+        "cues": [
+          "di depan stasiun (駅[えき]の前[まえ]) ada bank (銀行[ぎんこう])"
+        ],
+        "accepted": [
+          [
+            "駅[えき]の前[まえ]に銀行[ぎんこう]が"
+          ],
+          [
+            "えきのまえにぎんこうが"
+          ]
+        ],
+        "sample": "駅[えき]の前[まえ]に銀行[ぎんこう]があります。",
+        "traps": [
+          {
+            "patterns": [
+              "駅[えき]の前[まえ]で銀行[ぎんこう]が",
+              "えきのまえでぎんこうが"
+            ],
+            "feedback": "Lokasi keberadaan dengan あります memakai に, bukan で: 駅[えき]の前[まえ]に銀行[ぎんこう]が."
+          },
+          {
+            "patterns": [
+              "駅[えき]の前[まえ]に銀行[ぎんこう]を",
+              "えきのまえにぎんこうを"
+            ],
+            "feedback": "Subjek yang berada di sana ditandai oleh が, bukan を: 駅[えき]の前[まえ]に銀行[ぎんこう]が."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apa isi tasmu. Jawab bahwa di dalam tas ada dompet.",
+      "stem": "",
+      "explanation": "Gunakan pola lokasi に + benda があります: かばんの中[なか]に財布[さいふ]があります.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "かばんの中[なか]に何[なに]がありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "di dalam tas (かばんの中[なか]) ada dompet (財布[さいふ])"
+        ],
+        "accepted": [
+          [
+            "かばんの中[なか]に財布[さいふ]があります"
+          ],
+          [
+            "かばんのなかにさいふがあります"
+          ],
+          [
+            "財布[さいふ]があります"
+          ],
+          [
+            "さいふがあります"
+          ]
+        ],
+        "sample": "かばんの中[なか]に財布[さいふ]があります。",
+        "traps": [
+          {
+            "patterns": [
+              "かばんの中[なか]で財布[さいふ]があります",
+              "かばんのなかでさいふがあります"
+            ],
+            "feedback": "Lokasi benda yang ada di dalam tas memakai に, bukan で: かばんの中[なか]に財布[さいふ]があります."
+          },
+          {
+            "patterns": [
+              "かばんの中[なか]に財布[さいふ]がいます",
+              "かばんのなかにさいふがいます",
+              "財布[さいふ]がいます",
+              "さいふがいます"
+            ],
+            "feedback": "財布[さいふ] adalah benda mati, jadi gunakan あります bukan います: かばんの中[なか]に財布[さいふ]があります."
+          }
+        ]
+      }
     }
   ],
   "formation": {

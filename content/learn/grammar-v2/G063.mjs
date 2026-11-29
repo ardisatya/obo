@@ -135,38 +135,134 @@ export default {
       ]
     },
     {
-      "prompt": "Kemarin Yui libur. Ia ingin mencatat status itu dalam satu pernyataan sopan. Ganti bagian akhir yang keliru pada kalimat berikut sambil mempertahankan waktu dan nomina.",
-      "stem": "昨日[きのう]は休[やす]みです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menjelaskan cuaca pada hari Sabtu yang lalu.",
+      "stem": "",
+      "starOrder": {
+        "before": "先週[せんしゅう]の",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
+      ],
       "options": [
-        "昨日[きのう]は休[やす]みです。",
-        "今日[きょう]は休[やす]みです。",
-        "昨日[きのう]は休[やす]みでしたか。",
-        "昨日[きのう]は休[やす]みでした。"
+        "いい",
+        "土曜日[どようび]は",
+        "でした",
+        "天気[てんき]"
       ],
       "answer": 3,
       "feedback": [
-        "Hari dan nominanya sudah sesuai. Ganti です dengan でした untuk menyatakan status kemarin.",
-        "Kalimat ini wajar untuk jadwal hari ini. Yui sedang mencatat liburnya kemarin.",
-        "でした sudah menunjukkan waktu lampau. Hilangkan か agar hasilnya menjadi pernyataan yang diminta.",
-        "Tepat. 休[やす]み tetap sama dan でした menempatkan status libur pada kemarin."
+        "いい menerangkan 天気[てんき] pada slot kedua.",
+        "土曜日[どようび]は menjadi topik waktu di slot pertama.",
+        "でした menutup pernyataan nomina lampau sopan di slot terakhir.",
+        "Tepat. Urutannya 先週[せんしゅう]の土曜日[どようび]はいい天気[てんき]でした。"
       ]
     },
     {
-      "prompt": "Mio (A) sedang mencocokkan jadwal kerja dengan Ken (B). Ia menanyakan jadwal Ken kemarin. Baca percakapan mereka. Fakta apa yang dikonfirmasi Ken?",
-      "stem": "A: 昨日[きのう]は仕事[しごと]でしたか。\nB: はい、仕事[しごと]でした。",
-      "options": [
-        "Kemarin adalah hari kerja Ken.",
-        "Kemarin Mio masuk kerja.",
-        "Hari ini Ken masuk kerja.",
-        "Kemarin Ken libur."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 仕事[しごと]でした mengonfirmasi bahwa kemarin adalah hari kerja Ken.",
-        "Mio yang bertanya. Jadwal yang sedang diperiksa adalah jadwal Ken.",
-        "Waktunya sudah disebut pada pertanyaan: 昨日[きのう] berarti kemarin. Jadwal hari ini belum dibahas.",
-        "仕事[しごと] menyebut jadwal kerja. Ken mengonfirmasi bahwa kemarin adalah hari kerjanya."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kemarin adalah hari libur sekolah.",
+      "stem": "",
+      "explanation": "Pasangkan nomina 休[やす]み dengan kopula lampau sopan でした.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]は学校[がっこう]の",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "hari libur (休[やす]み) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "休[やす]みでした"
+          ],
+          [
+            "やすみでした"
+          ]
+        ],
+        "sample": "昨日[きのう]は学校[がっこう]の休[やす]みでした。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]みです",
+              "やすみです"
+            ],
+            "feedback": "昨日[きのう] merujuk pada masa lalu, jadi ubah です menjadi でした: 休[やす]みでした."
+          },
+          {
+            "patterns": [
+              "休[やす]みかったです",
+              "やすみかったです"
+            ],
+            "feedback": "休[やす]み adalah nomina, bukan kata sifat-i. Gunakan でした: 休[やす]みでした."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya bagaimana cuaca saat piknik kemarin. Jawab dengan sopan bahwa cuaca cerah.",
+      "stem": "",
+      "explanation": "Pasangkan nomina cuaca 晴[は]れ dengan kopula lampau sopan でした.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昨日[きのう]のピクニック、天気[てんき]はどうでしたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "cerah (晴[は]れ) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "晴[は]れでした"
+          ],
+          [
+            "はれでした"
+          ],
+          [
+            "いい天気[てんき]でした"
+          ],
+          [
+            "いいてんきでした"
+          ]
+        ],
+        "sample": "晴[は]れでした。",
+        "traps": [
+          {
+            "patterns": [
+              "晴[は]れです",
+              "はれです"
+            ],
+            "feedback": "Untuk menceritakan cuaca kemarin, pakai bentuk lampau 晴[は]れでした."
+          },
+          {
+            "patterns": [
+              "晴[は]れかったです",
+              "はれかったです"
+            ],
+            "feedback": "晴[は]れ adalah nomina sehingga langsung diikuti でした: 晴[は]れでした."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan identitas atau status pada waktu lampau dengan predikat nomina afirmatif sopan.",
@@ -419,11 +515,15 @@ export default {
           },
           {
             "questionId": "G063-Q6",
-            "heading": "Perbaiki bentuk setelah nomina"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G063-Q7",
-            "heading": "Pahami jawaban tentang jadwal"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G063-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

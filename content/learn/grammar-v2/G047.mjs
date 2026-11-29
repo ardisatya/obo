@@ -133,38 +133,135 @@ export default {
       ]
     },
     {
-      "prompt": "Sora ingin memesan kari. Perbaiki kalimat berikut dengan pola lengkap yang memakai を. Pertahankan barang yang ia pesan dan akhir ください.",
-      "stem": "カレーがください。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk memesan teh dingin dengan sopan.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
+      ],
       "options": [
-        "カレーがください。",
-        "カレーください。",
-        "カレーにください。",
-        "カレーをください。"
+        "お茶[ちゃ]",
+        "冷[つめ]たい",
+        "ください",
+        "を"
       ],
       "answer": 3,
       "feedback": [
-        "が masih terbawa dari kalimat awal. Pada pola lengkap dengan ください, barang yang diminta ditandai を.",
-        "Bentuk ini wajar terdengar saat memesan. Tugas ini meminta pola lengkap, jadi tulis を setelah カレー.",
-        "に tidak menandai kari sebagai barang yang diminta pada pola ini. Pasangkan カレー dengan を.",
-        "Tepat. カレー tetap menjadi barang yang diminta. を berada setelah カレー dan sebelum ください."
+        "お茶[ちゃ] berada di slot kedua setelah kata sifat 冷[つめ]たい.",
+        "冷[つめ]たい menerangkan お茶[ちゃ] di slot pertama.",
+        "ください menutup kalimat permintaan sopan di slot terakhir.",
+        "Tepat. Urutannya すみません、冷[つめ]たいお茶[ちゃ]をください。"
       ]
     },
     {
-      "prompt": "Di depan etalase, Ken (A) menunjuk roti yang terletak di sebelah kue. Penjual (B) melihat ke arah yang sama. Apa yang disampaikan Ken?",
-      "stem": "A: これをください。\nB: はい。",
-      "options": [
-        "Ia meminta roti yang ditunjuk.",
-        "Ia meminta kue di sebelah roti.",
-        "Ia meminta roti dan kue sekaligus.",
-        "Ia mengatakan bahwa ia suka roti."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. これ merujuk pada roti yang Ken tunjuk. をください membuatnya menjadi permintaan.",
-        "Kue ada di sebelah roti, tetapi Ken menunjuk roti. Itulah barang yang dirujuk oleh これ.",
-        "Arah tunjuk Ken hanya menetapkan roti sebagai rujukan. Kue tidak ikut dalam pesanan.",
-        "Ucapan Ken adalah permintaan. Ia memakai ください sehingga penjual tahu barang yang ia minta."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk memesan kari kepada pelayan secara sopan.",
+      "stem": "",
+      "explanation": "Pasangkan nomina pesanan カレー dengan をください: カレーをください.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "memesan kari (カレー) · sopan"
+        ],
+        "accepted": [
+          [
+            "カレーをください"
+          ],
+          [
+            "カレーを下[くだ]さい"
+          ]
+        ],
+        "sample": "すみません、カレーをください。",
+        "traps": [
+          {
+            "patterns": [
+              "カレーがください"
+            ],
+            "feedback": "Gunakan partikel を sebelum ください untuk benda yang dipesan: カレーをください."
+          },
+          {
+            "patterns": [
+              "カレーください",
+              "カレーです"
+            ],
+            "feedback": "Gunakan pola lengkap 〜をください agar terdengar jelas dan sopan: カレーをください."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Pelayan menanyakan pesanan minumanmu. Pesanlah air putih dengan sopan.",
+      "stem": "",
+      "explanation": "Sebutkan 水[みず] (atau お水[みず]) lalu tutup dengan をください.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いらっしゃいませ。何[なに]がいいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "memesan air (水[みず]) dengan sopan"
+        ],
+        "accepted": [
+          [
+            "水[みず]をください"
+          ],
+          [
+            "みずをください"
+          ],
+          [
+            "お水[みず]をください"
+          ],
+          [
+            "おみずをください"
+          ]
+        ],
+        "sample": "水[みず]をください。",
+        "traps": [
+          {
+            "patterns": [
+              "水[みず]がください",
+              "みずがください",
+              "お水[みず]がください"
+            ],
+            "feedback": "Partikel untuk objek pesanan sebelum ください adalah を, bukan が: 水[みず]をください."
+          },
+          {
+            "patterns": [
+              "水[みず]です",
+              "みずです",
+              "水[みず]をです"
+            ],
+            "feedback": "Untuk memesan langsung kepada pelayan, gunakan 〜をください: 水[みず]をください."
+          }
+        ]
+      }
     }
   ],
   "goal": "Meminta barang, makanan, atau minuman dengan Nをください dan memperjelas barang yang dimaksud.",
@@ -422,11 +519,15 @@ export default {
           },
           {
             "questionId": "G047-Q6",
-            "heading": "Lengkapi permintaan kari"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G047-Q7",
-            "heading": "Pahami barang yang ditunjuk"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G047-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

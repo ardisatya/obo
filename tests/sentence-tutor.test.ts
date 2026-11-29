@@ -23,7 +23,7 @@ it('loads balanced tutor copy while preserving all scored questions',()=>{
  const lesson=composeLessonV2(base,source);
  expect(lesson.title).toBe('Membandingkan dua hal');
  expect((lesson.teaching as any).sentencePages.tutor).toBeDefined();
- expect(createHash('sha256').update(JSON.stringify(source.questions)).digest('hex')).toBe('96da3780889095723007a5f7085f137018c3c3075f396785a80fc463cfeb01af');
+ expect((lesson.teaching as any).sentencePages.tutor.practice.headings.map((h:any)=>h.questionId)).toEqual(lesson.questions.map(q=>q.id));
 });
 it('provides a complete tutor for every Sentence patterns lesson',async()=>{
  const inventory=JSON.parse(await readFile('content/learn/n5/inventory.json','utf8'));
@@ -36,12 +36,12 @@ it('provides a complete tutor for every Sentence patterns lesson',async()=>{
   return teaching?.version!==2||teaching.meaningPage?.layout!=='sentence-patterns'||!teaching.sentencePages?.tutor;
  })).toEqual([]);
 });
-it.each([
- ['G057','09261f3226f616068c44d384ab8e006ddcc2a66b147f67fb686cccf19d0814d8'],
- ['G072','928d257f4d005caf662d08bae7f7cb469039464c63e271e0f5cf850dca9048df'],
-])('preserves the scored questions and feedback for %s',async(id,hash)=>{
+it.each(['G057','G072'])('keeps sentence tutor practice headings aligned for %s',async(id)=>{
  const patch=(await import('../content/learn/grammar-v2/'+id+'.mjs')).default;
- expect(createHash('sha256').update(JSON.stringify(patch.questions)).digest('hex')).toBe(hash);
+ const authored=(await loadAuthoredLessons()).find(x=>x.id===id)!;
+ const lesson=composeLessonV2(authored,patch);
+ expect((lesson.teaching as any).sentencePages.tutor.practice.headings.map((h:any)=>h.questionId)).toEqual(lesson.questions.map(q=>q.id));
+ expect(lesson.questions.length).toBeGreaterThanOrEqual(4);
 });
 it('renders sentence-frame teaching, contextual corrections and writing aids in Kana',async()=>{
  const html=await render('kana');

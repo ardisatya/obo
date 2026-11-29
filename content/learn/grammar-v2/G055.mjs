@@ -192,38 +192,137 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin meminta tiga roti sejenis di toko roti dan menyebut barangnya langsung kepada penjaga. Kamu membaca pesanan di bawah ini. Pilih perbaikan bacaan jumlah sambil mempertahankan barang dan jumlahnya.",
-      "stem": "パンをさんつください。",
-      "options": [
-        "パンをみつください。",
-        "パンをふたつください。",
-        "パンを三[みっ]つください。",
-        "パンをさんつください。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menunjuk barang di dekatmu dan meminta dua buah.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 2,
+      "options": [
+        "を",
+        "これ",
+        "ください",
+        "二[ふた]つ"
+      ],
+      "answer": 3,
       "feedback": [
-        "Untuk tiga dengan 〜つ, ada っ kecil sebelum つ. Bentuk utuhnya dibaca みっつ.",
-        "ふたつ adalah bacaan yang benar untuk dua. Pesananmu memerlukan tiga roti.",
-        "三[みっ]つ dibaca みっつ. Barang tetap roti dan jumlahnya tetap tiga.",
-        "さん adalah bacaan angka yang tidak langsung digabung dengan つ untuk menyebut tiga barang. Gunakan みっつ dalam pesanan ini."
+        "を menandai objek これ di slot kedua sebelum jumlah.",
+        "これ menempati slot pertama untuk menunjuk barang di dekatmu.",
+        "ください menutup permintaan sopan di slot terakhir.",
+        "Tepat. Urutannya すみません、これを二[ふた]つください。"
       ]
     },
     {
-      "prompt": "A, pelanggan, menunjuk baki jeruk mandarin di dekat A. B, penjaga kios, melihat baki itu. Setelah memastikan jenis buahnya, B menanyakan jumlah. A ingin satu jeruk mandarin. Lengkapi giliran A dengan bentuk lengkap yang memakai これを dan jumlah dengan 〜つ.",
-      "stem": "B: いくつですか。\nA: ＿＿",
-      "options": [
-        "これを一[ひと]つください。",
-        "これを三[みっ]つください。",
-        "りんごを一[ひと]つください。",
-        "これをください。"
-      ],
-      "answer": 0,
-      "feedback": [
-        "これ tetap merujuk pada jeruk mandarin yang ditunjuk dan 一[ひと]つ menyebut satu buah.",
-        "Buahnya sesuai, tetapi 三[みっ]つ meminta tiga buah.",
-        "Jumlahnya satu, tetapi りんご mengganti pilihan menjadi apel.",
-        "Ini permintaan yang wajar jika jumlah sudah jelas dari konteks. Di sini penjaga sedang menanyakan jumlah, jadi sertakan 一[ひと]つ."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Kamu menunjuk nampan apel tepat di depanmu. Lengkapi kalimat untuk meminta tiga buah.",
+      "stem": "",
+      "explanation": "Letakkan jumlah 三[みっ]つ setelah これを, lalu tutup dengan ください: これを三[みっ]つください.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "minta ini (これ) tiga buah (三[みっ]つ)"
+        ],
+        "accepted": [
+          [
+            "これを三[みっ]つください"
+          ],
+          [
+            "これをみっつください"
+          ],
+          [
+            "これを三[みっ]つ下[くだ]さい"
+          ]
+        ],
+        "sample": "すみません、これを三[みっ]つください。",
+        "traps": [
+          {
+            "patterns": [
+              "これを三[さん]ください",
+              "これをさんください"
+            ],
+            "feedback": "Untuk menghitung jumlah benda umum, gunakan 三[みっ]つ bukan angka polos 三[さん]: これを三[みっ]つください."
+          },
+          {
+            "patterns": [
+              "これを三[みっ]つをください",
+              "これをみっつをください"
+            ],
+            "feedback": "Partikel を cukup diletakkan setelah これ saja, tidak diulang setelah 三[みっ]つ: これを三[みっ]つください."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Penjaga toko merekomendasikan jeruk mandarin di dekatnya. Minta satu buah dengan sopan.",
+      "stem": "",
+      "explanation": "Gunakan それを一[ひと]つください untuk menunjuk barang di dekat penjual dan meminta satu buah.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このみかんはおいしいですよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "じゃあ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "minta itu (それ) satu buah (一[ひと]つ)"
+        ],
+        "accepted": [
+          [
+            "それを一[ひと]つください"
+          ],
+          [
+            "それをひとつください"
+          ],
+          [
+            "これを一[ひと]つください"
+          ],
+          [
+            "これをひとつください"
+          ]
+        ],
+        "sample": "じゃあ、それを一[ひと]つください。",
+        "traps": [
+          {
+            "patterns": [
+              "それを一[いち]ください",
+              "それをいちください"
+            ],
+            "feedback": "Untuk “satu buah”, pakai 一[ひと]つ bukan angka polos 一[いち]: それを一[ひと]つください."
+          },
+          {
+            "patterns": [
+              "それを一[ひと]つをください",
+              "それをひとつをください"
+            ],
+            "feedback": "Tidak perlu menambahkan を lagi setelah 一[ひと]つ: それを一[ひと]つください."
+          }
+        ]
+      }
     }
   ],
   "demonstrativePages": {
@@ -457,11 +556,15 @@ export default {
           },
           {
             "questionId": "G055-Q6",
-            "heading": "Perbaiki bacaan untuk tiga unit."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G055-Q7",
-            "heading": "Pesan satu jeruk mandarin."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G055-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

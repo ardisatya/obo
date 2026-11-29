@@ -256,11 +256,15 @@ export default {
           },
           {
             "questionId": "G035-Q6",
-            "heading": "Memeriksa kalimat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G035-Q7",
-            "heading": "Benda yang tertinggal"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G035-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -426,38 +430,132 @@ export default {
       ]
     },
     {
-      "prompt": "Catatan ini dimaksudkan untuk melaporkan “Ada kamus” dengan sopan. Pilih versi yang menyampaikan maksud itu dengan benar.",
-      "stem": "辞書[じしょ]がありますです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu memiliki kamus bahasa Inggris.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3
+      ],
       "options": [
-        "辞書[じしょ]です。",
-        "辞書[じしょ]があります。",
-        "本[ほん]があります。",
-        "辞書[じしょ]がありますか。"
+        "辞書[じしょ]",
+        "が",
+        "英語[えいご]の",
+        "あります"
       ],
       "answer": 1,
       "feedback": [
-        "辞書[じしょ]です gramatikal untuk menyatakan bahwa sesuatu adalah kamus. Catatan ini bermaksud memberi tahu bahwa ada kamus.",
-        "Pertahankan 辞書[じしょ]が dan akhiri kalimat dengan あります. Kata kerja itu sudah berbentuk sopan.",
-        "Susunannya gramatikal untuk melaporkan keberadaan buku, sesuai arti 本[ほん]. Catatan ini membahas kamus.",
-        "Kalimat ini gramatikal sebagai pertanyaan tentang ada atau tidaknya kamus. Catatan ini perlu melaporkan keberadaannya."
+        "辞書[じしょ] menempati slot kedua setelah 英語[えいご]の.",
+        "Tepat. Urutannya わたしは英語[えいご]の辞書[じしょ]があります。",
+        "英語[えいご]の menerangkan 辞書[じしょ] di slot pertama.",
+        "あります menutup pernyataan kepemilikan benda mati di slot terakhir."
       ]
     },
     {
-      "prompt": "Setelah kegiatan selesai, kamu dan teman mengecek barang yang tertinggal. Kamu menemukan tas dan ingin melaporkan bahwa ada tas. Lengkapi kalimatnya.",
-      "stem": "鞄[かばん]＿＿。",
-      "options": [
-        "がありますか",
-        "です",
-        "をあります",
-        "があります"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Bentuk ini menghasilkan pertanyaan “Ada tas?” Kamu sudah melihat tasnya dan sedang memberi tahu teman tentang temuanmu.",
-        "鞄[かばん]です gramatikal untuk memberi tahu bahwa benda yang dimaksud adalah tas. Di sini kamu ingin melaporkan bahwa ada tas.",
-        "Dalam susunan dasar ini, benda yang dinyatakan ada ditandai dengan が. Pakai が setelah 鞄[かばん].",
-        "鞄[かばん]があります menyatakan dengan sopan bahwa ada tas. Kalian sudah tahu tempat yang sedang diperiksa."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk mengatakan bahwa kamu memiliki sepeda.",
+      "stem": "",
+      "explanation": "Sepeda adalah benda mati, jadi gunakan 自転車[じてんしゃ] diikuti があります: 自転車[じてんしゃ]があります.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "punya sepeda (自転車[じてんしゃ]) · benda mati · sopan"
+        ],
+        "accepted": [
+          [
+            "自転車[じてんしゃ]があります"
+          ],
+          [
+            "じてんしゃがあります"
+          ]
+        ],
+        "sample": "わたしは自転車[じてんしゃ]があります。",
+        "traps": [
+          {
+            "patterns": [
+              "自転車[じてんしゃ]がいます",
+              "じてんしゃがいます"
+            ],
+            "feedback": "がいます hanya untuk orang atau hewan; benda mati seperti 自転車[じてんしゃ] memakai があります."
+          },
+          {
+            "patterns": [
+              "自転車[じてんしゃ]をあります",
+              "じてんしゃをあります"
+            ],
+            "feedback": "あります memakai partikel が, bukan を: 自転車[じてんしゃ]があります."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Di pintu keluar saat hujan mulai turun, temanmu bertanya apakah ada payung. Jawab bahwa payung tersedia.",
+      "stem": "",
+      "explanation": "Konfirmasi keberadaan benda mati 傘[かさ] dengan があります: 傘[かさ]があります.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、傘[かさ]はありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ada payung (傘[かさ]) · sopan"
+        ],
+        "accepted": [
+          [
+            "傘[かさ]があります"
+          ],
+          [
+            "かさがあります"
+          ],
+          [
+            "あります"
+          ]
+        ],
+        "sample": "はい、傘[かさ]があります。",
+        "traps": [
+          {
+            "patterns": [
+              "傘[かさ]がいます",
+              "かさがいます",
+              "います"
+            ],
+            "feedback": "Payung adalah benda mati, jadi gunakan あります bukan います: 傘[かさ]があります."
+          },
+          {
+            "patterns": [
+              "傘[かさ]をあります",
+              "かさをあります"
+            ],
+            "feedback": "Partikel sebelum あります adalah が, bukan を: 傘[かさ]があります."
+          }
+        ]
+      }
     }
   ],
   "formation": {

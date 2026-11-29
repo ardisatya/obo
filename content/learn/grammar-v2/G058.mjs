@@ -135,38 +135,141 @@ export default {
       ]
     },
     {
-      "prompt": "Rin meminta enam apel. Ia keliru membaca frasa jumlahnya sebagai ろくこ. Pilih bacaan kana yang benar untuk enam dengan pencacah unit yang sedang dilatih.",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa kamu membeli dua buah apel di supermarket.",
       "stem": "",
-      "options": [
-        "ろくこ",
-        "ろっご",
-        "むっこ",
-        "ろっこ"
+      "starOrder": {
+        "before": "スーパーで",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        3,
+        0,
+        1
       ],
-      "answer": 3,
-      "feedback": [
-        "ろく adalah bacaan angka enam sendiri. Saat digabungkan dengan こ, bunyi akhir bagian angka berubah menjadi っ kecil.",
-        "っ sudah pada tempatnya. Pencacah tetap berbunyi こ. Tanda tambahan pada ご mengubah bunyinya.",
-        "むっ muncul pada pencacah umum むっつ. Untuk enam dengan pencacah ini, bagian sebelum こ berbunyi ろっ.",
-        "Tepat. ろっ diikuti こ. Tanda っ kecil membedakan bacaan ini dari ろくこ."
-      ]
-    },
-    {
-      "prompt": "Di kios masih ada empat apel dan sepuluh tomat lepas. Nao bertanya tentang stok tomat. Pilih jawaban sopan yang memberi jumlah tomat dengan pencacah 個[こ].",
-      "stem": "トマトは何個[なんこ]ありますか。",
       "options": [
-        "十個[じゅっこ]あります。",
-        "四個[よんこ]あります。",
-        "六個[ろっこ]あります。",
-        "一個[いっこ]あります。"
+        "二個[にこ]",
+        "買[か]います",
+        "りんご",
+        "を"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. Pertanyaan menyebut tomat. 十個[じゅっこ] adalah sepuluh unit yang tersedia.",
-        "四個[よんこ] adalah jumlah apel di kios. Nao menanyakan tomat.",
-        "六個[ろっこ] berarti enam. Stok tomat yang diberikan adalah sepuluh.",
-        "一個[いっこ] berarti satu. Jumlah tomat lepas di kios adalah sepuluh."
+        "Tepat. Urutannya スーパーでりんごを二個[にこ]買[か]います。",
+        "買[か]います menutup kalimat di slot terakhir.",
+        "りんご menempati slot pertama sebagai benda yang dibeli.",
+        "を menandai objek りんご di slot kedua sebelum 二個[にこ]."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi permintaan berikut untuk membeli satu buah penghapus memakai pencacah benda kecil.",
+      "stem": "",
+      "explanation": "Penghapus dihitung dengan 個[こ], dan angka satu berubah bunyi menjadi 一個[いっこ]: 一個[いっこ]ください.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この消[け]しゴムを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "satu buah (pencacah benda kecil) · tolong berikan"
+        ],
+        "accepted": [
+          [
+            "一個[いっこ]ください"
+          ],
+          [
+            "いっこください"
+          ],
+          [
+            "一個[いっこ]下[くだ]さい"
+          ]
+        ],
+        "sample": "この消[け]しゴムを一個[いっこ]ください。",
+        "traps": [
+          {
+            "patterns": [
+              "いちこください",
+              "一個[いちこ]ください"
+            ],
+            "feedback": "Perhatikan perubahan bunyi angka 1 dengan 個[こ]: dibaca いっこ, yaitu 一個[いっこ]ください."
+          },
+          {
+            "patterns": [
+              "一本[いっぽん]ください",
+              "一枚[いちまい]ください",
+              "いっぽんください",
+              "いちまいください"
+            ],
+            "feedback": "Penghapus adalah benda kecil padat sehingga memakai 個[こ]: 一個[いっこ]ください."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan jumlah apel di atas meja. Jawab dengan sopan bahwa ada tiga buah.",
+      "stem": "",
+      "explanation": "Gunakan 三個[さんこ] diikuti あります (atau です): 三個[さんこ]あります.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "テーブルにりんごは何個[なんこ]ありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ada tiga buah (三[さん] + pencacah benda kecil)"
+        ],
+        "accepted": [
+          [
+            "三個[さんこ]あります"
+          ],
+          [
+            "さんこあります"
+          ],
+          [
+            "三個[さんこ]です"
+          ],
+          [
+            "さんこです"
+          ]
+        ],
+        "sample": "三個[さんこ]あります。",
+        "traps": [
+          {
+            "patterns": [
+              "三枚[さんまい]あります",
+              "三本[さんぼん]あります",
+              "三枚[さんまい]です",
+              "三本[さんぼん]です"
+            ],
+            "feedback": "Apel berbentuk bulat kecil sehingga memakai pencacah 個[こ]: 三個[さんこ]あります."
+          },
+          {
+            "patterns": [
+              "三[さん]あります",
+              "さんあります"
+            ],
+            "feedback": "Jangan pakai angka polos tanpa pencacah. Gunakan 三個[さんこ]あります."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyebut jumlah benda satuan dengan 個[こ] dan bertanya tentang stok dengan 何個[なんこ].",
@@ -449,11 +552,15 @@ export default {
           },
           {
             "questionId": "G058-Q6",
-            "heading": "Perbaiki bacaan jumlah"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G058-Q7",
-            "heading": "Jawab pertanyaan stok tomat"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G058-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

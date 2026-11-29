@@ -136,38 +136,134 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang teman ingin menulis bahwa Aya tidak suka berita. Perbaiki partikelnya sambil tetap menyebut Aya dan berita.",
-      "stem": "アヤさんはニュースを嫌[きら]いです。",
-      "options": [
-        "アヤさんはニュースに嫌[きら]いです。",
-        "アヤさんはニュースを嫌[きら]いです。",
-        "アヤさんはニュースで嫌[きら]いです。",
-        "アヤさんはニュースが嫌[きら]いです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu tidak menyukai hujan.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        3,
+        0,
+        2,
+        1
       ],
-      "answer": 3,
-      "feedback": [
-        "Orang dan halnya sudah tepat. Gunakan が setelah ニュース untuk menyebut hal yang tidak Aya sukai.",
-        "を masih terbawa dari kalimat awal. Pada pola dasar 嫌[きら]いです, hal yang tidak disukai ditandai dengan が.",
-        "で tidak mengisi peran ini. Dalam kalimat tentang Aya, ニュースが menyebut berita sebagai hal yang tidak ia sukai.",
-        "Tepat. アヤさんは tetap menunjukkan Aya dan ニュースが menandai berita sebagai hal yang tidak ia sukai."
-      ]
-    },
-    {
-      "prompt": "Sora menulis dua kalimat di kartu perkenalannya. Pilih pernyataan yang sesuai dengan kedua kalimat.",
-      "stem": "本[ほん]が嫌[きら]いです。音楽[おんがく]が好[す]きです。",
       "options": [
-        "Sora tidak suka buku dan suka musik.",
-        "Sora suka buku dan tidak suka musik.",
-        "Sora tidak suka buku dan tidak suka musik.",
-        "Sora suka buku dan suka musik."
+        "が",
+        "です",
+        "嫌[きら]い",
+        "雨[あめ]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. 嫌[きら]いです menyatakan ketidaksukaan terhadap buku. 好[す]きです menyatakan kesukaan terhadap musik.",
-        "Kedua seleranya tertukar. Kalimat pertama memakai 嫌[きら]いです untuk buku dan kalimat kedua memakai 好[す]きです untuk musik.",
-        "Bagian tentang buku sesuai. Kalimat kedua menyatakan bahwa Sora suka musik.",
-        "Bagian tentang musik sesuai. Kalimat pertama menyatakan bahwa Sora tidak suka buku."
+        "Tepat. Urutannya わたしは雨[あめ]が嫌[きら]いです。",
+        "です menutup pernyataan sopan di slot terakhir.",
+        "嫌[きら]い menempati slot ketiga sebelum です.",
+        "雨[あめ] menjadi hal yang tidak disukai di slot pertama."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan secara sopan bahwa kamu tidak suka ikan.",
+      "stem": "",
+      "explanation": "Gunakan が setelah 魚[さかな] lalu diikuti 嫌[きら]いです: 魚[さかな]が嫌[きら]いです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak suka ikan (魚[さかな]) · sopan"
+        ],
+        "accepted": [
+          [
+            "魚[さかな]が嫌[きら]いです"
+          ],
+          [
+            "さかながきらいです"
+          ]
+        ],
+        "sample": "わたしは魚[さかな]が嫌[きら]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "魚[さかな]を嫌[きら]いです",
+              "さかなをきらいです"
+            ],
+            "feedback": "Seperti 好[す]き, 嫌[きら]い memakai partikel が bukan を: 魚[さかな]が嫌[きら]いです."
+          },
+          {
+            "patterns": [
+              "魚[さかな]が嫌[きら]いなです",
+              "さかながきらいなです"
+            ],
+            "feedback": "Jangan sisipkan な sebelum です: 魚[さかな]が嫌[きら]いです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu suka sayur. Jawab secara jujur dan sopan bahwa kamu tidak suka sayur.",
+      "stem": "",
+      "explanation": "Gunakan 野菜[やさい]が嫌[きら]いです (atau 嫌[きら]いです) setelah いいえ.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "野菜[やさい]が好[す]きですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak suka sayur (野菜[やさい]) · sopan"
+        ],
+        "accepted": [
+          [
+            "野菜[やさい]が嫌[きら]いです"
+          ],
+          [
+            "やさいがきらいです"
+          ],
+          [
+            "嫌[きら]いです"
+          ],
+          [
+            "きらいです"
+          ]
+        ],
+        "sample": "いいえ、野菜[やさい]が嫌[きら]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "野菜[やさい]を嫌[きら]いです",
+              "やさいをきらいです"
+            ],
+            "feedback": "Tandai objek yang tidak disukai dengan が, bukan を: 野菜[やさい]が嫌[きら]いです."
+          },
+          {
+            "patterns": [
+              "野菜[やさい]が嫌[きら]いなです",
+              "やさいがきらいなです"
+            ],
+            "feedback": "Tutup langsung dengan 嫌[きら]いです tanpa な: 野菜[やさい]が嫌[きら]いです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menyatakan ketidaksukaan secara langsung dengan Nが嫌[きら]いです dan memperjelas siapa yang tidak suka saat diperlukan.",
@@ -427,11 +523,15 @@ export default {
           },
           {
             "questionId": "G045-Q6",
-            "heading": "Perbaiki partikel"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G045-Q7",
-            "heading": "Baca profil Sora"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G045-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

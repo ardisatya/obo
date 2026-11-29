@@ -134,38 +134,128 @@ export default {
       ]
     },
     {
-      "prompt": "Mio dan Ken sudah mencoba kue yang sama. Mio merasa kuenya enak dan ingin mengajak Ken menyetujui kesannya. Perbaiki urutan kalimat berikut sambil mempertahankan topik, penilaian, dan bentuk sopan.",
-      "stem": "このケーキは美味[おい]しいねです。",
-      "options": [
-        "このケーキは美味[おい]しいです。",
-        "このケーキは美味[おい]しいですか。",
-        "このケーキは美味[おい]しいねです。",
-        "このケーキは美味[おい]しいですね。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk berbagi kesan dengan teman bahwa kari di kedai ini sangat enak.",
+      "stem": "",
+      "starOrder": {
+        "before": "この店[みせ]のカレーは",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "です",
+        "本当[ほんとう]に",
+        "ね",
+        "美味[おい]しい"
+      ],
+      "answer": 2,
       "feedback": [
-        "Predikat sopannya sudah lengkap. Tambahkan ね untuk menyampaikan ajakan berbagi kesan yang diminta.",
-        "ですか membentuk pertanyaan langsung. Mio ingin menyampaikan penilaian sambil mengajak Ken berbagi kesan, jadi gunakan ですね.",
-        "Posisi ね belum diperbaiki. Susun 美味[おい]しいです terlebih dahulu, lalu tempatkan ね di akhir.",
-        "Tepat. 美味[おい]しいです mempertahankan penilaian dan ragam sopan, kemudian ね mengajak Ken menanggapi."
+        "です menempati slot ketiga sebelum partikel akhir ね.",
+        "本当[ほんとう]に (“sungguh”) mengawali predikat di slot pertama.",
+        "Tepat. Urutannya この店[みせ]のカレーは本当[ほんとう]に美味[おい]しいですね。",
+        "美味[おい]しい mengikuti 本当[ほんとう]に di slot kedua."
       ]
     },
     {
-      "prompt": "Ketika memesan kue, Yui dan Rin sama-sama membaca catatan “ambil pukul delapan” di layar. Yui mengatakan kalimat berikut. Apa maksudnya?",
-      "stem": "八時[はちじ]ですね。",
-      "options": [
-        "Yui mengecek bahwa kuenya diambil pukul delapan.",
-        "Yui mengecek bahwa kuenya diambil pukul tujuh.",
-        "Yui memberi tahu bahwa sekarang sudah pukul delapan.",
-        "Yui mengajak Rin menyetujui bahwa kuenya enak."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 八時[はちじ] merujuk pada waktu pengambilan yang tercantum di layar. Yui memastikan informasi itu bersama Rin.",
-        "八時[はちじ] berarti pukul delapan. Pukul tujuh adalah 七時[しちじ].",
-        "Catatan yang mereka baca berisi waktu pengambilan kue. Waktu saat ini tidak disebut dalam percakapan.",
-        "Yui menyebut jam pengambilan. Ucapannya memakai 八時[はちじ] sebagai keterangan waktu dan belum menilai rasa kue."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Kamu dan temanmu sedang duduk di restoran yang sama. Ajak dia menyetujui bahwa restoran ini tenang.",
+      "stem": "",
+      "explanation": "Tambahkan partikel akhir ね setelah 静[しず]かです untuk mencari kesepahaman: 静[しず]かですね.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このレストランは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tenang (静[しず]か) · mengajak teman setuju"
+        ],
+        "accepted": [
+          [
+            "静[しず]かですね"
+          ],
+          [
+            "しずかですね"
+          ]
+        ],
+        "sample": "このレストランは静[しず]かですね。",
+        "traps": [
+          {
+            "patterns": [
+              "静[しず]かですよ",
+              "しずかですよ"
+            ],
+            "feedback": "よ dipakai untuk memberi tahu informasi baru. Karena kalian sama-sama merasakan suasananya, gunakan ね: 静[しず]かですね."
+          },
+          {
+            "patterns": [
+              "静[しず]かですか",
+              "しずかですか"
+            ],
+            "feedback": "か membentuk pertanyaan. Untuk berbagi kesan bersama, gunakan ね: 静[しず]かですね."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Kamu dan temanmu sama-sama mencicipi kue yang sama, lalu temanmu memujinya. Balas dengan menyetujui rasanya.",
+      "stem": "",
+      "explanation": "Gunakan 美味[おい]しいですね untuk berbagi kesan yang sama dengan lawan bicara.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "わあ、おいしい！"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、このケーキは本当[ほんとう]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "enak (美味[おい]しい) · berbagi kesan yang sama"
+        ],
+        "accepted": [
+          [
+            "美味[おい]しいですね"
+          ],
+          [
+            "おいしいですね"
+          ]
+        ],
+        "sample": "はい、このケーキは本当[ほんとう]に美味[おい]しいですね。",
+        "traps": [
+          {
+            "patterns": [
+              "美味[おい]しいですよ",
+              "おいしいですよ"
+            ],
+            "feedback": "Temanmu sudah mencicipi kuenya sendiri. Gunakan ね untuk menyetujui kesan bersama: 美味[おい]しいですね."
+          },
+          {
+            "patterns": [
+              "美味[おい]しいですか",
+              "おいしいですか"
+            ],
+            "feedback": "か menanyakan rasa seolah kamu belum tahu. Gunakan ね untuk menyetujui: 美味[おい]しいですね."
+          }
+        ]
+      }
     }
   ],
   "goal": "Memakai ね setelah predikat sopan untuk berbagi kesan atau mengecek informasi bersama.",
@@ -430,11 +520,15 @@ export default {
           },
           {
             "questionId": "G052-Q6",
-            "heading": "Pindahkan ね ke akhir"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G052-Q7",
-            "heading": "Cek jam pengambilan kue"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G052-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

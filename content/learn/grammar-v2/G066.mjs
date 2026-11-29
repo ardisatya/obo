@@ -242,11 +242,15 @@ export default {
           },
           {
             "questionId": "G066-Q6",
-            "heading": "Perbaiki komentar tentang cerita."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G066-Q7",
-            "heading": "Beri penilaian tentang cuaca."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G066-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -396,38 +400,153 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang siswa ingin mengatakan kepada gurunya bahwa cerita yang ia baca kemarin tidak menarik. Perbaiki kalimatnya dengan mempertahankan topik, kata sifat 面白[おもしろ]い, waktu lampau, dan ragam sopan.",
-      "stem": "昨日[きのう]の話[はなし]は面白[おもしろ]くないでした。",
-      "options": [
-        "昨日[きのう]の話[はなし]は面白[おもしろ]くないです。",
-        "昨日[きのう]の話[はなし]は面白[おもしろ]くなかったです。",
-        "昨日[きのう]の話[はなし]は面白[おもしろ]かったです。",
-        "昨日[きのう]の話[はなし]は面白[おもしろ]くなかったでした。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa akhir pekan lalu tidak terlalu panas.",
+      "stem": "",
+      "starOrder": {
+        "before": "先週[せんしゅう]の",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 1,
-      "feedback": [
-        "面白[おもしろ]くないです sudah negatif dan sopan, tetapi kata sifatnya berbentuk nonlampau.",
-        "Pertahankan く, ubah ない menjadi なかった, lalu gunakan です. Kalimat menyampaikan bahwa cerita itu tidak menarik saat dibaca kemarin.",
-        "面白[おもしろ]かったです berbentuk lampau sopan dan menyatakan bahwa ceritanya menarik. Perbaikan harus mempertahankan negasi.",
-        "なかった sudah menandai bentuk negatif lampau. Akhiri predikat dengan です untuk ragam sopan."
-      ]
-    },
-    {
-      "prompt": "Saat piknik minggu lalu, langit mendung dan hujan turun. Menurutmu, cuacanya tidak bagus. Lengkapi kalimat dengan bentuk lampau negatif sopan dari いい.",
-      "stem": "先週[せんしゅう]のピクニックの天気[てんき]は＿＿。",
       "options": [
-        "よくないです",
-        "よかったです",
-        "よくなかった",
-        "よくなかったです"
+        "あまり",
+        "週末[しゅうまつ]は",
+        "です",
+        "暑[あつ]くなかった"
       ],
       "answer": 3,
       "feedback": [
-        "よくないです menyampaikan “tidak bagus” dengan sopan dalam bentuk nonlampau. Kalimat meminta penilaian lampau.",
-        "よかったです adalah penilaian lampau sopan yang berarti “bagus”. Soal meminta penilaian negatif.",
-        "よくなかった menyampaikan makna lampau negatif dalam ragam biasa. Tambahkan です untuk memenuhi ragam yang diminta.",
-        "よくなかったです adalah bentuk lampau negatif sopan dari いい. Bentuk ini menyampaikan bahwa cuaca saat piknik tidak bagus."
+        "あまり berada di slot kedua sebelum bentuk negatif 暑[あつ]くなかった.",
+        "週末[しゅうまつ]は menjadi topik waktu di slot pertama.",
+        "です menutup kalimat sopan di slot terakhir.",
+        "Tepat. Urutannya 先週[せんしゅう]の週末[しゅうまつ]はあまり暑[あつ]くなかったです。"
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa tas yang dibeli pada hari Sabtu tidak mahal.",
+      "stem": "",
+      "explanation": "Ganti い pada 高[たか]い menjadi くなかったです (atau くありませんでした).",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "土曜日[どようび]に買[か]ったかばんは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak mahal (高[たか]い) · lampau negatif sopan"
+        ],
+        "accepted": [
+          [
+            "高[たか]くなかったです"
+          ],
+          [
+            "たかくなかったです"
+          ],
+          [
+            "高[たか]くありませんでした"
+          ],
+          [
+            "たかくありませんでした"
+          ]
+        ],
+        "sample": "土曜日[どようび]に買[か]ったかばんは高[たか]くなかったです。",
+        "traps": [
+          {
+            "patterns": [
+              "高[たか]くないでした",
+              "たかくないでした"
+            ],
+            "feedback": "Ubah ない menjadi bentuk lampau なかった: 高[たか]くなかったです."
+          },
+          {
+            "patterns": [
+              "高[たか]いじゃありませんでした",
+              "たかいじゃありませんでした"
+            ],
+            "feedback": "Kata sifat-i memakai くなかったです, bukan じゃありませんでした: 高[たか]くなかったです."
+          },
+          {
+            "patterns": [
+              "高[たか]くないです",
+              "たかくないです"
+            ],
+            "feedback": "Pembelian hari Sabtu sudah lampau, jadi gunakan 高[たか]くなかったです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah konser kemarin dingin di luar. Jawab dengan sopan bahwa di luar tidak dingin.",
+      "stem": "",
+      "explanation": "Ubah 寒[さむ]い menjadi bentuk lampau negatif sopan 寒[さむ]くなかったです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昨日[きのう]のコンサート、外[そと]は寒[さむ]かったですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak dingin (寒[さむ]い) · lampau negatif sopan"
+        ],
+        "accepted": [
+          [
+            "寒[さむ]くなかったです"
+          ],
+          [
+            "さむくなかったです"
+          ],
+          [
+            "あまり寒[さむ]くなかったです"
+          ],
+          [
+            "あまりさむくなかったです"
+          ],
+          [
+            "寒[さむ]くありませんでした"
+          ],
+          [
+            "さむくありませんでした"
+          ]
+        ],
+        "sample": "いいえ、寒[さむ]くなかったです。",
+        "traps": [
+          {
+            "patterns": [
+              "寒[さむ]くないでした",
+              "さむくないでした"
+            ],
+            "feedback": "Jangan pakai くないでした. Bentuk yang benar adalah 寒[さむ]くなかったです."
+          },
+          {
+            "patterns": [
+              "寒[さむ]かったです",
+              "さむかったです"
+            ],
+            "feedback": "いいえ memerlukan penyangkalan lampau: 寒[さむ]くなかったです."
+          }
+        ]
+      }
     }
   ]
 };

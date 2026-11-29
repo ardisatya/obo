@@ -144,38 +144,119 @@ export default {
       ]
     },
     {
-      "prompt": "Rin menunjuk satu buku catatan dan belum mengetahui harganya. Perbaiki urutan kalimat berikut sambil mempertahankan topik このノートは dan penutup sopan ですか.",
-      "stem": "このノートはですかいくら。",
-      "options": [
-        "このノートはいくらです。",
-        "このノートはですいくらか。",
-        "このノートはですかいくら。",
-        "このノートはいくらですか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan harga topi di dekatmu.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "いくら sudah berada setelah topik. Tambahkan か pada です untuk membentuk pertanyaan sopan yang diminta.",
-        "です dan か terpisah. Rangkai ですか setelah いくら untuk menutup pertanyaan.",
-        "いくら masih ada setelah ですか. Pindahkan ke depan ですか agar urutannya sesuai.",
-        "Tepat. Topik このノートは tetap di awal, lalu いくら meminta harga dan ですか menutup pertanyaan."
-      ]
-    },
-    {
-      "prompt": "Di meja ada satu tas seharga dua ribu yen dan satu payung seharga seribu yen. Mio (A) menunjuk tas saja dan pegawai (B) melihat tas yang ditunjuk. Pilih jawaban pegawai untuk harga barang yang ditunjuk.",
-      "stem": "A: これはいくらですか。",
       "options": [
-        "二千円[にせんえん]です。",
-        "千円[せんえん]です。",
-        "五百円[ごひゃくえん]です。",
-        "百円[ひゃくえん]です。"
+        "いくら",
+        "この",
+        "ですか",
+        "帽子[ぼうし]は"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. これ merujuk pada tas yang ditunjuk, dan 二千円[にせんえん] adalah harga tas itu.",
-        "千円[せんえん] adalah harga payung. Mio menunjuk tas.",
-        "五百円[ごひゃくえん] berarti lima ratus yen. Harga tas yang ditunjuk adalah dua ribu yen.",
-        "百円[ひゃくえん] berarti seratus yen. Harga tas yang disebut dalam situasi adalah 二千円[にせんえん]."
+        "Tepat. Urutannya すみません、この帽子[ぼうし]はいくらですか。",
+        "この mengawali frasa benda di slot pertama sebelum 帽子[ぼうし]は.",
+        "ですか menutup pertanyaan sopan di slot terakhir.",
+        "帽子[ぼうし]は melengkapi topik barang di slot kedua."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menanyakan harga payung yang dipegang petugas toko.",
+      "stem": "",
+      "explanation": "Gunakan いくらですか untuk menanyakan harga secara sopan.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "すみません、その傘[かさ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan harga · sopan"
+        ],
+        "accepted": [
+          [
+            "いくらですか"
+          ]
+        ],
+        "sample": "すみません、その傘[かさ]はいくらですか。",
+        "traps": [
+          {
+            "patterns": [
+              "いくつですか"
+            ],
+            "feedback": "いくつ menanyakan jumlah benda, bukan harga. Untuk harga, gunakan いくらですか."
+          },
+          {
+            "patterns": [
+              "いくらです"
+            ],
+            "feedback": "Tambahkan か di akhir agar menjadi kalimat tanya sopan: いくらですか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Petugas toko menunjukkan kemeja baru. Tanyakan harganya dengan sopan.",
+      "stem": "",
+      "explanation": "Tanyakan nominal harga dengan pola いくらですか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いらっしゃいませ。このシャツは新[あたら]しいですよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、このシャツは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan berapa harganya · sopan"
+        ],
+        "accepted": [
+          [
+            "いくらですか"
+          ]
+        ],
+        "sample": "すみません、このシャツはいくらですか。",
+        "traps": [
+          {
+            "patterns": [
+              "いくつですか"
+            ],
+            "feedback": "いくつ dipakai untuk jumlah satuan. Untuk menanyakan harga, gunakan いくらですか."
+          },
+          {
+            "patterns": [
+              "いくらです",
+              "何円[なんえん]です"
+            ],
+            "feedback": "Jangan lupa penanda tanya か di akhir: いくらですか."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menanyakan harga barang yang dirujuk dan memberi nominal harga dalam yen dengan sopan.",
@@ -448,11 +529,15 @@ export default {
           },
           {
             "questionId": "G054-Q6",
-            "heading": "Susun pertanyaan untuk buku catatan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G054-Q7",
-            "heading": "Jawab harga tas yang ditunjuk"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G054-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

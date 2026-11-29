@@ -256,11 +256,15 @@ export default {
           },
           {
             "questionId": "G036-Q6",
-            "heading": "Memeriksa pesan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G036-Q7",
-            "heading": "Pesan untuk penghuni rumah"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G036-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -436,38 +440,136 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang teman menulis pesan untuk mengatakan “Ada pelajar di ruang kelas.” Pilih versi yang sudah diperbaiki dan tetap menyebut tempatnya.",
-      "stem": "教室[きょうしつ]で学生[がくせい]がいます。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa ada anjing di halaman.",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        2,
+        1,
+        3,
+        0
+      ],
       "options": [
-        "学生[がくせい]がいます。",
-        "教室[きょうしつ]に学生[がくせい]がいます。",
-        "教室[きょうしつ]が学生[がくせい]にいます。",
-        "公園[こうえん]に学生[がくせい]がいます。"
+        "がいます",
+        "に",
+        "庭[にわ]",
+        "犬[いぬ]"
       ],
       "answer": 1,
       "feedback": [
-        "学生[がくせい]がいます gramatikal dan menyebut pelajar. Pesan yang diminta juga perlu menyebut ruang kelas.",
-        "教室[きょうしつ]に menandai tempat keberadaan. 学生[がくせい]が menunjukkan siapa yang ada, dan います menutup kalimat dengan sopan.",
-        "Dalam pola ini, に mengikuti ruang kelas sebagai tempat. が mengikuti pelajar sebagai orang yang ada. Susunan ini menukar kedua perannya.",
-        "Kalimat ini gramatikal untuk melaporkan pelajar di taman. Tempat yang diminta adalah ruang kelas."
+        "がいます menutup kalimat keberadaan hewan di slot terakhir.",
+        "Tepat. Urutannya 庭[にわ]に犬[いぬ]がいます。",
+        "庭[にわ] menyebut tempat keberadaan di slot pertama.",
+        "犬[いぬ] berada di slot ketiga tepat sebelum がいます."
       ]
     },
     {
-      "prompt": "Kamu melihat beberapa anak di kamar dan ingin memberi tahu penghuni rumah. Lengkapi pesan yang menyebut kamar sebagai tempat dan anak-anak sebagai orang yang ada.",
-      "stem": "部屋[へや]＿＿います。",
-      "options": [
-        "で子供[こども]が",
-        "に先生[せんせい]が",
-        "が子供[こども]に",
-        "に子供[こども]が"
-      ],
-      "answer": 3,
-      "feedback": [
-        "子供[こども]が sudah menyebut orang yang tepat. Untuk keberadaan dengan います, gunakan に setelah 部屋[へや].",
-        "Bentuk ini menghasilkan kalimat gramatikal tentang guru di kamar. Orang yang dilihat adalah anak-anak.",
-        "に perlu mengikuti 部屋[へや] sebagai tempat. が perlu mengikuti 子供[こども] sebagai orang yang ada.",
-        "部屋[へや]に menyebut kamar, dan 子供[こども]が menyebut anak. Kalimat lengkapnya melaporkan kedua informasi tersebut."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa ayahmu berada di dalam kamar.",
+      "stem": "",
+      "explanation": "Tandai lokasi keberadaan 部屋[へや] dengan に, lalu subjek 父[ちち] dengan が: 部屋[へや]に父[ちち]が.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "います。"
+          }
+        ],
+        "cues": [
+          "di kamar (部屋[へや]) ada ayah (父[ちち])"
+        ],
+        "accepted": [
+          [
+            "部屋[へや]に父[ちち]が"
+          ],
+          [
+            "へやにちちが"
+          ]
+        ],
+        "sample": "部屋[へや]に父[ちち]がいます。",
+        "traps": [
+          {
+            "patterns": [
+              "部屋[へや]で父[ちち]が",
+              "へやでちちが"
+            ],
+            "feedback": "Lokasi keberadaan dengan います memakai partikel に, bukan で: 部屋[へや]に父[ちち]が."
+          },
+          {
+            "patterns": [
+              "部屋[へや]に父[ちち]を",
+              "へやにちちを"
+            ],
+            "feedback": "Tandai orang yang berada di tempat itu dengan が, bukan を: 部屋[へや]に父[ちち]が."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan keberadaan kakak laki-lakimu. Beri tahu bahwa kakakmu ada di perpustakaan.",
+      "stem": "",
+      "explanation": "Sebut tempat 図書館[としょかん] dengan に diikuti 兄[あに]がいます: 図書館[としょかん]に兄[あに]がいます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お兄[にい]さんはどこですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "kakak laki-laki (兄[あに]) ada di perpustakaan (図書館[としょかん])"
+        ],
+        "accepted": [
+          [
+            "図書館[としょかん]に兄[あに]がいます"
+          ],
+          [
+            "としょかんにあにがいます"
+          ],
+          [
+            "図書館[としょかん]にいます"
+          ],
+          [
+            "としょかんにいます"
+          ]
+        ],
+        "sample": "図書館[としょかん]に兄[あに]がいます。",
+        "traps": [
+          {
+            "patterns": [
+              "図書館[としょかん]で兄[あに]がいます",
+              "としょかんであにがいます",
+              "図書館[としょかん]でいます",
+              "としょかんでいます"
+            ],
+            "feedback": "Untuk menyatakan berada di suatu tempat, pakai に bukan で: 図書館[としょかん]に兄[あに]がいます."
+          },
+          {
+            "patterns": [
+              "図書館[としょかん]に兄[あに]があります",
+              "としょかんにあにがあります"
+            ],
+            "feedback": "Orang selalu memakai います, bukan あります: 図書館[としょかん]に兄[あに]がいます."
+          }
+        ]
+      }
     }
   ],
   "formation": {

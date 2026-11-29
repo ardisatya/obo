@@ -244,11 +244,15 @@ export default {
           },
           {
             "questionId": "G041-Q6",
-            "heading": "Perbaiki komentar tentang sepeda."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G041-Q7",
-            "heading": "Nilai kualitas suara."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G041-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -413,38 +417,142 @@ export default {
       ]
     },
     {
-      "prompt": "Seseorang ingin menyatakan dengan sopan bahwa sepeda ini tidak tua. Perbaiki kalimatnya sambil mempertahankan kata sifat 古[ふる]い.",
-      "stem": "この自転車[じてんしゃ]は古[ふる]いくないです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa hari ini tidak terlalu dingin.",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        2,
+        1,
+        0
+      ],
       "options": [
-        "この自転車[じてんしゃ]は古[ふる]ないです。",
-        "この自転車[じてんしゃ]は古[ふる]くないです。",
-        "この自転車[じてんしゃ]は古[ふる]いです。",
-        "この自転車[じてんしゃ]は古[ふる]くない。"
+        "です",
+        "寒[さむ]くない",
+        "あまり",
+        "今日[きょう]は"
       ],
       "answer": 1,
       "feedback": [
-        "Setelah い terakhir dilepas, bentuk baku yang dilatih memerlukan く sebelum ない.",
-        "古[ふる]い berubah menjadi 古[ふる]くない, lalu です menutupnya dengan sopan. Maknanya tetap “tidak tua”.",
-        "古[ふる]いです adalah bentuk afirmatif sopan dan menyatakan bahwa sepedanya tua.",
-        "古[ふる]くない sudah menyampaikan “tidak tua” dalam ragam biasa. Tambahkan です agar sesuai dengan ragam sopan yang diminta."
+        "です menutup kalimat sopan di slot terakhir.",
+        "Tepat. Urutannya 今日[きょう]はあまり寒[さむ]くないです。",
+        "あまり (“tidak terlalu”) berpasangan dengan bentuk negatif di slot kedua.",
+        "今日[きょう]は menjadi topik kalimat di slot pertama."
       ]
     },
     {
-      "prompt": "Kamu mencoba sebuah pengeras suara. Kualitas suaranya tidak bagus. Lengkapi pernyataan sopan dengan bentuk negatif dari いい.",
-      "stem": "このスピーカーの音[おと]は＿＿。",
-      "options": [
-        "いいです",
-        "大[おお]きくないです",
-        "よくない",
-        "よくないです"
-      ],
-      "answer": 3,
-      "feedback": [
-        "いいです menyatakan bahwa kualitas suaranya bagus. Soal meminta penilaian negatif.",
-        "大[おお]きくないです menyatakan bahwa suaranya tidak keras. Soal meminta penilaian tentang kualitas suara.",
-        "よくない menyatakan “tidak bagus” dalam ragam biasa. Soal meminta ragam sopan.",
-        "よくないです adalah bentuk negatif sopan dari いい, sesuai untuk menyatakan bahwa kualitas suaranya tidak bagus."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk mengatakan secara sopan bahwa tes ini tidak sulit.",
+      "stem": "",
+      "explanation": "Ganti い terakhir pada 難[むずか]しい menjadi くないです (atau くありません): 難[むずか]しくないです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このテストは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak sulit (難[むずか]しい) · sopan"
+        ],
+        "accepted": [
+          [
+            "難[むずか]しくないです"
+          ],
+          [
+            "むずかしくないです"
+          ],
+          [
+            "難[むずか]しくありません"
+          ],
+          [
+            "むずかしくありません"
+          ]
+        ],
+        "sample": "このテストは難[むずか]しくないです。",
+        "traps": [
+          {
+            "patterns": [
+              "難[むずか]しいじゃありません",
+              "むずかしいじゃありません",
+              "難[むずか]しいじゃないです",
+              "むずかしいじゃないです"
+            ],
+            "feedback": "Adjektiva-い tidak disangkal dengan じゃありません; ganti い menjadi くないです: 難[むずか]しくないです."
+          },
+          {
+            "patterns": [
+              "難[むずか]しいくないです",
+              "むずかしいくないです"
+            ],
+            "feedback": "Hapus い terakhir sebelum menambah くないです: 難[むずか]しくないです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah sepedamu sudah tua. Jawab secara sopan bahwa sepeda itu tidak tua.",
+      "stem": "",
+      "explanation": "Ubah 古[ふる]い menjadi bentuk negatif sopan 古[ふる]くないです (atau 古[ふる]くありません).",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "その自転車[じてんしゃ]は古[ふる]いですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak tua / tidak lama (古[ふる]い) · sopan"
+        ],
+        "accepted": [
+          [
+            "古[ふる]くないです"
+          ],
+          [
+            "ふるくないです"
+          ],
+          [
+            "古[ふる]くありません"
+          ],
+          [
+            "ふるくありません"
+          ]
+        ],
+        "sample": "いいえ、古[ふる]くないです。",
+        "traps": [
+          {
+            "patterns": [
+              "古[ふる]いじゃありません",
+              "ふるいじゃありません"
+            ],
+            "feedback": "Untuk adjektiva-い, ganti い menjadi くないです, bukan じゃありません: 古[ふる]くないです."
+          },
+          {
+            "patterns": [
+              "古[ふる]いくないです",
+              "ふるいくないです"
+            ],
+            "feedback": "Hapus い sebelum くないです: 古[ふる]くないです."
+          }
+        ]
+      }
     }
   ]
 };

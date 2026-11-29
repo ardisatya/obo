@@ -252,11 +252,15 @@ export default {
           },
           {
             "questionId": "G043-Q6",
-            "heading": "Perbaiki deskripsi gedung."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G043-Q7",
-            "heading": "Nilai letak halte."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G043-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -416,38 +420,132 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang pemandu ingin mengatakan dengan sopan bahwa gedung ini tidak terkenal. Pilih perbaikan yang mempertahankan topik dan kata sifat 有名[ゆうめい].",
-      "stem": "この建物[たてもの]は有名[ゆうめい]なじゃありません。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa tempat ini tidak terlalu praktis.",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        1,
+        2,
+        3,
+        0
+      ],
       "options": [
-        "この建物[たてもの]は有名[ゆうめい]じゃありません。",
-        "この建物[たてもの]は有名[ゆうめい]ですじゃありません。",
-        "この建物[たてもの]は有名[ゆうめい]です。",
-        "この建物[たてもの]はにぎやかじゃありません。"
+        "じゃありません",
+        "ここは",
+        "あまり",
+        "便利[べんり]"
       ],
       "answer": 0,
       "feedback": [
-        "有名[ゆうめい] langsung diikuti じゃありません. Kalimat ini menyampaikan dengan sopan bahwa gedung tersebut tidak terkenal.",
-        "Seluruh です pada bentuk afirmatif diganti dengan じゃありません. Bentuk dasar 有名[ゆうめい] langsung diikuti penutup negatif itu.",
-        "有名[ゆうめい]です justru menyatakan bahwa gedung itu terkenal. Pertahankan makna negatif yang diminta.",
-        "にぎやかじゃありません menyangkal keramaian. Pertanyaan meminta perbaikan yang tetap menyangkal sifat “terkenal”."
+        "Tepat. Urutannya ここはあまり便利[べんり]じゃありません。",
+        "ここは menjadi topik lokasi di slot pertama.",
+        "あまり berada di slot kedua sebelum adjektiva negatif.",
+        "便利[べんり] menempati slot ketiga tepat sebelum じゃありません."
       ]
     },
     {
-      "prompt": "Halte ini jauh dari rumah dan busnya jarang lewat. Lengkapi pernyataan bahwa halte ini tidak praktis untukmu. Gunakan penutup じゃありません.",
-      "stem": "このバス停[てい]は＿＿。",
-      "options": [
-        "便利[べんり]です",
-        "便利[べんり]ではありません",
-        "便利[べんり]じゃありません",
-        "便利[べんり]じゃないです"
-      ],
-      "answer": 2,
-      "feedback": [
-        "便利[べんり]です menyatakan bahwa halte itu praktis. Soal meminta penilaian bahwa halte itu tidak praktis.",
-        "便利[べんり]ではありません adalah pilihan negatif sopan yang sah. Latihan ini secara khusus meminta penutup じゃありません.",
-        "便利[べんり] langsung diikuti じゃありません. Kalimat ini menyampaikan arti “tidak praktis” dengan penutup yang diminta.",
-        "便利[べんり]じゃないです juga negatif sopan. Kali ini latihan meminta じゃありません."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan secara sopan bahwa toko ini tidak terkenal.",
+      "stem": "",
+      "explanation": "Sangkal adjektiva-な 有名[ゆうめい] dengan じゃありません (atau ではありません): 有名[ゆうめい]じゃありません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この店[みせ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak terkenal (有名[ゆうめい]) · sopan"
+        ],
+        "accepted": [
+          [
+            "有名[ゆうめい]じゃありません"
+          ],
+          [
+            "ゆうめいじゃありません"
+          ],
+          [
+            "有名[ゆうめい]ではありません"
+          ],
+          [
+            "ゆうめいではありません"
+          ]
+        ],
+        "sample": "この店[みせ]は有名[ゆうめい]じゃありません。",
+        "traps": [
+          {
+            "patterns": [
+              "有名[ゆうめい]くないです",
+              "ゆうめいくないです"
+            ],
+            "feedback": "くないです hanya untuk adjektiva-い; adjektiva-な memakai じゃありません: 有名[ゆうめい]じゃありません."
+          },
+          {
+            "patterns": [
+              "有名[ゆうめい]なじゃありません",
+              "ゆうめいなじゃありません"
+            ],
+            "feedback": "Jangan sisipkan な sebelum じゃありません: 有名[ゆうめい]じゃありません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah taman ini ramai. Jawab secara sopan bahwa taman ini tidak ramai.",
+      "stem": "",
+      "explanation": "Pasangkan にぎやか langsung dengan じゃありません (atau ではありません): にぎやかじゃありません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この公園[こうえん]はにぎやかですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak ramai (にぎやか) · sopan"
+        ],
+        "accepted": [
+          [
+            "にぎやかじゃありません"
+          ],
+          [
+            "にぎやかではありません"
+          ]
+        ],
+        "sample": "いいえ、にぎやかじゃありません。",
+        "traps": [
+          {
+            "patterns": [
+              "にぎやかくないです"
+            ],
+            "feedback": "にぎやか adalah adjektiva-な, jadi sangkal dengan じゃありません: にぎやかじゃありません."
+          },
+          {
+            "patterns": [
+              "にぎやかなじゃありません"
+            ],
+            "feedback": "Hilangkan な sebelum じゃありません: にぎやかじゃありません."
+          }
+        ]
+      }
     }
   ]
 };

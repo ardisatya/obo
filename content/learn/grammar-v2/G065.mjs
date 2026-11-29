@@ -255,11 +255,15 @@ export default {
           },
           {
             "questionId": "G065-Q6",
-            "heading": "Perbaiki komentar tentang PR."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G065-Q7",
-            "heading": "Sampaikan penilaian tentang konser."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G065-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -419,38 +423,136 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang murid ingin mengatakan kepada gurunya bahwa PR kemarin sulit. Pilih perbaikan yang mempertahankan topik, sifat 難[むずか]しい, waktu lampau, dan ragam sopan.",
-      "stem": "昨日[きのう]の宿題[しゅくだい]は難[むずか]しいでした。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menceritakan kesan tentang film yang kamu tonton kemarin.",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]見[み]た",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3
+      ],
       "options": [
-        "昨日[きのう]の宿題[しゅくだい]は難[むずか]しかった。",
-        "昨日[きのう]の宿題[しゅくだい]は難[むずか]しかったです。",
-        "昨日[きのう]の宿題[しゅくだい]は難[むずか]しいです。",
-        "昨日[きのう]の宿題[しゅくだい]は難[むずか]しいかったです。"
+        "とても",
+        "面白[おもしろ]かった",
+        "映画[えいが]は",
+        "です"
       ],
       "answer": 1,
       "feedback": [
-        "難[むずか]しかった menyatakan kesulitan pada waktu lampau dalam ragam biasa. Tambahkan です untuk ragam sopan yang diminta.",
-        "Ganti い terakhir pada 難[むずか]しい dengan かった, lalu tambahkan です. Sifat “sulit” dan topik PR kemarin tetap sama.",
-        "難[むずか]しいです adalah predikat sopan nonlampau. Soal meminta predikat lampau untuk menyampaikan kesan tentang PR kemarin.",
-        "Pada bentuk lampau, かった menggantikan い terakhir. Hasilnya 難[むずか]しかった, lalu tambahkan です."
+        "とても menguatkan kata sifat di slot kedua sebelum 面白[おもしろ]かった.",
+        "Tepat. Urutannya 昨日[きのう]見[み]た映画[えいが]はとても面白[おもしろ]かったです。",
+        "映画[えいが]は melengkapi topik kalimat di slot pertama.",
+        "です menutup kalimat sopan di slot terakhir."
       ]
     },
     {
-      "prompt": "Seorang kenalan bertanya tentang konser kemarin. Menurutmu konser itu bagus. Lengkapi kalimat dengan bentuk lampau sopan dari いい.",
-      "stem": "昨日[きのう]のコンサートは＿＿。",
-      "options": [
-        "いいです",
-        "よかった",
-        "いいでした",
-        "よかったです"
-      ],
-      "answer": 3,
-      "feedback": [
-        "いいです menyatakan “bagus” dengan sopan dalam bentuk nonlampau. Yang diminta adalah kesan lampau tentang konser yang sudah selesai.",
-        "よかった sudah menyatakan kesan lampau dalam ragam biasa. Tambahkan です untuk menjadikannya sopan.",
-        "いいでした memakai penutup でした setelah bentuk dasar. Pada pola ini, bentuk yang membawa waktu lampau adalah よかった.",
-        "よかった adalah bentuk lampau dari いい. Penutup です menjaga ragam sopan."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk mengatakan bahwa perjalanan ke gunung kemarin sangat menyenangkan.",
+      "stem": "",
+      "explanation": "Ganti akhiran い pada 楽[たの]しい menjadi かったです: 楽[たの]しかったです.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]の山[やま]の旅行[りょこう]はとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menyenangkan (楽[たの]しい) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "楽[たの]しかったです"
+          ],
+          [
+            "たのしかったです"
+          ]
+        ],
+        "sample": "昨日[きのう]の山[やま]の旅行[りょこう]はとても楽[たの]しかったです。",
+        "traps": [
+          {
+            "patterns": [
+              "楽[たの]しいでした",
+              "たのしいでした"
+            ],
+            "feedback": "Kata sifat-i tidak memakai いでした. Ubah い menjadi かったです: 楽[たの]しかったです."
+          },
+          {
+            "patterns": [
+              "楽[たの]しいです",
+              "たのしいです"
+            ],
+            "feedback": "Perjalanan kemarin sudah selesai, jadi gunakan bentuk lampau 楽[たの]しかったです."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya bagaimana ramen yang kamu makan akhir pekan lalu. Jawab dengan sopan bahwa ramennya sangat enak.",
+      "stem": "",
+      "explanation": "Ubah akhiran い pada おいしい menjadi かったです: とてもおいしかったです (atau おいしかったです).",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "週末[しゅうまつ]に食[た]べたラーメンはどうでしたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sangat enak (とても · おいしい) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "とてもおいしかったです"
+          ],
+          [
+            "おいしかったです"
+          ],
+          [
+            "とても美味[おい]しかったです"
+          ],
+          [
+            "美味[おい]しかったです"
+          ]
+        ],
+        "sample": "とてもおいしかったです。",
+        "traps": [
+          {
+            "patterns": [
+              "とてもおいしいでした",
+              "おいしいでした",
+              "美味[おい]しいでした"
+            ],
+            "feedback": "Jangan tempelkan でした langsung pada kata sifat-i. Gunakan とてもおいしかったです."
+          },
+          {
+            "patterns": [
+              "とてもおいしいです",
+              "おいしいです",
+              "美味[おい]しいです"
+            ],
+            "feedback": "Untuk kesan makanan akhir pekan lalu, pakai bentuk lampau とてもおいしかったです."
+          }
+        ]
+      }
     }
   ]
 };

@@ -228,11 +228,15 @@ export default {
           },
           {
             "questionId": "G038-Q6",
-            "heading": "Merapikan daftar di rak"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G038-Q7",
-            "heading": "Keluarga di taman"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G038-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -397,38 +401,150 @@ export default {
       ]
     },
     {
-      "prompt": "Mika ingin mengatakan bahwa ada kamus dan buku catatan sebagai contoh barang di rak. Perbaiki kalimatnya memakai satu など untuk seluruh daftar. Pertahankan rak, kedua barang, dan あります.",
-      "stem": "棚[たな]に辞書[じしょ]やノートがなどあります。",
-      "options": [
-        "棚[たな]に辞書[じしょ]やノートがあります。",
-        "棚[たな]に辞書[じしょ]やノートがなどあります。",
-        "棚[たな]に辞書[じしょ]やノートなどをあります。",
-        "棚[たな]に辞書[じしょ]やノートなどがあります。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut sebagian contoh perabot yang ada di kamar.",
+      "stem": "",
+      "starOrder": {
+        "before": "部屋[へや]に",
+        "after": "があります。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        0,
+        2,
+        3,
+        1
       ],
-      "answer": 3,
+      "options": [
+        "ベッド",
+        "など",
+        "や",
+        "テーブル"
+      ],
+      "answer": 2,
       "feedback": [
-        "や sudah membentuk daftar terbuka. Soal ini juga meminta satu など setelah contoh terakhir.",
-        "Posisi が masih mendahului など. Pindahkan が ke setelah seluruh daftar.",
-        "など sudah berada setelah contoh terakhir. Dengan あります pada kalimat ini, gunakan が setelah daftar.",
-        "Tepat. や menghubungkan kedua contoh, など mengikuti contoh terakhir, dan が menghubungkan seluruh daftar dengan あります."
+        "ベッド menempati slot pertama sebagai contoh pertama.",
+        "など menutup daftar terbuka di slot terakhir sebelum があります.",
+        "Tepat. Urutannya 部屋[へや]にベッドやテーブルなどがあります。",
+        "テーブル menjadi contoh kedua pada slot ketiga setelah や."
       ]
     },
     {
-      "prompt": "Ayah, adik laki-laki, dan kakek Ema sedang berada di taman. Ema menyebut ayah dan adiknya sebagai contoh kepada seorang teman. Lengkapi ucapannya dengan penanda yang menghubungkan dua contoh.",
-      "stem": "公園[こうえん]に父[ちち]＿＿弟[おとうと]がいます。",
-      "options": [
-        "や",
-        "と",
-        "など",
-        "が"
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. や berada di antara dua contoh dan membiarkan daftar tetap terbuka.",
-        "と dapat menyebut ayah dan adik secara langsung. Untuk menandai keduanya sebagai contoh anggota yang ada, gunakan や.",
-        "Pada pola ini, など dapat dipakai sesudah contoh terakhir. Dua nomina ditautkan dengan や.",
-        "が berada setelah seluruh daftar sebelum います. Di antara kedua contoh, gunakan や."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Di dalam tasmu ada banyak barang. Lengkapi kalimat dengan menyebut buku catatan dan pena sebagai contoh sebagian.",
+      "stem": "",
+      "explanation": "Hubungkan dua contoh ノート dan ペン dengan や lalu tambahkan など untuk daftar terbuka: ノートやペンなど.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "かばんの中[なか]に",
+            "after": "があります。"
+          }
+        ],
+        "cues": [
+          "contoh sebagian: buku catatan (ノート), pena (ペン), dan lain-lain"
+        ],
+        "accepted": [
+          [
+            "ノートやペンなど"
+          ],
+          [
+            "ノートやペン"
+          ],
+          [
+            "ペンやノートなど"
+          ],
+          [
+            "ペンやノート"
+          ]
+        ],
+        "sample": "かばんの中[なか]にノートやペンなどがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "ノートとペン",
+              "ノートとペンなど",
+              "ペンとノート",
+              "ペンとノートなど"
+            ],
+            "feedback": "と menyebut daftar lengkap, sedangkan contoh sebagian memakai や (dan など): ノートやペンなど."
+          },
+          {
+            "patterns": [
+              "ノートかペン",
+              "ノートかペンなど"
+            ],
+            "feedback": "か berarti pilihan “atau”, bukan memberi contoh seperti や: ノートやペンなど."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Teman baru bertanya barang apa saja yang ada di ruang kelas. Sebut meja dan kursi sebagai beberapa contoh.",
+      "stem": "",
+      "explanation": "Gunakan pola daftar terbuka 机[つくえ]や椅子[いす]など sebelum があります.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "教室[きょうしつ]に何[なに]がありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "があります。"
+          }
+        ],
+        "cues": [
+          "contoh sebagian: meja (机[つくえ]), kursi (椅子[いす]), dan lain-lain"
+        ],
+        "accepted": [
+          [
+            "机[つくえ]や椅子[いす]など"
+          ],
+          [
+            "つくえやいすなど"
+          ],
+          [
+            "机[つくえ]や椅子[いす]"
+          ],
+          [
+            "つくえやいす"
+          ],
+          [
+            "椅子[いす]や机[つくえ]など"
+          ],
+          [
+            "いすやつくえなど"
+          ]
+        ],
+        "sample": "机[つくえ]や椅子[いす]などがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "机[つくえ]と椅子[いす]など",
+              "つくえといすなど",
+              "机[つくえ]と椅子[いす]",
+              "つくえといす"
+            ],
+            "feedback": "Untuk daftar terbuka yang hanya menyebut contoh, gunakan や bukan と: 机[つくえ]や椅子[いす]など."
+          },
+          {
+            "patterns": [
+              "机[つくえ]か椅子[いす]など",
+              "つくえかいすなど"
+            ],
+            "feedback": "か menyatakan pilihan “atau”; untuk contoh barang gunakan や: 机[つくえ]や椅子[いす]など."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menghubungkan dua nomina dengan や untuk memberi contoh dan menempatkan など atau partikel kalimat pada posisi yang sesuai.",

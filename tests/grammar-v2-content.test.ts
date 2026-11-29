@@ -51,7 +51,7 @@ it('composes the seven particle reference pages and rejects incomplete or unanno
  for(const damage of [(x:any)=>x.meaningPage.layout='unknown',(x:any)=>x.meaningPage.examples[0].ja='猫がいます。',(x:any)=>x.particlePages.usage.cases=[],(x:any)=>x.particlePages.formation.explanation='',(x:any)=>delete x.particlePages.summary]){
   const broken=structuredClone(patch);damage(broken);expect(()=>composeLessonV2(base,broken)).toThrow();
  }
- expect(lesson.questions.map(q=>q.id)).toEqual(['G033-Q4','G033-Q5','G033-Q6','G033-Q7']);
+ expect(lesson.questions.map(q=>q.id)).toEqual(['G033-Q4','G033-Q5','G033-Q6','G033-Q7','G033-Q8']);
 });
 
 it('loads the complete demonstratives reference pages and validates nested copy before preview',async()=>{

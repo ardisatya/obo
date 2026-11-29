@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N5-U09-P1",
+  "title": [
+    "Belanja di toko alat tulis",
+    "Shopping at a stationery store"
+  ],
+  "segments": [
+    "きょう、わたしは駅[えき]の近[ちか]くの店[みせ]で買[か]い物[もの]をします。赤[あか]いノートと青[あお]いノートがあります。青[あお]いノートは赤[あか]いノート",
+    {
+      "blank": 1
+    },
+    "安[やす]いです。だから、青[あお]いノート",
+    {
+      "blank": 2
+    },
+    "好[す]きです。店員[てんいん]に「すみません、この鉛筆[えんぴつ]は",
+    {
+      "blank": 3
+    },
+    "ですか」と聞[き]きます。「百円[ひゃくえん]です」と店員[てんいん]が言[い]います。わたしは「じゃあ、鉛筆[えんぴつ]を",
+    {
+      "blank": 4
+    },
+    "ください」と言[い]います。"
+  ]
+};
+
 export default {
   "id": "U09-MR",
   "unitId": "U09",
   "title": [
     "Mini-review Unit 09 · Belanja dan jumlah",
-    "Unit 09 Mini-review · Shopping and sums"
+    "Unit 09 Mini-review · Shopping and quantities"
   ],
   "questions": [
     {
@@ -11,374 +38,682 @@ export default {
       "objectiveId": "G054",
       "skill": "context",
       "prompt": [
-        "Lengkapi pertanyaan A di toko agar sesuai dengan jawaban harga dari pegawai toko.",
-        "Complete A’s question at the shop so that it matches the clerk’s price reply."
+        "Kamu ingin menanyakan harga sebuah kemeja kepada petugas toko. Pilih kata tanya yang tepat.",
+        "You want to ask a store clerk the price of a shirt. Choose the right question word."
       ],
-      "stem": "A: すみません、そのかばんは＿＿ですか。\nB: 三千円[さんぜんえん]です。",
+      "stem": "A：すみません、このシャツは＿＿ですか。\nB：千五百円[せんごひゃくえん]です。",
       "options": [
-        "何人[なんにん]",
         "いくつ",
         "いくら",
-        "どんな"
+        "何枚[なんまい]",
+        "どれ"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "何人[なんにん] menanyakan jumlah orang, bukan harga barang.",
-          "何人[なんにん] asks how many people, not the price of an item."
+          "いくつ menanyakan jumlah buah benda, bukan harga dalam yen.",
+          "いくつ asks for item quantity, not a price in yen."
         ],
         [
-          "いくつ menanyakan jumlah benda, bukan harga dalam satuan yen.",
-          "いくつ asks for the quantity of items, not the price in yen."
+          "Tepat. いくら menanyakan harga dan cocok dengan jawaban 千五百円[せんごひゃくえん]です.",
+          "Correct. いくら asks the price and pairs with 千五百円[せんごひゃくえん]です."
         ],
         [
-          "Tepat. いくら dipakai untuk menanyakan harga barang pada pola barang + は + いくらですか.",
-          "Correct. いくら is used to ask the price of an item in the item + は + いくらですか pattern."
+          "何枚[なんまい] menanyakan jumlah lembaran/helai, bukan nominal harga.",
+          "何枚[なんまい] asks how many flat items, not the price."
         ],
         [
-          "どんな menanyakan jenis atau sifat (harus diikuti nomina), bukan nominal harga.",
-          "どんな asks what kind (and must precede a noun), not the price amount."
+          "どれ menanyakan pilihan benda (“yang mana”), bukan harga.",
+          "どれ asks “which one,” not how much it costs."
         ]
       ]
     },
     {
       "id": "U09-MR-Q2",
       "objectiveId": "G055",
-      "skill": "form",
+      "skill": "context",
       "prompt": [
-        "Di toko roti, kamu menunjuk roti di nampan dan ingin membeli tiga buah dengan hitungan umum 〜つ. Pilih bentuk yang benar.",
-        "At a bakery, you point to buns on a tray and want to buy three using the general counter 〜つ. Choose the correct form."
+        "Kamu menunjuk kue pada baki tepat di dekatmu dan ingin membeli dua buah. Pilih ucapan yang paling tepat.",
+        "You point to pastries on a tray right near you and want to buy two. Choose the best request."
       ],
-      "stem": "このパンを＿＿ください。",
+      "stem": "A：いらっしゃいませ。\nB：すみません、＿＿ください。",
       "options": [
-        "みっつ",
-        "さんつ",
-        "みつ",
-        "さんまい"
+        "これを二[に]",
+        "この二[ふた]つを",
+        "これを二[ふた]つ",
+        "これ二[ふた]つを"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. Hitungan tiga dengan pencacah 〜つ dibaca khusus 三[みっ]つ.",
-          "Correct. Counting three with the counter 〜つ has the special reading 三[みっ]つ."
+          "Angka polos 二[に] tidak dipakai tanpa pencacah; gunakan 二[ふた]つ.",
+          "The bare number 二[に] is not used without a counter; use 二[ふた]つ."
         ],
         [
-          "Pencacah 〜つ memakai bacaan asli Jepang (一[ひと]つ, 二[ふた]つ, 三[みっ]つ), bukan さんつ.",
-          "The counter 〜つ uses native Japanese readings (一[ひと]つ, 二[ふた]つ, 三[みっ]つ), not さんつ."
+          "この harus diikuti nomina langsung, bukan angka jumlah 二[ふた]つ.",
+          "この must directly precede a noun, not the counter 二[ふた]つ."
         ],
         [
-          "Jangan hilangkan bunyi konsonan ganda っ; bentuk yang benar adalah 三[みっ]つ.",
-          "Do not omit the small っ double consonant; the correct form is 三[みっ]つ."
+          "Tepat. これを二[ふた]つください menunjuk benda di dekatmu sekaligus menyebutkan jumlah dua buah.",
+          "Correct. これを二[ふた]つください points to the nearby item and specifies two pieces."
         ],
         [
-          "枚[まい] dipakai untuk benda tipis dan pipih, bukan roti bulat atau satuan umum 〜つ.",
-          "枚[まい] is used for thin flat objects, not bread buns or the general counter 〜つ."
+          "Partikel を harus diletakkan setelah これ, bukan setelah 二[ふた]つ.",
+          "The particle を belongs after これ, not after 二[ふた]つ."
         ]
       ]
     },
     {
       "id": "U09-MR-Q3",
       "objectiveId": "G056",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Di loket museum, kamu ingin membeli dua lembar tiket (チケット, benda tipis dan pipih). Pilih pencacah yang paling sesuai.",
-        "At a museum ticket counter, you want to buy two tickets (チケット, thin flat items). Choose the most fitting counter."
+        "Kamu ingin membeli tiga lembar prangko di kantor pos. Pilih pencacah yang sesuai.",
+        "You want to buy three postage stamps at the post office. Choose the right counter."
       ],
-      "stem": "チケットを＿＿ください。",
+      "stem": "A：切手[きって]は何枚[なんまい]ですか。\nB：＿＿ください。",
       "options": [
-        "二本[にほん]",
-        "二個[にこ]",
-        "二人[ふたり]",
-        "二枚[にまい]"
+        "三枚[さんまい]",
+        "三本[さんぼん]",
+        "三個[さんこ]",
+        "三人[さんにん]"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "本[ほん] dipakai untuk benda panjang seperti pulpen, payung, atau botol, bukan tiket.",
-          "本[ほん] is used for long objects like pens, umbrellas, or bottles, not tickets."
+          "Tepat. 切手[きって] berbentuk pipih/lembaran sehingga dihitung dengan 三枚[さんまい].",
+          "Correct. Stamps (切手[きって]) are flat and thin, so they take 三枚[さんまい]."
         ],
         [
-          "個[こ] dipakai untuk benda kecil padat seperti apel atau telur, bukan lembaran tiket.",
-          "個[こ] is used for small compact objects like apples or eggs, not flat tickets."
+          "本[ほん] dipakai untuk benda panjang seperti pena atau payung, bukan prangko.",
+          "本[ほん] is for long items like pens or umbrellas, not stamps."
         ],
         [
-          "人[にん] menghitung orang, bukan lembar tiket.",
-          "人[にん] counts people, not tickets."
+          "個[こ] dipakai untuk benda kecil padat, bukan lembaran pipih.",
+          "個[こ] is for small compact items, not thin flat sheets."
         ],
         [
-          "Tepat. Pencacah 枚[まい] dipakai untuk menghitung benda tipis dan pipih seperti チケット, kertas, atau kemeja.",
-          "Correct. The counter 枚[まい] is used to count thin flat objects like チケット, paper, or shirts."
+          "人[にん] adalah pencacah untuk menghitung orang, bukan prangko.",
+          "人[にん] counts people, not stamps."
         ]
       ]
     },
     {
       "id": "U09-MR-Q4",
-      "objectiveId": "G057",
+      "objectiveId": "G058",
       "skill": "form",
       "prompt": [
-        "Di minimarket, kamu ingin membeli tiga botol teh (benda panjang silindris memakai 本[ほん]). Pilih bacaan perubahan bunyi yang tepat.",
-        "At a convenience store, you want to buy three bottles of tea (long cylindrical items using 本[ほん]). Choose the right sound-change reading."
+        "Kamu ingin membeli empat buah jeruk mandarin satuan di toko buah. Pilih bentuk jumlah yang tepat.",
+        "You want to buy four loose mandarins at a fruit shop. Choose the right counter form."
       ],
-      "stem": "お茶[ちゃ]を＿＿ください。",
+      "stem": "A：みかんを＿＿ください。\nB：はい、ありがとうございます。",
       "options": [
-        "さんほん",
-        "さんぼん",
-        "さんぽん",
-        "さんまい"
-      ],
-      "answer": 1,
-      "feedback": [
-        [
-          "Setelah 三[さん], bunyi 本[ほん] berubah menjadi ぼん, bukan tetap ほん.",
-          "After 三[さん], the reading of 本[ほん] changes to ぼん, rather than staying ほん."
-        ],
-        [
-          "Tepat. Tiga botol/batang dibaca 三本[さんぼん] karena perubahan bunyi setelah 三[さん].",
-          "Correct. Three bottles or long items are read 三本[さんぼん] due to the sound change after 三[さん]."
-        ],
-        [
-          "Bunyi ぽん dipakai pada angka seperti 一本[いっぽん] atau 六本[ろっぽん], bukan untuk angka tiga.",
-          "The ぽん sound is used for numbers like 一本[いっぽん] or 六本[ろっぽん], not for three."
-        ],
-        [
-          "枚[まい] untuk benda tipis, sedangkan botol minuman dihitung dengan 本[ほん].",
-          "枚[まい] is for thin flat objects, whereas drink bottles are counted with 本[ほん]."
-        ]
-      ]
-    },
-    {
-      "id": "U09-MR-Q5",
-      "objectiveId": "G058",
-      "skill": "nuance",
-      "prompt": [
-        "Di toko buah, kamu ingin membeli empat buah jeruk (みかん, benda kecil bulat). Pilih bentuk pencacah yang tepat.",
-        "At a fruit shop, you want to buy four oranges (みかん, small round objects). Choose the right counter expression."
-      ],
-      "stem": "みかんを＿＿ください。",
-      "options": [
-        "四本[よんほん]",
         "四枚[よんまい]",
+        "四本[よんほん]",
         "四個[よんこ]",
         "四人[よにん]"
       ],
       "answer": 2,
       "feedback": [
         [
-          "本[ほん] dipakai untuk benda panjang seperti pisang atau payung, bukan buah kecil bulat seperti みかん.",
-          "本[ほん] is used for long objects like bananas or umbrellas, not small round fruit like みかん."
+          "枚[まい] khusus untuk benda tipis dan pipih, bukan buah bulat seperti みかん.",
+          "枚[まい] is for flat thin objects, not round fruit like みかん."
         ],
         [
-          "枚[まい] dipakai untuk benda tipis dan pipih, bukan buah utuh.",
-          "枚[まい] is used for thin flat objects, not whole fruit."
+          "本[ほん] khusus untuk benda panjang dan silindris, bukan みかん.",
+          "本[ほん] is for long cylindrical objects, not みかん."
         ],
         [
-          "Tepat. Pencacah 個[こ] dipakai untuk menghitung benda kecil padat seperti みかん, apel, atau telur.",
-          "Correct. The counter 個[こ] is used to count small compact objects like みかん, apples, or eggs."
+          "Tepat. みかん berbentuk bulat kecil sehingga dihitung dengan 四個[よんこ].",
+          "Correct. みかん are small round items, so they are counted with 四個[よんこ]."
         ],
         [
-          "四人[よにん] dipakai untuk menghitung orang, bukan buah.",
-          "四人[よにん] is used to count people, not fruit."
+          "人[にん] adalah pencacah untuk orang, bukan buah.",
+          "人[にん] is the counter for people, not fruit."
+        ]
+      ]
+    },
+    {
+      "id": "U09-MR-Q5",
+      "objectiveId": "G059",
+      "skill": "nuance",
+      "prompt": [
+        "Temanmu bertanya apakah kamu lebih menyukai kopi atau teh. Pilih pola yang tepat untuk menyatakan bahwa kamu lebih suka teh.",
+        "Your friend asks whether you prefer coffee or tea. Choose the right pattern to say you like tea better."
+      ],
+      "stem": "A：コーヒーとお茶[ちゃ]、どちらが好[す]きですか。\nB：お茶[ちゃ]＿＿好[す]きです。",
+      "options": [
+        "より",
+        "のほうが",
+        "のほうは",
+        "ほうが"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "お茶[ちゃ]より berarti “daripada teh”, membalik maknanya seolah teh bukan yang lebih disukai.",
+          "お茶[ちゃ]より means “than tea,” reversing the meaning so tea is not preferred."
+        ],
+        [
+          "Tepat. お茶[ちゃ]のほうが好[す]きです menyatakan bahwa teh adalah pilihan yang lebih disukai.",
+          "Correct. お茶[ちゃ]のほうが好[す]きです states that tea is the preferred choice."
+        ],
+        [
+          "Pola preferensi dari dua pilihan memakai が (のほうが), bukan は.",
+          "The two-choice preference pattern uses が (のほうが), not は."
+        ],
+        [
+          "Setelah nomina お茶[ちゃ], wajib ada partikel の sebelum ほうが.",
+          "After the noun お茶[ちゃ], you must include の before ほうが."
         ]
       ]
     },
     {
       "id": "U09-MR-Q6",
-      "objectiveId": "G059",
-      "skill": "correction",
+      "objectiveId": "G055",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat perbandingan di bawah ini keliru susunan partikelnya. Pilih perbaikan yang benar untuk menonjolkan bahwa payung biru lebih murah.",
-        "The comparison sentence below has the wrong particle order. Choose the right correction to highlight that the blue umbrella is cheaper."
+        "Susun empat potongan berikut untuk menunjuk barang di dekat penjual dan meminta tiga buah.",
+        "Arrange the four pieces to point to an item near the clerk and ask for three."
       ],
-      "stem": "青[あお]い傘[かさ]はほうが安[やす]いです。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
       "options": [
-        "青[あお]い傘[かさ]のほうが安[やす]いです。",
-        "青[あお]い傘[かさ]がのほう安[やす]いです。",
-        "青[あお]い傘[かさ]のほう安[やす]いがです。",
-        "青[あお]い傘[かさ]ほうのが安[やす]いです。"
+        "三[みっ]つ",
+        "ください",
+        "それ",
+        "を"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Pola N + のほうが + predikat menonjolkan pilihan yang lebih menonjol di antara dua hal.",
-          "Correct. The N + のほうが + predicate pattern highlights the option that stands out between two choices."
+          "Tepat. Urutannya すみません、それを三[みっ]つください。",
+          "Correct. The order is すみません、それを三[みっ]つください。"
         ],
         [
-          "Urutan partikelnya terbalik; の menghubungkan nomina ke ほう, baru が menandai subjek sebelum predikat.",
-          "The particles are reversed; の links the noun to ほう, then が marks the subject before the predicate."
+          "ください menutup permintaan sopan di slot terakhir.",
+          "ください closes the polite request in the final slot."
         ],
         [
-          "Partikel が tidak boleh diletakkan di antara kata sifat い dan です.",
-          "The particle が cannot be placed between an い-adjective and です."
+          "それ menempati slot pertama untuk menunjuk benda di dekat lawan bicara.",
+          "それ goes in slot 1 to point to the object near the listener."
         ],
         [
-          "Susunan yang benar adalah N + のほうが, bukan N + ほうのが.",
-          "The correct order is N + のほうが, not N + ほうのが."
+          "を menandai objek それ di slot kedua sebelum 三[みっ]つ.",
+          "を marks それ as the object in slot 2 before 三[みっ]つ."
         ]
       ]
     },
     {
       "id": "U09-MR-Q7",
-      "objectiveId": "G060",
-      "skill": "nuance",
+      "objectiveId": "G056",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Tas putih berharga 2.000 yen dan tas hitam berharga 3.000 yen. Lengkapi kalimat agar benar-benar menyatakan tas hitam lebih mahal daripada tas putih.",
-        "The white bag costs 2,000 yen and the black bag costs 3,000 yen. Complete the sentence so that it accurately states the black bag is more expensive than the white bag."
+        "Susun empat potongan berikut untuk meminta dua helai kemeja ini.",
+        "Arrange the four pieces to ask for two of these shirts."
       ],
-      "stem": "黒[くろ]いかばんは＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、この",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
       "options": [
-        "白[しろ]いかばんのほうが高[たか]いです",
-        "白[しろ]いかばんより安[やす]いです",
-        "白[しろ]いかばんが高[たか]いです",
-        "白[しろ]いかばんより高[たか]いです"
+        "二枚[にまい]",
+        "ください",
+        "シャツ",
+        "を"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "白[しろ]いかばんのほうが高[たか]いです justru menyatakan tas putih lebih mahal, bertentangan dengan harga sebenarnya.",
-          "白[しろ]いかばんのほうが高[たか]いです says the white bag is more expensive, contradicting the actual prices."
+          "Tepat. Urutannya すみません、このシャツを二枚[にまい]ください。",
+          "Correct. The order is すみません、このシャツを二枚[にまい]ください。"
         ],
         [
-          "安[やす]いです berarti lebih murah, padahal tas hitam (3.000 yen) lebih mahal daripada tas putih (2.000 yen).",
-          "安[やす]いです means cheaper, whereas the black bag (3,000 yen) is more expensive than the white bag (2,000 yen)."
+          "ください menutup kalimat permintaan di slot terakhir.",
+          "ください closes the request in the final slot."
         ],
         [
-          "Tanpa より, kalimat ini tidak menjadikan 白[しろ]いかばん sebagai patokan perbandingan.",
-          "Without より, this sentence does not mark 白[しろ]いかばん as the point of comparison."
+          "シャツ langsung mengikuti この di slot pertama.",
+          "シャツ directly follows この in slot 1."
         ],
         [
-          "Tepat. Pada pola A + は + B + より + sifat, より menandai B (tas putih) sebagai patokan pembanding bagi A (tas hitam).",
-          "Correct. In A + は + B + より + adjective, より marks B (the white bag) as the benchmark for comparing A (the black bag)."
+          "を menandai objek シャツ di slot kedua sebelum 二枚[にまい].",
+          "を marks シャツ as the object in slot 2 before 二枚[にまい]."
         ]
       ]
     },
     {
       "id": "U09-MR-Q8",
-      "objectiveId": "G057",
-      "skill": "correction",
+      "objectiveId": "G060",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat permintaan di bawah ini keliru cara baca pencacah untuk satu buah payung. Pilih perbaikan yang benar.",
-        "The request sentence below has the wrong reading for counting one umbrella. Choose the right correction."
+        "Susun empat potongan berikut untuk membandingkan bahwa tas ini lebih besar daripada tas itu.",
+        "Arrange the four pieces to compare that this bag is bigger than that bag."
       ],
-      "stem": "傘[かさ]をいちほんください。",
+      "stem": "",
+      "starOrder": {
+        "before": "このかばんは",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ],
       "options": [
-        "傘[かさ]をいちぼんください。",
-        "傘[かさ]をいっぽんください。",
-        "傘[かさ]をいちまいください。",
-        "傘[かさ]をいっこください。"
+        "あのかばん",
+        "より",
+        "です",
+        "大[おお]きい"
       ],
       "answer": 1,
       "feedback": [
         [
-          "Untuk angka satu dengan 本[ほん], bunyinya berubah menjadi いっぽん, bukan いちぼん.",
-          "For one with 本[ほん], the reading changes to いっぽん, not いちぼん."
+          "あのかばん menempati slot pertama sebagai patokan perbandingan.",
+          "あのかばん goes in slot 1 as the comparison baseline."
         ],
         [
-          "Tepat. Payung dihitung dengan 本[ほん], dan satu payung dibaca khusus 一本[いっぽん].",
-          "Correct. Umbrellas are counted with 本[ほん], and one umbrella has the special reading 一本[いっぽん]."
+          "Tepat. Urutannya このかばんはあのかばんより大[おお]きいです。",
+          "Correct. The order is このかばんはあのかばんより大[おお]きいです。"
         ],
         [
-          "枚[まい] dipakai untuk benda tipis dan pipih, bukan untuk payung.",
-          "枚[まい] is used for thin flat objects, not for umbrellas."
+          "です menutup kalimat sopan di slot terakhir.",
+          "です closes the polite sentence in the final slot."
         ],
         [
-          "個[こ] dipakai untuk benda kecil padat, bukan benda panjang seperti 傘[かさ].",
-          "個[こ] is used for small compact objects, not long objects like 傘[かさ]."
+          "大[おお]きい menyatakan sifat perbandingan di slot ketiga sebelum です.",
+          "大[おお]きい states the compared quality in slot 3 before です."
         ]
       ]
     },
     {
       "id": "U09-MR-Q9",
-      "objectiveId": "G059",
+      "objectiveId": "G060",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca percakapan di toko pakaian berikut. Kemeja mana yang dibeli B, dan apa alasannya?",
-        "Read the clothing-shop dialogue below. Which shirt does B buy, and why?"
+        "Pilih partikel perbandingan yang tepat untuk bagian ① guna membandingkan buku biru dengan buku merah.",
+        "Choose the right comparison particle for blank ① to compare the blue notebook against the red one."
       ],
-      "stem": "A: 赤[あか]いシャツは三千円[さんぜんえん]です。白[しろ]いシャツは二千円[にせんえん]です。\nB: 白[しろ]いシャツのほうが安[やす]いですね。白[しろ]いシャツを一枚[いちまい]ください。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "Satu kemeja merah, karena harganya lebih murah.",
-          "One red shirt, because it is cheaper."
-        ],
-        [
-          "Kedua kemeja, karena harganya sama-sama murah.",
-          "Both shirts, because they are equally cheap."
-        ],
-        [
-          "Satu kemeja putih, karena harganya lebih murah daripada kemeja merah.",
-          "One white shirt, because it is cheaper than the red shirt."
-        ],
-        [
-          "Dua kemeja putih, karena kemeja merah tidak tersedia.",
-          "Two white shirts, because the red shirt is unavailable."
-        ]
+        "より",
+        "のほうが",
+        "から",
+        "まで"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "Kemeja merah berharga 三千円[さんぜんえん] (lebih mahal), dan B meminta 白[しろ]いシャツ.",
-          "The red shirt costs 三千円[さんぜんえん] (more expensive), and B asks for 白[しろ]いシャツ."
+          "Tepat. 赤[あか]いノートより menandai buku merah sebagai patokan perbandingan (“daripada buku merah”).",
+          "Correct. 赤[あか]いノートより marks the red notebook as the baseline (“than the red notebook”)."
         ],
         [
-          "B hanya memesan 一枚[いちまい] (satu helai) kemeja putih, bukan keduanya.",
-          "B orders only 一枚[いちまい] (one) white shirt, not both."
+          "のほうが menandai sisi yang lebih murah, bukan patokan setelah subjek 青[あお]いノートは.",
+          "のほうが marks the cheaper item, not the baseline after the topic 青[あお]いノートは."
         ],
         [
-          "Tepat. 白[しろ]いシャツのほうが安[やす]いですね menonjolkan kemeja putih yang lebih murah, lalu B memesan 一枚[いちまい].",
-          "Correct. 白[しろ]いシャツのほうが安[やす]いですね highlights that the white shirt is cheaper, and B orders 一枚[いちまい]."
+          "から menandai titik awal waktu/tempat, bukan patokan perbandingan.",
+          "から marks a starting point in time or space, not a comparison baseline."
         ],
         [
-          "Jumlah yang dipesan B adalah 一枚[いちまい] (satu helai), bukan dua helai.",
-          "The quantity B orders is 一枚[いちまい] (one shirt), not two."
+          "まで menandai batas akhir, bukan perbandingan harga.",
+          "まで marks an endpoint, not a price comparison."
         ]
       ]
     },
     {
       "id": "U09-MR-Q10",
-      "objectiveId": "G060",
-      "skill": "exam",
+      "objectiveId": "G059",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca percakapan di toko alat tulis berikut, lalu pilih pernyataan yang sesuai dengan pesanan A.",
-        "Read the stationery-shop dialogue below and choose the statement that matches A’s order."
+        "Pilih bentuk perbandingan yang tepat untuk bagian ② guna menyatakan bahwa pembicara lebih menyukai buku biru.",
+        "Choose the right comparison form for blank ② to state that the speaker likes the blue notebook better."
       ],
-      "stem": "A: このノートはいくらですか。\nB: 二百円[にひゃくえん]です。ペンは一本[いっぽん]百円[ひゃくえん]です。\nA: ノートはペンより高[たか]いですね。ノートを一[ひと]つとペンを二本[にほん]ください。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "A membeli satu buku catatan dan dua pulpen dengan total 400 yen.",
-          "A buys one notebook and two pens for a total of 400 yen."
-        ],
-        [
-          "A membeli dua buku catatan dan satu pulpen dengan total 500 yen.",
-          "A buys two notebooks and one pen for a total of 500 yen."
-        ],
-        [
-          "A membeli satu buku catatan dan satu pulpen dengan total 300 yen.",
-          "A buys one notebook and one pen for a total of 300 yen."
-        ],
-        [
-          "A hanya membeli dua pulpen karena pulpen lebih mahal daripada buku catatan.",
-          "A only buys two pens because pens are more expensive than notebooks."
-        ]
+        "より",
+        "のほうが",
+        "のほうに",
+        "から"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. ノートを一[ひと]つ (200 yen) + ペンを二本[にほん] (2 x 100 yen) berjumlah 400 yen.",
-          "Correct. ノートを一[ひと]つ (200 yen) + ペンを二本[にほん] (2 x 100 yen) totals 400 yen."
+          "より akan berarti “daripada buku biru”, berlawanan dengan alasan だから (“karena itu”).",
+          "より would mean “than the blue notebook,” contradicting だから (“therefore”)."
         ],
         [
-          "Jumlahnya tertukar: A memesan 一[ひと]つ untuk ノート dan 二本[にほん] untuk ペン.",
-          "The quantities are swapped: A orders 一[ひと]つ for ノート and 二本[にほん] for ペン."
+          "Tepat. 青[あお]いノートのほうが好[す]きです menyatakan pilihan yang lebih disukai dari keduanya.",
+          "Correct. 青[あお]いノートのほうが好[す]きです states the preferred choice between the two."
         ],
         [
-          "A memesan 二本[にほん] (dua batang) pulpen, bukan satu batang.",
-          "A orders 二本[にほん] (two) pens, not just one."
+          "Pola preferensi dengan 好[す]きです memakai が, bukan に.",
+          "The preference pattern with 好[す]きです uses が, not に."
         ],
         [
-          "ノートはペンより高[たか]い berarti buku catatan lebih mahal daripada pulpen, dan A membeli keduanya.",
-          "ノートはペンより高[たか]い means the notebook is more expensive than the pen, and A buys both."
+          "から tidak membentuk pola preferensi “lebih suka”.",
+          "から does not form the “like better” preference pattern."
         ]
       ]
+    },
+    {
+      "id": "U09-MR-Q11",
+      "objectiveId": "G054",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih kata tanya yang tepat untuk bagian ③ karena petugas menjawab dengan harga 百円[ひゃくえん]です.",
+        "Choose the right question word for blank ③ because the clerk answers with the price 百円[ひゃくえん]です."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "いくつ",
+        "何本[なんぼん]",
+        "いくら",
+        "どれ"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "いくつ menanyakan jumlah buah, bukan harga seratus yen.",
+          "いくつ asks for a count of items, not a price of 100 yen."
+        ],
+        [
+          "何本[なんぼん] menanyakan jumlah batang pensil, bukan harganya.",
+          "何本[なんぼん] asks how many pencils, not their price."
+        ],
+        [
+          "Tepat. いくらですか menanyakan harga dan langsung terjawab oleh 百円[ひゃくえん]です.",
+          "Correct. いくらですか asks the price and matches 百円[ひゃくえん]です."
+        ],
+        [
+          "どれ menanyakan “yang mana”, bukan harga.",
+          "どれ asks “which one,” not the price."
+        ]
+      ]
+    },
+    {
+      "id": "U09-MR-Q12",
+      "objectiveId": "G057",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih jumlah dengan pencacah yang tepat untuk bagian ④ saat membeli dua batang pensil (鉛筆[えんぴつ]).",
+        "Choose the right counted quantity for blank ④ when buying two pencils (鉛筆[えんぴつ])."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "二枚[にまい]",
+        "二本[にほん]",
+        "二個[にこ]",
+        "二人[ふたり]"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "枚[まい] untuk benda pipih seperti kertas, bukan pensil.",
+          "枚[まい] is for flat items like paper, not pencils."
+        ],
+        [
+          "Tepat. Pensil berbentuk panjang dan ramping sehingga dihitung memakai 二本[にほん].",
+          "Correct. Pencils are long and slender, so they take 二本[にほん]."
+        ],
+        [
+          "個[こ] untuk benda kecil padat, bukan pensil yang panjang.",
+          "個[こ] is for small compact objects, not long pencils."
+        ],
+        [
+          "二人[ふたり] khusus untuk menghitung dua orang.",
+          "二人[ふたり] is exclusively for counting two people."
+        ]
+      ]
+    },
+    {
+      "id": "U09-MR-Q13",
+      "objectiveId": "G057",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Penjual menanyakan berapa buah payung yang kamu inginkan. Minta dua payung dengan pencacah benda panjang.",
+        "The clerk asks how many umbrellas you want. Ask for two umbrellas using the long-object counter."
+      ],
+      "stem": "",
+      "explanation": [
+        "Payung dihitung dengan 本[ほん]: 二本[にほん]ください (atau 二本[にほん]です).",
+        "Umbrellas are counted with 本[ほん]: 二本[にほん]ください (or 二本[にほん]です)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "傘[かさ]は何本[なんぼん]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dua buah (二[に] + pencacah benda panjang) · sopan",
+            "two items (二[に] + long-object counter) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "二本[にほん]ください"
+          ],
+          [
+            "にほんください"
+          ],
+          [
+            "二本[にほん]です"
+          ],
+          [
+            "にほんです"
+          ]
+        ],
+        "sample": "二本[にほん]ください。",
+        "traps": [
+          {
+            "patterns": [
+              "二枚[にまい]ください",
+              "二個[にこ]ください",
+              "二枚[にまい]です",
+              "二個[にこ]です"
+            ],
+            "feedback": [
+              "Payung berbentuk panjang sehingga memakai pencacah 本[ほん]: 二本[にほん]ください.",
+              "Umbrellas are long objects, so use the counter 本[ほん]: 二本[にほん]ください."
+            ]
+          },
+          {
+            "patterns": [
+              "二[に]ください",
+              "二[ふた]つください",
+              "二[に]です"
+            ],
+            "feedback": [
+              "Karena pertanyaan memakai 何本[なんぼん], jawab dengan pencacah 本[ほん]: 二本[にほん]ください.",
+              "Because the question asks 何本[なんぼん], answer with 本[ほん]: 二本[にほん]ください."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U09-MR-Q14",
+      "objectiveId": "G058",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk mengatakan bahwa kamu membeli tiga buah tomat di supermarket.",
+        "Complete this sentence to say that you buy three tomatoes at the supermarket."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tomat berbentuk bulat kecil sehingga dihitung dengan 個[こ]: 三個[さんこ].",
+        "Tomatoes are small round items, so count them with 個[こ]: 三個[さんこ]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "スーパーでトマトを",
+            "after": "買[か]います。"
+          }
+        ],
+        "cues": [
+          [
+            "tiga buah (三[さん] + pencacah benda kecil)",
+            "three pieces (三[さん] + small-object counter)"
+          ]
+        ],
+        "accepted": [
+          [
+            "三個[さんこ]"
+          ],
+          [
+            "さんこ"
+          ]
+        ],
+        "sample": "スーパーでトマトを三個[さんこ]買[か]います。",
+        "traps": [
+          {
+            "patterns": [
+              "三本[さんぼん]",
+              "三枚[さんまい]",
+              "さんぼん",
+              "さんまい"
+            ],
+            "feedback": [
+              "Tomat bukan benda panjang atau tipis; gunakan pencacah benda kecil 個[こ]: 三個[さんこ].",
+              "Tomatoes are neither long nor flat; use the small-object counter 個[こ]: 三個[さんこ]."
+            ]
+          },
+          {
+            "patterns": [
+              "三[さん]",
+              "さん"
+            ],
+            "feedback": [
+              "Tambahkan pencacah 個[こ] setelah angka tiga: 三個[さんこ].",
+              "Add the counter 個[こ] after three: 三個[さんこ]."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U09-MR-Q15",
+      "objectiveId": "G060",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Penjual menyebut harga dua topi: merah 2.000 yen dan putih 1.000 yen. Nyatakan bahwa topi putih lebih murah daripada topi merah.",
+        "The clerk states two hat prices: red is 2,000 yen and white is 1,000 yen. State that the white hat is cheaper than the red one."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tandai patokan 赤[あか]い帽子[ぼうし] dengan より lalu ikuti 安[やす]いです: 赤[あか]い帽子[ぼうし]より安[やす]いです.",
+        "Mark the baseline 赤[あか]い帽子[ぼうし] with より followed by 安[やす]いです: 赤[あか]い帽子[ぼうし]より安[やす]いです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "赤[あか]い帽子[ぼうし]は二千円[にせんえん]、白[しろ]い帽子[ぼうし]は千円[せんえん]です。"
+          }
+        ],
+        "template": [
+          {
+            "before": "白[しろ]い帽子[ぼうし]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "lebih murah (安[やす]い) daripada topi merah (赤[あか]い帽子[ぼうし])",
+            "cheaper (安[やす]い) than the red hat (赤[あか]い帽子[ぼうし])"
+          ]
+        ],
+        "accepted": [
+          [
+            "赤[あか]い帽子[ぼうし]より安[やす]いです"
+          ],
+          [
+            "あかいぼうしよりやすいです"
+          ]
+        ],
+        "sample": "白[しろ]い帽子[ぼうし]は赤[あか]い帽子[ぼうし]より安[やす]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "赤[あか]い帽子[ぼうし]のほうが安[やす]いです",
+              "あかいぼうしのほうがやすいです"
+            ],
+            "feedback": [
+              "Topi merah (2.000 yen) lebih mahal daripada topi putih (1.000 yen). Gunakan より pada patokan: 赤[あか]い帽子[ぼうし]より安[やす]いです.",
+              "The red hat (2,000 yen) is more expensive than the white hat (1,000 yen). Use より on the baseline: 赤[あか]い帽子[ぼうし]より安[やす]いです."
+            ]
+          },
+          {
+            "patterns": [
+              "赤[あか]い帽子[ぼうし]より高[たか]いです",
+              "あかいぼうしよりたかいです"
+            ],
+            "feedback": [
+              "1.000 yen lebih murah daripada 2.000 yen, jadi gunakan 安[やす]いです: 赤[あか]い帽子[ぼうし]より安[やす]いです.",
+              "1,000 yen is cheaper than 2,000 yen, so use 安[やす]いです: 赤[あか]い帽子[ぼうし]より安[やす]いです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

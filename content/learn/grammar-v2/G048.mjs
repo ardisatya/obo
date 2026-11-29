@@ -285,11 +285,15 @@ export default {
           },
           {
             "questionId": "G048-Q6",
-            "heading": "Memeriksa bentuk kata kerja"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G048-Q7",
-            "heading": "Sesudah kelas"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G048-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -465,38 +469,128 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin mengajak temanmu beristirahat. Bentuk awal yang kamu ketahui adalah 休[やす]みます (beristirahat). Pilih perbaikan untuk kalimat berikut.",
-      "stem": "休[やす]みますましょう。",
-      "options": [
-        "休[やす]むましょう。",
-        "休[やす]ましょう。",
-        "休[やす]みましょう。",
-        "休[やす]みます。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengajak teman makan siang di restoran.",
+      "stem": "",
+      "starOrder": {
+        "before": "あ、十二時[じゅうにじ]ですね。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        3,
+        0,
+        1,
+        2
       ],
-      "answer": 2,
+      "options": [
+        "で",
+        "昼[ひる]ご飯[はん]を",
+        "食[た]べましょう",
+        "レストラン"
+      ],
+      "answer": 1,
       "feedback": [
-        "Bentuk ini menempelkan ましょう pada 休[やす]む, bentuk kamusnya. Untuk pola ini, mulai dari 休[やす]みます dan pertahankan pangkal 休[やす]み.",
-        "Pangkal dari 休[やす]みます adalah 休[やす]み. Kana み perlu dipertahankan saat membentuk ajakan.",
-        "Lepaskan ます dari 休[やす]みます dan tambahkan ましょう pada 休[やす]み. Hasilnya mengajak teman beristirahat.",
-        "休[やす]みます gramatikal untuk menyatakan kegiatan beristirahat. Dalam situasi ini, kamu ingin mengajak teman ikut beristirahat."
+        "で menandai tempat makan setelah レストラン di slot kedua.",
+        "Tepat. Urutannya あ、十二時[じゅうにじ]ですね。レストランで昼[ひる]ご飯[はん]を食[た]べましょう。",
+        "食[た]べましょう menutup kalimat ajakan di slot terakhir.",
+        "レストラン mengawali frasa tempat di slot pertama."
       ]
     },
     {
-      "prompt": "Kamu dan teman akan belajar bersama setelah kelas. Kalian sedang memilih tempat, dan kamu mengusulkan untuk tetap belajar di sekolah. Pilih bagian yang melengkapi ucapanmu. 勉強[べんきょう]します berarti “belajar”.",
-      "stem": "学校[がっこう]で＿＿。",
-      "options": [
-        "勉強[べんきょう]します",
-        "勉強[べんきょう]しますましょう",
-        "昼[ひる]ご飯[はん]を食[た]べましょう",
-        "勉強[べんきょう]しましょう"
-      ],
-      "answer": 3,
-      "feedback": [
-        "勉強[べんきょう]します menyebut kegiatan belajar dan gramatikal. Ajakan kepada teman perlu memakai ましょう.",
-        "Bentuk ini menumpuk ます dan ましょう. Pangkalnya 勉強[べんきょう]し, jadi tambahkan ましょう setelah し.",
-        "Bentuk itu gramatikal sebagai ajakan makan siang. Kegiatan yang ingin kamu usulkan setelah kelas adalah belajar.",
-        "勉強[べんきょう]しましょう menyampaikan ajakan belajar bersama. 学校[がっこう]で menunjukkan tempat kegiatan itu."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk mengajak teman minum kopi bersama di kafe.",
+      "stem": "",
+      "explanation": "Ubah verba 飲[の]みます menjadi 飲[の]みましょう untuk mengajak: コーヒーを飲[の]みましょう.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "カフェで",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "mengajak minum (飲[の]む) kopi (コーヒー) bersama"
+        ],
+        "accepted": [
+          [
+            "コーヒーを飲[の]みましょう"
+          ],
+          [
+            "コーヒーをのみましょう"
+          ]
+        ],
+        "sample": "カフェでコーヒーを飲[の]みましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "コーヒーを飲[の]みます",
+              "コーヒーをのみます"
+            ],
+            "feedback": "飲[の]みます hanya menyatakan rencana atau kebiasaan. Untuk mengajak, pakai 飲[の]みましょう."
+          },
+          {
+            "patterns": [
+              "コーヒーを飲[の]みません",
+              "コーヒーをのみません"
+            ],
+            "feedback": "飲[の]みません berarti “tidak minum”. Gunakan 飲[の]みましょう untuk ajakan “ayo minum”."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu mengatakan ia mulai lapar. Ajak dia makan ramen bersama dengan bersemangat.",
+      "stem": "",
+      "explanation": "Gunakan bentuk ajakan 食[た]べましょう setelah ラーメンを: ラーメンを食[た]べましょう.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "おなかがすきましたね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "じゃあ、いっしょに",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "mengajak makan (食[た]べる) ramen (ラーメン) bersama"
+        ],
+        "accepted": [
+          [
+            "ラーメンを食[た]べましょう"
+          ],
+          [
+            "ラーメンをたべましょう"
+          ]
+        ],
+        "sample": "じゃあ、いっしょにラーメンを食[た]べましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "ラーメンを食[た]べます",
+              "ラーメンをたべます"
+            ],
+            "feedback": "食[た]べます menyatakan tindakan sendiri. Ganti dengan 食[た]べましょう untuk mengajak bersama."
+          },
+          {
+            "patterns": [
+              "ラーメンを食[た]べません",
+              "ラーメンをたべません"
+            ],
+            "feedback": "食[た]べません adalah bentuk negatif (“tidak makan”). Untuk mengajak, gunakan 食[た]べましょう."
+          }
+        ]
+      }
     }
   ],
   "formation": {

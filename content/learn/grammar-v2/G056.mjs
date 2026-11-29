@@ -135,38 +135,140 @@ export default {
       ]
     },
     {
-      "prompt": "Sora meminta empat kemeja dan keliru membaca frasa jumlahnya sebagai よんまえ. Pilih bacaan kana yang benar untuk empat dengan pencacah benda pipih.",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk meminta tiga lembar prangko dengan pencacah yang tepat.",
       "stem": "",
-      "options": [
-        "よまい",
-        "しまい",
-        "よんまえ",
-        "よんまい"
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        2,
+        0,
+        3
       ],
-      "answer": 3,
-      "feedback": [
-        "まい sudah tepat. Untuk empat dengan pencacah ini, gunakan よん, dengan bunyi ん di akhir angka.",
-        "Kamu sudah memilih まい. Pada gabungan ini, empat dibaca よん.",
-        "よん sudah tepat untuk empat. Pencacahnya dibaca まい, dengan い sebagai bunyi terakhir.",
-        "Tepat. よん menyebut empat dan まい adalah pencacah benda pipih."
-      ]
-    },
-    {
-      "prompt": "Di meja kegiatan kelas ada dua foto cetak dan empat lembar kertas lepas. Nao bertanya kepada Mio tentang kertas. Pilih jawaban sopan yang menyebut jumlah kertas memakai pencacah lembar.",
-      "stem": "紙[かみ]は何枚[なんまい]ですか。",
       "options": [
-        "四枚[よんまい]です。",
-        "二枚[にまい]です。",
-        "三枚[さんまい]です。",
-        "四[よっ]つです。"
+        "三枚[さんまい]",
+        "切手[きって]",
+        "を",
+        "ください"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. Yang ditanya adalah kertas lepas. Empat lembar disebut 四枚[よんまい].",
-        "Dua adalah jumlah foto. Nao menanyakan kertas melalui 紙[かみ]は.",
-        "三枚[さんまい] berarti tiga lembar, sedangkan kertas di meja berjumlah empat lembar.",
-        "四[よっ]つ menyebut empat barang secara umum. Tugas meminta pencacah lembar, jadi gunakan 四枚[よんまい]."
+        "Tepat. Urutannya すみません、切手[きって]を三枚[さんまい]ください。",
+        "切手[きって] menempati slot pertama sebagai benda yang diminta.",
+        "を menandai objek 切手[きって] di slot kedua sebelum jumlah.",
+        "ください menutup permintaan sopan di slot terakhir."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk membeli dua helai kemeja memakai pencacah benda tipis.",
+      "stem": "",
+      "explanation": "Pakaian seperti kemeja dihitung dengan 枚[まい]: 二枚[にまい]ください.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このシャツを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "dua helai (pencacah benda tipis) · tolong berikan"
+        ],
+        "accepted": [
+          [
+            "二枚[にまい]ください"
+          ],
+          [
+            "にまいください"
+          ],
+          [
+            "二枚[にまい]下[くだ]さい"
+          ]
+        ],
+        "sample": "このシャツを二枚[にまい]ください。",
+        "traps": [
+          {
+            "patterns": [
+              "二本[にほん]ください",
+              "にほんください"
+            ],
+            "feedback": "本[ほん] untuk benda panjang dan ramping. Untuk kemeja, gunakan 枚[まい]: 二枚[にまい]ください."
+          },
+          {
+            "patterns": [
+              "二個[にこ]ください",
+              "にこください"
+            ],
+            "feedback": "個[こ] untuk benda kecil padat. Untuk kemeja yang pipih, gunakan 枚[まい]: 二枚[にまい]ください."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Petugas toko menanyakan berapa lembar kertas yang kamu perlukan. Jawab empat lembar dengan sopan.",
+      "stem": "",
+      "explanation": "Gunakan 四枚[よんまい] (bukan し) lalu tutup dengan です atau ください: 四枚[よんまい]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "紙[かみ]は何枚[なんまい]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "empat lembar (四[よん] + pencacah benda tipis) · sopan"
+        ],
+        "accepted": [
+          [
+            "四枚[よんまい]です"
+          ],
+          [
+            "よんまいです"
+          ],
+          [
+            "四枚[よんまい]ください"
+          ],
+          [
+            "よんまいください"
+          ]
+        ],
+        "sample": "四枚[よんまい]です。",
+        "traps": [
+          {
+            "patterns": [
+              "四本[よんほん]です",
+              "四個[よんこ]です",
+              "よんほんです",
+              "よんこです"
+            ],
+            "feedback": "Kertas berbentuk lembaran tipis sehingga memakai 枚[まい]: 四枚[よんまい]です."
+          },
+          {
+            "patterns": [
+              "四[よん]です",
+              "よんです",
+              "四[よっ]つです"
+            ],
+            "feedback": "Karena pertanyaan memakai 何枚[なんまい], jawab memakai pencacah 枚[まい]: 四枚[よんまい]です."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menghitung benda pipih dengan 枚[まい], menanyakan jumlahnya dengan 何枚[なんまい], dan menyebut jumlah dalam permintaan sopan.",
@@ -439,11 +541,15 @@ export default {
           },
           {
             "questionId": "G056-Q6",
-            "heading": "Perbaiki bacaan jumlah"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G056-Q7",
-            "heading": "Jawab jumlah kertas"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G056-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

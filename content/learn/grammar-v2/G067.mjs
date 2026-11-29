@@ -257,11 +257,15 @@ export default {
           },
           {
             "questionId": "G067-Q6",
-            "heading": "Perbaiki komentar tentang ruang rapat."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G067-Q7",
-            "heading": "Ceritakan kondisi kamar hotel."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G067-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -416,38 +420,134 @@ export default {
       ]
     },
     {
-      "prompt": "Seorang pegawai ingin mengatakan dengan sopan bahwa ruang rapat kemarin tenang. Pilih perbaikan yang mempertahankan topik, sifat 静[しず]か, dan waktu lampau.",
-      "stem": "昨日[きのう]、会議室[かいぎしつ]は静[しず]かなでした。",
-      "options": [
-        "昨日[きのう]、会議室[かいぎしつ]は静[しず]かです。",
-        "昨日[きのう]、会議室[かいぎしつ]は静[しず]かでした。",
-        "昨日[きのう]、会議室[かいぎしつ]は静[しず]かかったです。",
-        "昨日[きのう]、会議室[かいぎしつ]はにぎやかでした。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menggambarkan taman yang kamu kunjungi hari Minggu.",
+      "stem": "",
+      "starOrder": {
+        "before": "日曜日[にちようび]の",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 1,
-      "feedback": [
-        "静[しず]かです memakai kata sifat yang tepat dalam ragam sopan nonlampau. Soal meminta bentuk lampau.",
-        "Bentuk dasar 静[しず]か langsung diikuti でした. Susunan ini mempertahankan suasana tenang, waktu lampau, dan ragam sopan.",
-        "かったです dipakai pada pola lampau kata sifat い. 静[しず]か termasuk kata sifat な dan langsung diikuti でした.",
-        "にぎやかでした berbentuk lampau sopan dan berarti suasananya ramai. Sifat yang ingin disampaikan adalah “tenang”."
-      ]
-    },
-    {
-      "prompt": "Minggu lalu kamu menginap di hotel. Saat kamu masuk, lantai dan kamar mandinya baru dibersihkan. Lengkapi pernyataan sopan bahwa kamarnya bersih saat itu.",
-      "stem": "ホテルの部屋[へや]は＿＿。",
       "options": [
-        "きれいです",
-        "きれかったです",
-        "きれいなでした",
-        "きれいでした"
+        "とても",
+        "公園[こうえん]は",
+        "でした",
+        "きれい"
       ],
       "answer": 3,
       "feedback": [
-        "きれいです menyatakan bahwa kamarnya bersih dalam bentuk sopan nonlampau. Soal meminta penilaian tentang kondisi minggu lalu.",
-        "きれい termasuk kelompok な. Pertahankan い sebagai bagian dari kata きれい, lalu gunakan でした.",
-        "Bentuk dasar きれい langsung diikuti でした dalam predikat lampau sopan.",
-        "きれいでした memakai bentuk lampau sopan yang tepat. Lantai dan kamar mandi yang baru dibersihkan memberi konteks arti “bersih”."
+        "とても menguatkan kata sifat-na pada slot kedua sebelum きれい.",
+        "公園[こうえん]は menjadi topik kalimat di slot pertama.",
+        "でした menutup kata sifat-na lampau sopan di slot terakhir.",
+        "Tepat. Urutannya 日曜日[にちようび]の公園[こうえん]はとてもきれいでした。"
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa hotel dekat stasiun sangat praktis.",
+      "stem": "",
+      "explanation": "Untuk kata sifat-na seperti 便利[べんり], hilangkan な lalu tambahkan でした: 便利[べんり]でした.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "駅[えき]の近[ちか]くのホテルはとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "praktis (便利[べんり]) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "便利[べんり]でした"
+          ],
+          [
+            "べんりでした"
+          ]
+        ],
+        "sample": "駅[えき]の近[ちか]くのホテルはとても便利[べんり]でした。",
+        "traps": [
+          {
+            "patterns": [
+              "便利[べんり]なでした",
+              "べんりなでした"
+            ],
+            "feedback": "Hilangkan な sebelum でした pada kata sifat-na: 便利[べんり]でした."
+          },
+          {
+            "patterns": [
+              "便利[べんり]かったです",
+              "べんりかったです"
+            ],
+            "feedback": "便利[べんり] adalah kata sifat-na, jadi gunakan でした bukan かったです: 便利[べんり]でした."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya bagaimana suasana pasar pagi kemarin. Jawab dengan sopan bahwa pasarnya ramai dan meriah.",
+      "stem": "",
+      "explanation": "Pasangkan kata sifat-na 賑[にぎ]やか langsung dengan でした: 賑[にぎ]やかでした.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昨日[きのう]の朝市[あさいち]はどうでしたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "ramai dan meriah (賑[にぎ]やか) · lampau sopan"
+        ],
+        "accepted": [
+          [
+            "賑[にぎ]やかでした"
+          ],
+          [
+            "にぎやかでした"
+          ],
+          [
+            "とても賑[にぎ]やかでした"
+          ],
+          [
+            "とてもにぎやかでした"
+          ]
+        ],
+        "sample": "賑[にぎ]やかでした。",
+        "traps": [
+          {
+            "patterns": [
+              "賑[にぎ]やかかったです",
+              "にぎやかかったです"
+            ],
+            "feedback": "賑[にぎ]やか adalah kata sifat-na sehingga memakai でした, bukan かったです: 賑[にぎ]やかでした."
+          },
+          {
+            "patterns": [
+              "賑[にぎ]やかなでした",
+              "にぎやかなでした"
+            ],
+            "feedback": "Hilangkan な di depan でした: 賑[にぎ]やかでした."
+          }
+        ]
+      }
     }
   ]
 };

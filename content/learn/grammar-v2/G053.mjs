@@ -140,38 +140,131 @@ export default {
       ]
     },
     {
-      "prompt": "Mei ingin memberi tahu Ken bahwa kedai juga menyediakan jus, pilihan yang belum ia lihat. Perbaiki posisi よ. Pertahankan informasi dan bentuk sopannya.",
-      "stem": "ジュースもありよます。",
-      "options": [
-        "ジュースもあります。",
-        "ジュースもありますね。",
-        "ジュースもありよます。",
-        "ジュースもありますよ。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk memberi tahu teman bahwa ramen di kedai itu enak.",
+      "stem": "",
+      "starOrder": {
+        "before": "あ、あの店[みせ]は",
+        "after": "。",
+        "starSlot": 3
+      },
+      "correctOrder": [
+        2,
+        0,
+        3,
+        1
       ],
-      "answer": 3,
+      "options": [
+        "が美味[おい]しい",
+        "よ",
+        "ラーメン",
+        "です"
+      ],
+      "answer": 1,
       "feedback": [
-        "Informasinya sudah benar dan あります sudah lengkap. Tugas meminta よ untuk mengarahkan perhatian Ken pada pilihan jus.",
-        "ね dapat mengajak Ken memastikan informasi yang sama-sama mereka lihat. Mei ingin menyoroti pilihan yang belum Ken lihat dengan よ.",
-        "よ masih menyela bentuk あります. Letakkan よ setelah seluruh predikat, sebelum tanda akhir kalimat.",
-        "Tepat. あります tetap utuh dan よ di akhir menyoroti fakta bahwa kedai juga menyediakan jus."
+        "が美味[おい]しい menerangkan ラーメン di slot kedua.",
+        "Tepat. Urutannya あ、あの店[みせ]はラーメンが美味[おい]しいですよ。",
+        "ラーメン menempati slot pertama sebagai hidangan yang direkomendasikan.",
+        "です menempati slot ketiga tepat sebelum partikel akhir よ."
       ]
     },
     {
-      "prompt": "Mio datang ke kedai karena mengira kari adalah menu hari ini. Nao mengecek daftar menu dan mengatakan dua kalimat berikut. Informasi apa yang paling langsung disoroti dengan よ untuk meluruskan dugaan Mio?",
-      "stem": "カレーは明日[あした]ですよ。今日[きょう]はラーメンです。",
-      "options": [
-        "Kari dijadwalkan untuk besok.",
-        "Kari disajikan hari ini.",
-        "Ramen baru disajikan besok.",
-        "Nao merasa karinya enak."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 明日[あした]です menyatakan bahwa kari dijadwalkan besok. よ menyoroti koreksi itu untuk Mio.",
-        "Mio semula mengira kari tersedia hari ini. Kalimat pertama meluruskan dugaannya dengan 明日[あした].",
-        "Kalimat kedua menyebut ramen sebagai menu 今日[きょう], yaitu hari ini.",
-        "Nao menyampaikan jadwal menu. Ucapannya tidak memberi penilaian tentang rasa kari."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Temanmu belum pernah mencoba kafe ini. Beri tahu dia bahwa kopinya enak dengan memakai partikel info baru.",
+      "stem": "",
+      "explanation": "Tambahkan よ setelah 美味[おい]しいです untuk menyampaikan informasi baru: 美味[おい]しいですよ.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このカフェのコーヒーは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "enak (美味[おい]しい) · memberi tahu informasi baru"
+        ],
+        "accepted": [
+          [
+            "美味[おい]しいですよ"
+          ],
+          [
+            "おいしいですよ"
+          ]
+        ],
+        "sample": "このカフェのコーヒーは美味[おい]しいですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "美味[おい]しいですね",
+              "おいしいですね"
+            ],
+            "feedback": "ね dipakai saat lawan bicara juga sudah mencicipinya. Untuk memberi tahu info baru, pakai よ: 美味[おい]しいですよ."
+          },
+          {
+            "patterns": [
+              "美味[おい]しいですか",
+              "おいしいですか"
+            ],
+            "feedback": "か membentuk pertanyaan. Untuk merekomendasikan kopi secara sopan, gunakan よ: 美味[おい]しいですよ."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kedai ini menyediakan udon karena ia belum melihatnya di menu. Beri tahu dia bahwa ada.",
+      "stem": "",
+      "explanation": "Tambahkan よ setelah あります untuk memberi tahu informasi baru: ありますよ.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この店[みせ]にうどんはありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "memberi tahu bahwa ada (あります) · informasi baru"
+        ],
+        "accepted": [
+          [
+            "ありますよ"
+          ],
+          [
+            "うどんがありますよ"
+          ],
+          [
+            "うどんはありますよ"
+          ]
+        ],
+        "sample": "はい、ありますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "ありますね",
+              "うどんがありますね"
+            ],
+            "feedback": "Temanmu belum tahu apakah udon ada. Gunakan よ untuk memberi tahu info baru: ありますよ."
+          },
+          {
+            "patterns": [
+              "ありますか",
+              "うどんがありますか"
+            ],
+            "feedback": "か mengulang pertanyaan. Untuk menjawab dan memberi tahu, gunakan よ: ありますよ."
+          }
+        ]
+      }
     }
   ],
   "goal": "Memakai よ setelah predikat sopan untuk menyoroti pemberitahuan, rekomendasi, atau koreksi sederhana.",
@@ -441,11 +534,15 @@ export default {
           },
           {
             "questionId": "G053-Q6",
-            "heading": "Pindahkan よ ke akhir"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G053-Q7",
-            "heading": "Pahami koreksi menu"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G053-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

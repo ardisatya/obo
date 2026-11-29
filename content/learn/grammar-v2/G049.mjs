@@ -285,11 +285,15 @@ export default {
           },
           {
             "questionId": "G049-Q6",
-            "heading": "Memeriksa pesan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G049-Q7",
-            "heading": "Kegiatan setelah kelas"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G049-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -465,38 +469,145 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin mengajak teman pergi bersama. Mulailah dari 行[い]きます (pergi). Pilih perbaikan yang menyampaikan ajakan sebagai pertanyaan tentang kesediaannya.",
-      "stem": "行[い]きますませんか。",
-      "options": [
-        "行[い]くませんか。",
-        "行[い]きませんか。",
-        "行[い]きません。",
-        "行[い]きませんかです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi ajakan halus untuk minum teh bersama.",
+      "stem": "",
+      "starOrder": {
+        "before": "あのう、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        3,
+        0,
+        1
       ],
-      "answer": 1,
+      "options": [
+        "を",
+        "飲[の]みませんか",
+        "いっしょに",
+        "お茶[ちゃ]"
+      ],
+      "answer": 0,
       "feedback": [
-        "行[い]く adalah bentuk kamus. Dari 行[い]きます, pertahankan 行[い]き sebelum menambahkan ませんか.",
-        "Pangkal 行[い]き dipertahankan. Ganti ます dengan ません, lalu tambahkan か untuk membuka ajakan.",
-        "行[い]きません gramatikal sebagai pernyataan “tidak pergi”. Untuk menanyakan kesediaan teman dalam situasi ini, tambahkan か.",
-        "Bentuk 行[い]きません sudah sopan. Tambahkan か di akhir untuk membentuk pertanyaan. Tambahan です sesudah か membuat susunannya tidak gramatikal."
+        "Tepat. Urutannya あのう、いっしょにお茶[ちゃ]を飲[の]みませんか。",
+        "飲[の]みませんか menutup ajakan sopan di slot terakhir.",
+        "いっしょに menempati slot pertama sebelum objek お茶[ちゃ].",
+        "お茶[ちゃ] adalah minuman yang ditawarkan di slot kedua."
       ]
     },
     {
-      "prompt": "Seusai kelas, kamu berencana belajar pukul empat. Kamu belum tahu apakah seorang teman bisa ikut. Lengkapi pesan untuk menanyakan kesediaannya belajar bersama. 勉強[べんきょう]します berarti “belajar”.",
-      "stem": "四時[よじ]に＿＿。",
-      "options": [
-        "勉強[べんきょう]します",
-        "勉強[べんきょう]しません",
-        "帰[かえ]りませんか",
-        "勉強[べんきょう]しませんか"
-      ],
-      "answer": 3,
-      "feedback": [
-        "勉強[べんきょう]します gramatikal untuk menyampaikan rencana belajar pukul empat. Pesan ini perlu menanyakan kesediaan teman untuk ikut.",
-        "勉強[べんきょう]しません gramatikal sebagai pernyataan bahwa kegiatan belajar tidak dilakukan. Ajakan berbentuk pertanyaan memerlukan か.",
-        "帰[かえ]りませんか gramatikal sebagai ajakan pulang bersama. Yang hendak kamu tawarkan adalah belajar.",
-        "勉強[べんきょう]しませんか menanyakan kesediaan untuk belajar bersama. 四時[よじ]に membuat waktu ajakannya jelas."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk mengajak rekan kerja makan siang bersama secara sopan.",
+      "stem": "",
+      "explanation": "Gunakan bentuk Vませんか untuk menanyakan kesediaan secara halus: 昼[ひる]ご飯[はん]を食[た]べませんか.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "いっしょに",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "mengajak sopan makan (食[た]べる) siang (昼[ひる]ご飯[はん])"
+        ],
+        "accepted": [
+          [
+            "昼[ひる]ご飯[はん]を食[た]べませんか"
+          ],
+          [
+            "ひるごはんをたべませんか"
+          ],
+          [
+            "昼[ひる]ごはんを食[た]べませんか"
+          ]
+        ],
+        "sample": "いっしょに昼[ひる]ご飯[はん]を食[た]べませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "昼[ひる]ご飯[はん]を食[た]べますか",
+              "ひるごはんをたべますか"
+            ],
+            "feedback": "食[た]べますか hanya menanyakan fakta apakah ia makan. Untuk mengajak sopan, pakai 食[た]べませんか."
+          },
+          {
+            "patterns": [
+              "昼[ひる]ご飯[はん]を食[た]べません",
+              "ひるごはんをたべません"
+            ],
+            "feedback": "Jangan lupa tambahkan か di akhir agar menjadi ajakan sopan: 食[た]べませんか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Rekanmu menyebutkan bahwa besok adalah hari libur. Ajak dia dengan sopan untuk pergi ke kafe bersama.",
+      "stem": "",
+      "explanation": "Gunakan カフェへ行[い]きませんか (atau カフェに行[い]きませんか) untuk mengajak secara halus.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あしたは休[やす]みですよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "じゃあ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "mengajak sopan pergi (行[い]く) ke kafe (カフェ)"
+        ],
+        "accepted": [
+          [
+            "いっしょにカフェへ行[い]きませんか"
+          ],
+          [
+            "いっしょにカフェに行[い]きませんか"
+          ],
+          [
+            "カフェへ行[い]きませんか"
+          ],
+          [
+            "カフェに行[い]きませんか"
+          ],
+          [
+            "いっしょにカフェへいきませんか"
+          ],
+          [
+            "カフェへいきませんか"
+          ]
+        ],
+        "sample": "じゃあ、いっしょにカフェへ行[い]きませんか。",
+        "traps": [
+          {
+            "patterns": [
+              "カフェへ行[い]きますか",
+              "カフェに行[い]きますか",
+              "いっしょにカフェへ行[い]きますか"
+            ],
+            "feedback": "行[い]きますか hanya bertanya apakah dia akan pergi. Untuk mengajak sopan, gunakan 行[い]きませんか."
+          },
+          {
+            "patterns": [
+              "カフェへ行[い]きません",
+              "カフェに行[い]きません",
+              "いっしょにカフェへ行[い]きません"
+            ],
+            "feedback": "行[い]きません tanpa か berarti penyangkalan (“tidak pergi”). Tambahkan か menjadi 行[い]きませんか."
+          }
+        ]
+      }
     }
   ],
   "formation": {

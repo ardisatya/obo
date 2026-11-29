@@ -144,38 +144,128 @@ export default {
       ]
     },
     {
-      "prompt": "Mio sudah tahu Ken pindah kamar dan ingin bertanya seperti apa kamar barunya. Perbaiki susunan pertanyaan dengan tetap menyebut kamar Ken sebagai topik.",
-      "stem": "ケンさんの部屋[へや]は部屋[へや]どんなですか。",
-      "options": [
-        "ケンさんの部屋[へや]はどの部屋[へや]ですか。",
-        "ケンさんの部屋[へや]は部屋[へや]どんなですか。",
-        "ケンさんの部屋[へや]はどんなですか。",
-        "ケンさんの部屋[へや]はどんな部屋[へや]ですか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan jenis musik apa yang disukai Ken.",
+      "stem": "",
+      "starOrder": {
+        "before": "ケンさんは",
+        "after": "か。",
+        "starSlot": 0
+      },
+      "correctOrder": [
+        2,
+        0,
+        1,
+        3
       ],
-      "answer": 3,
+      "options": [
+        "音楽[おんがく]",
+        "が",
+        "どんな",
+        "好[す]きです"
+      ],
+      "answer": 2,
       "feedback": [
-        "どの部屋[へや] meminta lawan bicara memilih kamar tertentu. Untuk meminta cirinya, tempatkan どんな sebelum 部屋[へや].",
-        "部屋[へや] masih berada sebelum どんな. Letakkan どんな tepat sebelum nomina yang diterangkannya.",
-        "Topik kamar Ken sudah jelas, tetapi frasa setelah は masih perlu nomina dalam pola ini. Gunakan どんな部屋[へや] sebelum ですか.",
-        "Tepat. ケンさんの部屋[へや]は tetap menjadi topik, lalu どんな部屋[へや] meminta gambaran kamar Ken."
+        "音楽[おんがく] langsung mengikuti どんな di slot kedua.",
+        "が menandai どんな音楽[おんがく] di slot ketiga sebelum 好[す]きです.",
+        "Tepat. Urutannya ケンさんはどんな音楽[おんがく]が好[す]きですか。",
+        "好[す]きです menempati slot terakhir sebelum か."
       ]
     },
     {
-      "prompt": "Nao (A) sudah tahu taman yang dikunjungi Yui (B). Setelah membaca percakapan mereka, informasi baru apa yang diberikan Yui?",
-      "stem": "A: そこはどんな公園[こうえん]ですか。\nB: 大[おお]きい公園[こうえん]です。",
-      "options": [
-        "Tamannya besar.",
-        "Tamannya tenang.",
-        "Yui menyukai taman yang besar.",
-        "Taman itu berada di dekat sekolah."
-      ],
-      "answer": 0,
-      "feedback": [
-        "Tepat. 大[おお]きい sebelum 公園[こうえん] menggambarkan ukuran taman yang dikunjungi Yui.",
-        "Jawaban Yui menyebut ukuran taman lewat 大[おお]きい. Suasana taman belum disebut.",
-        "Yui menggambarkan taman yang ia kunjungi. Ucapan itu belum memberi tahu apakah ia menyukai taman besar.",
-        "Nao sudah tahu taman mana yang dimaksud. Yui memberi gambaran ukurannya tanpa menyebut lokasi dekat sekolah."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Kamu ingin tahu gambaran tentang kota Nara. Lengkapi pertanyaan berikut untuk menanyakan kota seperti apa Nara itu.",
+      "stem": "",
+      "explanation": "Letakkan どんな tepat di depan nomina 町[まち] untuk menanyakan sifat/gambaran: どんな町[まち].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "奈良[なら]は",
+            "after": "ですか。"
+          }
+        ],
+        "cues": [
+          "kota (町[まち]) yang seperti apa"
+        ],
+        "accepted": [
+          [
+            "どんな町[まち]"
+          ],
+          [
+            "どんなまち"
+          ]
+        ],
+        "sample": "奈良[なら]はどんな町[まち]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どの町[まち]",
+              "どのまち"
+            ],
+            "feedback": "どの menanyakan pilihan “yang mana” dari daftar tertentu; untuk menanyakan sifat atau gambaran gunakan どんな町[まち]."
+          },
+          {
+            "patterns": [
+              "何[なん]の町[まち]",
+              "なんのまち"
+            ],
+            "feedback": "Untuk menanyakan deskripsi kota, gunakan どんな町[まち]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu baru saja mengatakan ia suka olahraga. Tanyakan jenis olahraga apa yang ia sukai.",
+      "stem": "",
+      "explanation": "Gabungkan どんなスポーツ dengan が好[す]き sebelum ですか: どんなスポーツが好[す]き.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "わたしはスポーツが好[す]きです。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "ですか。"
+          }
+        ],
+        "cues": [
+          "olahraga (スポーツ) seperti apa yang disukai (好[す]き)"
+        ],
+        "accepted": [
+          [
+            "どんなスポーツが好[す]き"
+          ],
+          [
+            "どんなスポーツがすき"
+          ]
+        ],
+        "sample": "どんなスポーツが好[す]きですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どのスポーツが好[す]き",
+              "どのスポーツがすき"
+            ],
+            "feedback": "Karena tidak memilih dari daftar opsi di depan mata, gunakan どんな bukan どの: どんなスポーツが好[す]き."
+          },
+          {
+            "patterns": [
+              "どんなスポーツを好[す]き",
+              "どんなスポーツをすき"
+            ],
+            "feedback": "好[す]き memakai partikel が, bukan を: どんなスポーツが好[す]き."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menanyakan jenis atau ciri dengan どんな + N dan memahami informasi deskriptif yang diberikan dalam jawaban.",
@@ -443,11 +533,15 @@ export default {
           },
           {
             "questionId": "G046-Q6",
-            "heading": "Susun frasa tentang kamar"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G046-Q7",
-            "heading": "Pahami jawaban tentang taman"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G046-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

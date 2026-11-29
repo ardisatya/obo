@@ -250,11 +250,15 @@ export default {
           },
           {
             "questionId": "G042-Q6",
-            "heading": "Perbaiki deskripsi museum."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G042-Q7",
-            "heading": "Nilai akses di kota ini."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G042-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -414,38 +418,128 @@ export default {
       ]
     },
     {
-      "prompt": "Seseorang ingin menyatakan dengan sopan bahwa museum ini terkenal. Pilih perbaikan yang mempertahankan museum ini sebagai topik dan sifat 有名[ゆうめい] sebagai keterangannya.",
-      "stem": "この博物館[はくぶつかん]は有名[ゆうめい]なです。",
-      "options": [
-        "この博物館[はくぶつかん]は有名[ゆうめい]です。",
-        "この博物館[はくぶつかん]は有名[ゆうめい]いです。",
-        "この博物館[はくぶつかん]は有名[ゆうめい]ですか。",
-        "この博物館[はくぶつかん]はきれいです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengatakan bahwa kota ini sangat tenang.",
+      "stem": "",
+      "starOrder": {
+        "before": "",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        2,
+        1,
+        3,
+        0
       ],
-      "answer": 0,
+      "options": [
+        "です",
+        "とても",
+        "この町[まち]は",
+        "静[しず]か"
+      ],
+      "answer": 3,
       "feedback": [
-        "Hubungkan 有名[ゆうめい] langsung dengan です. Museum tetap menjadi topik, dan kalimat menyatakan bahwa museum itu terkenal.",
-        "Bentuk dasar kata sifat ini adalah 有名[ゆうめい]. Tambahkan です langsung setelahnya.",
-        "有名[ゆうめい]ですか menanyakan apakah museum itu terkenal. Soal meminta pernyataan.",
-        "きれいです memberi penilaian tentang kebersihan atau tampilan museum. Pertahankan 有名[ゆうめい] untuk menyatakan bahwa museum itu terkenal."
+        "です menutup kalimat adjektiva-な sopan di slot terakhir.",
+        "とても menguatkan deskripsi pada slot kedua.",
+        "この町[まち]は menjadi topik kalimat di slot pertama.",
+        "Tepat. Urutannya この町[まち]はとても静[しず]かです。"
       ]
     },
     {
-      "prompt": "Bus di kota ini jarang lewat dan toko terdekat letaknya jauh. Kamu menilai akses untuk kebutuhan sehari-hari kurang praktis. Lengkapi pernyataan sopan berikut.",
-      "stem": "この町[まち]は＿＿。",
-      "options": [
-        "便利[べんり]です",
-        "不便[ふべん]なです",
-        "不便[ふべん]です",
-        "不便[ふべん]ですか"
-      ],
-      "answer": 2,
-      "feedback": [
-        "便利[べんり]です menyatakan bahwa aksesnya praktis. Kamu ingin menyampaikan penilaian sebaliknya.",
-        "不便[ふべん] menyampaikan sifat yang tepat. Untuk predikat sopan, hubungkan bentuk dasar itu langsung dengan です.",
-        "不便[ふべん]です menyatakan bahwa akses di kota ini kurang praktis. Bentuk dasarnya langsung diikuti です.",
-        "か membuatnya menjadi pertanyaan tentang akses. Kamu diminta menyampaikan penilaianmu."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan secara sopan bahwa stasiun ini praktis.",
+      "stem": "",
+      "explanation": "Langsung pasangkan akar adjektiva-な 便利[べんり] dengan です tanpa な: 便利[べんり]です.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この駅[えき]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "praktis (便利[べんり]) · sopan"
+        ],
+        "accepted": [
+          [
+            "便利[べんり]です"
+          ],
+          [
+            "べんりです"
+          ]
+        ],
+        "sample": "この駅[えき]は便利[べんり]です。",
+        "traps": [
+          {
+            "patterns": [
+              "便利[べんり]なです",
+              "べんりなです"
+            ],
+            "feedback": "Jangan sisipkan な sebelum です; langsung tulis 便利[べんり]です."
+          },
+          {
+            "patterns": [
+              "便利[べんり]いです",
+              "べんりいです"
+            ],
+            "feedback": "便利[べんり] adalah adjektiva-な, jadi tidak memakai い: 便利[べんり]です."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menanyakan kabar ibumu. Jawab secara sopan bahwa ibumu sangat sehat.",
+      "stem": "",
+      "explanation": "Gunakan adjektiva-な 元気[げんき] diikuti langsung oleh です: 元気[げんき]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お母[かあ]さんはお元気[げんき]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、とても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sehat / bersemangat (元気[げんき]) · sopan"
+        ],
+        "accepted": [
+          [
+            "元気[げんき]です"
+          ],
+          [
+            "げんきです"
+          ]
+        ],
+        "sample": "はい、とても元気[げんき]です。",
+        "traps": [
+          {
+            "patterns": [
+              "元気[げんき]なです",
+              "げんきなです"
+            ],
+            "feedback": "な hanya dipakai di depan nomina, bukan sebelum です: 元気[げんき]です."
+          },
+          {
+            "patterns": [
+              "元気[げんき]いです",
+              "げんきいです"
+            ],
+            "feedback": "元気[げんき] adalah adjektiva-な; jangan tambahkan い sebelum です: 元気[げんき]です."
+          }
+        ]
+      }
     }
   ]
 };
