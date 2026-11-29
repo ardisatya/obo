@@ -103,8 +103,8 @@ export function PolitenessComparison({guide,teaching}:Props){
  const tones=guide?.tones??contrastTones(teaching,[t('Ungkapan pertama','First expression'),t('Ungkapan kedua','Second expression')]);
  return <>
   {guide&&<p className="strand-lead">{t('Tiga ucapan ini meminta pemeriksaan berkas. Bandingkan keadaan yang membuat masing-masing ucapan sesuai.','All three ask someone to check a document. Compare the situations where each one fits.')}</p>}
-  <table className="politeness-table politeness-matrix">
-   <thead><tr><th scope="col">{t('Aspek','Aspect')}</th>{tones.map(({label,tone})=><th scope="col" key={tone} data-tone={tone}>{label}</th>)}</tr></thead>
+  <table className="politeness-table politeness-matrix" data-columns={tones.length+1}>
+   <thead><tr><th scope="col">{t('Aspek','Aspect')}</th>{tones.map(({label,tone})=><th scope="col" key={tone} data-tone={tone}><LessonText text={label}/></th>)}</tr></thead>
    <tbody>
     {guide&&<tr><th scope="row">{t('Konteks','Context')}</th>{guide.tones.map(({context,tone})=><td key={tone}><LessonText text={context}/></td>)}</tr>}
     {guide&&<tr><th scope="row">{t('Bentuk','Form')}</th>{guide.tones.map(({pattern,tone})=><td key={tone}><Japanese text={pattern}/></td>)}</tr>}

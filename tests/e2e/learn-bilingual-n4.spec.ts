@@ -418,6 +418,28 @@ test('compares register across all seven G139 pages and reviews real answers',as
   const page=await app.firstWindow();
   await page.getByRole('button',{name:'Learn',exact:true}).click();
   await page.getByRole('button',{name:'N4',exact:true}).click();
+
+  // Verify 2-tone Interaction & Politeness lesson (G128): borderless dialogue in Examples + concise heading & balanced columns in Comparison.
+  await openN4Lesson(page,'U19','G128');
+  const g128Lesson=page.locator('.guided-lesson[data-strand-lesson="politeness"]');
+  const g128Panel=g128Lesson.locator('[data-lesson-panel]:not([hidden])');
+  const g128Menu=g128Lesson.getByRole('navigation',{name:'Isi materi'});
+  await g128Menu.getByRole('button',{name:'Contoh',exact:true}).click();
+  const dialogue=g128Panel.locator('.politeness-quote.tutor-quote-dialogue');
+  await expect(dialogue).toBeVisible();
+  await expect(dialogue).toHaveCSS('border-top-width','0px');
+  await expect(dialogue.locator('.tutor-quote-turn').nth(1)).toHaveCSS('border-top-width','0px');
+  const shotDir=process.env.OBO_POLITENESS_SHOTS||'';
+  if(shotDir)await page.screenshot({path:path.join(shotDir,'politeness-g128-examples.png'),animations:'disabled'});
+  await g128Menu.getByRole('button',{name:'Perbandingan',exact:true}).click();
+  await expect(g128Panel.locator(':scope > h2')).toHaveText('Bandingkan dua ungkapan');
+  const colWidths=await g128Panel.locator('.politeness-matrix thead th').evaluateAll(ths=>ths.map(th=>th.getBoundingClientRect().width));
+  expect(colWidths).toHaveLength(3);
+  expect(Math.abs(colWidths[1]-colWidths[2])).toBeLessThanOrEqual(2);
+  if(shotDir)await page.screenshot({path:path.join(shotDir,'politeness-g128-comparison.png'),animations:'disabled'});
+  await page.getByRole('button',{name:'Kembali ke unit',exact:true}).click();
+  await page.getByRole('button',{name:'Semua unit',exact:true}).click();
+
   await openN4Lesson(page,'U20','G139');
   const lesson=page.locator('.guided-lesson[data-strand-lesson="politeness"]');
   const panel=lesson.locator('[data-lesson-panel]:not([hidden])');

@@ -16,6 +16,8 @@
 .guided-lesson[data-strand-lesson='politeness'] [data-tone='sky'] { background: var(--sky); color: var(--ink); }
 .guided-lesson[data-strand-lesson='politeness'] [data-tone='mint'] { background: var(--mint); color: var(--mint-ink); }
 .guided-lesson[data-strand-lesson='politeness'] .politeness-quote { background: var(--surface); border: 1px solid var(--border); }
+.guided-lesson[data-strand-lesson='politeness'] .politeness-quote.tutor-quote-dialogue { background: transparent; border: 0; padding: 0; }
+.guided-lesson[data-strand-lesson='politeness'] .politeness-quote .tutor-quote-turn + .tutor-quote-turn { border-top: 0; margin-top: var(--space-2); padding-top: 0; }
 .guided-lesson[data-strand-lesson='politeness'] .politeness-quote .lesson-ja { font-size: calc(var(--text-lg) + var(--space-1)); line-height: 1.75; }
 
 .politeness-cards {
@@ -46,14 +48,17 @@
 
 .politeness-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: var(--text-base); }
 .politeness-table thead { background: var(--surface-subtle); }
-.politeness-table :is(th, td) { text-align: start; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.politeness-table :is(th, td) { text-align: start; vertical-align: top; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); overflow-wrap: break-word; }
 .politeness-table td > .learn-japanese { font-size: var(--text-lg); }
 .politeness-table small { display: block; color: var(--muted); font-size: var(--text-base); }
 .politeness-form-table thead th:first-child { width: 21%; }
 .politeness-form-table thead th:last-child { width: 35%; }
 .politeness-form-table .lesson-context-label { font-size: var(--text-xs); }
 .politeness-matrix thead th:first-child { width: 16%; }
-.politeness-matrix thead th:last-child { width: 32%; }
+.politeness-matrix thead th:not(:first-child) { width: 28%; }
+.politeness-matrix[data-columns='3'] thead th:first-child { width: 18%; }
+.politeness-matrix[data-columns='3'] thead th:not(:first-child) { width: 41%; }
+.politeness-matrix tbody th { color: var(--muted); font-weight: 600; }
 .politeness-formation-sequence { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .politeness-formation-gloss { margin-inline-start: var(--space-3); }
 
@@ -66,6 +71,7 @@
   padding-block: var(--space-1) var(--space-2);
   border-bottom: 1px solid var(--border);
 }
+.politeness-context-rows article:last-child { border-bottom: 0; }
 
 .politeness-context-rows h3 { margin: 0 0 var(--space-1); }
 .politeness-context-rows header p { color: var(--muted); font-size: var(--text-base); }
