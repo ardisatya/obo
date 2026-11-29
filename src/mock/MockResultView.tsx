@@ -31,6 +31,7 @@ function subSkillLabel(skill:MockSubSkill,lang:'id'|'en'){
   'orthography':{id:'Penulisan Kanji',en:'Orthography'},
   'context-vocab':{id:'Kosakata Konteks',en:'Context Vocab'},
   'paraphrase':{id:'Persamaan Makna',en:'Paraphrase'},
+  'word-usage':{id:'Pemakaian Kata',en:'Word Usage'},
   'grammar-mcq':{id:'Tata Bahasa Kalimat',en:'Sentence Grammar'},
   'star-order':{id:'Susun Kalimat ★',en:'Star-Order ★'},
   'cloze':{id:'Tata Bahasa Wacana',en:'Passage Cloze'},

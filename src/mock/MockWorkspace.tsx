@@ -460,9 +460,20 @@ export default function MockWorkspace({session,active,busy,onBack,onSaveDraft,on
      </div>}
 
      {/* Prompt */}
-     <p className="mock-question-prompt" lang="ja">
-      {renderPromptWithUnderline(question.prompt,question.underlinedTarget,question.noFurigana)}
-     </p>
+     {question.subSkill==='word-usage'&&question.underlinedTarget
+      ?<div className="mock-usage-header">
+        <span className="mock-usage-target" lang="ja">
+         {question.noFurigana
+          ?<LearnScriptContext.Provider value="kanji"><Japanese text={question.underlinedTarget}/></LearnScriptContext.Provider>
+          :<Japanese text={question.underlinedTarget}/>}
+        </span>
+        <p className="mock-question-prompt is-instruction" lang="ja">
+         {renderPromptWithUnderline(question.prompt,undefined,question.noFurigana)}
+        </p>
+       </div>
+      :<p className="mock-question-prompt" lang="ja">
+        {renderPromptWithUnderline(question.prompt,question.underlinedTarget,question.noFurigana)}
+       </p>}
 
      {/* Star-Order Interactive Draft Builder */}
      {question.kind==='star-order'&&question.starOrder?(()=>{
@@ -545,7 +556,8 @@ export default function MockWorkspace({session,active,busy,onBack,onSaveDraft,on
      })():(()=>{
       const audioOnly=Boolean(question.listening?.audioOnlyOptions);
       const visualGrid=!audioOnly&&question.options.every(o=>hasListeningVisual(o.visualId));
-      return <div className={`mock-options-list${visualGrid?' is-visual':''}`} role="radiogroup" aria-label={t('Pilihan jawaban','Answer choices')}>
+      const stackedOptions=!audioOnly&&!visualGrid&&(question.subSkill==='word-usage'||question.options.some(o=>o.text.replace(/\[[^\]]+\]/gu,'').length>=16));
+      return <div className={`mock-options-list${visualGrid?' is-visual':stackedOptions?' is-stacked':''}`} role="radiogroup" aria-label={t('Pilihan jawaban','Answer choices')}>
        {question.options.map((opt,oi)=>{
         const selected=currentDraft?.optionId===opt.id;
         const hideCaption=visualGrid&&isPurePictureVisual(opt.visualId);

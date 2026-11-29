@@ -11,6 +11,7 @@ export type MockSubSkill=
  |'orthography'
  |'context-vocab'
  |'paraphrase'
+ |'word-usage'
  |'grammar-mcq'
  |'star-order'
  |'cloze'

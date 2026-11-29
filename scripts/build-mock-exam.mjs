@@ -2,10 +2,10 @@ import {mkdir,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export const MOCK_CONTENT_VERSION='1.0.1';
+export const MOCK_CONTENT_VERSION='1.1.0';
 
 const VALID_SUBSKILLS=new Set([
- 'kanji-reading','orthography','context-vocab','paraphrase',
+ 'kanji-reading','orthography','context-vocab','paraphrase','word-usage',
  'grammar-mcq','star-order','cloze',
  'reading-short','reading-medium','reading-info',
  'listening-task','listening-point','listening-utterance','listening-response',

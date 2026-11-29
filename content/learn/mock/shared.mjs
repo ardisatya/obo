@@ -3,6 +3,7 @@ export const MONDAI_LABELS={
  orthography:{id:'問題2 · Penulisan Kanji/Katakana (表記)',en:'Mondai 2 · Orthography (表記)'},
  contextVocab:{id:'問題3 · Kosakata dalam Konteks (文脈規定)',en:'Mondai 3 · Context Vocabulary (文脈規定)'},
  paraphrase:{id:'問題4 · Persamaan Makna (言い換え類義)',en:'Mondai 4 · Paraphrase & Synonyms (言い換え類義)'},
+ wordUsage:{id:'問題5 · Pemakaian Kata (用法)',en:'Mondai 5 · Word Usage (用法)'},
  grammarMcq:{id:'問題1 · Tata Bahasa Kalimat (文の文法1)',en:'Mondai 1 · Sentence Grammar (文の文法1)'},
  starOrder:{id:'問題2 · Susun Kalimat ★ (文の文法2)',en:'Mondai 2 · Sentence Assembly ★ (文の文法2)'},
  cloze:{id:'問題3 · Tata Bahasa Wacana (文章の文法)',en:'Mondai 3 · Passage Grammar / Cloze (文章の文法)'},
