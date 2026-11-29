@@ -1,7 +1,7 @@
 import type {LearnCourseId,LearnLanguage,LearnOption} from './learn-shared';
 
 export type ReadingGenre='short'|'medium'|'info';
-export type ReadingFormat='memo'|'email'|'notice'|'essay'|'story'|'flyer'|'schedule';
+export type ReadingFormat='memo'|'email'|'notice'|'essay'|'story'|'flyer'|'schedule'|'article'|'column'|'letter'|'chat'|'guide';
 export type ReadingMode='practice'|'exam';
 export type ReadingQuestionSkill='detail'|'reference'|'inference'|'match'|'info-search';
 

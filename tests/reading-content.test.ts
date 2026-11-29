@@ -1,16 +1,22 @@
 import {describe,expect,it} from 'vitest';
 import {compileReadingLevel} from '../scripts/build-reading.mjs';
 
-describe('Dokkai reading pilot content validation',()=>{
- it('compiles 6 N5 and 6 N4 passages across varied themes with 100% Japanese documents/prompts and bilingual parity',async()=>{
+describe('Dokkai reading content validation',()=>{
+ it('compiles 12 N5 and 12 N4 passages across Units 01-20 with varied document formats, 100% Japanese documents/prompts, and bilingual parity',async()=>{
   const n5=await compileReadingLevel('n5');
   const n4=await compileReadingLevel('n4');
 
   for(const [label,bundle] of [['N5',n5],['N4',n4]] as const){
-   expect(bundle.id.passages).toHaveLength(6);
-   expect(bundle.en.passages).toHaveLength(6);
-   expect(bundle.id.passages.map(p=>p.genre)).toEqual(['short','medium','info','short','medium','info']);
-   expect(bundle.en.passages.map(p=>p.genre)).toEqual(['short','medium','info','short','medium','info']);
+   expect(bundle.id.passages).toHaveLength(12);
+   expect(bundle.en.passages).toHaveLength(12);
+   const expectedGenres=['short','medium','info','short','medium','info','short','medium','info','short','medium','info'];
+   expect(bundle.id.passages.map(p=>p.genre)).toEqual(expectedGenres);
+   expect(bundle.en.passages.map(p=>p.genre)).toEqual(expectedGenres);
+   // Both levels include newspaper article & procedural guide formats plus Unit 16-20 coverage.
+   const formats=new Set(bundle.id.passages.map(p=>p.format));
+   expect(formats.has('article')).toBe(true);
+   expect(formats.has('guide')).toBe(true);
+   expect(bundle.id.passages.some(p=>p.unitRange.to==='U20')).toBe(true);
 
    for(let i=0;i<bundle.id.passages.length;i++){
     const idP=bundle.id.passages[i],enP=bundle.en.passages[i];
@@ -45,7 +51,7 @@ describe('Dokkai reading pilot content validation',()=>{
    }
 
    const infos=bundle.id.passages.filter(p=>p.genre==='info');
-   expect(infos).toHaveLength(2);
+   expect(infos).toHaveLength(4);
    for(const info of infos){
     expect(info.blocks.some(b=>b.type==='table')).toBe(true);
     expect(info.blocks.some(b=>b.type==='notes')).toBe(true);

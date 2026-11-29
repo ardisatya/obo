@@ -26,20 +26,21 @@ test.afterAll(async()=>{
  await rm(dataPath,{recursive:true,force:true});
 });
 
-test('Dokkai v2: clean Japanese Reading heading, 6 passages/level, EPUB-style dictionary & floating glossary popovers, N5-only prompt translation, and single auto-disabled Furigana in Exam Mode',async()=>{
+test('Dokkai v2: clean Japanese Reading heading, 12 passages/level, format badges, Newspaper Article card, EPUB-style dictionary & floating glossary popovers, N5-only prompt translation, and single auto-disabled Furigana in Exam Mode',async()=>{
  await page.getByRole('button',{name:'Learn',exact:true}).click();
  await page.getByRole('tab',{name:'Membaca',exact:true}).click();
 
- // Clean heading without subtitle paragraph, and 6 N5 passages.
+ // Clean heading without subtitle paragraph, and 12 N5 passages with format badges.
  await expect(page.getByRole('heading',{name:'Membaca Jepang',exact:true})).toBeVisible();
  await expect(page.locator('.reading-catalog-header p')).toHaveCount(0);
- await expect(page.locator('.reading-card')).toHaveCount(6);
+ await expect(page.locator('.reading-card')).toHaveCount(12);
+ await expect(page.locator('.reading-format-badge').filter({hasText:'Berita Koran'})).toBeVisible();
 
- // Genre filter works cleanly (2 per genre).
+ // Genre filter works cleanly (4 per genre).
  await page.getByRole('button',{name:'Pencarian Informasi',exact:true}).click();
- await expect(page.locator('.reading-card')).toHaveCount(2);
+ await expect(page.locator('.reading-card')).toHaveCount(4);
  await page.getByRole('button',{name:/^Semua/}).click();
- await expect(page.locator('.reading-card')).toHaveCount(6);
+ await expect(page.locator('.reading-card')).toHaveCount(12);
 
  if(artifactDir)await page.screenshot({path:path.join(artifactDir,'dokkai-v2-catalog.png'),animations:'disabled'});
 
@@ -99,7 +100,15 @@ test('Dokkai v2: clean Japanese Reading heading, 6 passages/level, EPUB-style di
 
  await page.getByRole('button',{name:'N4',exact:true}).click();
  await page.getByRole('tab',{name:'Membaca',exact:true}).click();
- await expect(page.locator('.reading-card')).toHaveCount(6);
+ await expect(page.locator('.reading-card')).toHaveCount(12);
+
+ // Verify new N4 Newspaper Article format (N4-R08) renders editorial header & underline cleanly.
+ const articleCard=page.locator('.reading-card').filter({hasText:'Berita Koran: Kebangkitan Kerajinan Keramik Tradisional'});
+ await expect(articleCard).toBeVisible();
+ await articleCard.getByRole('button',{name:'Mode Latihan',exact:true}).click();
+ await expect(page.locator('.reading-document-card.is-article')).toBeVisible();
+ if(artifactDir)await page.screenshot({path:path.join(artifactDir,'dokkai-n4-newspaper.png'),animations:'disabled'});
+ await page.getByRole('button',{name:'Daftar bacaan',exact:true}).click();
 
  // N4 Practice Mode must NOT show "Terjemahkan soal".
  const jobCard=page.locator('.reading-card').filter({hasText:'Lowongan Kerja Paruh Waktu Kafe & Toko Buku'});

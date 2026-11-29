@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {BookOpen,Clock,FileText,GraduationCap,Table2} from 'lucide-react';
-import type {ReadingCatalog,ReadingGenre,ReadingMode,ReadingPassageSummary} from '../reading-shared';
+import type {ReadingCatalog,ReadingFormat,ReadingGenre,ReadingMode,ReadingPassageSummary} from '../reading-shared';
 import {useLanguage} from '../language';
 
 type Props={
@@ -25,6 +25,21 @@ export default function ReadingCatalogView({catalog,busy,onStart}:Props){
   ?<Table2 size={14} aria-hidden="true"/>
   :<FileText size={14} aria-hidden="true"/>;
 
+ const formatLabel=(format:ReadingFormat)=>({
+  memo:t('Memo','Memo'),
+  email:t('Email','Email'),
+  notice:t('Pengumuman','Notice'),
+  essay:t('Esai','Essay'),
+  story:t('Cerita','Story'),
+  flyer:t('Brosur','Flyer'),
+  schedule:t('Jadwal','Schedule'),
+  article:t('Berita Koran','News Article'),
+  column:t('Kolom','Column'),
+  letter:t('Surat','Letter'),
+  chat:t('Pesan','Message'),
+  guide:t('Panduan','Guide'),
+ }[format]);
+
  const visible=filter==='all'?catalog.passages:catalog.passages.filter(item=>item.genre===filter);
  const filters:{id:GenreFilter;label:string}[]=[
   {id:'all',label:t(`Semua (${catalog.passages.length})`,`All (${catalog.passages.length})`)},
@@ -40,6 +55,7 @@ export default function ReadingCatalogView({catalog,busy,onStart}:Props){
   return <article key={item.id} className={`reading-card${progress.completed?' is-completed':''}`}>
    <div className="reading-card-top">
     <span className={`reading-genre-badge is-${item.genre}`}>{genreIcon(item.genre)}{genreLabel(item.genre)}</span>
+    <span className="reading-format-badge">{formatLabel(item.format)}</span>
     <span className="reading-unit-badge">{item.unitRange.label}</span>
     <span className="reading-meta-pill"><Clock size={13} aria-hidden="true"/>{t(`~${item.estimatedMinutes} menit`,`~${item.estimatedMinutes} min`)}</span>
     <span className="reading-meta-pill">{t(`${item.questionCount} soal`,`${item.questionCount} questions`)}</span>

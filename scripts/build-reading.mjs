@@ -2,10 +2,10 @@ import {mkdir,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
-export const READING_CONTENT_VERSION='1.1.0';
+export const READING_CONTENT_VERSION='1.2.0';
 
 const GENRES=new Set(['short','medium','info']);
-const FORMATS=new Set(['memo','email','notice','essay','story','flyer','schedule']);
+const FORMATS=new Set(['memo','email','notice','essay','story','flyer','schedule','article','column','letter','chat','guide']);
 const SKILLS=new Set(['detail','reference','inference','match','info-search']);
 
 function assertText(value,label){
