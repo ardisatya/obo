@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Empat keberangkatan kapal wisata berikutnya tercatat pada Kamis, Jumat, Sabtu, dan Minggu, satu keberangkatan per hari. Pilih pola yang cocok.",
-        "The next four sightseeing boat departures are on Thursday, Friday, Saturday, and Sunday, one departure on each day. Choose the matching pattern."
+        "Susun empat potongan berikut untuk menyatakan bahwa setiap kali bertemu teman itu, kamu merasa bersemangat.",
+        "Arrange the four pieces to say every time you meet that friend, you feel cheered up."
       ],
-      "stem": "この観光船[かんこうせん]は＿＿出発[しゅっぱつ]します。",
+      "stem": "",
+      "starOrder": {
+        "before": "あの友達[ともだち]に",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "二日[ふつか]ごとに",
+          "元気[げんき]が",
           [
-            "Pola ini memberi selang dua hari dari satu keberangkatan ke berikutnya. Jika dimulai Kamis, kapal berikutnya berangkat Sabtu. Soal juga mencantumkan Jumat.",
-            "This gives a two-day interval. If service starts on Thursday, the next departure is Saturday. The prompt also lists Friday."
+            "Tepat. Urutannya あの友達[ともだち]に会[あ]うごとに、元気[げんき]が出[で]ます。",
+            "Correct. The order is あの友達[ともだち]に会[あ]うごとに、元気[げんき]が出[で]ます。"
           ]
         ],
         [
-          "一日[いちにち]ごとに",
+          "会[あ]う",
           [
-            "Pola ini berarti setiap hari. Setelah Kamis, jadwalnya Jumat, Sabtu, lalu Minggu.",
-            "This means every day. Thursday is followed by Friday, Saturday, and Sunday."
+            "会[あ]う (bentuk kamus) membuka pola setiap kali di slot pertama.",
+            "会[あ]う (dictionary form) opens “every time” in slot 1."
           ]
         ],
         [
-          "一日[いちにち]おきに",
+          "出[で]ます",
           [
-            "Pola ini berarti selang sehari. Jika kapal berangkat Kamis, Jumat disela. Pada jadwal soal, kapal tetap berangkat pada Jumat.",
-            "This means every other day. If the boat leaves on Thursday, Friday is skipped. In the prompt, it also leaves on Friday."
+            "出[で]ます menutup kalimat utama di slot terakhir.",
+            "出[で]ます closes the main clause in the final slot."
           ]
         ],
         [
-          "一週間[いっしゅうかん]ごとに",
+          "ごとに、",
           [
-            "Pola ini berarti setiap minggu. Dari Kamis, jadwal berikutnya Kamis pekan depan. Soal memberi keberangkatan lagi pada Jumat.",
-            "This means every week. Starting on Thursday, the next departure would be the following Thursday. The prompt gives another departure on Friday."
+            "ごとに、 menandai pengulangan tiap kali di slot kedua.",
+            "ごとに、 marks repetition every time in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Kereta lokal ini berhenti di setiap stasiun pada rutenya. Perbaiki bagian dalam kurung agar kalimat memakai ごとに dengan tepat.",
-        "This local train stops at every station on its route. Correct the part in parentheses so the sentence uses ごとに correctly."
+        "Lengkapi kalimat berikut: di Jepang, setiap daerah memiliki dialek yang berbeda.",
+        "Complete this sentence: in Japan, each region has a different dialect."
       ],
-      "stem": "この路線[ろせん]の普通列車[ふつうれっしゃ]は、（駅[えき]のごとに）止[と]まります。",
-      "choices": [
-        [
-          "駅[えき]ごとに",
+      "stem": "",
+      "explanation": [
+        "Nomina satuan langsung diikuti ごとに: 地域[ちいき]ごとに.",
+        "A unit noun attaches directly to ごとに: 地域[ちいき]ごとに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "日本[にほん]では",
+            "after": "方言[ほうげん]が違[ちが]います。"
+          }
+        ],
+        "cues": [
           [
-            "駅[えき] adalah nomina yang langsung diikuti ごとに. Bentuk ini menyampaikan bahwa setiap stasiun mendapat pemberhentian.",
-            "駅[えき] is a noun followed directly by ごとに. This says that the train stops at every station."
+            "setiap daerah (地域[ちいき] + ごとに)",
+            "by each region (地域[ちいき] + ごとに)"
           ]
         ],
-        [
-          "駅[えき]のごとに",
+        "accepted": [
           [
-            "Bentuk ini masih memuat の. Untuk menyatakan “di setiap stasiun”, lekatkan ごとに langsung ke 駅[えき].",
-            "This form still has の. To say “at every station,” attach ごとに directly to 駅[えき]."
+            "地域[ちいき]ごとに"
+          ],
+          [
+            "ちいきごとに"
           ]
         ],
-        [
-          "駅[えき]にごとに",
-          [
-            "Letakkan ごとに langsung setelah 駅[えき]. Bagian に sudah ada di akhir ごとに.",
-            "Put ごとに directly after 駅[えき]. ごとに already ends in に."
-          ]
-        ],
-        [
-          "主[おも]な駅[えき]にだけ",
-          [
-            "だけ membatasi pemberhentian pada stasiun utama. Soal menyatakan bahwa kereta berhenti di setiap stasiun pada rutenya.",
-            "だけ limits the stops to major stations. The prompt says that the train stops at every station on its route."
-          ]
+        "sample": "日本[にほん]では地域[ちいき]ごとに方言[ほうげん]が違[ちが]います。",
+        "traps": [
+          {
+            "patterns": [
+              "地域[ちいき]おきに",
+              "ちいきおきに"
+            ],
+            "feedback": [
+              "おきに hanya untuk angka/interval jarak atau waktu; untuk setiap kategori/satuan, pakai 地域[ちいき]ごとに.",
+              "おきに is only for numeric intervals; for each category/unit, use 地域[ちいき]ごとに."
+            ]
+          },
+          {
+            "patterns": [
+              "地域[ちいき]のごとに",
+              "ちいきのごとに"
+            ],
+            "feedback": [
+              "Nomina langsung diikuti ごとに tanpa の: 地域[ちいき]ごとに.",
+              "Nouns attach directly to ごとに without の: 地域[ちいき]ごとに."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: setiap kali musim berganti, menu kafe ini juga berubah.",
+        "Complete this sentence: every time the season changes, this cafe’s menu changes."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba bentuk kamus 変[か]わる + ごとに: 季節[きせつ]が変[か]わるごとに.",
+        "Dictionary-form 変[か]わる + ごとに: 季節[きせつ]が変[か]わるごとに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このカフェは季節[きせつ]が",
+            "after": "、メニューが変[か]わります。"
+          }
+        ],
+        "cues": [
+          [
+            "setiap kali berubah (変[か]わる + ごとに)",
+            "every time it changes (変[か]わる + ごとに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "変[か]わるごとに"
+          ],
+          [
+            "かわるごとに"
+          ]
+        ],
+        "sample": "このカフェは季節[きせつ]が変[か]わるごとに、メニューが変[か]わります。",
+        "traps": [
+          {
+            "patterns": [
+              "変[か]わりますごとに",
+              "かわりますごとに"
+            ],
+            "feedback": [
+              "Sebelum ごとに gunakan bentuk biasa kamus: 変[か]わるごとに.",
+              "Before ごとに use plain dictionary form: 変[か]わるごとに."
+            ]
+          },
+          {
+            "patterns": [
+              "変[か]わるおきに",
+              "かわるおきに"
+            ],
+            "feedback": [
+              "おきに tidak menempel pada verba; gunakan 変[か]わるごとに.",
+              "おきに does not attach to verbs; use 変[か]わるごとに."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Tamu bertanya apakah harga kamar berubah tergantung musim. Jawab bahwa biayanya berbeda-beda untuk setiap musim.",
+        "A guest asks if room rates vary. Reply that the price differs for each season."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina 季節[きせつ] + ごとに: 季節[きせつ]ごとに違[ちが]います.",
+        "Noun 季節[きせつ] + ごとに: 季節[きせつ]ごとに違[ちが]います."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ホテルの料金[りょうきん]は一年中[いちねんじゅう]同[おな]じですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "料金[りょうきん]が違[ちが]います。"
+          }
+        ],
+        "cues": [
+          [
+            "setiap musim (季節[きせつ] + ごとに)",
+            "for each season (季節[きせつ] + ごとに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "季節[きせつ]ごとに"
+          ],
+          [
+            "きせつごとに"
+          ]
+        ],
+        "sample": "いいえ、季節[きせつ]ごとに料金[りょうきん]が違[ちが]います。",
+        "traps": [
+          {
+            "patterns": [
+              "季節[きせつ]おきに",
+              "きせつおきに"
+            ],
+            "feedback": [
+              "Untuk “masing-masing musim”, pakai 季節[きせつ]ごとに (bukan おきに).",
+              "For “for each season,” use 季節[きせつ]ごとに (not おきに)."
+            ]
+          },
+          {
+            "patterns": [
+              "季節[きせつ]のごとに",
+              "きせつのごとに"
+            ],
+            "feedback": [
+              "Langsung tempelkan ごとに pada nomina tanpa の: 季節[きせつ]ごとに.",
+              "Attach ごとに directly to the noun without の: 季節[きせつ]ごとに."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

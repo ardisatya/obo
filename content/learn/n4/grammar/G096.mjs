@@ -300,83 +300,244 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Empat hari operasi feri berikutnya adalah Senin, Rabu, Jumat, dan Minggu. Pada hari-hari di antaranya feri tidak beroperasi. Pilih pola yang cocok dengan jadwal itu.",
-        "The next four sailing days are Monday, Wednesday, Friday, and Sunday. The ferry does not run on the days in between. Choose the pattern that fits the schedule."
+        "Susun empat potongan berikut untuk menyatakan bahwa kereta cepat datang setiap sepuluh menit.",
+        "Arrange the four pieces to say the express train comes every ten minutes."
       ],
-      "stem": "このフェリーは＿＿運航[うんこう]します。",
+      "stem": "",
+      "starOrder": {
+        "before": "昼間[ひるま]は、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "一日[いちにち]おきに",
+          "急行[きゅうこう]電車[でんしゃ]が",
           [
-            "Pola ini menyisakan satu hari. Feri beroperasi Senin dan Rabu, dengan Selasa sebagai hari yang disela.",
-            "This leaves one day in between. The ferry runs on Monday and Wednesday, with Tuesday in between."
+            "急行[きゅうこう]電車[でんしゃ]が adalah subjek kereta di slot pertama.",
+            "急行[きゅうこう]電車[でんしゃ]が is the subject in slot 1."
           ]
         ],
         [
-          "一日[いちにち]ごとに",
+          "十分[じゅっぷん]",
           [
-            "Pola ini memberi jadwal setiap hari, termasuk Selasa. Soal menyebut feri tidak beroperasi pada Selasa.",
-            "This gives a daily schedule, including Tuesday. The prompt says the ferry does not run on Tuesday."
+            "十分[じゅっぷん] menyebut interval sepuluh menit di slot kedua.",
+            "十分[じゅっぷん] gives the ten-minute interval in slot 2."
           ]
         ],
         [
-          "一週間[いっしゅうかん]ごとに",
+          "来[き]ます",
           [
-            "Pola ini memberi jadwal mingguan. Jika dimulai Senin, jadwal berikutnya Senin depan. Pada soal, setelah Senin jadwalnya Rabu.",
-            "This gives a weekly schedule. If it starts Monday, the next sailing day is the following Monday. In the prompt, Wednesday comes after Monday."
+            "来[き]ます menutup jadwal kereta di slot terakhir.",
+            "来[き]ます closes the schedule in the final slot."
           ]
         ],
         [
-          "二日[ふつか]おきに",
+          "おきに",
           [
-            "Pola ini menyisakan dua hari. Jika dimulai Senin, hari berikutnya Kamis. Soal menunjukkan Rabu sebagai hari berikutnya.",
-            "This leaves two days in between. If it starts Monday, the next sailing day is Thursday. The prompt gives Wednesday as the next day."
+            "Tepat. Urutannya 昼間[ひるま]は、急行[きゅうこう]電車[でんしゃ]が十分[じゅっぷん]おきに来[き]ます。",
+            "Correct. The order is 昼間[ひるま]は、急行[きゅうこう]電車[でんしゃ]が十分[じゅっぷん]おきに来[き]ます。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Jadwal mencantumkan keberangkatan pukul 14.00, 14.40, dan 15.20. Perbaiki keterangan interval dalam kurung.",
-        "The timetable lists departures at 2:00, 2:40, and 3:20 p.m. Correct the interval in parentheses."
+        "Lengkapi kalimat berikut: Olimpiade diadakan setiap empat tahun sekali.",
+        "Complete this sentence: the Olympics are held every four years."
       ],
-      "stem": "電車[でんしゃ]は（二十分[にじゅっぷん]おきに）出発[しゅっぱつ]します。",
-      "choices": [
-        [
-          "二十分[にじゅっぷん]おきに",
+      "stem": "",
+      "explanation": [
+        "Interval angka/waktu teratur memakai Bilangan + おきに: 四年[よねん]おきに.",
+        "Regular numerical/time intervals use Number + おきに: 四年[よねん]おきに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "オリンピックは",
+            "after": "開[ひら]かれます。"
+          }
+        ],
+        "cues": [
           [
-            "Jika intervalnya 20 menit, setelah pukul 14.00 jadwal berikutnya 14.20. Pada jadwal, keberangkatan berikutnya pukul 14.40.",
-            "With a 20-minute interval, the departure after 2:00 p.m. would be at 2:20 p.m. The timetable gives 2:40 p.m."
+            "setiap empat tahun sekali (四年[よねん] + おきに)",
+            "every four years (四年[よねん] + おきに)"
           ]
         ],
-        [
-          "四十分[よんじゅっぷん]おきに",
+        "accepted": [
           [
-            "Pukul 14.00 ke 14.40 berjarak 40 menit. Pukul 14.40 ke 15.20 juga berjarak 40 menit. Jadi kereta berangkat setiap 40 menit.",
-            "It is 40 minutes from 2:00 to 2:40 p.m. and another 40 minutes from 2:40 to 3:20 p.m. The trains depart every 40 minutes."
+            "四年[よねん]おきに"
+          ],
+          [
+            "よねんおきに"
           ]
         ],
-        [
-          "一時間[いちじかん]おきに",
-          [
-            "Satu jam setelah pukul 14.00 adalah pukul 15.00. Keberangkatan kedua pada jadwal adalah pukul 14.40.",
-            "One hour after 2:00 p.m. is 3:00 p.m. The timetable gives 2:40 p.m. as the second departure."
-          ]
-        ],
-        [
-          "八十分[はちじゅっぷん]おきに",
-          [
-            "Delapan puluh menit adalah jarak dari pukul 14.00 ke 15.20. Ada keberangkatan pukul 14.40 di antaranya, sehingga rentang itu mencakup dua interval.",
-            "Eighty minutes is the gap from 2:00 to 3:20 p.m. There is a departure at 2:40 p.m. in between, so that span covers two intervals."
-          ]
+        "sample": "オリンピックは四年[よねん]おきに開[ひら]かれます。",
+        "traps": [
+          {
+            "patterns": [
+              "四年[よねん]のおきに",
+              "よねんのおきに"
+            ],
+            "feedback": [
+              "おきに langsung menempel pada bilangan waktu tanpa の: 四年[よねん]おきに.",
+              "おきに attaches directly to the time interval without の: 四年[よねん]おきに."
+            ]
+          },
+          {
+            "patterns": [
+              "四年[よねん]ついでに",
+              "よねんついでに"
+            ],
+            "feedback": [
+              "ついでに berarti “sekalian”; interval teratur memakai 四年[よねん]おきに.",
+              "ついでに means “while at it”; regular intervals use 四年[よねん]おきに."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: di sepanjang jalan ditanami pohon setiap lima meter.",
+        "Complete this sentence: trees are planted every five meters along the road."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 五[ご]メートル + おきに untuk jarak interval yang sama.",
+        "Use 五[ご]メートル + おきに for evenly spaced distance intervals."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この通[とお]りには",
+            "after": "木[き]が植[う]えてあります。"
+          }
+        ],
+        "cues": [
+          [
+            "setiap lima meter (五[ご]メートル + おきに)",
+            "every five meters (五[ご]メートル + おきに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "五[ご]メートルおきに"
+          ],
+          [
+            "ごメートルおきに"
+          ],
+          [
+            "5メートルおきに"
+          ]
+        ],
+        "sample": "この通[とお]りには五[ご]メートルおきに木[き]が植[う]えてあります。",
+        "traps": [
+          {
+            "patterns": [
+              "五[ご]メートルのおきに",
+              "ごメートルのおきに"
+            ],
+            "feedback": [
+              "Jangan sisipkan の sebelum おきに: 五[ご]メートルおきに.",
+              "Do not insert の before おきに: 五[ご]メートルおきに."
+            ]
+          },
+          {
+            "patterns": [
+              "五[ご]メートルながら",
+              "ごメートルながら"
+            ],
+            "feedback": [
+              "ながら menempel pada akar verba, bukan ukuran jarak. Pakai 五[ご]メートルおきに.",
+              "ながら attaches to verb stems, not distance units. Use 五[ご]メートルおきに."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Penumpang bertanya seberapa sering bus bandara berangkat. Jawab bahwa bus berangkat setiap tiga puluh menit.",
+        "A passenger asks how often the airport bus leaves. Reply that it leaves every thirty minutes."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 三十分[さんじゅっぷん] + おきに.",
+        "Use 三十分[さんじゅっぷん] + おきに."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "空港[くうこう]行[ゆ]きのバスはどのくらいの間隔[かんかく]で出[で]ますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "出発[しゅっぱつ]します。"
+          }
+        ],
+        "cues": [
+          [
+            "setiap 30 menit (三十分[さんじゅっぷん] + おきに)",
+            "every 30 minutes (三十分[さんじゅっぷん] + おきに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "三十分[さんじゅっぷん]おきに"
+          ],
+          [
+            "さんじゅっぷんおきに"
+          ]
+        ],
+        "sample": "三十分[さんじゅっぷん]おきに出発[しゅっぱつ]します。",
+        "traps": [
+          {
+            "patterns": [
+              "三十分[さんじゅっぷん]のおきに",
+              "さんじゅっぷんのおきに"
+            ],
+            "feedback": [
+              "Langsung tempelkan おきに tanpa の: 三十分[さんじゅっぷん]おきに.",
+              "Attach おきに directly without の: 三十分[さんじゅっぷん]おきに."
+            ]
+          },
+          {
+            "patterns": [
+              "三十分[さんじゅっぷん]までに",
+              "さんじゅっぷんまでに"
+            ],
+            "feedback": [
+              "までに adalah tenggat satu kali; jadwal berulang memakai 三十分[さんじゅっぷん]おきに.",
+              "までに is a one-time deadline; repeating intervals use 三十分[さんじゅっぷん]おきに."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

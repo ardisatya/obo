@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu menekan tombol mulai. Mesin gagal mulai bergerak. Pilih bentuk yang melaporkan bahwa mesin tidak mulai bergerak setelah tombol ditekan.",
-        "You pressed the start button. The machine failed to start moving. Choose the form that reports that it did not start moving after you pressed the button."
+        "Susun empat potongan berikut untuk menyatakan bahwa saat kamu tiba, hujan belum turun.",
+        "Arrange the four pieces to say when you arrived, it was not raining yet."
       ],
-      "stem": "スタートボタンを押[お]しましたが、機械[きかい]は＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "駅[えき]に着[つ]いたとき、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "動[うご]いていませんでした",
+          "まだ",
           [
-            "動[うご]いていませんでした menggambarkan keadaan mesin yang sedang tidak bergerak. Soal meminta laporan bahwa mesin gagal mulai bergerak setelah tombol ditekan.",
-            "動[うご]いていませんでした describes the state of the machine not moving. The prompt asks you to report that it failed to start moving after you pressed the button."
+            "まだ menekankan “belum” di slot pertama.",
+            "まだ emphasizes “not yet” in slot 1."
           ]
         ],
         [
-          "動[うご]いていました",
+          "降[ふ]って",
           [
-            "動[うご]いていました menunjukkan bahwa mesin sedang bergerak. Soal menyebut mesin gagal mulai bergerak setelah tombol ditekan.",
-            "動[うご]いていました says the machine was moving. In the prompt, it failed to start after you pressed the button."
+            "Tepat. Urutannya 駅[えき]に着[つ]いたとき、まだ雨[あめ]は降[ふ]っていませんでした。",
+            "Correct. The order is 駅[えき]に着[つ]いたとき、まだ雨[あめ]は降[ふ]っていませんでした。"
           ]
         ],
         [
-          "動[うご]きました",
+          "いませんでした",
           [
-            "動[うご]きました berarti mesin mulai bergerak. Soal menyatakan bahwa upaya dengan tombol mulai gagal.",
-            "動[うご]きました says the machine started moving. The prompt says that pressing the start button did not work."
+            "いませんでした menutup negatif berlangsung lampau di slot terakhir.",
+            "いませんでした closes the past continuous negative in the final slot."
           ]
         ],
         [
-          "動[うご]きませんでした",
+          "雨[あめ]は",
           [
-            "動[うご]きませんでした melaporkan bahwa mesin tidak mulai bergerak setelah tombol ditekan. Bentuk ini sesuai untuk melaporkan hasil percobaan itu.",
-            "動[うご]きませんでした reports that the machine did not start moving after you pressed the button. It fits a report on the outcome of that attempt."
+            "雨[あめ]は adalah subjek hujan di slot kedua.",
+            "雨[あめ]は is the subject in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Saat pemeriksaan, relawan tidak sedang mengangkut perlengkapan. Perbaiki bagian dalam kurung dengan bentuk sopan lampau yang menyatakan keadaan saat itu.",
-        "During the inspection, the volunteer was not carrying supplies. Correct the part in parentheses with a polite past form describing what was true at that time."
+        "Lengkapi kalimat berikut: saat saya bangun jam enam, ibu belum bangun.",
+        "Complete this sentence: when I woke up at six, Mom had not woken up yet."
       ],
-      "stem": "点検[てんけん]のとき、ボランティアは道具[どうぐ]を（運[はこ]んだいませんでした）。",
-      "choices": [
-        [
-          "運[はこ]んでいませんでした",
+      "stem": "",
+      "explanation": [
+        "Keadaan belum terjadi pada titik waktu lampau memakai Vていませんでした: 起[お]きていませんでした.",
+        "A state not yet holding at a past point uses Vていませんでした: 起[お]きていませんでした."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "朝[あさ]六時[ろくじ]に起[お]きたとき、母[はは]はまだ",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Ganti 運[はこ]んだ dengan 運[はこ]んで. いませんでした menandai bahwa kegiatan itu tidak sedang berlangsung saat pemeriksaan, dalam ragam sopan.",
-            "Replace 運[はこ]んだ with 運[はこ]んで. いませんでした marks in polite speech that the action was not in progress during the inspection."
+            "belum bangun saat itu (起[お]きる + ていなかった) · sopan",
+            "was not awake yet (起[お]きる + ていなかった) · polite"
           ]
         ],
-        [
-          "運[はこ]んでいなかった",
+        "accepted": [
           [
-            "運[はこ]んでいなかった sudah menyampaikan makna yang sesuai, tetapi memakai ragam biasa. Soal meminta bentuk sopan いませんでした.",
-            "運[はこ]んでいなかった gives the right meaning in plain speech. The prompt asks for the polite form いませんでした."
+            "起[お]きていませんでした"
+          ],
+          [
+            "おきていませんでした"
           ]
         ],
-        [
-          "運[はこ]んでいません",
-          [
-            "運[はこ]んで sudah tepat. いません adalah bentuk sopan nonlampau. Untuk pemeriksaan yang sudah lewat, gunakan いませんでした.",
-            "運[はこ]んで is correct. いません is polite nonpast. Use いませんでした for the inspection that already took place."
-          ]
-        ],
-        [
-          "運[はこ]びませんでした",
-          [
-            "運[はこ]びませんでした melaporkan bahwa tindakan mengangkut tidak dilakukan. Untuk menyatakan bahwa kegiatan itu tidak sedang berlangsung pada titik pemeriksaan, pakai 運[はこ]んでいませんでした.",
-            "運[はこ]びませんでした reports that the action of carrying the supplies did not happen. To say it was not in progress at the time of the inspection, use 運[はこ]んでいませんでした."
-          ]
+        "sample": "朝[あさ]六時[ろくじ]に起[お]きたとき、母[はは]はまだ起[お]きていませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "起[お]きていません",
+              "おきていません"
+            ],
+            "feedback": [
+              "Karena merujuk titik waktu lampau (起[お]きたとき), gunakan lampau 起[お]きていませんでした.",
+              "Because it refers to a past moment (起[お]きたとき), use past 起[お]きていませんでした."
+            ]
+          },
+          {
+            "patterns": [
+              "起[お]きませんでした",
+              "おきませんでした"
+            ],
+            "feedback": [
+              "Dengan まだ pada suatu titik waktu lampau, pakai bentuk keadaan 起[お]きていませんでした.",
+              "With まだ at a past point in time, use the state form 起[お]きていませんでした."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: ketika saya lewat di depan toko jam sembilan, tokonya belum buka.",
+        "Complete this sentence: when I passed the shop at nine, it was not open yet."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba intransitif 開[あ]く + ていませんでした: 開[あ]いていませんでした.",
+        "Intransitive 開[あ]く + ていませんでした: 開[あ]いていませんでした."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "九時[くじ]に前[まえ]を通[とお]ったとき、お店[みせ]はまだ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "belum buka saat itu (開[あ]く + ていなかった) · sopan",
+            "was not open yet (開[あ]く + ていなかった) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "開[あ]いていませんでした"
+          ],
+          [
+            "あいていませんでした"
+          ]
+        ],
+        "sample": "九時[くじ]に前[まえ]を通[とお]ったとき、お店[みせ]はまだ開[あ]いていませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]いていません",
+              "あいていません"
+            ],
+            "feedback": [
+              "Selaraskan dengan 通[とお]ったとき (lampau): 開[あ]いていませんでした.",
+              "Match past 通[とお]ったとき: 開[あ]いていませんでした."
+            ]
+          },
+          {
+            "patterns": [
+              "開[あ]きませんでした",
+              "あきませんでした"
+            ],
+            "feedback": [
+              "Untuk keadaan toko yang belum buka pada jam 9 tadi, pakai 開[あ]いていませんでした.",
+              "For the shop not being open yet at nine, use 開[あ]いていませんでした."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah tadi kamu tahu tentang rapat mendadak itu. Jawab bahwa kamu tidak mengetahuinya saat itu.",
+        "Your friend asks if you knew about the schedule change yesterday. Reply that you did not know at that time."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 聞[き]いていませんでした untuk menyatakan bahwa saat itu kamu belum mendengarnya.",
+        "Use 聞[き]いていませんでした to say you had not heard about it yet."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "昨日[きのう]の時点[じてん]で、場所[ばしょ]の変更[へんこう]を聞[き]いていましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、昨日[きのう]はまだ",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "belum mendengar saat itu (聞[き]く + ていなかった) · sopan",
+            "had not heard yet (聞[き]く + ていなかった) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "聞[き]いていませんでした"
+          ],
+          [
+            "きいていませんでした"
+          ]
+        ],
+        "sample": "いいえ、昨日[きのう]はまだ聞[き]いていませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]いていません",
+              "きいていません"
+            ],
+            "feedback": [
+              "Merujuk kemarin (昨日[きのう]), gunakan lampau 聞[き]いていませんでした.",
+              "Referring to yesterday (昨日[きのう]), use past 聞[き]いていませんでした."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]きませんでした",
+              "ききませんでした"
+            ],
+            "feedback": [
+              "Selaraskan dengan 聞[き]いていましたか + まだ: 聞[き]いていませんでした.",
+              "Match 聞[き]いていましたか + まだ: 聞[き]いていませんでした."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

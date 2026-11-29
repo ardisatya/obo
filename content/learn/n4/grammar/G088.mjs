@@ -308,83 +308,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sekarang kamu membicarakan poster yang dipasang minggu lalu. Menurutmu, pemasangannya masih terasa baru. Pilih kalimat yang menyampaikan keduanya.",
-        "You’re talking now about a poster you put up last week. Putting it up still feels recent to you. Choose the sentence that conveys both points."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu baru saja datang ke Jepang bulan lalu.",
+        "Arrange the four pieces to say you just came to Japan last month (and it still feels recent)."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "d",
+        "a"
+      ],
       "choices": [
         [
-          "先週[せんしゅう]、ポスターを貼[は]ったところです。",
+          "ばかりです",
           [
-            "貼[は]ったところです melaporkan tahap tepat sesudah pemasangan. Di soal, kamu berbicara sekarang tentang pemasangan minggu lalu yang masih terasa baru.",
-            "貼[は]ったところです reports the stage right after putting up the poster. In the prompt, you’re talking now about something you did last week that still feels recent."
+            "ばかりです menutup kesan “baru saja” di slot terakhir.",
+            "ばかりです closes the “just happened” feeling in the final slot."
           ]
         ],
         [
-          "来週[らいしゅう]、ポスターを貼[は]る予定[よてい]です。",
+          "日本[にほん]へ",
           [
-            "来週[らいしゅう] dan 予定[よてい]です menyebut rencana minggu depan. Poster pada soal sudah dipasang minggu lalu.",
-            "来週[らいしゅう] and 予定[よてい]です describe a plan for next week. The poster in the prompt went up last week."
+            "日本[にほん]へ menyebut tujuan di slot kedua.",
+            "日本[にほん]へ gives the destination in slot 2."
           ]
         ],
         [
-          "先週[せんしゅう]、ポスターを貼[は]りました。",
+          "先月[せんげつ]",
           [
-            "Kalimat ini menyampaikan bahwa poster dipasang minggu lalu. Untuk menyampaikan bahwa kamu masih menganggap pemasangannya baru, tambahkan ばかり pada 貼[は]った.",
-            "This says you put up the poster last week. To convey that it still feels recent, add ばかり to 貼[は]った."
+            "先月[せんげつ] menyebut waktu bulan lalu di slot pertama.",
+            "先月[せんげつ] states last month in slot 1."
           ]
         ],
         [
-          "先週[せんしゅう]、ポスターを貼[は]ったばかりです。",
+          "来[き]た",
           [
-            "先週[せんしゅう] menyebut waktu pemasangan, dan 貼[は]ったばかりです menunjukkan bahwa pemasangannya masih terasa baru bagimu.",
-            "先週[せんしゅう] gives the time you put up the poster, and 貼[は]ったばかりです shows that doing so still feels recent to you."
+            "Tepat. Urutannya 私[わたし]は先月[せんげつ]日本[にほん]へ来[き]たばかりです。",
+            "Correct. The order is 私[わたし]は先月[せんげつ]日本[にほん]へ来[き]たばかりです。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Perbaiki bagian dalam kurung. Pertahankan pola 〜たばかり dan ragam sopan untuk mengatakan bahwa kamu baru saja memotret.",
-        "Correct the part in parentheses. Keep 〜たばかり and polite speech to say you only just took the photo."
+        "Lengkapi kalimat berikut: ponsel ini baru saja saya beli minggu lalu.",
+        "Complete this sentence: I just bought this smartphone last week."
       ],
-      "stem": "この写真[しゃしん]は、さっき（撮[と]りましたばかりです）。",
-      "choices": [
-        [
-          "撮[と]ったばかりです",
+      "stem": "",
+      "explanation": [
+        "Kejadian yang terasa masih baru memakai bentuk た + ばかりです: 買[か]ったばかりです.",
+        "Something that still feels recent uses た-form + ばかりです: 買[か]ったばかりです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このスマホは先週[せんしゅう]",
+            "after": "なのに、もう壊[こわ]れてしまいました。"
+          }
+        ],
+        "cues": [
           [
-            "撮[と]った adalah bentuk lampau biasa sebelum ばかり. です di akhir membuat laporan tentang foto itu tetap sopan.",
-            "撮[と]った is plain past before ばかり. The final です keeps the statement about the photo polite."
+            "baru saja membeli (買[か]う + たばかり)",
+            "just bought (買[か]う + たばかり)"
           ]
         ],
-        [
-          "撮[と]ったばかりだ",
+        "accepted": [
           [
-            "撮[と]った sudah tepat sebelum ばかり. Soal meminta ragam sopan, jadi gunakan です di akhir.",
-            "撮[と]った is correct before ばかり. The prompt asks for polite speech, so end with です."
+            "買[か]ったばかり"
+          ],
+          [
+            "かったばかり"
           ]
         ],
-        [
-          "撮[と]るばかりです",
-          [
-            "撮[と]る adalah bentuk kamus. Karena fotonya sudah diambil tadi, pakai 撮[と]った untuk pola 〜たばかり.",
-            "撮[と]る is the dictionary form. The photo was already taken a moment ago, so use 撮[と]った for 〜たばかり."
-          ]
-        ],
-        [
-          "撮[と]りましたばかりだ",
-          [
-            "撮[と]りました menaruh bentuk sopan sebelum ばかり. Pakai 撮[と]った di sana dan letakkan です di akhir.",
-            "撮[と]りました puts the polite form before ばかり. Use 撮[と]った there and put です at the end."
-          ]
+        "sample": "このスマホは先週[せんしゅう]買[か]ったばかりなのに、もう壊[こわ]れてしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]うばかり",
+              "かうばかり"
+            ],
+            "feedback": [
+              "Untuk “baru saja membeli”, gunakan bentuk た: 買[か]ったばかり.",
+              "For “just bought,” use the た-form: 買[か]ったばかり."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]ったところ",
+              "かったところ"
+            ],
+            "feedback": [
+              "先週[せんしゅう] (minggu lalu) sudah terlalu lama untuk ところ; gunakan 買[か]ったばかり.",
+              "先週[せんしゅう] (last week) is too long ago for ところ; use 買[か]ったばかり."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena baru saja selesai makan, saya masih kenyang.",
+        "Complete this sentence: since I just ate, I am still full."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た 食[た]べた + ばかりです: 食[た]べたばかりです.",
+        "た-form 食[た]べた + ばかりです: 食[た]べたばかりです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "さっき昼[ひる]ごはんを",
+            "after": "ので、まだおなかがいっぱいです。"
+          }
+        ],
+        "cues": [
+          [
+            "baru saja makan (食[た]べる + たばかり)",
+            "just ate (食[た]べる + たばかり)"
+          ]
+        ],
+        "accepted": [
+          [
+            "食[た]べたばかりな"
+          ],
+          [
+            "たべたばかりな"
+          ],
+          [
+            "食[た]べたばかり"
+          ],
+          [
+            "たべたばかり"
+          ]
+        ],
+        "sample": "さっき昼[ひる]ごはんを食[た]べたばかりなので、まだおなかがいっぱいです。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べるばかり",
+              "たべるばかり"
+            ],
+            "feedback": [
+              "Pakai bentuk た 食[た]べた sebelum ばかり: 食[た]べたばかりな.",
+              "Use た-form 食[た]べた before ばかり: 食[た]べたばかりな."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べましたばかり",
+              "たべましたばかり"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa た: 食[た]べたばかり.",
+              "Use plain た-form: 食[た]べたばかり."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekan kerja bertanya apakah kamu sudah terbiasa dengan pekerjaan di kantor baru. Jawab bahwa kamu baru saja masuk bulan April.",
+        "A colleague asks if you are used to your new job. Reply that you just joined in April."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 入[はい]ったばかりです untuk kejadian bulan lalu yang masih terasa baru.",
+        "Use 入[はい]ったばかりです for joining recently in April."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "新[あたら]しい会社[かいしゃ]の仕事[しごと]、もう慣[な]れましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、四月[しがつ]に",
+            "after": "。まだまだです。"
+          }
+        ],
+        "cues": [
+          [
+            "baru saja masuk (入[はい]る + たばかり) · sopan",
+            "just entered/joined (入[はい]る + たばかり) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "入[はい]ったばかりです"
+          ],
+          [
+            "はいったばかりです"
+          ]
+        ],
+        "sample": "いいえ、四月[しがつ]に入[はい]ったばかりです。まだまだです。",
+        "traps": [
+          {
+            "patterns": [
+              "入[はい]るばかりです",
+              "はいるばかりです"
+            ],
+            "feedback": [
+              "Gunakan bentuk た sebelum ばかりです: 入[はい]ったばかりです.",
+              "Use た-form before ばかりです: 入[はい]ったばかりです."
+            ]
+          },
+          {
+            "patterns": [
+              "入[はい]ったところです",
+              "はいったところです"
+            ],
+            "feedback": [
+              "Untuk rentang berbulan-bulan yang terasa baru secara subjektif, pakai 入[はい]ったばかりです.",
+              "For months ago that still feel recent, use 入[はい]ったばかりです."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

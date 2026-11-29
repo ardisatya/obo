@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N4-U13-P1",
+  "title": [
+    "Kenangan perjalanan ke Kyoto",
+    "Memories of a trip to Kyoto"
+  ],
+  "segments": [
+    "先週[せんしゅう]、初[はじ]めて京都[きょうと]へ行[い]きました。古[ふる]いお寺[てら]を見学[けんがく]し",
+    {
+      "blank": 1
+    },
+    "、抹茶[まっちゃ]を飲[の]んだりしました。雨[あめ]が降[ふ]りそうでしたが、傘[かさ]を持[も]って行[い]っ",
+    {
+      "blank": 2
+    },
+    "です。まだ帰[かえ]ってき",
+    {
+      "blank": 3
+    },
+    "ですが、もう次[つぎ]の旅行[りょこう]を考[かんが]えています。スーツケースはまだ開[あ]けた",
+    {
+      "blank": 4
+    },
+    "になっています。"
+  ]
+};
+
 export default {
   "id": "U13-MR",
   "unitId": "U13",
@@ -11,33 +38,33 @@ export default {
       "objectiveId": "G085",
       "skill": "nuance",
       "prompt": [
-        "Kamu ingin menceritakan bahwa kamu pernah menginap di penginapan tradisional Jepang saat berlibur ke Kyoto. Pilih bentuk yang paling tepat.",
-        "You want to say that you have stayed at a traditional Japanese inn before during a trip to Kyoto. Choose the best form."
+        "Pilih kalimat yang tepat untuk pengalaman “pernah makan” (bukan kebiasaan).",
+        "Choose the right form for life experience “have eaten before.”"
       ],
-      "stem": "京都[きょうと]の旅館[りょかん]に＿＿ことがあります。",
+      "stem": "私[わたし]は北海道[ほっかいどう]のラーメンを＿＿ことがあります。",
       "options": [
-        "泊[と]まる",
-        "泊[と]まった",
-        "泊[と]まらない",
-        "泊[と]まって"
+        "食[た]べる",
+        "食[た]べた",
+        "食[た]べて",
+        "食[た]べます"
       ],
       "answer": 1,
       "feedback": [
         [
-          "V辞書形[じしょけい] + ことがあります (泊[と]まることがあります) menyatakan hal yang kadang-kadang terjadi, bukan pengalaman hidup yang pernah dialami.",
-          "Dictionary form + ことがあります (泊[と]まることがあります) describes something that happens sometimes, not a past experience."
+          "食[た]べることがあります berarti “kadang-kadang makan”.",
+          "食[た]べることがあります means “sometimes eat.”"
         ],
         [
-          "Tepat. Vた形[けい] (泊[と]まった) + ことがあります dipakai untuk menyatakan pengalaman yang pernah dilakukan.",
-          "Correct. た-form (泊[と]まった) + ことがあります expresses having had a past experience."
+          "Tepat. 食[た]べたことがあります menyatakan pengalaman hidup pernah makan.",
+          "Correct. 食[た]べたことがあります expresses the life experience of having eaten it."
         ],
         [
-          "泊[と]まらないことがあります berarti ada kalanya tidak menginap, bukan pernah menginap.",
-          "泊[と]まらないことがあります means there are times when one does not stay, not having stayed before."
+          "Bentuk て tidak dipakai sebelum ことがあります.",
+          "The て-form is not used before ことがあります."
         ],
         [
-          "Bentuk て (泊[と]まって) tidak dapat disambungkan langsung dengan ことがあります.",
-          "The て-form (泊[と]まって) cannot connect directly to ことがあります."
+          "Bentuk ます tidak dipakai sebelum ことがあります.",
+          "The ます-form is not used before ことがあります."
         ]
       ]
     },
@@ -46,33 +73,33 @@ export default {
       "objectiveId": "G086",
       "skill": "nuance",
       "prompt": [
-        "Ketika pekerjaan sedang sangat padat, ada kalanya kamu melewatkan makan siang. Pilih bentuk yang tepat untuk kebiasaan yang kadang terjadi itu.",
-        "When work gets extremely hectic, there are times when you skip lunch. Choose the right form for something that happens occasionally."
+        "Pilih bentuk yang tepat untuk menyatakan kejadian yang kadang-kadang terjadi.",
+        "Choose the right form to express something that happens occasionally."
       ],
-      "stem": "仕事[しごと]がとても忙[いそが]しい日[ひ]は、昼[ひる]ごはんを＿＿ことがあります。",
+      "stem": "たまに朝[あさ]ごはんを＿＿ことがあります。",
       "options": [
-        "食[た]べない",
-        "食[た]べなかった",
-        "食[た]べた",
-        "食[た]べて"
+        "抜[ぬ]いた",
+        "抜[ぬ]く",
+        "抜[ぬ]いて",
+        "抜[ぬ]きます"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Vない形[けい] (食[た]べない) + ことがあります menyatakan bahwa ada kalanya suatu tindakan tidak dilakukan.",
-          "Correct. Plain negative (食[た]べない) + ことがあります states that there are occasions when an action does not happen."
+          "抜[ぬ]いたことがあります berarti “pernah melewatkan”, tidak cocok dengan たまに (kadang-kadang).",
+          "抜[ぬ]いたことがあります means “have skipped once,” clashing with たまに (occasionally)."
         ],
         [
-          "Bentuk lampau negatif 食[た]べなかった tidak dipakai bersama ことがあります untuk hal yang kadang terjadi.",
-          "Past negative 食[た]べなかった is not used with ことがあります for occasional occurrences."
+          "Tepat. たまに + bentuk kamus + ことがあります menyatakan frekuensi kadang-kadang.",
+          "Correct. たまに + dictionary form + ことがあります expresses occasional occurrence."
         ],
         [
-          "食[た]べたことがあります berarti pernah makan siang, tidak sesuai dengan konteks melewatkan makan siang sesekali.",
-          "食[た]べたことがあります means have eaten before, which does not match occasionally skipping lunch."
+          "Bentuk て tidak menempel pada ことがあります.",
+          "The て-form does not attach to ことがあります."
         ],
         [
-          "Bentuk て (食[た]べて) tidak dapat langsung diikuti ことがあります.",
-          "The て-form (食[た]べて) cannot be followed directly by ことがあります."
+          "Bentuk ます tidak dipakai sebelum ことがあります.",
+          "The ます-form is not used before ことがあります."
         ]
       ]
     },
@@ -81,33 +108,33 @@ export default {
       "objectiveId": "G088",
       "skill": "nuance",
       "prompt": [
-        "Ayu membeli sepatu barunya dua minggu lalu, tetapi baginya sepatu itu masih terasa sangat baru dan belum sempat dipakai jauh. Pilih ungkapan yang paling tepat.",
-        "Ayu bought her new shoes two weeks ago, yet to her they still feel brand new and barely worn. Choose the best expression."
+        "Pilih pola yang tepat untuk kelulusan yang terjadi tiga bulan lalu namun masih terasa baru.",
+        "Choose the right pattern for graduating three months ago that still feels recent."
       ],
-      "stem": "この靴[くつ]は二週間前[にしゅうかんまえ]に＿＿ので、まだ新品[しんぴん]のようです。",
+      "stem": "今年[ことし]の三月[さんがつ]に大学[だいがく]を卒業[そつぎょう]した＿＿です。",
       "options": [
-        "買[か]ったところな",
-        "買[か]うところな",
-        "買[か]うばかりの",
-        "買[か]ったばかりな"
+        "ところ",
+        "ばかり",
+        "まま",
+        "ながら"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "〜たところ dipakai untuk sesuatu yang baru saja selesai detik atau menit ini, tidak cocok untuk kejadian dua minggu lalu (二週間前[にしゅうかんまえ]).",
-          "〜たところ is for something completed moments ago and does not fit an event from two weeks ago (二週間前[にしゅうかんまえ])."
+          "たところ hanya untuk kejadian yang baru selesai beberapa detik/menit lalu.",
+          "たところ is only for moments/minutes ago."
         ],
         [
-          "買[か]うところ berarti baru hendak membeli, berlawanan dengan 二週間前[にしゅうかんまえ].",
-          "買[か]うところ means about to buy, which contradicts 二週間前[にしゅうかんまえ]."
+          "Tepat. たばかり cocok untuk rentang berbulan-bulan yang terasa masih baru.",
+          "Correct. たばかり fits months ago that still feel recent to the speaker."
         ],
         [
-          "Untuk makna baru saja terjadi, ばかり mengikuti bentuk た (買[か]った), bukan bentuk kamus 買[か]う.",
-          "For recentness, ばかり follows the た-form (買[か]った), not the dictionary form 買[か]う."
+          "まま menyatakan keadaan yang dibiarkan tidak berubah.",
+          "まま expresses a state left unchanged."
         ],
         [
-          "Tepat. Vた + ばかり menyatakan kejadian yang terasa masih baru secara subjektif meski sudah lewat beberapa hari atau minggu.",
-          "Correct. た-form + ばかり expresses that an event still feels recent subjectively even after days or weeks."
+          "ながら menempel pada akar ます untuk dua aksi bersamaan.",
+          "ながら attaches to ます-stem for simultaneous actions."
         ]
       ]
     },
@@ -116,257 +143,572 @@ export default {
       "objectiveId": "G089",
       "skill": "context",
       "prompt": [
-        "Baca dialog singkat di kantor berikut. B baru saja menekan tombol kirim email tepat beberapa detik sebelum A bertanya.",
-        "Read the short office dialogue below. B hit send on the email just seconds before A asked."
+        "Pilih pola yang paling tepat untuk kejadian yang baru saja selesai beberapa detik lalu.",
+        "Choose the best pattern for an action finished just seconds ago."
       ],
-      "stem": "A: 資料[しりょう]のメール、もう送[おく]りましたか。\nB: はい、たった今[いま]＿＿。",
+      "stem": "たった今[いま]、空港[くうこう]に着[つ]いた＿＿です。",
       "options": [
-        "送[おく]ったことがあります",
-        "送[おく]ったところです",
-        "送[おく]ったままです",
-        "送[おく]ったりしました"
+        "ところ",
+        "まま",
+        "ことがある",
+        "たり"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "送[おく]ったことがあります berarti pernah mengirim email di masa lalu, tidak cocok dengan たった今[いま].",
-          "送[おく]ったことがあります means having sent it at some point in the past, clashing with たった今[いま]."
+          "Tepat. たった今[いま] + たところです sangat alami untuk kejadian tepat baru selesai.",
+          "Correct. たった今[いま] + たところです is ideal for something literally just finished."
         ],
         [
-          "Tepat. Vた形[けい] + ところです cocok dengan たった今[いま] untuk melaporkan tindakan yang persis baru saja selesai.",
-          "Correct. た-form + ところです pairs naturally with たった今[いま] to report an action completed just this moment."
+          "まま menyatakan keadaan yang tidak berubah.",
+          "まま states an unchanged condition."
         ],
         [
-          "送[おく]ったままです menyatakan keadaan yang dibiarkan tetap sama, bukan laporan tindakan yang baru selesai detik ini.",
-          "送[おく]ったままです describes a state left unchanged, not an action just completed."
+          "ことがある tidak cocok dengan たった今[いま].",
+          "ことがある clashes with たった今[いま]."
         ],
         [
-          "送[おく]ったりしました dipakai untuk menyebut contoh kegiatan, bukan melaporkan pekerjaan yang persis baru tuntas.",
-          "送[おく]ったりしました lists representative activities rather than reporting a task just finished."
+          "たり tidak menutup kalimat sebelum です.",
+          "たり cannot close a sentence before です."
         ]
       ]
     },
     {
       "id": "U13-MR-Q5",
-      "objectiveId": "G090",
-      "skill": "nuance",
+      "objectiveId": "G091",
+      "skill": "form",
       "prompt": [
-        "Hujan deras turun sore ini, dan kamu merasa sangat lega karena pagi tadi sempat membawa payung lipat. Pilih kalimat yang paling tepat.",
-        "Heavy rain fell this afternoon, and you feel relieved that you brought a folding umbrella this morning. Choose the best completion."
+        "Pilih bentuk yang tepat sebelum まま untuk membiarkan TV tetap menyala.",
+        "Choose the right form before まま for leaving the TV turned on."
       ],
-      "stem": "急[きゅう]に大雨[おおあめ]になりましたね。朝[あさ]、傘[かさ]を持[も]って＿＿。",
+      "stem": "テレビを＿＿まま寝[ね]てしまいました。",
       "options": [
-        "きてよかったです",
-        "こないでよかったです",
-        "きたままです",
-        "くることがあります"
+        "つける",
+        "つけた",
+        "つけて",
+        "つけます"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Vて + よかったです (持[も]ってきてよかったです) menyatakan rasa lega atau senang atas tindakan yang telah dilakukan.",
-          "Correct. て-form + よかったです (持[も]ってきてよかったです) expresses relief and gladness about what you did."
+          "Sebelum まま tidak memakai bentuk kamus.",
+          "Do not use dictionary form before まま."
         ],
         [
-          "Untuk rasa lega karena tidak melakukan sesuatu digunakan 〜なくてよかった, dan maknanya justru lega karena tidak membawa payung.",
-          "Relief at not doing something uses 〜なくてよかった, and this would mean being glad you did not bring an umbrella."
+          "Tepat. テレビをつけたまま berarti membiarkan TV dalam keadaan menyala.",
+          "Correct. テレビをつけたまま means leaving the TV turned on."
         ],
         [
-          "持[も]ってきたままです hanya menyatakan keadaan tetap membawa payung tanpa nuansa lega.",
-          "持[も]ってきたままです only describes a state remaining unchanged without expressing relief."
+          "Bentuk て tidak dipakai sebelum まま.",
+          "The て-form is not used before まま."
         ],
         [
-          "持[も]ってくることがあります berarti kadang-kadang membawa payung, bukan rasa lega hari ini.",
-          "持[も]ってくることがあります means sometimes bringing an umbrella, not feeling relieved today."
+          "Bentuk ます tidak dipakai sebelum まま.",
+          "The ます-form is not used before まま."
         ]
       ]
     },
     {
       "id": "U13-MR-Q6",
-      "objectiveId": "G091",
-      "skill": "context",
+      "objectiveId": "G087",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu terburu-buru keluar apartemen sampai lupa mematikan lampu kamar dan membiarkannya tetap menyala seharian.",
-        "You rushed out of your apartment and left the room light turned on all day."
+        "Susun empat potongan berikut untuk menceritakan kegiatan akhir pekan bersama teman.",
+        "Arrange the four pieces to describe weekend activities with friends."
       ],
-      "stem": "朝[あさ]急[いそ]いでいたので、部屋[へや]の電気[でんき]を＿＿出[で]かけてしまいました。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "つけたばかりで",
-        "つけたところで",
-        "つけたまま",
-        "つけてよかった"
+        "歌[うた]ったり",
+        "カラオケで",
+        "しました",
+        "話[はな]したり"
       ],
-      "answer": 2,
+      "answer": 3,
       "feedback": [
         [
-          "つけたばかりで menekankan baru saja menyalakan, bukan membiarkan lampu tetap menyala saat pergi.",
-          "つけたばかりで emphasizes having just turned it on, not leaving it on while going out."
+          "歌[うた]ったり menyebut kegiatan pertama di slot kedua.",
+          "歌[うた]ったり gives the first activity in slot 2."
         ],
         [
-          "つけたところで menekankan momen tepat setelah menyalakan, tidak cocok untuk keadaan yang dibiarkan selama bepergian.",
-          "つけたところで highlights the instant after turning it on rather than a state left unchanged."
+          "カラオケで membuka lokasi kegiatan di slot pertama.",
+          "カラオケで opens the location in slot 1."
         ],
         [
-          "Tepat. Vた形[けい] (つけた) + まま menyatakan keadaan lampu yang dibiarkan tetap menyala saat pembicara pergi.",
-          "Correct. た-form (つけた) + まま expresses leaving the light in the turned-on state while going out."
+          "しました menutup pola 〜たり〜たりしました di slot terakhir.",
+          "しました closes the 〜たり〜たりしました pattern in the final slot."
         ],
         [
-          "つけてよかった menyatakan rasa lega, bertentangan dengan konteks lupa karena terburu-buru.",
-          "つけてよかった expresses relief, which contradicts forgetting in a rush."
+          "Tepat. Urutannya 昨日[きのう]はカラオケで歌[うた]ったり話[はな]したりしました。",
+          "Correct. The order is 昨日[きのう]はカラオケで歌[うた]ったり話[はな]したりしました。"
         ]
       ]
     },
     {
       "id": "U13-MR-Q7",
-      "objectiveId": "G087",
+      "objectiveId": "G090",
+      "kind": "star-order",
       "skill": "form",
       "prompt": [
-        "Baca pertanyaan tentang kegiatan akhir pekan berikut, lalu pilih jawaban B yang mencontohkan dua kegiatan dengan benar.",
-        "Read the question about weekend activities below and choose B’s reply that lists two sample activities correctly."
+        "Susun empat potongan berikut untuk menyatakan rasa syukur karena sempat memesan hotel lebih awal.",
+        "Arrange the four pieces to express relief that you booked the hotel early."
       ],
-      "stem": "A: 日曜日[にちようび]はどんなことをして過[す]ごしましたか。\nB: 公園[こうえん]を＿＿しました。",
+      "stem": "",
+      "starOrder": {
+        "before": "満室[まんしつ]だったから、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "options": [
-        "散歩[さんぽ]して、本[ほん]を読[よ]んで",
-        "散歩[さんぽ]したまま、本[ほん]を読[よ]んだまま",
-        "散歩[さんぽ]するたり、本[ほん]を読[よ]むたり",
-        "散歩[さんぽ]したり、本[ほん]を読[よ]んだり"
+        "予約[よやく]して",
+        "ホテルを",
+        "よかった",
+        "早[はや]めに"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk て + しました bukan pola untuk mencontohkan kegiatan dan tidak gramatikal sebelum しました.",
-          "The て-form before しました is ungrammatical and does not list representative activities."
+          "Tepat. Urutannya 満室[まんしつ]だったから、早[はや]めにホテルを予約[よやく]してよかった。",
+          "Correct. The order is 満室[まんしつ]だったから、早[はや]めにホテルを予約[よやく]してよかった。"
         ],
         [
-          "まま menyatakan keadaan yang tetap bertahan dan tidak diikuti しました seperti ini.",
-          "まま expresses an unchanged state and does not pair with しました like this."
+          "ホテルを adalah objek langsung di slot kedua.",
+          "ホテルを is the direct object in slot 2."
         ],
         [
-          "たり dibentuk dari bentuk た (散歩[さんぽ]した → 散歩[さんぽ]したり, 読[よ]んだ → 読[よ]んだり), bukan dari bentuk kamus.",
-          "たり attaches to the た-form (散歩[さんぽ]したり, 読[よ]んだり), not the dictionary form."
+          "よかった menutup rasa lega di slot terakhir.",
+          "よかった closes the relief in the final slot."
         ],
         [
-          "Tepat. V1た形[けい] + り、V2た形[けい] + り + しました mencontohkan beberapa kegiatan yang dilakukan pada hari Minggu.",
-          "Correct. V1 た-form + り, V2 た-form + り + しました lists representative activities done on Sunday."
+          "早[はや]めに menyebut waktu lebih awal di slot pertama.",
+          "早[はや]めに states doing it early in slot 1."
         ]
       ]
     },
     {
       "id": "U13-MR-Q8",
-      "objectiveId": "G087",
-      "skill": "correction",
+      "objectiveId": "G091",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saat liburan musim panas saya berenang di laut, makan semangka, dan sebagainya”, tetapi lupa menutup pola 〜たり〜たり dengan する. Pilih perbaikan yang benar.",
-        "A learner wants to say “During summer vacation I did things like swimming in the ocean and eating watermelon,” but forgot to close 〜たり〜たり with する. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu keluar kamar tanpa mematikan AC.",
+        "Arrange the four pieces to say you went out leaving the AC on."
       ],
-      "stem": "夏休[なつやす]みに海[うみ]で（泳[およ]いだり、スイカを食[た]べたりです）。",
+      "stem": "",
+      "starOrder": {
+        "before": "うっかり",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "夏休[なつやす]みに海[うみ]で泳[およ]いだり、スイカを食[た]べたりしました。",
-        "夏休[なつやす]みに海[うみ]で泳[およ]ぐたり、スイカを食[た]べるたりしました。",
-        "夏休[なつやす]みに海[うみ]で泳[およ]いでたり、スイカを食[た]べてたりしました。",
-        "夏休[なつやす]みに海[うみ]で泳[およ]いだり、スイカを食[た]べました。"
+        "まま",
+        "エアコンを",
+        "出[で]かけてしまいました",
+        "つけた"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. Pola 〜たり〜たり ditutup dengan する (dalam konteks lampau: しました), sehingga 泳[およ]いだり、食[た]べたりしました.",
-          "Correct. The 〜たり〜たり pattern closes with する (past polite: しました), giving 泳[およ]いだり、食[た]べたりしました."
+          "まま mempertahankan keadaan AC menyala di slot ketiga.",
+          "まま preserves the AC-on state in slot 3."
         ],
         [
-          "たり harus menempel pada bentuk た, bukan bentuk kamus 泳[およ]ぐ atau 食[た]べる.",
-          "たり must follow the た-form, not dictionary forms 泳[およ]ぐ or 食[た]べる."
+          "エアコンを adalah objek di slot pertama.",
+          "エアコンを is the object in slot 1."
         ],
         [
-          "Tidak ada bentuk て + たり; gunakan 泳[およ]いだり dan 食[た]べたり.",
-          "Do not attach たり to the て-form; use 泳[およ]いだり and 食[た]べたり."
+          "出[で]かけてしまいました menutup kalimat di slot terakhir.",
+          "出[で]かけてしまいました closes the sentence in the final slot."
         ],
         [
-          "Jika memakai 〜たり di awal, kegiatan kedua juga memerlukan 〜たり diikuti しました agar setara.",
-          "When starting with 〜たり, pair the second verb with 〜たり + しました."
+          "Tepat. Urutannya うっかりエアコンをつけたまま出[で]かけてしまいました。",
+          "Correct. The order is うっかりエアコンをつけたまま出[で]かけてしまいました。"
         ]
       ]
     },
     {
       "id": "U13-MR-Q9",
-      "objectiveId": "G091",
-      "skill": "correction",
+      "objectiveId": "G087",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya tertidur sambil tetap memakai kacamata”, tetapi salah memakai bentuk sebelum まま. Pilih kalimat yang benar.",
-        "A learner wants to say “I fell asleep while still wearing my glasses,” but used the wrong form before まま. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk deretan contoh kegiatan wisata di Kyoto.",
+        "Choose the best option for blank (1) listing sample sightseeing activities in Kyoto."
       ],
-      "stem": "めがねを（かけてまま）、寝[ね]てしまいました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "めがねをかけるまま、寝[ね]てしまいました。",
-        "めがねをかけたまま、寝[ね]てしまいました。",
-        "めがねをかけましたまま、寝[ね]てしまいました。",
-        "めがねをかけたりまま、寝[ね]てしまいました。"
+        "たり",
+        "たら",
+        "ては",
+        "ながら"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Untuk keadaan hasil tindakan yang tetap bertahan, まま memakai bentuk た (かけた), bukan bentuk kamus かける.",
-          "For a resulting state that remains unchanged, まま takes the た-form (かけた), not the dictionary form かける."
+          "Tepat. 見学[けんがく]したり、抹茶[まっちゃ]を飲[の]んだりしました adalah pasangan 〜たり〜たりしました.",
+          "Correct. 見学[けんがく]したり、抹茶[まっちゃ]を飲[の]んだりしました forms the 〜たり〜たりしました pair."
         ],
         [
-          "Tepat. Vた形[けい] (かけた) + まま menggambarkan keadaan tetap memakai kacamata selama tidur.",
-          "Correct. た-form (かけた) + まま describes remaining with glasses on while sleeping."
+          "たら adalah syarat, tidak berpasangan dengan 飲[の]んだりしました.",
+          "たら is a conditional and does not pair with 飲[の]んだりしました."
         ],
         [
-          "Bentuk sopan かけました tidak boleh dipakai sebelum まま.",
-          "The polite past form かけました cannot appear before まま."
+          "ては menandai syarat negatif/larangan.",
+          "ては marks a negative condition/prohibition."
         ],
         [
-          "たり tidak dapat digabungkan dengan まま.",
-          "たり cannot be combined with まま."
+          "ながら tidak berpasangan dengan 飲[の]んだりしました di sini.",
+          "ながら does not pair with 飲[の]んだりしました here."
         ]
       ]
     },
     {
       "id": "U13-MR-Q10",
       "objectiveId": "G090",
-      "skill": "exam",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan harian singkat berikut, lalu pilih kesimpulan yang paling tepat.",
-        "Read the short diary entry below and choose the conclusion that best matches it."
+        "Pilih pengisi rumpang (2) untuk rasa lega karena sudah membawa payung.",
+        "Choose the best option for blank (2) expressing relief at having brought an umbrella."
       ],
-      "stem": "先週[せんしゅう]カメラを買[か]ったばかりですが、今日[きょう]初[はじ]めて山[やま]へ持[も]っていきました。きれいな景色[けしき]が撮[と]れて、買[か]ってよかったです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Penulis sudah memakai kamera itu selama bertahun-tahun dan menyesal membelinya.",
-          "The writer has used the camera for years and regrets buying it."
-        ],
-        [
-          "Penulis lupa membawa kamera ke gunung hari ini.",
-          "The writer forgot to bring the camera to the mountain today."
-        ],
-        [
-          "Penulis merasa kameranya masih baru karena dibeli minggu lalu, dan senang sudah membelinya setelah berhasil memotret pemandangan indah.",
-          "The writer feels the camera is still brand new since buying it last week, and is glad to have bought it after photographing lovely scenery."
-        ],
-        [
-          "Penulis baru akan membeli kamera minggu depan untuk pergi ke gunung.",
-          "The writer is going to buy a camera next week to visit the mountain."
-        ]
+        "てよかった",
+        "ばよかった",
+        "たばかり",
+        "たまま"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "先週[せんしゅう]買[か]ったばかりです menunjukkan kamera baru dibeli minggu lalu, dan 買[か]ってよかったです menunjukkan rasa senang, bukan sesal.",
-          "先週[せんしゅう]買[か]ったばかりです means it was just bought last week, and 買[か]ってよかったです expresses gladness, not regret."
+          "Tepat. 傘[かさ]を持[も]って行[い]ってよかったです menyatakan lega karena benar-benar membawa payung.",
+          "Correct. 傘[かさ]を持[も]って行[い]ってよかったです states relief at actually bringing one."
         ],
         [
-          "今日[きょう]初[はじ]めて山[やま]へ持[も]っていきました menyatakan penulis membawa kamera itu ke gunung hari ini.",
-          "今日[きょう]初[はじ]めて山[やま]へ持[も]っていきました says the writer brought it to the mountain today."
+          "行[い]っばよかった tidak gramatikal dan ばよかった bermakna penyesalan.",
+          "行[い]っばよかった is ungrammatical and ばよかった expresses regret."
         ],
         [
-          "Tepat. 買[か]ったばかりです menekankan pembelian yang terasa masih baru, dan 買[か]ってよかったです mengekspresikan rasa senang serta puas karena membelinya.",
-          "Correct. 買[か]ったばかりです highlights how recent the purchase feels, and 買[か]ってよかったです expresses gladness at having bought it."
+          "たばかり berarti baru saja pergi, tidak cocok dengan konteks payung.",
+          "たばかり means just went, which does not fit the umbrella relief."
         ],
         [
-          "先週[せんしゅう] berarti minggu lalu, bukan minggu depan.",
-          "先週[せんしゅう] means last week, not next week."
+          "たまま tidak cocok di akhir kalimat rasa syukur.",
+          "たまま does not fit this relief sentence."
         ]
       ]
+    },
+    {
+      "id": "U13-MR-Q11",
+      "objectiveId": "G088",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyatakan baru saja pulang dari perjalanan.",
+        "Choose the best option for blank (3) saying the writer just returned from the trip."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "たばかり",
+        "るところ",
+        "てよかった",
+        "たことがある"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. まだ帰[かえ]ってきたばかりですが menyatakan kepulangan masih terasa baru.",
+          "Correct. まだ帰[かえ]ってきたばかりですが states returning still feels recent."
+        ],
+        [
+          "帰[かえ]ってきるところ bukan konjugasi yang benar.",
+          "帰[かえ]ってきるところ is not a valid conjugation."
+        ],
+        [
+          "てよかった tidak cocok dengan まだ…ですが.",
+          "てよかった does not fit まだ…ですが."
+        ],
+        [
+          "たことがある berarti pernah pulang, tidak cocok dengan まだ.",
+          "たことがある means have returned before, clashing with まだ."
+        ]
+      ]
+    },
+    {
+      "id": "U13-MR-Q12",
+      "objectiveId": "G091",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk koper yang masih dibiarkan terbuka.",
+        "Choose the best option for blank (4) for the suitcase still left open."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "まま",
+        "ばかり",
+        "ところ",
+        "こと"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 開[あ]けたままになっています berarti masih dibiarkan dalam keadaan terbuka.",
+          "Correct. 開[あ]けたままになっています means it is still left open."
+        ],
+        [
+          "ばかり berarti baru saja dibuka, tidak diikuti になっています.",
+          "ばかり means just opened and does not take になっています."
+        ],
+        [
+          "ところ tidak diikuti になっています.",
+          "ところ does not take になっています."
+        ],
+        [
+          "こと tidak membentuk makna “dibiarkan terbuka”.",
+          "こと does not mean “left open.”"
+        ]
+      ]
+    },
+    {
+      "id": "U13-MR-Q13",
+      "objectiveId": "G085",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu pernah memakai kimono. Jawab bahwa kamu pernah memakainya sekali.",
+        "Your friend asks if you have ever worn a kimono. Reply that you have worn one once."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た 着[き]た + ことがあります: 着[き]たことがあります.",
+        "た-form 着[き]た + ことがあります: 着[き]たことがあります."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "着物[きもの]を着[き]たことがありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、一度[いちど]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "pernah memakai (着[き]る + たことがある) · sopan",
+            "have worn (着[き]る + たことがある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "着[き]たことがあります"
+          ],
+          [
+            "きたことがあります"
+          ]
+        ],
+        "sample": "はい、一度[いちど]着[き]たことがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "着[き]ることがあります",
+              "きることがあります"
+            ],
+            "feedback": [
+              "Untuk pengalaman “pernah”, gunakan bentuk た: 着[き]たことがあります.",
+              "For life experience “have worn,” use た-form: 着[き]たことがあります."
+            ]
+          },
+          {
+            "patterns": [
+              "着[き]ましたことがあります",
+              "きましたことがあります"
+            ],
+            "feedback": [
+              "Sebelum ことがあります pakai bentuk biasa た: 着[き]たことがあります.",
+              "Before ことがあります use plain た-form: 着[き]たことがあります."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U13-MR-Q14",
+      "objectiveId": "G089",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu menelepon menanyakan apakah kamu sudah selesai mandi. Jawab bahwa kamu baru saja selesai keluar dari kamar mandi.",
+        "Your friend asks if you finished eating. Reply that you literally just finished eating."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た 食[た]べ終[お]わった／食[た]べた + ところです.",
+        "た-form 食[た]べ終[お]わった / 食[た]べた + ところです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "晩[ばん]ごはんはもう食[た]べましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、たった今[いま]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "baru saja selesai makan (食[た]べる + たところ) · sopan",
+            "just finished eating (食[た]べる + たところ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "食[た]べたところです"
+          ],
+          [
+            "たべたところです"
+          ],
+          [
+            "食[た]べ終[お]わったところです"
+          ],
+          [
+            "たべおわったところです"
+          ]
+        ],
+        "sample": "ええ、たった今[いま]食[た]べたところです。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べるところです",
+              "たべるところです"
+            ],
+            "feedback": [
+              "ええ dan たった今[いま] berarti sudah selesai makan, bukan hendak makan: 食[た]べたところです.",
+              "ええ and たった今[いま] mean you just finished, not about to start: 食[た]べたところです."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べましたところです",
+              "たべましたところです"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa た sebelum ところです: 食[た]べたところです.",
+              "Use plain た-form before ところです: 食[た]べたところです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U13-MR-Q15",
+      "objectiveId": "G090",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat syukur berikut: syukurlah saya belajar bahasa Jepang.",
+        "Complete this sentence of gladness: I am glad I studied Japanese."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 勉強[べんきょう]して + よかったです.",
+        "Take て-form 勉強[べんきょう]して + よかったです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "たくさんの友達[ともだち]ができました。日本語[にほんご]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "syukurlah belajar (勉強[べんきょう]する + てよかった) · sopan",
+            "glad I studied (勉強[べんきょう]する + てよかった) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]してよかったです"
+          ],
+          [
+            "べんきょうしてよかったです"
+          ]
+        ],
+        "sample": "たくさんの友達[ともだち]ができました。日本語[にほんご]を勉強[べんきょう]してよかったです。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]すればよかったです",
+              "べんきょうすればよかったです"
+            ],
+            "feedback": [
+              "ばよかった berarti menyesal tidak belajar; di sini kamu bersyukur sudah belajar: 勉強[べんきょう]してよかったです.",
+              "ばよかった means regretting not studying; here you are glad you did: 勉強[べんきょう]してよかったです."
+            ]
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]したよかったです",
+              "べんきょうしたよかったです"
+            ],
+            "feedback": [
+              "Gunakan bentuk て sebelum よかったです: 勉強[べんきょう]してよかったです.",
+              "Use て-form before よかったです: 勉強[べんきょう]してよかったです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

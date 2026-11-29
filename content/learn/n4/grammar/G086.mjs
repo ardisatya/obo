@@ -300,83 +300,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu beberapa kali bertugas di pameran. Temanmu bertanya apa yang kadang kamu lakukan saat bertugas. Pilih jawaban yang menyatakan bahwa kamu sesekali mencari foto bersama pengunjung.",
-        "You’ve worked several shifts at the exhibition. A friend asks what you sometimes do on shift. Choose the answer that says you sometimes look for photos with visitors."
+        "Susun empat potongan berikut untuk menyatakan bahwa saat sibuk kamu kadang lupa makan siang.",
+        "Arrange the four pieces to say when busy, you sometimes skip lunch."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "忙[いそが]しい日[ひ]は、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "a",
+        "d"
+      ],
       "choices": [
         [
-          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]すことがあります。",
+          "ことが",
           [
-            "探[さが]すことがあります menyatakan bahwa kamu mencari foto bersama pengunjung pada sebagian giliran jaga.",
-            "探[さが]すことがあります says that you look for photos with visitors on some of your shifts."
+            "Tepat. Urutannya 忙[いそが]しい日[ひ]は、昼[ひる]ごはんを食[た]べないことがあります。",
+            "Correct. The order is 忙[いそが]しい日[ひ]は、昼[ひる]ごはんを食[た]べないことがあります。"
           ]
         ],
         [
-          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]したことがあります。",
+          "食[た]べない",
           [
-            "探[さが]したことがあります menjawab pertanyaan apakah kamu pernah mencari foto bersama pengunjung. Temanmu bertanya apa yang kadang kamu lakukan saat bertugas.",
-            "探[さが]したことがあります answers whether you’ve ever looked for photos with visitors. Your friend asks what you sometimes do on shift."
+            "食[た]べない (bentuk ない) menerangkan こと di slot kedua.",
+            "食[た]べない (ない-form) modifies こと in slot 2."
           ]
         ],
         [
-          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]さないことがあります。",
+          "昼[ひる]ごはんを",
           [
-            "探[さが]さない menunjukkan bahwa kamu kadang tidak mencari foto bersama pengunjung. Soal meminta kegiatan yang kadang kamu lakukan.",
-            "探[さが]さない says there are times when you don’t look for photos with visitors. The prompt asks for something you sometimes do."
+            "昼[ひる]ごはんを adalah objek di slot pertama.",
+            "昼[ひる]ごはんを is the object in slot 1."
           ]
         ],
         [
-          "来場者[らいじょうしゃ]と一緒[いっしょ]に写真[しゃしん]を探[さが]す予定[よてい]です。",
+          "あります",
           [
-            "探[さが]す予定[よてい]です menyampaikan rencana. Soal membahas kegiatan pada sebagian giliran jaga.",
-            "探[さが]す予定[よてい]です expresses a plan. The prompt is about what happens on some shifts."
+            "あります menutup pola “kadang-kadang terjadi” di slot terakhir.",
+            "あります closes the “sometimes happens” pattern in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Perbaiki bagian dalam kurung agar kalimatnya tetap sopan dan berarti “Saya kadang mengambil foto untuk buletin.”",
-        "Correct the part in parentheses. Keep it polite and keep the meaning “I sometimes take photos for the newsletter.”"
+        "Lengkapi kalimat berikut: di akhir pekan saya kadang memasak sendiri.",
+        "Complete this sentence: on weekends I sometimes cook by myself."
       ],
-      "stem": "会報[かいほう]のために写真[しゃしん]を（撮[と]りますことがあります）。",
-      "choices": [
-        [
-          "撮[と]ることがある",
+      "stem": "",
+      "explanation": [
+        "Kejadian yang kadang terjadi memakai bentuk kamus + ことがあります: 作[つく]ることがあります.",
+        "Occasional events use dictionary form + ことがあります: 作[つく]ることがあります."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "週末[しゅうまつ]は自分[じぶん]で料理[りょうり]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "撮[と]ることがある menyampaikan makna sesekali dalam ragam biasa. Soal meminta ragam sopan, jadi gunakan あります di akhir.",
-            "撮[と]ることがある expresses occasional action in plain speech. The prompt asks for polite speech, so use あります at the end."
+            "kadang-kadang membuat (作[つく]る + ことがある) · sopan",
+            "sometimes make (作[つく]る + ことがある) · polite"
           ]
         ],
-        [
-          "撮[と]ったことがあります",
+        "accepted": [
           [
-            "撮[と]ったことがあります menyatakan pengalaman mengambil foto. Kata “kadang” pada soal memerlukan bentuk kamus 撮[と]る sebelum こと.",
-            "撮[と]ったことがあります reports the experience of taking photos. The word “sometimes” calls for the dictionary form 撮[と]る before こと."
+            "作[つく]ることがあります"
+          ],
+          [
+            "つくることがあります"
           ]
         ],
-        [
-          "撮[と]ることがあります",
-          [
-            "撮[と]る tetap dalam bentuk kamus sebelum こと. あります membuat kalimat tentang kegiatan sesekali itu tetap sopan.",
-            "撮[と]る stays in dictionary form before こと. あります makes the sentence about an occasional action polite."
-          ]
-        ],
-        [
-          "撮[と]りますことがある",
-          [
-            "撮[と]ります menaruh bentuk sopan sebelum こと. Untuk ragam sopan pada pola ini, pakai 撮[と]る di depan dan あります di akhir.",
-            "撮[と]ります puts the polite form before こと. For polite speech with this pattern, use 撮[と]る before こと and あります at the end."
-          ]
+        "sample": "週末[しゅうまつ]は自分[じぶん]で料理[りょうり]を作[つく]ることがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "作[つく]ったことがあります",
+              "つくったことがあります"
+            ],
+            "feedback": [
+              "Vたことがあります berarti pengalaman lampau (“pernah”); untuk “kadang-kadang”, pakai bentuk kamus 作[つく]ることがあります.",
+              "Vたことがあります means past experience (“have done”); for “sometimes,” use dictionary-form 作[つく]ることがあります."
+            ]
+          },
+          {
+            "patterns": [
+              "作[つく]りますことがあります",
+              "つくりますことがあります"
+            ],
+            "feedback": [
+              "Sebelum ことがあります gunakan bentuk biasa kamus: 作[つく]ることがあります.",
+              "Before ことがあります use plain dictionary form: 作[つく]ることがあります."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena tidur larut, saya kadang terlambat bangun pagi.",
+        "Complete this sentence: sometimes I wake up late when I stay up late."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 起[お]きる + ことがあります: 遅[おそ]く起[お]きることがあります.",
+        "Dictionary-form 起[お]きる + ことがあります: 遅[おそ]く起[お]きることがあります."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夜更[よふ]かしをすると、朝[あさ]遅[おそ]く",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kadang bangun (起[お]きる + ことがある) · sopan",
+            "sometimes wake up (起[お]きる + ことがある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "起[お]きることがあります"
+          ],
+          [
+            "おきることがあります"
+          ]
+        ],
+        "sample": "夜更[よふ]かしをすると、朝[あさ]遅[おそ]く起[お]きることがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "起[お]きたことがあります",
+              "おきたことがあります"
+            ],
+            "feedback": [
+              "Untuk kebiasaan yang kadang terjadi, pakai bentuk kamus 起[お]きることがあります.",
+              "For something that happens occasionally, use dictionary-form 起[お]きることがあります."
+            ]
+          },
+          {
+            "patterns": [
+              "起[お]きますことがあります",
+              "おきますことがあります"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa kamus 起[お]きる sebelum ことがあります.",
+              "Use plain dictionary-form 起[お]きる before ことがあります."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu selalu naik kereta ke kampus. Jawab bahwa kadang-kadang kamu berjalan kaki.",
+        "Your friend asks if you always take the train to school. Reply that you sometimes walk."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 歩[ある]く + ことがあります: 歩[ある]くことがあります.",
+        "Dictionary-form 歩[ある]く + ことがあります: 歩[ある]くことがあります."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "いつも電車[でんしゃ]で学校[がっこう]へ行[い]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "たいてい電車[でんしゃ]ですが、天気[てんき]がいい日[ひ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kadang berjalan kaki (歩[ある]く + ことがある) · sopan",
+            "sometimes walk (歩[ある]く + ことがある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "歩[ある]くことがあります"
+          ],
+          [
+            "あるくことがあります"
+          ],
+          [
+            "歩[ある]いて行[い]くことがあります"
+          ],
+          [
+            "あるいていくことがあります"
+          ]
+        ],
+        "sample": "たいてい電車[でんしゃ]ですが、天気[てんき]がいい日[ひ]は歩[ある]くことがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "歩[ある]いたことがあります",
+              "あるいたことがあります"
+            ],
+            "feedback": [
+              "歩[ある]いたことがあります berarti pengalaman “pernah berjalan kaki”; untuk “kadang-kadang”, pakai 歩[ある]くことがあります.",
+              "歩[ある]いたことがあります means “have walked before”; for “sometimes,” use 歩[ある]くことがあります."
+            ]
+          },
+          {
+            "patterns": [
+              "歩[ある]きますことがあります",
+              "あるきますことがあります"
+            ],
+            "feedback": [
+              "Gunakan bentuk kamus 歩[ある]く sebelum ことがあります.",
+              "Use dictionary-form 歩[ある]く before ことがあります."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

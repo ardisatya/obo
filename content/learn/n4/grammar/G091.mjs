@@ -316,83 +316,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sebelum tiba di meja penerimaan, kamu sudah mengalungkan kamera. Kamera tetap tergantung di lehermu selama kamu berbicara di meja penerimaan. Pilih kalimat yang sesuai.",
-        "Before you reached the reception desk, you had already hung your camera around your neck. It stayed there while you talked at the desk. Choose the matching sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa semalam kamu tertidur dengan lampu masih menyala.",
+        "Arrange the four pieces to say you fell asleep with the light left on last night."
       ],
-      "stem": "カメラを首[くび]に＿＿、受付[うけつけ]で話[はな]しました。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]の夜[よる]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "かけながら",
+          "電気[でんき]を",
           [
-            "かけながら menyatakan bahwa kamu sedang mengalungkan kamera ketika berbicara. Di soal, kamera sudah tergantung di lehermu sebelum kamu berbicara.",
-            "かけながら says you were putting the camera around your neck while talking. In the prompt, it was already hanging there before you spoke."
+            "電気[でんき]を adalah objek langsung di slot pertama.",
+            "電気[でんき]を is the direct object in slot 1."
           ]
         ],
         [
-          "かけないまま",
+          "まま",
           [
-            "かけないまま menunjukkan kamera belum dikalungkan saat kamu berbicara. Di soal, kamera sudah dikalungkan.",
-            "かけないまま says you still hadn’t hung the camera around your neck when you spoke. In the prompt, it was already around your neck."
+            "Tepat. Urutannya 昨日[きのう]の夜[よる]、電気[でんき]をつけたまま寝[ね]てしまいました。",
+            "Correct. The order is 昨日[きのう]の夜[よる]、電気[でんき]をつけたまま寝[ね]てしまいました。"
           ]
         ],
         [
-          "かける前[まえ]に",
+          "寝[ね]てしまいました",
           [
-            "かける前[まえ]に menempatkan percakapan sebelum kamera dikalungkan. Di soal, kamu mengalungkan kamera terlebih dahulu.",
-            "かける前[まえ]に puts the conversation before you hang the camera around your neck. In the prompt, you put the camera on first."
+            "寝[ね]てしまいました menutup tindakan utama di slot terakhir.",
+            "寝[ね]てしまいました closes the main action in the final slot."
           ]
         ],
         [
-          "かけたまま",
+          "つけた",
           [
-            "かけたまま menunjukkan bahwa kamera sudah dikalungkan dan tetap tergantung selama kamu berbicara.",
-            "かけたまま shows that the camera was already around your neck and stayed there while you talked."
+            "つけた (bentuk た) menerangkan keadaan lampu menyala di slot kedua.",
+            "つけた (た-form) describes the light left on in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Foto sudah dimasukkan ke bingkai. Kamu menyimpannya ke dalam kotak dengan foto tetap di dalam bingkai. Perbaiki bentuk dalam kurung.",
-        "The photo was already in its frame. You put it away in a box with the photo still in the frame. Correct the form in parentheses."
+        "Lengkapi kalimat berikut: jangan keluar rumah dengan membiarkan jendela tetap terbuka.",
+        "Complete this sentence: do not go out leaving the window open."
       ],
-      "stem": "写真[しゃしん]を額[がく]に（入[い]れてまま）、箱[はこ]にしまいました。",
-      "choices": [
-        [
-          "入[い]れたまま",
+      "stem": "",
+      "explanation": [
+        "Keadaan yang dibiarkan tetap begitu memakai bentuk た + まま: 開[あ]けたまま.",
+        "Leaving a state unchanged uses た-form + まま: 開[あ]けたまま."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "窓[まど]を",
+            "after": "出[で]かけないでください。"
+          }
+        ],
+        "cues": [
           [
-            "入[い]れた adalah bentuk た. Dengan まま, bentuk ini menunjukkan foto tetap di bingkai saat disimpan ke dalam kotak.",
-            "入[い]れた is the た-form. With まま, it shows that the photo stayed in the frame when you put it in the box."
+            "dibiarkan terbuka (開[あ]ける + まま)",
+            "left open (開[あ]ける + まま)"
           ]
         ],
-        [
-          "入[い]れないまま",
+        "accepted": [
           [
-            "入[い]れないまま menunjukkan foto belum dimasukkan ke bingkai ketika disimpan. Di soal, foto sudah ada di dalam bingkai.",
-            "入[い]れないまま says the photo was still unframed when you put it away. In the prompt, it was already in the frame."
+            "開[あ]けたまま"
+          ],
+          [
+            "あけたまま"
           ]
         ],
-        [
-          "入[い]れてまま",
-          [
-            "入[い]れて adalah bentuk て. Untuk keadaan hasil memasukkan foto ke bingkai, gunakan bentuk た, 入[い]れた, sebelum まま.",
-            "入[い]れて is the て-form. To describe the state after framing the photo, use the た-form 入[い]れた before まま."
-          ]
-        ],
-        [
-          "入[い]れながら",
-          [
-            "入[い]れながら menyatakan bahwa tindakan memasukkan foto ke bingkai sedang berlangsung. Di soal, foto sudah dibingkai sebelum disimpan.",
-            "入[い]れながら describes putting the photo in the frame as an action in progress. In the prompt, the photo was already framed before you put it away."
-          ]
+        "sample": "窓[まど]を開[あ]けたまま出[で]かけないでください。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けるまま",
+              "あけるまま"
+            ],
+            "feedback": [
+              "Sebelum まま gunakan bentuk た (bukan kamus): 開[あ]けたまま.",
+              "Before まま use た-form (not dictionary form): 開[あ]けたまま."
+            ]
+          },
+          {
+            "patterns": [
+              "開[あ]けてまま",
+              "あけてまま"
+            ],
+            "feedback": [
+              "Bukan bentuk て; gunakan bentuk た 開[あ]けたまま.",
+              "Not て-form; use た-form 開[あ]けたまま."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: silakan masuk sambil tetap memakai sepatu.",
+        "Complete this sentence: please come in with your shoes still on."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た はいた + まま: 靴[くつ]をはいたまま.",
+        "た-form はいた + まま: 靴[くつ]をはいたまま."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ここは靴[くつ]を",
+            "after": "入[はい]ってもいいですよ。"
+          }
+        ],
+        "cues": [
+          [
+            "tetap memakai (はく + まま)",
+            "keeping them on (はく + まま)"
+          ]
+        ],
+        "accepted": [
+          [
+            "はいたまま"
+          ],
+          [
+            "履[は]いたまま"
+          ]
+        ],
+        "sample": "ここは靴[くつ]をはいたまま入[はい]ってもいいですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "はくまま",
+              "履[は]くまま"
+            ],
+            "feedback": [
+              "Gunakan bentuk た はいた sebelum まま: はいたまま.",
+              "Use た-form はいた before まま: はいたまま."
+            ]
+          },
+          {
+            "patterns": [
+              "はいてまま",
+              "履[は]いてまま"
+            ],
+            "feedback": [
+              "Sebelum まま selalu bentuk た (atau ない): はいたまま.",
+              "Before まま use た-form (or ない): はいたまま."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu memakai kacamata saat tidur. Jawab bahwa kadang kamu tertidur sambil tetap memakai kacamata.",
+        "Your friend asks if you fall asleep wearing glasses. Reply that you sometimes fall asleep leaving them on."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た かけた + まま: めがねをかけたまま.",
+        "た-form かけた + まま: めがねをかけたまま."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "めがね、寝[ね]るときに外[はず]しますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "疲[つか]れていると、",
+            "after": "寝[ね]てしまうことがあります。"
+          }
+        ],
+        "cues": [
+          [
+            "tetap memakai (かける + まま)",
+            "leaving them on (かける + まま)"
+          ]
+        ],
+        "accepted": [
+          [
+            "かけたまま"
+          ]
+        ],
+        "sample": "疲[つか]れていると、かけたまま寝[ね]てしまうことがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "かけるまま"
+            ],
+            "feedback": [
+              "Pakai bentuk た かけた sebelum まま: かけたまま.",
+              "Use た-form かけた before まま: かけたまま."
+            ]
+          },
+          {
+            "patterns": [
+              "かけてまま"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て sebelum まま: かけたまま.",
+              "Do not use て-form before まま: かけたまま."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

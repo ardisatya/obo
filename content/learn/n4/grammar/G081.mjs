@@ -321,83 +321,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu sedang menulis laporan resmi singkat untuk atasan tentang penyebab mesin fotokopi rusak. Pilih kalimat yang ragamnya paling pantas untuk laporan formal tersebut.",
-        "You are writing a brief official report to your manager about why the copy machine stopped working. Choose the sentence with the most appropriate register for a formal report."
+        "Susun empat potongan berikut untuk dugaan santai bahwa kereta mengalami keterlambatan.",
+        "Arrange the four pieces for a conversational guess that the train seems delayed."
       ],
-      "stem": "確認[かくにん]したところ、中[なか]で紙[かみ]が詰[つ]まっている＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "ホームに人[ひと]が多[おお]いね。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "ようです",
+          "電車[でんしゃ]が",
           [
-            "Tepat. Untuk laporan tertulis yang resmi kepada atasan, 〜ようです jauh lebih pantas dan rapi daripada 〜みたいです.",
-            "Correct. For a formal written report to a manager, 〜ようです is much more polished and appropriate than 〜みたいです."
+            "電車[でんしゃ]が adalah subjek di slot pertama.",
+            "電車[でんしゃ]が is the subject in slot 1."
+          ]
+        ],
+        [
+          "遅[おく]れている",
+          [
+            "Tepat. Urutannya ホームに人[ひと]が多[おお]いね。電車[でんしゃ]が少[すこ]し遅[おく]れているみたいだよ。",
+            "Correct. The order is ホームに人[ひと]が多[おお]いね。電車[でんしゃ]が少[すこ]し遅[おく]れているみたいだよ。"
           ]
         ],
         [
           "みたいだよ",
           [
-            "みたいだよ terlalu santai dan mengandung partikel akrab よ, tidak pantas untuk laporan resmi kepada atasan.",
-            "みたいだよ is far too casual and uses the familiar particle よ, making it inappropriate for an official report."
+            "みたいだよ menutup dugaan percakapan di slot terakhir.",
+            "みたいだよ closes the conversational inference in the final slot."
           ]
         ],
         [
-          "みたい",
+          "少[すこ]し",
           [
-            "Bentuk みたい tanpa だ／です hanya dipakai dalam obrolan akrab, bukan dalam dokumen kerja formal.",
-            "Bare みたい without だ or です belongs in casual speech, not a formal workplace report."
-          ]
-        ],
-        [
-          "そうなようです",
-          [
-            "Menggabungkan そうな dan ようです di sini tidak gramatikal dan berlebihan untuk melaporkan hasil pemeriksaan.",
-            "Stacking そうな and ようです here is ungrammatical and redundant when reporting an inspection result."
+            "少[すこ]し menerangkan kadar keterlambatan di slot kedua.",
+            "少[すこ]し qualifies the delay in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata kepada temannya “Kayaknya hari ini kelas yoga libur, deh” dengan みたい, tetapi menambahkan の sesudah nomina. Pilih perbaikan yang tepat.",
-        "A learner wants to say to a friend “Looks like yoga class is off today” using みたい, but inserted の after the noun. Choose the right correction."
+        "Lengkapi dugaan percakapan dengan nomina: dia berbicara bahasa Jepang sangat lancar, kelihatannya seperti orang Jepang (atau sedang demam: 風邪[かぜ]).",
+        "Complete this conversational guess with a noun: my throat hurts, it looks like a cold (風邪[かぜ])."
       ],
-      "stem": "スタジオの電灯[でんとう]が消[き]えているね。今日[きょう]のヨガは（休[やす]みのみたいだよ）。",
-      "choices": [
-        [
-          "スタジオの電灯[でんとう]が消[き]えているね。今日[きょう]のヨガは休[やす]みだみたいだよ。",
+      "stem": "",
+      "explanation": [
+        "Nomina langsung menempel pada みたいです tanpa の atau だ: 風邪[かぜ]みたいです.",
+        "Nouns attach directly to みたいです without の or だ: 風邪[かぜ]みたいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "のどが痛[いた]くて熱[ねつ]っぽいです。どうやら",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "だ tidak boleh muncul sebelum みたい untuk nomina nonlampau positif; hapus だ.",
-            "だ must not appear before みたい after a non-past affirmative noun; drop だ."
+            "sepertinya masuk angin/flu (風邪[かぜ] + みたいだ) · sopan",
+            "looks like a cold (風邪[かぜ] + みたいだ) · polite"
           ]
         ],
-        [
-          "スタジオの電灯[でんとう]が消[き]えているね。今日[きょう]のヨガは休[やす]みなみたいだよ。",
+        "accepted": [
           [
-            "な tidak dipakai di antara nomina dan みたい; みたい selalu menempel langsung pada nomina.",
-            "な is never placed between a noun and みたい; みたい always attaches directly to a noun."
+            "風邪[かぜ]みたいです"
+          ],
+          [
+            "かぜみたいです"
           ]
         ],
-        [
-          "スタジオの電灯[でんとう]が消[き]えているね。今日[きょう]のヨガは休[やす]みみたいだよ。",
-          [
-            "Tepat. Nomina 休[やす]み langsung disambung ke みたいだよ tanpa の maupun だ.",
-            "Correct. The noun 休[やす]み attaches directly to みたいだよ with neither の nor だ."
-          ]
-        ],
-        [
-          "スタジオの電灯[でんとう]が消[き]えているね。今日[きょう]のヨガは休[やす]みそうだよ。",
-          [
-            "Kesan visual 〜そうだ tidak bisa menempel langsung pada nomina 休[やす]み; gunakan 休[やす]みみたいだよ.",
-            "Appearance 〜そうだ cannot attach directly to the noun 休[やす]み; use 休[やす]みみたいだよ instead."
-          ]
+        "sample": "のどが痛[いた]くて熱[ねつ]っぽいです。どうやら風邪[かぜ]みたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "風邪[かぜ]のみたいです",
+              "かぜのみたいです"
+            ],
+            "feedback": [
+              "Berbeda dari ようだ, みたいだ tidak memakai の setelah nomina: 風邪[かぜ]みたいです.",
+              "Unlike ようだ, みたいだ takes no の after a noun: 風邪[かぜ]みたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "風邪[かぜ]だみたいです",
+              "かぜだみたいです"
+            ],
+            "feedback": [
+              "Jangan sisipkan だ sebelum みたいです: 風邪[かぜ]みたいです.",
+              "Do not insert だ before みたいです: 風邪[かぜ]みたいです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: kata sifat な 暇[ひま] langsung diikuti みたいです.",
+        "Complete this sentence: な-adjective 暇[ひま] directly before みたいです."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な langsung menempel pada みたいです tanpa な: 暇[ひま]みたいです.",
+        "な-adjectives attach directly to みたいです without な: 暇[ひま]みたいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今日[きょう]は店[みせ]にお客[きゃく]さんが少[すこ]なくて、店員[てんいん]さんも",
+            "after": "ね。"
+          }
+        ],
+        "cues": [
+          [
+            "sepertinya senggang (暇[ひま] + みたいだ) · sopan",
+            "seems free/not busy (暇[ひま] + みたいだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "暇[ひま]みたいです"
+          ],
+          [
+            "ひまみたいです"
+          ]
+        ],
+        "sample": "今日[きょう]は店[みせ]にお客[きゃく]さんが少[すこ]なくて、店員[てんいん]さんも暇[ひま]みたいですね。",
+        "traps": [
+          {
+            "patterns": [
+              "暇[ひま]なみたいです",
+              "ひまなみたいです"
+            ],
+            "feedback": [
+              "みたいだ tidak memakai な setelah kata sifat な: 暇[ひま]みたいです.",
+              "みたいだ takes no な after a な-adjective: 暇[ひま]みたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "暇[ひま]だみたいです",
+              "ひまだみたいです"
+            ],
+            "feedback": [
+              "Jangan sisipkan だ sebelum みたいです: 暇[ひま]みたいです.",
+              "Do not insert だ before みたいです: 暇[ひま]みたいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu melihat langit mulai cerah dan bertanya tentang hujan. Jawab dengan みたい: sepertinya hujan sudah berhenti.",
+        "Your friend asks about the rain as the sky brightens. Reply with みたい: it looks like it stopped."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk lampau biasa やんだ + みたいです: やんだみたいです.",
+        "Plain past やんだ + みたいです: やんだみたいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "外[そと]、雨[あめ]はまだ降[ふ]っていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "あ、明[あか]るくなりましたね。もう",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sepertinya sudah berhenti (やむ · lampau + みたいだ) · sopan",
+            "looks like it stopped (やむ · past + みたいだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "やんだみたいです"
+          ],
+          [
+            "止[や]んだみたいです"
+          ]
+        ],
+        "sample": "あ、明[あか]るくなりましたね。もうやんだみたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "やみましたみたいです",
+              "止[や]みましたみたいです"
+            ],
+            "feedback": [
+              "Sebelum みたいです gunakan bentuk biasa やんだ: やんだみたいです.",
+              "Before みたいです use plain やんだ: やんだみたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "やむみたいです",
+              "止[や]むみたいです"
+            ],
+            "feedback": [
+              "Ada もう (sudah), jadi gunakan lampau やんだみたいです.",
+              "With もう (already), use past やんだみたいです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

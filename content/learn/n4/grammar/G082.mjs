@@ -321,83 +321,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog berikut. A bertanya mengapa gedung olahraga ditutup, lalu B menyampaikan kesimpulan objektif dari cerita tetangga sekitar. Pilih jawaban B yang paling tepat.",
-        "Read the dialogue below. A asks why the gym is closed, and B gives an objective conclusion based on what neighbors said. Choose B’s best response."
+        "Susun empat potongan berikut untuk menyampaikan informasi dari berita bahwa restoran itu akan pindah.",
+        "Arrange the four pieces to pass on external info that the shop is apparently closing/moving."
       ],
-      "stem": "A：体育館[たいいくかん]、今週[こんしゅう]ずっと閉[し]まっていますね。\nB：近所[きんじょ]の人[ひと]の話[はなし]では、天井[てんじょう]を修理[しゅうり]している＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "聞[き]いた話[はなし]では、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "そうですよ、私[わたし]が見[み]ました",
+          "駅[えき]の前[まえ]に",
           [
-            "Jika pembicara melihat langsung sendiri, そうです (kabar) bertentangan dengan 私[わたし]が見[み]ました.",
-            "If the speaker saw it firsthand, hearsay そうです contradicts 私[わたし]が見[み]ました."
+            "駅[えき]の前[まえ]に menyebut lokasi baru di slot kedua.",
+            "駅[えき]の前[まえ]に gives the new location in slot 2."
           ]
         ],
         [
-          "みたいだそうです",
+          "あのパン屋[や]は",
           [
-            "Menggabungkan みたいだ dan そうです sekaligus di sini terasa janggal dan tidak sesuai pola dasar N4.",
-            "Stacking みたいだ and そうです here is awkward and does not match the standard N4 pattern."
+            "あのパン屋[や]は membuka topik toko roti di slot pertama.",
+            "あのパン屋[や]は opens the bakery topic in slot 1."
           ]
         ],
         [
-          "しそうです",
+          "らしいです",
           [
-            "修理[しゅうり]しそうです berarti tampak akan segera memperbaiki dari tanda visual, bukan menyampaikan kabar dari tetangga.",
-            "修理[しゅうり]しそうです means it visually looks about to be repaired, not relaying info heard from neighbors."
+            "らしいです menutup dugaan berbasis info luar di slot terakhir.",
+            "らしいです closes the external-info inference in the final slot."
           ]
         ],
         [
-          "らしいですよ",
+          "移[うつ]る",
           [
-            "Tepat. 修理[しゅうり]しているらしいですよ cocok dengan 近所[きんじょ]の人[ひと]の話[はなし]では untuk menyampaikan kesimpulan objektif dari info luar.",
-            "Correct. 修理[しゅうり]しているらしいですよ pairs naturally with 近所[きんじょ]の人[ひと]の話[はなし]では for an objective secondhand inference."
+            "Tepat. Urutannya 聞[き]いた話[はなし]では、あのパン屋[や]は駅[えき]の前[まえ]に移[うつ]るらしいです。",
+            "Correct. The order is 聞[き]いた話[はなし]では、あのパン屋[や]は駅[えき]の前[まえ]に移[うつ]るらしいです。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Menurut kabar, konser hari Minggu dibatalkan karena topan”, tetapi menambahkan だ sebelum らしい. Pilih perbaikan yang tepat.",
-        "A learner wants to say “Apparently Sunday’s concert is canceled because of the typhoon,” but inserted だ before らしい. Choose the correct revision."
+        "Lengkapi kalimat berikut: menurut kabar teman, guru baru kita orang yang sangat baik.",
+        "Complete this sentence: from what I hear, our new teacher is apparently a very kind person."
       ],
-      "stem": "台風[たいふう]の影響[えいきょう]で、日曜日[にちようび]のコンサートは（中止[ちゅうし]だらしいです）。",
-      "choices": [
-        [
-          "台風[たいふう]の影響[えいきょう]で、日曜日[にちようび]のコンサートは中止[ちゅうし]のらしいです。",
+      "stem": "",
+      "explanation": [
+        "Nomina langsung menempel pada らしいです tanpa だ atau の: 優[やさ]しい人[ひと]らしいです.",
+        "Nouns attach directly to らしいです without だ or の: 優[やさ]しい人[ひと]らしいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "新[あたら]しい先生[せんせい]はとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Nomina 中止[ちゅうし] tidak memakai partikel の sebelum らしいです; langsung tempelkan saja.",
-            "The noun 中止[ちゅうし] never takes の before らしいです; attach it directly."
+            "kabarnya orang baik (優[やさ]しい人[ひと] + らしい) · sopan",
+            "apparently a kind person (優[やさ]しい人[ひと] + らしい) · polite"
           ]
         ],
-        [
-          "台風[たいふう]の影響[えいきょう]で、日曜日[にちようび]のコンサートは中止[ちゅうし]らしいです。",
+        "accepted": [
           [
-            "Tepat. Hapus だ sesudah nomina 中止[ちゅうし] sehingga menempel langsung pada らしいです.",
-            "Correct. Drop だ after the noun 中止[ちゅうし] so it attaches directly to らしいです."
+            "優[やさ]しい人[ひと]らしいです"
+          ],
+          [
+            "やさしいひとらしいです"
           ]
         ],
-        [
-          "台風[たいふう]の影響[えいきょう]で、日曜日[にちようび]のコンサートは中止[ちゅうし]ならしいです。",
-          [
-            "な tidak pernah dipakai di antara nomina dan らしいです.",
-            "な is never placed between a noun and らしいです."
-          ]
-        ],
-        [
-          "台風[たいふう]の影響[えいきょう]で、日曜日[にちようび]のコンサートは中止[ちゅうし]らしいだです。",
-          [
-            "らしい berkonjugasi seperti adjektiva い sehingga tidak pernah diikuti だ sebelum です (cukup らしいです).",
-            "らしい conjugates like an い-adjective and never takes だ before です (use らしいです)."
-          ]
+        "sample": "新[あたら]しい先生[せんせい]はとても優[やさ]しい人[ひと]らしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "優[やさ]しい人[ひと]だらしいです",
+              "やさしいひとだらしいです"
+            ],
+            "feedback": [
+              "Nomina langsung diikuti らしいです tanpa だ: 優[やさ]しい人[ひと]らしいです.",
+              "Nouns attach directly to らしいです without だ: 優[やさ]しい人[ひと]らしいです."
+            ]
+          },
+          {
+            "patterns": [
+              "優[やさ]しい人[ひと]のらしいです",
+              "やさしいひとのらしいです"
+            ],
+            "feedback": [
+              "Jangan sisipkan の sebelum らしいです: 優[やさ]しい人[ひと]らしいです.",
+              "Do not insert の before らしいです: 優[やさ]しい人[ひと]らしいです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan nuansa sifat khas: hari ini hangat sekali, sungguh terasa khas musim semi.",
+        "Complete this sentence with the typical-quality nuance: today is warm and truly feels like spring."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina 春[はる] + らしい menyatakan ciri khas sejati musim semi: 春[はる]らしい.",
+        "Noun 春[はる] + らしい expresses the authentic quality of spring: 春[はる]らしい."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "暖[あたた]かくて桜[さくら]も咲[さ]いて、今日[きょう]は本当[ほんとう]に",
+            "after": "天気[てんき]ですね。"
+          }
+        ],
+        "cues": [
+          [
+            "khas musim semi (春[はる] + らしい)",
+            "spring-like (春[はる] + らしい)"
+          ]
+        ],
+        "accepted": [
+          [
+            "春[はる]らしい"
+          ],
+          [
+            "はるらしい"
+          ]
+        ],
+        "sample": "暖[あたた]かくて桜[さくら]も咲[さ]いて、今日[きょう]は本当[ほんとう]に春[はる]らしい天気[てんき]ですね。",
+        "traps": [
+          {
+            "patterns": [
+              "春[はる]のらしい",
+              "はるのらしい"
+            ],
+            "feedback": [
+              "Nomina langsung menempel pada らしい tanpa の: 春[はる]らしい.",
+              "Nouns attach directly to らしい without の: 春[はる]らしい."
+            ]
+          },
+          {
+            "patterns": [
+              "春[はる]らしいな",
+              "はるらしいな"
+            ],
+            "feedback": [
+              "らしい berpola kata sifat い, langsung menerangkan 天気[てんき] tanpa な.",
+              "らしい acts like an い-adjective and modifies 天気[てんき] directly without な."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa kafe itu selalu ramai. Sampaikan info yang kamu dengar bahwa kopinya terkenal enak.",
+        "Your friend asks why that cafe is always crowded. Pass on what you heard: its coffee is apparently delicious."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い おいしい langsung diikuti らしいです.",
+        "い-adjective おいしい attaches directly to らしいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あの喫茶店[きっさてん]、いつも並[なら]んでいますね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "なんでも、コーヒーがとても",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "kabarnya enak (おいしい + らしい) · sopan",
+            "apparently delicious (おいしい + らしい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "おいしいらしいです"
+          ]
+        ],
+        "sample": "なんでも、コーヒーがとてもおいしいらしいですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "おいしらしいです"
+            ],
+            "feedback": [
+              "Pertahankan akhiran い sebelum らしいです: おいしいらしいです.",
+              "Keep the final い before らしいです: おいしいらしいです."
+            ]
+          },
+          {
+            "patterns": [
+              "おいしいだらしいです"
+            ],
+            "feedback": [
+              "Kata sifat い langsung diikuti らしいです tanpa だ: おいしいらしいです.",
+              "い-adjectives attach directly to らしいです without だ: おいしいらしいです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

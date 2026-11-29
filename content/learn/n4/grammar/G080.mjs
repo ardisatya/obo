@@ -321,83 +321,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang baca perpustakaan, suasananya tenang dan para pengunjung tampak nyaman (快適[かいてき]). Pilih bentuk 〜ようだ yang tepat untuk adjektiva な dalam laporan singkat yang sopan.",
-        "In the library reading room, the atmosphere is calm and visitors look comfortable (快適[かいてき]). Choose the correct 〜ようだ form for a な-adjective in a polite report."
+        "Susun empat potongan berikut untuk menarik dugaan bahwa ruangan di sebelah sedang ada rapat.",
+        "Arrange the four pieces to infer that a meeting is going on in the next room."
       ],
-      "stem": "新[あたら]しい閲覧室[えつらんしつ]は明[あか]るくて、利用者[りようしゃ]にとってとても＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "隣[となり]の部屋[へや]から声[こえ]がします。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "快適[かいてき]のようです",
+          "会議[かいぎ]を",
           [
-            "快適[かいてき] adalah adjektiva な, bukan nomina, sehingga penghubungnya sebelum ようです adalah な, bukan の.",
-            "快適[かいてき] is a な-adjective rather than a noun, so it connects to ようです with な instead of の."
+            "会議[かいぎ]を adalah objek di slot kedua.",
+            "会議[かいぎ]を is the object in slot 2."
           ]
         ],
         [
-          "快適[かいてき]ようです",
+          "している",
           [
-            "Adjektiva な tidak bisa langsung ditempelkan ke ようです tanpa な.",
-            "A な-adjective cannot attach directly to ようです without な."
+            "Tepat. Urutannya 隣[となり]の部屋[へや]から声[こえ]がします。今[いま]、会議[かいぎ]をしているようです。",
+            "Correct. The order is 隣[となり]の部屋[へや]から声[こえ]がします。今[いま]、会議[かいぎ]をしているようです。"
           ]
         ],
         [
-          "快適[かいてき]だようです",
+          "ようです",
           [
-            "Bentuk だ tidak dipakai sebelum ようです; gunakan な untuk adjektiva な.",
-            "だ is not used before ようです; use な for a な-adjective."
+            "ようです menutup dugaan berbasis petunjuk di slot terakhir.",
+            "ようです closes the evidence-based inference in the final slot."
           ]
         ],
         [
-          "快適[かいてき]なようです",
+          "今[いま]、",
           [
-            "Tepat. Adjektiva な nonlampau positif (快適[かいてき]) selalu memakai な sebelum ようです.",
-            "Correct. A non-past affirmative な-adjective (快適[かいてき]) always takes な before ようです."
+            "今[いま]、 menyebut waktu saat ini di slot pertama.",
+            "今[いま]、 states right now in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin menulis laporan sopan “Tampaknya kereta bawah tanah sudah beroperasi kembali”, tetapi memakai bentuk sopan di depan ようです. Pilih perbaikan yang tepat.",
-        "A learner wants to write politely “It seems the subway has started running again,” but put a polite verb before ようです. Choose the correct revision."
+        "Lengkapi dugaan berbasis bukti berikut: jalanan basah, tampaknya tadi malam turun hujan.",
+        "Complete this evidence-based inference: the road is wet, so it seems it rained last night."
       ],
-      "stem": "人[ひと]がホームに降[お]りていくので、地下鉄[ちかてつ]はもう（動[うご]き始[はじ]めましたようです）。",
-      "choices": [
-        [
-          "人[ひと]がホームに降[お]りていくので、地下鉄[ちかてつ]はもう動[うご]き始[はじ]めようです。",
+      "stem": "",
+      "explanation": [
+        "Bentuk lampau biasa 降[ふ]った + ようです: 雨[あめ]が降[ふ]ったようです.",
+        "Plain past 降[ふ]った + ようです: 雨[あめ]が降[ふ]ったようです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "道[みち]がぬれていますね。昨夜[ゆうべ]、雨[あめ]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Pangkal ます (動[うご]き始[はじ]め) tidak dipakai sebelum ようです; gunakan bentuk biasa utuh.",
-            "The ます-stem (動[うご]き始[はじ]め) is not used before ようです; use the full plain form."
+            "tampaknya turun (降[ふ]る · lampau + ようだ) · sopan",
+            "seems it fell (降[ふ]る · past + ようだ) · polite"
           ]
         ],
-        [
-          "人[ひと]がホームに降[お]りていくので、地下鉄[ちかてつ]はもう動[うご]き始[はじ]めたようです。",
+        "accepted": [
           [
-            "Tepat. Verba sebelum ようです harus dalam bentuk biasa lampau (動[うご]き始[はじ]めた), sedangkan kesopanan cukup pada ようです.",
-            "Correct. The verb before ようです must be in the plain past form (動[うご]き始[はじ]めた), with politeness carried solely by ようです."
+            "降[ふ]ったようです"
+          ],
+          [
+            "ふったようです"
           ]
         ],
-        [
-          "人[ひと]がホームに降[お]りていくので、地下鉄[ちかてつ]はもう動[うご]き始[はじ]めたのようです。",
-          [
-            "Partikel の hanya dipakai sesudah nomina, bukan sesudah klausa verba seperti 動[うご]き始[はじ]めた.",
-            "The particle の is used only after nouns, never after a verb clause like 動[うご]き始[はじ]めた."
-          ]
-        ],
-        [
-          "人[ひと]がホームに降[お]りていくので、地下鉄[ちかてつ]はもう動[うご]き始[はじ]めたなようです。",
-          [
-            "な hanya dipakai sesudah adjektiva な nonlampau, bukan sesudah verba bentuk lampau た.",
-            "な is used only after non-past な-adjectives, never after a past-tense verb."
-          ]
+        "sample": "道[みち]がぬれていますね。昨夜[ゆうべ]、雨[あめ]が降[ふ]ったようです。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]りましたようです",
+              "ふりましたようです"
+            ],
+            "feedback": [
+              "Sebelum ようです gunakan bentuk biasa, bukan ます: 降[ふ]ったようです.",
+              "Before ようです use plain form, not ます: 降[ふ]ったようです."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]るようです",
+              "ふるようです"
+            ],
+            "feedback": [
+              "Karena jalan sudah basah dari semalam (昨夜[ゆうべ]), pakai bentuk lampau 降[ふ]ったようです.",
+              "Because it happened last night (昨夜[ゆうべ]), use past 降[ふ]ったようです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi dugaan berikut dengan nomina: lampu gelap, tampaknya hari ini toko sedang tutup.",
+        "Complete this inference with a noun: the lights are off, so it seems today is a holiday."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina memakai の sebelum ようです: 休[やす]みのようです.",
+        "Nouns take の before ようです: 休[やす]みのようです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "電気[でんき]が消[き]えていますね。今日[きょう]はこの店[みせ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tampaknya tutup/libur (休[やす]み + ようだ) · sopan",
+            "seems to be closed (休[やす]み + ようだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "休[やす]みのようです"
+          ],
+          [
+            "やすみのようです"
+          ]
+        ],
+        "sample": "電気[でんき]が消[き]えていますね。今日[きょう]はこの店[みせ]は休[やす]みのようです。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]みようです",
+              "やすみようです"
+            ],
+            "feedback": [
+              "Nomina wajib memakai の sebelum ようです: 休[やす]みのようです.",
+              "Nouns require の before ようです: 休[やす]みのようです."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]みなようです",
+              "やすみなようです"
+            ],
+            "feedback": [
+              "休[やす]み adalah nomina, jadi pakai の bukan な: 休[やす]みのようです.",
+              "休[やす]み is a noun, so use の not な: 休[やす]みのようです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah Tanaka sudah pulang karena kursinya kosong. Beri dugaan berdasarkan petunjuk itu.",
+        "Your friend asks if Tanaka went home since his desk is empty. Give an inference based on that clue."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk biasa lampau 帰[かえ]った + ようです: もう帰[かえ]ったようです.",
+        "Plain past 帰[かえ]った + ようです: もう帰[かえ]ったようです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "田中[たなか]さん、まだ会社[かいしゃ]にいますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "机[つくえ]にかばんがないので、もう",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tampaknya sudah pulang (帰[かえ]る · lampau + ようだ) · sopan",
+            "seems to have gone home (帰[かえ]る · past + ようだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "帰[かえ]ったようです"
+          ],
+          [
+            "かえったようです"
+          ]
+        ],
+        "sample": "机[つくえ]にかばんがないので、もう帰[かえ]ったようです。",
+        "traps": [
+          {
+            "patterns": [
+              "帰[かえ]りましたようです",
+              "かえりましたようです"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa lampau 帰[かえ]った sebelum ようです.",
+              "Use plain past 帰[かえ]った before ようです."
+            ]
+          },
+          {
+            "patterns": [
+              "帰[かえ]りそうです",
+              "かえりそうです"
+            ],
+            "feedback": [
+              "帰[かえ]りそうです berarti tampak hendak pulang; tasnya sudah tidak ada, jadi pakai 帰[かえ]ったようです.",
+              "帰[かえ]りそうです means looks about to leave; his bag is already gone, so use 帰[かえ]ったようです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

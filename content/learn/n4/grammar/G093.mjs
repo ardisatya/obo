@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Catatan selama tiga tahun terakhir menunjukkan bahwa pengguna sepeda sewaan makin banyak. Lengkapi laporan yang merangkum kenaikan yang sudah terlihat sampai hari ini.",
-        "Records from the past three years show that more people have been renting bikes. Complete the report summarizing the increase observed up to today."
+        "Susun empat potongan berikut untuk menyatakan bahwa akhir-akhir ini bahasa Jepangmu semakin lancar/dipahami.",
+        "Arrange the four pieces to say lately you have come to understand Japanese better."
       ],
-      "stem": "この町[まち]では、レンタサイクルを使[つか]う人[ひと]が＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "毎日[まいにち]聞[き]いているので、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "増[ふ]えていくでしょう",
+          "少[すこ]しずつ",
           [
-            "増[ふ]えていくでしょう memperkirakan kenaikan ke depan. Soal meminta rangkuman data yang sudah terkumpul sampai hari ini.",
-            "増[ふ]えていくでしょう predicts an increase from now on. The prompt asks for a summary of the data collected up to today."
+            "少[すこ]しずつ menerangkan proses bertahap di slot kedua.",
+            "少[すこ]しずつ describes gradual progress in slot 2."
           ]
         ],
         [
-          "増[ふ]えてきました",
+          "日本語[にほんご]が",
           [
-            "増[ふ]えてきました melaporkan kenaikan dari beberapa tahun lalu sampai hari ini, sesuai dengan catatan pada soal.",
-            "増[ふ]えてきました reports the increase from several years ago up to today, matching the records in the prompt."
+            "日本語[にほんご]が adalah subjek di slot pertama.",
+            "日本語[にほんご]が is the subject in slot 1."
           ]
         ],
         [
-          "減[へ]ってきました",
+          "きました",
           [
-            "減[へ]ってきました merangkum perubahan sampai sekarang dalam arah menurun. Catatan pada soal menunjukkan bahwa penggunanya bertambah.",
-            "減[へ]ってきました reports change up to now in the direction of a decline. The records in the prompt show that the number of users rose."
+            "きました menutup perubahan hingga saat ini di slot terakhir.",
+            "きました closes the change up to now in the final slot."
           ]
         ],
         [
-          "三年[さんねん]前[まえ]から増[ふ]えていません",
+          "分[わ]かって",
           [
-            "増[ふ]えていません menyatakan bahwa sejak tiga tahun lalu jumlah penggunanya tidak bertambah. Catatan pada soal menunjukkan kenaikan pada periode itu.",
-            "増[ふ]えていません says the number of users hasn’t increased in the past three years. The records in the prompt show an increase over that period."
+            "Tepat. Urutannya 毎日[まいにち]聞[き]いているので、日本語[にほんご]が少[すこ]しずつ分[わ]かってきました。",
+            "Correct. The order is 毎日[まいにち]聞[き]いているので、日本語[にほんご]が少[すこ]しずつ分[わ]かってきました。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Perbaiki bagian dalam kurung. Gunakan ragam sopan untuk melaporkan perubahan di sekitar stasiun hingga sekarang.",
-        "Correct the part in parentheses. Use polite speech to report the changes around the station up to now."
+        "Lengkapi kalimat berikut: mulai sore ini, udara sudah mulai menjadi dingin.",
+        "Complete this sentence: it has started getting cold this evening."
       ],
-      "stem": "ここ数年[すうねん]で、駅[えき]の周[まわ]りは少[すこ]しずつ（変[か]わったきました）。",
-      "choices": [
-        [
-          "変[か]わってきた",
+      "stem": "",
+      "explanation": [
+        "Perubahan yang berkembang hingga saat ini memakai Vて + きました: 寒[さむ]くなってきました.",
+        "Change developing up to now uses Vて + きました: 寒[さむ]くなってきました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夕方[ゆうがた]になって、少[すこ]し",
+            "after": "ね。"
+          }
+        ],
+        "cues": [
           [
-            "変[か]わって sudah berbentuk て dan きた menyampaikan perkembangan hingga sekarang. Untuk ragam sopan yang diminta, gunakan きました.",
-            "変[か]わって is the correct て-form and きた conveys change up to now. Use きました for the requested polite form."
+            "mulai menjadi dingin hingga sekarang (寒[さむ]くなる + てくる · lampau) · sopan",
+            "has gotten cold up to now (寒[さむ]くなる + てくる · past) · polite"
           ]
         ],
-        [
-          "変[か]わりきました",
+        "accepted": [
           [
-            "変[か]わり adalah bentuk pangkal ます. Pakai 変[か]わって sebelum きました untuk laporan perubahan ini.",
-            "変[か]わり is the ます-stem. Use 変[か]わって before きました for this report about change."
+            "寒[さむ]くなってきました"
+          ],
+          [
+            "さむくなってきました"
           ]
         ],
-        [
-          "変[か]わってきました",
-          [
-            "変[か]わって adalah bentuk て sebelum きました. Hasilnya adalah laporan sopan tentang perubahan yang terlihat hingga sekarang.",
-            "変[か]わって is the て-form before きました. The result is a polite report on the change observed up to now."
-          ]
-        ],
-        [
-          "変[か]わっていきます",
-          [
-            "変[か]わっていきます mengikuti perubahan dari titik acuan ke depan. Soal meminta laporan perubahan selama beberapa tahun terakhir hingga sekarang.",
-            "変[か]わっていきます follows a change from a reference point onward. The prompt asks for a report on changes over the past few years up to now."
-          ]
+        "sample": "夕方[ゆうがた]になって、少[すこ]し寒[さむ]くなってきましたね。",
+        "traps": [
+          {
+            "patterns": [
+              "寒[さむ]くなっていきました",
+              "さむくなっていきました"
+            ],
+            "feedback": [
+              "Untuk merasakan perubahan yang mengarah ke keadaan sekarang, gunakan 寒[さむ]くなってきました.",
+              "For a change felt arriving at the present moment, use 寒[さむ]くなってきました."
+            ]
+          },
+          {
+            "patterns": [
+              "寒[さむ]くなるきました",
+              "さむくなるきました"
+            ],
+            "feedback": [
+              "Gunakan bentuk て なって sebelum きました: 寒[さむ]くなってきました.",
+              "Use て-form なって before きました: 寒[さむ]くなってきました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: perut sudah mulai terasa lapar (keadaan baru muncul).",
+        "Complete this sentence: I have started feeling hungry."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て すいて + きました: おなかがすいてきました.",
+        "Take て-form すいて + きました: おなかがすいてきました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "もう十二時[じゅうにじ]ですね。おなかが",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mulai lapar (すく + てくる · lampau) · sopan",
+            "have gotten hungry (すく + てくる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "すいてきました"
+          ],
+          [
+            "空[す]いてきました"
+          ]
+        ],
+        "sample": "もう十二時[じゅうにじ]ですね。おなかがすいてきました。",
+        "traps": [
+          {
+            "patterns": [
+              "すいていきました",
+              "空[す]いていきました"
+            ],
+            "feedback": [
+              "Perasaan lapar yang muncul saat ini memakai すいてきました.",
+              "Hunger emerging right now takes すいてきました."
+            ]
+          },
+          {
+            "patterns": [
+              "すくきました",
+              "空[す]くきました"
+            ],
+            "feedback": [
+              "Ubah すく ke bentuk て すいて sebelum きました: すいてきました.",
+              "Change すく to て-form すいて before きました: すいてきました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu sudah terbiasa tinggal di Jepang. Jawab bahwa akhir-akhir ini kamu sudah mulai terbiasa.",
+        "Your friend asks if you have gotten used to life in Japan. Reply that you have been getting used to it lately."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 慣[な]れて + きました: 慣[な]れてきました.",
+        "Take て-form 慣[な]れて + きました: 慣[な]れてきました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日本[にほん]の生活[せいかつ]はどうですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "最近[さいきん]、ようやく",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah mulai terbiasa (慣[な]れる + てくる · lampau) · sopan",
+            "have been getting used to it (慣[な]れる + てくる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "慣[な]れてきました"
+          ],
+          [
+            "なれてきました"
+          ]
+        ],
+        "sample": "最近[さいきん]、ようやく慣[な]れてきました。",
+        "traps": [
+          {
+            "patterns": [
+              "慣[な]れていきました",
+              "なれていきました"
+            ],
+            "feedback": [
+              "最近[さいきん] menandai perkembangan hingga saat ini, jadi pakai 慣[な]れてきました.",
+              "最近[さいきん] marks progress up to the present, so use 慣[な]れてきました."
+            ]
+          },
+          {
+            "patterns": [
+              "慣[な]れるきました",
+              "なれるきました"
+            ],
+            "feedback": [
+              "Pakai bentuk て 慣[な]れて sebelum きました: 慣[な]れてきました.",
+              "Use て-form 慣[な]れて before きました: 慣[な]れてきました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

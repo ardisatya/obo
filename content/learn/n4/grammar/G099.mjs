@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pengumuman untuk meja penerimaan masih ada di tanganmu. Kamu berencana menempelkannya di pintu masuk sebelum tamu datang. Pilih kalimat yang menyampaikan rencanamu sendiri.",
-        "You’re still holding the notice for the reception desk. You plan to put it up at the entrance before the guests arrive. Choose the sentence that states your own plan."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu memesan restoran terlebih dulu sebelum akhir pekan.",
+        "Arrange the four pieces to say you will reserve a restaurant in advance before the weekend."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "週末[しゅうまつ]は混[こ]むので、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "受付[うけつけ]の案内[あんない]が入口[いりぐち]に貼[は]ってあります。",
+          "レストランを",
           [
-            "貼[は]ってあります melaporkan keadaan pengumuman yang sudah tertempel. Pada soal, pengumumannya masih kamu pegang.",
-            "貼[は]ってあります reports that the notice is already up. In the prompt, you’re still holding it."
+            "レストランを adalah objek langsung di slot kedua.",
+            "レストランを is the direct object in slot 2."
           ]
         ],
         [
-          "受付[うけつけ]の案内[あんない]を入口[いりぐち]に貼[は]っておきました。",
+          "おきます",
           [
-            "貼[は]っておきました melaporkan bahwa persiapannya sudah dilakukan. Soal meminta rencana untuk menempelkan pengumuman sebelum tamu datang.",
-            "貼[は]っておきました reports that the preparation is already done. The prompt asks for your plan to put up the notice before the guests arrive."
+            "おきます menutup persiapan lebih dulu di slot terakhir.",
+            "おきます closes the advance preparation in the final slot."
           ]
         ],
         [
-          "受付[うけつけ]の案内[あんない]を入口[いりぐち]に貼[は]っておきます。",
+          "予約[よやく]して",
           [
-            "貼[は]っておきます menyatakan rencanamu untuk menempelkan pengumuman lebih dulu agar siap saat tamu datang.",
-            "貼[は]っておきます states your plan to put up the notice ahead of time so it will be ready when the guests arrive."
+            "Tepat. Urutannya 週末[しゅうまつ]は混[こ]むので、早[はや]めにレストランを予約[よやく]しておきます。",
+            "Correct. The order is 週末[しゅうまつ]は混[こ]むので、早[はや]めにレストランを予約[よやく]しておきます。"
           ]
         ],
         [
-          "受付[うけつけ]の案内[あんない]を入口[いりぐち]に貼[は]っておいてください。",
+          "早[はや]めに",
           [
-            "貼[は]っておいてください meminta orang lain melakukan persiapan. Soal meminta rencana tindakan yang akan kamu lakukan sendiri.",
-            "貼[は]っておいてください asks someone else to do the preparation. The prompt asks what you plan to do yourself."
+            "早[はや]めに menyebut waktu lebih awal di slot pertama.",
+            "早[はや]めに states doing it early in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Ruangan masih perlu dirapikan untuk rapat besok. Perbaiki bagian dalam kurung agar kalimat menyampaikan rencana persiapan yang sopan.",
-        "The room still needs tidying for tomorrow’s meeting. Correct the part in parentheses so the sentence politely states your plan to prepare."
+        "Lengkapi kalimat berikut: sebelum kelas besok, saya akan membaca dulu bab berikutnya.",
+        "Complete this sentence: before tomorrow’s class, I will read the next chapter in advance."
       ],
-      "stem": "明日[あした]の会議[かいぎ]の前[まえ]に、部屋[へや]を（片付[かたづ]けるおきます）。",
-      "choices": [
-        [
-          "片付[かたづ]けておきました",
+      "stem": "",
+      "explanation": [
+        "Menyiapkan sesuatu lebih dulu memakai Vて + おきます: 読[よ]んでおきます.",
+        "Doing something in advance uses Vて + おきます: 読[よ]んでおきます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]の授業[じゅぎょう]までに、次[つぎ]のページを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Sambungan て sudah tepat. おきました melaporkan pekerjaan yang sudah selesai, sedangkan di soal ruangan masih perlu dirapikan.",
-            "The て-form is correct. おきました reports preparation that is done, but the room in the prompt still needs tidying."
+            "membaca lebih dulu (読[よ]む + ておく) · sopan",
+            "read in advance (読[よ]む + ておく) · polite"
           ]
         ],
-        [
-          "片付[かたづ]けておきます",
+        "accepted": [
           [
-            "片付[かたづ]けて adalah bentuk て sebelum おきます. Akhirannya sesuai dengan rencana untuk merapikan ruangan sebelum rapat.",
-            "片付[かたづ]けて is the て-form before おきます. The ending fits the plan to tidy the room before the meeting."
+            "読[よ]んでおきます"
+          ],
+          [
+            "よんでおきます"
           ]
         ],
-        [
-          "片付[かたづ]けますおきます",
-          [
-            "片付[かたづ]けます adalah bentuk sopan. Pakai 片付[かたづ]けて sebelum おきます, yang sudah menandai ragam sopan.",
-            "片付[かたづ]けます is the polite form. Use 片付[かたづ]けて before おきます, which already marks polite speech."
-          ]
-        ],
-        [
-          "片付[かたづ]けたおきます",
-          [
-            "片付[かたづ]けた adalah bentuk た. Rencana persiapan dengan おきます memerlukan bentuk て, yaitu 片付[かたづ]けて.",
-            "片付[かたづ]けた is the た-form. The plan with おきます needs the て-form 片付[かたづ]けて."
-          ]
+        "sample": "明日[あした]の授業[じゅぎょう]までに、次[つぎ]のページを読[よ]んでおきます。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]むおきます",
+              "よむおきます"
+            ],
+            "feedback": [
+              "おく menempel pada bentuk て (読[よ]んで): 読[よ]んでおきます.",
+              "おく attaches to て-form (読[よ]んで): 読[よ]んでおきます."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]んであります",
+              "よんであります"
+            ],
+            "feedback": [
+              "てあります menggambarkan keadaan hasil yang sudah tampak (dengan が); tindakan persiapan memakai 読[よ]んでおきます.",
+              "てあります describes an existing result state (with が); preparing in advance uses 読[よ]んでおきます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena tamu akan datang, saya sudah mendinginkan minuman dulu di kulkas.",
+        "Complete this sentence: guests are coming, so I chilled the drinks in advance."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 冷[ひ]やして + おきました: 冷[ひ]やしておきました.",
+        "Take て-form 冷[ひ]やして + おきました: 冷[ひ]やしておきました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "お客[きゃく]さんが来[く]るので、冷蔵庫[れいぞうこ]でジュースを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah mendinginkan lebih dulu (冷[ひ]やす + ておく · lampau) · sopan",
+            "chilled in advance (冷[ひ]やす + ておく · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "冷[ひ]やしておきました"
+          ],
+          [
+            "ひやしておきました"
+          ]
+        ],
+        "sample": "お客[きゃく]さんが来[く]るので、冷蔵庫[れいぞうこ]でジュースを冷[ひ]やしておきました。",
+        "traps": [
+          {
+            "patterns": [
+              "冷[ひ]やすおきました",
+              "ひやすおきました"
+            ],
+            "feedback": [
+              "Ubah 冷[ひ]やす ke bentuk て 冷[ひ]やして sebelum おきました.",
+              "Change 冷[ひ]やす to て-form 冷[ひ]やして before おきました."
+            ]
+          },
+          {
+            "patterns": [
+              "冷[ひ]やしてしまいました",
+              "ひやしてしまいました"
+            ],
+            "feedback": [
+              "Untuk persiapan sengaja demi tamu, gunakan 冷[ひ]やしておきました.",
+              "For purposeful preparation for guests, use 冷[ひ]やしておきました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Rekanmu bertanya apakah ruangan rapat perlu disiapkan sebelumnya. Jawab bahwa kamu akan menata kursinya lebih dulu.",
+        "Your coworker asks about the meeting room. Reply that you will line up the chairs in advance."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 並[なら]べて + おきます: 並[なら]べておきます.",
+        "Take て-form 並[なら]べて + おきます: 並[なら]べておきます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "会議室[かいぎしつ]の準備[じゅんび]、どうしましょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "私[わたし]が先[さき]に椅子[いす]を",
+            "after": "ね。"
+          }
+        ],
+        "cues": [
+          [
+            "menata lebih dulu (並[なら]べる + ておく) · sopan",
+            "line up in advance (並[なら]べる + ておく) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "並[なら]べておきます"
+          ],
+          [
+            "ならべておきます"
+          ]
+        ],
+        "sample": "私[わたし]が先[さき]に椅子[いす]を並[なら]べておきますね。",
+        "traps": [
+          {
+            "patterns": [
+              "並[なら]べるおきます",
+              "ならべるおきます"
+            ],
+            "feedback": [
+              "Pakai bentuk て 並[なら]べて sebelum おきます.",
+              "Use て-form 並[なら]べて before おきます."
+            ]
+          },
+          {
+            "patterns": [
+              "並[なら]べてあります",
+              "ならべてあります"
+            ],
+            "feedback": [
+              "Di sini kamu menawarkan akan menatanya lebih dulu, jadi pakai 並[なら]べておきます.",
+              "Here you are offering to do it ahead of time, so use 並[なら]べておきます."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

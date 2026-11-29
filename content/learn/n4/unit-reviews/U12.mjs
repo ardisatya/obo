@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N4-U12-P1",
+  "title": [
+    "Kabar pembukaan toko roti baru",
+    "News of a new bakery opening"
+  ],
+  "segments": [
+    "友達[ともだち]の話[はなし]によると、来週[らいしゅう]駅[えき]の前[まえ]に新[あたら]しいパン屋[や]ができる",
+    {
+      "blank": 1
+    },
+    "。昨日[きのう]前[まえ]を通[とお]ったら、中[なか]で店員[てんいん]さんが準備[じゅんび]をしている",
+    {
+      "blank": 2
+    },
+    "。外[そと]から見[み]えたパンの写真[しゃしん]はとてもおいし",
+    {
+      "blank": 3
+    },
+    "。オープン当日[とうじつ]は",
+    {
+      "blank": 4
+    },
+    "混[こ]むでしょうね。"
+  ]
+};
+
 export default {
   "id": "U12-MR",
   "unitId": "U12",
@@ -11,362 +38,681 @@ export default {
       "objectiveId": "G078",
       "skill": "nuance",
       "prompt": [
-        "Tas kertas temanmu penuh sesak. Kamu melihat bagian bawah tas menegang dan tampak akan robek. Pilih ungkapan yang menggambarkan kesan itu.",
-        "Your friend’s paper bag is stuffed full. You see the paper straining at the bottom, and it looks about to tear. Choose the expression for what you see."
+        "Pilih bentuk kesan visual 〜そうだ yang tepat saat melihat tas yang tampak berat.",
+        "Choose the right visual-impression 〜そうだ form for a bag that looks heavy."
       ],
-      "stem": "その紙袋[かみぶくろ]、重[おも]すぎて今[いま]にも＿＿。",
+      "stem": "その荷物[にもつ]、とても＿＿ですね。持[も]ちましょうか。",
       "options": [
-        "破[やぶ]れるそうです",
-        "破[やぶ]れそうです",
-        "破[やぶ]れたそうです",
-        "破[やぶ]れるらしいです"
+        "重[おも]いそう",
+        "重[おも]そう",
+        "重[おも]くそう",
+        "重[おも]らしい"
       ],
       "answer": 1,
       "feedback": [
         [
-          "V辞書形[じしょけい] + そうです berarti kabar dari sumber lain, bukan kesan langsung dari apa yang terlihat di depan mata.",
-          "Dictionary form + そうです reports hearsay from another source, not a direct visual impression."
+          "重[おも]いそう bermakna kabar angin (“katanya berat”).",
+          "重[おも]いそう means hearsay (“I heard it’s heavy”)."
         ],
         [
-          "Tepat. Pangkal ます (破[やぶ]れ) + そうです menyatakan sesuatu yang tampak hampir terjadi berdasarkan tanda visual sekarang.",
-          "Correct. ます-stem (破[やぶ]れ) + そうです expresses something that looks about to happen from immediate visual signs."
+          "Tepat. 重[おも]そうです menyatakan kesan langsung dari melihat barang itu.",
+          "Correct. 重[おも]そうです states a direct visual impression."
         ],
         [
-          "破[やぶ]れたそうです berarti mendengar kabar bahwa tas itu sudah robek.",
-          "破[やぶ]れたそうです means you heard that the bag already tore."
+          "Jangan ubah い menjadi く sebelum そう.",
+          "Do not change い to く before そう."
         ],
         [
-          "らしい dipakai untuk kabar atau dugaan dari informasi luar, bukan kesan visual yang tampak tepat di depan mata bersama 今[いま]にも.",
-          "らしい conveys hearsay or secondhand inference rather than an immediate visual impression paired with 今[いま]にも."
+          "らしい menempel pada bentuk lengkap 重[おも]い, bukan 重[おも].",
+          "らしい attaches to full 重[おも]い, not 重[おも]."
         ]
       ]
     },
     {
       "id": "U12-MR-Q2",
       "objectiveId": "G079",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Pengumuman menyatakan bahwa perpustakaan kota akan tutup Senin depan. Pilih bentuk 〜そうだ yang kamu pakai untuk meneruskan kabar itu kepada teman.",
-        "An announcement states that the city library will be closed next Monday. Choose the hearsay form of 〜そうだ to pass the news on to a friend."
+        "Pilih bentuk kabar angin 〜そうだ yang tepat untuk kata sifat な 静[しず]か.",
+        "Choose the right hearsay 〜そうだ form for the な-adjective 静[しず]か."
       ],
-      "stem": "お知[し]らせによると、来週[らいしゅう]の月曜日[げつようび]は図書館[としょかん]が＿＿。",
+      "stem": "ガイドブックによると、その村[むら]はとても＿＿そうです。",
       "options": [
-        "休館[きゅうかん]しそうです",
-        "休館[きゅうかん]するみたいです",
-        "休館[きゅうかん]するそうです",
-        "休館[きゅうかん]するようです"
+        "静[しず]か",
+        "静[しず]かだ",
+        "静[しず]かな",
+        "静[しず]かです"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "休館[きゅうかん]しそうです menyatakan kesan bahwa perpustakaan kemungkinan akan tutup. Pengumuman sudah menyatakan jadwalnya secara langsung.",
-          "休館[きゅうかん]しそうです expresses an impression that the library is likely to close. The announcement states the schedule directly."
+          "静[しず]かそうです tanpa だ bermakna kesan visual (“tampaknya tenang”), bukan kutipan buku panduan.",
+          "静[しず]かそうです without だ means visual impression, not a guidebook quote."
         ],
         [
-          "休館[きゅうかん]するみたいです bisa berarti “sepertinya akan tutup” dalam percakapan. Soal meminta akhiran khusus untuk meneruskan kabar dari pengumuman.",
-          "休館[きゅうかん]するみたいです can mean “looks like it’ll be closed” in conversation. This task asks for the hearsay ending that relays the announcement."
+          "Tepat. Kata sifat な memakai だ sebelum そうです (kabar): 静[しず]かだそうです.",
+          "Correct. な-adjectives take だ before hearsay そうです: 静[しず]かだそうです."
         ],
         [
-          "Tepat. 休館[きゅうかん]する memakai bentuk biasa sebelum そうです. Pola itu meneruskan kabar bahwa perpustakaan akan tutup.",
-          "Correct. 休館[きゅうかん]する uses the plain form before そうです, reporting that the library will be closed."
+          "な dipakai sebelum nomina, bukan そうです.",
+          "な is used before nouns, not そうです."
         ],
         [
-          "休館[きゅうかん]するようです menyampaikan kesimpulan bahwa perpustakaan tampaknya akan tutup. Dalam soal ini, isi pengumumannya diteruskan sebagai kabar.",
-          "休館[きゅうかん]するようです presents the closure as an inference. This task asks you to relay what the announcement states."
+          "Sebelum そうです gunakan bentuk biasa だ, bukan です.",
+          "Before そうです use plain だ, not です."
         ]
       ]
     },
     {
       "id": "U12-MR-Q3",
       "objectiveId": "G080",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Lampu ruang rapat menyala dan terdengar suara orang berbicara di dalam. Kamu menyimpulkan dari petunjuk itu bahwa rapat sudah dimulai.",
-        "The meeting room lights are on and voices can be heard inside. From those clues, you infer that the meeting has already started."
+        "Pilih sambungan nomina yang benar sebelum ようです.",
+        "Choose the right noun connection before ようです."
       ],
-      "stem": "中[なか]から声[こえ]が聞[き]こえるので、会議[かいぎ]はもう始[はじ]まった＿＿。",
+      "stem": "声[こえ]が聞[き]こえないので、留守[るす]＿＿ようです。",
       "options": [
-        "ようです",
-        "そうです",
-        "きっとです",
-        "かもしれませんでした"
+        "な",
+        "だ",
+        "の",
+        "に"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. V普通形[ふつうけい] + ようです menyatakan kesimpulan sementara berdasarkan petunjuk indrawi yang ada.",
-          "Correct. Plain form + ようです expresses a tentative conclusion drawn from observable clues."
+          "留守[るす] adalah nomina, bukan kata sifat な.",
+          "留守[るす] is a noun, not a な-adjective."
         ],
         [
-          "始[はじ]まったそうです berarti mendapat kabar dari orang lain, padahal di sini pembicara menarik kesimpulan sendiri dari suara.",
-          "始[はじ]まったそうです reports hearsay from someone else, whereas here the speaker infers directly from hearing voices."
+          "だ tidak dipakai sebelum ようです.",
+          "だ is not used before ようです."
         ],
         [
-          "きっと adalah adverbia yang diletakkan di depan predikat dugaan, bukan penutup kalimat dengan です.",
-          "きっと is an adverb placed before a predicted clause, not a sentence-final predicate with です."
+          "Tepat. Nomina + のようです: 留守[るす]のようです (“tampaknya sedang tidak ada di rumah”).",
+          "Correct. Noun + のようです: 留守[るす]のようです (“seems to be away from home”)."
         ],
         [
-          "かもしれません tidak dikonjugasikan menjadi bentuk lampau seperti ini untuk menyatakan dugaan saat ini.",
-          "かもしれません is not conjugated into past tense like this to state a present inference."
+          "に tidak menyambung nomina ke ようです.",
+          "に does not link a noun to ようです."
         ]
       ]
     },
     {
       "id": "U12-MR-Q4",
       "objectiveId": "G081",
-      "skill": "context",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan santai antara dua teman saat melihat jalanan di luar basah. Pilih ungkapan dugaan percakapan yang paling tepat.",
-        "Read the casual conversation between two friends seeing the wet street outside. Choose the most natural conversational inference."
+        "Pilih bentuk sambung yang tepat sebelum みたいです dalam percakapan.",
+        "Choose the right connection before conversational みたいです."
       ],
-      "stem": "A: 道[みち]がぬれているね。\nB: うん、さっきまで雨[あめ]＿＿。",
+      "stem": "あのお店[みせ]、今日[きょう]は＿＿みたいだよ。",
       "options": [
-        "のみたいだよ",
-        "そうだよ",
-        "なようだよ",
-        "みたいだよ"
+        "休[やす]みの",
+        "休[やす]み",
+        "休[やす]みだ",
+        "休[やす]みな"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "みたいだ menempel langsung pada nomina tanpa partikel の.",
-          "みたいだ attaches directly to a noun without the particle の."
+          "みたいだ tidak memakai の setelah nomina.",
+          "みたいだ does not take の after a noun."
         ],
         [
-          "そうだよ tidak menempel langsung pada nomina 雨[あめ] untuk menyatakan dugaan seperti ini.",
-          "そうだよ does not attach directly to a noun like 雨[あめ] to form this inference."
+          "Tepat. Nomina langsung diikuti みたいだ: 休[やす]みみたいだよ.",
+          "Correct. Nouns attach directly to みたいだ: 休[やす]みみたいだよ."
         ],
         [
-          "Sebelum ようだ, nomina memakai の (雨[あめ]のよう), bukan な.",
-          "Before ようだ, a noun takes の (雨[あめ]のよう), not な."
+          "Jangan sisipkan だ sebelum みたいだ.",
+          "Do not insert だ before みたいだ."
         ],
         [
-          "Tepat. Nomina langsung + みたいだよ dipakai secara alami dalam percakapan untuk menyampaikan dugaan dari tanda yang terlihat.",
-          "Correct. Noun directly + みたいだよ is natural in conversation to express an inference from visible clues."
+          "Jangan sisipkan な sebelum みたいだ.",
+          "Do not insert な before みたいだ."
         ]
       ]
     },
     {
       "id": "U12-MR-Q5",
-      "objectiveId": "G082",
+      "objectiveId": "G083",
       "skill": "nuance",
       "prompt": [
-        "Hari ini anginnya hangat dan bunga sakura mulai mekar; cuacanya sangat mencerminkan ciri khas musim semi. Pilih bentuk yang paling tepat.",
-        "Today the breeze is warm and cherry blossoms are starting to bloom; the weather truly feels typical of spring. Choose the best form."
+        "Pilih ungkapan kemungkinan yang belum pasti dalam situasi berikut.",
+        "Choose the expression of uncertain possibility in this context."
       ],
-      "stem": "今日[きょう]は暖[あたた]かくて、本当[ほんとう]に春[はる]＿＿天気[てんき]ですね。",
+      "stem": "少[すこ]し寒[さむ]くなってきましたね。夜[よる]は雪[ゆき]になる＿＿。",
       "options": [
-        "そうな",
-        "らしい",
-        "かもしれない",
-        "きっと"
+        "かもしれません",
+        "に違[ちが]いないです",
+        "そうですか",
+        "ばよかった"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "そうな tidak menempel pada nomina 春[はる] untuk menggambarkan sifat yang khas.",
-          "そうな does not attach to a noun like 春[はる] to describe a typical quality."
+          "Tepat. 雪[ゆき]になるかもしれません menyatakan kemungkinan belum pasti.",
+          "Correct. 雪[ゆき]になるかもしれません states an uncertain possibility."
         ],
         [
-          "Tepat. N + らしい dapat menyatakan sifat yang sangat khas dari nomina tersebut, seperti 春[はる]らしい天気[てんき] (cuaca khas musim semi).",
-          "Correct. Noun + らしい can describe qualities typical of that noun, as in 春[はる]らしい天気[てんき] (spring-like weather)."
+          "に違[ちが]いない menyatakan kepastian tinggi, tidak cocok dengan sekadar mulai dingin.",
+          "に違[ちが]いない states strong certainty, too strong here."
         ],
         [
-          "かもしれない menyatakan kemungkinan yang belum pasti dan tidak dapat memodifikasi 天気[てんき] untuk makna khas musim semi.",
-          "かもしれない expresses an uncertain possibility and does not mean typical of spring here."
+          "そうですか adalah tanggapan “oh begitu”, bukan predikat kemungkinan.",
+          "そうですか is “is that so?”, not a possibility predicate."
         ],
         [
-          "きっと adalah adverbia keyakinan, bukan bentuk yang menempel pada nomina 春[はる].",
-          "きっと is an adverb of certainty and cannot attach directly to the noun 春[はる]."
+          "ばよかった adalah penyesalan lampau.",
+          "ばよかった is past regret."
         ]
       ]
     },
     {
       "id": "U12-MR-Q6",
-      "objectiveId": "G083",
-      "skill": "context",
+      "objectiveId": "G079",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog singkat berikut. B tidak yakin apakah kereta akan terlambat karena salju, jadi ia menyebutnya sebagai kemungkinan saja.",
-        "Read the short dialogue below. B is not sure whether the train will be delayed by snow, so they mention it only as a possibility."
+        "Susun empat potongan berikut untuk menyampaikan berita bahwa festival musim panas akan ramai.",
+        "Arrange the four pieces to report news that the summer festival will be lively."
       ],
-      "stem": "A: 雪[ゆき]が強[つよ]くなってきましたね。\nB: ええ、電車[でんしゃ]が遅[おく]れる＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "ニュースで聞[き]いたのですが、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "かもしれませんね",
-        "はずです",
+        "花火大会[はなびたいかい]は",
+        "今年[ことし]の",
         "そうです",
-        "きっとです"
+        "にぎやかだ"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. V普通形[ふつうけい] + かもしれません menyatakan kemungkinan yang belum pasti karena pembicara belum punya kepastian.",
-          "Correct. Plain verb + かもしれません expresses an uncertain possibility without claiming certainty."
+          "花火大会[はなびたいかい]は meneruskan topik di slot kedua.",
+          "花火大会[はなびたいかい]は continues the topic in slot 2."
         ],
         [
-          "はずです menyatakan keyakinan kuat berdasarkan alasan logis, terlalu pasti untuk dugaan yang belum jelas.",
-          "はずです indicates strong expectation based on clear grounds, which is too certain here."
+          "今年[ことし]の membuka frasa topik di slot pertama.",
+          "今年[ことし]の opens the topic phrase in slot 1."
         ],
         [
-          "遅[おく]れるそうです berarti B mendengar kabar bahwa kereta akan terlambat, bukan sekadar kemungkinan.",
-          "遅[おく]れるそうです means B heard a report that the train will be delayed, not merely a possibility."
+          "そうです menutup kabar angin di slot terakhir.",
+          "そうです closes the hearsay in the final slot."
         ],
         [
-          "きっと tidak bisa menjadi akhiran predikat dengan です.",
-          "きっと cannot be used as a sentence-ending predicate with です."
+          "Tepat. Urutannya ニュースで聞[き]いたのですが、今年[ことし]の花火大会[はなびたいかい]はにぎやかだそうです。",
+          "Correct. The order is ニュースで聞[き]いたのですが、今年[ことし]の花火大会[はなびたいかい]はにぎやかだそうです。"
         ]
       ]
     },
     {
       "id": "U12-MR-Q7",
-      "objectiveId": "G084",
-      "skill": "nuance",
+      "objectiveId": "G082",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Temanmu sudah berlatih piano berbulan-bulan dengan tekun. Kamu yakin sekali penampilannya besok akan berjalan lancar.",
-        "Your friend has practiced the piano diligently for months. You feel completely confident that tomorrow’s performance will go well."
+        "Susun empat potongan berikut untuk memuji bahwa sikap sopan itu sangat mencerminkan diri Yuki.",
+        "Arrange the four pieces to praise that kind behavior is truly typical of Yuki."
       ],
-      "stem": "あんなに練習[れんしゅう]したんだから、明日[あした]の発表[はっぴょう]は＿＿うまくいくよ。",
+      "stem": "",
+      "starOrder": {
+        "before": "困[こま]っている人[ひと]をすぐ助[たす]けるなんて、",
+        "after": "ね。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "c",
+        "b"
+      ],
       "options": [
-        "たぶん",
-        "きっと",
-        "あまり",
-        "ぜんぜん"
+        "本当[ほんとう]に",
+        "らしいです",
+        "ユキさん",
+        "優[やさ]しい"
       ],
-      "answer": 1,
+      "answer": 2,
       "feedback": [
         [
-          "たぶん menyatakan perkiraan yang lebih lemah ('mungkin/barangkali'), kurang menonjolkan keyakinan kuat pembicara.",
-          "たぶん expresses a weaker guess ('probably'), lacking the speaker’s strong confidence."
+          "本当[ほんとう]に menguatkan pujian di slot pertama.",
+          "本当[ほんとう]に emphasizes the praise in slot 1."
         ],
         [
-          "Tepat. きっと dipakai sebelum predikat untuk menandai dugaan atau prediksi yang diyakini pembicara.",
-          "Correct. きっと is placed before the predicted clause to mark a confident prediction."
+          "らしいです mendahului ね di slot terakhir.",
+          "らしいです precedes ね in the final slot."
         ],
         [
-          "あまり biasa berpasangan dengan bentuk negatif, tidak cocok dengan うまくいくよ.",
-          "あまり typically pairs with a negative predicate and clashes with うまくいくよ."
+          "Tepat. Urutannya 困[こま]っている人[ひと]をすぐ助[たす]けるなんて、本当[ほんとう]に優[やさ]しいユキさんらしいですね。",
+          "Correct. The order is 困[こま]っている人[ひと]をすぐ助[たす]けるなんて、本当[ほんとう]に優[やさ]しいユキさんらしいですね。"
         ],
         [
-          "ぜんぜん dipakai dengan bentuk negatif untuk penyangkalan total, bukan prediksi positif.",
-          "ぜんぜん pairs with negative forms for total negation, not a positive prediction."
+          "優[やさ]しい menerangkan ユキさん di slot kedua.",
+          "優[やさ]しい modifies ユキさん in slot 2."
         ]
       ]
     },
     {
       "id": "U12-MR-Q8",
-      "objectiveId": "G078",
-      "skill": "correction",
+      "objectiveId": "G083",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Kue ini terlihat enak”, tetapi lupa menghapus い pada kata sifat sebelum そうです. Pilih kalimat yang benar.",
-        "A learner wants to say “This cake looks delicious,” but forgot to drop い on the adjective before そうです. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa kacamata mungkin ada di dalam tas.",
+        "Arrange the four pieces to say your glasses might be inside your bag."
       ],
-      "stem": "このケーキは、とても（おいしいそうです）。",
+      "stem": "",
+      "starOrder": {
+        "before": "机[つくえ]にないから、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
       "options": [
-        "このケーキは、とてもおいしそうです。",
-        "このケーキは、とてもおいしくそうです。",
-        "このケーキは、とてもおいしなそうです。",
-        "このケーキは、とてもおいしいなそうです。"
+        "中[なか]に",
+        "ある",
+        "かばんの",
+        "かもしれません"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Untuk kesan visual (〜そうだ appearance), huruf い pada Aい dihapus menjadi おいしそうです. Bentuk おいしいそうです justru berarti kabar 'katanya enak'.",
-          "Correct. For appearance 〜そうだ, drop the final い to get おいしそうです. Keeping い (おいしいそうです) shifts the meaning to hearsay ('I heard it is delicious')."
+          "中[なか]に melengkapi lokasi di dalam tas di slot kedua.",
+          "中[なか]に completes the location inside the bag in slot 2."
         ],
         [
-          "Aい tidak diubah ke bentuk く sebelum そうです.",
-          "An い-adjective does not change to く before そうです."
+          "Tepat. Urutannya 机[つくえ]にないから、かばんの中[なか]にあるかもしれません。",
+          "Correct. The order is 机[つくえ]にないから、かばんの中[なか]にあるかもしれません。"
         ],
         [
-          "おいしい adalah adjektiva い dan tidak menambahkan な sebelum そうです.",
-          "おいしい is an い-adjective and never takes な before そうです."
+          "かばんの membuka frasa lokasi di slot pertama.",
+          "かばんの opens the location phrase in slot 1."
         ],
         [
-          "Tidak ada bentuk いな sebelum そうです.",
-          "Combining いな before そうです is ungrammatical."
+          "かもしれません menutup kemungkinan di slot terakhir.",
+          "かもしれません closes the possibility in the final slot."
         ]
       ]
     },
     {
       "id": "U12-MR-Q9",
-      "objectiveId": "G083",
-      "skill": "correction",
+      "objectiveId": "G079",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Ruangan di lantai dua mungkin sepi”, tetapi memasukkan だ sebelum かもしれません. Pilih perbaikan yang benar.",
-        "A learner wants to say “The room on the second floor might be quiet,” but inserted だ before かもしれません. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk menyampaikan kabar dari teman tentang toko roti baru.",
+        "Choose the best option for blank (1) to report the friend’s news about the new bakery."
       ],
-      "stem": "二階[にかい]の部屋[へや]は（静[しず]かだかもしれません）。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "二階[にかい]の部屋[へや]は静[しず]かなかもしれません。",
-        "二階[にかい]の部屋[へや]は静[しず]かのかもしれません。",
-        "二階[にかい]の部屋[へや]は静[しず]かかもしれません。",
-        "二階[にかい]の部屋[へや]は静[しず]かですかもしれません。"
+        "そうです",
+        "ようです",
+        "みたいです",
+        "かもしれません"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "Sebelum かもしれない, adjektiva な tidak menambahkan な.",
-          "A な-adjective does not take な before かもしれない."
+          "Tepat. 友達[ともだち]の話[はなし]によると berpasangan paling alami dengan そうです (kabar angin).",
+          "Correct. 友達[ともだち]の話[はなし]によると pairs naturally with hearsay そうです."
         ],
         [
-          "Partikel の tidak dipakai antara adjektiva な dan かもしれない.",
-          "The particle の is not used between a な-adjective and かもしれない."
+          "ようです dipakai untuk dugaan dari pengamatan langsung, bukan kutipan によると.",
+          "ようです is for direct observation, not quoting with によると."
         ],
         [
-          "Tepat. Untuk Aな dan nomina, hapus だ sebelum かもしれません sehingga menjadi 静[しず]かかもしれません.",
-          "Correct. Drop だ after a な-adjective or noun before かもしれません, giving 静[しず]かかもしれません."
+          "みたいです adalah dugaan percakapan langsung, kurang cocok dengan によると.",
+          "みたいです is direct spoken inference, not ideal with によると."
         ],
         [
-          "Bentuk sopan です tidak boleh muncul sebelum かもしれません.",
-          "Polite です cannot appear before かもしれません."
+          "かもしれません hanya menebak lemah, tidak cocok dengan sumber berita によると.",
+          "かもしれません is weak speculation, clashing with によると."
         ]
       ]
     },
     {
       "id": "U12-MR-Q10",
-      "objectiveId": "G082",
-      "skill": "exam",
+      "objectiveId": "G080",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca pesan singkat dari rekan kerja berikut, lalu pilih kesimpulan yang paling tepat.",
-        "Read the short message from a coworker below and choose the best conclusion."
+        "Pilih pengisi rumpang (2) untuk dugaan dari pengamatan langsung staf yang sedang bersiap.",
+        "Choose the best option for blank (2) for direct observation of staff preparing inside."
       ],
-      "stem": "田中[たなか]さんは風邪[かぜ]を引[ひ]いたらしく、今日[きょう]は会社[かいしゃ]を休[やす]むそうです。明日[あした]の会議[かいぎ]も出[で]られないかもしれません。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Tanaka sudah pasti masuk kantor hari ini karena sudah sembuh.",
-          "Tanaka is definitely coming to the office today because he has recovered."
-        ],
-        [
-          "Pengirim mendapat kabar bahwa Tanaka tampaknya masuk angin, libur hari ini, dan mungkin tidak bisa ikut rapat besok.",
-          "The sender heard that Tanaka seems to have caught a cold, is taking today off, and might miss tomorrow’s meeting too."
-        ],
-        [
-          "Pengirim melihat sendiri Tanaka datang ke rapat besok pagi.",
-          "The sender personally saw Tanaka attending tomorrow morning’s meeting."
-        ],
-        [
-          "Rapat besok sudah dibatalkan oleh semua anggota tim.",
-          "Tomorrow’s meeting has already been canceled by the entire team."
-        ]
+        "ようでした",
+        "そうでした",
+        "らしいでした",
+        "きっとでした"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "会社[かいしゃ]を休[やす]むそうです menyatakan kabar bahwa Tanaka libur hari ini, bukan masuk kantor.",
-          "会社[かいしゃ]を休[やす]むそうです reports that Tanaka is taking the day off, not coming in."
+          "Tepat. 準備[じゅんび]をしているようでした menyimpulkan dari pemandangan langsung kemarin.",
+          "Correct. 準備[じゅんび]をしているようでした infers from what the writer saw yesterday."
         ],
         [
-          "Tepat. 引[ひ]いたらしく (dugaan/kabar), 休[やす]むそうです (kabar), dan 出[で]られないかもしれません (kemungkinan belum pasti) semuanya tercermin akurat.",
-          "Correct. 引[ひ]いたらしく (reported/inferred), 休[やす]むそうです (hearsay), and 出[で]られないかもしれません (uncertain possibility) all match accurately."
+          "しているそうでした bermakna kabar angin, bukan pengamatan langsung saat lewat di depan toko.",
+          "しているそうでした is hearsay rather than direct observation while passing by."
         ],
         [
-          "Teks justru menyebut kemungkinan Tanaka tidak bisa menghadiri rapat besok, bukan sudah melihatnya datang.",
-          "The message says Tanaka might not be able to attend tomorrow’s meeting, not that the sender saw him there."
+          "らしいでした bukan bentuk lampau yang benar (seharusnya らしかったです).",
+          "らしいでした is not a valid past form (should be らしかったです)."
         ],
         [
-          "Pesan hanya membicarakan ketidakhadiran Tanaka, tidak menyebut pembatalan rapat oleh seluruh tim.",
-          "The message only mentions Tanaka’s possible absence, not the meeting being canceled."
+          "きっとでした tidak gramatikal.",
+          "きっとでした is ungrammatical."
         ]
       ]
+    },
+    {
+      "id": "U12-MR-Q11",
+      "objectiveId": "G078",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk kesan tampilan foto roti yang terlihat lezat.",
+        "Choose the best option for blank (3) for the bread photos looking delicious."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "そうでした",
+        "ようでした",
+        "みたいでした",
+        "らしいでした"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. おいしそうでした (tanpa い) menyatakan kesan visual langsung dari foto.",
+          "Correct. おいしそうでした (dropping い) states direct visual impression from the photos."
+        ],
+        [
+          "ようでした tidak menempel pada batang おいし tanpa い.",
+          "ようでした cannot attach to stem おいし without い."
+        ],
+        [
+          "みたいでした tidak menempel pada batang おいし tanpa い.",
+          "みたいでした cannot attach to stem おいし without い."
+        ],
+        [
+          "らしいでした bukan konjugasi yang valid.",
+          "らしいでした is not a valid conjugation."
+        ]
+      ]
+    },
+    {
+      "id": "U12-MR-Q12",
+      "objectiveId": "G084",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk keyakinan kuat bahwa hari pembukaan pasti ramai.",
+        "Choose the best option for blank (4) expressing strong confidence opening day will be crowded."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "きっと",
+        "あまり",
+        "全然[ぜんぜん]",
+        "もし"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. きっと混[こ]むでしょうね menyatakan keyakinan kuat atas prediksi.",
+          "Correct. きっと混[こ]むでしょうね expresses strong confidence in the prediction."
+        ],
+        [
+          "あまり dipakai dengan bentuk negatif.",
+          "あまり pairs with negatives."
+        ],
+        [
+          "全然[ぜんぜん] dipakai dengan bentuk negatif.",
+          "全然[ぜんぜん] pairs with negatives."
+        ],
+        [
+          "もし dipakai untuk pengandaian bersyarat.",
+          "もし is used for conditional hypotheses."
+        ]
+      ]
+    },
+    {
+      "id": "U12-MR-Q13",
+      "objectiveId": "G082",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat kabar/dugaan objektif berikut: katanya ujian tahun ini lebih mudah dari tahun lalu.",
+        "Complete this external-info sentence: apparently this year’s exam was easier than last year’s."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tempelkan らしいです langsung: 簡単[かんたん]らしいです atau 簡単[かんたん]だったらしいです.",
+        "Attach らしいです directly: 簡単[かんたん]らしいです or 簡単[かんたん]だったらしいです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "先輩[せんぱい]によると、今年[ことし]の問題[もんだい]は去年[きょねん]より",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kabarnya mudah (簡単[かんたん] + らしい) · sopan",
+            "apparently easy (簡単[かんたん] + らしい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "簡単[かんたん]らしいです"
+          ],
+          [
+            "かんたんらしいです"
+          ],
+          [
+            "簡単[かんたん]だったらしいです"
+          ],
+          [
+            "かんたんだったらしいです"
+          ]
+        ],
+        "sample": "先輩[せんぱい]によると、今年[ことし]の問題[もんだい]は去年[きょねん]より簡単[かんたん]らしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "簡単[かんたん]だらしいです",
+              "かんたんだらしいです"
+            ],
+            "feedback": [
+              "Kata sifat な langsung diikuti らしいです tanpa だ: 簡単[かんたん]らしいです.",
+              "な-adjectives attach directly to らしいです without だ: 簡単[かんたん]らしいです."
+            ]
+          },
+          {
+            "patterns": [
+              "簡単[かんたん]ならしいです",
+              "かんたんならしいです"
+            ],
+            "feedback": [
+              "Jangan sisipkan な sebelum らしいです: 簡単[かんたん]らしいです.",
+              "Do not insert な before らしいです: 簡単[かんたん]らしいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U12-MR-Q14",
+      "objectiveId": "G081",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah restoran itu enak karena ramai sekali. Jawab dengan みたい: kelihatannya populer sekali.",
+        "Your friend asks about a crowded restaurant. Reply with みたい: it seems really popular."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina 人気[にんき] + みたいです (atau あるみたいです): 人気[にんき]があるみたいです.",
+        "Use 人気[にんき] + みたいです (or あるみたいです): 人気[にんき]があるみたいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あの店[みせ]、外[そと]まで並[なら]んでいますね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、とても",
+            "after": "ね。"
+          }
+        ],
+        "cues": [
+          [
+            "sepertinya populer (人気[にんき]がある + みたいだ) · sopan",
+            "seems popular (人気[にんき]がある + みたいだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "人気[にんき]があるみたいです"
+          ],
+          [
+            "にんきがあるみたいです"
+          ],
+          [
+            "人気[にんき]みたいです"
+          ],
+          [
+            "にんきみたいです"
+          ]
+        ],
+        "sample": "ええ、とても人気[にんき]があるみたいですね。",
+        "traps": [
+          {
+            "patterns": [
+              "人気[にんき]のみたいです",
+              "にんきのみたいです"
+            ],
+            "feedback": [
+              "みたいだ tidak memakai の setelah nomina: 人気[にんき]みたいです atau 人気[にんき]があるみたいです.",
+              "みたいだ takes no の after a noun: 人気[にんき]みたいです or 人気[にんき]があるみたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "人気[にんき]がありますみたいです",
+              "にんきがありますみたいです"
+            ],
+            "feedback": [
+              "Sebelum みたいです gunakan bentuk biasa ある: 人気[にんき]があるみたいです.",
+              "Before みたいです use plain ある: 人気[にんき]があるみたいです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U12-MR-Q15",
+      "objectiveId": "G084",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu cemas apakah ia bisa berkenalan dengan teman baru di Jepang. Semangati bahwa dia pasti akan segera punya teman.",
+        "Your friend worries about making friends in Japan. Encourage them that they will surely make friends right away."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan きっと + できます untuk dukungan penuh keyakinan.",
+        "Use きっと + できます for confident encouragement."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日本[にほん]で友達[ともだち]ができるか心配[しんぱい]です。"
+          }
+        ],
+        "template": [
+          {
+            "before": "大丈夫[だいじょうぶ]ですよ。すぐ",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "pasti bisa/punya (きっと + できる) · sopan",
+            "will surely make some (きっと + できる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "きっとできます"
+          ],
+          [
+            "きっとできるでしょう"
+          ]
+        ],
+        "sample": "大丈夫[だいじょうぶ]ですよ。すぐきっとできますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "きっとできるかもしれません"
+            ],
+            "feedback": [
+              "きっと tidak cocok dengan かもしれません: gunakan きっとできます.",
+              "きっと clashes with かもしれません: use きっとできます."
+            ]
+          },
+          {
+            "patterns": [
+              "全然[ぜんぜん]できます"
+            ],
+            "feedback": [
+              "Untuk “pasti bisa”, gunakan きっとできます.",
+              "For “surely will,” use きっとできます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

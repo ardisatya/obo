@@ -316,83 +316,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Teman menunggu di bangku. Kamu pergi membeli minuman lalu akan kembali.",
-        "Your friend waits on a bench. You will go buy a drink and return."
+        "Susun empat potongan berikut untuk pamit sebentar pergi membeli minuman lalu kembali lagi.",
+        "Arrange the four pieces to say you will go buy a drink and come right back."
       ],
-      "stem": "ここで待[ま]っていてください。＿＿",
+      "stem": "",
+      "starOrder": {
+        "before": "ちょっと",
+        "after": "ね。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "飲[の]み物[もの]を買[か]いに行[い]きます。",
+          "自販機[じはんき]で",
           [
-            "買[か]いに行[い]きます hanya menyatakan tujuan pergi tanpa menyoroti kembali.",
-            "買[か]いに行[い]きます states only the purpose of going, not returning."
+            "自販機[じはんき]で menyebut tempat membeli di slot pertama.",
+            "自販機[じはんき]で names where to buy in slot 1."
           ]
         ],
         [
-          "飲[の]み物[もの]を買[か]ってきました。",
+          "買[か]って",
           [
-            "きました melaporkan pembelian dan kepulangan yang sudah selesai terjadi.",
-            "きました reports a purchase and return that already happened."
+            "Tepat. Urutannya ちょっと自販機[じはんき]で飲[の]み物[もの]を買[か]ってくるね。",
+            "Correct. The order is ちょっと自販機[じはんき]で飲[の]み物[もの]を買[か]ってくるね。"
           ]
         ],
         [
-          "飲[の]み物[もの]を買[か]ってきます。",
+          "くる",
           [
-            "Tepat. 買[か]ってきます menyatakan pergi membeli minuman lalu kembali.",
-            "Correct. 買[か]ってきます expresses going to buy a drink and returning."
+            "くる mendahului ね untuk pulang kembali ke titik awal di slot terakhir.",
+            "くる precedes ね for returning to the starting point in the final slot."
           ]
         ],
         [
-          "飲[の]み物[もの]を買[か]うことになりました。",
+          "飲[の]み物[もの]を",
           [
-            "ことになりました menyatakan pengaturan yang ditetapkan, bukan pergi-kembali.",
-            "ことになりました states an arrangement, not an away-and-back errand."
+            "飲[の]み物[もの]を adalah objek langsung di slot kedua.",
+            "飲[の]み物[もの]を is the direct object in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "c"
+      "correctOptionId": "b"
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Pilih 〜てくる dengan makna perjalanan pergi-kembali, bukan perubahan hingga sekarang.",
-        "Choose 〜てくる meaning an away-and-back trip, not development up to now."
+        "Lengkapi kalimat berikut: tunggu sebentar, saya pergi mencuci tangan dulu lalu kembali.",
+        "Complete this sentence: wait a moment, I will go wash my hands and come back."
       ],
       "stem": "",
-      "choices": [
-        [
-          "最近[さいきん]、利用者[りようしゃ]が増[ふ]えてきました。",
-          [
-            "Kalimat ini menyatakan perkembangan jumlah pengunjung hingga kini (G093).",
-            "This expresses a gradual increase in users up to now (G093)."
-          ]
-        ],
-        [
-          "案内[あんない]を見[み]に行[い]きます。",
-          [
-            "見[み]に行[い]きます hanya menyatakan tujuan pergi, bukan pola 〜てくる.",
-            "見[み]に行[い]きます states only the purpose of going, not 〜てくる."
-          ]
-        ],
-        [
-          "今日[きょう]まで日本語[にほんご]を勉強[べんきょう]してきました。",
-          [
-            "Kalimat ini menyatakan kegiatan yang terus berlangsung sampai sekarang.",
-            "This describes an ongoing activity continuing from the past until now."
-          ]
-        ],
-        [
-          "ここで待[ま]っていてください。駅員[えきいん]に聞[き]いてきます。",
-          [
-            "Tepat. Titik tunggu ここで dan arah kembali pada 聞[き]いてきます jelas.",
-            "Correct. The waiting spot ここで and return in 聞[き]いてきます are clear."
-          ]
-        ]
+      "explanation": [
+        "Pergi melakukan sesuatu lalu kembali ke tempat semula memakai Vて + きます: 洗[あら]ってきます.",
+        "Going to do something and returning uses Vて + きます: 洗[あら]ってきます."
       ],
-      "correctOptionId": "d"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ちょっと手[て]を",
+            "after": "。すぐ戻[もど]ります。"
+          }
+        ],
+        "cues": [
+          [
+            "pergi mencuci lalu kembali (洗[あら]う + てくる) · sopan",
+            "go wash and come back (洗[あら]う + てくる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "洗[あら]ってきます"
+          ],
+          [
+            "あらってきます"
+          ]
+        ],
+        "sample": "ちょっと手[て]を洗[あら]ってきます。すぐ戻[もど]ります。",
+        "traps": [
+          {
+            "patterns": [
+              "洗[あら]っていきます",
+              "あらっていきます"
+            ],
+            "feedback": [
+              "ていきます berarti pergi tanpa menekankan kembali ke sini; karena すぐ戻[もど]ります, pakai 洗[あら]ってきます.",
+              "ていきます means going away without emphasizing return; with すぐ戻[もど]ります, use 洗[あら]ってきます."
+            ]
+          },
+          {
+            "patterns": [
+              "洗[あら]うきます",
+              "あらうきます"
+            ],
+            "feedback": [
+              "Pakai bentuk て 洗[あら]って sebelum きます: 洗[あら]ってきます.",
+              "Use て-form 洗[あら]って before きます: 洗[あら]ってきます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: saya pergi mengambil formulir di loket dulu lalu kembali.",
+        "Complete this sentence: I will go get the map at the counter and come back."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て もらって + きます: もらってきます.",
+        "Take て-form もらって + きます: もらってきます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "案内所[あんないじょ]で地図[ちず]を",
+            "after": "から、ここで待[ま]っていてください。"
+          }
+        ],
+        "cues": [
+          [
+            "pergi meminta/mengambil lalu kembali (もらう + てくる) · sopan",
+            "go get and come back (もらう + てくる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "もらってきます"
+          ]
+        ],
+        "sample": "案内所[あんないじょ]で地図[ちず]をもらってきますから、ここで待[ま]っていてください。",
+        "traps": [
+          {
+            "patterns": [
+              "もらっていきます"
+            ],
+            "feedback": [
+              "Karena lawan bicara menunggu di sini (ここで待[ま]っていてください), pakai もらってきます.",
+              "Because the listener waits here (ここで待[ま]っていてください), use もらってきます."
+            ]
+          },
+          {
+            "patterns": [
+              "もらうきます"
+            ],
+            "feedback": [
+              "Ubah もらう ke bentuk て もらって sebelum きます.",
+              "Change もらう to て-form もらって before きます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya ke mana kamu akan pergi sebentar. Jawab bahwa kamu mau pergi membuang sampah dulu lalu kembali.",
+        "Your friend asks where you are stepping out to. Reply that you will go throw out the trash and come right back."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 捨[す]てて + きます: ゴミを捨[す]ててきます.",
+        "Take て-form 捨[す]てて + きます: ゴミを捨[す]ててきます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あれ、どこかへ行[い]くんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ちょっとゴミを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "pergi membuang lalu kembali (捨[す]てる + てくる) · sopan",
+            "go throw away and come back (捨[す]てる + てくる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "捨[す]ててきます"
+          ],
+          [
+            "すててきます"
+          ]
+        ],
+        "sample": "ちょっとゴミを捨[す]ててきます。",
+        "traps": [
+          {
+            "patterns": [
+              "捨[す]てるきます",
+              "すてるきます"
+            ],
+            "feedback": [
+              "Gunakan bentuk て 捨[す]てて sebelum きます: 捨[す]ててきます.",
+              "Use て-form 捨[す]てて before きます: 捨[す]ててきます."
+            ]
+          },
+          {
+            "patterns": [
+              "捨[す]てていきます",
+              "すてていきます"
+            ],
+            "feedback": [
+              "Untuk pergi sebentar (ちょっと) lalu kembali ke tempat semula, pakai 捨[す]ててきます.",
+              "For stepping out briefly (ちょっと) and coming back, use 捨[す]ててきます."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

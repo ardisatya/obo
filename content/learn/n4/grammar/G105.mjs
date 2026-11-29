@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sepanjang persiapan, Rina berhenti untuk menonton video, kembali bekerja sebentar, lalu menonton lagi. Pilih bentuk yang menekankan bahwa menonton terus berulang sampai terlalu menyita perhatiannya.",
-        "Throughout the preparations, Rina stops to watch videos, gets back to work briefly, then watches again. Choose the form that emphasizes how she keeps going back to the videos and giving them too much attention."
+        "Susun empat potongan berikut untuk mengeluhkan bahwa adik kerjanya hanya bermain gim terus-terusan.",
+        "Arrange the four pieces to complain that your younger brother does nothing but play games."
       ],
-      "stem": "道具[どうぐ]を準備[じゅんび]する時間[じかん]なのに、里奈[りな]さんは動画[どうが]を＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "テスト前[まえ]なのに、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "見[み]たばかりです",
+          "弟[おとうと]は",
           [
-            "見[み]たばかりです menyebut satu kali menonton yang baru saja terjadi. Soal menekankan bahwa Rina kembali menonton beberapa kali selama persiapan.",
-            "見[み]たばかりです says she only just watched a video. The prompt emphasizes that Rina goes back to watching several times during the preparations."
+            "弟[おとうと]は membuka topik pelaku di slot pertama.",
+            "弟[おとうと]は opens the subject in slot 1."
           ]
         ],
         [
-          "見[み]ています",
+          "して",
           [
-            "見[み]ています bisa melaporkan bahwa Rina sedang menonton. Soal meminta bentuk yang secara khusus menekankan pengulangan dan perhatian yang terlalu banyak tersita.",
-            "見[み]ています can report that Rina is watching. The prompt asks for a form that specifically emphasizes repetition and how much of her attention the videos take up."
+            "Tepat. Urutannya テスト前[まえ]なのに、弟[おとうと]は毎日[まいにち]ゲームをしてばかりいます。",
+            "Correct. The order is テスト前[まえ]なのに、弟[おとうと]は毎日[まいにち]ゲームをしてばかりいます。"
           ]
         ],
         [
-          "見[み]なくなりました",
+          "ばかりいます",
           [
-            "見[み]なくなりました berarti Rina sudah berhenti menonton sebagai kebiasaan. Dalam soal, ia justru kembali menonton beberapa kali.",
-            "見[み]なくなりました means Rina stopped watching as a habit. In the prompt, she goes back to watching several times."
+            "ばかりいます menutup keluhan melakukan hal itu terus-menerus di slot terakhir.",
+            "ばかりいます closes the complaint of doing nothing else in the final slot."
           ]
         ],
         [
-          "見[み]てばかりいます",
+          "毎日[まいにち]ゲームを",
           [
-            "見[み]てばかりいます cocok karena Rina berkali-kali kembali menonton selama persiapan. Bentuk ini menonjolkan penilaian bahwa video terlalu menyita perhatiannya.",
-            "見[み]てばかりいます fits because Rina keeps going back to the videos during the preparations. It highlights the speaker’s view that they take up too much of her attention."
+            "毎日[まいにち]ゲームを menyebut kegiatan yang berlebihan di slot kedua.",
+            "毎日[まいにち]ゲームを names the excessive activity in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Kamu merasa belakangan ini terlalu sering membaca manga. Perbaiki bagian dalam kurung dengan tetap memakai pola 〜てばかりいる dalam ragam sopan nonlampau.",
-        "You feel you’ve been reading manga too often lately. Correct the part in parentheses using 〜てばかりいる in the polite nonpast."
+        "Lengkapi keluhan berikut: akhir-akhir ini dia kerjanya hanya menonton ponsel terus.",
+        "Complete this complaint: lately they do nothing but look at their phone."
       ],
-      "stem": "最近[さいきん]、漫画[まんが]を（読[よ]んだばかりいます）。",
-      "choices": [
-        [
-          "読[よ]んでばかりいます",
+      "stem": "",
+      "explanation": [
+        "Melakukan satu tindakan saja terus-menerus memakai Vて + ばかりいます: 見[み]てばかりいます.",
+        "Doing nothing but one action uses Vて + ばかりいます: 見[み]てばかりいます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "最近[さいきん]、弟[おとうと]は家[いえ]でスマホを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Ganti 読[よ]んだ dengan bentuk て 読[よ]んで. Akhiran います mempertahankan ragam sopan nonlampau untuk kebiasaan belakangan ini.",
-            "Replace 読[よ]んだ with the て-form 読[よ]んで. The ending います keeps the polite nonpast for this recent habit."
+            "hanya melihat terus (見[み]る + てばかりいる) · sopan",
+            "does nothing but look (見[み]る + てばかりいる) · polite"
           ]
         ],
-        [
-          "読[よ]んだばかりです",
+        "accepted": [
           [
-            "Bentuk ini menyatakan bahwa kamu baru saja membaca. Soal meminta refleksi tentang terlalu sering membaca selama suatu rentang waktu.",
-            "This says you only just read some manga. The prompt asks for a reflection on reading too often over a period of time."
+            "見[み]てばかりいます"
+          ],
+          [
+            "みてばかりいます"
           ]
         ],
-        [
-          "読[よ]んでばかりいた",
-          [
-            "読[よ]んで sudah tepat untuk kegiatan yang dominan. いた memakai bentuk biasa lampau, sedangkan soal meminta ragam sopan nonlampau.",
-            "読[よ]んで correctly forms the pattern for a dominant activity. いた is plain past, whereas the prompt asks for the polite nonpast."
-          ]
-        ],
-        [
-          "読[よ]んばかりいます",
-          [
-            "読[よ]ん belum lengkap. Pertahankan で pada 読[よ]んで sebelum ばかりいます.",
-            "読[よ]ん is incomplete. Keep the で in 読[よ]んで before ばかりいます."
-          ]
+        "sample": "最近[さいきん]、弟[おとうと]は家[いえ]でスマホを見[み]てばかりいます。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]たばかりいます",
+              "みたばかりいます"
+            ],
+            "feedback": [
+              "Vたばかり berarti “baru saja selesai”; untuk “melulu melakukan itu”, pakai bentuk て: 見[み]てばかりいます.",
+              "Vたばかり means “just finished”; for “doing nothing but,” use て-form: 見[み]てばかりいます."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]るばかりいます",
+              "みるばかりいます"
+            ],
+            "feedback": [
+              "Gunakan bentuk て 見[み]て sebelum ばかりいます: 見[み]てばかりいます.",
+              "Use て-form 見[み]て before ばかりいます: 見[み]てばかりいます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: di liburan kemarin saya cuma tidur melulu di rumah.",
+        "Complete this sentence: during the holidays I did nothing but sleep at home."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 寝[ね]て + ばかりいました (lampau): 寝[ね]てばかりいました.",
+        "Take て-form 寝[ね]て + ばかりいました (past): 寝[ね]てばかりいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "連休[れんきゅう]の間[あいだ]、どこへも行[い]かないで家[いえ]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "cuma tidur terus (寝[ね]る + てばかりいる · lampau) · sopan",
+            "did nothing but sleep (寝[ね]る + てばかりいる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "寝[ね]てばかりいました"
+          ],
+          [
+            "ねてばかりいました"
+          ]
+        ],
+        "sample": "連休[れんきゅう]の間[あいだ]、どこへも行[い]かないで家[いえ]で寝[ね]てばかりいました。",
+        "traps": [
+          {
+            "patterns": [
+              "寝[ね]たばかりいました",
+              "ねたばかりいました"
+            ],
+            "feedback": [
+              "Pakai bentuk て 寝[ね]て sebelum ばかりいました: 寝[ね]てばかりいました.",
+              "Use て-form 寝[ね]て before ばかりいました: 寝[ね]てばかりいました."
+            ]
+          },
+          {
+            "patterns": [
+              "寝[ね]てばかりいます",
+              "ねてばかりいます"
+            ],
+            "feedback": [
+              "Menceritakan liburan yang sudah lewat memakai lampau 寝[ね]てばかりいました.",
+              "Describing a past holiday uses past 寝[ね]てばかりいました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu rajin belajar selama libur. Akui dengan malu bahwa kamu cuma nonton video terus.",
+        "Your friend asks if you studied during the break. Admit you did nothing but watch videos."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 見[み]て + ばかりいました.",
+        "Take て-form 見[み]て + ばかりいました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "休[やす]みの日[ひ]、試験[しけん]の勉強[べんきょう]は進[すす]みましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、全然[ぜんぜん]。動画[どうが]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "cuma menonton terus (見[み]る + てばかりいる · lampau) · sopan",
+            "did nothing but watch (見[み]る + てばかりいる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "見[み]てばかりいました"
+          ],
+          [
+            "みてばかりいました"
+          ]
+        ],
+        "sample": "いいえ、全然[ぜんぜん]。動画[どうが]を見[み]てばかりいました。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]たばかりいました",
+              "みたばかりいました"
+            ],
+            "feedback": [
+              "Gunakan bentuk て 見[み]て sebelum ばかりいました: 見[み]てばかりいました.",
+              "Use て-form 見[み]て before ばかりいました: 見[み]てばかりいました."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]ておきました",
+              "みておきました"
+            ],
+            "feedback": [
+              "Untuk mengakui terlalu banyak menonton video saja, pakai 見[み]てばかりいました.",
+              "To admit watching nothing but videos, use 見[み]てばかりいました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

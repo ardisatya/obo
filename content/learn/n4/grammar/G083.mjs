@@ -321,83 +321,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu tidak tahu pasti apakah restoran baru itu buka hari Senin atau tidak, tetapi ingin mengingatkan teman agar mengecek situsnya dulu. Pilih kalimat yang mencerminkan ketidakpastian rendah-sedang secara tepat.",
-        "You are not sure whether the new restaurant is open on Mondays, so you want to tell your friend to check its website first. Choose the sentence that properly conveys low-to-medium uncertainty."
+        "Susun empat potongan berikut untuk menyatakan kemungkinan bahwa kamu akan terlambat dari waktu janji.",
+        "Arrange the four pieces to say you might be late for the meeting time."
       ],
-      "stem": "月曜日[げつようび]は店[みせ]が＿＿から、行[い]く前[まえ]にホームページを確認[かくにん]しよう。",
+      "stem": "",
+      "starOrder": {
+        "before": "道[みち]が混[こ]んでいるので、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "休[やす]みかもしれない",
+          "約束[やくそく]の",
           [
-            "Tepat. 休[やす]みかもしれない menyatakan kemungkinan yang belum pasti sehingga sangat cocok dengan saran mengecek situs web dulu.",
-            "Correct. 休[やす]みかもしれない expresses an open uncertainty that naturally motivates checking the website first."
+            "約束[やくそく]の menerangkan 時間[じかん]に di slot pertama.",
+            "約束[やくそく]の modifies 時間[じかん]に in slot 1."
           ]
         ],
         [
-          "きっと休[やす]みかもしれない",
+          "遅[おく]れる",
           [
-            "きっと (keyakinan kuat) dan かもしれない (ketidakpastian rendah-sedang) saling bertentangan sehingga tidak boleh dipakai bersamaan.",
-            "きっと (high certainty) and かもしれない (low-to-medium possibility) contradict each other and should not be combined."
+            "Tepat. Urutannya 道[みち]が混[こ]んでいるので、約束[やくそく]の時間[じかん]に遅[おく]れるかもしれません。",
+            "Correct. The order is 道[みち]が混[こ]んでいるので、約束[やくそく]の時間[じかん]に遅[おく]れるかもしれません。"
           ]
         ],
         [
-          "休[やす]みのはずだ",
+          "かもしれません",
           [
-            "はずだ menyatakan keyakinan logis yang kuat bahwa toko tutup; tidak cocok jika pembicara sendiri tidak tahu pasti.",
-            "はずだ indicates strong logical certainty that it is closed, which clashes with not knowing for sure."
+            "かもしれません menutup kemungkinan di slot terakhir.",
+            "かもしれません closes the possibility in the final slot."
           ]
         ],
         [
-          "休[やす]みそうだ",
+          "時間[じかん]に",
           [
-            "Kesan visual 〜そうだ tidak menempel pada nomina 休[やす]み dan tidak cocok untuk jadwal yang belum dicek.",
-            "Appearance 〜そうだ does not attach to the noun 休[やす]み and does not fit an unchecked schedule."
+            "時間[じかん]に melengkapi waktu janji di slot kedua.",
+            "時間[じかん]に completes the meeting time in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin mengirim pesan sopan kepada guru bahwa ia mungkin tidak bisa ikut kelas tambahan besok, tetapi memakai bentuk sopan di depan かもしれません. Pilih perbaikan yang tepat.",
-        "A learner wants to send a polite message to their teacher saying they might not be able to attend tomorrow’s extra class, but put a polite verb before かもしれません. Choose the right revision."
+        "Lengkapi kalimat berikut: mungkin saya meninggalkan payung di dalam kereta.",
+        "Complete this sentence: I might have left my umbrella on the train."
       ],
-      "stem": "急[きゅう]な用事[ようじ]ができたので、明日[あした]の補習[ほしゅう]に（出[で]られませんかもしれません）。",
-      "choices": [
-        [
-          "急[きゅう]な用事[ようじ]ができたので、明日[あした]の補習[ほしゅう]に出[で]られないかもしれないです。",
+      "stem": "",
+      "explanation": [
+        "Bentuk lampau biasa 忘[わす]れた + かもしれません: 忘[わす]れたかもしれません.",
+        "Plain past 忘[わす]れた + かもしれません: 忘[わす]れたかもしれません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "傘[かさ]が見[み]つかりません。電車[でんしゃ]の中[なか]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Meski dipahami dalam obrolan santai, bentuk sopan baku yang paling rapi untuk guru adalah かもしれません, bukan かもしれないです.",
-            "Though heard in casual speech, the standard polite form appropriate for a teacher is かもしれません rather than かもしれないです."
+            "mungkin tertinggal (忘[わす]れる · lampau + かもしれない) · sopan",
+            "might have forgotten (忘[わす]れる · past + かもしれない) · polite"
           ]
         ],
-        [
-          "急[きゅう]な用事[ようじ]ができたので、明日[あした]の補習[ほしゅう]に出[で]られませんでしたかもしれません。",
+        "accepted": [
           [
-            "Bentuk sopan lampau られませんでした tidak boleh mendahului かもしれません, dan waktunya adalah besok (明日[あした]).",
-            "Polite past られませんでした cannot precede かもしれません, and the timeframe is tomorrow (明日[あした])."
+            "忘[わす]れたかもしれません"
+          ],
+          [
+            "わすれたかもしれません"
           ]
         ],
-        [
-          "急[きゅう]な用事[ようじ]ができたので、明日[あした]の補習[ほしゅう]に出[で]られないかもしれません。",
-          [
-            "Tepat. Ubah verba di depan ke bentuk biasa negatif 出[で]られない dan letakkan kesopanan hanya pada かもしれません.",
-            "Correct. Put the preceding verb into plain negative 出[で]られない and keep politeness solely on かもしれません."
-          ]
-        ],
-        [
-          "急[きゅう]な用事[ようじ]ができたので、明日[あした]の補習[ほしゅう]に出[で]られないかもしれませんでした。",
-          [
-            "かもしれません tidak dikonjugasikan ke bentuk lampau でした untuk menyampaikan kemungkinan jadwal besok.",
-            "かもしれません is not conjugated into past でした when stating a current possibility about tomorrow."
-          ]
+        "sample": "傘[かさ]が見[み]つかりません。電車[でんしゃ]の中[なか]に忘[わす]れたかもしれません。",
+        "traps": [
+          {
+            "patterns": [
+              "忘[わす]れましたかもしれません",
+              "わすれましたかもしれません"
+            ],
+            "feedback": [
+              "Sebelum かもしれません gunakan bentuk biasa 忘[わす]れた: 忘[わす]れたかもしれません.",
+              "Before かもしれません use plain 忘[わす]れた: 忘[わす]れたかもしれません."
+            ]
+          },
+          {
+            "patterns": [
+              "忘[わす]れるかもしれません",
+              "わすれるかもしれません"
+            ],
+            "feedback": [
+              "Payungnya sudah tidak ketemu sekarang, jadi kemungkinan terjadinya di masa lalu: 忘[わす]れたかもしれません.",
+              "The umbrella is already missing, so the forgetting happened in the past: 忘[わす]れたかもしれません."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan nomina: dia tidak membalas, mungkin hari ini libur.",
+        "Complete this sentence with a noun: maybe today is a holiday."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina langsung menempel pada かもしれません tanpa だ: 休[やす]みかもしれません.",
+        "Nouns attach directly to かもしれません without だ: 休[やす]みかもしれません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "電話[でんわ]に出[で]ませんね。今日[きょう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mungkin tutup/libur (休[やす]み + かもしれない) · sopan",
+            "might be closed (休[やす]み + かもしれない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "休[やす]みかもしれません"
+          ],
+          [
+            "やすみかもしれません"
+          ]
+        ],
+        "sample": "電話[でんわ]に出[で]ませんね。今日[きょう]は休[やす]みかもしれません。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]みだかもしれません",
+              "やすみだかもしれません"
+            ],
+            "feedback": [
+              "Nomina langsung diikuti かもしれません tanpa だ: 休[やす]みかもしれません.",
+              "Nouns attach directly to かもしれません without だ: 休[やす]みかもしれません."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]みなかもしれません",
+              "やすみなかもしれません"
+            ],
+            "feedback": [
+              "Jangan sisipkan な sebelum かもしれません: 休[やす]みかもしれません.",
+              "Do not insert な before かもしれません: 休[やす]みかもしれません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah malam ini akan turun hujan. Jawab bahwa karena mendung, mungkin akan turun hujan.",
+        "Your friend asks if it will rain tonight. Reply that it might rain because it is cloudy."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 降[ふ]る + かもしれません: 降[ふ]るかもしれません.",
+        "Dictionary-form 降[ふ]る + かもしれません: 降[ふ]るかもしれません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今夜[こんや]、雨[あめ]が降[ふ]るでしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "雲[くも]が多[おお]いので、",
+            "after": "ね。"
+          }
+        ],
+        "cues": [
+          [
+            "mungkin turun (降[ふ]る + かもしれない) · sopan",
+            "might fall (降[ふ]る + かもしれない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "降[ふ]るかもしれません"
+          ],
+          [
+            "ふるかもしれません"
+          ]
+        ],
+        "sample": "雲[くも]が多[おお]いので、降[ふ]るかもしれませんね。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]りますかもしれません",
+              "ふりますかもしれません"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa kamus 降[ふ]る sebelum かもしれません.",
+              "Use plain dictionary-form 降[ふ]る before かもしれません."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]ったかもしれません",
+              "ふったかもしれません"
+            ],
+            "feedback": [
+              "Pertanyaan menanyakan nanti malam (今夜[こんや]), jadi pakai bentuk kamus 降[ふ]るかもしれません.",
+              "The question asks about tonight (今夜[こんや]), so use dictionary-form 降[ふ]るかもしれません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -300,83 +300,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu baru saja mengencangkan sekrup terakhir pada papan petunjuk. Papan sudah terpasang dan koordinator langsung meminta kabar. Pilih jawaban tentang pemasangannya.",
-        "You’ve just tightened the last screw on the sign. The sign is now in place and the coordinator asks for an update. Choose the answer about installing it."
+        "Susun empat potongan berikut untuk melaporkan bahwa kamu baru saja tepat tiba di stasiun.",
+        "Arrange the four pieces to report that you have literally just arrived at the station."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "もしもし、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "案内板[あんないばん]を取[と]り付[つ]けるところです。",
+          "駅[えき]に",
           [
-            "取[と]り付[つ]けるところです berarti kamu siap mulai memasang papan. Sekrup terakhir pada soal sudah dikencangkan.",
-            "取[と]り付[つ]けるところです means you are about to install the sign. In the prompt, the last screw has already been tightened."
+            "駅[えき]に menyebut lokasi tiba di slot kedua.",
+            "駅[えき]に names the arrival place in slot 2."
           ]
         ],
         [
-          "案内板[あんないばん]を取[と]り付[つ]けているところです。",
+          "たった今[いま]、",
           [
-            "取[と]り付[つ]けているところです berarti pemasangan sedang berlangsung. Di soal, sekrup terakhir sudah kencang dan papan sudah terpasang.",
-            "取[と]り付[つ]けているところです means the installation is in progress. In the prompt, the last screw is tight and the sign is already in place."
+            "たった今[いま]、 menegaskan momen detik ini di slot pertama.",
+            "たった今[いま]、 stresses literally just now in slot 1."
           ]
         ],
         [
-          "案内板[あんないばん]を取[と]り付[つ]けたところです。",
+          "ところです",
           [
-            "取[と]り付[つ]けたところです melaporkan bahwa pemasangan baru saja selesai. Petunjuknya adalah sekrup terakhir baru dikencangkan sebelum koordinator bertanya.",
-            "取[と]り付[つ]けたところです reports that the installation has just finished. The clue is that you tightened the last screw just before the coordinator asked."
+            "ところです menutup momen tepat selesai di slot terakhir.",
+            "ところです closes the just-finished stage in the final slot."
           ]
         ],
         [
-          "案内板[あんないばん]を外[はず]したところです。",
+          "着[つ]いた",
           [
-            "外[はず]したところです berarti papan baru saja dilepas. Kamu baru saja mengencangkan sekrup terakhir untuk memasangnya.",
-            "外[はず]したところです means the sign has just been taken down. You’ve just tightened the last screw to put it up."
+            "Tepat. Urutannya もしもし、たった今[いま]、駅[えき]に着[つ]いたところです。",
+            "Correct. The order is もしもし、たった今[いま]、駅[えき]に着[つ]いたところです。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Perbaiki bagian dalam kurung. Gunakan 〜たところ dalam ragam sopan untuk melaporkan bahwa kamu baru saja memilih foto untuk undangan.",
-        "Correct the part in parentheses. Use polite 〜たところ to report that you’ve just picked a photo for the invitation."
+        "Lengkapi kalimat berikut: saya baru saja selesai mengirim emailnya beberapa detik lalu.",
+        "Complete this sentence: I literally just finished sending the email."
       ],
-      "stem": "招待状[しょうたいじょう]に使[つか]う写真[しゃしん]を（選[えら]びましたところです）。",
-      "choices": [
-        [
-          "選[えら]んだところです",
+      "stem": "",
+      "explanation": [
+        "Tepat baru saja selesai memakai Vた + ところです: 送[おく]ったところです.",
+        "Just finished moments ago uses Vた + ところです: 送[おく]ったところです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "たった今[いま]、レポートのメールを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "選[えら]んだ sudah berbentuk た sebelum ところ. です di akhir membuat laporan itu sopan.",
-            "選[えら]んだ is the た-form before ところ. です at the end makes the update polite."
+            "baru saja mengirim (送[おく]る + たところ) · sopan",
+            "just sent (送[おく]る + たところ) · polite"
           ]
         ],
-        [
-          "選[えら]んだところだ",
+        "accepted": [
           [
-            "選[えら]んだ menunjukkan pemilihan sudah selesai. Untuk ragam sopan yang diminta, ganti だ setelah ところ dengan です.",
-            "選[えら]んだ shows the choice has been made. For the requested polite form, replace the だ after ところ with です."
+            "送[おく]ったところです"
+          ],
+          [
+            "おくったところです"
           ]
         ],
-        [
-          "選[えら]びましたところだ",
-          [
-            "選[えら]びました menaruh bentuk sopan sebelum ところ. Pakai 選[えら]んだ di posisi itu dan letakkan です di akhir.",
-            "選[えら]びました puts the polite verb form before ところ. Use 選[えら]んだ there and put です at the end."
-          ]
-        ],
-        [
-          "選[えら]んでいるところです",
-          [
-            "選[えら]んでいるところです sudah sopan dan berarti pemilihan masih berlangsung. Di soal, foto untuk undangan baru saja dipilih.",
-            "選[えら]んでいるところです is polite and means the selection is still in progress. In the prompt, you’ve just picked the invitation photo."
-          ]
+        "sample": "たった今[いま]、レポートのメールを送[おく]ったところです。",
+        "traps": [
+          {
+            "patterns": [
+              "送[おく]るところです",
+              "おくるところです"
+            ],
+            "feedback": [
+              "送[おく]るところです berarti baru hendak mengirim; untuk baru saja selesai, pakai 送[おく]ったところです.",
+              "送[おく]るところです means about to send; for just sent, use 送[おく]ったところです."
+            ]
+          },
+          {
+            "patterns": [
+              "送[おく]りましたところです",
+              "おくりましたところです"
+            ],
+            "feedback": [
+              "Sebelum ところです pakai bentuk biasa た: 送[おく]ったところです.",
+              "Before ところです use plain た-form: 送[おく]ったところです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: kereta baru saja berangkat satu menit yang lalu.",
+        "Complete this sentence: the train literally just departed."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た 出[で]た + ところです: 出[で]たところです.",
+        "た-form 出[で]た + ところです: 出[で]たところです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "残念[ざんねん]！電車[でんしゃ]はちょうど今[いま]",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "baru saja berangkat (出[で]る + たところ) · sopan",
+            "just departed (出[で]る + たところ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "出[で]たところです"
+          ],
+          [
+            "でたところです"
+          ]
+        ],
+        "sample": "残念[ざんねん]！電車[でんしゃ]はちょうど今[いま]出[で]たところですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]るところです",
+              "でるところです"
+            ],
+            "feedback": [
+              "残念[ざんねん] menunjukkan ketinggalan kereta yang baru saja pergi: 出[で]たところです.",
+              "残念[ざんねん] shows you missed the train that just left: 出[で]たところです."
+            ]
+          },
+          {
+            "patterns": [
+              "出[で]ているところです",
+              "でているところです"
+            ],
+            "feedback": [
+              "Kereta sudah berangkat sesaat lalu, jadi pakai 出[で]たところです.",
+              "The train already departed moments ago, so use 出[で]たところです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah makanannya sudah selesai dimasak. Jawab bahwa baru saja matang/selesai dibuat.",
+        "Your friend asks if the food is done. Reply that it literally just finished cooking."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た できた + ところです: ちょうど今[いま]できたところです.",
+        "た-form できた + ところです: ちょうど今[いま]できたところです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "カレー、もうできましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、ちょうど今[いま]",
+            "after": "。すぐ出[だ]しますね。"
+          }
+        ],
+        "cues": [
+          [
+            "baru saja selesai (できる + たところ) · sopan",
+            "just finished (できる + たところ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "できたところです"
+          ]
+        ],
+        "sample": "はい、ちょうど今[いま]できたところです。すぐ出[だ]しますね。",
+        "traps": [
+          {
+            "patterns": [
+              "できるところです"
+            ],
+            "feedback": [
+              "はい dan すぐ出[だ]しますね menunjukkan sudah jadi, jadi pakai bentuk た: できたところです.",
+              "はい and すぐ出[だ]しますね show it is ready, so use た-form: できたところです."
+            ]
+          },
+          {
+            "patterns": [
+              "できましたところです"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa た sebelum ところです: できたところです.",
+              "Use plain た-form before ところです: できたところです."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

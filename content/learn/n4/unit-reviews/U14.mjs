@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N4-U14-P1",
+  "title": [
+    "Perjalanan kereta di akhir musim gugur",
+    "A train trip in late autumn"
+  ],
+  "segments": [
+    "十一月[じゅういちがつ]になって、朝[あさ]の空気[くうき]がずいぶん冷[つめ]たくなっ",
+    {
+      "blank": 1
+    },
+    "。私[わたし]は三十分[さんじゅっぷん]",
+    {
+      "blank": 2
+    },
+    "出[で]るローカル電車[でんしゃ]に乗[の]りました。窓[まど]の外[そと]の紅葉[こうよう]を見[み]",
+    {
+      "blank": 3
+    },
+    "、駅弁[えきべん]を食[た]べました。温泉[おんせん]へ行[い]った",
+    {
+      "blank": 4
+    },
+    "、駅前[えきまえ]でお土産[みやげ]も買[か]いました。"
+  ]
+};
+
 export default {
   "id": "U14-MR",
   "unitId": "U14",
@@ -11,33 +38,33 @@ export default {
       "objectiveId": "G092",
       "skill": "nuance",
       "prompt": [
-        "Musim gugur baru saja masuk, dan kamu memperkirakan mulai sekarang malam hari akan makin dingin ke depannya. Pilih pelengkap yang tepat.",
-        "Autumn has just begun, and you expect nights to grow colder from now onward. Choose the best completion."
+        "Pilih bentuk yang tepat untuk tren yang akan terus meningkat di masa depan.",
+        "Choose the right form for a trend continuing into the future."
       ],
-      "stem": "これから夜[よる]はだんだん寒[さむ]く＿＿と思[おも]います。",
+      "stem": "これからオンライン授業[じゅぎょう]はもっと増[ふ]えて＿＿でしょう。",
       "options": [
-        "なってきた",
-        "なっていく",
-        "なっていた",
-        "なりながら"
+        "くる",
+        "いく",
+        "おく",
+        "ある"
       ],
       "answer": 1,
       "feedback": [
         [
-          "なってきた menggambarkan perubahan yang sudah berkembang sampai saat ini, kurang cocok dengan これから yang mengarah ke masa depan.",
-          "なってきた describes change up to now, which clashes with これから pointing into the future."
+          "てくる dipakai untuk perkembangan sampai sekarang, bukan これから ke depan.",
+          "てくる is for change up to now, not これから forward."
         ],
         [
-          "Tepat. Vて + いく (なっていく) cocok dengan これから untuk perubahan yang terus berlangsung dari sekarang ke depan.",
-          "Correct. て-form + いく (なっていく) pairs with これから for a change continuing from now into the future."
+          "Tepat. これから + 増[ふ]えていくでしょう menyatakan perubahan ke masa depan.",
+          "Correct. これから + 増[ふ]えていくでしょう expresses future continuation."
         ],
         [
-          "なっていた menggambarkan keadaan yang sudah terjadi di masa lalu.",
-          "なっていた describes a past state rather than an ongoing future change."
+          "ておく berarti menyiapkan lebih dulu.",
+          "ておく means doing in advance."
         ],
         [
-          "ながら menghubungkan dua kegiatan bersamaan, tidak cocok di depan と思[おも]います.",
-          "ながら links two simultaneous actions and cannot precede と思[おも]います like this."
+          "てある menggambarkan keadaan hasil.",
+          "てある describes a resultant state."
         ]
       ]
     },
@@ -46,33 +73,33 @@ export default {
       "objectiveId": "G093",
       "skill": "nuance",
       "prompt": [
-        "Akhir-akhir ini semakin banyak orang datang berjalan-jalan ke taman hingga sekarang. Pilih bentuk untuk perubahan yang berkembang sampai saat ini.",
-        "Lately more and more people have been coming to the park for a walk up to now. Choose the form for change developing up to the present."
+        "Pilih bentuk yang tepat untuk perubahan cuaca yang mulai terasa hingga saat ini.",
+        "Choose the right form for a weather change felt developing up to now."
       ],
-      "stem": "最近[さいきん]、公園[こうえん]へ散歩[さんぽ]に来[く]る人[ひと]が少[すこ]しずつ＿＿。",
+      "stem": "最近[さいきん]、日[ひ]が長[なが]くなって＿＿ね。",
       "options": [
-        "増[ふ]えてきました",
-        "増[ふ]えていきます",
-        "増[ふ]えながらです",
-        "増[ふ]えるついでです"
+        "いきました",
+        "きました",
+        "おきました",
+        "しまいました"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Vて + きました (増[ふ]えてきました) cocok dengan 最近[さいきん] untuk perubahan yang berkembang dari waktu lalu hingga sekarang.",
-          "Correct. て-form + きました (増[ふ]えてきました) matches 最近[さいきん] for a trend developing up to the present."
+          "最近[さいきん] menandai perkembangan hingga saat ini, lebih alami memakai てきました.",
+          "最近[さいきん] marks progress up to now, matching てきました."
         ],
         [
-          "増[ふ]えていきます mengarah ke perubahan dari sekarang ke masa depan, bukan perkembangan yang sudah terasa belakangan ini.",
-          "増[ふ]えていきます projects change forward into the future rather than up to the present."
+          "Tepat. 長[なが]くなってきました menyatakan perubahan yang terasa sampai sekarang.",
+          "Correct. 長[なが]くなってきました states a change felt up to the present."
         ],
         [
-          "増[ふ]えながら menyatakan kegiatan bersamaan dan tidak bisa ditutup langsung dengan です.",
-          "増[ふ]えながら expresses simultaneous action and cannot end with です like this."
+          "ておきました berarti sengaja disiapkan.",
+          "ておきました means prepared deliberately."
         ],
         [
-          "ついでに dipakai untuk sekalian melakukan hal lain, bukan menyatakan tren perubahan.",
-          "ついでに means doing something while you are at it, not describing a gradual trend."
+          "てしまいました bernuansa selesai tuntas atau penyesalan.",
+          "てしまいました implies regret or complete finish."
         ]
       ]
     },
@@ -81,292 +108,596 @@ export default {
       "objectiveId": "G094",
       "skill": "context",
       "prompt": [
-        "Baca percakapan di ruang tunggu stasiun berikut. B ingin pergi sebentar membeli minuman lalu kembali lagi ke tempat duduk mereka.",
-        "Read the dialogue in the station waiting area below. B wants to go buy a drink quickly and return to their seat."
+        "Pilih kalimat yang tepat saat pamit sebentar membeli kopi lalu kembali ke meja.",
+        "Choose the right form when stepping out briefly to buy coffee and returning."
       ],
-      "stem": "A: 発車[はっしゃ]まであと十五分[じゅうごふん]ありますね。\nB: じゃあ、ちょっと飲[の]み物[もの]を＿＿。",
+      "stem": "ちょっとコーヒーを買[か]って＿＿。すぐ戻[もど]ります。",
       "options": [
-        "買[か]っていきます",
-        "買[か]ってきます",
-        "買[か]いながらです",
-        "買[か]うおきにします"
+        "いきます",
+        "きます",
+        "おきます",
+        "あります"
       ],
       "answer": 1,
       "feedback": [
         [
-          "買[か]っていきます berarti membeli lalu langsung pergi melanjutkan perjalanan tanpa kembali ke tempat semula.",
-          "買[か]っていきます means buying and heading off without returning to the starting spot."
+          "ていきます tidak menekankan kembali ke tempat semula.",
+          "ていきます does not emphasize returning to the starting spot."
         ],
         [
-          "Tepat. Dalam fungsi ini, Vて + きます (買[か]ってきます) berarti pergi melakukan suatu tindakan di tempat lain lalu kembali lagi ke titik semula.",
-          "Correct. In this function, て-form + きます (買[か]ってきます) means going to do something elsewhere and coming back."
+          "Tepat. 買[か]ってきます berarti pergi membeli lalu kembali ke sini.",
+          "Correct. 買[か]ってきます means go buy it and come back here."
         ],
         [
-          "買[か]いながら menyatakan dua kegiatan bersamaan, bukan pergi sebentar lalu kembali.",
-          "買[か]いながら expresses doing two actions at once, not going and coming back."
+          "買[か]っておきます berarti membeli jauh-jauh hari sebagai persiapan.",
+          "買[か]っておきます means buying ahead in preparation."
         ],
         [
-          "おきに hanya mengikuti bilangan + satuan untuk interval teratur, bukan kata kerja.",
-          "おきに follows a number + unit for regular intervals, not a verb."
+          "買[か]ってあります berarti kopi sudah dibeli sebelumnya.",
+          "買[か]ってあります means coffee is already bought."
         ]
       ]
     },
     {
       "id": "U14-MR-Q4",
-      "objectiveId": "G095",
-      "skill": "nuance",
+      "objectiveId": "G096",
+      "skill": "form",
       "prompt": [
-        "Selama perjalanan di kereta, kamu mendengarkan musik sambil memandangi pemandangan di luar jendela. Pilih bentuk yang paling tepat.",
-        "During the train ride, you listen to music while looking at the scenery outside the window. Choose the best form."
+        "Pilih ungkapan interval waktu teratur yang tepat untuk jadwal bus.",
+        "Choose the right regular-interval expression for the bus schedule."
       ],
-      "stem": "電車[でんしゃ]の中[なか]で、音楽[おんがく]を＿＿窓[まど]の外[そと]を見[み]ました。",
+      "stem": "このバスは十五分[じゅうごふん]＿＿来[き]ます。",
       "options": [
-        "聞[き]いたついでに",
-        "聞[き]くごとに",
-        "聞[き]きながら",
-        "聞[き]いてきて"
+        "おきに",
+        "ついでに",
+        "ながら",
+        "ばかり"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "ついでに dipakai ketika satu urusan memberi kesempatan sekalian mengerjakan hal lain, bukan dua kegiatan yang berlangsung bersamaan.",
-          "ついでに means taking an occasion to do something else, not performing two actions simultaneously."
+          "Tepat. 十五分[じゅうごふん]おきに来[き]ます menyatakan interval teratur tiap 15 menit.",
+          "Correct. 十五分[じゅうごふん]おきに来[き]ます expresses a regular 15-minute interval."
         ],
         [
-          "聞[き]くごとに berarti setiap kali mendengarkan, bukan bersamaan saat sedang mendengarkan.",
-          "聞[き]くごとに means every time you listen, not while listening."
+          "ついでに berarti “sekalian”.",
+          "ついでに means “while at it.”"
         ],
         [
-          "Tepat. Vます-stem (聞[き]き) + ながら + V2 menyatakan dua kegiatan yang dilakukan orang yang sama secara bersamaan.",
-          "Correct. Verb ます-stem (聞[き]き) + ながら + V2 expresses two overlapping actions done by the same person."
+          "ながら menempel pada akar verba.",
+          "ながら attaches to verb stems."
         ],
         [
-          "聞[き]いてきて berarti pergi mendengarkan lalu kembali, tidak sesuai dengan duduk di kereta.",
-          "聞[き]いてきて means going to listen and returning, which does not fit sitting on a train."
+          "ばかり berarti “melulu/hanya”.",
+          "ばかり means “nothing but.”"
         ]
       ]
     },
     {
       "id": "U14-MR-Q5",
-      "objectiveId": "G096",
+      "objectiveId": "G097",
       "skill": "form",
       "prompt": [
-        "Bus bandara berangkat dengan selang waktu teratur setiap tiga puluh menit. Pilih ungkapan interval yang paling tepat.",
-        "The airport bus departs at regular thirty-minute intervals. Choose the best interval expression."
+        "Pilih ungkapan yang tepat untuk “setiap kategori/negara memiliki kebiasaan berbeda”.",
+        "Choose the right expression for “each country has different customs.”"
       ],
-      "stem": "空港[くうこう]行[ゆ]きのバスは＿＿出発[しゅっぱつ]します。",
+      "stem": "国[くに]＿＿あいさつの仕方[しかた]が違[ちが]います。",
       "options": [
-        "三十分[さんじゅっぷん]ついでに",
-        "三十分[さんじゅっぷん]ながら",
-        "三十分[さんじゅっぷん]おきに",
-        "三十分[さんじゅっぷん]てくる"
+        "おきに",
+        "ごとに",
+        "ついでに",
+        "まま"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "ついでに berarti sekalian dan tidak dipakai untuk menyatakan selang waktu jadwal keberangkatan.",
-          "ついでに means while you are at it and cannot express regular schedule intervals."
+          "おきに hanya untuk bilangan interval jarak/waktu, bukan kategori nomina 国[くに].",
+          "おきに is only for numeric intervals, not a category noun like 国[くに]."
         ],
         [
-          "ながら menempel pada pangkal ます kata kerja untuk dua kegiatan bersamaan, bukan pada durasi waktu.",
-          "ながら attaches to a verb ます-stem for simultaneous actions, not to a time span."
+          "Tepat. 国[くに]ごとに berarti “di masing-masing negara”.",
+          "Correct. 国[くに]ごとに means “in each country.”"
         ],
         [
-          "Tepat. 数[かず] + 単位[たんい] + おきに (三十分[さんじゅっぷん]おきに) menyatakan kejadian yang berulang pada interval teratur.",
-          "Correct. Number + unit + おきに (三十分[さんじゅっぷん]おきに) expresses events repeating at regular intervals."
+          "ついでに berarti “sekalian”.",
+          "ついでに means “while at it.”"
         ],
         [
-          "てくる hanya menempel pada bentuk て kata kerja, bukan pada keterangan waktu.",
-          "てくる attaches to a verb て-form, not a time expression."
+          "まま menyatakan keadaan yang dibiarkan tetap sama.",
+          "まま states an unchanged condition."
         ]
       ]
     },
     {
       "id": "U14-MR-Q6",
-      "objectiveId": "G097",
-      "skill": "nuance",
+      "objectiveId": "G095",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di restoran setempat, menu spesial berubah pada tiap musim. Pilih pola yang tepat untuk menyatakan 'tiap satuan musim'.",
-        "At the local restaurant, the special menu changes with each season. Choose the pattern for 'each season'."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu belajar sambil minum teh.",
+        "Arrange the four pieces to say you study while drinking hot tea."
       ],
-      "stem": "このレストランは＿＿特別[とくべつ]メニューが変[か]わります。",
+      "stem": "",
+      "starOrder": {
+        "before": "夜[よる]はいつも",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "c",
+        "a",
+        "b"
+      ],
       "options": [
-        "季節[きせつ]おきに",
-        "季節[きせつ]ついでに",
-        "季節[きせつ]ながら",
-        "季節[きせつ]ごとに"
+        "飲[の]みながら",
+        "勉強[べんきょう]します",
+        "温[あたた]かいお茶[ちゃ]を",
+        "部屋[へや]で"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "おきに memerlukan bilangan dan satuan (seperti 二日[ふつか]おきに), tidak menempel langsung pada nomina 季節[きせつ].",
-          "おきに requires a number and unit (like 二日[ふつか]おきに) and does not attach directly to 季節[きせつ]."
+          "Tepat. Urutannya 夜[よる]はいつも部屋[へや]で温[あたた]かいお茶[ちゃ]を飲[の]みながら勉強[べんきょう]します。",
+          "Correct. The order is 夜[よる]はいつも部屋[へや]で温[あたた]かいお茶[ちゃ]を飲[の]みながら勉強[べんきょう]します。"
         ],
         [
-          "ついでに menyatakan sekalian mengurus hal lain dan memerlukan の setelah nomina.",
-          "ついでに means while doing something else and takes の after a noun."
+          "勉強[べんきょう]します menutup tindakan utama di slot terakhir.",
+          "勉強[べんきょう]します closes the main action in the final slot."
         ],
         [
-          "ながら hanya menempel pada pangkal ます kata kerja untuk dua kegiatan bersamaan.",
-          "ながら attaches to verb ます-stems for simultaneous actions."
+          "温[あたた]かいお茶[ちゃ]を adalah objek tindakan pendamping di slot kedua.",
+          "温[あたた]かいお茶[ちゃ]を is the background action’s object in slot 2."
         ],
         [
-          "Tepat. N + ごとに (季節[きせつ]ごとに) menyatakan sesuatu yang berlaku atau berubah pada tiap satuan.",
-          "Correct. Noun + ごとに (季節[きせつ]ごとに) expresses something that applies or changes for each unit."
+          "部屋[へや]で menyebut tempat di slot pertama.",
+          "部屋[へや]で names the room in slot 1."
         ]
       ]
     },
     {
       "id": "U14-MR-Q7",
-      "objectiveId": "G098",
-      "skill": "context",
+      "objectiveId": "G097",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu berencana pergi ke bank, dan memanfaatkan perjalanan itu untuk sekalian mengembalikan buku ke perpustakaan di sebelahnya.",
-        "You plan to go to the bank, and use that trip to also return a book to the library next door."
+        "Susun empat potongan berikut untuk menyatakan bahwa setiap kali hujan turun, udara makin sejuk.",
+        "Arrange the four pieces to say every time it rains, it gets cooler."
       ],
-      "stem": "銀行[ぎんこう]へ行[い]く＿＿、隣[となり]の図書館[としょかん]に本[ほん]を返[かえ]します。",
+      "stem": "",
+      "starOrder": {
+        "before": "秋[あき]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "options": [
-        "ついでに",
-        "おきに",
-        "ごとに",
-        "ながら"
+        "ごとに、",
+        "涼[すず]しくなります",
+        "雨[あめ]が降[ふ]る",
+        "少[すこ]しずつ"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. V辞書形[じしょけい] (行[い]く) + ついでに menyatakan memanfaatkan satu keperluan untuk sekalian mengerjakan hal lain.",
-          "Correct. Dictionary form (行[い]く) + ついでに expresses using one errand as a convenient chance to do another."
+          "Tepat. Urutannya 秋[あき]は雨[あめ]が降[ふ]るごとに、少[すこ]しずつ涼[すず]しくなります。",
+          "Correct. The order is 秋[あき]は雨[あめ]が降[ふ]るごとに、少[すこ]しずつ涼[すず]しくなります。"
         ],
         [
-          "おきに dipakai untuk interval angka yang teratur, bukan setelah kata kerja 行[い]く.",
-          "おきに marks regular numeric intervals and cannot follow the verb 行[い]く."
+          "涼[すず]しくなります menutup perubahan suhu di slot terakhir.",
+          "涼[すず]しくなります closes the temperature change in the final slot."
         ],
         [
-          "行[い]くごとに berarti setiap kali pergi ke bank, padahal di sini pembicara membicarakan kesempatan praktis untuk sekalian mengembalikan buku.",
-          "行[い]くごとに means every single time you go to the bank, rather than conveniently doing an extra errand."
+          "雨[あめ]が降[ふ]る membuka klausa tiap kali hujan di slot pertama.",
+          "雨[あめ]が降[ふ]る opens the “every time it rains” clause in slot 1."
         ],
         [
-          "ながら memerlukan pangkal ます (行[い]きながら) dan menyatakan dua aksi bersamaan, bukan urusan tambahan.",
-          "ながら requires the ます-stem (行[い]きながら) and expresses two simultaneous actions, not a side errand."
+          "少[すこ]しずつ menerangkan proses bertahap di slot ketiga.",
+          "少[すこ]しずつ describes gradual change in slot 3."
         ]
       ]
     },
     {
       "id": "U14-MR-Q8",
-      "objectiveId": "G095",
-      "skill": "correction",
+      "objectiveId": "G098",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya belajar kosakata sambil minum teh”, tetapi salah memakai bentuk verba sebelum ながら. Pilih perbaikan yang benar.",
-        "A learner wants to say “I study vocabulary while drinking tea,” but used the wrong verb form before ながら. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa sekalian mengantar teman, kamu mampir beli roti.",
+        "Arrange the four pieces to say while seeing a friend off at the station, you bought bread."
       ],
-      "stem": "お茶[ちゃ]を（飲[の]んでながら）、単語[たんご]を覚[おぼ]えます。",
+      "stem": "",
+      "starOrder": {
+        "before": "駅[えき]まで",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "c",
+        "a",
+        "b"
+      ],
       "options": [
-        "お茶[ちゃ]を飲[の]むながら、単語[たんご]を覚[おぼ]えます。",
-        "お茶[ちゃ]を飲[の]みながら、単語[たんご]を覚[おぼ]えます。",
-        "お茶[ちゃ]を飲[の]んだながら、単語[たんご]を覚[おぼ]えます。",
-        "お茶[ちゃ]を飲[の]みますながら、単語[たんご]を覚[おぼ]えます。"
+        "ついでに、",
+        "パンを買[か]いました",
+        "送[おく]った",
+        "友達[ともだち]を"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk kamus 飲[の]む tidak dipakai sebelum ながら.",
-          "The dictionary form 飲[の]む cannot attach to ながら."
+          "Tepat. Urutannya 駅[えき]まで友達[ともだち]を送[おく]ったついでに、パンを買[か]いました。",
+          "Correct. The order is 駅[えき]まで友達[ともだち]を送[おく]ったついでに、パンを買[か]いました。"
         ],
         [
-          "Tepat. Sebelum ながら, kata kerja harus memakai pangkal bentuk ます: 飲[の]みます → 飲[の]みながら.",
-          "Correct. Before ながら, use the verb ます-stem: 飲[の]みます → 飲[の]みながら."
+          "パンを買[か]いました menutup urusan tambahan di slot terakhir.",
+          "パンを買[か]いました closes the extra errand in the final slot."
         ],
         [
-          "Bentuk た (飲[の]んだ) tidak bisa disambungkan dengan ながら.",
-          "The た-form (飲[の]んだ) does not connect to ながら."
+          "送[おく]った melengkapi tindakan utama di slot kedua.",
+          "送[おく]った completes the main action in slot 2."
         ],
         [
-          "Akhiran ます harus dihapus sebelum menempelkan ながら.",
-          "Drop ます before attaching ながら."
+          "友達[ともだち]を adalah objek langsung di slot pertama.",
+          "友達[ともだち]を is the direct object in slot 1."
         ]
       ]
     },
     {
       "id": "U14-MR-Q9",
-      "objectiveId": "G097",
-      "skill": "correction",
+      "objectiveId": "G093",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata, “Setiap kali bertemu dengannya, saya merasa bahasa Jepangnya lebih lancar daripada sebelumnya.” Pilih bentuk verba yang tepat sebelum ごとに.",
-        "A learner wants to say, “Every time I see him, I feel his Japanese is better than before.” Choose the correct verb form before ごとに."
+        "Pilih pengisi rumpang (1) untuk perubahan udara pagi yang mulai terasa dingin di bulan November.",
+        "Choose the best option for blank (1) for the morning air getting cold by November."
       ],
-      "stem": "彼[かれ]に（会[あ]ったごとに）、彼[かれ]の日本語[にほんご]が前[まえ]より上手[じょうず]になったと感[かん]じます。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "彼[かれ]に会[あ]うごとに、彼[かれ]の日本語[にほんご]が前[まえ]より上手[じょうず]になったと感[かん]じます。",
-        "彼[かれ]に会[あ]いごとに、彼[かれ]の日本語[にほんご]が前[まえ]より上手[じょうず]になったと感[かん]じます。",
-        "彼[かれ]に会[あ]ってごとに、彼[かれ]の日本語[にほんご]が前[まえ]より上手[じょうず]になったと感[かん]じます。",
-        "彼[かれ]に会[あ]うのごとに、彼[かれ]の日本語[にほんご]が前[まえ]より上手[じょうず]になったと感[かん]じます。"
+        "てきました",
+        "ていきました",
+        "ておきました",
+        "てありました"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Sebelum ごとに, kata kerja memakai bentuk kamus (会[あ]うごとに) untuk makna 'setiap kali'.",
-          "Correct. Verbs take the dictionary form before ごとに (会[あ]うごとに) to mean 'each time'."
+          "Tepat. 冷[つめ]たくなってきました menyatakan perubahan suhu yang terasa sampai sekarang.",
+          "Correct. 冷[つめ]たくなってきました states a temperature shift felt up to now."
         ],
         [
-          "Pangkal ます (会[あ]い) tidak dipakai sebelum ごとに.",
-          "The ます-stem (会[あ]い) does not attach to ごとに."
+          "ていきました mengarah menjauh ke masa depan, bukan terasa sekarang.",
+          "ていきました moves away into the future rather than arriving now."
         ],
         [
-          "Bentuk て (会[あ]って) tidak dapat diikuti langsung oleh ごとに.",
-          "The て-form (会[あ]って) cannot precede ごとに."
+          "ておきました berarti sengaja disiapkan.",
+          "ておきました means prepared deliberately."
         ],
         [
-          "Tidak ada partikel の sebelum ごとに.",
-          "Do not insert の before ごとに."
+          "てありました tidak menempel pada verba intransitif なる.",
+          "てありました does not attach to intransitive なる."
         ]
       ]
     },
     {
       "id": "U14-MR-Q10",
-      "objectiveId": "G094",
-      "skill": "exam",
+      "objectiveId": "G096",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca pesan singkat dari teman perjalanan berikut, lalu pilih pernyataan yang paling sesuai.",
-        "Read the short message from a travel companion below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk jadwal kereta lokal yang berangkat tiap 30 menit.",
+        "Choose the best option for blank (2) for a local train departing every 30 minutes."
       ],
-      "stem": "駅[えき]の案内所[あんないじょ]で地図[ちず]をもらってきました。ついでに、近[ちか]くの売店[ばいてん]でお水[みず]も二本[にほん]買[か]いましたよ。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Pengirim belum pergi ke pusat informasi stasiun sama sekali.",
-          "The sender has not gone to the station information desk yet."
-        ],
-        [
-          "Pengirim pergi ke pusat informasi untuk mengambil peta lalu kembali, dan sekalian membeli dua botol air di kios dekat situ.",
-          "The sender went to the information desk to get a map and returned, and bought two bottles of water at a nearby kiosk while at it."
-        ],
-        [
-          "Pengirim mengambil peta sambil berlari menuju kereta.",
-          "The sender grabbed a map while running toward the train."
-        ],
-        [
-          "Pengirim membeli air di setiap stasiun yang dilewati kereta.",
-          "The sender bought water at every station the train passed."
-        ]
+        "おきに",
+        "ついでに",
+        "ながら",
+        "ばかり"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "もらってきました menunjukkan pengirim sudah pergi mengambil peta dan sudah kembali.",
-          "もらってきました shows the sender already went, got the map, and returned."
+          "Tepat. 三十分[さんじゅっぷん]おきに出[で]る berarti berangkat dengan interval teratur 30 menit.",
+          "Correct. 三十分[さんじゅっぷん]おきに出[で]る means departing at 30-minute intervals."
         ],
         [
-          "Tepat. もらってきました menandai pergi mengambil sesuatu lalu kembali, dan ついでに menandai pembelian air sebagai urusan tambahan sekalian.",
-          "Correct. もらってきました indicates going to get something and returning, and ついでに marks buying water while at it."
+          "ついでに berarti “sekalian”.",
+          "ついでに means “while at it.”"
         ],
         [
-          "Teks tidak menggunakan 〜ながら maupun menyebut berlari ke kereta.",
-          "The message does not use 〜ながら or mention running to the train."
+          "ながら menempel pada akar verba.",
+          "ながら attaches to verb stems."
         ],
         [
-          "Teks tidak memakai 駅[えき]ごとに; air hanya dibeli dua botol di kios terdekat.",
-          "The text does not use 駅[えき]ごとに; only two bottles were bought at a nearby kiosk."
+          "ばかり berarti “hanya/melulu”.",
+          "ばかり means “only/just.”"
         ]
       ]
+    },
+    {
+      "id": "U14-MR-Q11",
+      "objectiveId": "G095",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk makan bekal sambil memandang dedaunan musim gugur.",
+        "Choose the best option for blank (3) for eating a bento while viewing autumn leaves."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "ながら",
+        "ついでに",
+        "おきに",
+        "ごとに"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 紅葉[こうよう]を見[み]ながら、駅弁[えきべん]を食[た]べました menggabungkan dua kegiatan bersamaan.",
+          "Correct. 紅葉[こうよう]を見[み]ながら、駅弁[えきべん]を食[た]べました pairs two simultaneous actions."
+        ],
+        [
+          "ついでに tidak menempel pada akar ます 見[み].",
+          "ついでに does not attach to ます-stem 見[み]."
+        ],
+        [
+          "おきに hanya untuk bilangan interval.",
+          "おきに is only for numeric intervals."
+        ],
+        [
+          "ごとに tidak menempel pada akar ます 見[み].",
+          "ごとに does not attach to ます-stem 見[み]."
+        ]
+      ]
+    },
+    {
+      "id": "U14-MR-Q12",
+      "objectiveId": "G098",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk membeli oleh-oleh sekalian pergi ke pemandian air panas.",
+        "Choose the best option for blank (4) for buying souvenirs while visiting the hot spring."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "ついでに",
+        "ながら",
+        "おきに",
+        "ごとに"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 温泉[おんせん]へ行[い]ったついでに berarti sekalian dalam perjalanan ke onsen.",
+          "Correct. 温泉[おんせん]へ行[い]ったついでに means while on the trip to the hot spring."
+        ],
+        [
+          "ながら tidak menempel pada bentuk た 行[い]った.",
+          "ながら does not attach to た-form 行[い]った."
+        ],
+        [
+          "おきに tidak menempel pada verba.",
+          "おきに does not attach to verbs."
+        ],
+        [
+          "ごとに menempel pada bentuk kamus untuk pengulangan, bukan sekali jalan ini.",
+          "ごとに takes dictionary form for repetition, not this one-time outing."
+        ]
+      ]
+    },
+    {
+      "id": "U14-MR-Q13",
+      "objectiveId": "G092",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: mulai sekarang, kota ini akan berangsur menjadi makin praktis.",
+        "Complete this sentence: from now on, the town will gradually become more convenient."
+      ],
+      "stem": "",
+      "explanation": [
+        "Perubahan ke masa depan memakai Vて + いきます (atau いくでしょう): 便利[べんり]になっていきます.",
+        "Future change uses Vて + いきます (or いくでしょう): 便利[べんり]になっていきます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "新[あたら]しい駅[えき]ができたら、この町[まち]はこれからもっと",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan menjadi praktis ke depannya (便利[べんり]になる + ていく) · sopan",
+            "will become convenient going forward (便利[べんり]になる + ていく) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "便利[べんり]になっていきます"
+          ],
+          [
+            "べんりになっていきます"
+          ],
+          [
+            "便利[べんり]になっていくでしょう"
+          ],
+          [
+            "べんりになっていくでしょう"
+          ]
+        ],
+        "sample": "新[あたら]しい駅[えき]ができたら、この町[まち]はこれからもっと便利[べんり]になっていきます。",
+        "traps": [
+          {
+            "patterns": [
+              "便利[べんり]になってきました",
+              "べんりになってきました"
+            ],
+            "feedback": [
+              "これから menunjuk ke masa depan, jadi gunakan 便利[べんり]になっていきます.",
+              "これから points forward, so use 便利[べんり]になっていきます."
+            ]
+          },
+          {
+            "patterns": [
+              "便利[べんり]になるいきます",
+              "べんりになるいきます"
+            ],
+            "feedback": [
+              "Gunakan bentuk て なって sebelum いきます: 便利[べんり]になっていきます.",
+              "Use て-form なって before いきます: 便利[べんり]になっていきます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U14-MR-Q14",
+      "objectiveId": "G094",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mau ke mana kamu sebentar. Jawab bahwa kamu mau pergi memfotokopi dokumen dulu lalu kembali.",
+        "Your friend asks where you are heading briefly. Reply that you will go photocopy handouts and come back."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て コピーして + きます: コピーしてきます.",
+        "Take て-form コピーして + きます: コピーしてきます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あれ、席[せき]を立[た]つんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ちょっと資料[しりょう]を",
+            "after": "。すぐ戻[もど]ります。"
+          }
+        ],
+        "cues": [
+          [
+            "pergi memfotokopi lalu kembali (コピーする + てくる) · sopan",
+            "go photocopy and come back (コピーする + てくる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "コピーしてきます"
+          ]
+        ],
+        "sample": "ちょっと資料[しりょう]をコピーしてきます。すぐ戻[もど]ります。",
+        "traps": [
+          {
+            "patterns": [
+              "コピーしていきます"
+            ],
+            "feedback": [
+              "Karena すぐ戻[もど]ります (segera kembali), pakai コピーしてきます.",
+              "With すぐ戻[もど]ります (right back), use コピーしてきます."
+            ]
+          },
+          {
+            "patterns": [
+              "コピーするきます"
+            ],
+            "feedback": [
+              "Ubah する ke bentuk て して sebelum きます: コピーしてきます.",
+              "Change する to て-form して before きます: コピーしてきます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U14-MR-Q15",
+      "objectiveId": "G098",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: sekalian pulang kerja, saya mampir membeli obat di apotek.",
+        "Complete this sentence: on the way home from work, I bought medicine at the pharmacy."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 帰[かえ]る + ついでに: 帰[かえ]るついでに.",
+        "Dictionary-form 帰[かえ]る + ついでに: 帰[かえ]るついでに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "会社[かいしゃ]から",
+            "after": "、薬局[やっきょく]で風邪薬[かぜぐすり]を買[か]いました。"
+          }
+        ],
+        "cues": [
+          [
+            "sekalian pulang (帰[かえ]る + ついでに)",
+            "on the way home (帰[かえ]る + ついでに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "帰[かえ]るついでに"
+          ],
+          [
+            "かえるついでに"
+          ]
+        ],
+        "sample": "会社[かいしゃ]から帰[かえ]るついでに、薬局[やっきょく]で風邪薬[かぜぐすり]を買[か]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "帰[かえ]りますついでに",
+              "かえりますついでに"
+            ],
+            "feedback": [
+              "Sebelum ついでに pakai bentuk biasa kamus 帰[かえ]る.",
+              "Before ついでに use plain dictionary-form 帰[かえ]る."
+            ]
+          },
+          {
+            "patterns": [
+              "帰[かえ]ってついでに",
+              "かえってついでに"
+            ],
+            "feedback": [
+              "Bentuk て tidak menempel pada ついでに: pakai 帰[かえ]るついでに.",
+              "The て-form does not attach to ついでに: use 帰[かえ]るついでに."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

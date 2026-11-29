@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Koordinator meminta semua poster lama dilepas agar poster baru bisa dipasang. Setelah dinding kosong sesuai rencana, relawan memberi kabar. Pilih kalimat yang paling tepat menggambarkan maksudnya.",
-        "The coordinator asked for all the old posters to be removed so new ones could go up. The wall is now clear as planned, and a volunteer gives an update. Choose the sentence that best expresses what they mean."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu sudah menuntaskan seluruh PR akhir pekan.",
+        "Arrange the four pieces to say you completely finished all your weekend homework."
       ],
-      "stem": "古[ふる]いポスターを全部[ぜんぶ]はがしてしまいました。",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]のうちに、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "頼[たの]まれたとおり、古[ふる]いポスターを全部[ぜんぶ]はがし終[お]わりました。",
+          "宿題[しゅくだい]を",
           [
-            "頼[たの]まれたとおり cocok dengan arahan koordinator. Semua poster lama sudah dilepas, jadi tugasnya tuntas sesuai rencana.",
-            "頼[たの]まれたとおり matches the coordinator’s instructions. All the old posters are off, so the job is finished as planned."
+            "宿題[しゅくだい]を adalah objek langsung di slot pertama.",
+            "宿題[しゅくだい]を is the direct object in slot 1."
           ]
         ],
         [
-          "古[ふる]いポスターはまだ必要[ひつよう]でしたが、間違[まちが]えて全部[ぜんぶ]はがしました。",
+          "やって",
           [
-            "間違[まちが]えて menggambarkan kekeliruan. Pada soal, koordinator memang meminta semua poster lama dilepas.",
-            "間違[まちが]えて describes a mistake. In the prompt, the coordinator wanted all the old posters taken down."
+            "Tepat. Urutannya 今日[きょう]のうちに、宿題[しゅくだい]を全部[ぜんぶ]やってしまいました。",
+            "Correct. The order is 今日[きょう]のうちに、宿題[しゅくだい]を全部[ぜんぶ]やってしまいました。"
           ]
         ],
         [
-          "古[ふる]いポスターを少[すこ]しだけはがしました。",
+          "しまいました",
           [
-            "少[すこ]しだけ berarti hanya sebagian yang dilepas. 全部[ぜんぶ] dan dinding yang sudah kosong menunjukkan semua poster lama dilepas.",
-            "少[すこ]しだけ means only some were taken down. 全部[ぜんぶ] and the cleared wall show that all the old posters were removed."
+            "しまいました menutup ketuntasan penuh di slot terakhir.",
+            "しまいました closes full completion in the final slot."
           ]
         ],
         [
-          "これから古[ふる]いポスターを全部[ぜんぶ]はがします。",
+          "全部[ぜんぶ]",
           [
-            "これから menyatakan tindakan yang baru akan dilakukan. Pada soal, dinding sudah kosong dan penutur memakai しまいました.",
-            "これから places the action in the future. In the prompt, the wall is already clear and the speaker uses しまいました."
+            "全部[ぜんぶ] menegaskan seluruh tugas di slot kedua.",
+            "全部[ぜんぶ] emphasizes all of it in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Kamu sudah menuntaskan bacaan untuk pengarahan. Perbaiki bagian dalam kurung agar kalimat melaporkan bahwa seluruh halaman yang dibutuhkan sudah dibaca.",
-        "You’ve finished the reading for the briefing. Correct the part in parentheses so the sentence reports that you finished reading all the required pages."
+        "Lengkapi kalimat berikut: buku tebal itu sudah selesai saya baca sampai halaman terakhir.",
+        "Complete this sentence: I finished reading that thick book all the way to the end."
       ],
-      "stem": "必要[ひつよう]なページは全部[ぜんぶ]（読[よ]んだしまいました）。",
-      "choices": [
-        [
-          "読[よ]んでしまいましょう",
+      "stem": "",
+      "explanation": [
+        "Ketuntasan penuh memakai Vて + しまいました: 読[よ]んでしまいました.",
+        "Full completion uses Vて + しまいました: 読[よ]んでしまいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "面白[おもしろ]かったので、分厚[ぶあつ]い小説[しょうせつ]を一晩[ひとばん]で全部[ぜんぶ]",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "読[よ]んで sudah tepat, tetapi しまいましょう mengajak seseorang menyelesaikan bacaan. Soal meminta laporan bahwa bacaannya tuntas.",
-            "読[よ]んで is correct, but しまいましょう suggests finishing the reading. The prompt asks for a report that it is done."
+            "sudah selesai membaca tuntas (読[よ]む + てしまう · lampau) · sopan",
+            "completely read through (読[よ]む + てしまう · past) · polite"
           ]
         ],
-        [
-          "読[よ]みしまいました",
+        "accepted": [
           [
-            "読[よ]み adalah pangkal dari 読[よ]みます. Gunakan 読[よ]んで untuk menyambungkan verba ke しまいました.",
-            "読[よ]み is the stem of 読[よ]みます. Use 読[よ]んで to join the verb to しまいました."
+            "読[よ]んでしまいました"
+          ],
+          [
+            "よんでしまいました"
           ]
         ],
-        [
-          "読[よ]んでしまいました",
-          [
-            "Ganti 読[よ]んだ dengan 読[よ]んで. Akhiran しまいました melaporkan bahwa kamu sudah selesai membaca halaman yang dibutuhkan.",
-            "Replace 読[よ]んだ with 読[よ]んで. The ending しまいました reports that you finished reading the required pages."
-          ]
-        ],
-        [
-          "読[よ]んでしまいます",
-          [
-            "読[よ]んで sudah tepat. Dalam konteks rencana, しまいます mengarah pada bacaan yang akan dituntaskan. Soal meminta laporan bahwa bacaan sudah selesai.",
-            "読[よ]んで is correct. In a plan, しまいます can refer to reading you intend to finish. The prompt asks for a report that you have already finished it."
-          ]
+        "sample": "面白[おもしろ]かったので、分厚[ぶあつ]い小説[しょうせつ]を一晩[ひとばん]で全部[ぜんぶ]読[よ]んでしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]むしまいました",
+              "よむしまいました"
+            ],
+            "feedback": [
+              "しまう menempel pada bentuk て (読[よ]んで): 読[よ]んでしまいました.",
+              "しまう attaches to て-form (読[よ]んで): 読[よ]んでしまいました."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]んでおきました",
+              "よんでおきました"
+            ],
+            "feedback": [
+              "ておきました untuk persiapan; untuk menuntaskan seluruh buku, pakai 読[よ]んでしまいました.",
+              "ておきました is preparation; for finishing the entire book, use 読[よ]んでしまいました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: mari kita bereskan laporan ini sampai tuntas sebelum pulang.",
+        "Complete this sentence: let’s finish writing this report completely before going home."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 書[か]いて + しまいましょう: 書[か]いてしまいましょう.",
+        "Take て-form 書[か]いて + しまいましょう: 書[か]いてしまいましょう."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "帰[かえ]る前[まえ]に、この報告書[ほうこくしょ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mari selesaikan menulis (書[か]く + てしまう · ましょう)",
+            "let’s finish writing (書[か]く + てしまう · ましょう)"
+          ]
+        ],
+        "accepted": [
+          [
+            "書[か]いてしまいましょう"
+          ],
+          [
+            "かいてしまいましょう"
+          ]
+        ],
+        "sample": "帰[かえ]る前[まえ]に、この報告書[ほうこくしょ]を書[か]いてしまいましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]くしまいましょう",
+              "かくしまいましょう"
+            ],
+            "feedback": [
+              "Ubah 書[か]く ke bentuk て 書[か]いて sebelum しまいましょう.",
+              "Change 書[か]く to て-form 書[か]いて before しまいましょう."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]いてしまいました",
+              "かいてしまいました"
+            ],
+            "feedback": [
+              "Ajakan sebelum pulang memakai ましょう: 書[か]いてしまいましょう.",
+              "An invitation before leaving uses ましょう: 書[か]いてしまいましょう."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kue di piring masih tersisa. Jawab bahwa kamu sudah memakan habis semuanya.",
+        "Your friend asks if any cake is left. Reply that you already finished eating all of it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 食[た]べて + しまいました: 全部[ぜんぶ]食[た]べてしまいました.",
+        "Take て-form 食[た]べて + しまいました: 全部[ぜんぶ]食[た]べてしまいました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "冷蔵庫[れいぞうこ]のケーキ、まだ残[のこ]っていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ごめんなさい、さっき全部[ぜんぶ]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah makan habis (食[た]べる + てしまう · lampau) · sopan",
+            "completely ate it up (食[た]べる + てしまう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "食[た]べてしまいました"
+          ],
+          [
+            "たべてしまいました"
+          ]
+        ],
+        "sample": "ごめんなさい、さっき全部[ぜんぶ]食[た]べてしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べるしまいました",
+              "たべるしまいました"
+            ],
+            "feedback": [
+              "Pakai bentuk て 食[た]べて sebelum しまいました.",
+              "Use て-form 食[た]べて before しまいました."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べておきました",
+              "たべておきました"
+            ],
+            "feedback": [
+              "Makan habis sampai tak bersisa memakai 食[た]べてしまいました.",
+              "Eating it all up takes 食[た]べてしまいました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

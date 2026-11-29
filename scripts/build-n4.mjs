@@ -119,6 +119,17 @@ function validateWordChange(data,id){
  if(data.checklist.some(({label,note})=>![label,note].every(validText)))throw Error('N4 word change checklist invalid: '+id);
 }
 
+function resolvedQuestionText(question){
+ const kind=question.kind??'mcq';
+ if(kind==='mcq')return question.options.find(option=>option.id===question.correctOptionId)?.text??'';
+ if(kind==='star-order'&&question.starOrder&&Array.isArray(question.correctOrder)){
+  const byId=new Map(question.options.map(option=>[option.id,option.text]));
+  return (question.starOrder.before??'')+question.correctOrder.map(oid=>byId.get(oid)??'').join('')+(question.starOrder.after??'');
+ }
+ if(kind==='production')return question.productionKey?.sample??question.production?.sample??'';
+ return '';
+}
+
 function validateSourceTrace({id,teaching,questions}){
  const data=teaching.sourceTrace;
  const headings=['meaning','formation','examples','usage','practice','summary'];
@@ -134,7 +145,7 @@ function validateSourceTrace({id,teaching,questions}){
  if(sources.length!==questions.length)throw Error('N4 source trace practice sources incomplete: '+id);
  for(const [questionId,source] of sources){
   const question=questions.find(q=>q.id===questionId);
-  if(!question?.options.find(option=>option.id===question.correctOptionId)?.text.endsWith(ending))throw Error('N4 source trace practice source invalid: '+questionId);
+  if(!question||!resolvedQuestionText(question).endsWith(ending))throw Error('N4 source trace practice source invalid: '+questionId);
   validateAnnotated(source,questionId+' source');
  }
 }
@@ -176,8 +187,8 @@ function validatePassiveVoice({id,teaching,questions}){
   validateAnnotated(ja,id+' passive example');
  }
  for(const question of questions){
-  const answer=question.options.find(({id})=>id===question.correctOptionId)?.text;
-  if(!data.forms.some(({polite,past})=>answer?.endsWith(polite+'。')||answer?.endsWith(past+'。')))throw Error('N4 passive voice answer has no worked form: '+question.id);
+  const answer=resolvedQuestionText(question);
+  if(!data.forms.some(({polite,past})=>answer.endsWith(polite+'。')||answer.endsWith(past+'。')))throw Error('N4 passive voice answer has no worked form: '+question.id);
  }
 }
 

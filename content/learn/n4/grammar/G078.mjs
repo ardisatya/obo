@@ -321,83 +321,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di ruang tunggu, kamu mendengar Sato sedang menelepon. Dari nada suaranya, Sato terdengar sangat gembira. Pilih bentuk 〜そうだ yang menerangkan nomina 声[こえ].",
-        "In the lounge, you overhear Sato on the phone. Sato sounds very happy. Choose the form of 〜そうだ that modifies the noun 声[こえ]."
+        "Susun empat potongan berikut untuk menyampaikan kesan visual bahwa hujan sepertinya akan segera turun.",
+        "Arrange the four pieces to state the visual impression that it looks about to rain."
       ],
-      "stem": "さっきから、佐藤[さとう]さんはとても＿＿声[こえ]で電話[でんわ]をしています。",
+      "stem": "",
+      "starOrder": {
+        "before": "空[そら]が暗[くら]いですね。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "嬉[うれ]しそうな",
+          "今[いま]にも",
           [
-            "Tepat. 嬉[うれ]しい melepaskan い menjadi 嬉[うれ]しそう, lalu memakai な karena memodifikasi nomina 声[こえ].",
-            "Correct. 嬉[うれ]しい drops い to form 嬉[うれ]しそう, then takes な to modify the noun 声[こえ]."
+            "今[いま]にも menekankan sesaat lagi di slot pertama.",
+            "今[いま]にも emphasizes any moment now in slot 1."
           ]
         ],
         [
-          "嬉[うれ]しいそうな",
+          "降[ふ]りそう",
           [
-            "Huruf い pada 嬉[うれ]しい wajib dibuang sebelum そう untuk menyatakan kesan suara yang terdengar gembira.",
-            "The final い of 嬉[うれ]しい must be dropped before そう to express a cheerful-sounding impression."
+            "Tepat. Urutannya 空[そら]が暗[くら]いですね。今[いま]にも雨[あめ]が降[ふ]りそうです。",
+            "Correct. The order is 空[そら]が暗[くら]いですね。今[いま]にも雨[あめ]が降[ふ]りそうです。"
           ]
         ],
         [
-          "嬉[うれ]しそうに",
+          "です",
           [
-            "嬉[うれ]しそうに memodifikasi verba (mis. 嬉[うれ]しそうに話[はな]す), sedangkan di sini kata yang diikuti adalah nomina 声[こえ].",
-            "嬉[うれ]しそうに modifies a verb (e.g., 嬉[うれ]しそうに話[はな]す), whereas here it directly precedes the noun 声[こえ]."
+            "です menutup kalimat sopan di slot terakhir.",
+            "です closes the polite sentence in the final slot."
           ]
         ],
         [
-          "嬉[うれ]しさそうな",
+          "雨[あめ]が",
           [
-            "Sisipan さ hanya dipakai untuk いい (よさそう) dan ない (なさそう), bukan adjektiva biasa seperti 嬉[うれ]しい.",
-            "Inserting さ is reserved for irregular いい (よさそう) and ない (なさそう), not regular adjectives like 嬉[うれ]しい."
+            "雨[あめ]が adalah subjek hujan di slot kedua.",
+            "雨[あめ]が is the subject in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Seorang pelajar ingin berkata “Hari ini kelihatannya tidak ada waktu untuk mampir ke toko buku”, tetapi salah membentuk kesan dari ない. Pilih perbaikan yang tepat.",
-        "A learner wants to say “It looks like there won’t be time to stop by the bookstore today,” but formed the impression of ない incorrectly. Choose the right correction."
+        "Lengkapi kalimat kesan visual berikut: kue itu terlihat sangat lezat.",
+        "Complete this visual impression: that cake looks very delicious."
       ],
-      "stem": "仕事[しごと]が多[おお]いので、今日[きょう]は本屋[ほんや]に寄[よ]る時間[じかん]が（なそうです）。",
-      "choices": [
-        [
-          "仕事[しごと]が多[おお]いので、今日[きょう]は本屋[ほんや]に寄[よ]る時間[じかん]がないそうです。",
+      "stem": "",
+      "explanation": [
+        "Buang い pada おいしい lalu tambahkan そうです: おいしそうです.",
+        "Drop い from おいしい and add そうです: おいしそうです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ショーケースのいちごケーキ、とても",
+            "after": "ね。"
+          }
+        ],
+        "cues": [
           [
-            "ないそうです berarti kabar dari orang lain (“katanya tidak ada waktu”), bukan penilaianmu sendiri dari tumpukan pekerjaan.",
-            "ないそうです means hearsay (“I heard there is no time”), not your own assessment from seeing a pile of work."
+            "terlihat enak (おいしい + そうだ) · sopan",
+            "looks delicious (おいしい + そうだ) · polite"
           ]
         ],
-        [
-          "仕事[しごと]が多[おお]いので、今日[きょう]は本屋[ほんや]に寄[よ]る時間[じかん]がなくそうです。",
+        "accepted": [
           [
-            "Adjektiva ない tidak diubah ke bentuk く sebelum そうです; bentuk yang benar menyisipkan さ.",
-            "ない does not change to く before そうです; the irregular stem inserts さ instead."
+            "おいしそうです"
           ]
         ],
-        [
-          "仕事[しごと]が多[おお]いので、今日[きょう]は本屋[ほんや]に寄[よ]る時間[じかん]がなさそうです。",
-          [
-            "Tepat. Bentuk kesan tampilan dari ない selalu menyisipkan さ menjadi なさそうです (“tampaknya tidak ada”).",
-            "Correct. The appearance form of ない always inserts さ to become なさそうです (“looks like there isn’t any”)."
-          ]
-        ],
-        [
-          "仕事[しごと]が多[おお]いので、今日[きょう]は本屋[ほんや]に寄[よ]る時間[じかん]がなのそうです。",
-          [
-            "Partikel の tidak pernah disisipkan di antara ない dan そうです.",
-            "The particle の is never inserted between ない and そうです."
-          ]
+        "sample": "ショーケースのいちごケーキ、とてもおいしそうですね。",
+        "traps": [
+          {
+            "patterns": [
+              "おいしいそうです"
+            ],
+            "feedback": [
+              "おいしいそうです bermakna kabar angin (“katanya enak”); kesan tampilan memakai おいしそうです.",
+              "おいしいそうです means hearsay (“I heard it’s good”); visual impression uses おいしそうです."
+            ]
+          },
+          {
+            "patterns": [
+              "おいしくそうです"
+            ],
+            "feedback": [
+              "Jangan ubah い menjadi く sebelum そうです: おいしそうです.",
+              "Do not change い to く before そうです: おいしそうです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: kancing bajumu tampaknya hampir lepas.",
+        "Complete this sentence: the button on your shirt looks about to fall off."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ambil akar ます 取[と]れ + そうです: 取[と]れそうです.",
+        "Take ます-stem 取[と]れ + そうです: 取[と]れそうです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あ、シャツのボタンが",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "sepertinya akan lepas (取[と]れる + そうだ) · sopan",
+            "looks about to come off (取[と]れる + そうだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "取[と]れそうです"
+          ],
+          [
+            "とれそうです"
+          ]
+        ],
+        "sample": "あ、シャツのボタンが取[と]れそうですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "取[と]れるそうです",
+              "とれるそうです"
+            ],
+            "feedback": [
+              "取[と]れるそうです berarti kabar angin; untuk kesan tampak hampir lepas, pakai akar ます 取[と]れそうです.",
+              "取[と]れるそうです is hearsay; for looking about to come off, use ます-stem 取[と]れそうです."
+            ]
+          },
+          {
+            "patterns": [
+              "取[と]れてそうです",
+              "とれてそうです"
+            ],
+            "feedback": [
+              "Bukan bentuk て; gunakan akar ます 取[と]れ + そうです.",
+              "Not て-form; use ます-stem 取[と]れ + そうです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu menunjuk tas di katalog. Jawab bahwa tas itu kelihatan ringan.",
+        "Your friend points to a bag in a catalog. Reply that it looks light."
+      ],
+      "stem": "",
+      "explanation": [
+        "Buang い dari 軽[かる]い + そうです: 軽[かる]そうです.",
+        "Drop い from 軽[かる]い + そうです: 軽[かる]そうです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このリュック、旅行[りょこう]にどう思[おも]いますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "デザインもよくて、とても",
+            "after": "ね。"
+          }
+        ],
+        "cues": [
+          [
+            "kelihatan ringan (軽[かる]い + そうだ) · sopan",
+            "looks light (軽[かる]い + そうだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "軽[かる]そうです"
+          ],
+          [
+            "かるそうです"
+          ]
+        ],
+        "sample": "デザインもよくて、とても軽[かる]そうですね。",
+        "traps": [
+          {
+            "patterns": [
+              "軽[かる]いそうです",
+              "かるいそうです"
+            ],
+            "feedback": [
+              "軽[かる]いそうです berarti “katanya ringan” (kabar); kesan visual memakai 軽[かる]そうです.",
+              "軽[かる]いそうです means “I heard it’s light” (hearsay); visual appearance uses 軽[かる]そうです."
+            ]
+          },
+          {
+            "patterns": [
+              "軽[かる]くそうです",
+              "かるくそうです"
+            ],
+            "feedback": [
+              "Hapus い langsung tanpa く: 軽[かる]そうです.",
+              "Drop い directly without く: 軽[かる]そうです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

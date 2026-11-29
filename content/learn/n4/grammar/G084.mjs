@@ -321,83 +321,259 @@ export default {
     },
     {
       "number": 3,
-      "skill": "meaning",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog singkat berikut, lalu pilih kesimpulan yang paling tepat mengenai sikap pembicara B.",
-        "Read the short dialogue below and choose the conclusion that best matches speaker B’s attitude."
+        "Susun empat potongan berikut untuk menyatakan keyakinan kuat bahwa temanmu pasti akan lulus.",
+        "Arrange the four pieces to state strong confidence that your friend will surely pass."
       ],
-      "stem": "A：雨[あめ]が降[ふ]ってきたね。ピクニック、中止[ちゅうし]になるかな。\nB：天気予報[てんきよほう]では午後[ごご]から晴[は]れるって言[い]っていたよ。きっと大丈夫[だいじょうぶ]だよ。",
+      "stem": "",
+      "starOrder": {
+        "before": "毎日[まいにち]頑張[がんば]ったから、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          ["B sudah memastikan bahwa piknik hari ini resmi dibatalkan oleh panitia.","B has confirmed that the organizers officially canceled today’s picnic."],
+          "合格[ごうかく]する",
           [
-            "B justru meyakinkan A bahwa piknik tidak apa-apa, bukan mengumumkan pembatalan.",
-            "B is actually reassuring A that the picnic will be fine, not announcing a cancellation."
+            "Tepat. Urutannya 毎日[まいにち]頑張[がんば]ったから、試験[しけん]にはきっと合格[ごうかく]するよ。",
+            "Correct. The order is 毎日[まいにち]頑張[がんば]ったから、試験[しけん]にはきっと合格[ごうかく]するよ。"
           ]
         ],
         [
-          ["B ragu apakah hujan akan berhenti dan menilai kemungkinan cerah sangat kecil.","B doubts the rain will stop and thinks there is little chance it will clear up."],
+          "きっと",
           [
-            "きっと大丈夫[だいじょうぶ]だよ mengekspresikan keyakinan tinggi, bukan keraguan bahwa hujan sulit berhenti.",
-            "きっと大丈夫[だいじょうぶ]だよ expresses strong confidence, not doubt about the rain stopping."
+            "きっと menegaskan keyakinan kuat di slot kedua.",
+            "きっと stresses strong confidence in slot 2."
           ]
         ],
         [
-          ["B melihat langsung matahari sudah keluar dan langit sekarang sudah cerah.","B can see that the sun has come out and the sky is already clear."],
+          "よ",
           [
-            "B mendasarkan keyakinannya pada prakiraan cuaca siang nanti, bukan pengamatan bahwa langit sudah cerah sekarang.",
-            "B bases the prediction on the afternoon weather forecast, not on already seeing clear skies now."
+            "よ menutup dukungan hangat di slot terakhir.",
+            "よ closes the warm reassurance in the final slot."
           ]
         ],
         [
-          ["B sangat yakin piknik akan baik-baik saja karena prakiraan cuaca menyebut siang akan cerah.","B is confident the picnic will be fine because the forecast says it will clear up in the afternoon."],
+          "試験[しけん]には",
           [
-            "Tepat. きっと大丈夫[だいじょうぶ]だよ menyatakan keyakinan kuat B yang didasarkan pada informasi prakiraan cuaca.",
-            "Correct. きっと大丈夫[だいじょうぶ]だよ conveys B’s strong reassurance grounded in the weather forecast."
+            "試験[しけん]には menyebut ujian yang dimaksud di slot pertama.",
+            "試験[しけん]には names the exam in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Karena dia sudah tidur lebih awal kemarin, saya yakin hari ini dia sudah sehat”, tetapi mencampur きっと dengan かもしれません. Pilih perbaikan yang paling alami.",
-        "A learner wants to say “Because she went to bed early yesterday, I’m sure she’s feeling well today,” but mixed きっと with かもしれません. Choose the most natural revision."
+        "Lengkapi kalimat keyakinan kuat berikut: besok pasti cerah.",
+        "Complete this strong-conviction sentence: tomorrow will surely be sunny."
       ],
-      "stem": "昨日[きのう]早[はや]く寝[ね]たから、今日[きょう]はきっと元気[げんき]かもしれません。",
-      "choices": [
-        [
-          "昨日[きのう]早[はや]く寝[ね]たから、今日[きょう]は元気[げんき]きっとです。",
+      "stem": "",
+      "explanation": [
+        "きっと berpasangan alami dengan でしょう untuk keyakinan kuat: きっと晴[は]れるでしょう.",
+        "きっと pairs naturally with でしょう for strong conviction: きっと晴[は]れるでしょう."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夕方[ゆうがた]の空[そら]が赤[あか]いので、明日[あした]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Posisi きっと tidak boleh diletakkan di antara kata sifat 元気[げんき] dan です.",
-            "きっと cannot be placed between the adjective 元気[げんき] and です."
+            "pasti cerah (きっと + 晴[は]れる + でしょう)",
+            "will surely be sunny (きっと + 晴[は]れる + でしょう)"
           ]
         ],
-        [
-          "昨日[きのう]早[はや]く寝[ね]たから、今日[きょう]はきっと元気[げんき]だと思[おも]います。",
+        "accepted": [
           [
-            "Tepat. Mengganti かもしれません menjadi だと思[おも]います membuat tingkat keyakinannya selaras dengan きっと.",
-            "Correct. Replacing かもしれません with だと思[おも]います aligns the predicate’s certainty with きっと."
+            "きっと晴[は]れるでしょう"
+          ],
+          [
+            "きっとはれるでしょう"
+          ],
+          [
+            "きっと晴[は]れます"
+          ],
+          [
+            "きっとはれます"
           ]
         ],
-        [
-          "昨日[きのう]早[はや]く寝[ね]たから、今日[きょう]はきっと元気[げんき]だかもしれません。",
-          [
-            "Kalimat ini masih mencampur きっと dengan かもしれません, sekaligus keliru menaruh だ sebelum かもしれません.",
-            "This still clashes きっと with かもしれません and also wrongly inserts だ before かもしれません."
-          ]
-        ],
-        [
-          "昨日[きのう]早[はや]く寝[ね]たから、今日[きょう]はきっと元気[げんき]だでしょう。",
-          [
-            "Sebelum でしょう, kopula だ pada adjektiva な harus dihilangkan sehingga 元気[げんき]だでしょう tidak gramatikal.",
-            "Before でしょう, the copula だ on a な-adjective must be dropped, making 元気[げんき]だでしょう ungrammatical."
-          ]
+        "sample": "夕方[ゆうがた]の空[そら]が赤[あか]いので、明日[あした]はきっと晴[は]れるでしょう。",
+        "traps": [
+          {
+            "patterns": [
+              "きっと晴[は]れるかもしれません",
+              "きっとはれるかもしれません"
+            ],
+            "feedback": [
+              "きっと (keyakinan tinggi) tidak cocok dipasangkan dengan かもしれません (ketidakpastian rendah). Pakai きっと晴[は]れるでしょう.",
+              "きっと (high certainty) clashes with かもしれません (low certainty). Use きっと晴[は]れるでしょう."
+            ]
+          },
+          {
+            "patterns": [
+              "もし晴[は]れるでしょう",
+              "もしはれるでしょう"
+            ],
+            "feedback": [
+              "もし dipakai untuk pengandaian (“seandainya”), bukan keyakinan kuat. Pakai きっと晴[は]れるでしょう.",
+              "もし is for hypotheticals (“if”), not strong confidence. Use きっと晴[は]れるでしょう."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat dukungan berikut: dengan kerja kerasmu, semuanya pasti baik-baik saja.",
+        "Complete this encouraging sentence: you practiced so hard, so it will surely be fine."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan きっと + 大丈夫[だいじょうぶ]です.",
+        "Use きっと + 大丈夫[だいじょうぶ]です."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あれだけ練習[れんしゅう]したんですから、",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "pasti baik-baik saja (きっと + 大丈夫[だいじょうぶ]) · sopan",
+            "surely fine (きっと + 大丈夫[だいじょうぶ]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "きっと大丈夫[だいじょうぶ]です"
+          ],
+          [
+            "きっとだいじょうぶです"
+          ]
+        ],
+        "sample": "あれだけ練習[れんしゅう]したんですから、きっと大丈夫[だいじょうぶ]ですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "あまり大丈夫[だいじょうぶ]です",
+              "あまりだいじょうぶです"
+            ],
+            "feedback": [
+              "あまり dipakai bersama negatif; untuk dukungan penuh keyakinan, pakai きっと大丈夫[だいじょうぶ]です.",
+              "あまり pairs with negatives; for confident encouragement, use きっと大丈夫[だいじょうぶ]です."
+            ]
+          },
+          {
+            "patterns": [
+              "きっと大丈夫[だいじょうぶ]かもしれません",
+              "きっとだいじょうぶかもしれません"
+            ],
+            "feedback": [
+              "Hindari menggabungkan きっと dengan かもしれません: pakai きっと大丈夫[だいじょうぶ]です.",
+              "Avoid pairing きっと with かもしれません: use きっと大丈夫[だいじょうぶ]です."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu khawatir apakah kue buatannya akan disukai keluarga. Tenangkan dengan mengatakan bahwa mereka pasti menyukainya.",
+        "Your friend worries whether their family will like the cake. Reassure them that they will surely be pleased."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan きっと喜[よろこ]びます (atau きっと喜[よろこ]んでくれます).",
+        "Use きっと喜[よろこ]びます (or きっと喜[よろこ]んでくれます)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このケーキ、家族[かぞく]は喜[よろこ]んでくれるでしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "こんなにきれいでおいしそうですから、",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "pasti senang (きっと + 喜[よろこ]ぶ) · sopan",
+            "will surely be delighted (きっと + 喜[よろこ]ぶ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "きっと喜[よろこ]びます"
+          ],
+          [
+            "きっとよろこびます"
+          ],
+          [
+            "きっと喜[よろこ]んでくれます"
+          ],
+          [
+            "きっとよろこんでくれます"
+          ],
+          [
+            "きっと喜[よろこ]ぶでしょう"
+          ],
+          [
+            "きっとよろこぶでしょう"
+          ]
+        ],
+        "sample": "こんなにきれいでおいしそうですから、きっと喜[よろこ]びますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "きっと喜[よろこ]ぶかもしれません",
+              "きっとよろこぶかもしれません"
+            ],
+            "feedback": [
+              "きっと menuntut tingkat keyakinan tinggi, bukan かもしれません: きっと喜[よろこ]びます.",
+              "きっと requires strong certainty, not かもしれません: きっと喜[よろこ]びます."
+            ]
+          },
+          {
+            "patterns": [
+              "全然[ぜんぜん]喜[よろこ]びます",
+              "ぜんぜんよろこびます"
+            ],
+            "feedback": [
+              "全然[ぜんぜん] berpasangan dengan negatif; untuk “pasti senang”, pakai きっと喜[よろこ]びます.",
+              "全然[ぜんぜん] pairs with negatives; for “surely delighted,” use きっと喜[よろこ]びます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

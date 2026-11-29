@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu dan rekanmu tadi meletakkan minuman di atas meja. Sekarang koordinator bertanya apa yang sudah siap di meja itu. Pilih kalimat yang berfokus pada keadaan minuman saat meja diperiksa.",
-        "You and a coworker put drinks on the table earlier. The coordinator now asks what is ready on that table. Choose the sentence that focuses on the state of the drinks when the table is checked."
+        "Susun empat potongan berikut untuk melaporkan bahwa kalender sudah terpasang di dinding.",
+        "Arrange the four pieces to report that a calendar is hanging on the wall."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "見[み]てください。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "飲[の]み物[もの]を机[つくえ]の上[うえ]に置[お]いておきました。",
+          "かけて",
           [
-            "置[お]いておきました cocok untuk melaporkan tindakan persiapan tadi. Koordinator meminta laporan tentang apa yang sudah tersedia di meja sekarang.",
-            "置[お]いておきました fits a report on what you did earlier to prepare. The coordinator is asking what is ready on the table now."
+            "Tepat. Urutannya 見[み]てください。壁[かべ]に新[あたら]しいカレンダーがかけてあります。",
+            "Correct. The order is 見[み]てください。壁[かべ]に新[あたら]しいカレンダーがかけてあります。"
           ]
         ],
         [
-          "飲[の]み物[もの]を机[つくえ]の上[うえ]に置[お]いておきます。",
+          "壁[かべ]に",
           [
-            "置[お]いておきます dalam rencana berarti kamu akan menaruh minuman lebih dulu. Di soal, minumannya sudah diletakkan dan sedang diperiksa.",
-            "置[お]いておきます in a plan means you’ll put the drinks out ahead of time. In the prompt, they’re already there and the table is being checked."
+            "壁[かべ]に menyebut lokasi dinding di slot pertama.",
+            "壁[かべ]に gives the wall location in slot 1."
           ]
         ],
         [
-          "飲[の]み物[もの]を机[つくえ]の上[うえ]に置[お]いてください。",
+          "あります",
           [
-            "置[お]いてください meminta orang lain menaruh minuman di meja. Koordinator bertanya tentang keadaan yang sudah terlihat.",
-            "置[お]いてください asks someone else to put the drinks on the table. The coordinator is asking about the state that can already be seen."
+            "あります menutup keadaan hasil di slot terakhir.",
+            "あります closes the resultant state in the final slot."
           ]
         ],
         [
-          "飲[の]み物[もの]が机[つくえ]の上[うえ]に置[お]いてあります。",
+          "新[あたら]しいカレンダーが",
           [
-            "置[お]いてあります menunjukkan bahwa minumannya sudah diletakkan dengan sengaja dan masih ada di atas meja saat diperiksa.",
-            "置[お]いてあります says someone deliberately put out the drinks and they are still on the table when it is checked."
+            "新[あたら]しいカレンダーが menandai benda dengan が di slot kedua.",
+            "新[あたら]しいカレンダーが marks the item with が in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seseorang sengaja menata kursi untuk tamu. Kamu sedang melihat susunannya. Perbaiki bagian dalam kurung dengan 〜てあります untuk melaporkan hasil yang terlihat sekarang.",
-        "Someone deliberately arranged the chairs for the guests. You’re looking at the arrangement. Correct the part in parentheses with 〜てあります to report the result you can see now."
+        "Lengkapi kalimat berikut: di atas meja, piring-piring sudah tertata rapi.",
+        "Complete this sentence: plates are already arranged on the table."
       ],
-      "stem": "お客[きゃく]さんのために椅子[いす]が（並[なら]んであります）。",
-      "choices": [
-        [
-          "並[なら]んでいます",
+      "stem": "",
+      "explanation": [
+        "Keadaan hasil dari tindakan transitif memakai が + Vて + あります: 並[なら]べてあります.",
+        "The resultant state of a transitive action uses が + Vて + あります: 並[なら]べてあります."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "テーブルの上[うえ]に、お皿[さら]がきれいに",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "並[なら]んでいます menggambarkan kursi yang berjejer. Soal meminta 〜てあります untuk melaporkan susunan itu sebagai hasil tindakan seseorang.",
-            "並[なら]んでいます describes the chairs as being in rows. The prompt asks for 〜てあります to present that arrangement as the result of someone’s action."
+            "sudah tertata (並[なら]べる + てある) · sopan",
+            "are arranged (並[なら]べる + てある) · polite"
           ]
         ],
-        [
-          "並[なら]べてあります",
+        "accepted": [
           [
-            "並[なら]べて berasal dari verba transitif 並[なら]べる, yaitu menata sesuatu. Dengan あります, hasil penataan dilaporkan sebagai keadaan yang terlihat sekarang.",
-            "並[なら]べて comes from the transitive verb 並[なら]べる, to arrange something. With あります, it reports the arrangement you can see now."
+            "並[なら]べてあります"
+          ],
+          [
+            "ならべてあります"
           ]
         ],
-        [
-          "並[なら]べてありました",
-          [
-            "並[なら]べて sudah tepat. Akhiran ありました melaporkan keadaan pada waktu lampau. Soal meminta keadaan yang sedang kamu lihat sekarang.",
-            "並[なら]べて is correct. The ending ありました reports the state at a past time. The prompt asks about the state you can see now."
-          ]
-        ],
-        [
-          "並[なら]んであります",
-          [
-            "並[なら]んで berasal dari 並[なら]ぶ, yaitu berjejer. Untuk menyatakan hasil tindakan menata kursi, gunakan 並[なら]べて dari 並[なら]べる.",
-            "並[なら]んで comes from 並[なら]ぶ, to be in a row. To report the result of arranging the chairs, use 並[なら]べて from 並[なら]べる."
-          ]
+        "sample": "テーブルの上[うえ]に、お皿[さら]がきれいに並[なら]べてあります。",
+        "traps": [
+          {
+            "patterns": [
+              "並[なら]べています",
+              "ならべています"
+            ],
+            "feedback": [
+              "Dengan subjek お皿[さら]が (tanpa pelaku), keadaan hasil memakai 並[なら]べてあります.",
+              "With subject お皿[さら]が (no actor mentioned), resultant state uses 並[なら]べてあります."
+            ]
+          },
+          {
+            "patterns": [
+              "並[なら]べるあります",
+              "ならべるあります"
+            ],
+            "feedback": [
+              "Pakai bentuk て 並[なら]べて sebelum あります.",
+              "Use て-form 並[なら]べて before あります."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: di pintu depan sudah tertempel pemberitahuan libur.",
+        "Complete this sentence: a notice is posted on the entrance door."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 貼[は]って + あります: 貼[は]ってあります.",
+        "Take て-form 貼[は]って + あります: 貼[は]ってあります."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "入口[いりぐち]のドアに休[やす]みのお知[し]らせが",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah tertempel (貼[は]る + てある) · sopan",
+            "is posted (貼[は]る + てある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "貼[は]ってあります"
+          ],
+          [
+            "はってあります"
+          ]
+        ],
+        "sample": "入口[いりぐち]のドアに休[やす]みのお知[し]らせが貼[は]ってあります。",
+        "traps": [
+          {
+            "patterns": [
+              "貼[は]っています",
+              "はっています"
+            ],
+            "feedback": [
+              "Untuk melaporkan keadaan hasil pemberitahuan yang terpasang (お知[し]らせが), pakai 貼[は]ってあります.",
+              "To report the posted state of the notice (お知[し]らせが), use 貼[は]ってあります."
+            ]
+          },
+          {
+            "patterns": [
+              "貼[は]るあります",
+              "はるあります"
+            ],
+            "feedback": [
+              "Ubah 貼[は]る ke bentuk て 貼[は]って sebelum あります.",
+              "Change 貼[は]る to て-form 貼[は]って before あります."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah jendela kelas sudah dibuka untuk ventilasi. Jawab bahwa jendelanya sudah dalam keadaan terbuka.",
+        "Your friend asks if the classroom window has been opened. Reply that it is already left open."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba transitif 開[あ]ける + てあります: 開[あ]けてあります.",
+        "Transitive 開[あ]ける + てあります: 開[あ]けてあります."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "換気[かんき]のために窓[まど]を開[あ]けましょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "あ、もう",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah dibuka/terbuka (開[あ]ける + てある) · sopan",
+            "is already opened (開[あ]ける + てある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "開[あ]けてあります"
+          ],
+          [
+            "あけてあります"
+          ]
+        ],
+        "sample": "あ、もう開[あ]けてありますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "開[あ]けておきます",
+              "あけておきます"
+            ],
+            "feedback": [
+              "Karena sudah terbuka sekarang (あ、もう…よ), laporkan keadaannya dengan 開[あ]けてあります.",
+              "Because it is already open now (あ、もう…よ), report the state with 開[あ]けてあります."
+            ]
+          },
+          {
+            "patterns": [
+              "開[あ]けるあります",
+              "あけるあります"
+            ],
+            "feedback": [
+              "Gunakan bentuk て 開[あ]けて sebelum あります.",
+              "Use て-form 開[あ]けて before あります."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

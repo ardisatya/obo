@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu mulai bertanya arah kepada petugas stasiun saat masih membentangkan peta di meja. Pilih bentuk yang menunjukkan kedua tindakan itu bertumpang tindih.",
-        "You start asking the station attendant for directions while you’re still unfolding the map on the counter. Choose the form that shows the two actions overlap."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu berjalan ke stasiun sambil mendengarkan musik.",
+        "Arrange the four pieces to say you walk to the station while listening to music."
       ],
-      "stem": "地図[ちず]を＿＿、駅員[えきいん]に道[みち]を聞[き]きました。",
+      "stem": "",
+      "starOrder": {
+        "before": "毎朝[まいあさ]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "広[ひろ]げながら",
+          "駅[えき]まで",
           [
-            "広[ひろ]げながら menunjukkan bahwa kamu masih membentangkan peta ketika mulai bertanya arah. Kedua tindakan berlangsung pada bagian waktu yang sama.",
-            "広[ひろ]げながら shows you were still unfolding the map when you started asking for directions. The two actions overlap."
+            "Tepat. Urutannya 毎朝[まいあさ]、音楽[おんがく]を聞[き]きながら駅[えき]まで歩[ある]きます。",
+            "Correct. The order is 毎朝[まいあさ]、音楽[おんがく]を聞[き]きながら駅[えき]まで歩[ある]きます。"
           ]
         ],
         [
-          "広[ひろ]げたまま",
+          "音楽[おんがく]を",
           [
-            "広[ひろ]げたまま menunjukkan bahwa peta sudah dibentangkan dan tetap terbuka saat kamu bertanya. Di soal, kamu masih membentangkannya.",
-            "広[ひろ]げたまま says the map is already unfolded and stays open while you ask. In the prompt, you are still unfolding it."
+            "音楽[おんがく]を adalah objek tindakan pendamping di slot pertama.",
+            "音楽[おんがく]を is the background action’s object in slot 1."
           ]
         ],
         [
-          "広[ひろ]げる前[まえ]に",
+          "歩[ある]きます",
           [
-            "広[ひろ]げる前[まえ]に menempatkan pertanyaan sebelum kamu mulai membentangkan peta. Di soal, kegiatan itu sudah dimulai saat kamu bertanya.",
-            "広[ひろ]げる前[まえ]に puts the question before you start unfolding the map. In the prompt, you have already started unfolding it when you ask."
+            "歩[ある]きます menutup tindakan utama di slot terakhir.",
+            "歩[ある]きます closes the main action in the final slot."
           ]
         ],
         [
-          "広[ひろ]げてから",
+          "聞[き]きながら",
           [
-            "広[ひろ]げてから menempatkan pertanyaan setelah peta selesai dibentangkan. Di soal, kamu mulai bertanya sebelum selesai membentangkannya.",
-            "広[ひろ]げてから puts the question after you finish unfolding the map. In the prompt, you start asking while you are still unfolding it."
+            "聞[き]きながら menyambungkan kegiatan pendamping di slot kedua.",
+            "聞[き]きながら links the simultaneous action in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Kamu membahas perjalanan berikutnya sambil melihat foto. Perbaiki bagian dalam kurung dengan mempertahankan makna “sambil”.",
-        "You discuss the next trip while looking at photos. Correct the part in parentheses and keep the meaning “while.”"
+        "Lengkapi kalimat berikut: jangan berjalan sambil melihat layar ponsel.",
+        "Complete this sentence: do not walk while looking at your smartphone."
       ],
-      "stem": "写真[しゃしん]を（見[み]てながら）、次[つぎ]の旅行[りょこう]の話[はなし]をしました。",
-      "choices": [
-        [
-          "見[み]ますながら",
+      "stem": "",
+      "explanation": [
+        "ながら menempel pada akar ます 見[み]: 見[み]ながら.",
+        "ながら attaches to ます-stem 見[み]: 見[み]ながら."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "危[あぶ]ないので、スマホを",
+            "after": "歩[ある]かないでください。"
+          }
+        ],
+        "cues": [
           [
-            "見[み]ます masih memuat ます. Untuk kegiatan melihat foto yang menyertai obrolan, lepas ます sebelum menambahkan ながら.",
-            "見[み]ます still has ます. To make looking at the photos accompany the conversation, drop ます before adding ながら."
+            "sambil melihat (見[み]る + ながら)",
+            "while looking at (見[み]る + ながら)"
           ]
         ],
-        [
-          "見[み]るながら",
+        "accepted": [
           [
-            "見[み]る adalah bentuk kamus. Soal membutuhkan bentuk pangkal 見[み] sebelum ながら.",
-            "見[み]る is the dictionary form. This sentence needs the stem 見[み] before ながら."
+            "見[み]ながら"
+          ],
+          [
+            "みながら"
           ]
         ],
-        [
-          "見[み]ながら",
-          [
-            "Ganti bentuk て, 見[み]て, dengan pangkal 見[み] dari 見[み]ます. 見[み]ながら menunjukkan bahwa kamu melihat foto saat membahas perjalanan.",
-            "Replace the て-form 見[み]て with 見[み], the stem of 見[み]ます. 見[み]ながら says you look at the photos while discussing the trip."
-          ]
-        ],
-        [
-          "見[み]てから",
-          [
-            "見[み]てから menempatkan obrolan sesudah melihat foto. Di soal, kamu melihat foto saat obrolan berlangsung.",
-            "見[み]てから puts the conversation after looking at the photos. In the prompt, you are looking at them during the conversation."
-          ]
+        "sample": "危[あぶ]ないので、スマホを見[み]ながら歩[ある]かないでください。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]るながら",
+              "みるながら"
+            ],
+            "feedback": [
+              "ながら menempel pada akar ます 見[み], bukan bentuk kamus: 見[み]ながら.",
+              "ながら attaches to ます-stem 見[み], not dictionary form: 見[み]ながら."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]てながら",
+              "みてながら"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て sebelum ながら: 見[み]ながら.",
+              "Do not use て-form before ながら: 見[み]ながら."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: saya mengobrol bersama teman sambil makan siang.",
+        "Complete this sentence: I chatted with my friend while eating lunch."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます 食[た]べ + ながら: 食[た]べながら.",
+        "Take ます-stem 食[た]べ + ながら: 食[た]べながら."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "友達[ともだち]と昼[ひる]ごはんを",
+            "after": "、旅行[りょこう]の話[はなし]をしました。"
+          }
+        ],
+        "cues": [
+          [
+            "sambil makan (食[た]べる + ながら)",
+            "while eating (食[た]べる + ながら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "食[た]べながら"
+          ],
+          [
+            "たべながら"
+          ]
+        ],
+        "sample": "友達[ともだち]と昼[ひる]ごはんを食[た]べながら、旅行[りょこう]の話[はなし]をしました。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べるながら",
+              "たべるながら"
+            ],
+            "feedback": [
+              "Buang る untuk akar ます 食[た]べ sebelum ながら: 食[た]べながら.",
+              "Drop る for ます-stem 食[た]べ before ながら: 食[た]べながら."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べてながら",
+              "たべてながら"
+            ],
+            "feedback": [
+              "Gunakan akar ます 食[た]べ, bukan bentuk て: 食[た]べながら.",
+              "Use ます-stem 食[た]べ, not て-form: 食[た]べながら."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana kamu bisa menghafal kosakata meski sibuk bekerja. Jawab bahwa kamu menghafalnya sambil naik kereta.",
+        "Your friend asks how you study vocabulary while working. Reply that you memorize words while riding the train."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます 乗[の]り + ながら: 電車[でんしゃ]に乗[の]りながら.",
+        "Take ます-stem 乗[の]り + ながら: 電車[でんしゃ]に乗[の]りながら."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "仕事[しごと]が忙[いそが]しいのに、いつ単語[たんご]を覚[おぼ]えていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "毎朝[まいあさ]、電車[でんしゃ]に",
+            "after": "覚[おぼ]えています。"
+          }
+        ],
+        "cues": [
+          [
+            "sambil naik kereta (乗[の]る + ながら)",
+            "while riding (乗[の]る + ながら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "乗[の]りながら"
+          ],
+          [
+            "のりながら"
+          ]
+        ],
+        "sample": "毎朝[まいあさ]、電車[でんしゃ]に乗[の]りながら覚[おぼ]えています。",
+        "traps": [
+          {
+            "patterns": [
+              "乗[の]るながら",
+              "のるながら"
+            ],
+            "feedback": [
+              "Ubah 乗[の]る ke akar ます 乗[の]り sebelum ながら: 乗[の]りながら.",
+              "Change 乗[の]る to ます-stem 乗[の]り before ながら: 乗[の]りながら."
+            ]
+          },
+          {
+            "patterns": [
+              "乗[の]ってながら",
+              "のってながら"
+            ],
+            "feedback": [
+              "Pakai akar ます 乗[の]り, bukan bentuk て: 乗[の]りながら.",
+              "Use ます-stem 乗[の]り, not て-form: 乗[の]りながら."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

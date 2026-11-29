@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N4-U15-P1",
+  "title": [
+    "Pagi sebelum presentasi kelompok",
+    "The morning before our group presentation"
+  ],
+  "segments": [
+    "今日[きょう]は発表[はっぴょう]の日[ひ]です。昨日[きのう]のうちに配[くば]る資料[しりょう]は全部[ぜんぶ]印刷[いんさつ]し",
+    {
+      "blank": 1
+    },
+    "。教室[きょうしつ]に着[つ]くと、黒板[こくばん]に今日[きょう]の発表[はっぴょう]の順番[じゅんばん]が書[か]い",
+    {
+      "blank": 2
+    },
+    "。準備[じゅんび]はばっちりだと思[おも]ったのに、うっかりメモを家[いえ]に忘[わす]れ",
+    {
+      "blank": 3
+    },
+    "。開始[かいし]十分前[じゅっぷんまえ]にはまだメンバーが全員[ぜんいん]そろっ",
+    {
+      "blank": 4
+    },
+    "が、なんとか間[ま]に合[あ]いました。"
+  ]
+};
+
 export default {
   "id": "U15-MR",
   "unitId": "U15",
   "title": [
     "Mini-review Unit 15 · Persiapan dan hasil",
-    "Unit 15 Mini-review · Preparations and results"
+    "Unit 15 Mini-review · Preparation and outcomes"
   ],
   "questions": [
     {
@@ -11,68 +38,68 @@ export default {
       "objectiveId": "G099",
       "skill": "nuance",
       "prompt": [
-        "Teman-teman akan berkunjung malam ini, jadi kamu ingin memesan kue lebih dulu pagi ini sebagai persiapan. Pilih bentuk yang paling tepat.",
-        "Friends are visiting tonight, so you want to reserve a cake ahead of time this morning in preparation. Choose the best form."
+        "Pilih bentuk yang tepat untuk tindakan persiapan lebih dulu sebelum rapat.",
+        "Choose the right form for preparing something ahead of a meeting."
       ],
-      "stem": "今夜[こんや]友達[ともだち]が来[く]るので、午前中[ごぜんちゅう]にケーキを予約[よやく]して＿＿。",
+      "stem": "会議[かいぎ]の前[まえ]に、資料[しりょう]を十部[じゅうぶ]コピーして＿＿。",
       "options": [
-        "あります",
         "おきます",
-        "ばかりいます",
-        "いませんでした"
+        "あります",
+        "しまいます",
+        "ばかりいます"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "予約[よやく]してあります melaporkan keadaan hasil yang sudah tersedia, sedangkan di sini pembicara menyatakan rencana menyiapkan terlebih dulu (ケーキを).",
-          "予約[よやく]してあります reports an already prepared state (usually with が), whereas here the speaker states an action done ahead of time."
+          "Tepat. コピーしておきます menyatakan persiapan yang dilakukan lebih dulu.",
+          "Correct. コピーしておきます states preparing copies in advance."
         ],
         [
-          "Tepat. Vて形[けい] + おきます menyatakan melakukan suatu tindakan lebih dulu demi kebutuhan yang akan datang.",
-          "Correct. て-form + おきます expresses doing something ahead of time in preparation for later."
+          "てあります dipakai untuk melaporkan keadaan hasil dengan partikel が.",
+          "てあります reports an existing state with particle が."
         ],
         [
-          "予約[よやく]してばかりいます berarti terus-menerus memesan saja hingga berlebihan.",
-          "予約[よやく]してばかりいます means doing nothing but making reservations."
+          "てしまいます tidak bernuansa persiapan demi rapat nanti.",
+          "てしまいます does not express preparing ahead for the meeting."
         ],
         [
-          "予約[よやく]していませんでした berarti saat itu di masa lalu tidak sedang memesan.",
-          "予約[よやく]していませんでした means was not reserving at a past time."
+          "てばかりいます berarti melulu memfotokopi saja.",
+          "てばかりいます means doing nothing but photocopying."
         ]
       ]
     },
     {
       "id": "U15-MR-Q2",
       "objectiveId": "G100",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Kamu masuk ke ruang pertemuan dan melihat jendela sudah sengaja dibuka sebelumnya agar udara segar masuk. Pilih ungkapan yang paling tepat.",
-        "You enter the meeting room and see that the window has been intentionally opened beforehand to let fresh air in. Choose the best expression."
+        "Pilih partikel dan bentuk yang tepat untuk melaporkan keadaan buku yang tertata di rak.",
+        "Choose the right form reporting the resultant state of books lined up on a shelf."
       ],
-      "stem": "涼[すず]しい風[かぜ]が入[はい]るように、窓[まど]が＿＿。",
+      "stem": "棚[たな]に新[あたら]しい本[ほん]がきれいに並[なら]べて＿＿。",
       "options": [
-        "開[あ]けてあります",
-        "開[あ]いてあります",
-        "開[あ]けてばかりいます",
-        "開[あ]けてしまいました"
+        "おきます",
+        "あります",
+        "しまいます",
+        "いました"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. 他動詞[たどうし]て形[けい] (開[あ]けて) + あります menyatakan keadaan hasil yang masih bertahan karena seseorang sengaja melakukannya sebelumnya.",
-          "Correct. Transitive て-form (開[あ]けて) + あります reports a state still holding because someone intentionally prepared it."
+          "おきます membutuhkan objek dengan を dan pelaku aktif.",
+          "おきます takes を for active preparation."
         ],
         [
-          "開[あ]く adalah verba intransitif (自動詞[じどうし]); pola 〜てある memakai verba transitif (他動詞[たどうし]) yaitu 開[あ]けてあります.",
-          "開[あ]く is intransitive; 〜てある requires a transitive verb, giving 開[あ]けてあります."
+          "Tepat. 本[ほん]が並[なら]べてあります melaporkan keadaan hasil yang tampak di rak.",
+          "Correct. 本[ほん]が並[なら]べてあります reports the arranged state visible on the shelf."
         ],
         [
-          "開[あ]けてばかりいます berarti terus-menerus membuka jendela saja.",
-          "開[あ]けてばかりいます means doing nothing but opening the window."
+          "しまいます membutuhkan を untuk menuntaskan tindakan.",
+          "しまいます takes を for completing an action."
         ],
         [
-          "開[あ]けてしまいました menandakan ketuntasan atau penyesalan, bukan keadaan siap yang masih bertahan dengan partikel が.",
-          "開[あ]けてしまいました expresses completion or regret, not a prepared state paired with が."
+          "並[なら]べていました berarti seseorang sedang menatanya di masa lalu (dengan を).",
+          "並[なら]べていました means someone was lining them up (with を)."
         ]
       ]
     },
@@ -81,292 +108,604 @@ export default {
       "objectiveId": "G101",
       "skill": "nuance",
       "prompt": [
-        "Kamu ingin menuntaskan seluruh laporan minggu ini sebelum jam pulang agar akhir pekan terasa tenang. Pilih ungkapan yang menekankan penuntasan penuh.",
-        "You want to finish the entire weekly report completely before leaving work so you can enjoy a calm weekend. Choose the expression emphasizing full completion."
+        "Pilih bentuk yang tepat untuk menyatakan tuntas mengerjakan seluruh soal.",
+        "Choose the right form to express completely finishing all questions."
       ],
-      "stem": "今日[きょう]のうちに、今週[こんしゅう]のレポートを全部[ぜんぶ]書[か]いて＿＿たいです。",
+      "stem": "簡単[かんたん]だったので、テストを二十分[にじゅっぷん]で全部[ぜんぶ]終[お]わらせて＿＿。",
       "options": [
-        "あり",
-        "しまい",
-        "いなかっ",
-        "ばかりい"
+        "おきました",
+        "しまいました",
+        "ありました",
+        "ばかりいました"
       ],
       "answer": 1,
       "feedback": [
         [
-          "てある melaporkan keadaan hasil, tidak digabungkan dengan たい untuk keinginan menuntaskan tugas.",
-          "てある reports an existing prepared state and is not combined with たい to express wanting to finish a task."
+          "おきました berarti menyiapkan untuk tujuan lain, bukan menuntaskan tes.",
+          "おきました means preparing for later, not finishing a test completely."
         ],
         [
-          "Tepat. 書[か]いてしまいたいです (Vて + しまう dalam fungsi penuntasan) menekankan keinginan menyelesaikan pekerjaan sampai tuntas.",
-          "Correct. 書[か]いてしまいたいです (completion 〜てしまう) emphasizes bringing the task completely to an end."
+          "Tepat. 全部[ぜんぶ]終[お]わらせてしまいました menekankan ketuntasan penuh.",
+          "Correct. 全部[ぜんぶ]終[お]わらせてしまいました highlights complete completion."
         ],
         [
-          "ていなかった adalah bentuk lampau negatif dan tidak dapat diikuti たい.",
-          "ていなかった is past negative and cannot attach to たい."
+          "ありました tidak cocok dengan objek を.",
+          "ありました does not pair with object marker を."
         ],
         [
-          "てばかりいる menyatakan kegiatan yang berlebihan, tidak cocok untuk keinginan menyelesaikan laporan.",
-          "てばかりいる describes overdoing one activity, which clashes with wanting to finish a report."
+          "ばかりいました berarti cuma melakukan itu melulu.",
+          "ばかりいました means doing nothing else."
         ]
       ]
     },
     {
       "id": "U15-MR-Q4",
-      "objectiveId": "G102",
+      "objectiveId": "G103",
       "skill": "context",
       "prompt": [
-        "Baca dialog singkat berikut. B menyesal karena tanpa sengaja menjatuhkan cangkir kesayangan hingga pecah.",
-        "Read the short dialogue below. B regrets accidentally dropping and breaking their favorite mug."
+        "Pilih bentuk yang tepat untuk kegiatan yang sedang berlangsung kemarin sore.",
+        "Choose the right form for an activity in progress yesterday afternoon."
       ],
-      "stem": "A: どうしたんですか、元気[げんき]がないですね。\nB: 朝[あさ]、お気[き]に入[い]りのカップを落[お]として＿＿んです。",
+      "stem": "昨日[きのう]の午後[ごご]二時[にじ]は、図書館[としょかん]でレポートを書[か]いて＿＿。",
       "options": [
-        "おいた",
-        "あった",
-        "しまった",
-        "いなかった"
+        "います",
+        "いました",
+        "おきます",
+        "あります"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "落[お]としておいた berarti sengaja menjatuhkan untuk persiapan, tidak masuk akal di konteks ini.",
-          "落[お]としておいた would mean dropping it on purpose in preparation, which makes no sense here."
+          "います adalah waktu sekarang, tidak cocok dengan 昨日[きのう]の午後[ごご]二時[にじ].",
+          "います is present tense, clashing with 昨日[きのう]の午後[ごご]二時[にじ]."
         ],
         [
-          "落[お]としてあった berarti dibiarkan jatuh secara sengaja oleh seseorang, tidak menggambarkan penyesalan B.",
-          "落[お]としてあった implies it was deliberately left dropped, missing B’s regret."
+          "Tepat. 書[か]いていました menyatakan kegiatan yang sedang berlangsung di masa lalu.",
+          "Correct. 書[か]いていました states an action in progress in the past."
         ],
         [
-          "Tepat. 落[お]としてしまった (〜てしまう dalam fungsi penyesalan/hasil tak diinginkan) menyampaikan kekeliruan yang disesali pembicara.",
-          "Correct. 落[お]としてしまった (regretful 〜てしまう) conveys an accidental, unwanted outcome."
+          "おきます adalah kala non-lampau.",
+          "おきます is non-past."
         ],
         [
-          "落[お]としていなかった berarti tidak sedang menjatuhkan, tidak menjelaskan mengapa B murung.",
-          "落[お]としていなかった means was not dropping it, failing to explain B’s gloomy mood."
+          "あります tidak cocok untuk kegiatan aktif penulis.",
+          "あります does not fit an active ongoing writing action."
         ]
       ]
     },
     {
       "id": "U15-MR-Q5",
-      "objectiveId": "G103",
-      "skill": "context",
+      "objectiveId": "G105",
+      "skill": "nuance",
       "prompt": [
-        "Baca dialog tentang kejadian gempa kecil semalam. B menjelaskan kegiatan yang sedang ia lakukan persis saat gempa terasa.",
-        "Read the dialogue about the small earthquake last night. B explains what they were doing right when it shook."
+        "Pilih bentuk yang paling tepat untuk keluhan terlalu banyak bermain ponsel.",
+        "Choose the best form for complaining about looking at a phone nonstop."
       ],
-      "stem": "A: ゆうべの地震[じしん]のとき、何[なに]をしていましたか。\nB: ちょうど晩[ばん]ごはんを＿＿。",
+      "stem": "休[やす]みの日[ひ]、部屋[へや]でスマホを見[み]て＿＿います。",
       "options": [
-        "作[つく]っていました",
-        "作[つく]っておきます",
-        "作[つく]ってあります",
-        "作[つく]ってばかりいます"
+        "おき",
+        "しまい",
+        "ばかり",
+        "あり"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. Vて形[けい] + いました (作[つく]っていました) menggambarkan tindakan yang sedang berlangsung pada satu titik waktu di masa lalu.",
-          "Correct. て-form + いました (作[つく]っていました) describes an activity in progress at a specific moment in the past."
+          "見[み]ておきいます bukan bentuk yang valid.",
+          "見[み]ておきいます is ungrammatical."
         ],
         [
-          "作[つく]っておきます menyatakan persiapan untuk masa mendatang, tidak menjawab pertanyaan tentang semalam.",
-          "作[つく]っておきます states future preparation and does not answer what was happening last night."
+          "見[み]てしまいいます bukan bentuk yang valid.",
+          "見[み]てしまいいます is ungrammatical."
         ],
         [
-          "作[つく]ってあります melaporkan keadaan makanan yang sudah disiapkan sebelumnya, bukan kegiatan yang sedang berlangsung saat gempa.",
-          "作[つく]ってあります reports a prepared result, not an ongoing action during the quake."
+          "Tepat. 見[み]てばかりいます mengeluhkan cuma melihat ponsel terus.",
+          "Correct. 見[み]てばかりいます complains about doing nothing but looking at the phone."
         ],
         [
-          "作[つく]ってばかりいます berarti saat ini selalu memasak saja, tidak cocok dengan pertanyaan lampau.",
-          "作[つく]ってばかりいます means currently doing nothing but cooking, which mismatches a past question."
+          "見[み]てありいます bukan bentuk yang valid.",
+          "見[み]てありいます is ungrammatical."
         ]
       ]
     },
     {
       "id": "U15-MR-Q6",
-      "objectiveId": "G104",
-      "skill": "nuance",
+      "objectiveId": "G099",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Saat kamu sampai di stasiun pukul tujuh pagi, hujan belum turun sehingga kamu tidak perlu membuka payung waktu itu.",
-        "When you arrived at the station at seven in the morning, it was not raining yet, so you did not need to open your umbrella then."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu sudah mengecek rute kereta lebih dulu.",
+        "Arrange the four pieces to say you looked up the train route in advance."
       ],
-      "stem": "朝[あさ]七時[しちじ]に駅[えき]へ着[つ]いたとき、雨[あめ]はまだ＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "迷[まよ]わないように、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "options": [
-        "降[ふ]っていました",
-        "降[ふ]っていませんでした",
-        "降[ふ]っておきました",
-        "降[ふ]ってありました"
+        "調[しら]べて",
+        "行[い]き方[かた]を",
+        "おきました",
+        "事前[じぜん]に"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "降[ふ]っていました berarti hujan sedang turun saat itu, bertentangan dengan konteks dan kata まだ.",
-          "降[ふ]っていました means it was raining then, contradicting both the context and まだ."
+          "Tepat. Urutannya 迷[まよ]わないように、事前[じぜん]に行[い]き方[かた]を調[しら]べておきました。",
+          "Correct. The order is 迷[まよ]わないように、事前[じぜん]に行[い]き方[かた]を調[しら]べておきました。"
         ],
         [
-          "Tepat. Vて形[けい] + いませんでした (降[ふ]っていませんでした) menyatakan kegiatan atau kejadian yang tidak sedang berlangsung pada titik waktu lampau.",
-          "Correct. て-form + いませんでした (降[ふ]っていませんでした) shows something was not happening at that past moment."
+          "行[い]き方[かた]を adalah objek langsung di slot kedua.",
+          "行[い]き方[かた]を is the direct object in slot 2."
         ],
         [
-          "ておく dipakai untuk persiapan sengaja manusia, bukan fenomena hujan.",
-          "ておく expresses intentional human preparation, not weather like rain."
+          "おきました menutup persiapan lebih dulu di slot terakhir.",
+          "おきました closes the advance preparation in the final slot."
         ],
         [
-          "てある memakai verba transitif untuk hasil tindakan sengaja, tidak dipakai dengan 雨[あめ]が降[ふ]る.",
-          "てある takes a transitive verb for an intentional result and cannot be used with 雨[あめ]が降[ふ]る."
+          "事前[じぜん]に menegaskan “sebelumnya” di slot pertama.",
+          "事前[じぜん]に emphasizes “beforehand” in slot 1."
         ]
       ]
     },
     {
       "id": "U15-MR-Q7",
-      "objectiveId": "G105",
-      "skill": "nuance",
+      "objectiveId": "G102",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Ujian minggu depan sudah dekat, tetapi adikmu terus bermain gim ponsel hingga tugas sekolahnya terbengkalai. Pilih ungkapan yang tepat.",
-        "Next week’s exam is right around the corner, yet your younger brother keeps playing phone games nonstop while neglecting his homework. Choose the best expression."
+        "Susun empat potongan berikut untuk menyatakan penyesalan karena tertidur di kereta dan terlewat stasiun.",
+        "Arrange the four pieces to express regret that you fell asleep and passed your station."
       ],
-      "stem": "来週[らいしゅう]テストなのに、弟[おとうと]はスマホでゲームを＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "疲[つか]れていて、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "してあります",
-        "しておきます",
-        "してばかりいます",
-        "していませんでした"
+        "降[お]りる駅[えき]を",
+        "電車[でんしゃ]の中[なか]で",
+        "しまいました",
+        "乗[の]り過[す]ごして"
       ],
-      "answer": 2,
+      "answer": 3,
       "feedback": [
         [
-          "してあります menyatakan keadaan hasil yang sudah disiapkan, bukan kebiasaan yang menyita perhatian secara berlebihan.",
-          "してあります reports a prepared state, not an activity taking up too much attention."
+          "降[お]りる駅[えき]を adalah objek langsung di slot kedua.",
+          "降[お]りる駅[えき]を is the direct object in slot 2."
         ],
         [
-          "しておきます berarti melakukan lebih dulu sebagai persiapan, tidak sesuai dengan keluhan di sini.",
-          "しておきます means doing ahead of time in preparation, which does not fit this complaint."
+          "電車[でんしゃ]の中[なか]で menyebut lokasi di slot pertama.",
+          "電車[でんしゃ]の中[なか]で gives the location in slot 1."
         ],
         [
-          "Tepat. Vて形[けい] + ばかりいます menyatakan satu kegiatan yang terus dilakukan sampai mendominasi waktu atau perhatian.",
-          "Correct. て-form + ばかりいます expresses doing one activity so much that it crowds out everything else."
+          "しまいました menutup penyesalan di slot terakhir.",
+          "しまいました closes the regret in the final slot."
         ],
         [
-          "していませんでした berarti tidak sedang bermain di waktu lampau, berlawanan dengan konteks.",
-          "していませんでした means was not playing in the past, the opposite of the context."
+          "Tepat. Urutannya 疲[つか]れていて、電車[でんしゃ]の中[なか]で降[お]りる駅[えき]を乗[の]り過[す]ごしてしまいました。",
+          "Correct. The order is 疲[つか]れていて、電車[でんしゃ]の中[なか]で降[お]りる駅[えき]を乗[の]り過[す]ごしてしまいました。"
         ]
       ]
     },
     {
       "id": "U15-MR-Q8",
-      "objectiveId": "G099",
-      "skill": "correction",
+      "objectiveId": "G104",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya akan memeriksa jadwal kereta terlebih dulu sebelum berangkat besok”, tetapi salah membentuk 〜ておく. Pilih perbaikan yang benar.",
-        "A learner wants to say “I will check the train schedule in advance before leaving tomorrow,” but formed 〜ておく incorrectly. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa saat itu belum ada siapa pun di ruang rapat.",
+        "Arrange the four pieces to say nobody had arrived in the meeting room yet."
       ],
-      "stem": "明日[あした]出[で]かける前[まえ]に、電車[でんしゃ]の時間[じかん]を（調[しら]べたおきます）。",
+      "stem": "",
+      "starOrder": {
+        "before": "八時半[はちじはん]に",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
       "options": [
-        "明日[あした]出[で]かける前[まえ]に、電車[でんしゃ]の時間[じかん]を調[しら]べておきます。",
-        "明日[あした]出[で]かける前[まえ]に、電車[でんしゃ]の時間[じかん]を調[しら]べるおきます。",
-        "明日[あした]出[で]かける前[まえ]に、電車[でんしゃ]の時間[じかん]を調[しら]べにおきます。",
-        "明日[あした]出[で]かける前[まえ]に、電車[でんしゃ]の時間[じかん]を調[しら]べてあります。"
+        "まだ誰[だれ]も",
+        "来[き]て",
+        "着[つ]いたとき、",
+        "いませんでした"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Sebelum おきます, kata kerja harus diubah ke bentuk て: 調[しら]べる → 調[しら]べておきます.",
-          "Correct. Before おきます, put the verb in the て-form: 調[しら]べる → 調[しら]べておきます."
+          "まだ誰[だれ]も membuka negasi “belum seorang pun” di slot kedua.",
+          "まだ誰[だれ]も opens “nobody yet” in slot 2."
         ],
         [
-          "Bentuk kamus 調[しら]べる tidak bisa langsung diikuti おきます.",
-          "The dictionary form 調[しら]べる cannot connect directly to おきます."
+          "Tepat. Urutannya 八時半[はちじはん]に着[つ]いたとき、まだ誰[だれ]も来[き]ていませんでした。",
+          "Correct. The order is 八時半[はちじはん]に着[つ]いたとき、まだ誰[だれ]も来[き]ていませんでした。"
         ],
         [
-          "Tidak ada pola pangkal ます + に + おきます untuk menyatakan persiapan.",
-          "Adding に before おきます is ungrammatical here."
+          "着[つ]いたとき、 menetapkan titik waktu lampau di slot pertama.",
+          "着[つ]いたとき、 sets the past time point in slot 1."
         ],
         [
-          "調[しら]べてあります melaporkan keadaan yang sudah selesai diperiksa (biasanya dengan が), bukan rencana tindakan persiapan sebelum berangkat.",
-          "調[しら]べてあります reports an already completed state (typically with が), not a planned preparation."
+          "いませんでした menutup negatif lampau di slot terakhir.",
+          "いませんでした closes the past negative in the final slot."
         ]
       ]
     },
     {
       "id": "U15-MR-Q9",
-      "objectiveId": "G102",
-      "skill": "correction",
+      "objectiveId": "G099",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya tidak sengaja salah naik kereta”, tetapi salah menyambungkan bentuk verba dengan しまいました. Pilih perbaikan yang benar.",
-        "A learner wants to say “I accidentally got on the wrong train,” but connected the verb to しまいました incorrectly. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk mencetak bahan presentasi lebih dulu kemarin.",
+        "Choose the best option for blank (1) for printing handouts ahead of time yesterday."
       ],
-      "stem": "急[いそ]いでいたので、電車[でんしゃ]を（間違[まちが]えるしまいました）。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "急[いそ]いでいたので、電車[でんしゃ]を間違[まちが]えたしまいました。",
-        "急[いそ]いでいたので、電車[でんしゃ]を間違[まちが]えしまいました。",
-        "急[いそ]いでいたので、電車[でんしゃ]を間違[まちが]えてしまいました。",
-        "急[いそ]いでいたので、電車[でんしゃ]を間違[まちが]えてありました。"
+        "ておきました",
+        "てありました",
+        "ていませんでした",
+        "てばかりいました"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk た (間違[まちが]えた) tidak dipakai sebelum しまいました.",
-          "The た-form (間違[まちが]えた) cannot precede しまいました."
+          "Tepat. 印刷[いんさつ]しておきました menyatakan persiapan matang sehari sebelumnya.",
+          "Correct. 印刷[いんさつ]しておきました states thorough preparation the day before."
         ],
         [
-          "Pangkal ます (間違[まちが]え) tidak dapat disambungkan langsung dengan しまいました.",
-          "The ます-stem (間違[まちが]え) does not attach directly to しまいました."
+          "てありました melaporkan keadaan impersonal, sedangkan kalimat ini menyatakan tindakan persiapan penulis.",
+          "てありました reports an impersonal state, whereas this states the writer’s preparation."
         ],
         [
-          "Tepat. Pola 〜てしまう memerlukan bentuk て: 間違[まちが]える → 間違[まちが]えてしまいました untuk kekeliruan yang disesali.",
-          "Correct. 〜てしまう requires the て-form: 間違[まちが]える → 間違[まちが]えてしまいました for an unintended mistake."
+          "ていませんでした bertentangan dengan 準備[じゅんび]はばっちり (persiapan sempurna).",
+          "ていませんでした clashes with 準備[じゅんび]はばっちり (well prepared)."
         ],
         [
-          "間違[まちが]えてありました tidak wajar karena 〜てある menyatakan keadaan hasil yang sengaja disiapkan.",
-          "間違[まちが]えてありました is unnatural because 〜てある describes an intentionally prepared state."
+          "てばかりいました bernuansa mengeluh cuma mencetak terus.",
+          "てばかりいました complains about doing nothing but printing."
         ]
       ]
     },
     {
       "id": "U15-MR-Q10",
-      "objectiveId": "G101",
-      "skill": "exam",
+      "objectiveId": "G100",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan singkat panitia acara berikut, lalu pilih kesimpulan yang paling sesuai.",
-        "Read the short event committee note below and choose the conclusion that best matches it."
+        "Pilih pengisi rumpang (2) untuk urutan presentasi yang sudah tertulis di papan tulis.",
+        "Choose the best option for blank (2) for the presentation order already written on the board."
       ],
-      "stem": "会場[かいじょう]の机[つくえ]はもう並[なら]べてあります。配[くば]る資料[しりょう]も、さっき全部[ぜんぶ]箱[はこ]に入[い]れてしまいました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Meja di aula belum ditata dan materi belum dimasukkan ke dalam kotak.",
-          "The tables in the hall have not been arranged yet, and the handouts are not boxed."
-        ],
-        [
-          "Panitia menyesal karena salah membuang semua materi yang akan dibagikan.",
-          "The committee regrets accidentally throwing away all the handouts."
-        ],
-        [
-          "Panitia baru akan menata meja setelah acara selesai nanti sore.",
-          "The committee will only arrange the tables after the event ends this afternoon."
-        ],
-        [
-          "Meja sudah tertata rapi sebagai hasil persiapan, dan seluruh materi yang akan dibagikan sudah tuntas dimasukkan ke kotak.",
-          "The tables are already arranged in preparation, and all the handouts have been completely packed into boxes."
-        ]
+        "てありました",
+        "ておきました",
+        "てしまいました",
+        "てばかりいました"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "並[なら]べてあります dan 全部[ぜんぶ]入[い]れてしまいました justru menunjukkan kedua persiapan sudah beres.",
-          "並[なら]べてあります and 全部[ぜんぶ]入[い]れてしまいました show that both preparations are already done."
+          "Tepat. 順番[じゅんばん]が書[か]いてありました melaporkan keadaan hasil yang tampak saat masuk kelas.",
+          "Correct. 順番[じゅんばん]が書[か]いてありました reports the written state seen upon arriving."
         ],
         [
-          "Di sini 全部[ぜんぶ]入[い]れてしまいました memakai makna penuntasan tugas, bukan penyesalan atau kesalahan membuang materi.",
-          "Here 全部[ぜんぶ]入[い]れてしまいました expresses completing the task thoroughly, not accidentally discarding handouts."
+          "ておきました memerlukan pelaku + を, bukan 順番[じゅんばん]が.",
+          "ておきました takes an actor + を, not 順番[じゅんばん]が."
         ],
         [
-          "もう並[なら]べてあります berarti meja sudah ditata sejak sebelumnya, bukan baru akan ditata sore nanti.",
-          "もう並[なら]べてあります means the tables are already arranged, not waiting until after the event."
+          "てしまいました tidak cocok dengan 順番[じゅんばん]が.",
+          "てしまいました does not pair with 順番[じゅんばん]が."
         ],
         [
-          "Tepat. 並[なら]べてあります melaporkan keadaan meja yang sudah disiapkan, dan 全部[ぜんぶ]入[い]れてしまいました menegaskan penuntasan pengemasan seluruh materi.",
-          "Correct. 並[なら]べてあります reports the prepared state of the tables, and 全部[ぜんぶ]入[い]れてしまいました emphasizes completing the packing of all handouts."
+          "てばかりいました tidak cocok dengan 順番[じゅんばん]が.",
+          "てばかりいました does not pair with 順番[じゅんばん]が."
         ]
       ]
+    },
+    {
+      "id": "U15-MR-Q11",
+      "objectiveId": "G102",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk kelalaian lupa membawa catatan di rumah.",
+        "Choose the best option for blank (3) for accidentally forgetting notes at home."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "てしまいました",
+        "ておきました",
+        "てありました",
+        "ていました"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. うっかり忘[わす]れてしまいました menyatakan penyesalan atas kelalaian tak sengaja.",
+          "Correct. うっかり忘[わす]れてしまいました expresses regret over an accidental slip."
+        ],
+        [
+          "ておきました berarti sengaja meninggalkannya sebagai persiapan.",
+          "ておきました implies leaving them on purpose."
+        ],
+        [
+          "てありました tidak dipakai untuk kelalaian lupa membawa barang.",
+          "てありました is not used for forgetting an item."
+        ],
+        [
+          "ていました tidak membawa nuansa penyesalan kuat bersama うっかり.",
+          "ていました lacks the regret nuance paired with うっかり."
+        ]
+      ]
+    },
+    {
+      "id": "U15-MR-Q12",
+      "objectiveId": "G104",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk keadaan anggota belum berkumpul lengkap 10 menit sebelum mulai.",
+        "Choose the best option for blank (4) saying all members had not gathered yet 10 minutes before start."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "ていませんでした",
+        "ていました",
+        "ておきました",
+        "てしまいました"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. まだ全員[ぜんいん]そろっていませんでしたが berarti belum semuanya hadir saat itu.",
+          "Correct. まだ全員[ぜんいん]そろっていませんでしたが means everyone had not gathered yet."
+        ],
+        [
+          "まだ tidak berpasangan dengan afirmatif ていました di sini.",
+          "まだ does not pair with affirmative ていました here."
+        ],
+        [
+          "そろっておきました tidak gramatikal untuk verba intransitif そろう.",
+          "そろっておきました is unnatural for intransitive そろう."
+        ],
+        [
+          "そろってしまいました bertentangan dengan まだ dan なんとか間[ま]に合[あ]いました.",
+          "そろってしまいました contradicts まだ and なんとか間[ま]に合[あ]いました."
+        ]
+      ]
+    },
+    {
+      "id": "U15-MR-Q13",
+      "objectiveId": "G100",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: di atas meja, bunga sudah tertata dalam vas (atau diletakkan).",
+        "Complete this sentence: flowers are already placed/arranged on the desk."
+      ],
+      "stem": "",
+      "explanation": [
+        "Keadaan hasil memakai が + 飾[かざ]ってあります (atau 置[お]いてあります).",
+        "Resultant state uses が + 飾[かざ]ってあります (or 置[お]いてあります)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "机[つくえ]の上[うえ]にきれいな花[はな]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah diletakkan/dipajang (置[お]く／飾[かざ]る + てある) · sopan",
+            "are placed/displayed (置[お]く / 飾[かざ]る + てある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "置[お]いてあります"
+          ],
+          [
+            "おいてあります"
+          ],
+          [
+            "飾[かざ]ってあります"
+          ],
+          [
+            "かざってあります"
+          ]
+        ],
+        "sample": "机[つくえ]の上[うえ]にきれいな花[はな]が飾[かざ]ってあります。",
+        "traps": [
+          {
+            "patterns": [
+              "置[お]いています",
+              "おいています",
+              "飾[かざ]っています",
+              "かざっています"
+            ],
+            "feedback": [
+              "Dengan subjek 花[はな]が, laporkan keadaan hasil dengan 置[お]いてあります／飾[かざ]ってあります.",
+              "With subject 花[はな]が, report the resultant state with 置[お]いてあります / 飾[かざ]ってあります."
+            ]
+          },
+          {
+            "patterns": [
+              "置[お]くあります",
+              "おくあります"
+            ],
+            "feedback": [
+              "Pakai bentuk て 置[お]いて sebelum あります.",
+              "Use て-form 置[お]いて before あります."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U15-MR-Q14",
+      "objectiveId": "G101",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah PR liburan masih tersisa. Jawab dengan bangga bahwa kamu sudah menyelesaikannya tuntas kemarin.",
+        "Your friend asks if you still have vacation homework left. Reply that you already finished it all yesterday."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ketuntasan penuh memakai やってしまいました atau 終[お]わらせてしまいました.",
+        "Full completion uses やってしまいました or 終[お]わらせてしまいました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "休[やす]みの宿題[しゅくだい]、まだ残[のこ]っていますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、昨日[きのう]全部[ぜんぶ]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sudah mengerjakan tuntas (やる + てしまう · lampau) · sopan",
+            "completely finished doing it (やる + てしまう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "やってしまいました"
+          ],
+          [
+            "終[お]わらせてしまいました"
+          ],
+          [
+            "おわらせてしまいました"
+          ]
+        ],
+        "sample": "いいえ、昨日[きのう]全部[ぜんぶ]やってしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "やるしまいました"
+            ],
+            "feedback": [
+              "Ubah やる ke bentuk て やって sebelum しまいました: やってしまいました.",
+              "Change やる to て-form やって before しまいました: やってしまいました."
+            ]
+          },
+          {
+            "patterns": [
+              "やってばかりいました"
+            ],
+            "feedback": [
+              "てばかりいました bermakna mengeluh; untuk selesai tuntas, pakai やってしまいました.",
+              "てばかりいました complains; for finished completely, use やってしまいました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U15-MR-Q15",
+      "objectiveId": "G105",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi keluhan berikut: akhir-akhir ini kamu makan makanan manis terus-terusan.",
+        "Complete this complaint: lately I have been eating nothing but sweets."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 食[た]べて + ばかりいます: 食[た]べてばかりいます.",
+        "Take て-form 食[た]べて + ばかりいます: 食[た]べてばかりいます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "最近[さいきん]、甘[あま]いものばかりほしくて、おかしを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "hanya makan terus (食[た]べる + てばかりいる) · sopan",
+            "doing nothing but eat (食[た]べる + てばかりいる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "食[た]べてばかりいます"
+          ],
+          [
+            "たべてばかりいます"
+          ]
+        ],
+        "sample": "最近[さいきん]、甘[あま]いものばかりほしくて、おかしを食[た]べてばかりいます。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べたばかりいます",
+              "たべたばかりいます"
+            ],
+            "feedback": [
+              "Gunakan bentuk て 食[た]べて sebelum ばかりいます: 食[た]べてばかりいます.",
+              "Use て-form 食[た]べて before ばかりいます: 食[た]べてばかりいます."
+            ]
+          },
+          {
+            "patterns": [
+              "食[た]べるばかりいます",
+              "たべるばかりいます"
+            ],
+            "feedback": [
+              "Pakai bentuk て 食[た]べて sebelum ばかりいます.",
+              "Use て-form 食[た]べて before ばかりいます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -300,83 +300,253 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Tujuan semulamu ke kantor pos adalah mengirim paket. Kamu ingin menyampaikan secara eksplisit bahwa kamu akan sekalian membeli perangko di sana. Pilih penghubungnya.",
-        "Your original reason for going to the post office is to send a package. You want to make it explicit that you’ll take the opportunity to buy stamps there too. Choose the connector."
+        "Susun empat potongan berikut untuk menyatakan bahwa sekalian jalan-jalan pagi, kamu membeli koran.",
+        "Arrange the four pieces to say while out for a walk, you bought bread on the way."
       ],
-      "stem": "荷物[にもつ]を出[だ]しに郵便局[ゆうびんきょく]へ行[い]く＿＿、切手[きって]を買[か]います。",
+      "stem": "",
+      "starOrder": {
+        "before": "朝[あさ]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "ついでに",
+          "ついでに、",
           [
-            "ついでに menunjukkan bahwa perjalanan untuk mengirim paket memberi kesempatan untuk sekalian membeli perangko.",
-            "ついでに shows that the trip to send a package gives you a chance to buy stamps too."
+            "ついでに、 menyambungkan kesempatan “sekalian” di slot kedua.",
+            "ついでに、 links the “while at it” opportunity in slot 2."
           ]
         ],
         [
-          "とき",
+          "散歩[さんぽ]の",
           [
-            "とき memberi tahu kapan kamu membeli perangko. Soal meminta penghubung yang secara eksplisit menyampaikan bahwa kamu membeli perangko sekalian.",
-            "とき tells you when you will buy stamps. The prompt asks for a connector that explicitly presents the purchase as an extra errand."
+            "散歩[さんぽ]の menghubungkan nomina utama dengan ついでに di slot pertama.",
+            "散歩[さんぽ]の links the main noun to ついでに in slot 1."
           ]
         ],
         [
-          "前[まえ]に",
+          "買[か]いました",
           [
-            "前[まえ]に menempatkan pembelian perangko sebelum berangkat ke kantor pos. Di soal, kamu membelinya di kantor pos saat mengurus paket.",
-            "前[まえ]に puts the purchase before the trip to the post office. In the prompt, you buy the stamps there on the same outing as sending the package."
+            "買[か]いました menutup tindakan tambahan di slot terakhir.",
+            "買[か]いました closes the extra errand in the final slot."
           ]
         ],
         [
-          "ために",
+          "パンを",
           [
-            "ために akan menyatakan bahwa kamu membeli perangko agar bisa pergi ke kantor pos. Di soal, kamu pergi untuk mengirim paket dan membeli perangko sekalian.",
-            "ために would say that you buy stamps in order to go to the post office. In the prompt, sending a package is the reason for going, and buying stamps is the extra errand."
+            "Tepat. Urutannya 朝[あさ]、散歩[さんぽ]のついでに、パンを買[か]いました。",
+            "Correct. The order is 朝[あさ]、散歩[さんぽ]のついでに、パンを買[か]いました。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Tujuan semulamu adalah membeli sepatu. Setelah itu kamu ingin sekalian membeli baterai di toko sebelah. Perbaiki kalimat dengan ついでに dan pertahankan ragam sopan.",
-        "Your original plan is to buy shoes. Then you want to pick up batteries at the shop next door while you’re there. Correct the sentence using ついでに and keep it polite."
+        "Lengkapi kalimat berikut: sekalian pergi ke bank, saya juga mampir ke kantor pos.",
+        "Complete this sentence: while going to the bank, I also sent a letter at the post office."
       ],
-      "stem": "電池[でんち]を買[か]うついでに、靴[くつ]を買[か]いに行[い]きます。",
-      "choices": [
-        [
-          "靴[くつ]を買[か]った後[あと]で、隣[となり]の店[みせ]で電池[でんち]を買[か]います。",
+      "stem": "",
+      "explanation": [
+        "Verba bentuk kamus/た + ついでに: 行[い]くついでに atau 行[い]ったついでに.",
+        "Verb dictionary/た-form + ついでに: 行[い]くついでに or 行[い]ったついでに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "銀行[ぎんこう]へ",
+            "after": "、郵便局[ゆうびんきょく]で手紙[てがみ]を出[だ]しました。"
+          }
+        ],
+        "cues": [
           [
-            "後[あと]で sudah menunjukkan bahwa baterai dibeli sesudah sepatu. Soal meminta ついでに untuk menyampaikan bahwa membeli baterai adalah urusan tambahan pada perjalanan itu.",
-            "後[あと]で puts the battery purchase after the shoe purchase. The prompt asks for ついでに to present the batteries as an extra errand on the same trip."
+            "sekalian pergi (行[い]く + ついでに)",
+            "while going (行[い]く + ついでに)"
           ]
         ],
-        [
-          "電池[でんち]を買[か]いに行[い]くついでに、靴[くつ]を買[か]います。",
+        "accepted": [
           [
-            "Kegiatan sebelum ついでに di sini adalah pergi membeli baterai. Pada soal, tujuan semulanya adalah membeli sepatu.",
-            "The activity before ついでに here is going to buy batteries. The original purpose in the prompt is to buy shoes."
+            "行[い]ったついでに"
+          ],
+          [
+            "いったついでに"
+          ],
+          [
+            "行[い]くついでに"
+          ],
+          [
+            "いくついでに"
           ]
         ],
-        [
-          "靴[くつ]を買[か]いに行[い]くついでに、隣[となり]の店[みせ]で電池[でんち]を買[か]います。",
-          [
-            "Tujuan membeli sepatu muncul sebelum ついでに. Membeli baterai di toko sebelah menjadi urusan tambahan, dan 買[か]います menandai ragam sopan.",
-            "Going to buy shoes comes before ついでに. Buying batteries next door becomes the extra errand, and 買[か]います marks polite speech."
-          ]
-        ],
-        [
-          "靴[くつ]を買[か]いに行[い]きますついでに、隣[となり]の店[みせ]で電池[でんち]を買[か]います。",
-          [
-            "Urutan tujuannya sudah tepat. Untuk rencana ini, gunakan bentuk biasa 行[い]く sebelum ついでに dan tandai ragam sopan dengan 買[か]います di akhir.",
-            "The errands are in the right order. For this plan, use plain 行[い]く before ついでに and mark politeness with 買[か]います at the end."
-          ]
+        "sample": "銀行[ぎんこう]へ行[い]ったついでに、郵便局[ゆうびんきょく]で手紙[てがみ]を出[だ]しました。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きますついでに",
+              "いきますついでに"
+            ],
+            "feedback": [
+              "Sebelum ついでに gunakan bentuk biasa (行[い]った／行[い]く), bukan ます.",
+              "Before ついでに use plain form (行[い]った / 行[い]く), not ます."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]ってついでに",
+              "いってついでに"
+            ],
+            "feedback": [
+              "Bentuk て tidak menempel pada ついでに: pakai 行[い]ったついでに.",
+              "The て-form does not attach to ついでに: use 行[い]ったついでに."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan nomina: sekalian berbelanja, saya mengembalikan buku ke perpustakaan.",
+        "Complete this sentence with a noun: while out shopping, I returned a library book."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina memakai の sebelum ついでに: 買[か]い物[もの]のついでに.",
+        "Nouns take の before ついでに: 買[か]い物[もの]のついでに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、図書館[としょかん]に本[ほん]を返[かえ]しました。"
+          }
+        ],
+        "cues": [
+          [
+            "sekalian berbelanja (買[か]い物[もの] + ついでに)",
+            "while out shopping (買[か]い物[もの] + ついでに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "買[か]い物[もの]のついでに"
+          ],
+          [
+            "かいもののついでに"
+          ]
+        ],
+        "sample": "買[か]い物[もの]のついでに、図書館[としょかん]に本[ほん]を返[かえ]しました。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]い物[もの]ついでに",
+              "かいものついでに"
+            ],
+            "feedback": [
+              "Nomina memakai の sebelum ついでに: 買[か]い物[もの]のついでに.",
+              "Nouns take の before ついでに: 買[か]い物[もの]のついでに."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]い物[もの]ごとに",
+              "かいものごとに"
+            ],
+            "feedback": [
+              "ごとに berarti setiap kali; untuk “sekalian”, gunakan 買[か]い物[もの]のついでに.",
+              "ごとに means every time; for “while at it,” use 買[か]い物[もの]のついでに."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengatakan dia akan pergi ke supermarket. Titip beli susu sekalian.",
+        "Your friend says they are heading to the supermarket. Ask them to buy milk while they are at it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 行[い]く + ついでに: スーパーへ行[い]くついでに.",
+        "Use 行[い]く + ついでに: スーパーへ行[い]くついでに."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "これからちょっとスーパーへ行[い]ってくるね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "あ、",
+            "after": "牛乳[ぎゅうにゅう]も買[か]ってきてくれる？"
+          }
+        ],
+        "cues": [
+          [
+            "sekalian pergi (行[い]く + ついでに)",
+            "while going (行[い]く + ついでに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]くついでに"
+          ],
+          [
+            "いくついでに"
+          ],
+          [
+            "行[い]くついでに、"
+          ],
+          [
+            "いくついでに、"
+          ]
+        ],
+        "sample": "あ、行[い]くついでに牛乳[ぎゅうにゅう]も買[か]ってきてくれる？",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きますついでに",
+              "いきますついでに"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa kamus 行[い]く sebelum ついでに.",
+              "Use plain dictionary-form 行[い]く before ついでに."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]ってついでに",
+              "いってついでに"
+            ],
+            "feedback": [
+              "Gunakan 行[い]くついでに, bukan bentuk て.",
+              "Use 行[い]くついでに, not て-form."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

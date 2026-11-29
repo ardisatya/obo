@@ -308,83 +308,236 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang teman bertanya apakah kamu pernah menjadi pemandu di pameran sekolah. Kamu pernah melakukannya sekali. Pilih jawaban yang melaporkan pengalaman itu.",
-        "A friend asks whether you have ever guided visitors at a school exhibition. You’ve done it once. Choose the answer that reports that experience."
+        "Susun empat potongan berikut untuk menyatakan pengalaman pernah melihat salju di Hokkaido.",
+        "Arrange the four pieces to share the experience of having seen snow in Hokkaido."
       ],
       "stem": "",
-      "choices": [
-        [
-          "学校[がっこう]の展示会[てんじかい]で案内[あんない]をしたことがあります。",
-          [
-            "したことがあります menyatakan bahwa kamu pernah memandu pengunjung, sesuai dengan pengalaman satu kali pada soal.",
-            "したことがあります says you have guided visitors before, which fits the one occasion in the prompt."
-          ]
-        ],
-        [
-          "学校[がっこう]の展示会[てんじかい]で案内[あんない]をすることがあります。",
-          [
-            "することがあります berarti kamu kadang menjadi pemandu. Temanmu bertanya apakah kamu pernah melakukannya.",
-            "することがあります means you sometimes guide visitors. Your friend asks whether you have ever done it."
-          ]
-        ],
-        [
-          "学校[がっこう]の展示会[てんじかい]で案内[あんない]をする予定[よてい]です。",
-          [
-            "する予定[よてい]です menyatakan rencana. Soal menyebut pengalaman yang sudah terjadi.",
-            "する予定[よてい]です describes a plan. The prompt gives an experience that has already happened."
-          ]
-        ],
-        [
-          "学校[がっこう]の展示会[てんじかい]で案内[あんない]をしたことがありません。",
-          [
-            "ありません menyatakan bahwa kamu belum pernah menjadi pemandu. Di soal, kamu sudah melakukannya sekali.",
-            "ありません says you have never guided visitors. In the prompt, you have done it once."
-          ]
-        ]
-      ]
-    },
-    {
-      "number": 4,
-      "skill": "correction",
-      "correctOptionId": "c",
-      "prompt": [
-        "Sampai sekarang, kamu belum pernah mendaki Gunung Fuji. Ganti bagian dalam kurung untuk menyampaikan hal itu.",
-        "You’ve never climbed Mount Fuji. Replace the part in parentheses to say that this is still true now."
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "d",
+        "a"
       ],
-      "stem": "富士山[ふじさん]に登[のぼ]ったことが（あります）。",
       "choices": [
         [
           "あります",
           [
-            "あります menyatakan bahwa pengalaman itu ada. Soal meminta jawaban bahwa kamu belum pernah mendaki Gunung Fuji.",
-            "あります says you have had the experience. The prompt says you have never climbed Mount Fuji."
+            "あります menutup pola pengalaman di slot terakhir.",
+            "あります closes the experience pattern in the final slot."
           ]
         ],
         [
-          "ありました",
+          "見[み]た",
           [
-            "ありました menyatakan adanya pengalaman dari sudut pandang masa lalu. Soal meminta bentuk negatif yang berlaku hingga sekarang.",
-            "ありました affirms the experience from a past viewpoint. The prompt asks for a negative that holds up to now."
+            "見[み]た (bentuk た) menerangkan こと di slot kedua.",
+            "見[み]た (た-form) modifies こと in slot 2."
           ]
         ],
         [
-          "ありません",
+          "北海道[ほっかいどう]で雪[ゆき]を",
           [
-            "ありません menyatakan bahwa pengalaman itu belum ada. Bentuk 登[のぼ]った tetap dalam bentuk た.",
-            "ありません says you have never had that experience. 登[のぼ]った stays in its た-form."
+            "北海道[ほっかいどう]で雪[ゆき]を membuka pengalaman di slot pertama.",
+            "北海道[ほっかいどう]で雪[ゆき]を opens the experience in slot 1."
           ]
         ],
         [
-          "ありませんでした",
+          "ことが",
           [
-            "ありませんでした menyatakan ketiadaan pengalaman pada waktu lampau. Soal menanyakan keadaan hingga saat ini, jadi gunakan ありません.",
-            "ありませんでした says the experience was absent at a past point. The prompt is about experience up to now, so use ありません."
+            "Tepat. Urutannya 私[わたし]は北海道[ほっかいどう]で雪[ゆき]を見[み]たことがあります。",
+            "Correct. The order is 私[わたし]は北海道[ほっかいどう]で雪[ゆき]を見[み]たことがあります。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
+    },
+    {
+      "number": 4,
+      "kind": "production",
+      "skill": "correction",
+      "prompt": [
+        "Lengkapi kalimat pengalaman berikut: saya pernah membuat sushi sendiri.",
+        "Complete this experience sentence: I have made sushi myself before."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pengalaman “pernah” memakai bentuk た + ことがあります: 作[つく]ったことがあります.",
+        "Life experience “have done” uses た-form + ことがあります: 作[つく]ったことがあります."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "家[いえ]で自分[じぶん]でおすしを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "pernah membuat (作[つく]る + たことがある) · sopan",
+            "have made before (作[つく]る + たことがある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "作[つく]ったことがあります"
+          ],
+          [
+            "つくったことがあります"
+          ]
+        ],
+        "sample": "家[いえ]で自分[じぶん]でおすしを作[つく]ったことがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "作[つく]ることがあります",
+              "つくることがあります"
+            ],
+            "feedback": [
+              "Vることがあります berarti “kadang-kadang membuat”. Untuk “pernah membuat”, pakai bentuk た: 作[つく]ったことがあります.",
+              "Vることがあります means “sometimes make.” For “have made before,” use た-form: 作[つく]ったことがあります."
+            ]
+          },
+          {
+            "patterns": [
+              "作[つく]りましたことがあります",
+              "つくりましたことがあります"
+            ],
+            "feedback": [
+              "Sebelum ことがあります pakai bentuk biasa た: 作[つく]ったことがあります.",
+              "Before ことがあります use plain た-form: 作[つく]ったことがあります."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat pengalaman negatif berikut: saya belum pernah sekali pun bermain ski.",
+        "Complete this negative experience sentence: I have never skied even once."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 一度[いちど]も + したことがありません.",
+        "Use 一度[いちど]も + したことがありません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "スキーは一度[いちど]も",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "belum pernah melakukan (する + たことがある · negatif) · sopan",
+            "have never done (する + たことがある · negative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "したことがありません"
+          ]
+        ],
+        "sample": "スキーは一度[いちど]もしたことがありません。",
+        "traps": [
+          {
+            "patterns": [
+              "しないことがあります"
+            ],
+            "feedback": [
+              "Negatif pengalaman menegasikan あります menjadi ありません: したことがありません.",
+              "Negate あります to ありません: したことがありません."
+            ]
+          },
+          {
+            "patterns": [
+              "することがありません"
+            ],
+            "feedback": [
+              "Pola pengalaman tetap mempertahankan bentuk た: したことがありません.",
+              "The experience pattern keeps the た-form: したことがありません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu pernah pergi ke Okinawa. Jawab bahwa kamu pernah pergi sekali.",
+        "Your friend asks if you have ever been to Okinawa. Reply that you have been there once."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 行[い]ったことがあります.",
+        "Use 行[い]ったことがあります."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "沖縄[おきなわ]へ行[い]ったことがありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、一度[いちど]",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "pernah pergi (行[い]く + たことがある) · sopan",
+            "have been (行[い]く + たことがある) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]ったことがあります"
+          ],
+          [
+            "いったことがあります"
+          ]
+        ],
+        "sample": "はい、一度[いちど]行[い]ったことがあります。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]くことがあります",
+              "いくことがあります"
+            ],
+            "feedback": [
+              "Untuk menjawab pengalaman “pernah”, pakai bentuk た: 行[い]ったことがあります.",
+              "To answer about life experience, use た-form: 行[い]ったことがあります."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]きましたことがあります",
+              "いきましたことがあります"
+            ],
+            "feedback": [
+              "Sebelum ことがあります gunakan bentuk biasa た: 行[い]ったことがあります.",
+              "Before ことがあります use plain た-form: 行[い]ったことがあります."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

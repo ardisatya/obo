@@ -300,83 +300,253 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Jumlah orang yang bersepeda ke tempat kerja sudah naik. Laporan hari ini memperkirakan bahwa kenaikan itu akan berlanjut. Lengkapi kalimat untuk menyampaikan perkiraan itu.",
-        "The number of people cycling to work has already risen. Today’s report predicts that the increase will continue. Complete the sentence to convey that prediction."
+        "Susun empat potongan berikut untuk menyatakan bahwa mulai sekarang kamu akan terus berusaha belajar bahasa Jepang.",
+        "Arrange the four pieces to say from now on you will keep working hard at Japanese."
       ],
-      "stem": "この町[まち]では、自転車[じてんしゃ]で通勤[つうきん]する人[ひと]が＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "これからも",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "増[ふ]えてきました",
+          "頑張[がんば]って",
           [
-            "増[ふ]えてきました merangkum peningkatan hingga saat ini. Soal meminta perkiraan tentang kelanjutannya.",
-            "増[ふ]えてきました sums up the increase up to now. The prompt asks for a prediction about what happens next."
+            "Tepat. Urutannya これからもずっと日本語[にほんご]を頑張[がんば]っていきます。",
+            "Correct. The order is これからもずっと日本語[にほんご]を頑張[がんば]っていきます。"
           ]
         ],
         [
-          "減[へ]っていくでしょう",
+          "ずっと",
           [
-            "減[へ]っていくでしょう mengarah ke masa depan, tetapi memperkirakan penurunan. Laporan pada soal memperkirakan kenaikan.",
-            "減[へ]っていくでしょう points to the future but predicts a decrease. The report in the prompt predicts an increase."
+            "ずっと menekankan kesinambungan ke depan di slot pertama.",
+            "ずっと emphasizes ongoing continuity in slot 1."
           ]
         ],
         [
-          "増[ふ]えなくなるでしょう",
+          "いきます",
           [
-            "増[ふ]えなくなるでしょう memperkirakan bahwa kenaikan akan berhenti. Petunjuk soal menyebut bahwa kenaikan diperkirakan berlanjut.",
-            "増[ふ]えなくなるでしょう predicts that the increase will stop. The prompt says it is expected to continue."
+            "いきます menutup arah perubahan/kelanjutan ke masa depan di slot terakhir.",
+            "いきます closes forward continuation in the final slot."
           ]
         ],
         [
-          "増[ふ]えていくでしょう",
+          "日本語[にほんご]を",
           [
-            "増[ふ]えていくでしょう menyampaikan perkiraan bahwa jumlah orang yang bersepeda ke tempat kerja akan terus naik sesudah sekarang.",
-            "増[ふ]えていくでしょう predicts that the number of people cycling to work will keep rising from now on."
+            "日本語[にほんご]を adalah objek di slot kedua.",
+            "日本語[にほんご]を is the object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Kamu memperkirakan jumlah orang yang lewat di depan stasiun akan bertambah. Perbaiki bagian dalam kurung dengan mempertahankan pola 〜ていくでしょう.",
-        "You expect more people to pass in front of the station. Correct the part in parentheses and keep the pattern 〜ていくでしょう."
+        "Lengkapi kalimat berikut: mulai bulan depan hari-hari akan semakin dingin ke depannya.",
+        "Complete this sentence: from next month onward, it will gradually get colder."
       ],
-      "stem": "駅[えき]の前[まえ]を通[とお]る人[ひと]は、これから少[すこ]しずつ（増[ふ]えるいくでしょう）。",
-      "choices": [
-        [
-          "増[ふ]えていくでしょう",
+      "stem": "",
+      "explanation": [
+        "Perubahan yang bergerak dari sekarang ke masa depan memakai Vて + いきます: 寒[さむ]くなっていきます.",
+        "Change moving from now into the future uses Vて + いきます: 寒[さむ]くなっていきます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "来月[らいげつ]から、だんだん",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "増[ふ]えて adalah bentuk て yang bisa disambungkan ke いく. でしょう mempertahankan makna perkiraan tentang jumlah orang yang lewat.",
-            "増[ふ]えて is the て-form that joins to いく. でしょう keeps the meaning of a forecast about the number of people passing by."
+            "akan menjadi dingin ke depannya (寒[さむ]くなる + ていく) · sopan",
+            "will get colder going forward (寒[さむ]くなる + ていく) · polite"
           ]
         ],
-        [
-          "増[ふ]えたいくでしょう",
+        "accepted": [
           [
-            "増[ふ]えた adalah bentuk た. Sambungkan 増[ふ]えて ke いくでしょう untuk perkiraan pada soal.",
-            "増[ふ]えた is the た-form. Join 増[ふ]えて to いくでしょう for the prediction in the prompt."
+            "寒[さむ]くなっていきます"
+          ],
+          [
+            "さむくなっていきます"
           ]
         ],
-        [
-          "増[ふ]えてきました",
-          [
-            "増[ふ]えてきました melaporkan kenaikan sampai sekarang. これから pada soal menempatkan kenaikannya pada waktu sesudah sekarang.",
-            "増[ふ]えてきました reports an increase up to now. これから in the prompt places the increase in the time ahead."
-          ]
-        ],
-        [
-          "増[ふ]えますいくでしょう",
-          [
-            "増[ふ]えます adalah bentuk sopan. Untuk pola yang diminta, gunakan bentuk て sebelum いく dan letakkan でしょう di akhir.",
-            "増[ふ]えます is the polite form. For the requested pattern, use the て-form before いく and put でしょう at the end."
-          ]
+        "sample": "来月[らいげつ]から、だんだん寒[さむ]くなっていきます。",
+        "traps": [
+          {
+            "patterns": [
+              "寒[さむ]くなってきます",
+              "さむくなってきます"
+            ],
+            "feedback": [
+              "てきます untuk perubahan hingga sekarang; dari bulan depan ke masa depan pakai 寒[さむ]くなっていきます.",
+              "てきます is change up to now; from next month forward uses 寒[さむ]くなっていきます."
+            ]
+          },
+          {
+            "patterns": [
+              "寒[さむ]くなるいきます",
+              "さむくなるいきます"
+            ],
+            "feedback": [
+              "Sambungkan bentuk て (なって) dengan いきます: 寒[さむ]くなっていきます.",
+              "Connect て-form (なって) with いきます: 寒[さむ]くなっていきます."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: ke depannya jumlah wisatawan asing diperkirakan akan terus bertambah.",
+        "Complete this sentence: going forward, the number of foreign tourists will keep increasing."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk て 増[ふ]えて + いくでしょう: 増[ふ]えていくでしょう.",
+        "Use て-form 増[ふ]えて + いくでしょう: 増[ふ]えていくでしょう."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "これから外国人[がいこくじん]の旅行者[りょこうしゃ]はもっと",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "akan terus bertambah ke depannya (増[ふ]える + ていく · でしょう)",
+            "will keep increasing going forward (増[ふ]える + ていく · でしょう)"
+          ]
+        ],
+        "accepted": [
+          [
+            "増[ふ]えていくでしょう"
+          ],
+          [
+            "ふえていくでしょう"
+          ],
+          [
+            "増[ふ]えていきます"
+          ],
+          [
+            "ふえていきます"
+          ]
+        ],
+        "sample": "これから外国人[がいこくじん]の旅行者[りょこうしゃ]はもっと増[ふ]えていくでしょう。",
+        "traps": [
+          {
+            "patterns": [
+              "増[ふ]えてきました",
+              "ふえてきました"
+            ],
+            "feedback": [
+              "これから menunjuk ke masa depan, jadi gunakan 増[ふ]えていくでしょう.",
+              "これから points to the future, so use 増[ふ]えていくでしょう."
+            ]
+          },
+          {
+            "patterns": [
+              "増[ふ]えるいくでしょう",
+              "ふえるいくでしょう"
+            ],
+            "feedback": [
+              "Pakai bentuk て 増[ふ]えて sebelum いく: 増[ふ]えていくでしょう.",
+              "Use て-form 増[ふ]えて before いく: 増[ふ]えていくでしょう."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu akan tetap tinggal di kota ini ke depannya. Jawab bahwa kamu ingin terus tinggal di sini.",
+        "Your friend asks if you will stay in this city. Reply that you will keep living here going forward."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 住[す]んで + いきたいです (atau いきます).",
+        "Take て-form 住[す]んで + いきたいです (or いきます)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "これからもずっとこの町[まち]に住[す]みますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、とても好[す]きな町[まち]なので、これからも",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terus tinggal ke depannya (住[す]む + ていく) · sopan",
+            "continue living going forward (住[す]む + ていく) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "住[す]んでいきたいです"
+          ],
+          [
+            "すんでいきたいです"
+          ],
+          [
+            "住[す]んでいきます"
+          ],
+          [
+            "すんでいきます"
+          ]
+        ],
+        "sample": "はい、とても好[す]きな町[まち]なので、これからも住[す]んでいきたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "住[す]んできました",
+              "すんできました"
+            ],
+            "feedback": [
+              "これからも menatap ke masa depan, bukan ke belakang: gunakan 住[す]んでいきたいです.",
+              "これからも looks forward, not back: use 住[す]んでいきたいです."
+            ]
+          },
+          {
+            "patterns": [
+              "住[す]むいきます",
+              "すむいきます"
+            ],
+            "feedback": [
+              "Ubah 住[す]む ke bentuk て 住[す]んで sebelum いきます.",
+              "Change 住[す]む to て-form 住[す]んで before いきます."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

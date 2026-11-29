@@ -608,83 +608,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Liburan tahun lalu: ke museum, foto, oleh-oleh. Pilih G087 bentuk lampau yang menyebut dua contoh.",
-        "Last year’s holiday: museum, photos, souvenirs. Choose past G087 listing two examples."
+        "Susun empat potongan berikut untuk menyebut contoh kegiatan akhir pekan: membaca buku dan menonton film.",
+        "Arrange the four pieces to list sample weekend activities: reading books and watching movies."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "休[やす]みの日[ひ]は、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
       ],
       "choices": [
         [
-          "博物館[はくぶつかん]に行[い]くたり、写真[しゃしん]を撮[と]るたりしました。",
+          "見[み]たり",
           [
-            "Kata kerja masih bentuk kamus.",
-            "Verbs remain in dictionary form."
+            "Tepat. Urutannya 休[やす]みの日[ひ]は、本[ほん]を読[よ]んだり映画[えいが]を見[み]たりします。",
+            "Correct. The order is 休[やす]みの日[ひ]は、本[ほん]を読[よ]んだり映画[えいが]を見[み]たりします。"
           ]
         ],
         [
-          "博物館[はくぶつかん]に行[い]って、写真[しゃしん]を撮[と]りました。",
+          "本[ほん]を読[よ]んだり",
           [
-            "Kalimat gramatikal tetapi bentuk て, bukan daftar contoh G087 yang diminta.",
-            "Grammatical but a て-form sequence, not the requested G087 list."
+            "本[ほん]を読[よ]んだり menyebut contoh kegiatan pertama di slot pertama.",
+            "本[ほん]を読[よ]んだり gives the first sample activity in slot 1."
           ]
         ],
         [
-          "博物館[はくぶつかん]に行[い]ったり、写真[しゃしん]を撮[と]ったりします。",
+          "します",
           [
-            "Penutup nonlampau tidak cocok pengalaman tahun lalu.",
-            "Non-past ending does not fit last year."
+            "します menutup pola 〜たり〜たりします di slot terakhir.",
+            "します closes the 〜たり〜たりします pattern in the final slot."
           ]
         ],
         [
-          "博物館[はくぶつかん]に行[い]ったり、写真[しゃしん]を撮[と]ったりしました。",
+          "映画[えいが]を",
           [
-            "Benar: dua contoh tindakan dan penutup sopan lampau.",
-            "Correct: two representative actions and a polite past ending."
+            "映画[えいが]を adalah objek kegiatan kedua di slot kedua.",
+            "映画[えいが]を is the object of the second activity in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "d"
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Foto dipilih lebih dulu, baru keterangan ditulis. Pilih bentuk yang menjelaskan proses urutannya.",
-        "Photos were selected first, then captions written. Choose the sentence describing the sequence."
+        "Lengkapi kalimat berikut: di Kyoto kami berfoto-foto dan makan kue tradisional.",
+        "Complete this sentence: in Kyoto we took photos and ate traditional sweets, among other things."
       ],
-      "choices": [
-        [
-          "写真[しゃしん]を選[えら]んだり、説明[せつめい]を書[か]いたりしました。",
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk た + り + しました: 撮[と]ったり食[た]べたりしました.",
+        "Take た-forms + り + しました: 撮[と]ったり食[た]べたりしました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "京都[きょうと]では、写真[しゃしん]を",
+            "after": "、おかしを食[た]べたりしました。"
+          }
+        ],
+        "cues": [
           [
-            "Gramatikal untuk contoh kegiatan, tetapi tidak menyatakan urutan yang diminta.",
-            "Grammatical for example activities but does not specify the required order."
+            "mengambil foto dll. (撮[と]る + たり)",
+            "taking photos, etc. (撮[と]る + たり)"
           ]
         ],
-        [
-          "写真[しゃしん]を選[えら]んで、説明[せつめい]を書[か]きました。",
+        "accepted": [
           [
-            "Benar: bentuk て dan konteks menyatakan memilih lalu menulis.",
-            "Correct: the て-form and context express selection followed by writing."
+            "撮[と]ったり"
+          ],
+          [
+            "とったり"
           ]
         ],
-        [
-          "説明[せつめい]を書[か]いて、写真[しゃしん]を選[えら]びました。",
-          [
-            "Urutan terbalik dari proses.",
-            "The order is reversed."
-          ]
-        ],
-        [
-          "写真[しゃしん]を選[えら]ぶて、説明[せつめい]を書[か]きました。",
-          [
-            "選[えら]ぶて salah; seharusnya 選[えら]んで.",
-            "選[えら]ぶて is wrong; it should be 選[えら]んで."
-          ]
+        "sample": "京都[きょうと]では、写真[しゃしん]を撮[と]ったり、おかしを食[た]べたりしました。",
+        "traps": [
+          {
+            "patterns": [
+              "撮[と]るたり",
+              "とるたり"
+            ],
+            "feedback": [
+              "たり dibentuk dari bentuk た + り (撮[と]った → 撮[と]ったり).",
+              "たり is formed from た-form + り (撮[と]った → 撮[と]ったり)."
+            ]
+          },
+          {
+            "patterns": [
+              "撮[と]ってり",
+              "とってり"
+            ],
+            "feedback": [
+              "Gunakan bentuk た bukan て sebelum り: 撮[と]ったり.",
+              "Use た-form not て before り: 撮[と]ったり."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: hari Minggu saya membersihkan kamar, mencuci baju, dan sebagainya.",
+        "Complete this sentence: on Sunday I cleaned, did laundry, and so on."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Akhiri deret 〜たり dengan します: 洗濯[せんたく]したりします.",
+        "Close the 〜たり list with します: 洗濯[せんたく]したりします."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "日曜日[にちようび]は部屋[へや]を掃除[そうじ]したり、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mencuci baju dan sebagainya (洗濯[せんたく]する + たりする) · sopan",
+            "doing laundry, etc. (洗濯[せんたく]する + たりする) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "洗濯[せんたく]したりします"
+          ],
+          [
+            "せんたくしたりします"
+          ]
+        ],
+        "sample": "日曜日[にちようび]は部屋[へや]を掃除[そうじ]したり、洗濯[せんたく]したりします。",
+        "traps": [
+          {
+            "patterns": [
+              "洗濯[せんたく]します",
+              "せんたくします"
+            ],
+            "feedback": [
+              "Lengkapi pasangan 掃除[そうじ]したり dengan 洗濯[せんたく]したりします.",
+              "Pair 掃除[そうじ]したり with 洗濯[せんたく]したりします."
+            ]
+          },
+          {
+            "patterns": [
+              "洗濯[せんたく]するたりします",
+              "せんたくするたりします"
+            ],
+            "feedback": [
+              "Bentuk た dari する adalah した → 洗濯[せんたく]したりします.",
+              "The た-form of する is した → 洗濯[せんたく]したりします."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apa yang kamu lakukan saat liburan kemarin. Jawab bahwa kamu berenang, berbelanja, dan lain-lain.",
+        "Your friend asks what you did on vacation. Reply that you swam, shopped, and so on."
+      ],
+      "stem": "",
+      "explanation": [
+        "泳[およ]ぐ (bentuk た 泳[およ]いだ) memakai だり: 泳[およ]いだり買[か]い物[もの]したりしました.",
+        "泳[およ]ぐ (た-form 泳[およ]いだ) takes だり: 泳[およ]いだり買[か]い物[もの]したりしました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "夏休[なつやす]み、海[うみ]で何[なに]をしましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "海[うみ]で",
+            "after": "、買[か]い物[もの]をしたりしました。"
+          }
+        ],
+        "cues": [
+          [
+            "berenang dll. (泳[およ]ぐ + たり)",
+            "swimming, etc. (泳[およ]ぐ + たり)"
+          ]
+        ],
+        "accepted": [
+          [
+            "泳[およ]いだり"
+          ],
+          [
+            "およいだり"
+          ]
+        ],
+        "sample": "海[うみ]で泳[およ]いだり、買[か]い物[もの]をしたりしました。",
+        "traps": [
+          {
+            "patterns": [
+              "泳[およ]いたり",
+              "およいたり"
+            ],
+            "feedback": [
+              "Karena bentuk た 泳[およ]いだ berbunyi だ, tambahkan り menjadi 泳[およ]いだり.",
+              "Because the た-form 泳[およ]いだ is voiced だ, add り to make 泳[およ]いだり."
+            ]
+          },
+          {
+            "patterns": [
+              "泳[およ]ぐたり",
+              "およぐたり"
+            ],
+            "feedback": [
+              "Ubah 泳[およ]ぐ ke bentuk た dulu: 泳[およ]いだり.",
+              "Change 泳[およ]ぐ to た-form first: 泳[およ]いだり."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

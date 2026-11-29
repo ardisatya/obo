@@ -308,83 +308,245 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Koordinator hanya ingin membatalkan satu pendaftaran uji coba. Setelah menekan tombol, ia melihat bahwa semua pendaftaran sudah dibatalkan. Pilih penafsiran yang sesuai dengan maksudnya.",
-        "The coordinator meant to cancel only one test registration. After pressing the button, they see that every registration has been canceled. Choose the interpretation that matches what they mean."
+        "Susun empat potongan berikut untuk menyatakan penyesalan bahwa kamu ketinggalan kereta terakhir.",
+        "Arrange the four pieces to express regret that you missed the last train."
       ],
-      "stem": "申[もう]し込[こ]みを全部[ぜんぶ]取[と]り消[け]してしまいました。",
+      "stem": "",
+      "starOrder": {
+        "before": "しまった！",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "予定[よてい]どおり、申[もう]し込[こ]みを全部[ぜんぶ]取[と]り消[け]しました。",
+          "乗[の]り遅[おく]れて",
           [
-            "予定[よてい]どおり menunjukkan hasil sesuai rencana. Koordinator di soal hanya ingin membatalkan satu pendaftaran uji coba.",
-            "予定[よてい]どおり presents the outcome as planned. The coordinator in the prompt meant to cancel only one test registration."
+            "Tepat. Urutannya しまった！道[みち]に迷[まよ]って終電[しゅうでん]に乗[の]り遅[おく]れてしまいました。",
+            "Correct. The order is しまった！道[みち]に迷[まよ]って終電[しゅうでん]に乗[の]り遅[おく]れてしまいました。"
           ]
         ],
         [
-          "申[もう]し込[こ]みはまだ一件[いっけん]も取[と]り消[け]していません。",
+          "終電[しゅうでん]に",
           [
-            "まだ一件[いっけん]も menunjukkan belum ada pembatalan. Laporan memakai 全部[ぜんぶ] dan しまいました karena pembatalan semuanya sudah terjadi.",
-            "まだ一件[いっけん]も says nothing has been canceled yet. The report uses 全部[ぜんぶ] and しまいました because all registrations have already been canceled."
+            "終電[しゅうでん]に menyebut kereta terakhir di slot kedua.",
+            "終電[しゅうでん]に names the last train in slot 2."
           ]
         ],
         [
-          "テスト用[よう]の申[もう]し込[こ]みだけを取[と]り消[け]しました。",
+          "しまいました",
           [
-            "だけ membatasi pembatalan pada pendaftaran uji coba. Yang sebenarnya terjadi mencakup semua pendaftaran, sesuai dengan 全部[ぜんぶ].",
-            "だけ limits the cancellation to the test registration. What actually happened affected every registration, as 全部[ぜんぶ] indicates."
+            "しまいました menutup penyesalan di slot terakhir.",
+            "しまいました closes the regret in the final slot."
           ]
         ],
         [
-          "テスト用[よう]の申[もう]し込[こ]みだけを取[と]り消[け]すつもりでしたが、残[のこ]すはずの分[ぶん]まで取[と]り消[け]しました。",
+          "道[みち]に迷[まよ]って",
           [
-            "Koordinator hanya ingin membatalkan pendaftaran uji coba. Pendaftaran yang seharusnya tetap berlaku ikut dibatalkan, sehingga hasilnya tidak diinginkan.",
-            "The coordinator intended to cancel only the test registration. Registrations that should have stayed active were canceled too, making this an unwanted outcome."
+            "道[みち]に迷[まよ]って memberi penyebab di slot pertama.",
+            "道[みち]に迷[まよ]って gives the cause in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Amplop untuk acara sudah terbuang karena keliru. Perbaiki bagian dalam kurung agar kalimat melaporkan kejadian itu dalam ragam sopan.",
-        "The envelopes for the event were thrown away by mistake. Correct the part in parentheses so the sentence reports what happened in polite speech."
+        "Lengkapi kalimat berikut: saya tidak sengaja menghilangkan kunci rumah.",
+        "Complete this sentence: I accidentally lost my house key."
       ],
-      "stem": "使[つか]う予定[よてい]の封筒[ふうとう]を間違[まちが]えて（捨[す]てたしまいました）。",
-      "choices": [
-        [
-          "捨[す]ててしまいます",
+      "stem": "",
+      "explanation": [
+        "Hasil yang tidak diinginkan memakai Vて + しまいました: なくしてしまいました.",
+        "An regrettable outcome uses Vて + しまいました: なくしてしまいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "大変[たいへん]です！家[いえ]のかぎを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "捨[す]てて sudah tepat. しまいます memakai bentuk nonlampau. Soal meminta laporan sopan bahwa amplop sudah terbuang.",
-            "捨[す]てて is correct. しまいます is nonpast. The prompt asks for a polite report that the envelopes have already been thrown away."
+            "terlanjur menghilangkan (なくす + てしまう · lampau) · sopan",
+            "unfortunately lost (なくす + てしまう · past) · polite"
           ]
         ],
-        [
-          "捨[す]ててしまいました",
+        "accepted": [
           [
-            "Ganti 捨[す]てた dengan bentuk て, yaitu 捨[す]てて. Akhiran しまいました melaporkan kejadian yang sudah terjadi dengan ragam sopan.",
-            "Replace 捨[す]てた with its て-form, 捨[す]てて. The ending しまいました gives a polite report of what already happened."
+            "なくしてしまいました"
+          ],
+          [
+            "無[な]くしてしまいました"
           ]
         ],
-        [
-          "捨[す]てしまいました",
-          [
-            "捨[す]て adalah pangkal dari 捨[す]てます. Tambahkan satu て lagi agar menjadi bentuk sambungan 捨[す]てて.",
-            "捨[す]て is the stem of 捨[す]てます. Add another て to make the connecting form 捨[す]てて."
-          ]
-        ],
-        [
-          "捨[す]ててしまいましょう",
-          [
-            "しまいましょう memberi ajakan untuk membuang amplop. Pada soal, amplop itu sudah terbuang karena keliru.",
-            "しまいましょう suggests throwing the envelopes away. In the prompt, they have already been thrown away by mistake."
-          ]
+        "sample": "大変[たいへん]です！家[いえ]のかぎをなくしてしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "なくすしまいました"
+            ],
+            "feedback": [
+              "Ubah なくす ke bentuk て なくして sebelum しまいました: なくしてしまいました.",
+              "Change なくす to て-form なくして before しまいました: なくしてしまいました."
+            ]
+          },
+          {
+            "patterns": [
+              "なくしておきました"
+            ],
+            "feedback": [
+              "ておきました berarti sengaja disiapkan; untuk kehilangan tak sengaja, pakai なくしてしまいました.",
+              "ておきました means prepared on purpose; for accidental loss, use なくしてしまいました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: cangkir kesayanganku tidak sengaja jatuh dan pecah.",
+        "Complete this sentence: my favorite cup fell and broke."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 割[わ]れて + しまいました: 割[わ]れてしまいました.",
+        "Take て-form 割[わ]れて + しまいました: 割[わ]れてしまいました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "大切[たいせつ]なコップが床[ゆか]に落[お]ちて",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terlanjur pecah (割[わ]れる + てしまう · lampau) · sopan",
+            "unfortunately broke (割[わ]れる + てしまう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "割[わ]れてしまいました"
+          ],
+          [
+            "われてしまいました"
+          ]
+        ],
+        "sample": "大切[たいせつ]なコップが床[ゆか]に落[お]ちて割[わ]れてしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "割[わ]れるしまいました",
+              "われるしまいました"
+            ],
+            "feedback": [
+              "Pakai bentuk て 割[わ]れて sebelum しまいました.",
+              "Use て-form 割[わ]れて before しまいました."
+            ]
+          },
+          {
+            "patterns": [
+              "割[わ]れておきました",
+              "われておきました"
+            ],
+            "feedback": [
+              "Untuk kejadian malang tak disengaja, gunakan 割[わ]れてしまいました.",
+              "For an unfortunate accident, use 割[わ]れてしまいました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa kamu tidak punya dompet saat membayar. Jawab bahwa kamu tidak sengaja melupakannya di rumah.",
+        "Your friend asks why you have no wallet. Reply that you accidentally left it at home."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 忘[わす]れて + しまいました: 忘[わす]れてしまいました.",
+        "Take て-form 忘[わす]れて + しまいました: 忘[わす]れてしまいました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あれ、財布[さいふ]はどうしたんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、家[いえ]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terlanjur melupakan (忘[わす]れる + てしまう · lampau) · sopan",
+            "accidentally forgot (忘[わす]れる + てしまう · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "忘[わす]れてしまいました"
+          ],
+          [
+            "わすれてしまいました"
+          ],
+          [
+            "忘[わす]れてきてしまいました"
+          ],
+          [
+            "わすれてきてしまいました"
+          ]
+        ],
+        "sample": "すみません、家[いえ]に忘[わす]れてしまいました。",
+        "traps": [
+          {
+            "patterns": [
+              "忘[わす]れるしまいました",
+              "わすれるしまいました"
+            ],
+            "feedback": [
+              "Buang る untuk bentuk て 忘[わす]れて sebelum しまいました.",
+              "Drop る for て-form 忘[わす]れて before しまいました."
+            ]
+          },
+          {
+            "patterns": [
+              "忘[わす]れておきました",
+              "わすれておきました"
+            ],
+            "feedback": [
+              "Lupa membawa dompet adalah hal yang disesali, jadi pakai 忘[わす]れてしまいました.",
+              "Forgetting your wallet is regrettable, so use 忘[わす]れてしまいました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

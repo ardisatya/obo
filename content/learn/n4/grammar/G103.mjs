@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Saat tiba di meja penerimaan, kamu mendapati pintu masuk sudah tertutup. Pilih bentuk yang melaporkan keadaan pintu yang sudah berlaku saat kamu tiba.",
-        "When you reached the reception desk, you found the entrance door already closed. Choose the form that reports the state you found upon arrival."
+        "Susun empat potongan berikut untuk menceritakan apa yang sedang kamu lakukan saat gempa terjadi.",
+        "Arrange the four pieces to say what you were doing when the earthquake occurred."
       ],
-      "stem": "受付[うけつけ]に着[つ]いたとき、入口[いりぐち]のドアが＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "地震[じしん]があったとき、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "閉[し]まりました",
+          "本[ほん]を",
           [
-            "閉[し]まりました melaporkan kejadian pintu menutup saat kamu tiba. Di soal, kamu mendapati pintu sudah tertutup.",
-            "閉[し]まりました reports that the door closed as you arrived. In the prompt, you found it already closed."
+            "本[ほん]を adalah objek langsung di slot kedua.",
+            "本[ほん]を is the direct object in slot 2."
           ]
         ],
         [
-          "閉[し]まっていました",
+          "部屋[へや]で",
           [
-            "閉[し]まっていました menunjukkan bahwa keadaan tertutup sudah berlaku saat kamu tiba di meja penerimaan.",
-            "閉[し]まっていました shows that the door was already closed when you reached the reception desk."
+            "部屋[へや]で menyebut tempat di slot pertama.",
+            "部屋[へや]で gives the location in slot 1."
           ]
         ],
         [
-          "開[あ]いていました",
+          "いました",
           [
-            "開[あ]いていました melaporkan keadaan yang sudah berlaku, yaitu pintu terbuka. Pada soal, pintunya tertutup.",
-            "開[あ]いていました reports a state that already held, namely that the door was open. In the prompt, it was closed."
+            "いました menutup bentuk sedang berlangsung lampau di slot terakhir.",
+            "いました closes the past continuous in the final slot."
           ]
         ],
         [
-          "閉[し]まりそうでした",
+          "読[よ]んで",
           [
-            "閉[し]まりそうでした berarti pintu tampak akan menutup. Di soal, kamu melihat pintu dalam keadaan sudah tertutup.",
-            "閉[し]まりそうでした means the door looked about to close. In the prompt, it was already closed when you saw it."
+            "Tepat. Urutannya 地震[じしん]があったとき、部屋[へや]で本[ほん]を読[よ]んでいました。",
+            "Correct. The order is 地震[じしん]があったとき、部屋[へや]で本[ほん]を読[よ]んでいました。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Relawan sedang membawa perlengkapan saat koordinator tiba. Perbaiki bagian dalam kurung dengan bentuk sopan lampau yang menunjukkan tindakan sedang berlangsung.",
-        "A volunteer was carrying supplies when the coordinator arrived. Correct the part in parentheses with a polite past form that shows the action was in progress."
+        "Lengkapi kalimat berikut: kemarin pukul delapan malam, saya sedang memasak makan malam.",
+        "Complete this sentence: at eight last night, I was making dinner."
       ],
-      "stem": "係[かかり]の人[ひと]が来[き]たとき、ボランティアは道具[どうぐ]を（運[はこ]んだいました）。",
-      "choices": [
-        [
-          "運[はこ]んでいます",
+      "stem": "",
+      "explanation": [
+        "Kegiatan yang sedang berlangsung pada satu waktu di masa lalu memakai Vていました: 作[つく]っていました.",
+        "An action in progress at a past moment uses Vていました: 作[つく]っていました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨日[きのう]の夜[よる]八時[はちじ]ごろ、晩[ばん]ごはんを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "運[はこ]んで sudah tepat. Gunakan いました untuk menempatkan tindakan membawa perlengkapan pada saat kedatangan yang sudah lewat.",
-            "運[はこ]んで is correct. Use いました to place the action of carrying the supplies at the past moment of arrival."
+            "sedang membuat (作[つく]る + ていた) · sopan",
+            "was making (作[つく]る + ていた) · polite"
           ]
         ],
-        [
-          "運[はこ]びました",
+        "accepted": [
           [
-            "運[はこ]びました melaporkan tindakan membawa perlengkapan. Soal meminta bentuk yang menyatakan bahwa pekerjaan sedang berlangsung saat koordinator tiba.",
-            "運[はこ]びました reports an action of carrying the supplies. The prompt asks for a form that shows it was in progress when the coordinator arrived."
+            "作[つく]っていました"
+          ],
+          [
+            "つくっていました"
           ]
         ],
-        [
-          "運[はこ]んでいた",
-          [
-            "運[はこ]んでいた sudah menunjukkan tindakan yang berlangsung di masa lalu dalam ragam biasa. Soal meminta ragam sopan, jadi gunakan いました.",
-            "運[はこ]んでいた already shows an action in progress in the past, in plain speech. The prompt asks for polite speech, so use いました."
-          ]
-        ],
-        [
-          "運[はこ]んでいました",
-          [
-            "Ganti 運[はこ]んだ dengan 運[はこ]んで. いました menandai bentuk sopan lampau, sesuai dengan tindakan yang sedang berlangsung saat koordinator tiba.",
-            "Replace 運[はこ]んだ with 運[はこ]んで. いました gives the polite past form for the action in progress when the coordinator arrived."
-          ]
+        "sample": "昨日[きのう]の夜[よる]八時[はちじ]ごろ、晩[ばん]ごはんを作[つく]っていました。",
+        "traps": [
+          {
+            "patterns": [
+              "作[つく]っています",
+              "つくっています"
+            ],
+            "feedback": [
+              "Karena waktunya kemarin malam (昨日[きのう]の夜[よる]), gunakan lampau 作[つく]っていました.",
+              "Because it was last night (昨日[きのう]の夜[よる]), use past 作[つく]っていました."
+            ]
+          },
+          {
+            "patterns": [
+              "作[つく]るいました",
+              "つくるいました"
+            ],
+            "feedback": [
+              "Pakai bentuk て 作[つく]って sebelum いました.",
+              "Use て-form 作[つく]って before いました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: ketika kamu menelepon tadi, saya sedang mandi.",
+        "Complete this sentence: when you called earlier, I was taking a shower."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 浴[あ]びて + いました: シャワーを浴[あ]びていました.",
+        "Take て-form 浴[あ]びて + いました: シャワーを浴[あ]びていました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "さっき電話[でんわ]をくれたとき、シャワーを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang mandi (浴[あ]びる + ていた) · sopan",
+            "was taking a shower (浴[あ]びる + ていた) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "浴[あ]びていました"
+          ],
+          [
+            "あびていました"
+          ]
+        ],
+        "sample": "さっき電話[でんわ]をくれたとき、シャワーを浴[あ]びていました。",
+        "traps": [
+          {
+            "patterns": [
+              "浴[あ]びています",
+              "あびています"
+            ],
+            "feedback": [
+              "Kejadiannya tadi (さっき…とき), jadi gunakan lampau 浴[あ]びていました.",
+              "It happened earlier (さっき…とき), so use past 浴[あ]びていました."
+            ]
+          },
+          {
+            "patterns": [
+              "浴[あ]びるいました",
+              "あびるいました"
+            ],
+            "feedback": [
+              "Gunakan bentuk て 浴[あ]びて sebelum いました.",
+              "Use て-form 浴[あ]びて before いました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apa yang sedang kamu lakukan di taman pagi tadi. Jawab bahwa kamu sedang berlari/joging.",
+        "Your friend asks what you were doing in the park this morning. Reply that you were running."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 走[はし]って + いました: 走[はし]っていました.",
+        "Take て-form 走[はし]って + いました: 走[はし]っていました."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今朝[けさ]七時[しちじ]ごろ、公園[こうえん]で何[なに]をしていましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "運動[うんどう]のために",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang berlari (走[はし]る + ていた) · sopan",
+            "was running (走[はし]る + ていた) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "走[はし]っていました"
+          ],
+          [
+            "はしっていました"
+          ]
+        ],
+        "sample": "運動[うんどう]のために走[はし]っていました。",
+        "traps": [
+          {
+            "patterns": [
+              "走[はし]っています",
+              "はしっています"
+            ],
+            "feedback": [
+              "Pertanyaan menanyakan tadi pagi (今朝[けさ]), jadi jawab lampau 走[はし]っていました.",
+              "The question asks about this morning (今朝[けさ]), so reply in past 走[はし]っていました."
+            ]
+          },
+          {
+            "patterns": [
+              "走[はし]るいました",
+              "はしるいました"
+            ],
+            "feedback": [
+              "Ubah 走[はし]る ke bentuk て 走[はし]って sebelum いました.",
+              "Change 走[はし]る to て-form 走[はし]って before いました."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {
