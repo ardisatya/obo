@@ -500,83 +500,265 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Ruangan A lebih bising daripada B. Pilih A tidak setenang B.",
-        "Room A is noisier than B. Choose A is not as quiet as B."
+        "Susun empat potongan berikut untuk menyatakan bahwa hari ini tidak sedingin kemarin.",
+        "Arrange the four pieces to say today is not as cold as yesterday."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
       ],
       "choices": [
         [
-          "部屋[へや]Aは部屋[へや]Bほど静[しず]かではありません。",
+          "昨日[きのう]",
           [
-            "Benar: bentuk negatif kata sifat な sesuai.",
-            "Correct: the な-adjective negative is appropriate."
+            "昨日[きのう] adalah patokan perbandingan di slot pertama.",
+            "昨日[きのう] is the benchmark in slot 1."
           ]
         ],
         [
-          "部屋[へや]Aは部屋[へや]Bほど静[しず]かくありません。",
+          "寒[さむ]く",
           [
-            "静[しず]か bukan kata sifat い.",
-            "静[しず]か is not an い-adjective."
+            "Tepat. Urutannya 今日[きょう]は昨日[きのう]ほど寒[さむ]くないです。",
+            "Correct. The order is 今日[きょう]は昨日[きのう]ほど寒[さむ]くないです。"
           ]
         ],
         [
-          "部屋[へや]Bは部屋[へや]Aほど静[しず]かではありません。",
+          "ないです",
           [
-            "Arah perbandingan terbalik.",
-            "Reversed comparison direction."
+            "ないです menutup predikat negatif pasangan ほど di slot terakhir.",
+            "ないです closes the negative predicate paired with ほど in the final slot."
           ]
         ],
         [
-          "部屋[へや]Aは部屋[へや]Bほど静[しず]かです。",
+          "ほど",
           [
-            "Tidak memakai predikat negatif.",
-            "No negative predicate."
+            "ほど menandai batas perbandingan di slot kedua.",
+            "ほど marks the comparison ceiling in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "a"
+      "correctOptionId": "b"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "A 8.000 yen, B 12.000 yen. Pilih G036 untuk menyatakan A tidak semahal B.",
-        "A costs 8,000 yen, B 12,000 yen. Choose G036 saying A is not as expensive as B."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa ujian kali ini tidak sesulit ujian bulan lalu.",
+        "Complete this sentence to say this exam was not as difficult as last month’s."
       ],
-      "choices": [
-        [
-          "AよりBのほうが高[たか]いです。",
+      "stem": "",
+      "explanation": [
+        "ほど berpasangan dengan bentuk negatif: 先月[せんげつ]ほど難[むずか]しくなかったです.",
+        "ほど pairs with a negative predicate: 先月[せんげつ]ほど難[むずか]しくなかったです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今回[こんかい]の試験[しけん]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Benar sebagai G035, tetapi soal meminta G036.",
-            "True as G035, but the task requests G036."
+            "tidak sesulit (難[むずか]しい · lampau negatif) bulan lalu (先月[せんげつ]) · sopan",
+            "was not as hard (難[むずか]しい · past negative) as last month (先月[せんげつ]) · polite"
           ]
         ],
-        [
-          "BはAほど高[たか]くありません。",
+        "accepted": [
           [
-            "Arah salah: B lebih mahal.",
-            "Wrong direction: B is more expensive."
+            "先月[せんげつ]ほど難[むずか]しくなかったです"
+          ],
+          [
+            "せんげつほどむずかしくなかったです"
+          ],
+          [
+            "先月[せんげつ]ほど難[むずか]しくありませんでした"
+          ],
+          [
+            "せんげつほどむずかしくありませんでした"
           ]
         ],
-        [
-          "AはBほど高[たか]いです。",
-          [
-            "Tidak menyatakan negasi yang dibutuhkan.",
-            "Missing the required negation."
-          ]
-        ],
-        [
-          "AはBほど高[たか]くありません。",
-          [
-            "Benar: A tidak mencapai tingkat harga B.",
-            "Correct: A does not reach B’s price."
-          ]
+        "sample": "今回[こんかい]の試験[しけん]は先月[せんげつ]ほど難[むずか]しくなかったです。",
+        "traps": [
+          {
+            "patterns": [
+              "先月[せんげつ]ほど難[むずか]しかったです",
+              "せんげつほどむずかしかったです"
+            ],
+            "feedback": [
+              "ほど untuk perbandingan “tidak se-” wajib berpasangan dengan bentuk negatif: 難[むずか]しくなかったです.",
+              "ほど for “not as ... as” requires a negative predicate: 難[むずか]しくなかったです."
+            ]
+          },
+          {
+            "patterns": [
+              "先月[せんげつ]より難[むずか]しくなかったです",
+              "せんげつよりむずかしくなかったです"
+            ],
+            "feedback": [
+              "Gunakan ほど sebelum bentuk negatif untuk makna “tidak sesulit”: 先月[せんげつ]ほど難[むずか]しくなかったです.",
+              "Use ほど before a negative for “not as hard as”: 先月[せんげつ]ほど難[むずか]しくなかったです."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa restoran ini tidak semahal yang kamu kira.",
+        "Complete this sentence to say this restaurant is not as expensive as you thought."
       ],
-      "correctOptionId": "d"
+      "stem": "",
+      "explanation": [
+        "Gunakan 思[おも]ったほど + 高[たか]くないです.",
+        "Use 思[おも]ったほど + 高[たか]くないです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このレストランは思[おも]った",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak semahal (ほど + 高[たか]い · negatif) · sopan",
+            "not as expensive (ほど + 高[たか]い · negative) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "ほど高[たか]くないです"
+          ],
+          [
+            "ほどたかくないです"
+          ],
+          [
+            "ほど高[たか]くありません"
+          ],
+          [
+            "ほどたかくありません"
+          ]
+        ],
+        "sample": "このレストランは思[おも]ったほど高[たか]くないです。",
+        "traps": [
+          {
+            "patterns": [
+              "ほど高[たか]いです",
+              "ほどたかいです"
+            ],
+            "feedback": [
+              "Pasangan perbandingan ほど adalah bentuk negatif: ほど高[たか]くないです.",
+              "Comparison ほど pairs with the negative: ほど高[たか]くないです."
+            ]
+          },
+          {
+            "patterns": [
+              "より高[たか]くないです",
+              "よりたかくないです"
+            ],
+            "feedback": [
+              "Untuk “tidak semahal yang dikira”, gunakan 思[おも]ったほど高[たか]くないです.",
+              "For “not as expensive as expected,” use 思[おも]ったほど高[たか]くないです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kotamu seramai Tokyo. Jawab bahwa tidak seramai Tokyo.",
+        "Your friend asks if your hometown is as lively as Tokyo. Reply that it is not as lively as Tokyo."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat な にぎやか menjadi にぎやかじゃありません setelah 東京[とうきょう]ほど.",
+        "The な-adjective にぎやか becomes にぎやかじゃありません after 東京[とうきょう]ほど."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ご出身[しゅっしん]の町[まち]は東京[とうきょう]のようににぎやかですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak seramai (にぎやか · negatif) Tokyo (東京[とうきょう]) · sopan",
+            "not as lively (にぎやか · negative) as Tokyo (東京[とうきょう]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "東京[とうきょう]ほどにぎやかじゃありません"
+          ],
+          [
+            "とうきょうほどにぎやかじゃありません"
+          ],
+          [
+            "東京[とうきょう]ほどにぎやかではないです"
+          ],
+          [
+            "とうきょうほどにぎやかではないです"
+          ],
+          [
+            "東京[とうきょう]ほどにぎやかじゃないです"
+          ],
+          [
+            "とうきょうほどにぎやかじゃないです"
+          ]
+        ],
+        "sample": "いいえ、東京[とうきょう]ほどにぎやかじゃありません。",
+        "traps": [
+          {
+            "patterns": [
+              "東京[とうきょう]ほどにぎやかです",
+              "とうきょうほどにぎやかです"
+            ],
+            "feedback": [
+              "ほど dalam perbandingan wajib diikuti bentuk negatif: 東京[とうきょう]ほどにぎやかじゃありません.",
+              "Comparison ほど must end in negative: 東京[とうきょう]ほどにぎやかじゃありません."
+            ]
+          },
+          {
+            "patterns": [
+              "東京[とうきょう]ほどにぎやかくないです",
+              "とうきょうほどにぎやかくないです"
+            ],
+            "feedback": [
+              "にぎやか adalah kata sifat な, jadi negatifnya じゃありません／じゃないです.",
+              "にぎやか is a な-adjective, so its negative is じゃありません / じゃないです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

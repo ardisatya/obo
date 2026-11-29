@@ -500,83 +500,250 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "A 600 g dan B 400 g. Pilih kalimat B lebih ringan.",
-        "A weighs 600 g and B 400 g. Choose the sentence saying B is lighter."
+        "Susun empat potongan berikut untuk menyatakan bahwa belanja daring lebih praktis daripada ke toko.",
+        "Arrange the four pieces to say online shopping is more convenient than going to the store."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "忙[いそが]しいときは、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
       ],
       "choices": [
         [
-          "AよりBのほうが重[おも]いです。",
+          "ネットのほうが",
           [
-            "B bukan lebih berat.",
-            "B is not heavier."
+            "Tepat. Urutannya 忙[いそが]しいときは、店[みせ]よりネットのほうがずっと便利[べんり]です。",
+            "Correct. The order is 忙[いそが]しいときは、店[みせ]よりネットのほうがずっと便利[べんり]です。"
           ]
         ],
         [
-          "BよりAのほうが軽[かる]いです。",
+          "ずっと",
           [
-            "Arah salah: A disebut lebih ringan.",
-            "Wrong direction: A is said to be lighter."
+            "ずっと menekankan selisih yang besar di slot ketiga.",
+            "ずっと stresses a big difference in slot 3."
           ]
         ],
         [
-          "AよりBのほうが軽[かる]いです。",
+          "店[みせ]より",
           [
-            "Benar: B lebih ringan dari A.",
-            "Correct: B is lighter than A."
+            "店[みせ]より menetapkan pembanding di slot pertama.",
+            "店[みせ]より sets the benchmark in slot 1."
           ]
         ],
         [
-          "AよりBのほうが高[たか]いです。",
+          "便利[べんり]です",
           [
-            "Harga tidak diketahui.",
-            "Price is unknown."
-          ]
-        ]
-      ],
-      "correctOptionId": "c"
-    },
-    {
-      "number": 4,
-      "skill": "nuance",
-      "stem": "",
-      "prompt": [
-        "Jaket A seharga 8.000 yen dan jaket B seharga 12.000 yen. Pilih kalimat dengan より〜のほうが yang menyatakan perbandingan harganya secara tepat.",
-        "Jacket A costs 8,000 yen and jacket B costs 12,000 yen. Choose the sentence that compares the prices correctly using より〜のほうが."
-      ],
-      "choices": [
-        [
-          "Bのジャケットは高[たか]すぎます。",
-          [
-            "Ini menilai terlalu mahal; batas anggaran tidak diketahui.",
-            "This evaluates excess; no budget limit is given."
-          ]
-        ],
-        [
-          "AよりBのほうが高[たか]いです。",
-          [
-            "Tepat. Aより menetapkan jaket A sebagai patokan. Bのほうが高[たか]いです menunjukkan bahwa B lebih mahal, sesuai dengan kedua harga.",
-            "Correct. Aより sets jacket A as the benchmark. Bのほうが高[たか]いです says B costs more, which matches the prices."
-          ]
-        ],
-        [
-          "AよりBのほうが安[やす]いです。",
-          [
-            "Arah harga salah.",
-            "The price direction is wrong."
-          ]
-        ],
-        [
-          "AはBほど高[たか]くありません。",
-          [
-            "Kalimat ini benar tentang kedua harga. Kalimat memakai ほど〜くありません, sedangkan soal meminta より〜のほうが.",
-            "This sentence is true of the two prices. It uses ほど〜くありません, while the question asks for より〜のほうが."
+            "便利[べんり]です menutup kalimat perbandingan di slot terakhir.",
+            "便利[べんり]です closes the comparison in the final slot."
           ]
         ]
       ],
       "correctOptionId": "b"
+    },
+    {
+      "number": 4,
+      "kind": "production",
+      "skill": "correction",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa tas kain lebih ringan daripada tas kulit.",
+        "Complete this sentence to say a cloth bag is lighter than a leather bag."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan BよりAのほうが + kata sifat: 布[ぬの]のかばんのほうが軽[かる]いです.",
+        "Use BよりAのほうが + adjective: 布[ぬの]のかばんのほうが軽[かる]いです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "革[かわ]のかばんより、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tas kain (布[ぬの]のかばん) lebih ringan (軽[かる]い) · sopan",
+            "a cloth bag (布[ぬの]のかばん) is lighter (軽[かる]い) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "布[ぬの]のかばんのほうが軽[かる]いです"
+          ],
+          [
+            "ぬののかばんのほうがかるいです"
+          ]
+        ],
+        "sample": "革[かわ]のかばんより、布[ぬの]のかばんのほうが軽[かる]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "布[ぬの]のかばんほうが軽[かる]いです",
+              "ぬののかばんほうがかるいです"
+            ],
+            "feedback": [
+              "Nomina dihubungkan dengan の sebelum ほうが: 布[ぬの]のかばんのほうが軽[かる]いです.",
+              "Nouns connect with の before ほうが: 布[ぬの]のかばんのほうが軽[かる]いです."
+            ]
+          },
+          {
+            "patterns": [
+              "布[ぬの]のかばんのほうを軽[かる]いです",
+              "ぬののかばんのほうをかるいです"
+            ],
+            "feedback": [
+              "Subjek perbandingan memakai が, bukan を: 布[ぬの]のかばんのほうが軽[かる]いです.",
+              "The compared subject takes が, not を: 布[ぬの]のかばんのほうが軽[かる]いです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa berjalan kaki lebih cepat daripada naik bus saat macet.",
+        "Complete this sentence to say walking is faster than taking the bus in traffic."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba bentuk kamus langsung menempel pada ほうが tanpa の: 歩[ある]くほうが早[はや]いです.",
+        "Dictionary-form verbs attach directly to ほうが without の: 歩[ある]くほうが早[はや]いです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "道[みち]が混[こ]んでいるので、バスに乗[の]るより",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "berjalan kaki (歩[ある]く) lebih cepat (早[はや]い) · sopan",
+            "walking (歩[ある]く) is faster (早[はや]い) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "歩[ある]くほうが早[はや]いです"
+          ],
+          [
+            "あるくほうがはやいです"
+          ],
+          [
+            "歩[ある]くほうが速[はや]いです"
+          ]
+        ],
+        "sample": "道[みち]が混[こ]んでいるので、バスに乗[の]るより歩[ある]くほうが早[はや]いです。",
+        "traps": [
+          {
+            "patterns": [
+              "歩[ある]くのほうが早[はや]いです",
+              "あるくのほうがはやいです"
+            ],
+            "feedback": [
+              "Verba bentuk kamus langsung diikuti ほうが tanpa の: 歩[ある]くほうが早[はや]いです.",
+              "Dictionary-form verbs attach directly to ほうが without の: 歩[ある]くほうが早[はや]いです."
+            ]
+          },
+          {
+            "patterns": [
+              "歩[ある]きますほうが早[はや]いです",
+              "あるきますほうがはやいです"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa kamus 歩[ある]く sebelum ほうが.",
+              "Use plain dictionary-form 歩[ある]く before ほうが."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya antara mantel biru dan hitam, mana yang lebih hangat. Jawab bahwa mantel hitam lebih hangat.",
+        "Your friend asks which coat is warmer, the blue or the black one. Reply that the black one is warmer."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 黒[くろ]いほう (atau 黒[くろ]いコートのほう) + が暖[あたた]かいです.",
+        "Use 黒[くろ]いほう (or 黒[くろ]いコートのほう) + が暖[あたた]かいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "青[あお]いコートと黒[くろ]いコートと、どちらが暖[あたた]かいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "yang hitam (黒[くろ]い) lebih hangat (暖[あたた]かい) · sopan",
+            "the black one (黒[くろ]い) is warmer (暖[あたた]かい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "黒[くろ]いほうが暖[あたた]かいです"
+          ],
+          [
+            "くろいほうがあたたかいです"
+          ],
+          [
+            "黒[くろ]いコートのほうが暖[あたた]かいです"
+          ],
+          [
+            "くろいコートのほうがあたたかいです"
+          ]
+        ],
+        "sample": "黒[くろ]いほうが暖[あたた]かいです。",
+        "traps": [
+          {
+            "patterns": [
+              "黒[くろ]いのほうが暖[あたた]かいです",
+              "くろいのほうがあたたかいです"
+            ],
+            "feedback": [
+              "Kata sifat い langsung menempel pada ほうが tanpa の: 黒[くろ]いほうが暖[あたた]かいです.",
+              "い-adjectives attach directly to ほうが without の: 黒[くろ]いほうが暖[あたた]かいです."
+            ]
+          },
+          {
+            "patterns": [
+              "黒[くろ]いより暖[あたた]かいです",
+              "くろいよりあたたかいです"
+            ],
+            "feedback": [
+              "Untuk menjawab pilihan yang lebih unggul, gunakan ほうが: 黒[くろ]いほうが暖[あたた]かいです.",
+              "To name the stronger option, use ほうが: 黒[くろ]いほうが暖[あたた]かいです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

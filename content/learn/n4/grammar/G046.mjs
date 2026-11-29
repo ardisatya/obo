@@ -652,83 +652,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kereta akan segera berangkat dan kamu mengingatkan teman bahwa kalau tidak bergegas, kalian tidak akan bisa naik. Pilih kalimat yang tepat.",
-        "The train is about to depart and you warn your friend that failing to hurry risks missing it. Choose the matching sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa jika tidak bergegas, kita akan ketinggalan kereta.",
+        "Arrange the four pieces to say if we do not hurry, we will miss the train."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "もう時間[じかん]がないよ。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "乗[の]れないよ",
           [
-            "Belum tepat. Kalimat ini menyatakan folder tetap tidak ketemu, bukan peringatan untuk bergegas naik kereta.",
-            "Not quite. This sentence says a folder cannot be found, not a warning to hurry for the train."
+            "乗[の]れないよ menutup akibat buruk di slot terakhir.",
+            "乗[の]れないよ closes the bad consequence in the final slot."
           ]
         ],
         [
-          "急[いそ]がないと、電車[でんしゃ]に乗[の]れません。",
+          "急[いそ]がないと、",
           [
-            "Tepat. 急[いそ]がないと (“kalau tidak bergegas”) diikuti akibat 電車[でんしゃ]に乗[の]れません (“tidak bisa naik kereta”).",
-            "Correct. 急[いそ]がないと (“if we don’t hurry”) links directly to the consequence 電車[でんしゃ]に乗[の]れません (“we can’t catch the train”)."
+            "急[いそ]がないと、 membuka syarat negatif di slot pertama.",
+            "急[いそ]がないと、 opens the negative condition in slot 1."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "電車[でんしゃ]に",
           [
-            "Belum tepat. ので menyatakan alasan pindah ke perpustakaan, bukan peringatan jadwal kereta.",
-            "Not quite. ので states a reason for studying in the library, not a warning about catching a train."
+            "Tepat. Urutannya もう時間[じかん]がないよ。急[いそ]がないと、次[つぎ]の電車[でんしゃ]に乗[の]れないよ。",
+            "Correct. The order is もう時間[じかん]がないよ。急[いそ]がないと、次[つぎ]の電車[でんしゃ]に乗[の]れないよ。"
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "次[つぎ]の",
           [
-            "Belum tepat. のに menyatakan hasil yang bertolak belakang mengenai ruang belajar, bukan keharusan bergegas.",
-            "Not quite. のに expresses disappointment about a study room, not needing to hurry."
+            "次[つぎ]の menerangkan 電車[でんしゃ]に di slot kedua.",
+            "次[つぎ]の modifies 電車[でんしゃ]に in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "c"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Kamu ingin menyampaikan syarat negatif yang sama (“kalau tidak berangkat lebih awal, akan terlambat”) dengan ragam lebih formal menggunakan 〜なければ. Pilih kalimat yang sesuai.",
-        "You want to express the same negative condition (“if we do not leave early, we will be late”) in a more formal register using 〜なければ. Choose the right sentence."
+        "Lengkapi kalimat berikut: kalau tidak minum obat, demam tidak akan sembuh.",
+        "Complete this sentence: if you do not take medicine, the fever will not get better."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Bentuk ない 飲[の]まない + と menyatakan akibat negatif bila tidak dilakukan: 飲[の]まないと.",
+        "ない-form 飲[の]まない + と states a bad consequence if not done: 飲[の]まないと."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ちゃんと薬[くすり]を",
+            "after": "、熱[ねつ]が下[さ]がりませんよ。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. のため menyatakan sebab formal penutupan ruang belajar, bukan syarat negatif dengan 〜なければ.",
-            "Not quite. のため gives a formal cause for closing the study room, not a 〜なければ condition."
+            "kalau tidak minum (飲[の]む · negatif + と)",
+            "if you do not take (飲[の]む · negative + と)"
           ]
         ],
-        [
-          "早[はや]く出[で]なければ、遅[おく]れます。",
+        "accepted": [
           [
-            "Tepat. 早[はや]く出[で]なければ adalah padanan lebih formal dari 早[はや]く出[で]ないと dengan makna syarat negatif yang sama.",
-            "Correct. 早[はや]く出[で]なければ is the more formal counterpart to 早[はや]く出[で]ないと with the same negative condition."
+            "飲[の]まないと"
+          ],
+          [
+            "のまないと"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. ように menyatakan tujuan merapikan ruangan, bukan syarat negatif.",
-            "Not quite. ように expresses purpose rather than a negative condition."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. おかげで menyampaikan hasil baik berkat bantuan teman, bukan peringatan keterlambatan.",
-            "Not quite. おかげで expresses gratitude for a friend’s help rather than warning about being late."
-          ]
+        "sample": "ちゃんと薬[くすり]を飲[の]まないと、熱[ねつ]が下[さ]がりませんよ。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]むないと",
+              "のむないと"
+            ],
+            "feedback": [
+              "Bentuk ない 飲[の]む adalah 飲[の]まない → 飲[の]まないと.",
+              "The ない-form of 飲[の]む is 飲[の]まない → 飲[の]まないと."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]みませんと",
+              "のみませんと"
+            ],
+            "feedback": [
+              "Sebelum と, pakai bentuk biasa ない: 飲[の]まないと.",
+              "Before と, use plain ない-form: 飲[の]まないと."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: kalau tidak berangkat sekarang, akan terlambat rapat.",
+        "Complete this sentence: if we do not leave now, we will be late for the meeting."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Bentuk ない 出[で]ない + と: 出[で]ないと.",
+        "ない-form 出[で]ない + と: 出[で]ないと."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "そろそろ家[いえ]を",
+            "after": "、会議[かいぎ]に遅[おく]れますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "kalau tidak keluar/berangkat (出[で]る · negatif + と)",
+            "if we do not leave (出[で]る · negative + と)"
+          ]
+        ],
+        "accepted": [
+          [
+            "出[で]ないと"
+          ],
+          [
+            "でないと"
+          ]
+        ],
+        "sample": "そろそろ家[いえ]を出[で]ないと、会議[かいぎ]に遅[おく]れますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]るないと",
+              "でるないと"
+            ],
+            "feedback": [
+              "Golongan 2 出[で]る membuang る sebelum ないと: 出[で]ないと.",
+              "Group 2 出[で]る drops る before ないと: 出[で]ないと."
+            ]
+          },
+          {
+            "patterns": [
+              "出[で]ると",
+              "でると"
+            ],
+            "feedback": [
+              "Maknanya “jika TIDAK berangkat, akan terlambat”, jadi pakai bentuk negatif 出[で]ないと.",
+              "It means “if we do NOT leave, we’ll be late,” so use negative 出[で]ないと."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu masih sempat bersantai. Jawab bahwa kamu harus belajar kalau tidak nanti tidak lulus ujian.",
+        "Your friend asks why you are rushing to study. Reply that if you do not study, you will fail the test."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk ない 勉強[べんきょう]しない + と: 勉強[べんきょう]しないと.",
+        "Use ない-form 勉強[べんきょう]しない + と: 勉強[べんきょう]しないと."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今日[きょう]はずいぶん真剣[しんけん]ですね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、しっかり",
+            "after": "、試験[しけん]に受[う]かりませんから。"
+          }
+        ],
+        "cues": [
+          [
+            "kalau tidak belajar (勉強[べんきょう]する · negatif + と)",
+            "if I do not study (勉強[べんきょう]する · negative + と)"
+          ]
+        ],
+        "accepted": [
+          [
+            "勉強[べんきょう]しないと"
+          ],
+          [
+            "べんきょうしないと"
+          ]
+        ],
+        "sample": "ええ、しっかり勉強[べんきょう]しないと、試験[しけん]に受[う]かりませんから。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]するないと",
+              "べんきょうするないと"
+            ],
+            "feedback": [
+              "Bentuk ない する adalah しない → 勉強[べんきょう]しないと.",
+              "The ない-form of する is しない → 勉強[べんきょう]しないと."
+            ]
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]すると",
+              "べんきょうすると"
+            ],
+            "feedback": [
+              "Akibat tidak lulus terjadi kalau TIDAK belajar, jadi pakai 勉強[べんきょう]しないと.",
+              "Failing happens if you do NOT study, so use 勉強[べんきょう]しないと."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

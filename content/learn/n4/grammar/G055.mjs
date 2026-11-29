@@ -287,28 +287,40 @@ export default {
       "stem": "会場[かいじょう]には軽食[けいしょく]を用意[ようい]していますので、お弁当[べんとう]を持[も]って来[こ]なくてもかまいません。",
       "choices": [
         [
-          ["Peserta dilarang keras membawa bekal sendiri ke dalam gedung acara.","Attendees are strictly forbidden to bring their own lunch into the event venue."],
+          [
+            "Peserta dilarang keras membawa bekal sendiri ke dalam gedung acara.",
+            "Attendees are strictly forbidden to bring their own lunch into the event venue."
+          ],
           [
             "〜なくてもかまいません berarti tidak wajib membawa bekal, bukan larangan keras (〜てはいけません).",
             "〜なくてもかまいません means bringing lunch is optional, not strictly forbidden (〜てはいけません)."
           ]
         ],
         [
-          ["Peserta wajib membawa bekal sendiri karena tidak ada makanan di lokasi.","Attendees must bring their own lunch because there is no food at the venue."],
+          [
+            "Peserta wajib membawa bekal sendiri karena tidak ada makanan di lokasi.",
+            "Attendees must bring their own lunch because there is no food at the venue."
+          ],
           [
             "Kalimat menyatakan makanan ringan sudah disediakan, sehingga bekal justru tidak harus dibawa.",
             "The sentence states light refreshments are provided, so bringing a lunch box is unnecessary."
           ]
         ],
         [
-          ["Panitia meminta maaf karena makanan ringan di lokasi acara sudah habis.","The organizers apologize because the refreshments have run out."],
+          [
+            "Panitia meminta maaf karena makanan ringan di lokasi acara sudah habis.",
+            "The organizers apologize because the refreshments have run out."
+          ],
           [
             "用意[ようい]しています berarti panitia sudah menyiapkan makanan ringan, bukan kehabisan.",
             "用意[ようい]しています means the organizers have prepared refreshments, not that they ran out."
           ]
         ],
         [
-          ["Peserta tidak membawa bekal sendiri pun tidak masalah karena panitia sudah menyiapkan makanan ringan.","Attendees do not have to bring their own lunch because the organizers have provided refreshments."],
+          [
+            "Peserta tidak membawa bekal sendiri pun tidak masalah karena panitia sudah menyiapkan makanan ringan.",
+            "Attendees do not have to bring their own lunch because the organizers have provided refreshments."
+          ],
           [
             "Tepat. 持[も]って来[こ]なくてもかまいません mengizinkan peserta untuk tidak membawa bekal karena sudah ada konsumsi.",
             "Correct. 持[も]って来[こ]なくてもかまいません tells participants it is fine not to bring a lunch box since snacks are provided."
@@ -318,83 +330,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Rekan satu tim bertanya apakah ia boleh membalas pesanmu besok pagi saja karena hari ini sibuk. Lengkapi jawabanmu agar terdengar tenang dan tidak keberatan.",
-        "A teammate asks if they can reply to your message tomorrow morning since today is busy. Complete your reply to reassure them that you do not mind."
+        "Susun empat potongan berikut untuk memberi izin memakai foto untuk presentasi.",
+        "Arrange the four pieces to grant permission to use the photo for the presentation."
       ],
-      "stem": "A：今日[きょう]は少[すこ]し忙[いそが]しいので、返事[へんじ]は明日[あした]でもいいですか。\nB：ええ、急[いそ]ぎませんから、＿＿よ。",
+      "stem": "",
+      "starOrder": {
+        "before": "発表[はっぴょう]の資料[しりょう]に",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "明日[あした]の朝[あさ]でもかまいません",
+          "使[つか]っても",
           [
-            "Tepat. Kata benda 明日[あした]の朝[あさ] + でもかまいません menyatakan dengan tenang bahwa membalas besok pagi pun tidak masalah.",
-            "Correct. Noun 明日[あした]の朝[あさ] + でもかまいません calmly reassures the teammate that tomorrow morning is completely fine."
+            "Tepat. Urutannya 発表[はっぴょう]の資料[しりょう]にこの写真[しゃしん]を使[つか]ってもかまいません。",
+            "Correct. The order is 発表[はっぴょう]の資料[しりょう]にこの写真[しゃしん]を使[つか]ってもかまいません。"
           ]
         ],
         [
-          "明日[あした]の朝[あさ]ではいけません",
+          "この",
           [
-            "〜ではいけません menolak pilihan besok pagi, bertentangan dengan ええ dan 急[いそ]ぎませんから.",
-            "〜ではいけません rejects tomorrow morning, contradicting ええ and 急[いそ]ぎませんから."
+            "この menunjuk foto di slot pertama.",
+            "この points to the photo in slot 1."
           ]
         ],
         [
-          "明日[あした]の朝[あさ]てもかまいません",
+          "かまいません",
           [
-            "Setelah kata benda seperti 朝[あさ], gunakan でも (bukan ても) sebelum かまいません.",
-            "After a noun like 朝[あさ], use でも rather than ても before かまいません."
+            "かまいません menutup izin sopan di slot terakhir.",
+            "かまいません closes polite permission in the final slot."
           ]
         ],
         [
-          "明日[あした]の朝[あさ]まで待[ま]ってはいけません",
+          "写真[しゃしん]を",
           [
-            "待[ま]ってはいけません melarang menunggu sampai besok pagi, kebalikan dari maksud tidak terburu-buru.",
-            "待[ま]ってはいけません forbids waiting until tomorrow morning, the opposite of saying there is no rush."
+            "写真[しゃしん]を adalah objek langsung di slot kedua.",
+            "写真[しゃしん]を is the direct object in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "correctOptionId": "c",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Kamu ingin meminta izin kepada kepala bagian untuk pulang lebih cepat hari ini. Pilih kalimat yang paling sopan dan alami, tanpa keliru memakai 〜てもかまいませんか.",
-        "You want to ask your department manager for permission to leave early today. Choose the most polite and natural sentence without misusing 〜てもかまいませんか."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu tidak keberatan duduk di kursi mana pun.",
+        "Complete this sentence to say you may sit in any seat (it does not matter)."
       ],
-      "stem": "部長[ぶちょう]、少[すこ]し体調[たいちょう]が悪[わる]いので、今日[きょう]は早[はや]く＿＿。",
-      "choices": [
-        [
-          "帰[かえ]ってもかまいませんよ",
+      "stem": "",
+      "explanation": [
+        "Bentuk て 座[すわ]って + もかまいません.",
+        "Take て-form 座[すわ]って + もかまいません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "空[あ]いている席[せき]なら、どこに",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "帰[かえ]ってもかまいませんよ justru memberi izin kepada kepala bagian untuk pulang, kebalikan dari orang yang meminta izin.",
-            "帰[かえ]ってもかまいませんよ grants permission to the manager to leave, reversing who is asking whom."
+            "tidak masalah duduk (座[すわ]る + てもかまわない) · sopan",
+            "fine to sit (座[すわ]る + てもかまわない) · polite"
           ]
         ],
-        [
-          "帰[かえ]ってもかまいませんか",
+        "accepted": [
           [
-            "Meminta izin kepada atasan dengan 〜てもかまいませんか terdengar kaku dan kurang merendah dalam etika kerja Jepang.",
-            "Asking a boss for permission with 〜てもかまいませんか sounds stiff and insufficiently deferential in Japanese workplace etiquette."
+            "座[すわ]ってもかまいません"
+          ],
+          [
+            "すわってもかまいません"
           ]
         ],
-        [
-          "帰[かえ]ってもよろしいでしょうか",
-          [
-            "Tepat. Saat meminta izin kepada atasan, gunakan ungkapan sopan 〜てもよろしいでしょうか, bukan 〜てもかまいませんか.",
-            "Correct. When asking a superior for permission, use polite 〜てもよろしいでしょうか rather than 〜てもかまいませんか."
-          ]
-        ],
-        [
-          "帰[かえ]ってはいけません",
-          [
-            "帰[かえ]ってはいけません adalah larangan pulang, bukan permintaan izin kepada atasan.",
-            "帰[かえ]ってはいけません prohibits going home rather than asking a superior for permission."
-          ]
+        "sample": "空[あ]いている席[せき]なら、どこに座[すわ]ってもかまいません。",
+        "traps": [
+          {
+            "patterns": [
+              "座[すわ]るてもかまいません",
+              "すわるてもかまいません"
+            ],
+            "feedback": [
+              "Bentuk て dari 座[すわ]る adalah 座[すわ]って: 座[すわ]ってもかまいません.",
+              "The て-form of 座[すわ]る is 座[すわ]って: 座[すわ]ってもかまいません."
+            ]
+          },
+          {
+            "patterns": [
+              "座[すわ]ってはかまいません",
+              "すわってはかまいません"
+            ],
+            "feedback": [
+              "Partikelnya も, bukan は: 座[すわ]ってもかまいません.",
+              "The particle is も, not は: 座[すわ]ってもかまいません."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan tidak masalah jika datang sedikit terlambat.",
+        "Complete this sentence to say it is fine even if you arrive a little late."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 遅[おく]れて + もかまいません.",
+        "Take て-form 遅[おく]れて + もかまいません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "仕事[しごと]が長引[ながび]いたら、少[すこ]し",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak apa-apa terlambat (遅[おく]れる + てもかまわない) · sopan",
+            "fine to be late (遅[おく]れる + てもかまわない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "遅[おく]れてもかまいません"
+          ],
+          [
+            "おくれてもかまいません"
+          ]
+        ],
+        "sample": "仕事[しごと]が長引[ながび]いたら、少[すこ]し遅[おく]れてもかまいませんよ。",
+        "traps": [
+          {
+            "patterns": [
+              "遅[おく]れるてもかまいません",
+              "おくれるてもかまいません"
+            ],
+            "feedback": [
+              "Buang る pada golongan 2 untuk bentuk て: 遅[おく]れてもかまいません.",
+              "Drop る on Group 2 for て-form: 遅[おく]れてもかまいません."
+            ]
+          },
+          {
+            "patterns": [
+              "遅[おく]れてはいけません",
+              "おくれてはいけません"
+            ],
+            "feedback": [
+              "てはいけません melarang; untuk memberi kelonggaran izin, pakai 遅[おく]れてもかまいません.",
+              "てはいけません forbids; to express no objection, use 遅[おく]れてもかまいません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Tamu bertanya apakah boleh minum air di ruang tunggu. Jawab bahwa tidak masalah meminumnya di sini.",
+        "A guest asks if they may drink water in the waiting room. Reply that it is completely fine to drink here."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 飲[の]んでもかまいません (bentuk て 飲[の]んで + もかまいません).",
+        "Use 飲[の]んでもかまいません (て-form 飲[の]んで + もかまいません)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、ここで水[みず]を飲[の]んでもよろしいでしょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、どうぞ。",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak masalah minum (飲[の]む + てもかまわない) · sopan",
+            "fine to drink (飲[の]む + てもかまわない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "飲[の]んでもかまいません"
+          ],
+          [
+            "のんでもかまいません"
+          ]
+        ],
+        "sample": "はい、どうぞ。飲[の]んでもかまいません。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]んてもかまいません",
+              "のんてもかまいません"
+            ],
+            "feedback": [
+              "Bentuk て 飲[の]む memakai で (berbunyi): 飲[の]んでもかまいません.",
+              "The て-form of 飲[の]む is voiced で: 飲[の]んでもかまいません."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]んではいけません",
+              "のんではいけません"
+            ],
+            "feedback": [
+              "Jawaban diawali はい、どうぞ (mengizinkan), jadi pakai 飲[の]んでもかまいません.",
+              "The reply starts with はい、どうぞ (granting permission), so use 飲[の]んでもかまいません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Relawan siap memanggil nama peserta. Daftarnya sudah terbuka dan belum satu nama pun dipanggil. Pilih kalimat yang menggambarkan tahap itu.",
-        "A volunteer is ready to call out the participants’ names. The list is open and no names have been called yet. Choose the sentence that describes this stage."
+        "Susun empat potongan berikut untuk menyatakan bahwa saat ini kamu sedang memeriksa email.",
+        "Arrange the four pieces to say you are right in the middle of checking emails."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "参加者[さんかしゃ]の名前[なまえ]を呼[よ]んでいるところです。",
+          "確認[かくにん]して",
           [
-            "呼[よ]んでいるところです menyampaikan bahwa pemanggilan sedang berlangsung. Di soal, nama pertama belum dipanggil.",
-            "呼[よ]んでいるところです says that calling out the names is underway. In the prompt, the first name has yet to be called."
+            "Tepat. Urutannya すみません、今[いま]ちょうどメールを確認[かくにん]しているところです。",
+            "Correct. The order is すみません、今[いま]ちょうどメールを確認[かくにん]しているところです。"
           ]
         ],
         [
-          "参加者[さんかしゃ]の名前[なまえ]を呼[よ]ぶところです。",
+          "メールを",
           [
-            "呼[よ]ぶところです cocok karena daftar sudah siap dan relawan sebentar lagi akan memanggil nama pertama.",
-            "呼[よ]ぶところです fits because the list is ready and the volunteer is about to call the first name."
+            "メールを adalah objek langsung di slot kedua.",
+            "メールを is the direct object in slot 2."
           ]
         ],
         [
-          "参加者[さんかしゃ]の名前[なまえ]を全部[ぜんぶ]呼[よ]び終[お]わりました。",
+          "いるところです",
           [
-            "呼[よ]び終[お]わりました menyatakan semua nama sudah selesai dipanggil. Soal menyebut bahwa pemanggilan baru akan dimulai.",
-            "呼[よ]び終[お]わりました reports that all the names have been called. The prompt says the calling is about to begin."
+            "いるところです menutup kegiatan yang tepat sedang berlangsung di slot terakhir.",
+            "いるところです closes the in-progress stage in the final slot."
           ]
         ],
         [
-          "来週[らいしゅう]、参加者[さんかしゃ]の名前[なまえ]を呼[よ]びます。",
+          "今[いま]ちょうど",
           [
-            "来週[らいしゅう] menjadwalkan tindakan untuk minggu depan. Daftar pada soal sudah terbuka dan relawan siap mulai sekarang.",
-            "来週[らいしゅう] schedules the action for next week. In the prompt, the list is open and the volunteer is ready to start now."
+            "今[いま]ちょうど menegaskan momen saat ini di slot pertama.",
+            "今[いま]ちょうど highlights right this moment in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Mesin sudah mencetak beberapa lembar dan masih mencetak sisanya. Ganti bagian dalam kurung agar kalimat sopan ini menyampaikan bahwa pencetakan sedang berlangsung.",
-        "The printer has printed several sheets and is still printing the rest. Replace the part in parentheses so the polite sentence says the printing is in progress."
+        "Lengkapi kalimat berikut: sekarang saya sedang tepat menulis laporan.",
+        "Complete this sentence: right now I am in the middle of writing the report."
       ],
-      "stem": "案内[あんない]資料[しりょう]を印刷[いんさつ]（しています）ところです。",
-      "choices": [
-        [
-          "している",
+      "stem": "",
+      "explanation": [
+        "Tahap sedang berlangsung memakai Vている + ところです: 書[か]いているところです.",
+        "An action right in progress uses Vている + ところです: 書[か]いているところです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今[いま]、ちょうどレポートを",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "している menunjukkan pencetakan yang sedang berlangsung. Ragam sopan ditandai oleh です di akhir.",
-            "している shows the printing in progress. The final です marks the polite style."
+            "sedang menulis (書[か]く + ているところだ) · sopan",
+            "in the middle of writing (書[か]く + ているところだ) · polite"
           ]
         ],
-        [
-          "しています",
+        "accepted": [
           [
-            "しています memakai います. Untuk pola pada soal, pertahankan bentuk biasa いる sebelum ところ dan です di akhir.",
-            "しています uses います. For this pattern, keep plain いる before ところ and です at the end."
+            "書[か]いているところです"
+          ],
+          [
+            "かいているところです"
           ]
         ],
-        [
-          "して",
-          [
-            "して adalah bentuk て. Tambahkan いる sebelum ところ untuk menyatakan bahwa mesin masih mencetak.",
-            "して is the て-form. Add いる before ところ to show that the printer is still printing."
-          ]
-        ],
-        [
-          "した",
-          [
-            "印刷[いんさつ]したところです berarti pencetakan baru saja selesai. Soal menyebut mesin masih mencetak sisanya.",
-            "印刷[いんさつ]したところです says the printing has just finished. The prompt says the printer is still printing the rest."
-          ]
+        "sample": "今[いま]、ちょうどレポートを書[か]いているところです。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]いていますところです",
+              "かいていますところです"
+            ],
+            "feedback": [
+              "Sebelum ところです gunakan bentuk biasa 書[か]いている: 書[か]いているところです.",
+              "Before ところです use plain 書[か]いている: 書[か]いているところです."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]くところです",
+              "かくところです"
+            ],
+            "feedback": [
+              "書[か]くところです berarti baru akan mulai menulis; untuk sedang berlangsung, pakai 書[か]いているところです.",
+              "書[か]くところです means about to start; for in progress, use 書[か]いているところです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: sekarang kami sedang membahas rencana acara di ruang rapat.",
+        "Complete this sentence: we are right in the middle of discussing the plan."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 話[はな]し合[あ]っている + ところです.",
+        "Use 話[はな]し合[あ]っている + ところです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今[いま]、みんなで計画[けいかく]について",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang berdiskusi (話[はな]し合[あ]う + ているところだ) · sopan",
+            "in the middle of discussing (話[はな]し合[あ]う + ているところだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "話[はな]し合[あ]っているところです"
+          ],
+          [
+            "はなしあっているところです"
+          ]
+        ],
+        "sample": "今[いま]、みんなで計画[けいかく]について話[はな]し合[あ]っているところです。",
+        "traps": [
+          {
+            "patterns": [
+              "話[はな]し合[あ]っていますところです",
+              "はなしあっていますところです"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa ている sebelum ところです: 話[はな]し合[あ]っているところです.",
+              "Use plain ている before ところです: 話[はな]し合[あ]っているところです."
+            ]
+          },
+          {
+            "patterns": [
+              "話[はな]し合[あ]うところです",
+              "はなしあうところです"
+            ],
+            "feedback": [
+              "Untuk kegiatan yang tepat sedang berjalan sekarang, pakai 話[はな]し合[あ]っているところです.",
+              "For an activity currently underway, use 話[はな]し合[あ]っているところです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah makan malam sudah siap. Jawab bahwa sekarang kamu sedang memasaknya.",
+        "Your friend asks if dinner is ready. Reply that you are right in the middle of making it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 作[つく]っている + ところです: 今[いま]作[つく]っているところです.",
+        "Use 作[つく]っている + ところです: 今[いま]作[つく]っているところです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "晩[ばん]ごはん、もうできましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "まだです。今[いま]",
+            "after": "。あと十分[じゅっぷん]待[ま]ってください。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang membuat (作[つく]る + ているところだ) · sopan",
+            "in the middle of making (作[つく]る + ているところだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "作[つく]っているところです"
+          ],
+          [
+            "つくっているところです"
+          ]
+        ],
+        "sample": "まだです。今[いま]作[つく]っているところです。あと十分[じゅっぷん]待[ま]ってください。",
+        "traps": [
+          {
+            "patterns": [
+              "作[つく]っていますところです",
+              "つくっていますところです"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa 作[つく]っている sebelum ところです.",
+              "Use plain 作[つく]っている before ところです."
+            ]
+          },
+          {
+            "patterns": [
+              "作[つく]ったところです",
+              "つくったところです"
+            ],
+            "feedback": [
+              "まだです dan あと十分[じゅっぷん] menunjukkan masih dimasak, bukan sudah selesai: 作[つく]っているところです.",
+              "まだです and あと十分[じゅっぷん] show it is still cooking, not done yet: 作[つく]っているところです."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

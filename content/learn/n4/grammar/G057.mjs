@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Saat registrasi masih berlangsung, telepon berdering satu kali. Pilih kalimat yang melaporkan satu kejadian di dalam rentang registrasi.",
-        "The phone rang once while check-in was still underway. Choose the sentence that reports one occurrence within the check-in period."
+        "Susun empat potongan berikut untuk menyatakan bahwa saat bayi sedang tidur, ibu menyetrika baju.",
+        "Arrange the four pieces to say while the baby was sleeping, Mom finished the laundry."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "赤[あか]ちゃんが",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "受付[うけつけ]の間[あいだ]に、電話[でんわ]が一回[いっかい]鳴[な]りました。",
+          "洗濯[せんたく]を",
           [
-            "受付[うけつけ]の間[あいだ]に menempatkan dering di dalam periode registrasi. 一回[いっかい] sesuai dengan catatan bahwa telepon berdering sekali.",
-            "受付[うけつけ]の間[あいだ]に places the ring within check-in. 一回[いっかい] matches the single occurrence in the prompt."
+            "Tepat. Urutannya 赤[あか]ちゃんが寝[ね]ている間[あいだ]に、洗濯[せんたく]を済[す]ませました。",
+            "Correct. The order is 赤[あか]ちゃんが寝[ね]ている間[あいだ]に、洗濯[せんたく]を済[す]ませました。"
           ]
         ],
         [
-          "受付[うけつけ]の間[あいだ]、ずっと電話[でんわ]が鳴[な]っていました。",
+          "間[あいだ]に、",
           [
-            "間[あいだ] dengan ずっと menggambarkan dering sepanjang registrasi. Soal menyebut satu dering di dalam periode itu.",
-            "間[あいだ] with ずっと describes ringing throughout check-in. The prompt gives one occurrence within that period."
+            "間[あいだ]に、 menandai kejadian tuntas di dalam rentang di slot kedua.",
+            "間[あいだ]に、 marks an event completed within the span in slot 2."
           ]
         ],
         [
-          "受付[うけつけ]が終[お]わってから、電話[でんわ]が一回[いっかい]鳴[な]りました。",
+          "済[す]ませました",
           [
-            "一回[いっかい] menyatakan jumlah yang tepat. 終[お]わってから menempatkan dering sesudah registrasi, sementara soal menyebut registrasi masih berlangsung.",
-            "一回[いっかい] gives the right count. 終[お]わってから puts the ring after check-in, while the prompt says check-in was still underway."
+            "済[す]ませました menutup aksi tuntas di slot terakhir.",
+            "済[す]ませました closes the completed action in the final slot."
           ]
         ],
         [
-          "受付[うけつけ]の間[あいだ]に、電話[でんわ]が二回[にかい]鳴[な]りました。",
+          "寝[ね]ている",
           [
-            "間[あいだ]に menempatkan dering pada periode yang tepat. 二回[にかい] berarti dua kali, sedangkan soal mencatat satu kali.",
-            "間[あいだ]に puts the ringing in the right period. 二回[にかい] means twice, while the prompt says once."
+            "寝[ね]ている membuka rentang waktu bayi tidur di slot pertama.",
+            "寝[ね]ている opens the sleeping span in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Ganti bagian dalam kurung agar kalimat berarti “Saat staf sedang rapat, kami memindahkan meja di pintu masuk.” Pakai bentuk biasa di klausa waktu dan pertahankan bentuk sopan pada predikat utama.",
-        "Replace the part in parentheses to say “While the staff were in a meeting, we moved the table at the entrance.” Use the plain form in the time clause and keep the main verb polite."
+        "Lengkapi kalimat berikut: di sela-sela waktu kamu keluar rumah, paket kiriman datang.",
+        "Complete this sentence: while you were out, a package arrived."
       ],
-      "stem": "スタッフが会議[かいぎ]を（しています）間[あいだ]に、入口[いりぐち]の机[つくえ]を動[うご]かしました。",
-      "choices": [
-        [
-          "して",
+      "stem": "",
+      "explanation": [
+        "Kejadian sesaat di dalam suatu rentang memakai 〜間[あいだ]に: 出[で]かけている間[あいだ]に.",
+        "A single event occurring inside a time span uses 〜間[あいだ]に: 出[で]かけている間[あいだ]に."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "私[わたし]が",
+            "after": "、宅配便[たくはいびん]が届[とど]きました。"
+          }
+        ],
+        "cues": [
           [
-            "して adalah bentuk て. Tambahkan いる agar rapat yang sedang berlangsung bisa langsung diikuti 間[あいだ]に.",
-            "して is the て form. Add いる so that the ongoing meeting can set the time window before 間[あいだ]に."
+            "di saat sedang keluar (出[で]かけている + 間[あいだ]に)",
+            "while I was out (出[で]かけている + 間[あいだ]に)"
           ]
         ],
-        [
-          "している",
+        "accepted": [
           [
-            "している menyatakan rapat sedang berlangsung dalam bentuk biasa. 動[うご]かしました sudah menjadi predikat utama yang sopan.",
-            "している is the plain form for the meeting in progress. 動[うご]かしました is already the polite main verb."
+            "出[で]かけている間[あいだ]に"
+          ],
+          [
+            "でかけているあいだに"
           ]
         ],
-        [
-          "しています",
-          [
-            "しています masih memakai ragam sopan. Untuk klausa waktu ini, gunakan している dan pertahankan ragam sopan pada 動[うご]かしました.",
-            "しています is still polite. For this time clause, use している and keep the polite ending on 動[うご]かしました."
-          ]
-        ],
-        [
-          "します",
-          [
-            "します adalah bentuk sopan nonlampau. Soal meminta bentuk biasa yang menunjukkan rapat sedang berlangsung, yaitu している.",
-            "します is polite nonpast. The prompt calls for the plain form that shows the meeting was in progress, している."
-          ]
+        "sample": "私[わたし]が出[で]かけている間[あいだ]に、宅配便[たくはいびん]が届[とど]きました。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]かけている間[あいだ]",
+              "でかけているあいだ"
+            ],
+            "feedback": [
+              "Paket datang pada satu titik waktu di dalam rentang keluar rumah, jadi tambahkan に: 出[で]かけている間[あいだ]に.",
+              "The package arrived at one point during your outing, so include に: 出[で]かけている間[あいだ]に."
+            ]
+          },
+          {
+            "patterns": [
+              "出[で]かけています間[あいだ]に",
+              "でかけていますあいだに"
+            ],
+            "feedback": [
+              "Sebelum 間[あいだ]に gunakan bentuk biasa ている: 出[で]かけている間[あいだ]に.",
+              "Before 間[あいだ]に use plain ている-form: 出[で]かけている間[あいだ]に."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: mumpung supnya masih hangat, silakan dimakan.",
+        "Complete this sentence: while the soup is warm, please eat it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い langsung menempel pada 間[あいだ]に: 温[あたた]かい間[あいだ]に.",
+        "い-adjectives attach directly to 間[あいだ]に: 温[あたた]かい間[あいだ]に."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "スープが",
+            "after": "、どうぞ召[め]し上[あ]がってください。"
+          }
+        ],
+        "cues": [
+          [
+            "selagi hangat (温[あたた]かい + 間[あいだ]に)",
+            "while it is warm (温[あたた]かい + 間[あいだ]に)"
+          ]
+        ],
+        "accepted": [
+          [
+            "温[あたた]かい間[あいだ]に"
+          ],
+          [
+            "あたたかいあいだに"
+          ]
+        ],
+        "sample": "スープが温[あたた]かい間[あいだ]に、どうぞ召[め]し上[あ]がってください。",
+        "traps": [
+          {
+            "patterns": [
+              "温[あたた]かいの間[あいだ]に",
+              "あたたかいのあいだに"
+            ],
+            "feedback": [
+              "Kata sifat い tidak memakai の sebelum 間[あいだ]に: 温[あたた]かい間[あいだ]に.",
+              "い-adjectives do not take の before 間[あいだ]に: 温[あたた]かい間[あいだ]に."
+            ]
+          },
+          {
+            "patterns": [
+              "温[あたた]かい間[あいだ]",
+              "あたたかいあいだ"
+            ],
+            "feedback": [
+              "Untuk melakukan tindakan sebelum sup dingin, tambahkan に: 温[あたた]かい間[あいだ]に.",
+              "To eat before it cools down, add に: 温[あたた]かい間[あいだ]に."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya kapan kamu sempat membeli roti itu. Jawab bahwa kamu membelinya di sela jam istirahat.",
+        "Your friend asks when you bought that bread. Reply that you bought it during the break."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina 休[やす]み時間[じかん] + の間[あいだ]に.",
+        "Noun 休[やす]み時間[じかん] + の間[あいだ]に."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "そのパン、いつ買[か]ったんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "、売店[ばいてん]で買[か]いました。"
+          }
+        ],
+        "cues": [
+          [
+            "di sela jam istirahat (休[やす]み時間[じかん] + 間[あいだ]に)",
+            "during break time (休[やす]み時間[じかん] + 間[あいだ]に)"
+          ]
+        ],
+        "accepted": [
+          [
+            "休[やす]み時間[じかん]の間[あいだ]に"
+          ],
+          [
+            "やすみじかんのあいだに"
+          ]
+        ],
+        "sample": "休[やす]み時間[じかん]の間[あいだ]に、売店[ばいてん]で買[か]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]み時間[じかん]間[あいだ]に",
+              "やすみじかんあいだに"
+            ],
+            "feedback": [
+              "Nomina memakai の sebelum 間[あいだ]に: 休[やす]み時間[じかん]の間[あいだ]に.",
+              "Nouns take の before 間[あいだ]に: 休[やす]み時間[じかん]の間[あいだ]に."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]み時間[じかん]の間[あいだ]",
+              "やすみじかんのあいだ"
+            ],
+            "feedback": [
+              "Membeli roti adalah kejadian singkat di dalam jam istirahat, jadi tambahkan に: 休[やす]み時間[じかん]の間[あいだ]に.",
+              "Buying bread is a brief event inside break time, so include に: 休[やす]み時間[じかん]の間[あいだ]に."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

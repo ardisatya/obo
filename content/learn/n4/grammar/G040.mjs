@@ -8,7 +8,10 @@ export default {
     "Menyatakan Kecukupan dengan 〜だけで",
     "Expressing Sufficiency with 〜だけで"
   ],
-  "formation": ["N／jumlah + だけで + hasil。／V辞書形[じしょけい] + だけで + hasil。","N／amount + だけで + result. ／ V辞書形[じしょけい] + だけで + result."],
+  "formation": [
+    "N／jumlah + だけで + hasil。／V辞書形[じしょけい] + だけで + hasil。",
+    "N／amount + だけで + result. ／ V辞書形[じしょけい] + だけで + result."
+  ],
   "explanation": [
     "〜だけで dapat menghubungkan jumlah, sarana, atau tindakan tertentu dengan hasil yang dicapai melalui unsur itu saja. だけ membatasi unsur sebelumnya; dalam konstruksi yang dipelajari, で menghubungkan unsur dengan hasil setelahnya. Contohnya, 8,000円[えん]だけでこのジャケットが買[か]えます berarti jaket itu bisa dibeli hanya dengan 8.000 yen. Artinya lebih dari sekadar “hanya 8.000 yen”: predikat 買[か]えます menyatakan apa yang dapat dicapai. Makna kecukupan timbul dari hubungan antara sarana, hasil, dan situasi, bukan dari だけで secara terpisah.",
     "〜だけで can connect an amount, resource, or action to an outcome achievable with that element alone. だけ restricts the preceding element; in the construction studied here, で connects it with the result that follows. For example, 8,000円[えん]だけでこのジャケットが買[か]えます means the jacket can be bought with only 8,000 yen. This means more than “only 8,000 yen”: the predicate 買[か]えます states what can be achieved. The sufficiency interpretation arises from the resource, result, and context, not from だけで in isolation."
@@ -528,39 +531,51 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Label pakaian jelas memuat ukuran. Pilih kalimat melihat label saja cukup mengetahui ukuran.",
-        "The clothing label clearly shows the size. Choose the sentence saying looking at it is sufficient."
+        "Susun empat potongan berikut untuk menyatakan bahwa dengan ponsel saja kamu bisa membayar.",
+        "Arrange the four pieces to say you can pay with just a smartphone."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "この店[みせ]では、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "c",
+        "a",
+        "b"
       ],
       "choices": [
         [
-          "ラベルを見[み]るだけでサイズが分[わ]かります。",
+          "だけで",
           [
-            "Benar: bentuk kamus 見[み]る dan hasil ukuran sesuai.",
-            "Correct: dictionary-form 見[み]る and the size result fit."
+            "Tepat. Urutannya この店[みせ]では、財布[さいふ]なしでスマホだけで払[はら]えます。",
+            "Correct. The order is この店[みせ]では、財布[さいふ]なしでスマホだけで払[はら]えます。"
           ]
         ],
         [
-          "ラベルを見[み]ますだけでサイズが分[わ]かります。",
+          "払[はら]えます",
           [
-            "見[み]ます bukan bentuk yang diminta sebelum だけで.",
-            "見[み]ます is not the required form before だけで."
+            "払[はら]えます menutup kemampuan membayar di slot terakhir.",
+            "払[はら]えます closes the payment sentence in the final slot."
           ]
         ],
         [
-          "ラベルを見[み]るだけで値段[ねだん]が分[わ]かります。",
+          "スマホ",
           [
-            "Hasil harga tidak didukung konteks.",
-            "The price result is not supported by context."
+            "スマホ menyebut satu-satunya alat di slot kedua.",
+            "スマホ names the sole tool in slot 2."
           ]
         ],
         [
-          "ラベルだけあります。",
+          "財布[さいふ]なしで",
           [
-            "Tidak mengungkap tindakan dan hasil.",
-            "Does not express action and result."
+            "財布[さいふ]なしで memberi latar tanpa dompet di slot pertama.",
+            "財布[さいふ]なしで gives the wallet-free context in slot 1."
           ]
         ]
       ],
@@ -568,43 +583,184 @@ export default {
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Uang dan tiket sama-sama 1.000 yen. Pilih yang menyatakan jumlah cukup membeli tiket, bukan cuma membatasi jumlah.",
-        "Money and ticket both equal 1,000 yen. Choose sufficiency for purchase, not mere amount restriction."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa cukup melihat foto saja kamu sudah ingin pergi ke sana.",
+        "Complete this sentence to say just looking at the photos makes you want to go there."
       ],
-      "choices": [
-        [
-          "1,000円[えん]しかありません。",
+      "stem": "",
+      "explanation": [
+        "Verba bentuk kamus + だけで menyatakan kecukupan sebab: 見[み]るだけで.",
+        "Dictionary-form verb + だけで expresses sufficiency: 見[み]るだけで."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このパンフレットの写真[しゃしん]を",
+            "after": "、行[い]きたくなります。"
+          }
+        ],
+        "cues": [
           [
-            "G041 hanya membatasi jumlah.",
-            "G041 only restricts the amount."
+            "hanya dengan melihat (見[み]る + だけで)",
+            "just by looking (見[み]る + だけで)"
           ]
         ],
-        [
-          "1,000円[えん]だけあります。",
+        "accepted": [
           [
-            "Hanya membatasi ketersediaan uang.",
-            "Only limits available money."
+            "見[み]るだけで"
+          ],
+          [
+            "みるだけで"
           ]
         ],
-        [
-          "900円[えん]だけでこのチケットが買[か]えます。",
-          [
-            "900 yen kurang dari harga tiket.",
-            "900 yen is below the ticket price."
-          ]
-        ],
-        [
-          "1,000円[えん]だけでこのチケットが買[か]えます。",
-          [
-            "Benar: jumlah sama dengan harga sehingga pembelian mungkin.",
-            "Correct: the amount meets the price so purchase is possible."
-          ]
+        "sample": "このパンフレットの写真[しゃしん]を見[み]るだけで、行[い]きたくなります。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]ますだけで",
+              "みますだけで"
+            ],
+            "feedback": [
+              "Sebelum だけで, gunakan bentuk kamus 見[み]る, bukan ます: 見[み]るだけで.",
+              "Before だけで, use dictionary-form 見[み]る, not ます: 見[み]るだけで."
+            ]
+          },
+          {
+            "patterns": [
+              "見[み]てだけで",
+              "みてだけで"
+            ],
+            "feedback": [
+              "Gunakan bentuk kamus 見[み]る langsung sebelum だけで: 見[み]るだけで.",
+              "Use dictionary-form 見[み]る directly before だけで: 見[み]るだけで."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa cukup dengan seratus yen saja bisa membeli air di sini.",
+        "Complete this sentence to say you can buy water here with just 100 yen."
       ],
-      "correctOptionId": "d"
+      "stem": "",
+      "explanation": [
+        "Nomina/jumlah + だけで menyatakan jumlah itu sudah cukup: 百円[ひゃくえん]だけで.",
+        "Noun/amount + だけで states that amount is enough: 百円[ひゃくえん]だけで."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この自動販売機[じどうはんばいき]は",
+            "after": "水[みず]が買[か]えます。"
+          }
+        ],
+        "cues": [
+          [
+            "cukup dengan seratus yen saja (百円[ひゃくえん] + だけで)",
+            "with just 100 yen (百円[ひゃくえん] + だけで)"
+          ]
+        ],
+        "accepted": [
+          [
+            "百円[ひゃくえん]だけで"
+          ],
+          [
+            "ひゃくえんだけで"
+          ]
+        ],
+        "sample": "この自動販売機[じどうはんばいき]は百円[ひゃくえん]だけで水[みず]が買[か]えます。",
+        "traps": [
+          {
+            "patterns": [
+              "百円[ひゃくえん]しか",
+              "ひゃくえんしか"
+            ],
+            "feedback": [
+              "しか selalu berpasangan dengan bentuk negatif, sedangkan 買[か]えます adalah afirmatif. Pakai 百円[ひゃくえん]だけで.",
+              "しか requires a negative predicate, whereas 買[か]えます is affirmative. Use 百円[ひゃくえん]だけで."
+            ]
+          },
+          {
+            "patterns": [
+              "百円[ひゃくえん]でだけ",
+              "ひゃくえんでだけ"
+            ],
+            "feedback": [
+              "Urutan lazimnya だけ dulu baru で: 百円[ひゃくえん]だけで.",
+              "The natural order is だけ followed by で: 百円[ひゃくえん]だけで."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah pendaftaran akun ini rumit. Jawab bahwa cukup dengan alamat email saja bisa mendaftar.",
+        "Your friend asks if registering an account is complicated. Reply that you can register with just an email address."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan メールアドレス + だけで: メールアドレスだけで登録[とうろく]できます.",
+        "Use メールアドレス + だけで: メールアドレスだけで登録[とうろく]できます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このアプリの登録[とうろく]は大変[たいへん]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "登録[とうろく]できますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "cukup dengan alamat email saja (メールアドレス + だけで)",
+            "with just an email address (メールアドレス + だけで)"
+          ]
+        ],
+        "accepted": [
+          [
+            "メールアドレスだけで"
+          ]
+        ],
+        "sample": "いいえ、メールアドレスだけで登録[とうろく]できますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "メールアドレスしか"
+            ],
+            "feedback": [
+              "しか harus diikuti bentuk negatif, sedangkan 登録[とうろく]できます afirmatif. Pakai メールアドレスだけで.",
+              "しか must pair with a negative, while 登録[とうろく]できます is affirmative. Use メールアドレスだけで."
+            ]
+          },
+          {
+            "patterns": [
+              "メールアドレスだけ"
+            ],
+            "feedback": [
+              "Tambahkan で untuk menyatakan “hanya dengan modal/sarana itu saja”: メールアドレスだけで.",
+              "Add で to mean “with just that alone”: メールアドレスだけで."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

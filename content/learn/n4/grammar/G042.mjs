@@ -635,83 +635,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pilih kalimat dengan 〜と yang menggambarkan perubahan musim sebagai pemicu kejadian alam.",
-        "Choose the 〜と sentence that describes a change of season triggering a natural event."
+        "Susun empat potongan berikut untuk menjelaskan petunjuk arah: jika belok kanan di persimpangan, bank ada di sana.",
+        "Arrange the four pieces to give directions: turn right at the corner, and there is a bank."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "あの角[かど]を",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "曲[ま]がると、",
           [
-            "Belum tepat. いくら〜ても menyatakan hasil yang tetap tidak berubah meski sudah dicoba, bukan fenomena alam.",
-            "Not quite. いくら〜ても states that searching still fails, not a seasonal natural event."
+            "曲[ま]がると、 membentuk syarat pasti belokan di slot kedua.",
+            "曲[ま]がると、 forms the fixed turn condition in slot 2."
           ]
         ],
         [
-          "春[はる]になると、桜[さくら]が咲[さ]きます。",
+          "右[みぎ]へ",
           [
-            "Tepat. 春[はる]になると menandai datangnya musim semi yang secara alami diikuti mekarnya bunga sakura (桜[さくら]が咲[さ]きます).",
-            "Correct. 春[はる]になると marks the arrival of spring, naturally followed by cherry blossoms blooming (桜[さくら]が咲[さ]きます)."
+            "右[みぎ]へ menyebut arah belok di slot pertama.",
+            "右[みぎ]へ gives the turn direction in slot 1."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "あります",
           [
-            "Belum tepat. Kalimat ini memakai ので untuk menjelaskan alasan pindah belajar ke perpustakaan.",
-            "Not quite. This sentence uses ので to explain the reason for studying in the library."
+            "あります menutup keberadaan bank di slot terakhir.",
+            "あります closes the bank’s location in the final slot."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "すぐ銀行[ぎんこう]が",
           [
-            "Belum tepat. のに di sini menyatakan hasil yang bertolak belakang dari harapan, bukan gejala alam musiman.",
-            "Not quite. のに here expresses an unexpected setback rather than a natural seasonal event."
+            "Tepat. Urutannya あの角[かど]を右[みぎ]へ曲[ま]がると、すぐ銀行[ぎんこう]があります。",
+            "Correct. The order is あの角[かど]を右[みぎ]へ曲[ま]がると、すぐ銀行[ぎんこう]があります。"
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "d"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Klausa kedua berisi permintaan sopan sesudah seseorang menekan tombol. Pilih kalimat yang memakai pola syarat yang tepat.",
-        "The second clause gives a polite request after someone presses a button. Choose the sentence using the right conditional pattern."
+        "Lengkapi kalimat berikut untuk menyatakan cara kerja mesin: jika tombol ini ditekan, tiket akan keluar.",
+        "Complete this sentence explaining machine behavior: press this button, and a ticket comes out."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Hasil otomatis mesin memakai bentuk kamus + と: 押[お]すと.",
+        "Automatic machine results use dictionary form + と: 押[お]すと."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このボタンを",
+            "after": "、切符[きっぷ]が出[で]ます。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. のため menyatakan sebab formal (karena pekerjaan konstruksi), bukan instruksi setelah kondisi terpenuhi.",
-            "Not quite. のため states a formal cause (due to construction), not an instruction after an action."
+            "jika menekan (押[お]す + と)",
+            "when/if you press (押[お]す + と)"
           ]
         ],
-        [
-          "ボタンを押[お]したら、係員[かかりいん]を呼[よ]んでください。",
+        "accepted": [
           [
-            "Tepat. Karena klausa kedua berupa permintaan (呼[よ]んでください), pola 〜たら digunakan alih-alih 〜と.",
-            "Correct. Because the second clause is a request (呼[よ]んでください), 〜たら is used instead of 〜と."
+            "押[お]すと"
+          ],
+          [
+            "おすと"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. ように menyatakan tujuan merapikan ruangan agar semua orang bisa belajar.",
-            "Not quite. ように here expresses the purpose of tidying the room so everyone can study."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. おかげで menyampaikan rasa syukur atas hasil baik berkat bantuan teman, bukan instruksi.",
-            "Not quite. おかげで expresses gratitude for a positive outcome thanks to a friend, not an instruction."
-          ]
+        "sample": "このボタンを押[お]すと、切符[きっぷ]が出[で]ます。",
+        "traps": [
+          {
+            "patterns": [
+              "押[お]しますと",
+              "おしますと"
+            ],
+            "feedback": [
+              "Sebelum と syarat, gunakan bentuk biasa kamus 押[お]す: 押[お]すと.",
+              "Before conditional と, use plain dictionary form 押[お]す: 押[お]すと."
+            ]
+          },
+          {
+            "patterns": [
+              "押[お]したと",
+              "おしたと"
+            ],
+            "feedback": [
+              "Syarat と memakai bentuk kamus non-lampau, bukan bentuk た: 押[お]すと.",
+              "Conditional と takes dictionary form, not た-form: 押[お]すと."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan hukum alam: jika musim semi tiba, sakura mekar.",
+        "Complete this sentence stating a natural law: when spring comes, cherry blossoms bloom."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 来[く]る + と untuk akibat alami yang pasti terjadi: 春[はる]が来[く]ると.",
+        "Dictionary-form 来[く]る + と for a natural inevitable result: 春[はる]が来[く]ると."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎年[まいとし]、春[はる]が",
+            "after": "、桜[さくら]が咲[さ]きます。"
+          }
+        ],
+        "cues": [
+          [
+            "begitu tiba (来[く]る + と)",
+            "when it comes (来[く]る + と)"
+          ]
+        ],
+        "accepted": [
+          [
+            "来[く]ると"
+          ],
+          [
+            "くると"
+          ]
+        ],
+        "sample": "毎年[まいとし]、春[はる]が来[く]ると、桜[さくら]が咲[さ]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "来[き]ますと",
+              "きますと"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa kamus 来[く]る sebelum と: 来[く]ると.",
+              "Use plain dictionary-form 来[く]る before と: 来[く]ると."
+            ]
+          },
+          {
+            "patterns": [
+              "来[き]たと",
+              "きたと"
+            ],
+            "feedback": [
+              "Syarat と tidak memakai bentuk た: 来[く]ると.",
+              "Conditional と never takes the た-form: 来[く]ると."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Orang asing menanyakan letak kantor pos. Jelaskan: jika jalan lurus, langsung terlihat di sebelah kiri.",
+        "Someone asks where the post office is. Explain: go straight, and it is on the left."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk kamus 行[い]く + と untuk petunjuk jalan: まっすぐ行[い]くと.",
+        "Use dictionary-form 行[い]く + と for route directions: まっすぐ行[い]くと."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、郵便局[ゆうびんきょく]はどこですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "この道[みち]をまっすぐ",
+            "after": "、左[ひだり]にありますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "jika jalan lurus (行[い]く + と)",
+            "if you go straight (行[い]く + と)"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]くと"
+          ],
+          [
+            "いくと"
+          ]
+        ],
+        "sample": "この道[みち]をまっすぐ行[い]くと、左[ひだり]にありますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きますと",
+              "いきますと"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa kamus 行[い]く sebelum と: 行[い]くと.",
+              "Use plain dictionary-form 行[い]く before と: 行[い]くと."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]ったと",
+              "いったと"
+            ],
+            "feedback": [
+              "Syarat と memakai bentuk kamus 行[い]く, bukan た: 行[い]くと.",
+              "Conditional と uses dictionary-form 行[い]く, not た: 行[い]くと."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

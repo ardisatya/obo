@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N4-U11-P1",
+  "title": [
+    "Ulang tahun adik laki-laki",
+    "My younger brother’s birthday"
+  ],
+  "segments": [
+    "もうすぐ弟[おとうと]の誕生日[たんじょうび]です。弟[おとうと]はさっきから新[あたら]しい自転車[じてんしゃ]を",
+    {
+      "blank": 1
+    },
+    "。昨日[きのう]ケーキ屋[や]さんの前[まえ]を通[とお]ったとき、甘[あま]い",
+    {
+      "blank": 2
+    },
+    "ので、いちごのケーキも予約[よやく]しました。誕生会[たんじょうかい]にはおじいちゃんにもぜひ",
+    {
+      "blank": 3
+    },
+    "。きっといい一日[いちにち]になる",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U11-MR",
   "unitId": "U11",
@@ -8,365 +35,671 @@ export default {
   "questions": [
     {
       "id": "U11-MR-Q1",
-      "objectiveId": "G072",
-      "skill": "nuance",
+      "objectiveId": "G071",
+      "skill": "form",
       "prompt": [
-        "Kamu melihat adikmu menggigil dan memeluk bahunya di dekat jendela sekarang. Pilih ungkapan yang paling tepat untuk menggambarkan reaksinya.",
-        "You see your younger brother shivering and hugging his shoulders by the window right now. Choose the best expression to describe his visible reaction."
+        "Pilih bentuk 〜がる yang benar untuk kata sifat い 痛[いた]い.",
+        "Choose the right 〜がる form for the い-adjective 痛[いた]い."
       ],
-      "stem": "弟[おとうと]は窓[まど]のそばで＿＿。",
+      "stem": "弟[おとうと]は注射[ちゅうしゃ]のとき、いつも＿＿。",
       "options": [
-        "寒[さむ]いです",
-        "寒[さむ]がっています",
-        "寒[さむ]いほしいです",
-        "寒[さむ]い音[おと]がします"
+        "痛[いた]いがります",
+        "痛[いた]がります",
+        "痛[いた]くがります",
+        "痛[いた]ながります"
       ],
       "answer": 1,
       "feedback": [
         [
-          "寒[さむ]いです dipakai langsung untuk perasaan diri sendiri, kurang wajar untuk menyatakan perasaan orang lain secara langsung tanpa penanda pengamatan.",
-          "寒[さむ]いです directly states the speaker’s own sensation and sounds unnatural when attributing a feeling directly to someone else."
+          "Buang akhiran い sebelum がります.",
+          "Drop final い before がります."
         ],
         [
-          "Tepat. Aい tanpa い + がっています menggambarkan tanda perasaan orang lain yang sedang terlihat saat ini.",
-          "Correct. い-adjective stem + がっています describes visible signs of someone else’s feeling happening right now."
+          "Tepat. 痛[いた]がります menggambarkan reaksi kesakitan yang terlihat pada orang lain.",
+          "Correct. 痛[いた]がります describes another person’s visible reaction of pain."
         ],
         [
-          "ほしい dipakai untuk benda atau tindakan yang diinginkan, bukan disambungkan dengan adjektiva perasaan.",
-          "ほしい expresses wanting a thing or an action, and cannot attach directly to a feeling adjective."
+          "Jangan ubah い menjadi く sebelum がる.",
+          "Do not change い to く before がる."
         ],
         [
-          "音[おと]がします berarti terdengar suara, tidak menggambarkan seseorang yang kedinginan.",
-          "音[おと]がします means a sound is heard and does not describe someone feeling cold."
+          "痛[いた]い adalah kata sifat い, bukan な.",
+          "痛[いた]い is an い-adjective, not な."
         ]
       ]
     },
     {
       "id": "U11-MR-Q2",
-      "objectiveId": "G071",
+      "objectiveId": "G072",
       "skill": "nuance",
       "prompt": [
-        "Anjing tetangga selalu mundur dan bersembunyi setiap kali mendengar petir. Pilih bentuk yang tepat untuk kebiasaan reaksi itu.",
-        "The neighbor’s dog always backs away and hides whenever it hears thunder. Choose the best form for that recurring visible reaction."
+        "Pilih bentuk yang paling tepat saat mengamati reaksi teman sekarang.",
+        "Choose the best form when observing a friend’s current feeling."
       ],
-      "stem": "隣[となり]の犬[いぬ]は、雷[かみなり]のときにいつも＿＿。",
+      "stem": "佐藤[さとう]さんは結果[けっか]を聞[き]いて、とても＿＿。",
       "options": [
-        "怖[こわ]がります",
-        "怖[こわ]いです",
-        "怖[こわ]いたがります",
-        "怖[こわ]くてほしいです"
+        "残念[ざんねん]です",
+        "残念[ざんねん]がっています",
+        "残念[ざんねん]たいです",
+        "残念[ざんねん]がします"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. 怖[こわ]がります (Aい tanpa い + がる) cocok bersama いつも untuk reaksi takut yang biasa tampak pada makhluk atau orang lain.",
-          "Correct. 怖[こわ]がります (い-adjective stem + がる) pairs naturally with いつも for a habitual visible reaction of fear in another being."
+          "Untuk mengamati emosi orang ketiga yang tampak dari luar, がっている lebih alami.",
+          "To observe a third person’s outward emotion, がっている is more natural."
         ],
         [
-          "怖[こわ]いです menyatakan rasa takut pembicara sendiri, bukan reaksi luar yang diamati pada anjing.",
-          "怖[こわ]いです expresses the speaker’s own fear rather than an outward reaction observed in the dog."
+          "Tepat. 残念[ざんねん]がっています melaporkan kekecewaan Sato yang tampak sekarang.",
+          "Correct. 残念[ざんねん]がっています reports Sato’s visible disappointment right now."
         ],
         [
-          "たがる hanya menempel pada pangkal ます kata kerja untuk keinginan bertindak, bukan pada kata sifat.",
-          "たがる attaches to a verb ます-stem for wanting to do something, not to an adjective."
+          "たい hanya menempel pada akar ます verba.",
+          "たい only attaches to verb ます-stems."
         ],
         [
-          "てほしい menyatakan harapan agar orang lain melakukan tindakan, bukan perasaan takut.",
-          "てほしい expresses wanting someone else to perform an action, not showing fear."
+          "がします dipakai untuk kesan indra/firasat, bukan kata sifat emosi.",
+          "がします is for sensory impressions/hunches, not emotion adjectives."
         ]
       ]
     },
     {
       "id": "U11-MR-Q3",
-      "objectiveId": "G074",
-      "skill": "nuance",
+      "objectiveId": "G073",
+      "skill": "form",
       "prompt": [
-        "Di ruang tunggu, anak kecil itu terus menunjuk es krim di etalase dan menarik tangan ibunya sekarang. Pilih kalimat yang paling sesuai.",
-        "In the waiting area, the small child keeps pointing at the ice cream display and tugging at their mother’s hand right now. Choose the best completion."
+        "Pilih bentuk kebiasaan keinginan orang ketiga yang tepat.",
+        "Choose the right form for a third person’s habitual desire."
       ],
-      "stem": "あの子[こ]はさっきからアイスを＿＿。",
+      "stem": "うちの妹[いもうと]は映画館[えいがかん]へ行[い]くと、いつもポップコーンを＿＿。",
       "options": [
-        "食[た]べたいです",
-        "食[た]べてほしいです",
-        "食[た]べたがっています",
-        "食[た]べがっています"
+        "買[か]いたいです",
+        "買[か]いたがります",
+        "買[か]いたいがります",
+        "買[か]うたがります"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "食[た]べたいです menyatakan keinginan pembicara sendiri, bukan keinginan anak lain yang diamati.",
-          "食[た]べたいです states the speaker’s own wish rather than an observed desire in another child."
+          "買[か]いたいです menyatakan keinginan pembicara sendiri.",
+          "買[か]いたいです states the speaker’s own desire."
         ],
         [
-          "食[た]べてほしいです berarti pembicara ingin orang lain memakan es krim itu, bukan anak itu yang ingin memakannya.",
-          "食[た]べてほしいです means the speaker wants someone else to eat ice cream, not that the child wants to eat it."
+          "Tepat. 買[か]いたがります menyatakan kebiasaan keinginan adik.",
+          "Correct. 買[か]いたがります describes your sister’s habitual desire."
         ],
         [
-          "Tepat. Vます-stem + たがっています menyatakan keinginan orang lain untuk melakukan sesuatu yang jelas terlihat sekarang.",
-          "Correct. Verb ます-stem + たがっています expresses someone else’s desire to act that is visibly evident right now."
+          "Hapus い pada たい sebelum がります.",
+          "Drop い from たい before がります."
         ],
         [
-          "Untuk keinginan melakukan kata kerja, kita memakai たがる/たがっている, bukan がっている langsung pada pangkal verba.",
-          "For wanting to do a verb, use たがる/たがっている, not がっている directly on the verb stem."
+          "たがる menempel pada akar ます 買[か]い, bukan kamus 買[か]う.",
+          "たがる attaches to ます-stem 買[か]い, not dictionary-form 買[か]う."
         ]
       ]
     },
     {
       "id": "U11-MR-Q4",
-      "objectiveId": "G073",
+      "objectiveId": "G075",
       "skill": "form",
       "prompt": [
-        "Setiap kali melihat gitar kakaknya, Riku selalu mencoba meraih dan memainkannya. Pilih bentuk yang paling tepat.",
-        "Whenever he sees his older brother’s guitar, Riku always reaches out wanting to play it. Choose the best form."
+        "Pilih bentuk harapan negatif yang tepat agar orang lain tidak mengatakan sesuatu.",
+        "Choose the right negative wish form wanting someone not to do something."
       ],
-      "stem": "リクくんは兄[あに]のギターを見[み]ると、すぐ弾[ひ]き＿＿。",
+      "stem": "疲[つか]れているから、あまり無理[むり]を＿＿ほしいです。",
       "options": [
-        "ほしいです",
-        "がります",
-        "てほしいです",
-        "たがります"
+        "しないで",
+        "しなくて",
+        "しないて",
+        "してない"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "ほしい dipakai setelah nomina dengan が untuk menginginkan benda, bukan setelah pangkal kata kerja.",
-          "ほしい follows a noun with が to want an object, not a verb stem."
+          "Tepat. 無理[むり]をしないでほしいです berarti berharap kamu tidak memaksakan diri.",
+          "Correct. 無理[むり]をしないでほしいです means hoping you don’t overwork yourself."
         ],
         [
-          "がります menempel pada kata sifat perasaan; setelah pangkal kata kerja untuk keinginan bertindak, perlu たがります.",
-          "がります attaches to feeling adjectives; after a verb stem for wanting to act, たがります is required."
+          "Bentuk negatif sebelum ほしい adalah 〜ないで, bukan 〜なくて.",
+          "The negative before ほしい is 〜ないで, not 〜なくて."
         ],
         [
-          "てほしい memerlukan bentuk て dan menyatakan harapan pembicara kepada orang lain.",
-          "てほしい requires the て-form and expresses what the speaker wants someone else to do."
+          "しないて bukan bentuk yang valid.",
+          "しないて is not a valid form."
         ],
         [
-          "Tepat. Pangkal ます (弾[ひ]き) + たがります menyatakan kecenderungan keinginan orang lain yang terlihat dari perilakunya.",
-          "Correct. ます-stem (弾[ひ]き) + たがります expresses someone else’s recurring visible desire to do an action."
+          "してない tidak menempel langsung sebelum ほしい.",
+          "してない does not attach directly before ほしい."
         ]
       ]
     },
     {
       "id": "U11-MR-Q5",
-      "objectiveId": "G075",
-      "skill": "nuance",
+      "objectiveId": "G076",
+      "skill": "form",
       "prompt": [
-        "Kamu terlalu sibuk menyiapkan laporan dan ingin temanmu, Sato, membantumu memeriksa angka. Pilih ungkapan yang paling tepat.",
-        "You are too busy preparing a report and want your colleague Sato to help check the numbers. Choose the best expression."
+        "Pilih partikel yang tepat sebelum ほしいです.",
+        "Choose the right particle before ほしいです."
       ],
-      "stem": "忙[いそが]しいので、佐藤[さとう]さんに数字[すうじ]を確認[かくにん]＿＿。",
+      "stem": "新[あたら]しい靴[くつ]＿＿ほしいので、貯金[ちょきん]しています。",
       "options": [
-        "したいです",
-        "してほしいです",
-        "したがっています",
-        "がほしいです"
+        "を",
+        "が",
+        "に",
+        "で"
       ],
       "answer": 1,
       "feedback": [
         [
-          "確認[かくにん]したいです berarti pembicara sendiri yang ingin memeriksa angka, bukan meminta atau mengharapkan Sato melakukannya.",
-          "確認[かくにん]したいです means the speaker wants to check the numbers themselves, not that they want Sato to do it."
+          "Objek ほしい memakai が, bukan を.",
+          "The object of ほしい takes が, not を."
         ],
         [
-          "Tepat. 佐藤[さとう]さんに + Vて + ほしいです menyatakan tindakan yang pembicara harapkan dilakukan oleh orang lain.",
-          "Correct. 佐藤[さとう]さんに + て-form + ほしいです states an action the speaker wants someone else to perform."
+          "Tepat. Pola N + がほしいです memakai partikel が.",
+          "Correct. The pattern N + がほしいです takes が."
         ],
         [
-          "確認[かくにん]したがっています berarti Sato terlihat ingin memeriksa angka itu, berbeda dengan harapan pembicara.",
-          "確認[かくにん]したがっています means Sato visibly wants to check the numbers, which shifts the meaning."
+          "に tidak menandai barang yang diinginkan.",
+          "に does not mark the desired item."
         ],
         [
-          "がほしい dipakai untuk benda yang diinginkan; untuk tindakan orang lain, gunakan bentuk て + ほしい.",
-          "がほしい is for wanting a thing; for wanting someone else to do an action, use て-form + ほしい."
+          "で tidak menandai barang yang diinginkan.",
+          "で does not mark the desired item."
         ]
       ]
     },
     {
       "id": "U11-MR-Q6",
-      "objectiveId": "G076",
-      "skill": "context",
+      "objectiveId": "G074",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan singkat menjelang ulang tahun berikut, lalu lengkapi jawaban B untuk menyebut benda yang ia inginkan.",
-        "Read the short birthday dialogue below and complete B’s reply naming the item they want."
+        "Susun empat potongan berikut untuk mengamati bahwa teman tampak ingin mencoba masakan Jepang.",
+        "Arrange the four pieces to observe that a friend seems to want to try sushi."
       ],
-      "stem": "A: 誕生日[たんじょうび]に何[なに]がほしいですか。\nB: 軽[かる]いノートパソコン＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "日本[にほん]に来[き]た友達[ともだち]は、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "がほしいです",
-        "をほしいです",
-        "がします",
-        "をたがっています"
+        "すしを",
+        "本場[ほんば]の",
+        "います",
+        "食[た]べたがって"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. Pola Nがほしいです dipakai untuk menyebutkan benda yang diinginkan pembicara.",
-          "Correct. The pattern Nがほしいです is used to name an item the speaker wants."
+          "すしを adalah objek langsung di slot kedua.",
+          "すしを is the direct object in slot 2."
         ],
         [
-          "Objek keinginan sebelum ほしい ditandai partikel が, bukan を.",
-          "The desired item before ほしい takes the particle が rather than を."
+          "本場[ほんば]の menerangkan すしを di slot pertama.",
+          "本場[ほんば]の modifies すしを in slot 1."
         ],
         [
-          "がします dipakai untuk kesan indra seperti suara atau aroma, bukan menginginkan benda.",
-          "がします expresses a sensory impression such as a sound or smell, not wanting an object."
+          "います menutup pengamatan saat ini di slot terakhir.",
+          "います closes the present observation in the final slot."
         ],
         [
-          "たがっています hanya menempel pada pangkal kata kerja dan menggambarkan keinginan orang lain.",
-          "たがっています attaches to a verb stem and describes someone else’s visible desire."
+          "Tepat. Urutannya 日本[にほん]に来[き]た友達[ともだち]は、本場[ほんば]のすしを食[た]べたがっています。",
+          "Correct. The order is 日本[にほん]に来[き]た友達[ともだち]は、本場[ほんば]のすしを食[た]べたがっています。"
         ]
       ]
     },
     {
       "id": "U11-MR-Q7",
-      "objectiveId": "G077",
-      "skill": "context",
+      "objectiveId": "G075",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Saat berjalan melewati toko roti di sudut jalan, aroma roti hangat langsung tercium. Pilih pelengkap yang paling alami.",
-        "As you walk past the bakery on the corner, the smell of warm bread hits you. Choose the most natural completion."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu ingin teman membantu mengecek surat.",
+        "Arrange the four pieces to say you want your friend to check your email."
       ],
-      "stem": "パン屋[や]の前[まえ]を通[とお]ったら、いい匂[にお]い＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "送[おく]る前[まえ]に、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "がほしかったです",
-        "をたがりました",
-        "がしました",
-        "をがりました"
+        "チェックして",
+        "先輩[せんぱい]に",
+        "ほしいです",
+        "このメールを"
       ],
-      "answer": 2,
+      "answer": 3,
       "feedback": [
         [
-          "がほしかったです berarti menginginkan aroma itu, bukan mencium atau menangkap kesan aromanya.",
-          "がほしかったです means you wanted the smell rather than perceiving it."
+          "チェックして menyebut tindakan yang diharapkan di slot ketiga.",
+          "チェックして states the wished action in slot 3."
         ],
         [
-          "たがる hanya menempel pada pangkal kata kerja untuk keinginan orang lain, bukan pada nomina indra.",
-          "たがる attaches to a verb stem for someone else’s desire, not to a sensory noun."
+          "先輩[せんぱい]に menandai orang yang diharapkan membantu di slot pertama.",
+          "先輩[せんぱい]に marks who you want to help in slot 1."
         ],
         [
-          "Tepat. 匂[にお]いがする (bentuk lampau: 匂[にお]いがしました) dipakai untuk menyatakan kesan aroma yang tercium.",
-          "Correct. 匂[にお]いがする (past: 匂[にお]いがしました) expresses perceiving a smell."
+          "ほしいです menutup kalimat harapan di slot terakhir.",
+          "ほしいです closes the wish in the final slot."
         ],
         [
-          "がる tidak dapat disambungkan dengan nomina melalui partikel を.",
-          "がる cannot follow a noun with を."
+          "Tepat. Urutannya 送[おく]る前[まえ]に、先輩[せんぱい]にこのメールをチェックしてほしいです。",
+          "Correct. The order is 送[おく]る前[まえ]に、先輩[せんぱい]にこのメールをチェックしてほしいです。"
         ]
       ]
     },
     {
       "id": "U11-MR-Q8",
-      "objectiveId": "G075",
-      "skill": "correction",
+      "objectiveId": "G077",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saya ingin kamu datang sedikit lebih awal besok”, tetapi salah membentuk pola 〜てほしい. Pilih kalimat yang benar.",
-        "A learner wants to say “I want you to come a little earlier tomorrow,” but formed 〜てほしい incorrectly. Choose the correct sentence."
+        "Susun empat potongan berikut untuk melaporkan bahwa dari ruang sebelah terdengar suara tawa.",
+        "Arrange the four pieces to report hearing laughter from the next room."
       ],
-      "stem": "明日[あした]はもう少[すこ]し早[はや]く（来[く]るほしいです）。",
+      "stem": "",
+      "starOrder": {
+        "before": "さっきから",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "c",
+        "d",
+        "a"
+      ],
       "options": [
-        "明日[あした]はもう少[すこ]し早[はや]く来[き]てほしいです。",
-        "明日[あした]はもう少[すこ]し早[はや]く来[き]たほしいです。",
-        "明日[あした]はもう少[すこ]し早[はや]く来[き]がほしいです。",
-        "明日[あした]はもう少[すこ]し早[はや]く来[き]たがっています。"
+        "します",
+        "隣[となり]の部屋[へや]から",
+        "楽[たの]しそうな",
+        "笑[わら]い声[ごえ]が"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. Sebelum ほしい untuk tindakan orang lain, kata kerja harus diubah ke bentuk て: 来[く]る → 来[き]てほしいです.",
-          "Correct. Before ほしい for someone else’s action, the verb must be in the て-form: 来[く]る → 来[き]てほしいです."
+          "します menutup persepsi indra di slot terakhir.",
+          "します closes the sensory perception in the final slot."
         ],
         [
-          "Bentuk た (来[き]た) tidak dipakai sebelum ほしい.",
-          "The た-form (来[き]た) cannot connect to ほしい."
+          "隣[となり]の部屋[へや]から menyebut asal suara di slot pertama.",
+          "隣[となり]の部屋[へや]から gives the sound’s origin in slot 1."
         ],
         [
-          "がほしい dipakai untuk nomina, bukan setelah pangkal verba 来[き].",
-          "がほしい follows nouns, not the verb stem 来[き]."
+          "楽[たの]しそうな menerangkan 笑[わら]い声[ごえ]が di slot kedua.",
+          "楽[たの]しそうな modifies 笑[わら]い声[ごえ]が in slot 2."
         ],
         [
-          "来[き]たがっています berarti orang lain terlihat ingin datang, bukan harapan pembicara agar ia datang lebih awal.",
-          "来[き]たがっています means someone else visibly wants to come, not that the speaker wants them to come earlier."
+          "Tepat. Urutannya さっきから隣[となり]の部屋[へや]から楽[たの]しそうな笑[わら]い声[ごえ]がします。",
+          "Correct. The order is さっきから隣[となり]の部屋[へや]から楽[たの]しそうな笑[わら]い声[ごえ]がします。"
         ]
       ]
     },
     {
       "id": "U11-MR-Q9",
-      "objectiveId": "G072",
-      "skill": "correction",
+      "objectiveId": "G074",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Rina tampak kesepian sejak sahabatnya pindah kota”, tetapi salah menyambungkan adjektiva dengan がっている. Pilih perbaikan yang benar.",
-        "A learner wants to say “Rina has been looking lonely since her close friend moved away,” but attached がっている incorrectly. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk mengamati adik sedang tampak ingin punya/membeli sepeda baru.",
+        "Choose the best option for blank (1) observing your brother currently wanting a new bicycle."
       ],
-      "stem": "親友[しんゆう]が引[ひ]っ越[こ]してから、リナさんは（寂[さび]しいがっています）。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "親友[しんゆう]が引[ひ]っ越[こ]してから、リナさんは寂[さび]しくがっています。",
-        "親友[しんゆう]が引[ひ]っ越[こ]してから、リナさんは寂[さび]しがっています。",
-        "親友[しんゆう]が引[ひ]っ越[こ]してから、リナさんは寂[さび]しかったがっています。",
-        "親友[しんゆう]が引[ひ]っ越[こ]してから、リナさんは寂[さび]しながっています。"
+        "ほしがっています",
+        "ほしいです",
+        "ほしいがっています",
+        "ほしいます"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Untuk Aい, huruf い dihapus langsung sebelum がる; tidak diubah menjadi く.",
-          "For い-adjectives, drop い directly before がる; do not change it to く."
+          "Tepat. 弟[おとうと]は新[あたら]しい自転車[じてんしゃ]をほしがっています mengamati keinginan adik saat ini.",
+          "Correct. 弟[おとうと]は新[あたら]しい自転車[じてんしゃ]をほしがっています observes your brother’s current wish."
         ],
         [
-          "Tepat. 寂[さび]しい kehilangan い menjadi 寂[さび]し + がっています untuk menggambarkan tanda kesepian yang tampak.",
-          "Correct. Drop the final い from 寂[さび]しい to form 寂[さび]しがっています for visible signs of loneliness."
+          "ほしいです dipakai untuk pembicara sendiri dan mengambil が, bukan を.",
+          "ほしいです is for the speaker and takes が, not を."
         ],
         [
-          "Bentuk lampau 寂[さび]しかった tidak bisa disambungkan dengan がっています.",
-          "The past form 寂[さび]しかった cannot attach to がっています."
+          "Buang akhiran い sebelum がっています.",
+          "Drop final い before がっています."
         ],
         [
-          "寂[さび]しい adalah adjektiva い dan tidak menambahkan な sebelum がっています.",
-          "寂[さび]しい is an い-adjective and does not take な before がっています."
+          "ほしいます bukan bentuk yang valid.",
+          "ほしいます is not a valid form."
         ]
       ]
     },
     {
       "id": "U11-MR-Q10",
       "objectiveId": "G077",
-      "skill": "exam",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan singkat berikut, lalu pilih pernyataan yang paling sesuai dengan isinya.",
-        "Read the short note below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk aroma manis yang tercium saat melewati toko kue.",
+        "Choose the best option for blank (2) for the sweet smell noticed passing the cake shop."
       ],
-      "stem": "台所[だいどころ]からカレーのおいしそうな匂[にお]いがしています。妹[いもうと]はおなかがすいたのか、早[はや]く食[た]べたがっています。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Adik perempuan sudah kenyang dan tidak mau makan kari.",
-          "The younger sister is already full and does not want to eat curry."
-        ],
-        [
-          "Aroma kari tidak tercium sama sekali dari dapur.",
-          "No smell of curry can be noticed from the kitchen at all."
-        ],
-        [
-          "Penulis menyuruh adiknya memasak kari di dapur sekarang.",
-          "The writer told the younger sister to cook curry in the kitchen now."
-        ],
-        [
-          "Tercium aroma kari yang sedap dari dapur dan adik tampak ingin segera makan.",
-          "A delicious smell of curry is coming from the kitchen, and the younger sister visibly wants to eat soon."
-        ]
+        "においがした",
+        "においをした",
+        "においがあった",
+        "においがほしい"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "早[はや]く食[た]べたがっています justru menunjukkan adik tampak ingin segera makan, bukan sudah kenyang.",
-          "早[はや]く食[た]べたがっています shows she visibly wants to eat right away, not that she is full."
+          "Tepat. 甘[あま]いにおいがしたので berarti “karena tercium aroma manis”.",
+          "Correct. 甘[あま]いにおいがしたので means “because there was a sweet smell.”"
         ],
         [
-          "匂[にお]いがしています menyatakan aroma kari sedang tercium dari dapur.",
-          "匂[にお]いがしています states that the smell of curry is actively coming from the kitchen."
+          "Kesan aroma memakai がする, bukan をする.",
+          "Smell perception uses がする, not をする."
         ],
         [
-          "Teks tidak memakai 〜てほしい ataupun menyebut penulis menyuruh adiknya memasak.",
-          "The note neither uses 〜てほしい nor says the writer asked her to cook."
+          "Untuk aroma yang tercium indra, がした lebih alami daripada があった.",
+          "For a sensed smell, がした is natural instead of があった."
         ],
         [
-          "Tepat. 匂[にお]いがしています menandai kesan aroma yang tercium, dan 食[た]べたがっています menandai keinginan makan adik yang tampak jelas.",
-          "Correct. 匂[にお]いがしています expresses the perceived aroma, and 食[た]べたがっています shows the sister’s visible eagerness to eat."
+          "ほしい berarti menginginkan, bukan tercium aroma.",
+          "ほしい means wanting, not sensing a smell."
         ]
       ]
+    },
+    {
+      "id": "U11-MR-Q11",
+      "objectiveId": "G075",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk harapan agar kakek datang ke pesta ulang tahun.",
+        "Choose the best option for blank (3) wishing Grandpa to come to the birthday party."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "来[き]てほしいです",
+        "来[き]たいです",
+        "来[く]るほしいです",
+        "来[き]たがっています"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. おじいちゃんにも来[き]てほしいです menyatakan harapan pembicara agar kakek datang.",
+          "Correct. おじいちゃんにも来[き]てほしいです states the speaker wants Grandpa to come."
+        ],
+        [
+          "来[き]たいです menyatakan keinginan pembicara sendiri, bukan harapan kepada kakek.",
+          "来[き]たいです states the speaker’s own desire, not a wish for Grandpa."
+        ],
+        [
+          "ほしい menempel pada bentuk て 来[き]て.",
+          "ほしい attaches to て-form 来[き]て."
+        ],
+        [
+          "たがっています mengamati keinginan orang ketiga, tidak cocok dengan おじいちゃんにもぜひ.",
+          "たがっています observes a third person’s wish, clashing with おじいちゃんにもぜひ."
+        ]
+      ]
+    },
+    {
+      "id": "U11-MR-Q12",
+      "objectiveId": "G077",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk menutup paragraf dengan firasat hari itu akan menyenangkan.",
+        "Choose the best option for blank (4) closing with a hunch that it will be a great day."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "気[き]がします",
+        "気[き]をします",
+        "気[き]がほしいです",
+        "気[き]たがります"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. いい一日[いちにち]になる気[き]がします menyampaikan firasat positif.",
+          "Correct. いい一日[いちにち]になる気[き]がします expresses a positive feeling/hunch."
+        ],
+        [
+          "Firasat memakai がします, bukan をします.",
+          "A hunch takes がします, not をします."
+        ],
+        [
+          "気[き]がほしいです bukan ungkapan firasat.",
+          "気[き]がほしいです is not a hunch expression."
+        ],
+        [
+          "気[き]たがります tidak gramatikal.",
+          "気[き]たがります is ungrammatical."
+        ]
+      ]
+    },
+    {
+      "id": "U11-MR-Q13",
+      "objectiveId": "G072",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: anak itu tampak sedang takut dengan suara guntur sekarang.",
+        "Complete this sentence: that child looks scared of the thunder right now."
+      ],
+      "stem": "",
+      "explanation": [
+        "Buang い dari 怖[こわ]い + がっています: 怖[こわ]がっています.",
+        "Drop い from 怖[こわ]い + がっています: 怖[こわ]がっています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "雷[かみなり]の音[おと]を聞[き]いて、あの子[こ]はとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang terlihat takut (怖[こわ]い + がっている) · sopan",
+            "looks scared (怖[こわ]い + がっている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "怖[こわ]がっています"
+          ],
+          [
+            "こわがっています"
+          ]
+        ],
+        "sample": "雷[かみなり]の音[おと]を聞[き]いて、あの子[こ]はとても怖[こわ]がっています。",
+        "traps": [
+          {
+            "patterns": [
+              "怖[こわ]いがっています",
+              "こわいがっています"
+            ],
+            "feedback": [
+              "Hapus akhiran い sebelum がっています: 怖[こわ]がっています.",
+              "Drop final い before がっています: 怖[こわ]がっています."
+            ]
+          },
+          {
+            "patterns": [
+              "怖[こわ]いです",
+              "こわいです"
+            ],
+            "feedback": [
+              "Untuk mengamati ketakutan orang lain (あの子[こ]), gunakan 怖[こわ]がっています.",
+              "To observe another person’s fear (あの子[こ]), use 怖[こわ]がっています."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U11-MR-Q14",
+      "objectiveId": "G076",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya hadiah apa yang kamu inginkan untuk wisuda. Jawab bahwa kamu ingin tas kerja.",
+        "Your friend asks what graduation gift you want. Reply that you want a new wallet."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 新[あたら]しい財布[さいふ] + がほしいです.",
+        "Use 新[あたら]しい財布[さいふ] + がほしいです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "卒業[そつぎょう]のお祝[いわ]いに何[なに]がほしいですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "そうですね、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "ingin dompet baru (新[あたら]しい財布[さいふ] + がほしい) · sopan",
+            "want a new wallet (新[あたら]しい財布[さいふ] + がほしい) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "新[あたら]しい財布[さいふ]がほしいです"
+          ],
+          [
+            "あたらしいさいふがほしいです"
+          ],
+          [
+            "新[あたら]しい財布[さいふ]が欲[ほ]しいです"
+          ]
+        ],
+        "sample": "そうですね、新[あたら]しい財布[さいふ]がほしいです。",
+        "traps": [
+          {
+            "patterns": [
+              "新[あたら]しい財布[さいふ]をほしいです",
+              "あたらしいさいふをほしいです"
+            ],
+            "feedback": [
+              "Objek ほしい memakai partikel が, bukan を: 新[あたら]しい財布[さいふ]がほしいです.",
+              "The object of ほしい takes が, not を: 新[あたら]しい財布[さいふ]がほしいです."
+            ]
+          },
+          {
+            "patterns": [
+              "新[あたら]しい財布[さいふ]がほしがっています",
+              "あたらしいさいふがほしがっています"
+            ],
+            "feedback": [
+              "Untuk keinginan dirimu sendiri, gunakan ほしいです bukan ほしがっています.",
+              "For your own wish, use ほしいです instead of ほしがっています."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U11-MR-Q15",
+      "objectiveId": "G077",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: dari pintu depan terdengar bunyi bel.",
+        "Complete this sentence: a bell sound is coming from the entrance."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kesan bunyi memakai チャイムの音[おと] + がします.",
+        "Auditory impression uses チャイムの音[おと] + がします."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あ、玄関[げんかん]から",
+            "after": "よ。誰[だれ]か来[き]たみたいです。"
+          }
+        ],
+        "cues": [
+          [
+            "terdengar suara bel (チャイムの音[おと] + がする) · sopan",
+            "a chime sound is heard (チャイムの音[おと] + がする) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "チャイムの音[おと]がします"
+          ],
+          [
+            "チャイムのおとがします"
+          ]
+        ],
+        "sample": "あ、玄関[げんかん]からチャイムの音[おと]がしますよ。誰[だれ]か来[き]たみたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "チャイムの音[おと]をします",
+              "チャイムのおとをします"
+            ],
+            "feedback": [
+              "Kesan bunyi memakai がします, bukan をします: チャイムの音[おと]がします.",
+              "Sound perception takes がします, not をします: チャイムの音[おと]がします."
+            ]
+          },
+          {
+            "patterns": [
+              "チャイムの音[おと]があります",
+              "チャイムのおとがあります"
+            ],
+            "feedback": [
+              "Untuk suara yang tertangkap telinga, gunakan チャイムの音[おと]がします.",
+              "For a sound sensed by ear, use チャイムの音[おと]がします."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

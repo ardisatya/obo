@@ -321,83 +321,227 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog berikut. A memperingatkan bahwa restoran itu selalu antre panjang, tetapi B tetap ingin makan di sana. Pilih jawaban B yang paling alami.",
-        "Read the dialogue below. A warns that the restaurant always has a long line, yet B still wants to eat there. Choose B’s most natural reply."
+        "Susun empat potongan berikut untuk menyatakan bahwa meski hujan deras, banyak orang tetap datang.",
+        "Arrange the four pieces to say even though it rained hard, many people still came."
       ],
-      "stem": "A：あのラーメン屋[や]、いつも一時間[いちじかん]ぐらい並[なら]ぶよ。\nB：＿＿、今日[きょう]はどうしても食[た]べてみたいんだ。",
+      "stem": "",
+      "starOrder": {
+        "before": "強[つよ]い雨[あめ]が降[ふ]っていました。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "choices": [
         [
-          "だから",
+          "会場[かいじょう]には",
           [
-            "だから menyatakan sebab-akibat langsung (“karena antre satu jam, maka aku ingin coba”), tidak logis di sini.",
-            "だから signals direct cause and effect (“because there’s an hour-long line, I want to try it”), which clashes with the warning."
+            "会場[かいじょう]には menyebut tempat acara di slot kedua.",
+            "会場[かいじょう]には names the venue in slot 2."
           ]
         ],
         [
-          "それで",
+          "たくさん来[き]ました",
           [
-            "それで meneruskan akibat yang selaras dengan ucapan A, bukan membalik peringatan antrean panjang.",
-            "それで introduces an outcome aligned with A’s statement rather than overriding the warning about a long line."
+            "たくさん来[き]ました menutup kalimat hasil di slot terakhir.",
+            "たくさん来[き]ました closes the outcome in the final slot."
           ]
         ],
         [
-          "のに",
+          "それでも、",
           [
-            "のに tidak dapat berdiri sendiri di awal giliran bicara sebagai kata penghubung antarkalimat.",
-            "のに cannot stand alone at the start of a speaker’s turn as a sentence-initial conjunction."
+            "それでも、 membuka kontras kuat “meski begitu” di slot pertama.",
+            "それでも、 opens the strong contrast “even so” in slot 1."
           ]
         ],
         [
-          "それでも",
+          "お客[きゃく]さんが",
           [
-            "Tepat. それでも membuka giliran bicara B untuk mengakui antrean panjang namun tetap menegaskan keinginannya mencoba.",
-            "Correct. それでも opens B’s turn, acknowledging the long wait while insisting on trying the ramen anyway."
+            "Tepat. Urutannya 強[つよ]い雨[あめ]が降[ふ]っていました。それでも、会場[かいじょう]にはお客[きゃく]さんがたくさん来[き]ました。",
+            "Correct. The order is 強[つよ]い雨[あめ]が降[ふ]っていました。それでも、会場[かいじょう]にはお客[きゃく]さんがたくさん来[き]ました。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Pelajaran ini sulit. Meski begitu, ayo kita belajar bersama sampai akhir!”, tetapi menggabungkannya dengan 〜のに dan ajakan. Pilih perbaikan yang paling alami.",
-        "A learner wants to say “This lesson is difficult. Even so, let’s study together until the end!” but combined 〜のに with an invitation. Choose the most natural revision."
+        "Lengkapi penghubung antarkalimat berikut: jalannya jauh, tetapi meski begitu saya ingin tetap pergi.",
+        "Complete this sentence connector: it is far, yet even so I still want to go."
       ],
-      "stem": "この授業[じゅぎょう]は難[むずか]しいのに、一緒[いっしょ]に最後[さいご]まで勉強[べんきょう]しましょう。",
-      "choices": [
-        [
-          "この授業[じゅぎょう]は難[むずか]しいそれでも、一緒[いっしょ]に最後[さいご]まで勉強[べんきょう]しましょう。",
+      "stem": "",
+      "explanation": [
+        "Gunakan それでも (“meski begitu”) untuk mempertahankan keputusan meski ada hambatan.",
+        "Use それでも (“even so”) to keep a decision despite an obstacle."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "駅[えき]から少[すこ]し遠[とお]いです。",
+            "after": "、あの店[みせ]へぜひ行[い]きたいです。"
+          }
+        ],
+        "cues": [
           [
-            "それでも tidak bisa langsung menempel di belakang adjektiva 難[むずか]しい tanpa tanda titik (。) pemisah kalimat.",
-            "それでも cannot attach directly after the adjective 難[むずか]しい without a period (。) separating the sentences."
+            "meski begitu (penghubung kontras)",
+            "even so (contrastive conjunction)"
           ]
         ],
-        [
-          "この授業[じゅぎょう]は難[むずか]しいです。それでも、一緒[いっしょ]に最後[さいご]まで勉強[べんきょう]しましょう。",
+        "accepted": [
           [
-            "Tepat. Memisahkan dua kalimat dengan それでも memungkinkan kalimat kedua berisi ajakan 勉強[べんきょう]しましょう secara alami.",
-            "Correct. Separating the two sentences with それでも lets the second sentence naturally carry the invitation 勉強[べんきょう]しましょう."
+            "それでも"
           ]
         ],
-        [
-          "この授業[じゅぎょう]は難[むずか]しいです。それで、一緒[いっしょ]に最後[さいご]まで勉強[べんきょう]しましょう。",
-          [
-            "それで menyatakan akibat yang selaras (“karena sulit, lalu ayo belajar”), kehilangan nuansa kegigihan melawan kesulitan.",
-            "それで marks a straight consequence rather than perseverance pushing back against the difficulty."
-          ]
-        ],
-        [
-          "この授業[じゅぎょう]は難[むずか]しいだから、一緒[いっしょ]に最後[さいご]まで勉強[べんきょう]しましょう。",
-          [
-            "Selain bentuk 難[むずか]しいだから tidak gramatikal, だから menyatakan sebab-akibat, bukan kontras “meski begitu”.",
-            "Besides 難[むずか]しいだから being ungrammatical, だから expresses cause and effect rather than “even so.”"
-          ]
+        "sample": "駅[えき]から少[すこ]し遠[とお]いです。それでも、あの店[みせ]へぜひ行[い]きたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "それで",
+              "だから"
+            ],
+            "feedback": [
+              "それで／だから menyatakan sebab-akibat wajar (“oleh karena itu”), bukan melawan hambatan. Pakai それでも.",
+              "それで / だから state logical consequence (“therefore”), not acting despite an obstacle. Use それでも."
+            ]
+          },
+          {
+            "patterns": [
+              "それに"
+            ],
+            "feedback": [
+              "それに berarti “selain itu” (menambah poin searah). Untuk kontras, pakai それでも.",
+              "それに means “moreover” (adding parallel points). For contrast, use それでも."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: ujiannya sangat sulit, namun meski begitu dia tidak menyerah.",
+        "Complete this sentence: the exam was very hard, yet even so they did not give up."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan それでも di awal kalimat kedua untuk kontras kuat.",
+        "Use それでも at the start of the second sentence for strong contrast."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "試験[しけん]はとても難[むずか]しかったです。",
+            "after": "、彼[かれ]は最後[さいご]まであきらめませんでした。"
+          }
+        ],
+        "cues": [
+          [
+            "meski begitu (penghubung kontras)",
+            "even so (contrastive conjunction)"
+          ]
+        ],
+        "accepted": [
+          [
+            "それでも"
+          ]
+        ],
+        "sample": "試験[しけん]はとても難[むずか]しかったです。それでも、彼[かれ]は最後[さいご]まであきらめませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "それから"
+            ],
+            "feedback": [
+              "それから berarti “setelah itu”, bukan kontras “meski begitu”. Pakai それでも.",
+              "それから means “after that,” not “even so.” Use それでも."
+            ]
+          },
+          {
+            "patterns": [
+              "だから"
+            ],
+            "feedback": [
+              "だから menyatakan akibat searah; tidak menyerah meski sulit adalah kontras: それでも.",
+              "だから marks aligned consequence; not giving up despite difficulty is contrast: それでも."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengingatkan bahwa antreannya panjang. Jawab bahwa meski begitu kamu tetap ingin mencoba makan di sana.",
+        "Your friend warns the line is long. Reply that even so, you still want to eat there."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan それでも di awal tanggapan untuk mengakui hambatan lalu tetap memilihnya.",
+        "Use それでも at the start of your reply to acknowledge the obstacle yet stick to your choice."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あのラーメン屋[や]、一時間[いちじかん]ぐらい並[なら]びますよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "、一度[いちど]食[た]べてみたいんです。"
+          }
+        ],
+        "cues": [
+          [
+            "meski begitu (penghubung kontras)",
+            "even so (contrastive conjunction)"
+          ]
+        ],
+        "accepted": [
+          [
+            "それでも"
+          ]
+        ],
+        "sample": "それでも、一度[いちど]食[た]べてみたいんです。",
+        "traps": [
+          {
+            "patterns": [
+              "それで"
+            ],
+            "feedback": [
+              "それで berarti “karena itu”; untuk tetap ingin makan meski antre lama, pakai それでも.",
+              "それで means “so/therefore”; to want to eat despite the long wait, use それでも."
+            ]
+          },
+          {
+            "patterns": [
+              "それに"
+            ],
+            "feedback": [
+              "それに menambahkan poin searah, bukan kontras: それでも.",
+              "それに adds parallel info rather than contrast: それでも."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

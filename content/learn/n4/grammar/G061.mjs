@@ -300,83 +300,253 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "b",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Relawan sedang memasukkan materi ke kotak. Separuh sudah masuk dan ia masih memasukkan sisanya. Pilih kalimat yang sesuai dengan tahap itu.",
-        "A volunteer is putting the handouts into a box. Half are already in, and the volunteer is still putting in the rest. Choose the sentence that fits this stage."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu baru saja hendak makan makan siang.",
+        "Arrange the four pieces to say you are just about to eat lunch."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "もしもし、今[いま]？",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "資料[しりょう]を箱[はこ]に入[い]れるところです。",
+          "昼[ひる]ごはんを",
           [
-            "入[い]れるところです berarti relawan baru akan mulai memasukkan materi. Separuh materi sudah masuk di soal.",
-            "入[い]れるところです says the volunteer is about to start. In the prompt, half the handouts are already in the box."
+            "昼[ひる]ごはんを adalah objek langsung di slot kedua.",
+            "昼[ひる]ごはんを is the direct object in slot 2."
           ]
         ],
         [
-          "資料[しりょう]を箱[はこ]に入[い]れているところです。",
+          "ところです",
           [
-            "入[い]れているところです sesuai karena relawan sudah mulai dan masih memasukkan sisanya.",
-            "入[い]れているところです fits because the volunteer has started and is still putting in the rest."
+            "ところです menutup momen tepat menjelang di slot terakhir.",
+            "ところです closes the “just about to” moment in the final slot."
           ]
         ],
         [
-          "資料[しりょう]を箱[はこ]に入[い]れたところです。",
+          "食[た]べる",
           [
-            "入[い]れたところです menyatakan tindakan itu baru saja selesai. Soal menyebut masih ada materi yang belum dimasukkan.",
-            "入[い]れたところです says the action has just finished. The prompt says some handouts still need to go in."
+            "Tepat. Urutannya もしもし、今[いま]？これから昼[ひる]ごはんを食[た]べるところです。",
+            "Correct. The order is もしもし、今[いま]？これから昼[ひる]ごはんを食[た]べるところです。"
           ]
         ],
         [
-          "来週[らいしゅう]、資料[しりょう]を箱[はこ]に入[い]れます。",
+          "これから",
           [
-            "来週[らいしゅう] menjadwalkan kegiatan untuk minggu depan. Di soal, pekerjaan sedang berlangsung sekarang.",
-            "来週[らいしゅう] schedules the work for next week. In the prompt, the work is already underway."
+            "これから menegaskan tindakan baru akan dimulai di slot pertama.",
+            "これから signals the action is about to start in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Relawan berdiri di depan pintu yang masih tertutup dan belum memasukkan kunci. Ganti bagian dalam kurung agar kalimat sopan ini menyampaikan bahwa ia sebentar lagi akan membuka pintu.",
-        "The volunteer is standing at the closed door and has yet to put the key in the lock. Replace the part in parentheses so the polite sentence says they are about to open it."
+        "Lengkapi kalimat berikut: saya baru saja hendak berangkat keluar dari rumah sekarang.",
+        "Complete this sentence: I am just about to leave home right now."
       ],
-      "stem": "会場[かいじょう]のドアを（開[あ]けます）ところです。",
-      "choices": [
-        [
-          "開[あ]けます",
+      "stem": "",
+      "explanation": [
+        "Tepat sebelum memulai tindakan memakai bentuk kamus + ところです: 出[で]かけるところです.",
+        "Right before starting an action uses dictionary form + ところです: 出[で]かけるところです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今[いま]、ちょうど家[いえ]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "開[あ]けます sudah berbentuk sopan. Untuk tahap siap mulai, pakai bentuk kamus sebelum ところ dan pertahankan です di akhir.",
-            "開[あ]けます is already polite. For the moment before starting, use the dictionary form before ところ and keep です at the end."
+            "baru hendak keluar (出[で]る／出[で]かける + ところだ) · sopan",
+            "just about to leave (出[で]る / 出[で]かける + ところだ) · polite"
           ]
         ],
-        [
-          "開[あ]けている",
+        "accepted": [
           [
-            "開[あ]けているところです menyatakan bahwa relawan sedang membuka pintu. Di soal, pintu masih tertutup dan relawan baru akan mulai.",
-            "開[あ]けているところです says the volunteer is in the middle of opening the door. In the prompt, it is still closed and they are about to start."
+            "出[で]るところです"
+          ],
+          [
+            "でるところです"
+          ],
+          [
+            "出[で]かけるところです"
+          ],
+          [
+            "でかけるところです"
           ]
         ],
-        [
-          "開[あ]けた",
-          [
-            "開[あ]けたところです berarti pintu baru saja dibuka. Di soal, relawan masih memegang kunci di depan pintu yang tertutup.",
-            "開[あ]けたところです means they have just opened the door. In the prompt, they still have the key in front of the closed door."
-          ]
-        ],
-        [
-          "開[あ]ける",
-          [
-            "開[あ]ける adalah bentuk kamus. 開[あ]けるところです menyatakan bahwa relawan siap membuka pintu dan belum mulai.",
-            "開[あ]ける is the dictionary form. 開[あ]けるところです says the volunteer is ready to open the door and has yet to start."
-          ]
+        "sample": "今[いま]、ちょうど家[いえ]を出[で]るところです。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]ますところです",
+              "でますところです"
+            ],
+            "feedback": [
+              "Sebelum ところです pakai bentuk biasa kamus: 出[で]るところです.",
+              "Before ところです use plain dictionary form: 出[で]るところです."
+            ]
+          },
+          {
+            "patterns": [
+              "出[で]たところです",
+              "でたところです"
+            ],
+            "feedback": [
+              "Vたところです berarti baru saja selesai keluar; untuk hendak berangkat, pakai 出[で]るところです.",
+              "Vたところです means just left; for about to leave, use 出[で]るところです."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: kereta baru saja akan berangkat, jadi cepatlah.",
+        "Complete this sentence: the train is just about to depart."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 出[で]る (atau 出発[しゅっぱつ]する) + ところです: 出[で]るところです.",
+        "Dictionary-form 出[で]る (or 出発[しゅっぱつ]する) + ところです: 出[で]るところです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あ、バスがもうすぐ",
+            "after": "よ！走[はし]りましょう。"
+          }
+        ],
+        "cues": [
+          [
+            "baru hendak berangkat (出[で]る／出発[しゅっぱつ]する + ところだ) · sopan",
+            "about to depart (出[で]る / 出発[しゅっぱつ]する + ところだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "出[で]るところです"
+          ],
+          [
+            "でるところです"
+          ],
+          [
+            "出発[しゅっぱつ]するところです"
+          ],
+          [
+            "しゅっぱつするところです"
+          ]
+        ],
+        "sample": "あ、バスがもうすぐ出[で]るところですよ！走[はし]りましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "出[で]たところです",
+              "でたところです"
+            ],
+            "feedback": [
+              "Karena kamu mengajak berlari mengejar (走[はし]りましょう), bus belum pergi: 出[で]るところです.",
+              "Because you say let’s run for it (走[はし]りましょう), the bus hasn’t left yet: 出[で]るところです."
+            ]
+          },
+          {
+            "patterns": [
+              "出[で]ますところです",
+              "でますところです"
+            ],
+            "feedback": [
+              "Pakai bentuk kamus 出[で]る sebelum ところです.",
+              "Use dictionary-form 出[で]る before ところです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu menelepon bertanya apakah rapat sudah dimulai. Jawab bahwa rapat baru akan dimulai sekarang.",
+        "Your friend calls to ask if the meeting has started. Reply that it is just about to start now."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk kamus 始[はじ]まる + ところです: これから始[はじ]まるところです.",
+        "Use dictionary-form 始[はじ]まる + ところです: これから始[はじ]まるところです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "会議[かいぎ]はもう始[はじ]まりましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、ちょうどこれから",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "baru akan dimulai (始[はじ]まる + ところだ) · sopan",
+            "just about to start (始[はじ]まる + ところだ) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "始[はじ]まるところです"
+          ],
+          [
+            "はじまるところです"
+          ]
+        ],
+        "sample": "いいえ、ちょうどこれから始[はじ]まるところです。",
+        "traps": [
+          {
+            "patterns": [
+              "始[はじ]まったところです",
+              "はじまったところです"
+            ],
+            "feedback": [
+              "Jawaban diawali いいえ、これから (belum mulai), jadi pakai 始[はじ]まるところです.",
+              "The answer starts with いいえ、これから (not started yet), so use 始[はじ]まるところです."
+            ]
+          },
+          {
+            "patterns": [
+              "始[はじ]まりますところです",
+              "はじまりますところです"
+            ],
+            "feedback": [
+              "Sebelum ところです pakai bentuk kamus 始[はじ]まる.",
+              "Before ところです use dictionary-form 始[はじ]まる."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

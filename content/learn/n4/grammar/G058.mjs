@@ -308,83 +308,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pengunjung pulang satu per satu. Relawan akan mematikan lampu setelah pengunjung terakhir keluar. Pilih ungkapan yang memakai keluarnya pengunjung terakhir sebagai acuan dan menyatakan “setelah”.",
-        "Visitors leave one by one. The volunteers will turn off the lights after the last visitor leaves. Choose the expression that uses the last visitor’s departure as the reference and means “after.”"
+        "Susun empat potongan berikut untuk menyatakan bahwa setelah kelas selesai, kamu pergi ke kafe.",
+        "Arrange the four pieces to say after class finished, you went to a cafe."
       ],
-      "stem": "＿＿、照明[しょうめい]を消[け]します。",
+      "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "a",
+        "b"
+      ],
       "choices": [
         [
-          "最後[さいご]の来場者[らいじょうしゃ]が会場[かいじょう]を出[で]た後[あと]で",
+          "友達[ともだち]と",
           [
-            "出[で]た後[あと]で menempatkan pemadaman lampu sesudah pengunjung terakhir keluar, sesuai urutan di soal.",
-            "出[で]た後[あと]で puts turning off the lights after the last visitor leaves, as the prompt describes."
+            "Tepat. Urutannya 昨日[きのう]は授業[じゅぎょう]が終[お]わった後[あと]で、友達[ともだち]とカフェへ行[い]きました。",
+            "Correct. The order is 昨日[きのう]は授業[じゅぎょう]が終[お]わった後[あと]で、友達[ともだち]とカフェへ行[い]きました。"
           ]
         ],
         [
-          "最後[さいご]の来場者[らいじょうしゃ]が会場[かいじょう]を出[で]る前[まえ]に",
+          "カフェへ行[い]きました",
           [
-            "前[まえ]に menempatkan pemadaman sebelum pengunjung terakhir keluar. Soal mengatakan lampu dimatikan setelah ia keluar.",
-            "前[まえ]に puts turning off the lights before the last visitor leaves. The prompt places it afterward."
+            "カフェへ行[い]きました menutup tindakan kedua di slot terakhir.",
+            "カフェへ行[い]きました closes the second action in the final slot."
           ]
         ],
         [
-          "最後[さいご]の来場者[らいじょうしゃ]が会場[かいじょう]にいる間[あいだ]に",
+          "授業[じゅぎょう]が",
           [
-            "いる間[あいだ]に berarti pemadaman terjadi saat pengunjung terakhir masih di dalam. Soal meminta waktu setelah ia keluar.",
-            "いる間[あいだ]に means the lights go off while the last visitor is still inside. The prompt asks for the time after they leave."
+            "授業[じゅぎょう]が membuka klausa pertama di slot pertama.",
+            "授業[じゅぎょう]が opens the first clause in slot 1."
           ]
         ],
         [
-          "最後[さいご]の来場者[らいじょうしゃ]が会場[かいじょう]に入[はい]った後[あと]で",
+          "終[お]わった後[あと]で、",
           [
-            "後[あと]で menyatakan “setelah”. Namun 入[はい]った memakai masuknya pengunjung sebagai acuan, sedangkan soal memakai keluarnya pengunjung.",
-            "後[あと]で means “after.” However, 入[はい]った uses the visitor’s arrival as the reference, while the prompt uses their departure."
+            "終[お]わった後[あと]で、 menandai urutan sesudah selesai di slot kedua.",
+            "終[お]わった後[あと]で、 marks the sequence after finishing in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "c",
       "prompt": [
-        "Ganti verba dalam kurung. Kamu akan menuju stasiun setelah mengembalikan kunci.",
-        "Replace the verb in parentheses. You’ll head to the station after returning the key."
+        "Lengkapi kalimat berikut: setelah mencuci tangan, mari kita makan.",
+        "Complete this sentence: after washing your hands, let’s eat."
       ],
-      "stem": "鍵[かぎ]を（返[かえ]す）後[あと]で、駅[えき]へ向[む]かいます。",
-      "choices": [
-        [
-          "返[かえ]す",
+      "stem": "",
+      "explanation": [
+        "Verba sebelum 後[あと]で selalu memakai bentuk た: 洗[あら]った後[あと]で.",
+        "Verbs before 後[あと]で always take the た-form: 洗[あら]った後[あと]で."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "手[て]を",
+            "after": "、ご飯[はん]を食[た]べましょう。"
+          }
+        ],
+        "cues": [
           [
-            "返[かえ]す adalah bentuk kamus. Karena mengembalikan kunci harus sudah dilakukan saat kamu menuju stasiun, gunakan 返[かえ]した後[あと]で.",
-            "返[かえ]す is the dictionary form. The key will already have been returned by the time you head to the station, so use 返[かえ]した後[あと]で."
+            "setelah mencuci (洗[あら]う + 後[あと]で)",
+            "after washing (洗[あら]う + 後[あと]で)"
           ]
         ],
-        [
-          "返[かえ]して",
+        "accepted": [
           [
-            "返[かえ]して adalah bentuk て dan bisa disambungkan ke から. Pada soal, bagian yang mengikuti verba adalah 後[あと]で, jadi gunakan bentuk た.",
-            "返[かえ]して is the て-form and can be followed by から. Here the verb is followed by 後[あと]で, so use the た-form."
+            "洗[あら]った後[あと]で"
+          ],
+          [
+            "あらったあとで"
           ]
         ],
-        [
-          "返[かえ]した",
-          [
-            "返[かえ]した adalah bentuk た. 返[かえ]した後[あと]で menempatkan pengembalian kunci lebih dulu. 向[む]かいます tetap menyatakan rencana.",
-            "返[かえ]した is the た-form. 返[かえ]した後[あと]で places returning the key first. 向[む]かいます still expresses the plan."
-          ]
-        ],
-        [
-          "返[かえ]しました",
-          [
-            "返[かえ]しました adalah bentuk sopan lampau. Pakai bentuk biasa 返[かえ]した sebelum 後[あと]で. Ragam sopan sudah ada pada 向[む]かいます.",
-            "返[かえ]しました is polite past. Use the plain 返[かえ]した before 後[あと]で. The sentence already has a polite ending in 向[む]かいます."
-          ]
+        "sample": "手[て]を洗[あら]った後[あと]で、ご飯[はん]を食[た]べましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "洗[あら]う後[あと]で",
+              "あらうあとで"
+            ],
+            "feedback": [
+              "Sebelum 後[あと]で gunakan bentuk た, bukan kamus: 洗[あら]った後[あと]で.",
+              "Before 後[あと]で use た-form, not dictionary form: 洗[あら]った後[あと]で."
+            ]
+          },
+          {
+            "patterns": [
+              "洗[あら]ったの後[あと]で",
+              "あらったのあとで"
+            ],
+            "feedback": [
+              "Verba langsung menempel pada 後[あと]で tanpa の: 洗[あら]った後[あと]で.",
+              "Verbs attach directly to 後[あと]で without の: 洗[あら]った後[あと]で."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan nomina: setelah rapat, kita foto bersama.",
+        "Complete this sentence using a noun: after the meeting, let’s take a photo."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina memakai の sebelum 後[あと]で: 会議[かいぎ]の後[あと]で.",
+        "Nouns take の before 後[あと]で: 会議[かいぎ]の後[あと]で."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、みんなで写真[しゃしん]を撮[と]りましょう。"
+          }
+        ],
+        "cues": [
+          [
+            "setelah rapat (会議[かいぎ] + 後[あと]で)",
+            "after the meeting (会議[かいぎ] + 後[あと]で)"
+          ]
+        ],
+        "accepted": [
+          [
+            "会議[かいぎ]の後[あと]で"
+          ],
+          [
+            "かいぎのあとで"
+          ]
+        ],
+        "sample": "会議[かいぎ]の後[あと]で、みんなで写真[しゃしん]を撮[と]りましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "会議[かいぎ]後[あと]で",
+              "かいぎあとで"
+            ],
+            "feedback": [
+              "Nomina memerlukan の sebelum 後[あと]で: 会議[かいぎ]の後[あと]で.",
+              "Nouns require の before 後[あと]で: 会議[かいぎ]の後[あと]で."
+            ]
+          },
+          {
+            "patterns": [
+              "会議[かいぎ]の前[まえ]に",
+              "かいぎのまえに"
+            ],
+            "feedback": [
+              "前[まえ]に berarti sebelum; untuk setelah rapat, pakai 会議[かいぎ]の後[あと]で.",
+              "前[まえ]に means before; for after the meeting, use 会議[かいぎ]の後[あと]で."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya kapan kamu akan mengembalikan buku itu. Jawab bahwa kamu akan mengembalikannya setelah selesai membaca.",
+        "Your friend asks when you will return the book. Reply that you will return it after reading it."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk た 読[よ]んだ + 後[あと]で: 読[よ]んだ後[あと]で.",
+        "Use た-form 読[よ]んだ + 後[あと]で: 読[よ]んだ後[あと]で."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "この本[ほん]、いつ返[かえ]してくれますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "全部[ぜんぶ]",
+            "after": "、すぐ返[かえ]します。"
+          }
+        ],
+        "cues": [
+          [
+            "setelah membaca (読[よ]む + 後[あと]で)",
+            "after reading (読[よ]む + 後[あと]で)"
+          ]
+        ],
+        "accepted": [
+          [
+            "読[よ]んだ後[あと]で"
+          ],
+          [
+            "よんだあとで"
+          ],
+          [
+            "読[よ]み終[お]わった後[あと]で"
+          ],
+          [
+            "よみおわったあとで"
+          ]
+        ],
+        "sample": "全部[ぜんぶ]読[よ]んだ後[あと]で、すぐ返[かえ]します。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]む後[あと]で",
+              "よむあとで"
+            ],
+            "feedback": [
+              "Sebelum 後[あと]で pakai bentuk た: 読[よ]んだ後[あと]で.",
+              "Before 後[あと]で use た-form: 読[よ]んだ後[あと]で."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]んで後[あと]で",
+              "よんであとで"
+            ],
+            "feedback": [
+              "Bukan bentuk て; gunakan bentuk た 読[よ]んだ後[あと]で.",
+              "Not て-form; use た-form 読[よ]んだ後[あと]で."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

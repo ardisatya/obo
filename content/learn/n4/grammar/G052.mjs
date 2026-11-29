@@ -318,83 +318,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu sedang berbicara dengan kepala bagian (部長[ぶちょう]) yang tampak kelelahan karena bekerja lembur. Pilih kalimat yang paling sopan dan sesuai batas sosial.",
-        "You are speaking to your department manager (部長[ぶちょう]), who looks exhausted from working overtime. Choose the most polite and socially appropriate remark."
+        "Susun empat potongan berikut untuk memberi saran agar teman memeriksakan diri ke dokter.",
+        "Arrange the four pieces to advise your friend to go to the hospital."
       ],
-      "stem": "部長[ぶちょう]、ずいぶん疲[つか]れていらっしゃるようですね。＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "熱[ねつ]があるなら、",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "b",
+        "c"
+      ],
       "choices": [
         [
-          "早[はや]く帰[かえ]ったらどう？",
+          "病院[びょういん]へ",
           [
-            "Bentuk santai 〜たらどう？ sangat tidak sopan diucapkan kepada atasan (部長[ぶちょう]).",
-            "Casual 〜たらどう？ is far too informal and disrespectful when addressing a manager (部長[ぶちょう])."
+            "病院[びょういん]へ menyebut tujuan di slot kedua.",
+            "病院[びょういん]へ gives the destination in slot 2."
           ]
         ],
         [
-          "早[はや]く帰[かえ]ったらどうですか",
+          "行[い]ったら",
           [
-            "Meskipun memakai ですか, 〜たらどうですか kepada kepala bagian masih terdengar menggurui dan kurang santun.",
-            "Even with ですか, saying 〜たらどうですか to a department manager still sounds presumptuous and lecturing."
+            "Tepat. Urutannya 熱[ねつ]があるなら、早[はや]く病院[びょういん]へ行[い]ったらどうですか。",
+            "Correct. The order is 熱[ねつ]があるなら、早[はや]く病院[びょういん]へ行[い]ったらどうですか。"
           ]
         ],
         [
-          "早[はや]く帰[かえ]らなければなりませんよ",
+          "どうです",
           [
-            "〜なければなりませんよ terdengar seperti memerintah atau mengingatkan kewajiban secara langsung kepada atasan.",
-            "〜なければなりませんよ sounds like issuing a direct rule or command to your superior."
+            "どうです mendahului か di slot terakhir.",
+            "どうです precedes か in the final slot."
           ]
         ],
         [
-          "あまり無理[むり]をしないでくださいね",
+          "早[はや]く",
           [
-            "Tepat. Kepada atasan, hindari 〜たらどうですか yang terkesan menggurui; ungkapkan perhatian dengan halus seperti あまり無理[むり]をしないでくださいね.",
-            "Correct. With superiors, avoid the lecturing tone of 〜たらどうですか and express gentle concern like あまり無理[むり]をしないでくださいね."
+            "早[はや]く menerangkan waktu berangkat di slot pertama.",
+            "早[はや]く modifies going early in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin menyarankan temannya “Kalau haus, bagaimana kalau minum air hangat?”, tetapi salah membentuk 飲[の]む sebelum らどうですか. Pilih perbaikan yang benar.",
-        "A learner wants to suggest to a friend “If you are thirsty, why don’t you drink warm water?” but misformed 飲[の]む before らどうですか. Choose the correct sentence."
+        "Lengkapi saran berikut: kalau lelah, bagaimana kalau beristirahat sebentar?",
+        "Complete this advice: if you are tired, how about taking a short rest?"
       ],
-      "stem": "のどが渇[かわ]いているなら、温[あたた]かいお湯[ゆ]を飲[の]むらどうですか。",
-      "choices": [
-        [
-          "のどが渇[かわ]いているなら、温[あたた]かいお湯[ゆ]を飲[の]みたらどうですか。",
+      "stem": "",
+      "explanation": [
+        "Bentuk た 休[やす]んだ + らどうですか: 休[やす]んだらどうですか.",
+        "た-form 休[やす]んだ + らどうですか: 休[やす]んだらどうですか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "疲[つか]れているなら、少[すこ]し",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "飲[の]む adalah verba golongan 1 berakhiran む, sehingga bentuk lampau biasanya adalah 飲[の]んだ, bukan 飲[の]みた.",
-            "飲[の]む is a Group 1 verb ending in む, so its plain past form is 飲[の]んだ, not 飲[の]みた."
+            "bagaimana kalau istirahat (休[やす]む + たらどうですか)",
+            "how about resting (休[やす]む + たらどうですか)"
           ]
         ],
-        [
-          "のどが渇[かわ]いているなら、温[あたた]かいお湯[ゆ]を飲[の]んだらどうですか。",
+        "accepted": [
           [
-            "Tepat. Bentuk lampau biasa dari 飲[の]む adalah 飲[の]んだ, sehingga pola sarannya menjadi 飲[の]んだらどうですか.",
-            "Correct. The plain past of 飲[の]む is 飲[の]んだ, forming the suggestion 飲[の]んだらどうですか."
+            "休[やす]んだらどうですか"
+          ],
+          [
+            "やすんだらどうですか"
           ]
         ],
-        [
-          "のどが渇[かわ]いているなら、温[あたた]かいお湯[ゆ]を飲[の]んでどうですか。",
-          [
-            "Bentuk て (飲[の]んで) tidak membentuk pola saran たらどうですか; gunakan bentuk pengandaian 飲[の]んだら.",
-            "The て-form (飲[の]んで) does not form the たらどうですか suggestion pattern; use conditional 飲[の]んだら."
-          ]
-        ],
-        [
-          "のどが渇[かわ]いているなら、温[あたた]かいお湯[ゆ]を飲[の]めたらどうですか。",
-          [
-            "飲[の]めたら adalah bentuk potensial (“kalau bisa minum”), tidak sesuai untuk saran sederhana minum air hangat.",
-            "飲[の]めたら is the potential form (“if you can drink”), which does not fit a simple suggestion to drink warm water."
-          ]
+        "sample": "疲[つか]れているなら、少[すこ]し休[やす]んだらどうですか。",
+        "traps": [
+          {
+            "patterns": [
+              "休[やす]むたらどうですか",
+              "やすむたらどうですか"
+            ],
+            "feedback": [
+              "Bentuk た dari 休[やす]む adalah 休[やす]んだ → 休[やす]んだらどうですか.",
+              "The た-form of 休[やす]む is 休[やす]んだ → 休[やす]んだらどうですか."
+            ]
+          },
+          {
+            "patterns": [
+              "休[やす]めばどうですか",
+              "やすめばどうですか"
+            ],
+            "feedback": [
+              "Pola saran standar memakai たらどうですか: 休[やす]んだらどうですか.",
+              "The standard advice pattern uses たらどうですか: 休[やす]んだらどうですか."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi saran berikut: kalau tidak mengerti, bagaimana kalau bertanya kepada guru?",
+        "Complete this suggestion: if you do not understand, why not ask the teacher?"
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た 聞[き]いた + らどうですか: 聞[き]いたらどうですか.",
+        "た-form 聞[き]いた + らどうですか: 聞[き]いたらどうですか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "分[わ]からないなら、先生[せんせい]に",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bagaimana kalau bertanya (聞[き]く + たらどうですか)",
+            "how about asking (聞[き]く + たらどうですか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "聞[き]いたらどうですか"
+          ],
+          [
+            "きいたらどうですか"
+          ]
+        ],
+        "sample": "分[わ]からないなら、先生[せんせい]に聞[き]いたらどうですか。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]くたらどうですか",
+              "きくたらどうですか"
+            ],
+            "feedback": [
+              "Ubah 聞[き]く ke bentuk た 聞[き]いた sebelum らどうですか: 聞[き]いたらどうですか.",
+              "Change 聞[き]く to た-form 聞[き]いた before らどうですか: 聞[き]いたらどうですか."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]きますたらどうですか",
+              "ききますたらどうですか"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa た: 聞[き]いたらどうですか.",
+              "Use plain た-form: 聞[き]いたらどうですか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengeluh akhir-akhir ini sulit tidur. Beri saran: bagaimana kalau minum susu hangat?",
+        "Your friend says they cannot sleep lately. Suggest: how about drinking warm milk?"
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk た 飲[の]んだ + らどうですか: 飲[の]んだらどうですか.",
+        "た-form 飲[の]んだ + らどうですか: 飲[の]んだらどうですか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "最近[さいきん]、夜[よる]なかなか眠[ねむ]れないんです。"
+          }
+        ],
+        "template": [
+          {
+            "before": "寝[ね]る前[まえ]に温[あたた]かい牛乳[ぎゅうにゅう]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bagaimana kalau minum (飲[の]む + たらどうですか)",
+            "how about drinking (飲[の]む + たらどうですか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "飲[の]んだらどうですか"
+          ],
+          [
+            "のんだらどうですか"
+          ],
+          [
+            "飲[の]んでみたらどうですか"
+          ],
+          [
+            "のんでみたらどうですか"
+          ]
+        ],
+        "sample": "寝[ね]る前[まえ]に温[あたた]かい牛乳[ぎゅうにゅう]を飲[の]んだらどうですか。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]むたらどうですか",
+              "のむたらどうですか"
+            ],
+            "feedback": [
+              "Bentuk た dari 飲[の]む adalah 飲[の]んだ → 飲[の]んだらどうですか.",
+              "The た-form of 飲[の]む is 飲[の]んだ → 飲[の]んだらどうですか."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]めばよかった",
+              "のめばよかった"
+            ],
+            "feedback": [
+              "ばよかった untuk penyesalan lampau; untuk memberi saran, pakai 飲[の]んだらどうですか.",
+              "ばよかった is for past regret; to give advice, use 飲[の]んだらどうですか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

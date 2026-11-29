@@ -652,83 +652,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu ingin menyampaikan bahwa jadwal sibuk tidak menghentikan kebiasaan belajarmu (“Meski sibuk, saya tetap belajar bahasa Jepang”). Pilih kalimat yang tepat.",
-        "You want to say that a busy schedule does not stop your study routine (“Even when busy, I still study Japanese”). Choose the right sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa meski hujan turun, pertandingan tetap diadakan.",
+        "Arrange the four pieces to say even if it rains, the match will still be held."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "試合[しあい]は",
           [
-            "Belum tepat. Kalimat ini membicarakan pencarian folder yang berulang kali gagal, bukan belajar saat sibuk.",
-            "Not quite. This sentence talks about repeatedly searching for a folder without success, not studying while busy."
+            "Tepat. Urutannya 明日[あした]、雨[あめ]が降[ふ]っても、試合[しあい]は行[おこな]います。",
+            "Correct. The order is 明日[あした]、雨[あめ]が降[ふ]っても、試合[しあい]は行[おこな]います。"
           ]
         ],
         [
-          "忙[いそが]しくても、日本語[にほんご]を勉強[べんきょう]します。",
+          "降[ふ]っても、",
           [
-            "Tepat. Kata sifat い 忙[いそが]しい diubah menjadi 忙[いそが]しくても untuk menyatakan kebiasaan belajar yang tetap jalan walau sibuk.",
-            "Correct. The い-adjective 忙[いそが]しい becomes 忙[いそが]しくても to show studying continues despite being busy."
+            "降[ふ]っても、 membentuk syarat konsesif “meskipun” di slot kedua.",
+            "降[ふ]っても、 forms the concessive “even if” clause in slot 2."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "行[おこな]います",
           [
-            "Belum tepat. Kalimat ini memakai 〜ので untuk memberi alasan pindah belajar ke perpustakaan.",
-            "Not quite. This sentence uses 〜ので to explain the reason for studying at the library instead."
+            "行[おこな]います menutup kalimat utama di slot terakhir.",
+            "行[おこな]います closes the main clause in the final slot."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "雨[あめ]が",
           [
-            "Belum tepat. Kalimat ini memakai 〜のに untuk menyatakan kekecewaan karena ruang belajar yang dipesan tidak bisa dipakai.",
-            "Not quite. This sentence uses 〜のに to express frustration that a reserved study room cannot be used."
+            "雨[あめ]が adalah subjek klausa syarat di slot pertama.",
+            "雨[あめ]が is the subject of the conditional clause in slot 1."
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Panitia ingin menegaskan bahwa keputusan menggelar acara tetap bertahan meski hujan turun. Pilih kalimat yang tepat.",
-        "The organizers want to confirm that the event will still be held even if it rains. Choose the matching sentence."
+        "Lengkapi kalimat berikut: meskipun mahal, saya tetap ingin membeli kamus yang bagus.",
+        "Complete this sentence: even if it is expensive, I still want to buy a good dictionary."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Kata sifat い 高[たか]い berubah menjadi 高[たか]くても.",
+        "The い-adjective 高[たか]い changes to 高[たか]くても."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "少[すこ]し",
+            "after": "、いい辞書[じしょ]を買[か]いたいです。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. 〜のため menyatakan sebab resmi (karena perbaikan, ruang belajar ditutup), bukan hasil yang bertahan.",
-            "Not quite. 〜のため gives a formal cause (closed due to construction), not a result holding despite an obstacle."
+            "meskipun mahal (高[たか]い + ても)",
+            "even if expensive (高[たか]い + ても)"
           ]
         ],
-        [
-          "雨[あめ]が降[ふ]っても、イベントを行[おこな]います。",
+        "accepted": [
           [
-            "Tepat. 雨[あめ]が降[ふ]っても mematahkan dugaan pembatalan dan menegaskan acara tetap berlangsung walau hujan.",
-            "Correct. 雨[あめ]が降[ふ]っても overrides the expectation of cancellation and confirms the event goes ahead despite rain."
+            "高[たか]くても"
+          ],
+          [
+            "たかくても"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. 〜ように menyatakan tujuan tindakan merapikan ruangan agar semua orang bisa belajar.",
-            "Not quite. 〜ように expresses the purpose of tidying the room so everyone can study."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. 〜おかげで menyatakan rasa syukur atas sebab positif yang membuat persiapan cepat selesai.",
-            "Not quite. 〜おかげで expresses gratitude for a helpful cause that finished the preparations early."
-          ]
+        "sample": "少[すこ]し高[たか]くても、いい辞書[じしょ]を買[か]いたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "高[たか]いでも",
+              "たかいでも"
+            ],
+            "feedback": [
+              "Kata sifat い berubah menjadi 〜くても, bukan 〜いでも: 高[たか]くても.",
+              "い-adjectives change to 〜くても, not 〜いでも: 高[たか]くても."
+            ]
+          },
+          {
+            "patterns": [
+              "高[たか]ければ",
+              "たかければ"
+            ],
+            "feedback": [
+              "高[たか]ければ berarti “jika mahal”; untuk “meskipun mahal”, pakai 高[たか]くても.",
+              "高[たか]ければ means “if expensive”; for “even if expensive,” use 高[たか]くても."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: meskipun berpikir keras, saya tetap tidak ingat namanya.",
+        "Complete this sentence: even when I think hard, I still cannot remember their name."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Bentuk て 考[かんが]えて + も: 考[かんが]えても.",
+        "Take て-form 考[かんが]えて + も: 考[かんが]えても."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "よく",
+            "after": "、その人[ひと]の名前[なまえ]を思[おも]い出[だ]せません。"
+          }
+        ],
+        "cues": [
+          [
+            "meskipun memikirkan (考[かんが]える + ても)",
+            "even if I think (考[かんが]える + ても)"
+          ]
+        ],
+        "accepted": [
+          [
+            "考[かんが]えても"
+          ],
+          [
+            "かんがえても"
+          ]
+        ],
+        "sample": "よく考[かんが]えても、その人[ひと]の名前[なまえ]を思[おも]い出[だ]せません。",
+        "traps": [
+          {
+            "patterns": [
+              "考[かんが]えるても",
+              "かんがえるても"
+            ],
+            "feedback": [
+              "Buang る untuk bentuk て sebelum も: 考[かんが]えても.",
+              "Drop る for て-form before も: 考[かんが]えても."
+            ]
+          },
+          {
+            "patterns": [
+              "考[かんが]えたら",
+              "かんがえたら"
+            ],
+            "feedback": [
+              "考[かんが]えたら berarti “jika berpikir”; untuk kontras “meski dipikirkan”, pakai 考[かんが]えても.",
+              "考[かんが]えたら means “if I think”; for “even if I think,” use 考[かんが]えても."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu pergi berolahraga kalau sibuk. Jawab bahwa meski sibuk, kamu tetap jalan kaki sepuluh menit.",
+        "Your friend asks if you still exercise when busy. Reply that even when busy, you walk for ten minutes."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い 忙[いそが]しい → 忙[いそが]しくても.",
+        "The い-adjective 忙[いそが]しい → 忙[いそが]しくても."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "仕事[しごと]が忙[いそが]しい日[ひ]も運動[うんどう]しますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、",
+            "after": "、十分[じゅっぷん]は歩[ある]くようにしています。"
+          }
+        ],
+        "cues": [
+          [
+            "meskipun sibuk (忙[いそが]しい + ても)",
+            "even if busy (忙[いそが]しい + ても)"
+          ]
+        ],
+        "accepted": [
+          [
+            "忙[いそが]しくても"
+          ],
+          [
+            "いそがしくても"
+          ]
+        ],
+        "sample": "ええ、忙[いそが]しくても、十分[じゅっぷん]は歩[ある]くようにしています。",
+        "traps": [
+          {
+            "patterns": [
+              "忙[いそが]しいでも",
+              "いそがしいでも"
+            ],
+            "feedback": [
+              "Kata sifat い memakai くて + も: 忙[いそが]しくても.",
+              "い-adjectives take くて + も: 忙[いそが]しくても."
+            ]
+          },
+          {
+            "patterns": [
+              "忙[いそが]しかったら",
+              "いそがしかったら"
+            ],
+            "feedback": [
+              "Untuk “meskipun sibuk tetap jalan kaki”, pakai 忙[いそが]しくても.",
+              "For “even if busy, I still walk,” use 忙[いそが]しくても."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

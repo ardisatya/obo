@@ -635,83 +635,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Panitia ingin memasang pengumuman singkat bahwa acara tetap berlangsung meski hujan dengan pola N＋でも. Pilih kalimat yang tepat.",
-        "The organizers want a concise notice using N＋でも saying the event will proceed even in rain. Choose the right sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa bahkan anak kecil pun bisa memakai aplikasi ini.",
+        "Arrange the four pieces to say even a child can use this app."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "このアプリは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "簡単[かんたん]に",
           [
-            "Belum tepat. Kalimat ini menggunakan いくら〜ても tentang pencarian folder yang terus-menerus gagal.",
-            "Not quite. This sentence uses いくら〜ても about repeatedly searching for a folder without finding it."
+            "Tepat. Urutannya このアプリは子[こ]どもでも簡単[かんたん]に使[つか]えます。",
+            "Correct. The order is このアプリは子[こ]どもでも簡単[かんたん]に使[つか]えます。"
           ]
         ],
         [
-          "雨[あめ]でも、イベントを行[おこな]います。",
+          "子[こ]ども",
           [
-            "Tepat. Nomina 雨[あめ] langsung diikuti でも untuk menyatakan acara tetap digelar dalam kondisi hujan secara ringkas.",
-            "Correct. The noun 雨[あめ] takes でも directly to state concisely that the event goes ahead even in rain."
+            "子[こ]ども adalah kategori ekstrem di slot pertama.",
+            "子[こ]ども is the extreme example in slot 1."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "使[つか]えます",
           [
-            "Belum tepat. Kalimat ini memakai 〜ので untuk menjelaskan alasan pindah belajar ke perpustakaan.",
-            "Not quite. This sentence uses 〜ので to give the reason for moving study to the library."
+            "使[つか]えます menutup kalimat kemampuan di slot terakhir.",
+            "使[つか]えます closes the ability sentence in the final slot."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "でも",
           [
-            "Belum tepat. Kalimat ini memakai 〜のに untuk menyatakan kekecewaan karena ruang yang dipesan tidak bisa dipakai.",
-            "Not quite. This sentence uses 〜のに to express disappointment that a reserved room is unavailable."
+            "でも menandai “bahkan… pun” di slot kedua.",
+            "でも marks “even” in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Berbeda dari 雨[あめ]でも yang ringkas, pilih kalimat yang mengekspresikan kejadian turunnya hujan secara eksplisit lewat klausa verba.",
-        "In contrast to the compact noun form 雨[あめ]でも, choose the sentence that expresses rainfall explicitly as a verb clause."
+        "Lengkapi kalimat berikut: bahkan pada hari Minggu pun, toko ini buka.",
+        "Complete this sentence: even on Sunday, this store is open."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Nomina langsung diikuti でも tanpa だ: 日曜日[にちようび]でも.",
+        "Nouns attach directly to でも without だ: 日曜日[にちようび]でも."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このスーパーは",
+            "after": "開[あ]いています。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. Kalimat ini memakai 〜のため untuk menjelaskan sebab penutupan ruang belajar karena perbaikan.",
-            "Not quite. This sentence uses 〜のため to give construction as the cause for closing the study room."
+            "bahkan hari Minggu pun (日曜日[にちようび] + でも)",
+            "even on Sunday (日曜日[にちようび] + でも)"
           ]
         ],
-        [
-          "雨[あめ]が降[ふ]っても、イベントを行[おこな]います。",
+        "accepted": [
           [
-            "Tepat. 雨[あめ]が降[ふ]っても memakai verba 降[ふ]る dalam bentuk ても untuk menyebut turunnya hujan secara eksplisit.",
-            "Correct. 雨[あめ]が降[ふ]っても uses the verb 降[ふ]る in its ても form to state the event of rain falling explicitly."
+            "日曜日[にちようび]でも"
+          ],
+          [
+            "にちようびでも"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. Kalimat ini memakai 〜ように untuk menyatakan tujuan merapikan ruangan.",
-            "Not quite. This sentence uses 〜ように to express the purpose behind tidying the room."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. Kalimat ini memakai 〜おかげで untuk menyampaikan terima kasih atas bantuan teman.",
-            "Not quite. This sentence uses 〜おかげで to express gratitude for a friend’s help."
-          ]
+        "sample": "このスーパーは日曜日[にちようび]でも開[あ]いています。",
+        "traps": [
+          {
+            "patterns": [
+              "日曜日[にちようび]だでも",
+              "にちようびだでも"
+            ],
+            "feedback": [
+              "Jangan sisipkan だ sebelum でも: 日曜日[にちようび]でも.",
+              "Do not insert だ before でも: 日曜日[にちようび]でも."
+            ]
+          },
+          {
+            "patterns": [
+              "日曜日[にちようび]ても",
+              "にちようびても"
+            ],
+            "feedback": [
+              "Nomina memakai でも (berbunyi で), bukan ても: 日曜日[にちようび]でも.",
+              "Nouns take でも (voiced で), not ても: 日曜日[にちようび]でも."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: bahkan pemula pun bisa ikut kelas ini.",
+        "Complete this sentence: even beginners can join this class."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Nomina 初心者[しょしんしゃ] + でも: 初心者[しょしんしゃ]でも.",
+        "Noun 初心者[しょしんしゃ] + でも: 初心者[しょしんしゃ]でも."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このヨガクラスは",
+            "after": "参加[さんか]できます。"
+          }
+        ],
+        "cues": [
+          [
+            "bahkan pemula pun (初心者[しょしんしゃ] + でも)",
+            "even beginners (初心者[しょしんしゃ] + でも)"
+          ]
+        ],
+        "accepted": [
+          [
+            "初心者[しょしんしゃ]でも"
+          ],
+          [
+            "しょしんしゃでも"
+          ]
+        ],
+        "sample": "このヨガクラスは初心者[しょしんしゃ]でも参加[さんか]できます。",
+        "traps": [
+          {
+            "patterns": [
+              "初心者[しょしんしゃ]ても",
+              "しょしんしゃても"
+            ],
+            "feedback": [
+              "Nomina memakai でも: 初心者[しょしんしゃ]でも.",
+              "Nouns take でも: 初心者[しょしんしゃ]でも."
+            ]
+          },
+          {
+            "patterns": [
+              "初心者[しょしんしゃ]なら",
+              "しょしんしゃなら"
+            ],
+            "feedback": [
+              "Untuk menegaskan cakupan luas “bahkan pemula pun bisa”, pakai 初心者[しょしんしゃ]でも.",
+              "To stress wide scope “even beginners can,” use 初心者[しょしんしゃ]でも."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah hari hujan taman bermain itu tetap buka. Jawab bahwa bahkan hari hujan pun tetap buka.",
+        "Your friend asks if the facility opens on rainy days. Reply that it is open even on rainy days."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 雨[あめ]の日[ひ] + でも: 雨[あめ]の日[ひ]でも.",
+        "Use 雨[あめ]の日[ひ] + でも: 雨[あめ]の日[ひ]でも."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "その水族館[すいぞくかん]、雨[あめ]の日[ひ]も行[い]けますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、屋内[おくない]なので",
+            "after": "楽[たの]しめますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "bahkan hari hujan pun (雨[あめ]の日[ひ] + でも)",
+            "even on rainy days (雨[あめ]の日[ひ] + でも)"
+          ]
+        ],
+        "accepted": [
+          [
+            "雨[あめ]の日[ひ]でも"
+          ],
+          [
+            "あめのひでも"
+          ]
+        ],
+        "sample": "はい、屋内[おくない]なので雨[あめ]の日[ひ]でも楽[たの]しめますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "雨[あめ]の日[ひ]ても",
+              "あめのひても"
+            ],
+            "feedback": [
+              "Setelah nomina 日[ひ], gunakan でも: 雨[あめ]の日[ひ]でも.",
+              "After noun 日[ひ], use でも: 雨[あめ]の日[ひ]でも."
+            ]
+          },
+          {
+            "patterns": [
+              "雨[あめ]の日[ひ]しか",
+              "あめのひしか"
+            ],
+            "feedback": [
+              "しか harus dengan negatif dan membatasi; untuk “bahkan hari hujan pun”, pakai 雨[あめ]の日[ひ]でも.",
+              "しか requires negative and restricts; for “even on rainy days,” use 雨[あめ]の日[ひ]でも."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -652,39 +652,51 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu melihat temanmu sedang senggang dan ingin meminta bantuannya sebentar berdasarkan keadaan itu. Pilih kalimat yang paling tepat.",
-        "You notice your friend is free and want to ask for brief help based on that premise. Choose the matching sentence."
+        "Susun empat potongan berikut untuk memberi rekomendasi: kalau mau membeli kamera, toko itu murah.",
+        "Arrange the four pieces to give advice: if you are buying a camera, that shop is cheap."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "カメラを",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "b",
+        "a"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "安[やす]いですよ",
           [
-            "Belum tepat. Kalimat ini mengeluhkan folder yang tetap tidak ditemukan, bukan permintaan bantuan berdasarkan waktu luang.",
-            "Not quite. This sentence states a folder cannot be found, not a request based on available time."
+            "安[やす]いですよ menutup saran di slot terakhir.",
+            "安[やす]いですよ closes the recommendation in the final slot."
           ]
         ],
         [
-          "時間[じかん]があるなら、少[すこ]し手伝[てつだ]ってください。",
+          "駅前[えきまえ]の店[みせ]が",
           [
-            "Tepat. 時間[じかん]があるなら menjadikan ketersediaan waktu teman sebagai premis untuk permintaan sopan 少[すこ]し手伝[てつだ]ってください.",
-            "Correct. 時間[じかん]があるなら uses the friend’s available time as the premise for the polite request 少[すこ]し手伝[てつだ]ってください."
+            "Tepat. Urutannya カメラを買[か]うなら、駅前[えきまえ]の店[みせ]が安[やす]いですよ。",
+            "Correct. The order is カメラを買[か]うなら、駅前[えきまえ]の店[みせ]が安[やす]いですよ。"
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "買[か]う",
           [
-            "Belum tepat. ので menjelaskan alasan pindah belajar ke perpustakaan, bukan permintaan bantuan.",
-            "Not quite. ので gives a reason for studying in the library rather than making a request."
+            "買[か]う membuka premis membeli kamera di slot pertama.",
+            "買[か]う opens the buying premise in slot 1."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "なら、",
           [
-            "Belum tepat. のに menyatakan hasil yang mengecewakan terkait ruang belajar, bukan permintaan tolong.",
-            "Not quite. のに expresses disappointment about a booked study room, not asking for help."
+            "なら、 menandai syarat premis di slot kedua.",
+            "なら、 marks the premise condition in slot 2."
           ]
         ]
       ],
@@ -692,43 +704,184 @@ export default {
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Kamu ingin meminta teman menelepon sesudah ia tiba di Jepang (tindakan terjadi setelah peristiwa pertama). Pilih kalimat yang tepat.",
-        "You want to ask a friend to call after arriving in Japan (the action happens after the first event). Choose the right sentence."
+        "Lengkapi saran berikut menanggapi rencana teman pergi ke Kyoto: kalau pergi ke Kyoto, musim gugur sangat indah.",
+        "Complete this tip responding to a friend’s Kyoto plan: if you go to Kyoto, autumn is wonderful."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Menanggapi premis rencana lawan bicara memakai bentuk kamus + なら: 行[い]くなら.",
+        "Responding to the listener’s plan uses dictionary form + なら: 行[い]くなら."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "京都[きょうと]へ",
+            "after": "、秋[あき]が一番[いちばん]きれいですよ。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. のため menyatakan sebab formal penutupan ruang belajar, bukan tindakan setelah tiba.",
-            "Not quite. のため gives a formal cause for a closed study room, not an action after arrival."
+            "kalau pergi (行[い]く + なら)",
+            "if going (行[い]く + なら)"
           ]
         ],
-        [
-          "日本[にほん]に着[つ]いたら、友達[ともだち]に電話[でんわ]してください。",
+        "accepted": [
           [
-            "Tepat. Karena menelepon baru dilakukan setelah tiba di Jepang, urutan waktunya memerlukan 〜たら (着[つ]いたら), bukan 〜なら.",
-            "Correct. Because calling happens only after arriving in Japan, the sequence calls for 〜たら (着[つ]いたら) rather than 〜なら."
+            "行[い]くなら"
+          ],
+          [
+            "いくなら"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. ように menyatakan tujuan merapikan ruangan, bukan tindakan yang dilakukan sesudah tiba.",
-            "Not quite. ように states the purpose of tidying the room, not a follow-up action after arrival."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. おかげで menyampaikan hasil baik berkat bantuan teman, bukan urutan tindakan perjalanan.",
-            "Not quite. おかげで expresses gratitude for a friend’s help, not a travel sequence."
-          ]
+        "sample": "京都[きょうと]へ行[い]くなら、秋[あき]が一番[いちばん]きれいですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]きますなら",
+              "いきますなら"
+            ],
+            "feedback": [
+              "Sebelum なら, gunakan bentuk biasa kamus 行[い]く: 行[い]くなら.",
+              "Before なら, use plain dictionary-form 行[い]く: 行[い]くなら."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]ったなら",
+              "いったなら"
+            ],
+            "feedback": [
+              "Rencana berangkatnya belum terjadi; gunakan 行[い]くなら.",
+              "The trip has not happened yet; use 行[い]くなら."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut menanggapi topik kata nomina: kalau hari Minggu, saya senggang.",
+        "Complete this sentence responding to a noun topic: if it is Sunday, I am free."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Nomina langsung diikuti なら tanpa だ: 日曜日[にちようび]なら.",
+        "Nouns attach directly to なら without だ: 日曜日[にちようび]なら."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "土曜日[どようび]は仕事[しごと]ですが、",
+            "after": "空[あ]いていますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "kalau hari Minggu (日曜日[にちようび] + なら)",
+            "if it is Sunday (日曜日[にちようび] + なら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "日曜日[にちようび]なら"
+          ],
+          [
+            "にちようびなら"
+          ]
+        ],
+        "sample": "土曜日[どようび]は仕事[しごと]ですが、日曜日[にちようび]なら空[あ]いていますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "日曜日[にちようび]だなら",
+              "にちようびだなら"
+            ],
+            "feedback": [
+              "Jangan sisipkan だ antara nomina dan なら: 日曜日[にちようび]なら.",
+              "Do not insert だ between a noun and なら: 日曜日[にちようび]なら."
+            ]
+          },
+          {
+            "patterns": [
+              "日曜日[にちようび]のなら",
+              "にちようびのなら"
+            ],
+            "feedback": [
+              "Nomina langsung menempel pada なら tanpa の: 日曜日[にちようび]なら.",
+              "Nouns attach directly to なら without の: 日曜日[にちようび]なら."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengatakan ia ingin makan ramen enak. Beri rekomendasi: kalau ramen, toko dekat stasiun enak.",
+        "Your friend says they want tasty ramen. Recommend: if it’s ramen, the shop by the station is delicious."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina ラーメン + なら untuk menanggapi topik lawan bicara: ラーメンなら.",
+        "Noun ラーメン + なら picks up the listener’s topic: ラーメンなら."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "おいしいラーメンが食[た]べたいなあ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "、駅[えき]の近[ちか]くの店[みせ]がおいしいですよ。"
+          }
+        ],
+        "cues": [
+          [
+            "kalau ramen (ラーメン + なら)",
+            "if it’s ramen (ラーメン + なら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "ラーメンなら"
+          ]
+        ],
+        "sample": "ラーメンなら、駅[えき]の近[ちか]くの店[みせ]がおいしいですよ。",
+        "traps": [
+          {
+            "patterns": [
+              "ラーメンだなら"
+            ],
+            "feedback": [
+              "Nomina langsung diikuti なら tanpa だ: ラーメンなら.",
+              "Nouns attach directly to なら without だ: ラーメンなら."
+            ]
+          },
+          {
+            "patterns": [
+              "ラーメンと"
+            ],
+            "feedback": [
+              "と tidak dipakai menanggapi topik nomina; gunakan ラーメンなら.",
+              "と is not used to pick up a noun topic; use ラーメンなら."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "a",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Relawan sudah berada di meja informasi. Koordinator meminta relawan itu tetap berada di sana sampai pukul tiga sore. Pilih instruksi yang meminta keberadaannya berlanjut sampai batas itu.",
-        "A volunteer is already at the information desk. The coordinator asks them to stay there until 3 p.m. Choose the instruction that asks them to remain there up to that point."
+        "Susun empat potongan berikut untuk menyatakan tenggat mengumpulkan laporan sebelum hari Senin.",
+        "Arrange the four pieces to state the deadline to submit the report by Monday."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "このレポートは",
+        "after": "ください。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
+      ],
       "choices": [
         [
-          "午後[ごご]三時[さんじ]まで案内所[あんないじょ]にいてください。",
+          "来週[らいしゅう]の",
           [
-            "三時[さんじ]まで dan いてください meminta relawan tetap di meja informasi sampai pukul tiga.",
-            "三時[さんじ]まで and いてください ask the volunteer to stay at the information desk until three."
+            "来週[らいしゅう]の menerangkan hari Senin depan di slot pertama.",
+            "来週[らいしゅう]の modifies next Monday in slot 1."
           ]
         ],
         [
-          "午後[ごご]三時[さんじ]までに案内所[あんないじょ]に来[き]てください。",
+          "月曜日[げつようび]までに",
           [
-            "までに dengan 来[き]てください memberi tenggat kedatangan. Relawan dalam soal sudah berada di meja informasi dan diminta tetap di sana.",
-            "までに with 来[き]てください gives an arrival deadline. The volunteer is already at the desk and has been asked to stay."
+            "月曜日[げつようび]までに menandai tenggat akhir di slot kedua.",
+            "月曜日[げつようび]までに marks the deadline in slot 2."
           ]
         ],
         [
-          "午後[ごご]二時[にじ]まで案内所[あんないじょ]にいてください。",
+          "出[だ]して",
           [
-            "まで dengan いてください tepat untuk meminta relawan tetap di sana. 二時[にじ] berarti pukul dua, sedangkan batas di soal adalah pukul tiga.",
-            "まで with いてください fits a request to stay. 二時[にじ] means two o’clock, but the prompt gives three as the endpoint."
+            "出[だ]して mendahului ください di slot terakhir.",
+            "出[だ]して precedes ください in the final slot."
           ]
         ],
         [
-          "午後[ごご]三時[さんじ]に案内所[あんないじょ]に来[き]てください。",
+          "メールで",
           [
-            "三時[さんじ]に dengan 来[き]てください meminta kedatangan tepat pukul tiga. Soal meminta relawan tetap berada di sana sampai pukul tiga.",
-            "三時[さんじ]に with 来[き]てください asks the volunteer to arrive at three. The prompt asks them to stay there until three."
+            "Tepat. Urutannya このレポートは来週[らいしゅう]の月曜日[げつようび]までにメールで出[だ]してください。",
+            "Correct. The order is このレポートは来週[らいしゅう]の月曜日[げつようび]までにメールで出[だ]してください。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Laporan harus dikirim paling lambat pukul lima sore. Pengiriman lebih awal juga diterima. Ganti bagian dalam kurung agar kalimat menyatakan tenggat itu.",
-        "The report must be sent by 5 p.m. Sending it earlier is fine. Replace the part in parentheses so the sentence gives that deadline."
+        "Lengkapi kalimat berikut: tolong kembalikan buku ini paling lambat jam lima sore.",
+        "Complete this sentence: please return this book by five p.m."
       ],
-      "stem": "午後[ごご]五時[ごじ]（まで）、報告書[ほうこくしょ]を送[おく]ってください。",
-      "choices": [
-        [
-          "まで",
+      "stem": "",
+      "explanation": [
+        "Tenggat selesai satu tindakan memakai までに (bukan まで): 五時[ごじ]までに.",
+        "A deadline for completing one action takes までに (not まで): 五時[ごじ]までに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この本[ほん]は今日[きょう]の",
+            "after": "返[かえ]してください。"
+          }
+        ],
+        "cues": [
           [
-            "まで memberi batas akhir untuk kegiatan yang berlangsung. Soal meminta tenggat untuk satu pengiriman, jadi tambahkan に.",
-            "まで gives the endpoint of an ongoing activity. The prompt asks for a deadline for one submission, so add に."
+            "paling lambat jam lima (五時[ごじ] + までに)",
+            "by five o’clock (五時[ごじ] + までに)"
           ]
         ],
-        [
-          "から",
+        "accepted": [
           [
-            "から menjadikan pukul lima sebagai titik mulai. Di soal, laporan sudah harus dikirim paling lambat pukul lima.",
-            "から makes five the starting point. In the prompt, the report must be sent by 5 p.m."
+            "五時[ごじ]までに"
+          ],
+          [
+            "ごじまでに"
           ]
         ],
-        [
-          "に",
-          [
-            "五時[ごじ]に menetapkan pengiriman pada pukul lima. Soal juga menerima pengiriman sebelum pukul lima.",
-            "五時[ごじ]に schedules the sending for five. The prompt also accepts sending it earlier."
-          ]
-        ],
-        [
-          "までに",
-          [
-            "五時[ごじ]までに menetapkan pukul lima sebagai batas terakhir. Laporan boleh dikirim lebih awal atau tepat pukul lima.",
-            "五時[ごじ]までに makes five the latest acceptable time. The report can be sent earlier or right at five."
-          ]
+        "sample": "この本[ほん]は今日[きょう]の五時[ごじ]までに返[かえ]してください。",
+        "traps": [
+          {
+            "patterns": [
+              "五時[ごじ]まで",
+              "ごじまで"
+            ],
+            "feedback": [
+              "まで berarti terus berlangsung hingga jam 5; untuk tenggat pengembalian, wajib pakai 五時[ごじ]までに.",
+              "まで means continuously until 5; for a return deadline, use 五時[ごじ]までに."
+            ]
+          },
+          {
+            "patterns": [
+              "五時[ごじ]から",
+              "ごじから"
+            ],
+            "feedback": [
+              "から berarti mulai dari jam 5, bukan paling lambat jam 5.",
+              "から means starting at 5, not by 5."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: saya ingin selesai bersih-bersih sebelum tamu datang (tenggat verba).",
+        "Complete this sentence: I want to finish cleaning by the time the guests arrive."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba bentuk kamus 来[く]る + までに: 来[く]るまでに.",
+        "Dictionary-form 来[く]る + までに: 来[く]るまでに."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "お客[きゃく]さんが",
+            "after": "、掃除[そうじ]を終[お]わらせたいです。"
+          }
+        ],
+        "cues": [
+          [
+            "paling lambat saat datang (来[く]る + までに)",
+            "by the time they arrive (来[く]る + までに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "来[く]るまでに"
+          ],
+          [
+            "くるまでに"
+          ]
+        ],
+        "sample": "お客[きゃく]さんが来[く]るまでに、掃除[そうじ]を終[お]わらせたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "来[き]たまでに",
+              "きたまでに"
+            ],
+            "feedback": [
+              "Sebelum までに gunakan bentuk kamus 来[く]る, bukan bentuk た: 来[く]るまでに.",
+              "Before までに use dictionary-form 来[く]る, not た-form: 来[く]るまでに."
+            ]
+          },
+          {
+            "patterns": [
+              "来[く]るまで",
+              "くるまで"
+            ],
+            "feedback": [
+              "Karena menuntaskan pembersihan sebelum tenggat kedatangan tamu, pakai 来[く]るまでに.",
+              "Because cleaning must finish by the guests’ arrival, use 来[く]るまでに."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya kapan tenggat pendaftaran kursus. Jawab bahwa paling lambat tanggal 20 bulan ini.",
+        "Your friend asks when the course registration deadline is. Reply that it is by the 20th of this month."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 二十日[はつか] + までに: 今月[こんげつ]の二十日[はつか]までに.",
+        "Use 二十日[はつか] + までに: 今月[こんげつ]の二十日[はつか]までに."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "コースの申[もう]し込[こ]みはいつまでですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "今月[こんげつ]の",
+            "after": "申[もう]し込[こ]んでください。"
+          }
+        ],
+        "cues": [
+          [
+            "paling lambat tanggal 20 (二十日[はつか] + までに)",
+            "by the 20th (二十日[はつか] + までに)"
+          ]
+        ],
+        "accepted": [
+          [
+            "二十日[はつか]までに"
+          ],
+          [
+            "はつかまでに"
+          ]
+        ],
+        "sample": "今月[こんげつ]の二十日[はつか]までに申[もう]し込[こ]んでください。",
+        "traps": [
+          {
+            "patterns": [
+              "二十日[はつか]まで",
+              "はつかまで"
+            ],
+            "feedback": [
+              "Sebelum verba tindakan tunggal 申[もう]し込[こ]んでください, gunakan までに: 二十日[はつか]までに.",
+              "Before a single action verb 申[もう]し込[こ]んでください, use までに: 二十日[はつか]までに."
+            ]
+          },
+          {
+            "patterns": [
+              "二十日[はつか]の後[あと]で",
+              "はつかのあとで"
+            ],
+            "feedback": [
+              "Tenggat pendaftaran berarti paling lambat tanggal 20: 二十日[はつか]までに.",
+              "A registration deadline means by the 20th: 二十日[はつか]までに."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

@@ -544,83 +544,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Tiga teman perlu tiga tiket, tersedia dua. Pilih G041 yang menyatakan ketersediaan.",
-        "Three friends need three tickets; two are available. Choose G041 stating availability."
+        "Susun empat potongan berikut untuk menyatakan bahwa di dompet hanya tersisa 500 yen.",
+        "Arrange the four pieces to say there is only 500 yen left in your wallet."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "困[こま]ったな。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "c",
+        "b"
       ],
       "choices": [
         [
-          "チケットは二枚[にまい]しかあります。",
+          "財布[さいふ]の中[なか]に",
           [
-            "Predikat afirmatif tidak sesuai.",
-            "Affirmative predicate is unsuitable."
+            "財布[さいふ]の中[なか]に menyebut lokasi uang di slot pertama.",
+            "財布[さいふ]の中[なか]に states where the money is in slot 1."
           ]
         ],
         [
-          "チケットは三枚[さんまい]しかありません。",
+          "ありません",
           [
-            "Tiga dibutuhkan, bukan tersedia.",
-            "Three are required, not available."
+            "ありません menutup predikat negatif wajib pasangan しか di slot terakhir.",
+            "ありません closes the required negative predicate paired with しか in the final slot."
           ]
         ],
         [
-          "チケットは二枚[にまい]だけあります。",
+          "しか",
           [
-            "Ini gramatikal tetapi memakai だけ bukan G041.",
-            "This is grammatical but uses だけ rather than G041."
+            "Tepat. Urutannya 困[こま]ったな。財布[さいふ]の中[なか]に五百円[ごひゃくえん]しかありません。",
+            "Correct. The order is 困[こま]ったな。財布[さいふ]の中[なか]に五百円[ごひゃくえん]しかありません。"
           ]
         ],
         [
-          "チケットは二枚[にまい]しかありません。",
+          "五百円[ごひゃくえん]",
           [
-            "Benar: dua tiket tersedia; kekurangan satu berasal dari kebutuhan tiga.",
-            "Correct: two tickets available; the one-ticket shortage comes from needing three."
-          ]
-        ]
-      ],
-      "correctOptionId": "d"
-    },
-    {
-      "number": 4,
-      "skill": "nuance",
-      "stem": "",
-      "prompt": [
-        "Uang 6.000 yen, tiket 5.000. Pilih kalimat yang hanya membatasi uang dimiliki menggunakan G041.",
-        "Money 6,000 yen, ticket 5,000. Choose G041 restricting money possessed only."
-      ],
-      "choices": [
-        [
-          "5,000円[えん]だけでチケットが買[か]えます。",
-          [
-            "G040 yang menyatakan kemampuan membeli, bukan pembatasan uang dimiliki.",
-            "G040 states purchase ability, not possessed-money restriction."
-          ]
-        ],
-        [
-          "6,000円[えん]しかあります。",
-          [
-            "Harus predikat negatif setelah しか.",
-            "Requires a negative predicate after しか."
-          ]
-        ],
-        [
-          "6,000円[えん]しか持[も]っていません。",
-          [
-            "Benar: jumlah uang dimiliki dibatasi 6.000 yen.",
-            "Correct: money possessed is limited to 6,000 yen."
-          ]
-        ],
-        [
-          "5,000円[えん]しか持[も]っていません。",
-          [
-            "Jumlah yang dimiliki salah; 5.000 adalah harga tiket.",
-            "Wrong possessed amount; 5,000 is the ticket price."
+            "五百円[ごひゃくえん] menyebut jumlah kecil yang tersisa di slot kedua.",
+            "五百円[ごひゃくえん] names the small remaining amount in slot 2."
           ]
         ]
       ],
       "correctOptionId": "c"
+    },
+    {
+      "number": 4,
+      "kind": "production",
+      "skill": "correction",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa karena sibuk, kamu hanya tidur empat jam semalam.",
+        "Complete this sentence to say you only slept four hours last night because you were busy."
+      ],
+      "stem": "",
+      "explanation": [
+        "しか wajib berpasangan dengan bentuk negatif: 四時間[よじかん]しか寝[ね]ませんでした.",
+        "しか must pair with a negative verb: 四時間[よじかん]しか寝[ね]ませんでした."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨夜[ゆうべ]は忙[いそが]しくて、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "hanya tidur empat jam (四時間[よじかん] · 寝[ね]る · しかない · lampau) · sopan",
+            "only slept four hours (四時間[よじかん] · 寝[ね]る · しかない · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "四時間[よじかん]しか寝[ね]ませんでした"
+          ],
+          [
+            "よじかんしかねませんでした"
+          ],
+          [
+            "四時間[よじかん]しか寝[ね]られませんでした"
+          ],
+          [
+            "よじかんしかねられませんでした"
+          ]
+        ],
+        "sample": "昨夜[ゆうべ]は忙[いそが]しくて、四時間[よじかん]しか寝[ね]ませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "四時間[よじかん]しか寝[ね]ました",
+              "よじかんしかねました"
+            ],
+            "feedback": [
+              "しか TIDAK BOLEH berpasangan dengan afirmatif 寝[ね]ました; wajib negatif 寝[ね]ませんでした.",
+              "しか CANNOT pair with affirmative 寝[ね]ました; it requires negative 寝[ね]ませんでした."
+            ]
+          },
+          {
+            "patterns": [
+              "四時間[よじかん]だけ寝[ね]ませんでした",
+              "よじかんだけねませんでした"
+            ],
+            "feedback": [
+              "だけ + negatif bermakna “hanya empat jam tidak tidur”. Untuk “cuma tidur 4 jam”, pakai 四時間[よじかん]しか寝[ね]ませんでした.",
+              "だけ + negative means “only didn’t sleep for 4 hours.” For “slept only 4 hours,” use 四時間[よじかん]しか寝[ね]ませんでした."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa di kelas itu hanya ada tiga orang siswa.",
+        "Complete this sentence to say there are only three students in that class."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 三人[さんにん]しかいません (negatif dari います untuk orang).",
+        "Use 三人[さんにん]しかいません (negative of います for people)."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今日[きょう]は休[やす]みが多[おお]くて、教室[きょうしつ]に学生[がくせい]が",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "hanya ada tiga orang (三人[さんにん] · いる · しかない) · sopan",
+            "there are only three people (三人[さんにん] · いる · しかない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "三人[さんにん]しかいません"
+          ],
+          [
+            "さんにんしかいません"
+          ]
+        ],
+        "sample": "今日[きょう]は休[やす]みが多[おお]くて、教室[きょうしつ]に学生[がくせい]が三人[さんにん]しかいません。",
+        "traps": [
+          {
+            "patterns": [
+              "三人[さんにん]しかいます",
+              "さんにんしかいます"
+            ],
+            "feedback": [
+              "Pasangan しか harus bentuk negatif: 三人[さんにん]しかいません.",
+              "しか must pair with a negative verb: 三人[さんにん]しかいません."
+            ]
+          },
+          {
+            "patterns": [
+              "三人[さんにん]しかありません",
+              "さんにんしかありません"
+            ],
+            "feedback": [
+              "Untuk orang (学生[がくせい]), gunakan いません bukan ありません: 三人[さんにん]しかいません.",
+              "For people (学生[がくせい]), use いません instead of ありません: 三人[さんにん]しかいません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah masih ada banyak waktu sebelum kereta berangkat. Jawab bahwa tinggal lima menit lagi.",
+        "Your friend asks if there is plenty of time before the train leaves. Reply that there are only five minutes left."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan あと五分[ごふん]しかありません untuk menekankan waktu yang sangat sedikit.",
+        "Use あと五分[ごふん]しかありません to emphasize how little time remains."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "電車[でんしゃ]までまだ時間[じかん]がありますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、あと",
+            "after": "。急[いそ]ぎましょう！"
+          }
+        ],
+        "cues": [
+          [
+            "hanya ada lima menit (五分[ごふん] · ある · しかない) · sopan",
+            "there are only five minutes (五分[ごふん] · ある · しかない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "五分[ごふん]しかありません"
+          ],
+          [
+            "ごふんしかありません"
+          ]
+        ],
+        "sample": "いいえ、あと五分[ごふん]しかありません。急[いそ]ぎましょう！",
+        "traps": [
+          {
+            "patterns": [
+              "五分[ごふん]しかあります",
+              "ごふんしかあります"
+            ],
+            "feedback": [
+              "しか selalu menuntut predikat negatif: 五分[ごふん]しかありません.",
+              "しか always requires a negative ending: 五分[ごふん]しかありません."
+            ]
+          },
+          {
+            "patterns": [
+              "五分[ごふん]だけありません",
+              "ごふんだけありません"
+            ],
+            "feedback": [
+              "Untuk menyatakan sisa waktu hanya 5 menit, pakai 五分[ごふん]しかありません.",
+              "To say only 5 minutes are left, use 五分[ごふん]しかありません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

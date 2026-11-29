@@ -300,83 +300,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Penerjemah berada di ruangan dari awal hingga akhir sesi pengarahan. Pilih kalimat yang menegaskan bahwa ia berada di sana sepanjang sesi.",
-        "The interpreter stayed in the room from the start of the briefing to the end. Choose the sentence that emphasizes they were there throughout it."
+        "Susun empat potongan berikut untuk menyatakan bahwa selama ujian berlangsung, ruangan sangat sunyi.",
+        "Arrange the four pieces to say the room was quiet the whole time during the exam."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "昨日[きのう]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "説明会[せつめいかい]の間[あいだ]に、通訳[つうやく]の人[ひと]が部屋[へや]に入[はい]りました。",
+          "ずっと",
           [
-            "間[あいだ]に menempatkan kejadian masuk di dalam sesi. Soal meminta laporan bahwa penerjemah berada di ruangan sepanjang sesi.",
-            "間[あいだ]に places the event of entering within the briefing. The prompt asks you to report that the interpreter stayed in the room throughout it."
+            "Tepat. Urutannya 昨日[きのう]は試験[しけん]の間[あいだ]、ずっと静[しず]かでした。",
+            "Correct. The order is 昨日[きのう]は試験[しけん]の間[あいだ]、ずっと静[しず]かでした。"
           ]
         ],
         [
-          "説明会[せつめいかい]が終[お]わってから、通訳[つうやく]の人[ひと]が部屋[へや]に入[はい]りました。",
+          "試験[しけん]の",
           [
-            "終[お]わってから berarti penerjemah baru masuk sesudah sesi berakhir. Soal menyebut bahwa ia sudah berada di sana sejak awal sesi.",
-            "終[お]わってから means the interpreter entered after the briefing ended. The prompt says they were there from the start."
+            "試験[しけん]の menghubungkan nomina dengan 間[あいだ] di slot pertama.",
+            "試験[しけん]の links the noun to 間[あいだ] in slot 1."
           ]
         ],
         [
-          "説明会[せつめいかい]の間[あいだ]、通訳[つうやく]の人[ひと]はずっと部屋[へや]にいました。",
+          "静[しず]かでした",
           [
-            "説明会[せつめいかい]の間[あいだ] memberi rentang sesi. ずっと部屋[へや]にいました menegaskan bahwa penerjemah tetap di sana dari awal sampai akhir.",
-            "説明会[せつめいかい]の間[あいだ] gives the briefing as the period. ずっと部屋[へや]にいました emphasizes that the interpreter stayed there from start to finish."
+            "静[しず]かでした menutup keadaan sepanjang durasi di slot terakhir.",
+            "静[しず]かでした closes the continuous state in the final slot."
           ]
         ],
         [
-          "説明会[せつめいかい]の途中[とちゅう]で、通訳[つうやく]の人[ひと]は部屋[へや]から出[で]ました。",
+          "間[あいだ]、",
           [
-            "途中[とちゅう]で出[で]ました berarti penerjemah keluar saat sesi masih berlangsung. Soal menyebut bahwa ia tetap di ruangan hingga sesi berakhir.",
-            "途中[とちゅう]で出[で]ました says the interpreter left partway through. The prompt says they stayed in the room until the briefing ended."
+            "間[あいだ]、 menandai rentang penuh tanpa に di slot kedua.",
+            "間[あいだ]、 marks the entire span without に in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "a",
       "prompt": [
-        "Relawan tetap berada di dekat pintu masuk sepanjang pameran. Tambahkan partikel yang hilang di antara 展示会[てんじかい] dan 間[あいだ].",
-        "The volunteer stayed near the entrance throughout the exhibition. Add the missing particle between 展示会[てんじかい] and 間[あいだ]."
+        "Lengkapi kalimat berikut: selama liburan musim panas, saya terus bekerja paruh waktu setiap hari.",
+        "Complete this sentence: throughout summer vacation, I worked part-time every day."
       ],
-      "stem": "展示会[てんじかい]間[あいだ]、ボランティアはずっと入口[いりぐち]の近[ちか]くにいました。",
-      "choices": [
-        [
-          "の",
+      "stem": "",
+      "explanation": [
+        "Nomina + の間[あいだ] (tanpa に) dipakai saat kegiatan berlangsung sepanjang rentang waktu itu: 夏休[なつやす]みの間[あいだ].",
+        "Noun + の間[あいだ] (without に) is used when an action continues throughout the span: 夏休[なつやす]みの間[あいだ]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、毎日[まいにち]アルバイトをしていました。"
+          }
+        ],
+        "cues": [
           [
-            "展示会[てんじかい] adalah nomina. 展示会[てんじかい]の間[あいだ] menjadikan pameran sebagai periode saat relawan tetap berada di dekat pintu masuk.",
-            "展示会[てんじかい] is a noun. 展示会[てんじかい]の間[あいだ] sets the exhibition as the period the volunteer stayed near the entrance."
+            "selama liburan musim panas (夏休[なつやす]み + 間[あいだ])",
+            "throughout summer break (夏休[なつやす]み + 間[あいだ])"
           ]
         ],
-        [
-          "に",
+        "accepted": [
           [
-            "Dalam pola untuk kejadian di dalam rentang, に muncul setelah 間[あいだ]. Soal meminta sambungan antara nomina 展示会[てんじかい] dan 間[あいだ].",
-            "In the pattern for an event within a period, に follows 間[あいだ]. The prompt asks what links the noun 展示会[てんじかい] to 間[あいだ]."
+            "夏休[なつやす]みの間[あいだ]"
+          ],
+          [
+            "なつやすみのあいだ"
           ]
         ],
-        [
-          "で",
-          [
-            "で bisa menandai lokasi suatu tindakan. Di kalimat ini, 展示会[てんじかい] memberi periode berlangsungnya keadaan, sehingga perlu の sebelum 間[あいだ].",
-            "で can mark the location of an action. Here 展示会[てんじかい] gives the period the state lasts, so use の before 間[あいだ]."
-          ]
-        ],
-        [
-          "な",
-          [
-            "な dapat mengikuti kata sifat な. 展示会[てんじかい] adalah nomina, jadi gunakan の untuk menyambungkannya ke 間[あいだ].",
-            "な can follow a な-adjective. 展示会[てんじかい] is a noun, so link it to 間[あいだ] with の."
-          ]
+        "sample": "夏休[なつやす]みの間[あいだ]、毎日[まいにち]アルバイトをしていました。",
+        "traps": [
+          {
+            "patterns": [
+              "夏休[なつやす]み間[あいだ]",
+              "なつやすみあいだ"
+            ],
+            "feedback": [
+              "Nomina dihubungkan dengan の sebelum 間[あいだ]: 夏休[なつやす]みの間[あいだ].",
+              "Nouns connect with の before 間[あいだ]: 夏休[なつやす]みの間[あいだ]."
+            ]
+          },
+          {
+            "patterns": [
+              "夏休[なつやす]みの間[あいだ]に",
+              "なつやすみのあいだに"
+            ],
+            "feedback": [
+              "Karena kegiatan berlangsung terus setiap hari sepanjang liburan, pakai 間[あいだ] tanpa に.",
+              "Because it continued every day throughout the break, use 間[あいだ] without に."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: selama teman sedang menelepon, saya menunggu di luar.",
+        "Complete this sentence: while my friend was on the phone, I waited outside."
+      ],
+      "stem": "",
+      "explanation": [
+        "Verba sedang berlangsung 話[はな]している + 間[あいだ] (tanpa に): 話[はな]している間[あいだ].",
+        "Ongoing verb 話[はな]している + 間[あいだ] (without に): 話[はな]している間[あいだ]."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "友達[ともだち]が電話[でんわ]で",
+            "after": "、ずっと外[そと]で待[ま]っていました。"
+          }
+        ],
+        "cues": [
+          [
+            "selama sedang berbicara (話[はな]している + 間[あいだ])",
+            "while talking (話[はな]している + 間[あいだ])"
+          ]
+        ],
+        "accepted": [
+          [
+            "話[はな]している間[あいだ]"
+          ],
+          [
+            "はなしているあいだ"
+          ]
+        ],
+        "sample": "友達[ともだち]が電話[でんわ]で話[はな]している間[あいだ]、ずっと外[そと]で待[ま]っていました。",
+        "traps": [
+          {
+            "patterns": [
+              "話[はな]しています間[あいだ]",
+              "はなしていますあいだ"
+            ],
+            "feedback": [
+              "Sebelum 間[あいだ], gunakan bentuk biasa ている: 話[はな]している間[あいだ].",
+              "Before 間[あいだ], use plain ている-form: 話[はな]している間[あいだ]."
+            ]
+          },
+          {
+            "patterns": [
+              "話[はな]している間[あいだ]に",
+              "はなしているあいだに"
+            ],
+            "feedback": [
+              "Karena terus menunggu (ずっと待[ま]っていました) sepanjang percakapan, pakai 間[あいだ] tanpa に.",
+              "Because waiting continued the whole time (ずっと待[ま]っていました), use 間[あいだ] without に."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apa yang kamu lakukan selama menunggu kereta kemarin. Jawab bahwa selama menunggu kamu terus membaca buku.",
+        "Your friend asks what you did while waiting for the train. Reply that you kept reading the whole time."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 待[ま]っている + 間[あいだ] untuk dua kegiatan sejajar sepanjang durasi.",
+        "Use 待[ま]っている + 間[あいだ] for two parallel actions over the same span."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "電車[でんしゃ]が遅[おく]れて大変[たいへん]でしたね。何[なに]をしていましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "電車[でんしゃ]を",
+            "after": "、ずっと本[ほん]を読[よ]んでいました。"
+          }
+        ],
+        "cues": [
+          [
+            "selama sedang menunggu (待[ま]っている + 間[あいだ])",
+            "while waiting (待[ま]っている + 間[あいだ])"
+          ]
+        ],
+        "accepted": [
+          [
+            "待[ま]っている間[あいだ]"
+          ],
+          [
+            "まっているあいだ"
+          ]
+        ],
+        "sample": "電車[でんしゃ]を待[ま]っている間[あいだ]、ずっと本[ほん]を読[よ]んでいました。",
+        "traps": [
+          {
+            "patterns": [
+              "待[ま]っています間[あいだ]",
+              "まっていますあいだ"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa 待[ま]っている sebelum 間[あいだ].",
+              "Use plain 待[ま]っている before 間[あいだ]."
+            ]
+          },
+          {
+            "patterns": [
+              "待[ま]っている間[あいだ]に",
+              "まっているあいだに"
+            ],
+            "feedback": [
+              "Ada ずっと読[よ]んでいました (berlangsung penuh), jadi pakai 間[あいだ] tanpa に.",
+              "With ずっと読[よ]んでいました (continuous), use 間[あいだ] without に."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

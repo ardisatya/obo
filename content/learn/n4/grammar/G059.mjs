@@ -308,83 +308,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pintu dibuka untuk pengunjung pukul 10.00. Tim mengecek pengeras suara pukul 09.40. Pilih bagian kalimat yang menyatakan urutan dan jarak waktu dengan tepat.",
-        "The doors opened to visitors at 10:00. The team checked the speakers at 9:40. Choose the phrase that gives both the order and the correct interval."
+        "Susun empat potongan berikut untuk menyatakan bahwa sebelum berangkat ke Jepang, kamu belajar huruf kana.",
+        "Arrange the four pieces to say before coming to Japan, you studied hiragana."
       ],
-      "stem": "＿＿、スピーカーを確認[かくにん]しました。",
+      "stem": "",
+      "starOrder": {
+        "before": "私[わたし]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "choices": [
         [
-          "会場[かいじょう]を開[あ]けるとき",
+          "ひらがなを",
           [
-            "とき menempatkan pengecekan sekitar waktu pembukaan. Soal meminta jarak tepat dua puluh menit sebelum pembukaan.",
-            "とき places the check around opening time. The prompt asks for exactly twenty minutes before opening."
+            "Tepat. Urutannya 私[わたし]は日本[にほん]へ来[く]る前[まえ]に、ひらがなを覚[おぼ]えました。",
+            "Correct. The order is 私[わたし]は日本[にほん]へ来[く]る前[まえ]に、ひらがなを覚[おぼ]えました。"
           ]
         ],
         [
-          "開場[かいじょう]の二十分[にじゅっぷん]後[ご]に",
+          "日本[にほん]へ",
           [
-            "後[ご]に menempatkan pengecekan dua puluh menit sesudah pembukaan. Pukul 09.40 lebih awal dari pukul 10.00.",
-            "後[ご]に places the check twenty minutes after opening. 9:40 is earlier than 10:00."
+            "日本[にほん]へ menyebut tujuan di slot pertama.",
+            "日本[にほん]へ gives the destination in slot 1."
           ]
         ],
         [
-          "開場[かいじょう]の十分[じゅっぷん]前[まえ]に",
+          "覚[おぼ]えました",
           [
-            "前[まえ]に memberi urutan yang tepat. 十分[じゅっぷん] berarti sepuluh menit, sedangkan jarak dari pukul 09.40 ke 10.00 adalah dua puluh menit.",
-            "前[まえ]に gives the right order. 十分[じゅっぷん] means ten minutes, but the gap from 9:40 to 10:00 is twenty minutes."
+            "覚[おぼ]えました menutup kalimat di slot terakhir.",
+            "覚[おぼ]えました closes the sentence in the final slot."
           ]
         ],
         [
-          "開場[かいじょう]の二十分[にじゅっぷん]前[まえ]に",
+          "来[く]る前[まえ]に、",
           [
-            "前[まえ]に menempatkan pengecekan sebelum pembukaan. 二十分[にじゅっぷん] sesuai dengan selisih antara pukul 09.40 dan 10.00.",
-            "前[まえ]に places the check before opening. 二十分[にじゅっぷん] matches the gap between 9:40 and 10:00."
+            "来[く]る前[まえ]に、 memakai bentuk kamus meski kalimat utama lampau di slot kedua.",
+            "来[く]る前[まえ]に、 uses dictionary form even when the main verb is past in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "a"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Kemarin kamu memasukkan barang ke mobil sebelum berangkat. Ganti bagian dalam kurung agar klausa waktu tersambung dengan benar ke 前[まえ]に.",
-        "Yesterday you loaded the items into the car before leaving. Replace the part in parentheses so the time clause connects correctly to 前[まえ]に."
+        "Lengkapi kalimat berikut: sebelum membeli baju, saya selalu mencobanya dulu.",
+        "Complete this sentence: before buying clothes, I always try them on."
       ],
-      "stem": "昨日[きのう]、出発[しゅっぱつ]（した）前[まえ]に、車[くるま]に荷物[にもつ]を積[つ]みました。",
-      "choices": [
-        [
-          "した",
+      "stem": "",
+      "explanation": [
+        "Verba sebelum 前[まえ]に selalu bentuk kamus: 買[か]う前[まえ]に.",
+        "Verbs before 前[まえ]に always take dictionary form: 買[か]う前[まえ]に."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "服[ふく]を",
+            "after": "、必[かなら]ず試着[しちゃく]します。"
+          }
+        ],
+        "cues": [
           [
-            "した adalah bentuk た. Klausa waktu sebelum 前[まえ]に memakai bentuk kamus, dan 積[つ]みました sudah menunjukkan bahwa pemuatan terjadi kemarin.",
-            "した is the た-form. The time clause before 前[まえ]に takes the dictionary form, and 積[つ]みました already reports the loading in the past."
+            "sebelum membeli (買[か]う + 前[まえ]に)",
+            "before buying (買[か]う + 前[まえ]に)"
           ]
         ],
-        [
-          "する",
+        "accepted": [
           [
-            "出発[しゅっぱつ]する前[まえ]に menempatkan pemuatan barang sebelum keberangkatan. Bentuk kamus する tetap dipakai dalam laporan tentang kemarin.",
-            "出発[しゅっぱつ]する前[まえ]に places the loading before departure. The dictionary form する stays even in a report about yesterday."
+            "買[か]う前[まえ]に"
+          ],
+          [
+            "かうまえに"
           ]
         ],
-        [
-          "して",
-          [
-            "して adalah bentuk て. Di soal, verba langsung diikuti 前[まえ]に, sehingga bentuk yang diperlukan adalah する.",
-            "して is the て-form. Here the verb is directly followed by 前[まえ]に, which takes する."
-          ]
-        ],
-        [
-          "します",
-          [
-            "します adalah bentuk sopan. Untuk bagian sebelum 前[まえ]に, pakai bentuk kamus する. Ragam sopan sudah ada pada 積[つ]みました.",
-            "します is polite. Use the dictionary form する before 前[まえ]に. 積[つ]みました already gives the main clause a polite ending."
-          ]
+        "sample": "服[ふく]を買[か]う前[まえ]に、必[かなら]ず試着[しちゃく]します。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]った前[まえ]に",
+              "かったまえに"
+            ],
+            "feedback": [
+              "Sebelum 前[まえ]に selalu memakai bentuk kamus, bukan た: 買[か]う前[まえ]に.",
+              "Before 前[まえ]に always uses dictionary form, never た: 買[か]う前[まえ]に."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]うの前[まえ]に",
+              "かうのまえに"
+            ],
+            "feedback": [
+              "Verba langsung menempel pada 前[まえ]に tanpa の: 買[か]う前[まえ]に.",
+              "Verbs attach directly to 前[まえ]に without の: 買[か]う前[まえ]に."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan nomina: sebelum perjalanan, saya mengecek ramalan cuaca.",
+        "Complete this sentence with a noun: before the trip, I check the weather forecast."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina memakai の sebelum 前[まえ]に: 旅行[りょこう]の前[まえ]に.",
+        "Nouns take の before 前[まえ]に: 旅行[りょこう]の前[まえ]に."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、天気予報[てんきよほう]を調[しら]べます。"
+          }
+        ],
+        "cues": [
+          [
+            "sebelum perjalanan (旅行[りょこう] + 前[まえ]に)",
+            "before the trip (旅行[りょこう] + 前[まえ]に)"
+          ]
+        ],
+        "accepted": [
+          [
+            "旅行[りょこう]の前[まえ]に"
+          ],
+          [
+            "りょこうのまえに"
+          ]
+        ],
+        "sample": "旅行[りょこう]の前[まえ]に、天気予報[てんきよほう]を調[しら]べます。",
+        "traps": [
+          {
+            "patterns": [
+              "旅行[りょこう]前[まえ]に",
+              "りょこうまえに"
+            ],
+            "feedback": [
+              "Nomina memerlukan の sebelum 前[まえ]に: 旅行[りょこう]の前[まえ]に.",
+              "Nouns require の before 前[まえ]に: 旅行[りょこう]の前[まえ]に."
+            ]
+          },
+          {
+            "patterns": [
+              "旅行[りょこう]の後[あと]で",
+              "りょこうのあとで"
+            ],
+            "feedback": [
+              "Ramalan cuaca dicek sebelum berangkat: 旅行[りょこう]の前[まえ]に.",
+              "You check the forecast before departing: 旅行[りょこう]の前[まえ]に."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya kapan kamu menggosok gigi di malam hari. Jawab bahwa kamu menggosok gigi sebelum tidur.",
+        "Your friend asks when you brush your teeth at night. Reply that you brush before going to bed."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 寝[ね]る + 前[まえ]に: 寝[ね]る前[まえ]に.",
+        "Dictionary-form 寝[ね]る + 前[まえ]に: 寝[ね]る前[まえ]に."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "夜[よる]はいつ歯[は]をみがきますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "、みがきます。"
+          }
+        ],
+        "cues": [
+          [
+            "sebelum tidur (寝[ね]る + 前[まえ]に)",
+            "before going to bed (寝[ね]る + 前[まえ]に)"
+          ]
+        ],
+        "accepted": [
+          [
+            "寝[ね]る前[まえ]に"
+          ],
+          [
+            "ねるまえに"
+          ]
+        ],
+        "sample": "寝[ね]る前[まえ]に、みがきます。",
+        "traps": [
+          {
+            "patterns": [
+              "寝[ね]た前[まえ]に",
+              "ねたまえに"
+            ],
+            "feedback": [
+              "Sebelum 前[まえ]に selalu bentuk kamus: 寝[ね]る前[まえ]に.",
+              "Before 前[まえ]に always takes dictionary form: 寝[ね]る前[まえ]に."
+            ]
+          },
+          {
+            "patterns": [
+              "寝[ね]ます前[まえ]に",
+              "ねますまえに"
+            ],
+            "feedback": [
+              "Gunakan bentuk biasa kamus 寝[ね]る sebelum 前[まえ]に.",
+              "Use plain dictionary-form 寝[ね]る before 前[まえ]に."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

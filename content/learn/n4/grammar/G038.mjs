@@ -300,83 +300,239 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Staf menggeser rak sehingga lorong toko menjadi lebih lebar. Kamu ingin melaporkan apa yang staf lakukan terhadap lorong itu. Pilih kalimat yang menyebut staf sebagai pelaku dan lorong sebagai hal yang diubah.",
-        "A staff member moved a shelf and made the store aisle wider. You want to report what the staff member did to the aisle. Choose the sentence that identifies the staff member as the one acting and the aisle as what they changed."
+        "Susun empat potongan berikut untuk meminta suara televisi dikecilkan sedikit.",
+        "Arrange the four pieces to ask someone to turn the TV volume down a little."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "勉強[べんきょう]しているので、",
+        "after": "ください。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "choices": [
         [
-          "通路[つうろ]が広[ひろ]くなりました。",
+          "少[すこ]し",
           [
-            "Kalimat ini benar untuk melaporkan bahwa lorong menjadi lebih lebar. Soal meminta kalimat yang menyebut tindakan staf terhadap lorong.",
-            "This correctly reports that the aisle got wider. The prompt asks for a sentence that reports what the staff member did to it."
+            "少[すこ]し menerangkan tingkat perubahan di slot kedua.",
+            "少[すこ]し specifies the amount of change in slot 2."
           ]
         ],
         [
-          "通路[つうろ]が広[ひろ]いです。",
+          "して",
           [
-            "Kalimat ini menggambarkan lorong yang lebar. Soal meminta laporan tentang tindakan staf yang mengubah lebar lorong.",
-            "This describes a wide aisle. The prompt asks you to report the staff member’s action that changed its width."
+            "して mendahului ください di slot terakhir.",
+            "して precedes ください in the final slot."
           ]
         ],
         [
-          "店員[てんいん]は通路[つうろ]を狭[せま]くしました。",
+          "テレビの音[おと]を",
           [
-            "店員[てんいん]は dan 通路[つうろ]を tepat untuk tindakan staf terhadap lorong. Namun 狭[せま]く berarti membuatnya lebih sempit, sedangkan hasilnya di soal lebih lebar.",
-            "店員[てんいん]は and 通路[つうろ]を fit an action by the staff member on the aisle. However, 狭[せま]く means they made it narrower, while the prompt says they made it wider."
+            "テレビの音[おと]を adalah objek langsung di slot pertama.",
+            "テレビの音[おと]を is the direct object in slot 1."
           ]
         ],
         [
-          "店員[てんいん]は通路[つうろ]を広[ひろ]くしました。",
+          "小[ちい]さく",
           [
-            "店員[てんいん]は menyebut pelaku dan 通路[つうろ]を menandai yang diubah. 広[ひろ]くしました menyampaikan bahwa staf membuat lorong lebih lebar.",
-            "店員[てんいん]は names who acted and 通路[つうろ]を marks what they changed. 広[ひろ]くしました reports that the staff member made the aisle wider."
+            "Tepat. Urutannya 勉強[べんきょう]しているので、テレビの音[おと]を少[すこ]し小[ちい]さくしてください。",
+            "Correct. The order is 勉強[べんきょう]しているので、テレビの音[おと]を少[すこ]し小[ちい]さくしてください。"
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "d"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Ken membuat ruangan lebih tenang. Ganti bagian dalam kurung agar kata sifat 静[しず]か tersambung dengan benar ke しました.",
-        "Ken made the room quieter. Replace the part in parentheses so the adjective 静[しず]か connects correctly to しました."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu membuat kamar menjadi rapi/bersih sebelum tamu datang.",
+        "Complete this sentence to say you made the room clean before guests arrived."
       ],
-      "stem": "ケンは部屋[へや]を（静[しず]かく）しました。",
-      "choices": [
-        [
-          "静[しず]かく",
+      "stem": "",
+      "explanation": [
+        "Kata sifat な きれい memakai に + しました: きれいにしました.",
+        "The な-adjective きれい takes に + しました: きれいにしました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "お客[きゃく]さんが来[く]るので、部屋[へや]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Bentuk ini memakai く seperti kata sifat い. 静[しず]か termasuk kata sifat な, sehingga perlu に sebelum しました.",
-            "This uses く as if 静[しず]か were an い-adjective. It is a な-adjective, so it needs に before しました."
+            "membuat bersih (きれい + にする · lampau) · sopan",
+            "made it clean (きれい + にする · past) · polite"
           ]
         ],
-        [
-          "静[しず]かに",
+        "accepted": [
           [
-            "Tambahkan に pada 静[しず]か. 静[しず]かにしました menyampaikan bahwa Ken membuat ruangan lebih tenang.",
-            "Add に to 静[しず]か. 静[しず]かにしました says that Ken made the room quieter."
+            "きれいにしました"
+          ],
+          [
+            "綺麗[きれい]にしました"
           ]
         ],
-        [
-          "静[しず]かな",
-          [
-            "静[しず]かな bisa muncul sebelum nomina, seperti 部屋[へや]. Di bagian kosong, sesudah kata sifat ada しました, jadi gunakan に.",
-            "静[しず]かな can come before a noun such as 部屋[へや]. Here the adjective is followed by しました, so use に."
-          ]
-        ],
-        [
-          "静[しず]か",
-          [
-            "Ini bentuk kata sifat tanpa な. Untuk menyatakan keadaan yang Ken hasilkan, tambahkan に sebelum しました.",
-            "This is the adjective without な. To express the state Ken produced, add に before しました."
-          ]
+        "sample": "お客[きゃく]さんが来[く]るので、部屋[へや]をきれいにしました。",
+        "traps": [
+          {
+            "patterns": [
+              "きれいくしました"
+            ],
+            "feedback": [
+              "きれい adalah kata sifat な, jadi pakai に bukan く: きれいにしました.",
+              "きれい is a な-adjective, so use に not く: きれいにしました."
+            ]
+          },
+          {
+            "patterns": [
+              "きれいになりました"
+            ],
+            "feedback": [
+              "Perhatikan partikel を pada 部屋[へや]を: tindakan sadar membuat rapi memakai きれいにしました.",
+              "Notice the particle を on 部屋[へや]を: deliberate action takes きれいにしました."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa toko menurunkan harga celana (membuatnya lebih murah).",
+        "Complete this sentence to say the shop lowered the price of the pants (made them cheaper)."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い 安[やす]い berubah menjadi 安[やす]く + しました: 安[やす]くしました.",
+        "The い-adjective 安[やす]い changes to 安[やす]く + しました: 安[やす]くしました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "店長[てんちょう]がセールでズボンの値段[ねだん]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "membuat lebih murah (安[やす]い + くする · lampau) · sopan",
+            "made cheaper (安[やす]い + くする · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "安[やす]くしました"
+          ],
+          [
+            "やすくしました"
+          ]
+        ],
+        "sample": "店長[てんちょう]がセールでズボンの値段[ねだん]を安[やす]くしました。",
+        "traps": [
+          {
+            "patterns": [
+              "安[やす]いにしました",
+              "やすいにしました"
+            ],
+            "feedback": [
+              "Kata sifat い memakai く + します, bukan い + に: 安[やす]くしました.",
+              "い-adjectives take く + します, not い + に: 安[やす]くしました."
+            ]
+          },
+          {
+            "patterns": [
+              "安[やす]くなりました",
+              "やすくなりました"
+            ],
+            "feedback": [
+              "Dengan subjek 店長[てんちょう]が dan objek 値段[ねだん]を, gunakan bentuk aktif 安[やす]くしました.",
+              "With subject 店長[てんちょう]が and object 値段[ねだん]を, use active 安[やす]くしました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Kamar terlalu gelap saat membaca. Minta temanmu menyalakan lampu agar kamar menjadi lebih terang.",
+        "The room is too dark to read. Ask your friend to make the room brighter."
+      ],
+      "stem": "",
+      "explanation": [
+        "Kata sifat い 明[あか]るい berubah menjadi 明[あか]るく + してください.",
+        "The い-adjective 明[あか]るい changes to 明[あか]るく + してください."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "少[すこ]し暗[くら]いですね。電気[でんき]をつけましょうか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、部屋[へや]をもう少[すこ]し",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tolong buat lebih terang (明[あか]るい + くする · てください)",
+            "please make brighter (明[あか]るい + くする · てください)"
+          ]
+        ],
+        "accepted": [
+          [
+            "明[あか]るくしてください"
+          ],
+          [
+            "あかるくしてください"
+          ]
+        ],
+        "sample": "ええ、部屋[へや]をもう少[すこ]し明[あか]るくしてください。",
+        "traps": [
+          {
+            "patterns": [
+              "明[あか]るいにしてください",
+              "あかるいにしてください"
+            ],
+            "feedback": [
+              "Kata sifat い memakai く sebelum してください: 明[あか]るくしてください.",
+              "い-adjectives take く before してください: 明[あか]るくしてください."
+            ]
+          },
+          {
+            "patterns": [
+              "明[あか]るくなってください",
+              "あかるくなってください"
+            ],
+            "feedback": [
+              "Dengan objek 部屋[へや]を, pakai 明[あか]るくしてください.",
+              "With object 部屋[へや]を, use 明[あか]るくしてください."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

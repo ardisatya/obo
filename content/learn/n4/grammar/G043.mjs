@@ -652,83 +652,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu ingin meminta teman menelepon setelah ia tiba di stasiun. Pilih kalimat Jepang yang paling tepat.",
-        "You want to ask a friend to call you once they arrive at the station. Choose the matching Japanese sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa jika sampai di rumah, kamu akan menelepon.",
+        "Arrange the four pieces to say once you arrive home, you will call."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "じゃあ、",
+        "after": "ね。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "b",
+        "d",
+        "c"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "家[いえ]に",
           [
-            "Belum tepat. Kalimat ini menyatakan folder tetap tidak ditemukan meski sudah dicari berkali-kali.",
-            "Not quite. This sentence says the folder still cannot be found no matter how much you look."
+            "家[いえ]に menyebut tujuan tiba di slot pertama.",
+            "家[いえ]に names the arrival destination in slot 1."
           ]
         ],
         [
-          "駅[えき]に着[つ]いたら、電話[でんわ]してください。",
+          "着[つ]いたら、",
           [
-            "Tepat. 駅[えき]に着[つ]いたら menandai urutan waktu setelah tiba, lalu diikuti permintaan sopan 電話[でんわ]してください.",
-            "Correct. 駅[えき]に着[つ]いたら marks the sequence after arrival, followed naturally by the polite request 電話[でんわ]してください."
+            "着[つ]いたら、 menandai syarat selesai tiba di slot kedua.",
+            "着[つ]いたら、 marks the arrival condition in slot 2."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "電話[でんわ]する",
           [
-            "Belum tepat. ので di sini menjelaskan alasan belajar di perpustakaan karena ruang kelas tidak bisa dipakai.",
-            "Not quite. ので here gives the reason for studying in the library because the classroom is unavailable."
+            "電話[でんわ]する mendahului ね di slot terakhir.",
+            "電話[でんわ]する precedes ね in the final slot."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "すぐ",
           [
-            "Belum tepat. のに mengungkapkan kekecewaan karena ruang yang sudah dipesan tidak bisa dipakai hari ini.",
-            "Not quite. のに expresses disappointment that a reserved room cannot be used today."
+            "Tepat. Urutannya じゃあ、家[いえ]に着[つ]いたら、すぐ電話[でんわ]するね。",
+            "Correct. The order is じゃあ、家[いえ]に着[つ]いたら、すぐ電話[でんわ]するね。"
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "d"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Kamu ingin menyatakan hasil alami yang selalu terjadi ketika hujan turun (bukan rencana panitia). Pilih kalimat yang paling sesuai.",
-        "You want to state a predictable natural consequence of rain rather than a backup plan. Choose the sentence that fits best."
+        "Lengkapi kalimat berikut: kalau hujan turun besok, mari kita tidak pergi piknik.",
+        "Complete this sentence: if it rains tomorrow, let’s cancel the picnic."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Bentuk た 降[ふ]った + ら membentuk syarat たら yang boleh diikuti ajakan: 降[ふ]ったら.",
+        "た-form 降[ふ]った + ら forms conditional たら, which allows invitations: 降[ふ]ったら."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "明日[あした]、雨[あめ]が",
+            "after": "、ピクニックはやめましょう。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. のため menyatakan sebab formal penutupan ruang belajar, bukan akibat alami hujan.",
-            "Not quite. のため states a formal reason for closing the study room, not a natural result of rain."
+            "kalau turun hujan (降[ふ]る + たら)",
+            "if it rains (降[ふ]る + たら)"
           ]
         ],
-        [
-          "雨[あめ]が降[ふ]ると、道[みち]がぬれます。",
+        "accepted": [
           [
-            "Tepat. Pola 〜と di sini menyatakan akibat alami yang pasti terjadi setiap kali hujan turun, yaitu jalan menjadi basah.",
-            "Correct. 〜と here states a natural, inevitable result whenever it rains: the road gets wet."
+            "降[ふ]ったら"
+          ],
+          [
+            "ふったら"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. ように menyatakan tujuan merapikan ruangan, bukan hasil alami suatu kondisi.",
-            "Not quite. ように expresses the goal of tidying the room, not a natural consequence."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. おかげで menyatakan hasil baik berkat bantuan teman, bukan kejadian alam.",
-            "Not quite. おかげで credits a friend’s help for a good outcome, not a natural phenomenon."
-          ]
+        "sample": "明日[あした]、雨[あめ]が降[ふ]ったら、ピクニックはやめましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "降[ふ]ると",
+              "ふると"
+            ],
+            "feedback": [
+              "と tidak bisa diikuti ajakan (〜ましょう). Gunakan 降[ふ]ったら.",
+              "と cannot be followed by an invitation (〜ましょう). Use 降[ふ]ったら."
+            ]
+          },
+          {
+            "patterns": [
+              "降[ふ]るたら",
+              "ふるたら"
+            ],
+            "feedback": [
+              "たら dibentuk dari bentuk た + ら: 降[ふ]ったら.",
+              "たら is formed from た-form + ら: 降[ふ]ったら."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: kalau tidak mengerti, silakan bertanya kepada saya.",
+        "Complete this sentence: if you do not understand, please ask me."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Bentuk lampau negatif 分[わ]からなかった + ら: 分[わ]からなかったら.",
+        "Negative past 分[わ]からなかった + ら: 分[わ]からなかったら."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "何[なに]か",
+            "after": "、いつでも私[わたし]に聞[き]いてください。"
+          }
+        ],
+        "cues": [
+          [
+            "kalau tidak mengerti (分[わ]かる · negatif + たら)",
+            "if you do not understand (分[わ]かる · negative + たら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "分[わ]からなかったら"
+          ],
+          [
+            "わからなかったら"
+          ]
+        ],
+        "sample": "何[なに]か分[わ]からなかったら、いつでも私[わたし]に聞[き]いてください。",
+        "traps": [
+          {
+            "patterns": [
+              "分[わ]からないたら",
+              "わからないたら"
+            ],
+            "feedback": [
+              "たら memakai bentuk lampau biasa なかった + ら: 分[わ]からなかったら.",
+              "たら takes plain past なかった + ら: 分[わ]からなかったら."
+            ]
+          },
+          {
+            "patterns": [
+              "分[わ]からないと",
+              "わからないと"
+            ],
+            "feedback": [
+              "と tidak alami diikuti permintaan 〜てください. Pakai 分[わ]からなかったら.",
+              "と sounds unnatural before a request 〜てください. Use 分[わ]からなかったら."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya kapan kamu akan makan malam. Jawab bahwa setelah selesai belajar, kamu akan makan.",
+        "Your friend asks when you will eat dinner. Reply that once you finish studying, you will eat."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 終[お]わる ke bentuk た 終[お]わった + ら: 終[お]わったら.",
+        "Change 終[お]わる to た-form 終[お]わった + ら: 終[お]わったら."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "晩[ばん]ごはんはいつ食[た]べますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "この宿題[しゅくだい]が",
+            "after": "、食[た]べます。"
+          }
+        ],
+        "cues": [
+          [
+            "setelah selesai (終[お]わる + たら)",
+            "once it finishes (終[お]わる + たら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "終[お]わったら"
+          ],
+          [
+            "おわったら"
+          ]
+        ],
+        "sample": "この宿題[しゅくだい]が終[お]わったら、食[た]べます。",
+        "traps": [
+          {
+            "patterns": [
+              "終[お]わるたら",
+              "おわるたら"
+            ],
+            "feedback": [
+              "Bentuk た dari 終[お]わる adalah 終[お]わった → 終[お]わったら.",
+              "The た-form of 終[お]わる is 終[お]わった → 終[お]わったら."
+            ]
+          },
+          {
+            "patterns": [
+              "終[お]わると",
+              "おわると"
+            ],
+            "feedback": [
+              "Untuk rencana satu kali setelah selesai PR, pakai 終[お]わったら.",
+              "For a one-time plan after finishing homework, use 終[お]わったら."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -560,83 +560,247 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Soal latihan N4 terlalu mudah untuk tujuan menguji kemampuan. Pilih bentuk kata sifat な.",
-        "N4 practice is too easy to assess ability. Choose the な-adjective form."
+        "Susun empat potongan berikut untuk menyatakan bahwa semalam kamu makan terlalu banyak.",
+        "Arrange the four pieces to say you ate too much last night."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "おなかが痛[いた]いです。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
       ],
       "choices": [
         [
-          "この問題[もんだい]は簡単[かんたん]なすぎます。",
+          "食[た]べすぎて",
           [
-            "Jangan sisipkan な.",
-            "Do not insert な."
+            "Tepat. Urutannya おなかが痛[いた]いです。昨日[きのう]の夜[よる]ケーキを食[た]べすぎてしまいました。",
+            "Correct. The order is おなかが痛[いた]いです。昨日[きのう]の夜[よる]ケーキを食[た]べすぎてしまいました。"
           ]
         ],
         [
-          "この問題[もんだい]は簡単[かんたん]です。",
+          "昨日[きのう]の夜[よる]",
           [
-            "Tidak menyatakan berlebihan.",
-            "Does not express excess."
+            "昨日[きのう]の夜[よる] menyebut waktu di slot pertama.",
+            "昨日[きのう]の夜[よる] states the time in slot 1."
           ]
         ],
         [
-          "この問題[もんだい]は簡単[かんたん]すぎます。",
+          "しまいました",
           [
-            "Benar: terlalu mudah untuk tujuan latihan.",
-            "Correct: too easy for the practice goal."
+            "しまいました menutup penyesalan di slot terakhir.",
+            "しまいました closes the regret ending in the final slot."
           ]
         ],
         [
-          "この問題[もんだい]は難[むずか]しすぎます。",
+          "ケーキを",
           [
-            "Artinya terlalu sulit, berlawanan dengan konteks.",
-            "Means too difficult, contradicting the context."
+            "ケーキを adalah objek langsung di slot kedua.",
+            "ケーキを is the direct object in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "c"
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "A 12.000 yen, B 9.000, anggaran 10.000. Pilih penilaian A terlalu mahal, bukan hanya lebih mahal.",
-        "A 12,000 yen, B 9,000, budget 10,000. Choose A too expensive, not merely more expensive."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa baju ini terlalu besar.",
+        "Complete this sentence to say this shirt is too big."
       ],
-      "choices": [
-        [
-          "BのジャケットよりAのジャケットのほうが高[たか]いです。",
+      "stem": "",
+      "explanation": [
+        "Buang い pada 大[おお]きい lalu tambahkan すぎます: 大[おお]きすぎます.",
+        "Drop the final い of 大[おお]きい and add すぎます: 大[おお]きすぎます."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このシャツは私[わたし]には少[すこ]し",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Perbandingan relatif yang benar tetapi bukan penilaian berlebihan yang diminta.",
-            "A true relative comparison, but not the requested excess judgment."
+            "terlalu besar (大[おお]きい + すぎる) · sopan",
+            "too big (大[おお]きい + すぎる) · polite"
           ]
         ],
-        [
-          "Aのジャケットは高[たか]すぎます。",
+        "accepted": [
           [
-            "Benar: A melampaui anggaran sebesar 2.000 yen.",
-            "Correct: A exceeds the budget by 2,000 yen."
+            "大[おお]きすぎます"
+          ],
+          [
+            "おおきすぎます"
           ]
         ],
-        [
-          "Bのジャケットは高[たか]すぎます。",
-          [
-            "B masih di bawah anggaran.",
-            "B remains within budget."
-          ]
-        ],
-        [
-          "Aのジャケットは高[たか]いすぎます。",
-          [
-            "Bentuk い salah.",
-            "Incorrect い-adjective form."
-          ]
+        "sample": "このシャツは私[わたし]には少[すこ]し大[おお]きすぎます。",
+        "traps": [
+          {
+            "patterns": [
+              "大[おお]きいすぎます",
+              "おおきいすぎます"
+            ],
+            "feedback": [
+              "Hapus akhiran い sebelum すぎます: 大[おお]きすぎます.",
+              "Drop the final い before すぎます: 大[おお]きすぎます."
+            ]
+          },
+          {
+            "patterns": [
+              "大[おお]きくすぎます",
+              "おおきくすぎます"
+            ],
+            "feedback": [
+              "Tidak memakai く; langsung tempelkan すぎます pada akar 大[おお]き.",
+              "Do not use く; attach すぎます directly to stem 大[おお]き."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu belanja terlalu banyak bulan ini.",
+        "Complete this sentence to say you bought too much this month."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Ambil akar ます 買[か]い + すぎました: 買[か]いすぎました.",
+        "Take ます-stem 買[か]い + すぎました: 買[か]いすぎました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "セールだったので、服[ふく]を",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terlalu banyak membeli (買[か]う + すぎる · lampau) · sopan",
+            "bought too much (買[か]う + すぎる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "買[か]いすぎました"
+          ],
+          [
+            "かいすぎました"
+          ]
+        ],
+        "sample": "セールだったので、服[ふく]を買[か]いすぎました。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]うすぎました",
+              "かうすぎました"
+            ],
+            "feedback": [
+              "すぎる menempel pada akar ます 買[か]い, bukan bentuk kamus: 買[か]いすぎました.",
+              "すぎる attaches to ます-stem 買[か]い, not dictionary form: 買[か]いすぎました."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]ってすぎました",
+              "かってすぎました"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て sebelum すぎる: 買[か]いすぎました.",
+              "Do not use て-form before すぎる: 買[か]いすぎました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya mengapa kamu tidak membeli tas di etalase itu. Jawab bahwa harganya terlalu mahal.",
+        "Your friend asks why you did not buy the bag in the window. Reply that it was too expensive."
+      ],
+      "stem": "",
+      "explanation": [
+        "Buang い dari 高[たか]い lalu tambahkan すぎます／すぎました: 高[たか]すぎます.",
+        "Drop い from 高[たか]い and add すぎます / すぎました: 高[たか]すぎます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あのかばん、買[か]わなかったんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、私[わたし]にはちょっと",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "terlalu mahal (高[たか]い + すぎる) · sopan",
+            "too expensive (高[たか]い + すぎる) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "高[たか]すぎます"
+          ],
+          [
+            "たかすぎます"
+          ],
+          [
+            "高[たか]すぎました"
+          ],
+          [
+            "たかすぎました"
+          ]
+        ],
+        "sample": "ええ、私[わたし]にはちょっと高[たか]すぎます。",
+        "traps": [
+          {
+            "patterns": [
+              "高[たか]いすぎます",
+              "たかいすぎます"
+            ],
+            "feedback": [
+              "Hapus akhiran い sebelum すぎます: 高[たか]すぎます.",
+              "Drop final い before すぎます: 高[たか]すぎます."
+            ]
+          },
+          {
+            "patterns": [
+              "高[たか]くすぎます",
+              "たかくすぎます"
+            ],
+            "feedback": [
+              "Jangan ubah い menjadi く sebelum すぎる: 高[たか]すぎます.",
+              "Do not change い to く before すぎる: 高[たか]すぎます."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

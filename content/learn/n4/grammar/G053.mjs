@@ -508,83 +508,259 @@ export default {
     },
     {
       "number": 3,
-      "skill": "nuance",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca situasi berikut: Kemarin kamu benar-benar membawa jaket tebal sehingga tidak kedinginan saat angin kencang bertiup di pantai. Mana ungkapan yang tepat untuk membedakan rasa lega dari penyesalan?",
-        "Read the situation: Yesterday you actually brought a warm jacket, so you did not get cold when strong winds blew at the beach. Which expression accurately contrasts relief with regret?"
+        "Susun empat potongan berikut untuk menyatakan penyesalan tidak membawa payung tadi pagi.",
+        "Arrange the four pieces to express regret for not bringing an umbrella this morning."
       ],
-      "stem": "海辺[うみべ]は風[かぜ]がとても冷[つめ]たかったので、厚[あつ]い上着[うわぎ]を＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "急[きゅう]に降[ふ]ってきた。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "a",
+        "c",
+        "b"
+      ],
       "choices": [
         [
-          "持[も]って行[い]けばよかったです",
+          "傘[かさ]を",
           [
-            "持[も]って行[い]けばよかったです berarti kamu lupa membawa jaket lalu menyesal, padahal di cerita ini kamu sudah membawanya.",
-            "持[も]って行[い]けばよかったです implies you left the jacket behind and regret it, whereas you actually brought it."
+            "傘[かさ]を adalah objek langsung di slot kedua.",
+            "傘[かさ]を is the direct object in slot 2."
           ]
         ],
         [
-          "持[も]って行[い]かなければよかったです",
+          "よかった",
           [
-            "持[も]って行[い]かなければよかったです berarti kamu menyesal sudah membawa jaket, tidak sesuai dengan angin dingin yang membuat jaket berguna.",
-            "持[も]って行[い]かなければよかったです means regretting bringing the jacket, contradicting how useful it was in the cold wind."
+            "よかった menutup penyesalan di slot terakhir.",
+            "よかった closes the regret in the final slot."
           ]
         ],
         [
-          "持[も]って行[い]ってよかったです",
+          "持[も]ってくれば",
           [
-            "Tepat. Karena tindakan membawa jaket benar-benar terjadi dan menyelamatkanmu dari dingin, pakailah 〜てよかったです, bukan 〜ばよかったです.",
-            "Correct. Because you actually brought the jacket and it kept you warm, use 〜てよかったです rather than 〜ばよかったです."
+            "Tepat. Urutannya 急[きゅう]に降[ふ]ってきた。朝[あさ]、傘[かさ]を持[も]ってくればよかった。",
+            "Correct. The order is 急[きゅう]に降[ふ]ってきた。朝[あさ]、傘[かさ]を持[も]ってくればよかった。"
           ]
         ],
         [
-          "持[も]って行[い]くといいです",
+          "朝[あさ]、",
           [
-            "持[も]って行[い]くといいです adalah saran atau harapan, tidak cocok untuk menilai pengalaman kemarin yang sudah selesai.",
-            "持[も]って行[い]くといいです is advice or a hope, not a reflection on yesterday’s completed outing."
+            "朝[あさ]、 menyebut waktu tadi pagi di slot pertama.",
+            "朝[あさ]、 gives the time this morning in slot 1."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "c"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
       "prompt": [
-        "Seorang pelajar ingin berkata “Seharusnya saya bertanya langsung kepada dokter tadi”, tetapi salah membentuk kondisional dari 聞[き]く. Pilih perbaikan yang benar.",
-        "A learner wants to say “I should have asked the doctor directly earlier,” but conjugated 聞[き]く incorrectly. Choose the correct sentence."
+        "Lengkapi kalimat penyesalan berikut: seharusnya saya belajar lebih giat untuk ujian kemarin.",
+        "Complete this regret sentence: I should have studied harder for yesterday’s test."
       ],
-      "stem": "さっき医者[いしゃ]にもっとよく聞[き]くばよかったです。",
-      "choices": [
-        [
-          "さっき医者[いしゃ]にもっとよく聞[き]きばよかったです。",
+      "stem": "",
+      "explanation": [
+        "Bentuk ば dari 勉強[べんきょう]する adalah 勉強[べんきょう]すれば + よかったです.",
+        "The ば-form of 勉強[べんきょう]する is 勉強[べんきょう]すれば + よかったです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "テストが悪[わる]かった。もっと",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Verba golongan 1 mengubah bunyi う menjadi え (聞[き]く → 聞[き]けば), bukan pangkal い (聞[き]き).",
-            "Group 1 verbs shift the う-sound to え (聞[き]く → 聞[き]けば), not to the い-stem (聞[き]き)."
+            "seharusnya belajar (勉強[べんきょう]する + ばよかった) · sopan/biasa",
+            "should have studied (勉強[べんきょう]する + ばよかった) · polite/plain"
           ]
         ],
-        [
-          "さっき医者[いしゃ]にもっとよく聞[き]けばよかったです。",
+        "accepted": [
           [
-            "Tepat. Verba golongan 1 聞[き]く berubah menjadi 聞[き]けば lalu digabung dengan よかったです.",
-            "Correct. The Group 1 verb 聞[き]く changes to 聞[き]けば and attaches to よかったです."
+            "勉強[べんきょう]すればよかった"
+          ],
+          [
+            "べんきょうすればよかった"
+          ],
+          [
+            "勉強[べんきょう]すればよかったです"
+          ],
+          [
+            "べんきょうすればよかったです"
           ]
         ],
-        [
-          "さっき医者[いしゃ]にもっとよく聞[き]いたばよかったです。",
-          [
-            "Bentuk lampau 聞[き]いた tidak bisa diikuti ば; bentuk pengandaiannya adalah 聞[き]けば atau 聞[き]いたら.",
-            "The past form 聞[き]いた cannot take ば; the conditional form is 聞[き]けば (or 聞[き]いたら)."
-          ]
-        ],
-        [
-          "さっき医者[いしゃ]にもっとよく聞[き]かなければよかったです。",
-          [
-            "聞[き]かなければよかったです membalik artinya menjadi menyesal sudah bertanya kepada dokter.",
-            "聞[き]かなければよかったです reverses the meaning to regretting having asked the doctor."
-          ]
+        "sample": "テストが悪[わる]かった。もっと勉強[べんきょう]すればよかった。",
+        "traps": [
+          {
+            "patterns": [
+              "勉強[べんきょう]するばよかった",
+              "べんきょうするばよかった"
+            ],
+            "feedback": [
+              "Bentuk ば する adalah すれば: 勉強[べんきょう]すればよかった.",
+              "The ば-form of する is すれば: 勉強[べんきょう]すればよかった."
+            ]
+          },
+          {
+            "patterns": [
+              "勉強[べんきょう]すればいい",
+              "べんきょうすればいい"
+            ],
+            "feedback": [
+              "Penyesalan atas masa lalu memakai lampau よかった, bukan いい: 勉強[べんきょう]すればよかった.",
+              "Past regret uses past よかった, not いい: 勉強[べんきょう]すればよかった."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat penyesalan negatif berikut: seharusnya saya tidak begadang semalam.",
+        "Complete this negative regret sentence: I should not have bought such expensive shoes."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk ば negatif 買[か]わなければ + よかったです.",
+        "Negative ば-form 買[か]わなければ + よかったです."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "サイズがきつくて痛[いた]い。あんな靴[くつ]、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "seharusnya tidak membeli (買[か]う · negatif + ばよかった)",
+            "should not have bought (買[か]う · negative + ばよかった)"
+          ]
+        ],
+        "accepted": [
+          [
+            "買[か]わなければよかった"
+          ],
+          [
+            "かわなければよかった"
+          ],
+          [
+            "買[か]わなければよかったです"
+          ],
+          [
+            "かわなければよかったです"
+          ]
+        ],
+        "sample": "サイズがきつくて痛[いた]い。あんな靴[くつ]、買[か]わなければよかった。",
+        "traps": [
+          {
+            "patterns": [
+              "買[か]えばよかった",
+              "かえばよかった"
+            ],
+            "feedback": [
+              "Karena menyesal sudah terlanjur beli, pakai bentuk negatif 買[か]わなければよかった.",
+              "Since you regret buying them, use negative 買[か]わなければよかった."
+            ]
+          },
+          {
+            "patterns": [
+              "買[か]わないばよかった",
+              "かわないばよかった"
+            ],
+            "feedback": [
+              "Bentuk ば negatif mengganti い → ければ: 買[か]わなければよかった.",
+              "Negative ば replaces い → ければ: 買[か]わなければよかった."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah konsernya penuh. Jawab dengan menyesal bahwa seharusnya kamu memesan tiket lebih cepat.",
+        "Your friend asks if you got concert tickets. Reply with regret that you should have reserved earlier."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 予約[よやく]する ke 予約[よやく]すればよかったです.",
+        "Change 予約[よやく]する to 予約[よやく]すればよかったです."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "チケット、取[と]れましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、売[う]り切[き]れでした。もっと早[はや]く",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "seharusnya memesan (予約[よやく]する + ばよかった) · sopan",
+            "should have reserved (予約[よやく]する + ばよかった) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "予約[よやく]すればよかったです"
+          ],
+          [
+            "よやくすればよかったです"
+          ],
+          [
+            "予約[よやく]すればよかった"
+          ],
+          [
+            "よやくすればよかった"
+          ]
+        ],
+        "sample": "いいえ、売[う]り切[き]れでした。もっと早[はや]く予約[よやく]すればよかったです。",
+        "traps": [
+          {
+            "patterns": [
+              "予約[よやく]するばよかったです",
+              "よやくするばよかったです"
+            ],
+            "feedback": [
+              "Bentuk ば する adalah すれば: 予約[よやく]すればよかったです.",
+              "The ば-form of する is すれば: 予約[よやく]すればよかったです."
+            ]
+          },
+          {
+            "patterns": [
+              "予約[よやく]すればいいです",
+              "よやくすればいいです"
+            ],
+            "feedback": [
+              "Tiket sudah habis terjual; penyesalan memakai lampau よかったです.",
+              "Tickets are already sold out; regret uses past よかったです."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

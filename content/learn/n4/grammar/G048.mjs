@@ -316,83 +316,259 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "c",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu membeli minuman tepat dua puluh menit sebelum naik kereta. Pilih kalimat yang menyampaikan urutan dan jarak waktunya.",
-        "You bought a drink exactly twenty minutes before boarding the train. Choose the sentence that gives the order and the time gap."
+        "Susun empat potongan berikut untuk menyatakan bahwa saat keluar rumah, kamu lupa membawa payung.",
+        "Arrange the four pieces to say when leaving home, you forgot your umbrella."
       ],
       "stem": "",
+      "starOrder": {
+        "before": "今朝[けさ]、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "b",
+        "d"
+      ],
       "choices": [
         [
-          "電車[でんしゃ]に乗[の]るとき、飲[の]み物[もの]を買[か]いました。",
+          "とき、",
           [
-            "乗[の]るとき memberi acuan di sekitar waktu naik kereta. Soal menyebut jarak tepat dua puluh menit sebelumnya.",
-            "乗[の]るとき sets the time around boarding. The prompt specifies an interval of exactly twenty minutes beforehand."
+            "とき、 menutup acuan waktu di slot kedua.",
+            "とき、 closes the time reference in slot 2."
           ]
         ],
         [
-          "電車[でんしゃ]に乗[の]ったとき、飲[の]み物[もの]を買[か]いました。",
+          "傘[かさ]を",
           [
-            "乗[の]ったとき memakai saat kamu sudah naik sebagai acuan. Soal menempatkan pembelian sebelum naik.",
-            "乗[の]ったとき takes the point when you had boarded as the reference. The prompt places the purchase before boarding."
+            "Tepat. Urutannya 今朝[けさ]、家[いえ]を出[で]るとき、傘[かさ]を忘[わす]れました。",
+            "Correct. The order is 今朝[けさ]、家[いえ]を出[で]るとき、傘[かさ]を忘[わす]れました。"
           ]
         ],
         [
-          "電車[でんしゃ]に乗[の]る二十分[にじゅっぷん]前[まえ]に、飲[の]み物[もの]を買[か]いました。",
+          "家[いえ]を出[で]る",
           [
-            "前[まえ]に menempatkan pembelian lebih dulu, dan 二十分[にじゅっぷん] menyatakan jarak dua puluh menit.",
-            "前[まえ]に puts the purchase first, and 二十分[にじゅっぷん] gives the twenty-minute interval."
+            "家[いえ]を出[で]る menyatakan tindakan sebelum keluar di slot pertama.",
+            "家[いえ]を出[で]る states the action before leaving in slot 1."
           ]
         ],
         [
-          "電車[でんしゃ]に乗[の]ってから二十分[にじゅっぷん]後[ご]に、飲[の]み物[もの]を買[か]いました。",
+          "忘[わす]れました",
           [
-            "二十分[にじゅっぷん]後[ご]に menempatkan pembelian dua puluh menit setelah naik. Soal menempatkannya dua puluh menit sebelum naik.",
-            "二十分[にじゅっぷん]後[ご]に places the purchase twenty minutes after boarding. In the prompt, it happened twenty minutes before."
+            "忘[わす]れました menutup kalimat di slot terakhir.",
+            "忘[わす]れました closes the sentence in the final slot."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "d",
       "prompt": [
-        "Ganti bagian dalam kurung agar kalimat berarti “Saat senggang, saya menata foto-foto.” Gunakan 暇[ひま] sebagai kata sifat な.",
-        "Replace the part in parentheses to say “When I have free time, I organize my photos.” Use 暇[ひま] as a な-adjective."
+        "Lengkapi kalimat berikut: saat waktu senggang (kata sifat な), saya sering membaca buku.",
+        "Complete this sentence: when I am free (な-adjective), I often read books."
       ],
-      "stem": "暇[ひま]（の）とき、写真[しゃしん]を整理[せいり]します。",
-      "choices": [
-        [
-          "だ",
+      "stem": "",
+      "explanation": [
+        "Kata sifat な memakai な sebelum とき: 暇[ひま]なとき.",
+        "な-adjectives take な before とき: 暇[ひま]なとき."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、よく図書館[としょかん]で本[ほん]を読[よ]みます。"
+          }
+        ],
+        "cues": [
           [
-            "暇[ひま]だ dapat menjadi predikat di akhir kalimat biasa. Di sini kata sifatnya menerangkan とき dan perlu な.",
-            "暇[ひま]だ can be a plain predicate at the end of a sentence. Here the adjective modifies とき and takes な."
+            "ketika senggang (暇[ひま] + とき)",
+            "when free (暇[ひま] + とき)"
           ]
         ],
-        [
-          "に",
+        "accepted": [
           [
-            "に bisa muncul sesudah とき untuk menandai waktu. Bagian kosong berada sebelum とき dan perlu sambungan kata sifat な.",
-            "に can follow とき to mark time. The blank comes before とき and needs the form that connects a な-adjective."
+            "暇[ひま]なとき"
+          ],
+          [
+            "ひまなとき"
+          ],
+          [
+            "暇[ひま]なときに"
+          ],
+          [
+            "ひまなときに"
           ]
         ],
-        [
-          "の",
-          [
-            "の menghubungkan nomina dengan とき, seperti 休憩[きゅうけい]のとき. Soal meminta penggunaan 暇[ひま] sebagai kata sifat な.",
-            "の links a noun to とき, as in 休憩[きゅうけい]のとき. The prompt asks you to use 暇[ひま] as a な-adjective."
-          ]
-        ],
-        [
-          "な",
-          [
-            "Tambahkan な pada 暇[ひま] untuk membentuk 暇[ひま]なとき. Keadaan senggang menjadi acuan waktu untuk menata foto.",
-            "Add な to 暇[ひま] to make 暇[ひま]なとき. Having free time sets the time for organizing the photos."
-          ]
+        "sample": "暇[ひま]なとき、よく図書館[としょかん]で本[ほん]を読[よ]みます。",
+        "traps": [
+          {
+            "patterns": [
+              "暇[ひま]のとき",
+              "ひまのとき"
+            ],
+            "feedback": [
+              "暇[ひま] adalah kata sifat な, jadi pakai な bukan の: 暇[ひま]なとき.",
+              "暇[ひま] is a な-adjective, so use な not の: 暇[ひま]なとき."
+            ]
+          },
+          {
+            "patterns": [
+              "暇[ひま]とき",
+              "ひまとき"
+            ],
+            "feedback": [
+              "Sisipkan な sebelum とき: 暇[ひま]なとき.",
+              "Insert な before とき: 暇[ひま]なとき."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: saat masih anak-anak (nomina), saya sering bermain di sungai.",
+        "Complete this sentence: when I was a child (noun), I often played by the river."
+      ],
+      "stem": "",
+      "explanation": [
+        "Nomina memakai の sebelum とき: 子[こ]どものとき.",
+        "Nouns take の before とき: 子[こ]どものとき."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "、よく川[かわ]で遊[あそ]びました。"
+          }
+        ],
+        "cues": [
+          [
+            "ketika anak-anak (子[こ]ども + とき)",
+            "when a child (子[こ]ども + とき)"
+          ]
+        ],
+        "accepted": [
+          [
+            "子[こ]どものとき"
+          ],
+          [
+            "こどものとき"
+          ],
+          [
+            "子[こ]どものときに"
+          ],
+          [
+            "こどものときに"
+          ]
+        ],
+        "sample": "子[こ]どものとき、よく川[かわ]で遊[あそ]びました。",
+        "traps": [
+          {
+            "patterns": [
+              "子[こ]どもなとき",
+              "こどもなとき"
+            ],
+            "feedback": [
+              "子[こ]ども adalah nomina, jadi pakai の bukan な: 子[こ]どものとき.",
+              "子[こ]ども is a noun, so use の not な: 子[こ]どものとき."
+            ]
+          },
+          {
+            "patterns": [
+              "子[こ]どもとき",
+              "こどもとき"
+            ],
+            "feedback": [
+              "Sisipkan の di antara nomina dan とき: 子[こ]どものとき.",
+              "Insert の between a noun and とき: 子[こ]どものとき."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya kapan kamu membeli oleh-oleh itu. Jawab bahwa kamu membelinya setelah tiba di bandara.",
+        "Your friend asks when you bought that souvenir. Reply that you bought it after arriving at the airport."
+      ],
+      "stem": "",
+      "explanation": [
+        "Karena membelinya sesudah tiba, pakai bentuk た 着[つ]いた + とき: 空港[くうこう]に着[つ]いたとき.",
+        "Because you bought it after arriving, use た-form 着[つ]いた + とき: 空港[くうこう]に着[つ]いたとき."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "そのお土産[みやげ]、いつ買[か]ったんですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "空港[くうこう]に",
+            "after": "、買[か]いました。"
+          }
+        ],
+        "cues": [
+          [
+            "saat sudah tiba (着[つ]く · lampau + とき)",
+            "when I had arrived (着[つ]く · past + とき)"
+          ]
+        ],
+        "accepted": [
+          [
+            "着[つ]いたとき"
+          ],
+          [
+            "ついたとき"
+          ],
+          [
+            "着[つ]いたときに"
+          ],
+          [
+            "ついたときに"
+          ]
+        ],
+        "sample": "空港[くうこう]に着[つ]いたとき、買[か]いました。",
+        "traps": [
+          {
+            "patterns": [
+              "着[つ]くとき",
+              "つくとき"
+            ],
+            "feedback": [
+              "着[つ]くとき berarti sebelum/menjelang tiba; karena dibeli setelah sampai di bandara, pakai 着[つ]いたとき.",
+              "着[つ]くとき means right before arriving; since you bought it after arriving, use 着[つ]いたとき."
+            ]
+          },
+          {
+            "patterns": [
+              "着[つ]きましたとき",
+              "つきましたとき"
+            ],
+            "feedback": [
+              "Sebelum とき gunakan bentuk biasa た, bukan ます: 着[つ]いたとき.",
+              "Before とき use plain た-form, not ます: 着[つ]いたとき."
+            ]
+          }
+        ]
+      }
     }
   ],
   "timeAspect": {

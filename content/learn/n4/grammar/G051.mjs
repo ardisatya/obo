@@ -652,83 +652,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu sudah menelepon kantor berkali-kali, tetapi tidak ada satu pun yang mengangkat. Pilih kalimat yang tepat untuk melaporkan situasi ini.",
-        "You have called the office repeatedly, yet nobody picks up. Choose the sentence that best describes this situation."
+        "Susun empat potongan berikut untuk menyatakan bahwa seberapa pun dicari, kuncinya tetap tidak ketemu.",
+        "Arrange the four pieces to say no matter how much you look, you cannot find the key."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "部屋[へや]の中[なか]を",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "かぎが",
           [
-            "Belum tepat. Polanya sama (いくら〜ても), tetapi isinya tentang mencari folder, bukan menelepon.",
-            "Not quite. The pattern matches (いくら〜ても), but the topic is searching for a folder rather than calling."
+            "Tepat. Urutannya 部屋[へや]の中[なか]をいくら探[さが]しても、かぎが見[み]つかりません。",
+            "Correct. The order is 部屋[へや]の中[なか]をいくら探[さが]しても、かぎが見[み]つかりません。"
           ]
         ],
         [
-          "いくら電話[でんわ]しても、誰[だれ]も出[で]ません。",
+          "いくら",
           [
-            "Tepat. いくら電話[でんわ]しても menekankan panggilan berulang, sedangkan 誰[だれ]も出[で]ません menyatakan tidak ada jawaban.",
-            "Correct. いくら電話[でんわ]しても highlights repeated calls, and 誰[だれ]も出[で]ません states that nobody answers."
+            "いくら membuka penekanan derajat “seberapa pun” di slot pertama.",
+            "いくら opens “no matter how much” in slot 1."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "見[み]つかりません",
           [
-            "Belum tepat. Kalimat ini memakai 〜ので untuk menjelaskan alasan pindah belajar ke perpustakaan.",
-            "Not quite. This sentence uses 〜ので to explain why the group is studying at the library."
+            "見[み]つかりません menutup hasil yang tetap tak berubah di slot terakhir.",
+            "見[み]つかりません closes the unchanged result in the final slot."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "探[さが]しても、",
           [
-            "Belum tepat. Kalimat ini memakai 〜のに untuk mengeluhkan ruang belajar yang sudah dipesan tetapi tak bisa dipakai.",
-            "Not quite. This sentence uses 〜のに to complain that a booked study room is unavailable."
+            "探[さが]しても、 melengkapi pola いくら〜ても di slot kedua.",
+            "探[さが]しても、 completes いくら〜ても in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "a"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Pilih kalimat yang secara khusus menonjolkan bahwa usaha mencari yang berulang-ulang tetap tidak membuahkan hasil.",
-        "Choose the sentence that specifically emphasizes that repeated searching still fails to produce a result."
+        "Lengkapi kalimat berikut: seberapa pun dicuci, noda ini tidak mau hilang.",
+        "Complete this sentence: no matter how much you wash it, this stain will not come out."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Pasangan いくら adalah bentuk て + も: いくら洗[あら]っても.",
+        "いくら pairs with て-form + も: いくら洗[あら]っても."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このしみは",
+            "after": "、なかなか落[お]ちません。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. 〜のため menyatakan sebab formal penutupan ruang belajar, bukan usaha berulang yang buntu.",
-            "Not quite. 〜のため states a formal cause for closing the study room, not repeated fruitless effort."
+            "seberapa pun dicuci (いくら + 洗[あら]う + ても)",
+            "no matter how much washed (いくら + 洗[あら]う + ても)"
           ]
         ],
-        [
-          "いくら探[さが]しても、見[み]つかりません。",
+        "accepted": [
           [
-            "Tepat. Penambahan いくら sebelum 探[さが]しても menegaskan bahwa pencarian sudah dilakukan berkali-kali tetapi tetap nihil.",
-            "Correct. Adding いくら before 探[さが]しても emphasizes that searching again and again still yields nothing."
+            "いくら洗[あら]っても"
+          ],
+          [
+            "いくらあらっても"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. 〜ように menyatakan tujuan merapikan ruangan agar semua orang bisa belajar.",
-            "Not quite. 〜ように expresses the purpose of tidying the room so everyone can study."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. 〜おかげで menyampaikan rasa terima kasih atas bantuan teman yang mempercepat persiapan.",
-            "Not quite. 〜おかげで expresses gratitude for a friend’s help in finishing early."
-          ]
+        "sample": "このしみはいくら洗[あら]っても、なかなか落[お]ちません。",
+        "traps": [
+          {
+            "patterns": [
+              "いくら洗[あら]ったら",
+              "いくらあらったら"
+            ],
+            "feedback": [
+              "いくら wajib berpasangan dengan 〜ても, bukan 〜たら: いくら洗[あら]っても.",
+              "いくら must pair with 〜ても, not 〜たら: いくら洗[あら]っても."
+            ]
+          },
+          {
+            "patterns": [
+              "いくら洗[あら]うても",
+              "いくらあらうても"
+            ],
+            "feedback": [
+              "Bentuk て dari 洗[あら]う adalah 洗[あら]って: いくら洗[あら]っても.",
+              "The て-form of 洗[あら]う is 洗[あら]って: いくら洗[あら]っても."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: seberapa pun murahnya, saya tidak akan membeli barang yang tidak dibutuhkan.",
+        "Complete this sentence: no matter how cheap it is, I will not buy what I do not need."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Kata sifat い 安[やす]い → いくら安[やす]くても.",
+        "The い-adjective 安[やす]い → いくら安[やす]くても."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "いらないものは",
+            "after": "、買[か]いません。"
+          }
+        ],
+        "cues": [
+          [
+            "seberapa pun murahnya (いくら + 安[やす]い + ても)",
+            "no matter how cheap (いくら + 安[やす]い + ても)"
+          ]
+        ],
+        "accepted": [
+          [
+            "いくら安[やす]くても"
+          ],
+          [
+            "いくらやすくても"
+          ]
+        ],
+        "sample": "いらないものはいくら安[やす]くても、買[か]いません。",
+        "traps": [
+          {
+            "patterns": [
+              "いくら安[やす]いでも",
+              "いくらやすいでも"
+            ],
+            "feedback": [
+              "Kata sifat い memakai くても: いくら安[やす]くても.",
+              "い-adjectives take くても: いくら安[やす]くても."
+            ]
+          },
+          {
+            "patterns": [
+              "いくら安[やす]ければ",
+              "いくらやすければ"
+            ],
+            "feedback": [
+              "いくら berpasangan dengan ても, bukan ば: いくら安[やす]くても.",
+              "いくら pairs with ても, not ば: いくら安[やす]くても."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah ponselmu sudah nyala setelah dicas. Jawab bahwa seberapa pun ditekan tombolnya, tetap tidak menyala.",
+        "Your friend asks if your phone turned on. Reply that no matter how much you press it, it will not turn on."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan いくら押[お]しても untuk usaha yang tetap tak membuahkan hasil.",
+        "Use いくら押[お]しても for effort that still produces no result."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "スマホ、電源[でんげん]は入[はい]りましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、ボタンを",
+            "after": "、つかないんです。"
+          }
+        ],
+        "cues": [
+          [
+            "seberapa pun ditekan (いくら + 押[お]す + ても)",
+            "no matter how much I press (いくら + 押[お]す + ても)"
+          ]
+        ],
+        "accepted": [
+          [
+            "いくら押[お]しても"
+          ],
+          [
+            "いくらおしても"
+          ]
+        ],
+        "sample": "いいえ、ボタンをいくら押[お]しても、つかないんです。",
+        "traps": [
+          {
+            "patterns": [
+              "いくら押[お]したら",
+              "いくらおしたら"
+            ],
+            "feedback": [
+              "いくら wajib berpasangan dengan ても: いくら押[お]しても.",
+              "いくら must pair with ても: いくら押[お]しても."
+            ]
+          },
+          {
+            "patterns": [
+              "いくら押[お]すても",
+              "いくらおすても"
+            ],
+            "feedback": [
+              "Bentuk て dari 押[お]す adalah 押[お]して: いくら押[お]しても.",
+              "The て-form of 押[お]す is 押[お]して: いくら押[お]しても."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

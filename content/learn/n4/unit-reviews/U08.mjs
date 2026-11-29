@@ -1,113 +1,140 @@
+const passage = {
+  "id": "N4-U08-P1",
+  "title": [
+    "Saran belajar berbicara bahasa Jepang",
+    "Advice for learning to speak Japanese"
+  ],
+  "segments": [
+    "「日本語[にほんご]がうまく話[はな]せません」と悩[なや]んでいる人[ひと]は多[おお]いです。毎日[まいにち]声[こえ]に出[だ]して練習[れんしゅう]し",
+    {
+      "blank": 1
+    },
+    "か。最初[さいしょ]は少[すこ]し間違[まちが]え",
+    {
+      "blank": 2
+    },
+    "。短[みじか]い時間[じかん]",
+    {
+      "blank": 3
+    },
+    "いいので、毎日[まいにち]続[つづ]けることが大切[たいせつ]です。来月[らいげつ]の試験[しけん]がうまくい",
+    {
+      "blank": 4
+    },
+    "ですね。"
+  ]
+};
+
 export default {
   "id": "U08-MR",
   "unitId": "U08",
   "title": [
-    "Mini-review Unit 08 · Syarat dan pengandaian II",
-    "Unit 08 Mini-review · Conditions and hypotheticals II"
+    "Mini-review Unit 8 · Syarat dan pengandaian II",
+    "Unit 8 Mini-review · Conditions and conditionals II"
   ],
   "questions": [
     {
       "id": "U08-MR-Q1",
       "objectiveId": "G049",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Restoran ini agak jauh dari stasiun, tetapi tetap selalu ramai karena makanannya enak. Pilih bentuk konsesif yang benar.",
-        "This restaurant is a bit far from the station, yet it is always crowded because the food is delicious. Choose the correct concessive form."
+        "Pilih bentuk konsesif 〜ても yang tepat untuk kata sifat な 嫌[きら]い.",
+        "Choose the right 〜ても concessive form for the な-adjective 嫌[きら]い."
       ],
-      "stem": "この店[みせ]は駅[えき]から少[すこ]し＿＿、おいしいのでいつも混[こ]んでいます。",
+      "stem": "野菜[やさい]は＿＿、健康[けんこう]のために少[すこ]し食[た]べましょう。",
       "options": [
-        "遠[とお]いでも",
-        "遠[とお]くても",
-        "遠[とお]かったら",
-        "遠[とお]ければ"
+        "嫌[きら]いくても",
+        "嫌[きら]いでも",
+        "嫌[きら]いなても",
+        "嫌[きら]いなら"
       ],
       "answer": 1,
       "feedback": [
         [
-          "Kata sifat い tidak memakai でも; ubah い menjadi く lalu tambahkan ても.",
-          "い-adjectives do not take でも; change い to く and add ても."
+          "嫌[きら]い adalah kata sifat な (meski berakhiran い), tidak memakai くても.",
+          "嫌[きら]い is a な-adjective (despite ending in い) and does not take くても."
         ],
         [
-          "Tepat. イ形容詞[けいようし]の〜くても (遠[とお]くても) menyatakan hasil tetap berlaku meski jaraknya agak jauh.",
-          "Correct. い-adjective 〜くても (遠[とお]くても) shows that the result holds even though it is somewhat far."
+          "Tepat. Kata sifat な memakai でも: 嫌[きら]いでも (“meskipun tidak suka”).",
+          "Correct. な-adjectives take でも: 嫌[きら]いでも (“even if you dislike it”)."
         ],
         [
-          "遠[とお]かったら adalah syarat (“kalau jauh”), bukan pertentangan “meskipun jauh”.",
-          "遠[とお]かったら sets a condition (“if it is far”), not the concessive “even though it is far.”"
+          "な tidak dipakai sebelum ても.",
+          "な is not used before ても."
         ],
         [
-          "遠[とお]ければ juga menyatakan syarat pengandaian, bukan kontras dengan keadaan tetap ramai.",
-          "遠[とお]ければ expresses a condition rather than a contrast with staying crowded."
+          "なら berarti “kalau”, bukan “meskipun”.",
+          "なら means “if,” not “even if.”"
         ]
       ]
     },
     {
       "id": "U08-MR-Q2",
       "objectiveId": "G050",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Resep ini sangat mudah sehingga bahkan anak kecil pun bisa membuatnya. Pilih ungkapan yang paling tepat.",
-        "This recipe is so simple that even a child can make it. Choose the best expression."
+        "Pilih partikel yang tepat untuk menyatakan “bahkan anak SD pun tahu”.",
+        "Choose the right particle meaning “even an elementary student knows.”"
       ],
-      "stem": "この料理[りょうり]は簡単[かんたん]なので、＿＿作[つく]れます。",
+      "stem": "そんな簡単[かんたん]な漢字[かんじ]は小学生[しょうがくせい]＿＿知[し]っています。",
       "options": [
-        "子[こ]どもても",
-        "子[こ]どもといい",
-        "子[こ]どもばよかった",
-        "子[こ]どもでも"
+        "しか",
+        "でも",
+        "より",
+        "ほど"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "Setelah kata benda dipakai でも, bukan ても.",
-          "After a noun, use でも rather than ても."
+          "しか harus berpasangan dengan negatif.",
+          "しか must pair with a negative."
         ],
         [
-          "といい menyatakan harapan, bukan penekanan “bahkan anak kecil pun”.",
-          "といい expresses a hope rather than “even a child.”"
+          "Tepat. 小学生[しょうがくせい]でも menyatakan kategori ekstrem “bahkan anak SD pun”.",
+          "Correct. 小学生[しょうがくせい]でも marks the extreme example “even an elementary student.”"
         ],
         [
-          "〜ばよかった menyatakan penyesalan setelah kejadian dan tidak disambungkan langsung ke kata benda.",
-          "〜ばよかった expresses past regret and cannot attach directly to a noun."
+          "より membandingkan dua hal.",
+          "より compares two items."
         ],
         [
-          "Tepat. N + でも (子[こ]どもでも) menekankan bahwa kemampuan itu berlaku bahkan bagi kategori yang biasanya dianggap kurang berpengalaman.",
-          "Correct. N + でも (子[こ]どもでも) emphasizes that the ability holds even for a group one might treat as an exception."
+          "ほど tidak tepat di kalimat afirmatif ini.",
+          "ほど does not fit this affirmative sentence."
         ]
       ]
     },
     {
       "id": "U08-MR-Q3",
       "objectiveId": "G051",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Kamu sudah berkali-kali memeriksa seluruh isi tas, tetapi kunci rumah tetap tidak ketemu. Pilih pola yang paling tepat.",
-        "You searched through your bag over and over, yet you still could not find your house key. Choose the best pattern."
+        "Pilih pasangan yang tepat untuk いくら pada kalimat berikut.",
+        "Choose the right ending to pair with いくら in this sentence."
       ],
-      "stem": "かばんの中[なか]を＿＿、家[いえ]の鍵[かぎ]が見[み]つかりませんでした。",
+      "stem": "この小説[しょうせつ]はいくら＿＿、全然[ぜんぜん]飽[あ]きません。",
       "options": [
-        "いくら探[さが]しても",
-        "いくら探[さが]したら",
-        "いくら探[さが]せば",
-        "いくら探[さが]すといい"
+        "読[よ]んだら",
+        "読[よ]んでも",
+        "読[よ]めば",
+        "読[よ]むと"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. いくら + Vても menyatakan bahwa seberapa pun usaha dilakukan, hasilnya tetap tidak berubah.",
-          "Correct. いくら + Vても expresses that no matter how much effort is made, the outcome stays the same."
+          "いくら tidak berpasangan dengan たら.",
+          "いくら does not pair with たら."
         ],
         [
-          "いくら harus berpasangan dengan bentuk konsesif 〜ても, bukan 〜たら.",
-          "いくら pairs with the concessive 〜ても form, not 〜たら."
+          "Tepat. いくら読[よ]んでも berarti “seberapa pun dibaca, tetap tidak bosan”.",
+          "Correct. いくら読[よ]んでも means “no matter how many times I read it, I never tire of it.”"
         ],
         [
-          "いくら tidak dipasangkan dengan bentuk 〜ば untuk menyatakan usaha berulang yang tidak mengubah hasil.",
-          "いくら does not pair with 〜ば to express repeated effort without changing the outcome."
+          "いくら tidak berpasangan dengan ば.",
+          "いくら does not pair with ば."
         ],
         [
-          "〜といい menyatakan harapan, tidak bisa berpasangan dengan いくら.",
-          "〜といい expresses hope and cannot pair with いくら."
+          "いくら tidak berpasangan dengan と.",
+          "いくら does not pair with と."
         ]
       ]
     },
@@ -116,257 +143,572 @@ export default {
       "objectiveId": "G053",
       "skill": "nuance",
       "prompt": [
-        "Hujan deras turun saat kamu pulang dan bajumu basah kuyup. Kamu menyesal tadi pagi tidak membawa payung. Pilih kalimat yang tepat.",
-        "Heavy rain fell on your way home and you got soaked. You regret not bringing an umbrella this morning. Choose the best sentence."
+        "Pilih kalimat yang mengungkapkan penyesalan atas keputusan masa lalu.",
+        "Choose the form expressing regret over a past decision."
       ],
-      "stem": "帰[かえ]りに大雨[おおあめ]が降[ふ]りました。朝[あさ]、傘[かさ]を＿＿。",
+      "stem": "道[みち]がとても混[こ]んでいる。電車[でんしゃ]で＿＿。",
       "options": [
-        "持[も]って行[い]かなければよかったです",
-        "持[も]って行[い]ってもかまいません",
-        "持[も]って行[い]けばよかったです",
-        "持[も]って行[い]ったらどうですか"
+        "来[く]ればよかった",
+        "来[く]るといい",
+        "来[き]たらどうですか",
+        "来[き]てもかまいません"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "持[も]って行[い]かなければよかったです berarti menyesal karena membawa payung, kebalikan dari situasinya.",
-          "持[も]って行[い]かなければよかったです means regretting that you brought an umbrella, the opposite of the situation."
+          "Tepat. 来[く]ればよかった mengungkapkan penyesalan “seharusnya tadi naik kereta”.",
+          "Correct. 来[く]ればよかった expresses regret “I should have come by train.”"
         ],
         [
-          "〜てもかまいません memberi izin, bukan menyatakan penyesalan atas kejadian tadi pagi.",
-          "〜てもかまいません gives permission rather than expressing regret about this morning."
+          "来[く]るといい adalah harapan untuk masa depan.",
+          "来[く]るといい expresses hope for the future."
         ],
         [
-          "Tepat. Vば + よかったです menyatakan penyesalan karena tidak melakukan sesuatu yang ternyata lebih baik dilakukan.",
-          "Correct. Vば + よかったです expresses regret about not having done something that would have been better."
+          "来[き]たらどうですか adalah saran untuk orang lain.",
+          "来[き]たらどうですか gives advice to someone else."
         ],
         [
-          "〜たらどうですか dipakai untuk memberi saran kepada orang lain, bukan menyesali tindakan sendiri di masa lalu.",
-          "〜たらどうですか offers advice to someone else rather than expressing personal regret about the past."
+          "来[き]てもかまいません adalah pemberian izin.",
+          "来[き]てもかまいません grants permission."
         ]
       ]
     },
     {
       "id": "U08-MR-Q5",
-      "objectiveId": "G054",
-      "skill": "nuance",
+      "objectiveId": "G055",
+      "skill": "context",
       "prompt": [
-        "Besok ada festival olahraga di sekolah. Kamu berharap besok tidak turun hujan. Pilih ungkapan harapan yang paling tepat.",
-        "Tomorrow is the school sports day. You hope it will not rain. Choose the best expression of hope."
+        "Pilih kalimat yang memberi izin secara sopan bahwa boleh pulang lebih awal.",
+        "Choose the polite form giving permission to leave early."
       ],
-      "stem": "明日[あした]は運動会[うんどうかい]です。雨[あめ]が＿＿なあ。",
+      "stem": "今日[きょう]の仕事[しごと]が終[お]わった人[ひと]は、もう帰[かえ]っても＿＿。",
       "options": [
-        "降[ふ]らなければよかった",
-        "降[ふ]らないといい",
-        "降[ふ]ってもかまわない",
-        "降[ふ]ったらどうですか"
+        "いけません",
+        "かまいません",
+        "ばよかった",
+        "どうですか"
       ],
       "answer": 1,
       "feedback": [
         [
-          "降[ふ]らなければよかった menyatakan penyesalan tentang hujan yang sudah telanjur turun, bukan harapan untuk besok.",
-          "降[ふ]らなければよかった expresses regret about rain that already happened, not a hope for tomorrow."
+          "いけません berpasangan dengan ては untuk larangan, bukan ても.",
+          "いけません pairs with ては for prohibition, not ても."
         ],
         [
-          "Tepat. V普通形[ふつうけい] + といい dengan なあ menyampaikan harapan agar suatu keadaan baik terwujud.",
-          "Correct. Plain verb + といい with なあ expresses a hope that a favorable outcome occurs."
+          "Tepat. 帰[かえ]ってもかまいません menyatakan tidak keberatan / mengizinkan pulang.",
+          "Correct. 帰[かえ]ってもかまいません states it is fine to go home."
         ],
         [
-          "降[ふ]ってもかまわない berarti “tidak masalah walaupun hujan”, bertentangan dengan harapan agar tidak hujan.",
-          "降[ふ]ってもかまわない means “I don’t mind even if it rains,” which contradicts hoping for dry weather."
+          "ばよかった tidak bisa menempel setelah ても.",
+          "ばよかった cannot follow ても."
         ],
         [
-          "〜たらどうですか memberi saran tindakan kepada orang lain dan tidak cocok untuk cuaca maupun partikel なあ.",
-          "〜たらどうですか gives advice to a person and does not fit weather or the particle なあ."
+          "どうですか tidak menempel setelah ても.",
+          "どうですか does not follow ても."
         ]
       ]
     },
     {
       "id": "U08-MR-Q6",
-      "objectiveId": "G052",
-      "skill": "context",
+      "objectiveId": "G049",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan berikut. A mengeluh bahunya sakit terus-menerus, lalu B menyarankan agar A mencoba memeriksakan diri ke rumah sakit.",
-        "Read the dialogue. A complains of persistent shoulder pain, and B suggests trying a visit to the hospital."
+        "Susun empat potongan berikut untuk menyatakan bahwa meski hujan deras, kamu tetap datang ke kelas.",
+        "Arrange the four pieces to say even if the wind is strong, you will go to school."
       ],
-      "stem": "A: 最近[さいきん]、肩[かた]が痛[いた]くてよく眠[ねむ]れないんです。\nB: そうですか。一度[いちど]病院[びょういん]へ＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "明日[あした]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "行[い]ってみたらどうですか",
-        "行[い]ってみればよかったです",
-        "いくら行[い]ってもだめです",
-        "行[い]ってもかまいません"
+        "強[つよ]くても、",
+        "風[かぜ]が",
+        "休[やす]みません",
+        "学校[がっこう]を"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. Vたらどうですか menawarkan suatu tindakan sebagai saran yang ramah kepada lawan bicara.",
-          "Correct. Vたらどうですか offers an action as a friendly suggestion to the listener."
+          "強[つよ]くても、 melengkapi klausa konsesif di slot kedua.",
+          "強[つよ]くても、 completes the concessive clause in slot 2."
         ],
         [
-          "行[い]ってみればよかったです menyatakan penyesalan atas masa lalu, bukan saran untuk dilakukan sekarang.",
-          "行[い]ってみればよかったです expresses past regret rather than advice for what to do now."
+          "風[かぜ]が adalah subjek klausa konsesif di slot pertama.",
+          "風[かぜ]が is the subject of the concessive clause in slot 1."
         ],
         [
-          "いくら行[い]ってもだめです berarti percuma saja pergi ke rumah sakit, tidak sesuai dengan maksud memberi saran.",
-          "いくら行[い]ってもだめです means going is useless no matter what, which does not match advising a visit."
+          "休[やす]みません menutup kalimat utama di slot terakhir.",
+          "休[やす]みません closes the main clause in the final slot."
         ],
         [
-          "行[い]ってもかまいません memberi izin (“boleh saja pergi”), tidak alami untuk menyarankan teman berobat.",
-          "行[い]ってもかまいません grants permission (“I don’t mind if you go”), which is unnatural for suggesting seeing a doctor."
+          "Tepat. Urutannya 明日[あした]は風[かぜ]が強[つよ]くても、学校[がっこう]を休[やす]みません。",
+          "Correct. The order is 明日[あした]は風[かぜ]が強[つよ]くても、学校[がっこう]を休[やす]みません。"
         ]
       ]
     },
     {
       "id": "U08-MR-Q7",
-      "objectiveId": "G055",
-      "skill": "context",
+      "objectiveId": "G051",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Di museum, pengunjung bertanya apakah boleh mengambil foto. Petugas mengizinkan selama tidak memakai lampu kilat. Pilih jawaban petugas.",
-        "At a museum, a visitor asks if taking photos is allowed. The staff member gives permission as long as flash is not used. Choose the staff member’s reply."
+        "Susun empat potongan berikut untuk menyatakan bahwa seberapa pun berlatih, lagunya masih sulit.",
+        "Arrange the four pieces to say no matter how much you practice, this song is still hard."
       ],
-      "stem": "A: すみません、ここの写真[しゃしん]を撮[と]ってもいいですか。\nB: ええ、フラッシュを使[つか]わなければ、＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "このピアノの曲[きょく]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "撮[と]ればよかったですよ",
-        "撮[と]らないといいですよ",
-        "撮[と]ったらどうですか",
-        "撮[と]ってもかまいませんよ"
+        "練習[れんしゅう]しても、",
+        "いくら",
+        "弾[ひ]けません",
+        "うまく"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "撮[と]ればよかったですよ menyatakan penyesalan setelah kejadian, bukan pemberian izin.",
-          "撮[と]ればよかったですよ expresses regret after the fact, not permission."
+          "Tepat. Urutannya このピアノの曲[きょく]はいくら練習[れんしゅう]しても、うまく弾[ひ]けません。",
+          "Correct. The order is このピアノの曲[きょく]はいくら練習[れんしゅう]しても、うまく弾[ひ]けません。"
         ],
         [
-          "撮[と]らないといいですよ justru menyarankan agar tidak memotret, bertentangan dengan ええ.",
-          "撮[と]らないといいですよ suggests not taking photos, contradicting ええ."
+          "いくら membuka penekanan di slot pertama.",
+          "いくら opens the emphasis in slot 1."
         ],
         [
-          "撮[と]ったらどうですか memberi saran, bukan menjawab pertanyaan izin 撮[と]ってもいいですか.",
-          "撮[と]ったらどうですか gives advice rather than answering a permission request."
+          "弾[ひ]けません menutup kalimat negatif di slot terakhir.",
+          "弾[ひ]けません closes the negative sentence in the final slot."
         ],
         [
-          "Tepat. Vてもかまいません menyatakan bahwa tindakan tersebut diizinkan dan tidak menimbulkan keberatan.",
-          "Correct. Vてもかまいません clearly states that the action is permitted and acceptable."
+          "うまく menerangkan cara bermain di slot ketiga.",
+          "うまく modifies playing well in slot 3."
         ]
       ]
     },
     {
       "id": "U08-MR-Q8",
       "objectiveId": "G053",
-      "skill": "correction",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Andai saja tadi saya bangun lebih pagi”, tetapi salah membentuk verba sebelum ばよかった. Pilih perbaikan yang tepat.",
-        "A learner wants to say “I wish I had woken up earlier,” but used the wrong verb form before ばよかった. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyesal karena lupa mengecek cuaca sebelumnya.",
+        "Arrange the four pieces to regret not checking the weather beforehand."
       ],
-      "stem": "もっと早[はや]く起[お]きますばよかったです。",
+      "stem": "",
+      "starOrder": {
+        "before": "こんなに寒[さむ]いなんて。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "c",
+        "a"
+      ],
       "options": [
-        "もっと早[はや]く起[お]きるばよかったです。",
-        "もっと早[はや]く起[お]きてばよかったです。",
-        "もっと早[はや]く起[お]きればよかったです。",
-        "もっと早[はや]く起[お]きたばよかったです。"
+        "よかった",
+        "コートを",
+        "着[き]てくれば",
+        "もっと厚[あつ]い"
       ],
       "answer": 2,
       "feedback": [
         [
-          "Bentuk kamus 起[お]きる harus diubah ke bentuk kondisional 起[お]きれば sebelum よかった.",
-          "The dictionary form 起[お]きる must change to the conditional form 起[お]きれば before よかった."
+          "よかった menutup penyesalan di slot terakhir.",
+          "よかった closes the regret in the final slot."
         ],
         [
-          "Bentuk て (起[お]きて) tidak dapat digabungkan dengan ば.",
-          "The て-form (起[お]きて) cannot combine with ば."
+          "コートを adalah objek langsung di slot kedua.",
+          "コートを is the direct object in slot 2."
         ],
         [
-          "Tepat. Untuk verba golongan II 起[お]きる, ubah る menjadi れば lalu tambahkan よかったです (起[お]きればよかったです).",
-          "Correct. For Group II verb 起[お]きる, change る to れば and add よかったです (起[お]きればよかったです)."
+          "Tepat. Urutannya こんなに寒[さむ]いなんて。もっと厚[あつ]いコートを着[き]てくればよかった。",
+          "Correct. The order is こんなに寒[さむ]いなんて。もっと厚[あつ]いコートを着[き]てくればよかった。"
         ],
         [
-          "Bentuk た tidak dipakai bersama ば; untuk pola たら bentuknya adalah 起[お]きたら, bukan 起[お]きたば.",
-          "The た-form does not pair with ば; the たら form would be 起[お]きたら, not 起[お]きたば."
+          "もっと厚[あつ]い menerangkan コートを di slot pertama.",
+          "もっと厚[あつ]い modifies コートを in slot 1."
         ]
       ]
     },
     {
       "id": "U08-MR-Q9",
       "objectiveId": "G052",
-      "skill": "correction",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin memberi saran “Kalau lelah, bagaimana kalau istirahat sebentar?”, tetapi salah membentuk verba sebelum たらどうですか. Pilih perbaikan yang benar.",
-        "A learner wants to advise “If you are tired, why don’t you rest a bit?”, but used the wrong verb form before たらどうですか. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk saran praktis “bagaimana kalau berlatih dengan bersuara setiap hari?”.",
+        "Choose the best option for blank (1) suggesting “how about practicing aloud every day?”"
       ],
-      "stem": "疲[つか]れているなら、少[すこ]し休[やす]むたらどうですか。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "疲[つか]れているなら、少[すこ]し休[やす]みたらどうですか。",
-        "疲[つか]れているなら、少[すこ]し休[やす]んだらどうですか。",
-        "疲[つか]れているなら、少[すこ]し休[やす]めたらどうですか。",
-        "疲[つか]れているなら、少[すこ]し休[やす]むならどうですか。"
+        "たらどうです",
+        "ばよかった",
+        "てもかまいません",
+        "るといいです"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "休[やす]む adalah verba golongan I; bentuk lampau biasanya adalah 休[やす]んだ, bukan 休[やす]みた.",
-          "休[やす]む is a Group I verb; its plain past form is 休[やす]んだ, not 休[やす]みた."
+          "Tepat. 練習[れんしゅう]したらどうですか memberi saran praktis yang ramah kepada pembelajar.",
+          "Correct. 練習[れんしゅう]したらどうですか offers friendly practical advice to learners."
         ],
         [
-          "Tepat. Pola saran memakai bentuk た biasa + らどうですか, sehingga 休[やす]む menjadi 休[やす]んだらどうですか.",
-          "Correct. This advice pattern uses plain た-form + らどうですか, so 休[やす]む becomes 休[やす]んだらどうですか."
+          "ばよかった mengungkapkan penyesalan, tidak diikuti か untuk saran.",
+          "ばよかった expresses regret and does not take か as advice."
         ],
         [
-          "休[やす]めたら adalah bentuk potensial (“kalau bisa beristirahat”), bukan saran langsung memakai bentuk dasar 休[やす]む.",
-          "休[やす]めたら is the potential form (“if you can rest”), not the standard suggestion form from 休[やす]む."
+          "てもかまいません adalah izin, bukan saran.",
+          "てもかまいません is permission, not advice."
         ],
         [
-          "ならどうですか bukan pola saran yang alami untuk menggantikan たらどうですか.",
-          "ならどうですか is not a natural substitute for the advice pattern たらどうですか."
+          "しるといいです tidak gramatikal untuk する.",
+          "しるといいです is ungrammatical for する."
         ]
       ]
     },
     {
       "id": "U08-MR-Q10",
-      "objectiveId": "G051",
-      "skill": "exam",
+      "objectiveId": "G055",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan harian singkat berikut, lalu pilih kesimpulan yang paling sesuai dengan keadaan penulis.",
-        "Read the short diary entry below and choose the conclusion that best fits the writer’s situation."
+        "Pilih pengisi rumpang (2) untuk menyatakan tidak masalah kalau membuat sedikit kesalahan di awal.",
+        "Choose the best option for blank (2) saying it is fine to make small mistakes at first."
       ],
-      "stem": "昨日[きのう]はいくら説明書[せつめいしょ]を読[よ]んでも、新[あたら]しいプリンターの使[つか]い方[かた]が分[わ]かりませんでした。店[みせ]の人[ひと]に聞[き]いてから帰[かえ]ればよかったです。今日[きょう]こそ使[つか]えるようになるといいなあ。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Meski sudah berkali-kali membaca buku panduan, penulis belum paham cara memakainya dan menyesal tidak bertanya di toko.",
-          "No matter how much they read the manual, the writer still could not figure it out and regrets not asking the store staff."
-        ],
-        [
-          "Penulis berhasil memakai printer baru itu kemarin setelah membaca buku panduan.",
-          "The writer succeeded in using the new printer yesterday after reading the manual."
-        ],
-        [
-          "Penulis sudah bertanya kepada pegawai toko kemarin, tetapi tetap tidak mengerti.",
-          "The writer asked the store staff yesterday but still did not understand."
-        ],
-        [
-          "Penulis tidak masalah jika printer itu tidak bisa dipakai hari ini.",
-          "The writer does not mind if the printer cannot be used today."
-        ]
+        "てもかまいません",
+        "てはいけません",
+        "ばよかった",
+        "たらどうですか"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. いくら読[よ]んでも分[わ]かりませんでした (tetap tidak paham), 聞[き]いてから帰[かえ]ればよかったです (menyesal tidak bertanya), dan 使[つか]えるようになるといいなあ (berharap hari ini bisa) terangkum akurat.",
-          "Correct. いくら読[よ]んでも分[わ]かりませんでした (still didn’t understand), 聞[き]いてから帰[かえ]ればよかったです (regrets not asking), and 使[つか]えるようになるといいなあ (hopes it works today) are all accurately captured."
+          "Tepat. 少[すこ]し間違[まちが]えてもかまいません menenangkan pembelajar bahwa salah sedikit tidak apa-apa.",
+          "Correct. 少[すこ]し間違[まちが]えてもかまいません reassures learners that small mistakes are fine."
         ],
         [
-          "分[わ]かりませんでした dan 今日[きょう]こそ使[つか]えるようになるといいなあ menunjukkan printer itu belum bisa dipakai kemarin.",
-          "分[わ]かりませんでした and 今日[きょう]こそ使[つか]えるようになるといいなあ show the writer could not use it yesterday."
+          "てはいけません justru melarang membuat kesalahan.",
+          "てはいけません forbids making mistakes."
         ],
         [
-          "聞[き]いてから帰[かえ]ればよかったです berarti penulis justru pulang tanpa sempat bertanya di toko.",
-          "聞[き]いてから帰[かえ]ればよかったです means the writer went home without asking at the store."
+          "ばよかった bermakna penyesalan lampau.",
+          "ばよかった expresses past regret."
         ],
         [
-          "今日[きょう]こそ使[つか]えるようになるといいなあ menyatakan harapan kuat agar hari ini bisa dipakai, bukan sikap tidak peduli.",
-          "今日[きょう]こそ使[つか]えるようになるといいなあ expresses a strong hope to get it working today, not indifference."
+          "たらどうですか menyarankan agar berbuat salah — aneh!",
+          "たらどうですか suggests making mistakes — unnatural!"
         ]
       ]
+    },
+    {
+      "id": "U08-MR-Q11",
+      "objectiveId": "G050",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyatakan “bahkan waktu singkat pun tidak apa-apa”.",
+        "Choose the best option for blank (3) meaning “even a short time is fine.”"
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "でも",
+        "しか",
+        "より",
+        "ほど"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 短[みじか]い時間[じかん]でもいいので berarti meski hanya waktu singkat pun cukup baik.",
+          "Correct. 短[みじか]い時間[じかん]でもいいので means even a short amount of time is fine."
+        ],
+        [
+          "しか harus diikuti bentuk negatif.",
+          "しか requires a negative predicate."
+        ],
+        [
+          "より membandingkan dua hal.",
+          "より compares two items."
+        ],
+        [
+          "ほど tidak tepat di pola ini.",
+          "ほど does not fit here."
+        ]
+      ]
+    },
+    {
+      "id": "U08-MR-Q12",
+      "objectiveId": "G054",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk penutup harapan “semoga ujian bulan depan berjalan lancar”.",
+        "Choose the best option for blank (4) closing with hope “I hope next month’s exam goes well.”"
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "くといい",
+        "けばよかった",
+        "ってもかまわない",
+        "ったらどう"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. うまくいくといいですね menyampaikan harapan positif untuk ujian bulan depan.",
+          "Correct. うまくいくといいですね expresses positive hope for next month’s exam."
+        ],
+        [
+          "いけばよかった bermakna penyesalan lampau, bukan harapan bulan depan.",
+          "いけばよかった is past regret, not hope for next month."
+        ],
+        [
+          "いってもかまわない adalah izin, bukan harapan.",
+          "いってもかまわない is permission, not hope."
+        ],
+        [
+          "いったらどう adalah saran, bukan harapan.",
+          "いったらどう is advice, not hope."
+        ]
+      ]
+    },
+    {
+      "id": "U08-MR-Q13",
+      "objectiveId": "G052",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bingung mau pergi wisata ke mana saat libur. Beri saran: bagaimana kalau pergi ke Nara?",
+        "Your friend cannot decide where to travel. Suggest: how about going to Nara?"
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 行[い]ったらどうですか: 奈良[なら]へ行[い]ったらどうですか.",
+        "Use 行[い]ったらどうですか: 奈良[なら]へ行[い]ったらどうですか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "連休[れんきゅう]にどこか行[い]きたいんですが、どこがいいですかね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "奈良[なら]へ",
+            "after": "。鹿[しか]が見[み]られますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "bagaimana kalau pergi (行[い]く + たらどうですか)",
+            "how about going (行[い]く + たらどうですか)"
+          ]
+        ],
+        "accepted": [
+          [
+            "行[い]ったらどうですか"
+          ],
+          [
+            "いったらどうですか"
+          ]
+        ],
+        "sample": "奈良[なら]へ行[い]ったらどうですか。鹿[しか]が見[み]られますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "行[い]くたらどうですか",
+              "いくたらどうですか"
+            ],
+            "feedback": [
+              "Bentuk た dari 行[い]く adalah 行[い]った → 行[い]ったらどうですか.",
+              "The た-form of 行[い]く is 行[い]った → 行[い]ったらどうですか."
+            ]
+          },
+          {
+            "patterns": [
+              "行[い]けばよかった",
+              "いけばよかった"
+            ],
+            "feedback": [
+              "ばよかった untuk penyesalan lampau; saran memakai 行[い]ったらどうですか.",
+              "ばよかった is past regret; advice uses 行[い]ったらどうですか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U08-MR-Q14",
+      "objectiveId": "G054",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu mengatakan besok ada wawancara kerja. Sampaikan harapan semoga berhasil.",
+        "Your friend says they have a job interview tomorrow. Express hope that they get accepted."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan bentuk kamus 受[う]かる (atau 合格[ごうかく]する) + といいですね.",
+        "Use dictionary-form 受[う]かる (or 合格[ごうかく]する) + といいですね."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "明日[あした]、会社[かいしゃ]の面接[めんせつ]があるんです。"
+          }
+        ],
+        "template": [
+          {
+            "before": "頑張[がんば]ってください！",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "semoga lulus/diterima (合格[ごうかく]する／受[う]かる + といいですね)",
+            "hope you pass (合格[ごうかく]する / 受[う]かる + といいですね)"
+          ]
+        ],
+        "accepted": [
+          [
+            "合格[ごうかく]するといいですね"
+          ],
+          [
+            "ごうかくするといいですね"
+          ],
+          [
+            "受[う]かるといいですね"
+          ],
+          [
+            "うかるといいですね"
+          ]
+        ],
+        "sample": "頑張[がんば]ってください！合格[ごうかく]するといいですね。",
+        "traps": [
+          {
+            "patterns": [
+              "合格[ごうかく]しますといいですね",
+              "ごうかくしますといいですね"
+            ],
+            "feedback": [
+              "Pakai bentuk biasa kamus sebelum といいですね: 合格[ごうかく]するといいですね.",
+              "Use plain dictionary form before といいですね: 合格[ごうかく]するといいですね."
+            ]
+          },
+          {
+            "patterns": [
+              "合格[ごうかく]すればよかったですね",
+              "ごうかくすればよかったですね"
+            ],
+            "feedback": [
+              "Wawancaranya besok, jadi gunakan harapan 合格[ごうかく]するといいですね.",
+              "The interview is tomorrow, so express hope with 合格[ごうかく]するといいですね."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U08-MR-Q15",
+      "objectiveId": "G055",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat izin berikut: laporan boleh ditulis dalam bahasa Inggris juga.",
+        "Complete this permission sentence: it is fine to write the report in English too."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk て 書[か]いて + もかまいません.",
+        "Take て-form 書[か]いて + もかまいません."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "レポートは英語[えいご]で",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak masalah menulis (書[か]く + てもかまわない) · sopan",
+            "fine to write (書[か]く + てもかまわない) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "書[か]いてもかまいません"
+          ],
+          [
+            "かいてもかまいません"
+          ]
+        ],
+        "sample": "レポートは英語[えいご]で書[か]いてもかまいません。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]くてもかまいません",
+              "かくてもかまいません"
+            ],
+            "feedback": [
+              "Bentuk て dari 書[か]く adalah 書[か]いて → 書[か]いてもかまいません.",
+              "The て-form of 書[か]く is 書[か]いて → 書[か]いてもかまいません."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]いてはかまいません",
+              "かいてはかまいません"
+            ],
+            "feedback": [
+              "Gunakan partikel も bukan は: 書[か]いてもかまいません.",
+              "Use particle も instead of は: 書[か]いてもかまいません."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

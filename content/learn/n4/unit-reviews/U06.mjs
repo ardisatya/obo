@@ -1,78 +1,105 @@
+const passage = {
+  "id": "N4-U06-P1",
+  "title": [
+    "Memilih sepatu olahraga baru",
+    "Choosing new running shoes"
+  ],
+  "segments": [
+    "週末[しゅうまつ]にスポーツ用品店[ようひんてん]へ靴[くつ]を買[か]いに行[い]きました。白[しろ]い靴[くつ]はかっこよかったですが、値段[ねだん]が",
+    {
+      "blank": 1
+    },
+    "のであきらめました。店員[てんいん]さんに相談[そうだん]すると、白[しろ]いのより青[あお]いの",
+    {
+      "blank": 2
+    },
+    "軽[かる]くて走[はし]りやすいと言[い]われました。予算[よさん]は五千円[ごせんえん]",
+    {
+      "blank": 3
+    },
+    "が、ちょうど四千五百円[よんせんごひゃくえん]だったので、青[あお]い靴[くつ]",
+    {
+      "blank": 4
+    },
+    "。"
+  ]
+};
+
 export default {
   "id": "U06-MR",
   "unitId": "U06",
   "title": [
-    "Mini-review Unit 06 · Belanja dan perbandingan",
-    "Unit 06 Mini-review · Shopping and comparisons"
+    "Mini-review Unit 6 · Belanja dan perbandingan",
+    "Unit 6 Mini-review · Shopping and comparisons"
   ],
   "questions": [
     {
       "id": "U06-MR-Q1",
       "objectiveId": "G035",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Mina membandingkan toko di dekat stasiun dengan toko daring. Menurutnya, toko daring lebih murah daripada toko di dekat stasiun. Pilih kalimat yang paling tepat.",
-        "Mina compares the shop near the station with an online store. She thinks the online store is cheaper than the shop near the station. Choose the best sentence."
+        "Pilih susunan perbandingan dua hal yang benar pada kalimat berikut.",
+        "Choose the right two-way comparison structure in this sentence."
       ],
-      "stem": "駅[えき]の近[ちか]くの店[みせ]とネットショップを比[くら]べると、＿＿。",
+      "stem": "冬[ふゆ]より夏[なつ]＿＿好[す]きです。",
       "options": [
-        "ネットショップより駅[えき]の近[ちか]くの店[みせ]のほうが安[やす]いです",
-        "駅[えき]の近[ちか]くの店[みせ]よりネットショップのほうが安[やす]いです",
-        "駅[えき]の近[ちか]くの店[みせ]ほどネットショップのほうが安[やす]いです",
-        "駅[えき]の近[ちか]くの店[みせ]よりネットショップしか安[やす]くありません"
+        "のほうが",
+        "のほうを",
+        "ほど",
+        "しか"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Urutan perbandingannya terbalik: kalimat ini justru menyatakan toko di dekat stasiun lebih murah daripada toko daring.",
-          "The comparison is reversed: this sentence says the shop near the station is cheaper than the online store."
+          "Tepat. BよりAのほうが menyatakan A lebih dari B.",
+          "Correct. BよりAのほうが states A is more than B."
         ],
         [
-          "Tepat. AよりBのほうが〜 menempatkan acuan pembanding pada より dan pihak yang lebih unggul pada のほうが.",
-          "Correct. AよりBのほうが〜 places the reference point before より and the item with the stronger quality before のほうが."
+          "Subjek 好[す]き memakai が, bukan を.",
+          "The subject of 好[す]き takes が, not を."
         ],
         [
-          "ほど tidak dipasangkan dengan のほうが dalam perbandingan afirmatif; gunakan より untuk acuan pembanding.",
-          "ほど does not pair with のほうが in an affirmative comparison; use より for the reference point."
+          "ほど berpasangan dengan bentuk negatif, bukan afirmatif 好[す]きです.",
+          "ほど pairs with a negative, not affirmative 好[す]きです."
         ],
         [
-          "しか〜ない menyatakan pembatasan (“hanya”), bukan perbandingan tingkat lebih murah antara dua toko.",
-          "しか〜ない expresses restriction (“only”), not a higher-degree comparison between two stores."
+          "しか harus diikuti bentuk negatif.",
+          "しか requires a negative ending."
         ]
       ]
     },
     {
       "id": "U06-MR-Q2",
       "objectiveId": "G036",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Jaket baru yang kamu coba terasa ringan; bobotnya tidak seberat jaket yang kamu pakai tahun lalu. Pilih bagian yang tepat.",
-        "The new jacket you are trying on feels light; it is not as heavy as the jacket you wore last year. Choose the best completion."
+        "Pilih predikat yang tepat untuk melengkapi perbandingan 〜ほど〜ない.",
+        "Choose the right predicate to complete the 〜ほど〜ない comparison."
       ],
-      "stem": "この新[あたら]しいジャケットは、去年[きょねん]の＿＿。",
+      "stem": "このカフェは駅前[えきまえ]の店[みせ]ほど＿＿。",
       "options": [
-        "より重[おも]くありません",
-        "ほど重[おも]いです",
-        "ほど重[おも]くありません",
-        "しか重[おも]くありません"
+        "混[こ]んでいます",
+        "混[こ]んでいません",
+        "混[こ]んでいました",
+        "混[こ]みます"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "Untuk menyatakan “tidak seberat B”, pola standar yang dipakai adalah 〜ほど〜ない, bukan より dengan predikat negatif.",
-          "To say “not as heavy as B,” use 〜ほど〜ない rather than より with a negative predicate."
+          "ほど tidak berpasangan dengan bentuk afirmatif dalam perbandingan.",
+          "ほど does not pair with an affirmative verb in this comparison."
         ],
         [
-          "Pola perbandingan 〜ほど memerlukan predikat negatif untuk menyatakan tidak mencapai tingkat acuan.",
-          "The comparative pattern 〜ほど requires a negative predicate to mean “not as ... as.”"
+          "Tepat. ほど + 混[こ]んでいません berarti “tidak seramai toko di depan stasiun”.",
+          "Correct. ほど + 混[こ]んでいません means “not as crowded as the shop by the station.”"
         ],
         [
-          "Tepat. AはBほど〜ない menyatakan bahwa A tidak mencapai tingkat sifat B.",
-          "Correct. AはBほど〜ない expresses that A does not reach the same level of the quality as B."
+          "混[こ]んでいました adalah afirmatif lampau.",
+          "混[こ]んでいました is affirmative past."
         ],
         [
-          "しか〜ない berarti “hanya”, sehingga tidak sesuai untuk membandingkan berat dua jaket.",
-          "しか〜ない means “only,” which does not express comparing the weight of two jackets."
+          "混[こ]みます adalah bentuk afirmatif.",
+          "混[こ]みます is affirmative."
         ]
       ]
     },
@@ -81,292 +108,602 @@ export default {
       "objectiveId": "G037",
       "skill": "form",
       "prompt": [
-        "Karena sedang ada diskon besar, Ken belanja pakaian melampaui rencana dan anggarannya. Pilih bentuk yang benar.",
-        "Because there was a big sale, Ken bought more clothes than he planned or budgeted for. Choose the correct form."
+        "Pilih bentuk berlebihan 〜すぎる yang tepat untuk kata sifat い 辛[から]い.",
+        "Choose the right 〜すぎる form for the い-adjective 辛[から]い."
       ],
-      "stem": "セールで安[やす]かったので、服[ふく]を＿＿。",
+      "stem": "このカレーは私[わたし]には＿＿、食[た]べられませんでした。",
       "options": [
-        "買[か]いすぎました",
-        "買[か]うすぎました",
-        "買[か]ってすぎました",
-        "買[か]ったすぎました"
+        "辛[から]いすぎて",
+        "辛[から]すぎて",
+        "辛[から]くすぎて",
+        "辛[から]なすぎて"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. Vます-stem (買[か]い) + すぎる menyatakan tindakan yang dilakukan secara berlebihan.",
-          "Correct. The ます-stem (買[か]い) + すぎる expresses doing an action to excess."
+          "Buang akhiran い sebelum すぎる.",
+          "Drop the final い before すぎる."
         ],
         [
-          "すぎる tidak disambungkan dengan bentuk kamus (買[か]う), melainkan dengan pangkal bentuk ます.",
-          "すぎる does not attach to the dictionary form (買[か]う); it attaches to the ます-stem."
+          "Tepat. 辛[から]すぎて berarti “terlalu pedas”.",
+          "Correct. 辛[から]すぎて means “too spicy.”"
         ],
         [
-          "Bentuk て (買[か]って) tidak dapat diikuti langsung oleh すぎる.",
-          "The て-form (買[か]って) cannot connect directly to すぎる."
+          "Jangan ubah い menjadi く sebelum すぎる.",
+          "Do not change い to く before すぎる."
         ],
         [
-          "Bentuk lampau biasa (買[か]った) tidak dipakai sebelum すぎる; kala lampau diletakkan pada すぎました.",
-          "The plain past form (買[か]った) is not used before すぎる; past tense goes on すぎました."
+          "辛[から]い adalah kata sifat い, bukan な.",
+          "辛[から]い is an い-adjective, not a な-adjective."
         ]
       ]
     },
     {
       "id": "U06-MR-Q4",
       "objectiveId": "G038",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Pegawai toko mengecilkan volume musik di dalam toko supaya pelanggan lebih nyaman berbicara. Pilih ungkapan yang tepat.",
-        "The store clerk lowered the volume of the music inside the shop so customers could talk more comfortably. Choose the best expression."
+        "Pilih bentuk yang tepat untuk menyatakan membuat potongan sayur lebih kecil.",
+        "Choose the right form to say making vegetable pieces smaller."
       ],
-      "stem": "店員[てんいん]は店[みせ]の音楽[おんがく]の音[おと]を少[すこ]し＿＿。",
+      "stem": "スープに入[い]れる野菜[やさい]を＿＿しました。",
       "options": [
-        "小[ちい]さくなりました",
-        "小[ちい]さいにしました",
-        "小[ちい]さすぎました",
-        "小[ちい]さくしました"
+        "小[ちい]さいに",
+        "小[ちい]さく",
+        "小[ちい]さな",
+        "小[ちい]さくて"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "小[ちい]さくなりました menggambarkan perubahan yang terjadi sendiri, tidak cocok dengan objek yang ditandai を dan pelaku 店員[てんいん].",
-          "小[ちい]さくなりました describes a change happening on its own and does not match the を-marked object and agent 店員[てんいん]."
+          "Kata sifat い memakai く, bukan い + に.",
+          "い-adjectives use く, not い + に."
         ],
         [
-          "小[ちい]さい adalah kata sifat い, sehingga bentuk pengubahannya sebelum する adalah 〜く, bukan 〜いに.",
-          "小[ちい]さい is an い-adjective, so before する it changes to 〜く, not 〜いに."
+          "Tepat. 小[ちい]さくしました berarti memotong/membuatnya menjadi kecil.",
+          "Correct. 小[ちい]さくしました means made them smaller."
         ],
         [
-          "小[ちい]さすぎました berarti volumenya terlalu kecil, bukan tindakan sengaja mengecilkannya.",
-          "小[ちい]さすぎました means the volume was too low, not deliberately turning it down."
+          "な tidak dipakai pada kata sifat い.",
+          "な is not used with い-adjectives."
         ],
         [
-          "Tepat. Nを + イ形容詞[けいようし]の〜く + する menyatakan tindakan sengaja mengubah sesuatu menjadi keadaan baru.",
-          "Correct. Nを + い-adjective 〜く + する expresses deliberately making something into a desired state."
+          "くて menyambung dua sifat, bukan diikuti しました.",
+          "くて links two qualities, not しました."
         ]
       ]
     },
     {
       "id": "U06-MR-Q5",
       "objectiveId": "G040",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Di supermarket ini, cukup menunjukkan aplikasi anggota di kasir untuk langsung mendapat potongan harga. Pilih ungkapan yang paling sesuai.",
-        "At this supermarket, simply showing the member app at the register is enough to get a discount. Choose the best expression."
+        "Pilih partikel yang tepat untuk menyatakan kecukupan “cukup dengan KTP saja”.",
+        "Choose the right particle to express sufficiency “with just an ID card.”"
       ],
-      "stem": "レジでアプリを見[み]せる＿＿、十[じゅう]パーセント安[やす]くなります。",
+      "stem": "この手続[てつづ]きは身分証明書[みぶんしょうめいしょ]＿＿できます。",
       "options": [
         "しか",
-        "ほど",
         "だけで",
-        "より"
+        "より",
+        "ほど"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "しか menuntut predikat negatif dan menekankan kekurangan, bukan kecukupan satu langkah saja.",
-          "しか requires a negative predicate and stresses insufficiency, not that a single action is enough."
+          "しか tidak bisa dipakai dengan predikat afirmatif できます.",
+          "しか cannot pair with affirmative できます."
         ],
         [
-          "ほど dipakai untuk membandingkan tingkat dengan predikat negatif atau menyatakan derajat, bukan kecukupan cara.",
-          "ほど is used for negative comparisons or degree, not to show that one action alone suffices."
+          "Tepat. 身分証明書[みぶんしょうめいしょ]だけでできます menyatakan itu saja sudah cukup.",
+          "Correct. 身分証明書[みぶんしょうめいしょ]だけでできます states that alone is sufficient."
         ],
         [
-          "Tepat. V辞書形[じしょけい] + だけで menyatakan bahwa tindakan itu saja sudah cukup menghasilkan akibat berikutnya.",
-          "Correct. Dictionary form + だけで expresses that doing that action alone is sufficient to achieve the result."
+          "より adalah penanda perbandingan.",
+          "より is a comparison marker."
         ],
         [
-          "より menandai acuan perbandingan, bukan sarana yang sudah memadai untuk memperoleh hasil.",
-          "より marks a standard of comparison rather than a sufficient means for a result."
+          "ほど dalam kalimat ini tidak menyatakan kecukupan.",
+          "ほど does not express sufficiency here."
         ]
       ]
     },
     {
       "id": "U06-MR-Q6",
-      "objectiveId": "G039",
-      "skill": "context",
+      "objectiveId": "G036",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan di toko pakaian berikut, lalu lengkapi jawaban pembeli yang memutuskan memilih kemeja biru.",
-        "Read the conversation at a clothing store and complete the customer’s reply choosing the blue shirt."
+        "Susun empat potongan berikut untuk menyatakan bahwa tes kali ini tidak sepanjang kemarin.",
+        "Arrange the four pieces to say today’s meeting was not as long as yesterday’s."
       ],
-      "stem": "A: 白[しろ]いシャツと青[あお]いシャツ、どちらがよろしいですか。\nB: 軽[かる]い青[あお]いほう＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "今日[きょう]の会議[かいぎ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "にします",
-        "くします",
-        "すぎます",
-        "だけです"
+        "ほど",
+        "昨日[きのう]",
+        "ありませんでした",
+        "長[なが]く"
       ],
-      "answer": 0,
+      "answer": 3,
       "feedback": [
         [
-          "Tepat. N + にします dipakai untuk menetapkan satu pilihan dari beberapa alternatif yang tersedia.",
-          "Correct. N + にします is used to decide on one option from available choices."
+          "ほど menandai patokan di slot kedua.",
+          "ほど marks the benchmark in slot 2."
         ],
         [
-          "〜くします hanya dipakai dengan kata sifat い untuk mengubah keadaan benda, bukan memilih opsi nominal.",
-          "〜くします attaches to い-adjectives to alter a state, not to nouns to choose an option."
+          "昨日[きのう] adalah pembanding di slot pertama.",
+          "昨日[きのう] is the benchmark in slot 1."
         ],
         [
-          "すぎます menyatakan sesuatu yang berlebihan dan tidak dapat langsung mengikuti kata benda ほう.",
-          "すぎます expresses excess and cannot attach directly to the noun ほう."
+          "ありませんでした menutup predikat negatif lampau di slot terakhir.",
+          "ありませんでした closes the past negative predicate in the final slot."
         ],
         [
-          "だけです berarti “hanya itu”, bukan ungkapan alami untuk menyatakan keputusan pembelian di toko.",
-          "だけです means “it is only that,” not the standard expression for choosing an item at a shop."
+          "Tepat. Urutannya 今日[きょう]の会議[かいぎ]は昨日[きのう]ほど長[なが]くありませんでした。",
+          "Correct. The order is 今日[きょう]の会議[かいぎ]は昨日[きのう]ほど長[なが]くありませんでした。"
         ]
       ]
     },
     {
       "id": "U06-MR-Q7",
-      "objectiveId": "G041",
-      "skill": "context",
+      "objectiveId": "G038",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca percakapan di kasir berikut. Pembeli hanya membawa uang tunai 3.000 yen, jadi uangnya tidak cukup untuk tas seharga 5.000 yen.",
-        "Read the conversation at the counter. The customer only has 3,000 yen in cash, so it is not enough for the 5,000-yen bag."
+        "Susun empat potongan berikut untuk menyatakan bahwa kamu membuat rambut lebih pendek.",
+        "Arrange the four pieces to say you had your hair cut shorter."
       ],
-      "stem": "A: このかばんは五千円[ごせんえん]ですが、買[か]いますか。\nB: すみません、今[いま]、現金[げんきん]を三千円[さんぜんえん]＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "美容院[びよういん]で",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "c",
+        "a",
+        "d",
+        "b"
+      ],
       "options": [
-        "だけ持[も]っていません",
-        "しか持[も]っています",
-        "だけで持[も]っています",
-        "しか持[も]っていません"
+        "少[すこ]し",
+        "しました",
+        "髪[かみ]を",
+        "短[みじか]く"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "だけ持[も]っていません berarti “hanya 3.000 yen yang tidak saya bawa”, bukan bahwa uang yang dibawa terbatas pada 3.000 yen.",
-          "だけ持[も]っていません means “only 3,000 yen is what I don’t have,” not that the cash on hand is limited to 3,000 yen."
+          "Tepat. Urutannya 美容院[びよういん]で髪[かみ]を少[すこ]し短[みじか]くしました。",
+          "Correct. The order is 美容院[びよういん]で髪[かみ]を少[すこ]し短[みじか]くしました。"
         ],
         [
-          "しか tidak boleh dipasangkan dengan predikat afirmatif 持[も]っています; predikatnya harus negatif.",
-          "しか cannot pair with the affirmative predicate 持[も]っています; it requires a negative predicate."
+          "しました menutup tindakan di slot terakhir.",
+          "しました closes the action in the final slot."
         ],
         [
-          "だけで menyatakan kecukupan, bertentangan dengan konteks uang yang kurang dan permintaan maaf すみません.",
-          "だけで conveys sufficiency, contradicting the apology すみません and the lack of funds."
+          "髪[かみ]を adalah objek langsung di slot pertama.",
+          "髪[かみ]を is the direct object in slot 1."
         ],
         [
-          "Tepat. Jumlah + しか + predikat negatif menekankan bahwa uang tunai yang dimiliki terbatas pada 3.000 yen saja.",
-          "Correct. Amount + しか + negative predicate highlights that the cash on hand is limited to just 3,000 yen."
+          "短[みじか]く menyatakan hasil pendek di slot ketiga.",
+          "短[みじか]く states the shorter result in slot 3."
         ]
       ]
     },
     {
       "id": "U06-MR-Q8",
-      "objectiveId": "G037",
-      "skill": "correction",
+      "objectiveId": "G041",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Mantel ini terlalu besar untuk saya”, tetapi salah menyambungkan kata sifat い dengan すぎる. Pilih perbaikan yang benar.",
-        "A learner wants to say “This coat is too big for me,” but attached the い-adjective to すぎる incorrectly. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa di kulkas hanya ada dua telur.",
+        "Arrange the four pieces to say there are only two eggs in the fridge."
       ],
-      "stem": "このコートは私[わたし]には大[おお]きいすぎます。",
+      "stem": "",
+      "starOrder": {
+        "before": "冷蔵庫[れいぞうこ]に",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "このコートは私[わたし]には大[おお]きくすぎます。",
-        "このコートは私[わたし]には大[おお]きすぎます。",
-        "このコートは私[わたし]には大[おお]きにすぎます。",
-        "このコートは私[わたし]には大[おお]きなすぎます。"
+        "しか",
+        "卵[たまご]が",
+        "ありません",
+        "二個[にこ]"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Bentuk 〜く dipakai sebelum する atau なる, bukan sebelum すぎる.",
-          "The 〜く form is used before する or なる, not before すぎる."
+          "Tepat. Urutannya 冷蔵庫[れいぞうこ]に卵[たまご]が二個[にこ]しかありません。",
+          "Correct. The order is 冷蔵庫[れいぞうこ]に卵[たまご]が二個[にこ]しかありません。"
         ],
         [
-          "Tepat. Untuk kata sifat い, hilangkan akhiran い sebelum menambahkan すぎる (大[おお]きい → 大[おお]きすぎる).",
-          "Correct. For い-adjectives, drop the final い before adding すぎる (大[おお]きい → 大[おお]きすぎる)."
+          "卵[たまご]が adalah subjek di slot pertama.",
+          "卵[たまご]が is the subject in slot 1."
         ],
         [
-          "大[おお]きい tidak berubah menjadi 大[おお]きに sebelum すぎる.",
-          "大[おお]きい does not take に before すぎる."
+          "ありません menutup bentuk negatif wajib di slot terakhir.",
+          "ありません closes the required negative in the final slot."
         ],
         [
-          "大[おお]きな hanya dipakai di depan kata benda, bukan sebelum すぎる.",
-          "大[おお]きな is only used before nouns, not before すぎる."
+          "二個[にこ] menyebut jumlah sedikit di slot kedua.",
+          "二個[にこ] gives the small count in slot 2."
         ]
       ]
     },
     {
       "id": "U06-MR-Q9",
-      "objectiveId": "G038",
-      "skill": "correction",
+      "objectiveId": "G037",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Sebuah toko daring ingin berkata “Kami membuat cara pemesanan menjadi lebih sederhana”, tetapi salah membentuk kata sifat な sebelum する. Pilih perbaikan yang tepat.",
-        "An online store wants to say “We made the ordering process simpler,” but used the wrong な-adjective form before する. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk alasan batal membeli sepatu putih karena terlalu mahal.",
+        "Choose the best option for blank (1) explaining why the white shoes were too expensive."
       ],
-      "stem": "注文[ちゅうもん]のしかたをもっと簡単[かんたん]くしました。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "注文[ちゅうもん]のしかたをもっと簡単[かんたん]なしました。",
-        "注文[ちゅうもん]のしかたをもっと簡単[かんたん]しました。",
-        "注文[ちゅうもん]のしかたをもっと簡単[かんたん]にしました。",
-        "注文[ちゅうもん]のしかたをもっと簡単[かんたん]すぎました。"
+        "高[たか]すぎた",
+        "高[たか]いすぎた",
+        "高[たか]くすぎた",
+        "安[やす]すぎた"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "簡単[かんたん]な dipakai untuk menerangkan kata benda, bukan untuk disambungkan langsung ke する.",
-          "簡単[かんたん]な modifies nouns and cannot connect directly to する."
+          "Tepat. 値段[ねだん]が高[たか]すぎたので berarti “karena harganya terlalu mahal”.",
+          "Correct. 値段[ねだん]が高[たか]すぎたので means “because the price was too high.”"
         ],
         [
-          "Kata sifat な membutuhkan partikel に sebelum する untuk menyatakan hasil perubahan keadaan.",
-          "A な-adjective requires に before する to express the resulting state."
+          "Hapus akhiran い sebelum すぎる.",
+          "Drop final い before すぎる."
         ],
         [
-          "Tepat. Kata sifat な memakai bentuk 〜に + する (簡単[かんたん]にしました) saat mengubah sesuatu ke keadaan baru.",
-          "Correct. な-adjectives take 〜に + する (簡単[かんたん]にしました) when making something into a new state."
+          "Jangan pakai く sebelum すぎる.",
+          "Do not use く before すぎる."
         ],
         [
-          "簡単[かんたん]すぎました berarti “terlalu sederhana”, tidak cocok dengan objek berpartikel を.",
-          "簡単[かんたん]すぎました means “was too simple” and does not fit the を-marked object."
+          "Jika terlalu murah, tidak mungkin batal karena harga.",
+          "Too cheap would not cause giving up on buying them."
         ]
       ]
     },
     {
       "id": "U06-MR-Q10",
-      "objectiveId": "G036",
-      "skill": "exam",
+      "objectiveId": "G035",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca ulasan singkat tentang dua tempat belanja berikut, lalu pilih pernyataan yang paling sesuai dengan isinya.",
-        "Read the short review comparing two shopping places and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk perbandingan sepatu biru lebih ringan dari yang putih.",
+        "Choose the best option for blank (2) comparing the blue shoes as lighter than the white ones."
       ],
-      "stem": "駅前[えきまえ]のスーパーはデパートより値段[ねだん]が安[やす]いですが、品数[しなかず]はデパートほど多[おお]くありません。それでも、必要[ひつよう]な食料品[しょくりょうひん]は歩[ある]いて五分[ごふん]で買[か]えるので、よく利用[りよう]しています。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Supermarket di depan stasiun lebih mahal daripada toserba.",
-          "The supermarket in front of the station is more expensive than the department store."
-        ],
-        [
-          "Pilihan barang di supermarket depan stasiun tidak sebanyak di toserba, tetapi harganya lebih murah.",
-          "The station-front supermarket does not have as wide a selection as the department store, but its prices are lower."
-        ],
-        [
-          "Penulis jarang memakai supermarket depan stasiun karena jaraknya terlalu jauh.",
-          "The writer rarely uses the station-front supermarket because it is too far away."
-        ],
-        [
-          "Toserba tidak menjual bahan makanan sebanyak supermarket depan stasiun.",
-          "The department store carries fewer items than the station-front supermarket."
-        ]
+        "ほうが",
+        "ほうを",
+        "ほど",
+        "しか"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "デパートより値段[ねだん]が安[やす]い menyatakan bahwa supermarket di depan stasiun justru lebih murah daripada toserba.",
-          "デパートより値段[ねだん]が安[やす]い states that the station-front supermarket is cheaper than the department store."
+          "Tepat. 白[しろ]いのより青[あお]いのほうが軽[かる]くて membandingkan dua pasang sepatu.",
+          "Correct. 白[しろ]いのより青[あお]いのほうが軽[かる]くて compares the two pairs."
         ],
         [
-          "Tepat. デパートより安[やす]い (lebih murah) dan デパートほど多[おお]くありません (tidak sebanyak toserba) sesuai persis dengan ulasan.",
-          "Correct. デパートより安[やす]い (cheaper) and デパートほど多[おお]くありません (not as many items) match the review accurately."
+          "Subjek sifat memakai が, bukan を.",
+          "The subject of an adjective takes が, not を."
         ],
         [
-          "Teks menyebut jaraknya lima menit berjalan kaki (歩[ある]いて五分[ごふん]) dan penulis sering memakainya (よく利用[りよう]しています).",
-          "The text says it is a five-minute walk (歩[ある]いて五分[ごふん]) and the writer uses it often (よく利用[りよう]しています)."
+          "ほど memerlukan bentuk negatif.",
+          "ほど requires a negative predicate."
         ],
         [
-          "品数[しなかず]はデパートほど多[おお]くありません berarti toserbalah yang pilihan barangnya lebih banyak, bukan sebaliknya.",
-          "品数[しなかず]はデパートほど多[おお]くありません means the department store has more items, not fewer."
+          "しか memerlukan bentuk negatif.",
+          "しか requires a negative predicate."
         ]
       ]
+    },
+    {
+      "id": "U06-MR-Q11",
+      "objectiveId": "G041",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk menyatakan anggaran hanya 5.000 yen.",
+        "Choose the best option for blank (3) saying the budget was only 5,000 yen."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "しかありませんでした",
+        "しかありました",
+        "だけありませんでした",
+        "ほどありました"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 五千円[ごせんえん]しかありませんでした menyatakan batas anggaran yang terbatas hanya 5.000 yen.",
+          "Correct. 五千円[ごせんえん]しかありませんでした states the tight budget of only 5,000 yen."
+        ],
+        [
+          "しか tidak bisa diikuti bentuk afirmatif ありました.",
+          "しか cannot pair with affirmative ありました."
+        ],
+        [
+          "だけありませんでした berarti hanya tidak punya 5.000 yen.",
+          "だけありませんでした means only lacked 5,000 yen."
+        ],
+        [
+          "ほど tidak dipakai untuk menyatakan batas anggaran seperti ini.",
+          "ほど is not used to express a budget limit here."
+        ]
+      ]
+    },
+    {
+      "id": "U06-MR-Q12",
+      "objectiveId": "G039",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk keputusan membeli sepatu biru.",
+        "Choose the best option for blank (4) for deciding on the blue shoes."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "にしました",
+        "をしました",
+        "になりました",
+        "でした"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 青[あお]い靴[くつ]にしました menyatakan keputusan memilih sepatu biru.",
+          "Correct. 青[あお]い靴[くつ]にしました states choosing the blue shoes."
+        ],
+        [
+          "Pilihan memakai にします, bukan をします.",
+          "Choosing uses にします, not をします."
+        ],
+        [
+          "になりました tidak menyatakan keputusan belanja sendiri.",
+          "になりました does not state a personal purchase decision."
+        ],
+        [
+          "でした tidak menyatakan aksi memilih di antara dua pilihan.",
+          "でした does not express selecting between two options."
+        ]
+      ]
+    },
+    {
+      "id": "U06-MR-Q13",
+      "objectiveId": "G037",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa semalam kamu minum kopi terlalu banyak.",
+        "Complete this sentence to say you drank too much coffee last night."
+      ],
+      "stem": "",
+      "explanation": [
+        "Akar ます 飲[の]み + すぎました: 飲[の]みすぎました.",
+        "Take ます-stem 飲[の]み + すぎました: 飲[の]みすぎました."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昨夜[ゆうべ]コーヒーを",
+            "after": "ので、あまり眠[ねむ]れませんでした。"
+          }
+        ],
+        "cues": [
+          [
+            "terlalu banyak minum (飲[の]む + すぎる · lampau) · sopan",
+            "drank too much (飲[の]む + すぎる · past) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "飲[の]みすぎました"
+          ],
+          [
+            "のみすぎました"
+          ],
+          [
+            "飲[の]みすぎた"
+          ],
+          [
+            "のみすぎた"
+          ]
+        ],
+        "sample": "昨夜[ゆうべ]コーヒーを飲[の]みすぎましたので、あまり眠[ねむ]れませんでした。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]むすぎました",
+              "のむすぎました"
+            ],
+            "feedback": [
+              "Gunakan akar ます 飲[の]み sebelum すぎました: 飲[の]みすぎました.",
+              "Use ます-stem 飲[の]み before すぎました: 飲[の]みすぎました."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]んですぎました",
+              "なんですぎました",
+              "のんですぎました"
+            ],
+            "feedback": [
+              "Bukan bentuk て; gunakan akar ます 飲[の]み + すぎました.",
+              "Not て-form; use ます-stem 飲[の]み + すぎました."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U06-MR-Q14",
+      "objectiveId": "G040",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa cukup dengan mendengar suaranya saja kamu langsung tahu siapa dia.",
+        "Complete this sentence to say just hearing their voice tells you who it is."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk kamus 聞[き]く + だけで: 聞[き]くだけで.",
+        "Dictionary-form 聞[き]く + だけで: 聞[き]くだけで."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "声[こえ]を",
+            "after": "、すぐ誰[だれ]か分[わ]かります。"
+          }
+        ],
+        "cues": [
+          [
+            "hanya dengan mendengar (聞[き]く + だけで)",
+            "just by hearing (聞[き]く + だけで)"
+          ]
+        ],
+        "accepted": [
+          [
+            "聞[き]くだけで"
+          ],
+          [
+            "きくだけで"
+          ]
+        ],
+        "sample": "声[こえ]を聞[き]くだけで、すぐ誰[だれ]か分[わ]かります。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]きますだけで",
+              "ききますだけで"
+            ],
+            "feedback": [
+              "Pakai bentuk kamus 聞[き]く sebelum だけで: 聞[き]くだけで.",
+              "Use dictionary-form 聞[き]く before だけで: 聞[き]くだけで."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]いてだけで",
+              "きいてだけで"
+            ],
+            "feedback": [
+              "Jangan pakai bentuk て sebelum だけで: 聞[き]くだけで.",
+              "Do not use て-form before だけで: 聞[き]くだけで."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U06-MR-Q15",
+      "objectiveId": "G039",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Penjual bertanya teh panas atau teh dingin yang kamu pilih. Jawab bahwa kamu memilih teh panas.",
+        "The clerk asks whether you want hot or iced tea. Reply that you choose hot tea."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 温[あたた]かいお茶[ちゃ]にします (atau ホットにします).",
+        "Use 温[あたた]かいお茶[ちゃ]にします (or ホットにします)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "温[あたた]かいお茶[ちゃ]と冷[つめ]たいお茶[ちゃ]、どちらになさいますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memilih teh hangat (温[あたた]かいお茶[ちゃ] · Nにする) · sopan",
+            "choose hot tea (温[あたた]かいお茶[ちゃ] · Nにする) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "温[あたた]かいお茶[ちゃ]にします"
+          ],
+          [
+            "あたたかいおちゃにします"
+          ]
+        ],
+        "sample": "温[あたた]かいお茶[ちゃ]にします。",
+        "traps": [
+          {
+            "patterns": [
+              "温[あたた]かいお茶[ちゃ]をします",
+              "あたたかいおちゃをします"
+            ],
+            "feedback": [
+              "Pola memilih pesanan memakai にします, bukan をします: 温[あたた]かいお茶[ちゃ]にします.",
+              "Ordering a choice uses にします, not をします: 温[あたた]かいお茶[ちゃ]にします."
+            ]
+          },
+          {
+            "patterns": [
+              "温[あたた]かいお茶[ちゃ]になります",
+              "あたたかいおちゃになります"
+            ],
+            "feedback": [
+              "Untuk keputusan sendiri, pakai にします: 温[あたた]かいお茶[ちゃ]にします.",
+              "For your own choice, use にします: 温[あたた]かいお茶[ちゃ]にします."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

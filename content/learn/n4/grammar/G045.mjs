@@ -669,83 +669,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pilih kalimat dengan 〜ば yang menyatakan bahwa latihan setiap hari adalah syarat untuk menjadi lebih mahir.",
-        "Choose the 〜ば sentence stating that practicing every day is the condition for becoming more skilled."
+        "Susun empat potongan berikut untuk menyatakan syarat logis: jika berlatih setiap hari, kamu pasti akan mahir.",
+        "Arrange the four pieces to state a logical condition: if you practice daily, you will improve."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "日本語[にほんご]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "練習[れんしゅう]すれば、",
           [
-            "Belum tepat. Kalimat ini menyatakan folder tetap tidak ditemukan meski sudah dicari terus-menerus.",
-            "Not quite. This sentence says the folder still cannot be found no matter how hard you search."
+            "練習[れんしゅう]すれば、 menutup syarat ば di slot kedua.",
+            "練習[れんしゅう]すれば、 closes the ば condition in slot 2."
           ]
         ],
         [
-          "毎日[まいにち]練習[れんしゅう]すれば、もっと上手[じょうず]になります。",
+          "毎日[まいにち]",
           [
-            "Tepat. 毎日[まいにち]練習[れんしゅう]すれば menetapkan latihan rutin sebagai syarat logis untuk hasil もっと上手[じょうず]になります.",
-            "Correct. 毎日[まいにち]練習[れんしゅう]すれば sets daily practice as the logical condition leading to もっと上手[じょうず]になります."
+            "毎日[まいにち] menyebut rutinitas di slot pertama.",
+            "毎日[まいにち] states daily frequency in slot 1."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "上手[じょうず]になります",
           [
-            "Belum tepat. ので di sini menjelaskan alasan belajar di perpustakaan, bukan syarat kemajuan lewat latihan.",
-            "Not quite. ので here explains the reason for studying in the library, not practice enabling progress."
+            "上手[じょうず]になります menutup hasil kemajuan di slot terakhir.",
+            "上手[じょうず]になります closes the improvement result in the final slot."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "きっと",
           [
-            "Belum tepat. のに mengungkapkan hasil yang berlawanan dengan harapan karena ruang belajar tidak bisa dipakai.",
-            "Not quite. のに expresses an unexpected setback about a reserved room, not a study condition."
+            "Tepat. Urutannya 日本語[にほんご]は毎日[まいにち]練習[れんしゅう]すれば、きっと上手[じょうず]になります。",
+            "Correct. The order is 日本語[にほんご]は毎日[まいにち]練習[れんしゅう]すれば、きっと上手[じょうず]になります。"
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "d"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Kamu ingin memberi instruksi kepada sukarelawan agar datang ke meja pendaftaran setelah persiapan selesai. Pilih kalimat dengan pola yang paling tepat.",
-        "You want to instruct volunteers to come to the reception desk after preparations finish. Choose the sentence with the right pattern."
+        "Ubah verba golongan 1 読[よ]む ke bentuk syarat ば: jika kamu membaca buku petunjuk, akan langsung mengerti.",
+        "Change Group 1 verb 読[よ]む to conditional ば: if you read the manual, you will understand."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Pada golongan 1, む berubah ke baris え + ば: 読[よ]めば.",
+        "For Group 1, む shifts to the え-row + ば: 読[よ]めば."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "説明書[せつめいしょ]を",
+            "after": "、すぐ分[わ]かりますよ。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. のため menyatakan sebab formal penutupan ruang belajar, bukan instruksi sesudah pekerjaan selesai.",
-            "Not quite. のため states a formal reason for closing the study room, not a follow-up instruction."
+            "jika membaca (読[よ]む + ば)",
+            "if you read (読[よ]む + ば)"
           ]
         ],
-        [
-          "準備[じゅんび]が終[お]わったら、受付[うけつけ]に来[き]てください。",
+        "accepted": [
           [
-            "Tepat. Karena ini urutan langkah setelah selesai diikuti permintaan (来[き]てください), pola 〜たら jauh lebih alami daripada 〜ば.",
-            "Correct. Because this is a sequence after completion followed by a request (来[き]てください), 〜たら fits much better than 〜ば."
+            "読[よ]めば"
+          ],
+          [
+            "よめば"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. ように menyatakan tujuan merapikan ruangan agar semua orang bisa belajar.",
-            "Not quite. ように states the purpose of tidying the room, not an instruction after finishing a task."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. おかげで mengungkapkan syukur atas bantuan teman, bukan instruksi langkah berikutnya.",
-            "Not quite. おかげで expresses gratitude for a friend’s help rather than giving a next-step instruction."
-          ]
+        "sample": "説明書[せつめいしょ]を読[よ]めば、すぐ分[わ]かりますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "読[よ]むば",
+              "よむば"
+            ],
+            "feedback": [
+              "Golongan 1 mengubah む → めば: 読[よ]めば.",
+              "Group 1 shifts む → めば: 読[よ]めば."
+            ]
+          },
+          {
+            "patterns": [
+              "読[よ]みれば",
+              "よみれば"
+            ],
+            "feedback": [
+              "Tidak memakai akar ます; ubah む → めば: 読[よ]めば.",
+              "Do not use ます-stem; shift む → めば: 読[よ]めば."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Ubah kata sifat い 安[やす]い ke bentuk syarat ば: kalau murah, saya akan membelinya.",
+        "Change the い-adjective 安[やす]い to conditional ば: if it is cheap, I will buy it."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Kata sifat い mengganti い menjadi ければ: 安[やす]ければ.",
+        "い-adjectives replace い with ければ: 安[やす]ければ."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "このパソコンは",
+            "after": "、買[か]いたいです。"
+          }
+        ],
+        "cues": [
+          [
+            "jika murah (安[やす]い + ば)",
+            "if it is cheap (安[やす]い + ば)"
+          ]
+        ],
+        "accepted": [
+          [
+            "安[やす]ければ"
+          ],
+          [
+            "やすければ"
+          ]
+        ],
+        "sample": "このパソコンは安[やす]ければ、買[か]いたいです。",
+        "traps": [
+          {
+            "patterns": [
+              "安[やす]いば",
+              "やすいば"
+            ],
+            "feedback": [
+              "Kata sifat い berubah menjadi 〜ければ: 安[やす]ければ.",
+              "い-adjectives change to 〜ければ: 安[やす]ければ."
+            ]
+          },
+          {
+            "patterns": [
+              "安[やす]くれば",
+              "やすくれば"
+            ],
+            "feedback": [
+              "Ganti い menjadi ければ (bukan くれば): 安[やす]ければ.",
+              "Replace い with ければ (not くれば): 安[やす]ければ."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana cara cepat menghafal kanji. Jawab bahwa kalau menulisnya berulang kali, akan cepat hafal.",
+        "Your friend asks how to memorize kanji well. Reply that if you write them many times, you will remember them."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 書[か]く berubah menjadi 書[か]けば.",
+        "Group 1 書[か]く changes to 書[か]けば."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "どうしたら漢字[かんじ]が覚[おぼ]えられますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "何度[なんど]も紙[かみ]に",
+            "after": "、覚[おぼ]えられますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "jika menulis (書[か]く + ば)",
+            "if you write (書[か]く + ば)"
+          ]
+        ],
+        "accepted": [
+          [
+            "書[か]けば"
+          ],
+          [
+            "かけば"
+          ]
+        ],
+        "sample": "何度[なんど]も紙[かみ]に書[か]けば、覚[おぼ]えられますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "書[か]くば",
+              "かくば"
+            ],
+            "feedback": [
+              "Golongan 1 mengubah く → けば: 書[か]けば.",
+              "Group 1 shifts く → けば: 書[か]けば."
+            ]
+          },
+          {
+            "patterns": [
+              "書[か]きれば",
+              "かきれば"
+            ],
+            "feedback": [
+              "Gunakan baris え dari く + ば: 書[か]けば.",
+              "Use the え-row of く + ば: 書[か]けば."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

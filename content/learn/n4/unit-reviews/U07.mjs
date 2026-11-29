@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N4-U07-P1",
+  "title": [
+    "Tips memilih sepeda bekas",
+    "Tips for buying a used bicycle"
+  ],
+  "segments": [
+    "駅[えき]の近[ちか]くで中古[ちゅうこ]の自転車[じてんしゃ]を買[か]う",
+    {
+      "blank": 1
+    },
+    "、北口[きたぐち]の店[みせ]がおすすめです。交差点[こうさてん]を左[ひだり]へ曲[ま]がる",
+    {
+      "blank": 2
+    },
+    "、すぐ赤[あか]い看板[かんばん]が見[み]えます。ブレーキをよく確認[かくにん]し",
+    {
+      "blank": 3
+    },
+    "、坂道[さかみち]で危[あぶ]ないですよ。いい自転車[じてんしゃ]が見[み]つかっ",
+    {
+      "blank": 4
+    },
+    "、私[わたし]にも見[み]せてくださいね。"
+  ]
+};
+
 export default {
   "id": "U07-MR",
   "unitId": "U07",
   "title": [
-    "Mini-review Unit 07 · Syarat dan pengandaian I",
-    "Unit 07 Mini-review · Conditions and hypotheticals I"
+    "Mini-review Unit 7 · Syarat dan pengandaian I",
+    "Unit 7 Mini-review · Conditions and conditionals I"
   ],
   "questions": [
     {
@@ -11,362 +38,671 @@ export default {
       "objectiveId": "G042",
       "skill": "nuance",
       "prompt": [
-        "Kamu menjelaskan cara kerja mesin tiket otomatis di stasiun: setiap kali tombol hijau ditekan, tiket akan keluar. Pilih bentuk yang paling tepat.",
-        "You are explaining how a station ticket machine works: whenever you press the green button, a ticket comes out. Choose the best form."
+        "Pilih kalimat yang tepat memakai 〜と untuk akibat alami yang selalu terjadi.",
+        "Choose the right 〜と sentence for a natural inevitable result."
       ],
-      "stem": "この緑[みどり]のボタンを＿＿、切符[きっぷ]が出[で]てきます。",
+      "stem": "冬[ふゆ]になって気温[きおん]が零度[れいど]より下[さ]がる＿＿、水[みず]が凍[こお]ります。",
       "options": [
-        "押[お]すと",
-        "押[お]すなら",
-        "押[お]さないと",
-        "押[お]すほど"
+        "と",
+        "なら",
+        "たらどう",
+        "ばよかった"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. V辞書形[じしょけい] + と dipakai untuk hasil otomatis atau cara kerja mesin yang selalu terjadi secara konsisten.",
-          "Correct. Plain verb + と expresses automatic, consistent results such as how a machine operates."
+          "Tepat. Hukum alam yang pasti terjadi memakai bentuk kamus + と.",
+          "Correct. Inevitable natural laws use dictionary form + と."
         ],
         [
-          "なら merespons premis atau rencana seseorang, bukan menjelaskan mekanisme otomatis pemicu-akibat.",
-          "なら responds to someone’s premise or plan rather than explaining an automatic trigger-and-result mechanism."
+          "なら dipakai menanggapi premis atau rencana, bukan hukum fisika.",
+          "なら responds to a premise/plan rather than a physical law."
         ],
         [
-          "押[お]さないと berarti “jika tidak menekan”, berlawanan dengan cara kerja mesin yang dijelaskan.",
-          "押[お]さないと means “if you don’t press it,” which contradicts how the machine works."
+          "たらどう dipakai untuk memberi saran.",
+          "たらどう is used to give advice."
         ],
         [
-          "ほど tanpa pasangan 〜ば tidak membentuk hubungan syarat-hasil untuk tombol mesin.",
-          "ほど without a paired 〜ば does not express a simple trigger-and-result condition."
+          "ばよかった menyatakan penyesalan lampau.",
+          "ばよかった expresses past regret."
         ]
       ]
     },
     {
       "id": "U07-MR-Q2",
       "objectiveId": "G043",
-      "skill": "nuance",
+      "skill": "form",
       "prompt": [
-        "Temanmu akan pergi ke hotel terlebih dahulu. Kamu memintanya mengirim pesan setelah ia sampai di sana. Pilih bentuk yang tepat.",
-        "Your friend is heading to the hotel first. You ask them to contact you once they arrive there. Choose the best form."
+        "Pilih bentuk syarat たら yang tepat untuk verba 終[お]わる.",
+        "Choose the right たら conditional form for the verb 終[お]わる."
       ],
-      "stem": "ホテルに＿＿、メッセージを送[おく]ってください。",
+      "stem": "仕事[しごと]が＿＿、一緒[いっしょ]に食事[しょくじ]に行[い]きましょう。",
       "options": [
-        "着[つ]くと",
-        "着[つ]かないと",
-        "着[つ]いたら",
-        "着[つ]くほど"
+        "終[お]わると",
+        "終[お]わったら",
+        "終[お]わるたら",
+        "終[お]われば"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "〜と tidak dapat diikuti permintaan atau perintah seperti 送[おく]ってください.",
-          "〜と cannot be followed by requests or commands such as 送[おく]ってください."
+          "と tidak bisa diikuti ajakan 〜ましょう.",
+          "と cannot be followed by an invitation 〜ましょう."
         ],
         [
-          "着[つ]かないと berarti “jika tidak tiba”, bertentangan dengan maksud meminta kabar setelah tiba.",
-          "着[つ]かないと means “if you don’t arrive,” which reverses the intended meaning."
+          "Tepat. 終[お]わったら boleh diikuti ajakan 行[い]きましょう.",
+          "Correct. 終[お]わったら naturally pairs with the invitation 行[い]きましょう."
         ],
         [
-          "Tepat. 〜たら menyatakan tindakan berikutnya setelah syarat terpenuhi dan alami diikuti permintaan 〜てください.",
-          "Correct. 〜たら indicates what follows once a condition is fulfilled and pairs naturally with requests like 〜てください."
+          "たら dibentuk dari bentuk た, bukan bentuk kamus.",
+          "たら is formed from た-form, not dictionary form."
         ],
         [
-          "着[つ]くほど tidak dipakai untuk menyatakan kondisi yang diikuti permintaan.",
-          "着[つ]くほど is not used to set up a condition followed by a request."
+          "Untuk urutan tindakan satu kali setelah kerja selesai + ajakan, 終[お]わったら jauh lebih alami.",
+          "For a one-time sequence after work + invitation, 終[お]わったら is much more natural."
         ]
       ]
     },
     {
       "id": "U07-MR-Q3",
-      "objectiveId": "G044",
-      "skill": "nuance",
+      "objectiveId": "G045",
+      "skill": "form",
       "prompt": [
-        "Temanmu bercerita bahwa ia berencana pergi ke Kyoto bulan depan. Kamu menyarankan agar ia memesan hotel dari sekarang sebelum berangkat. Pilih bentuk yang paling tepat.",
-        "Your friend mentions planning a trip to Kyoto next month. You advise booking a hotel now before going. Choose the best form."
+        "Pilih bentuk syarat ば yang benar untuk verba golongan 2 食[た]べる.",
+        "Choose the right ば conditional form for Group 2 verb 食[た]べる."
       ],
-      "stem": "来月[らいげつ]京都[きょうと]へ＿＿、今[いま]のうちにホテルを予約[よやく]したほうがいいですよ。",
+      "stem": "朝[あさ]ごはんをちゃんと＿＿、午前中[ごぜんちゅう]も元気[げんき]に働[はたら]けます。",
       "options": [
-        "行[い]ったら",
-        "行[い]くと",
-        "行[い]かないと",
-        "行[い]くなら"
+        "食[た]べれば",
+        "食[た]べるば",
+        "食[た]べば",
+        "食[た]べたらば"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "行[い]ったら mengisyaratkan memesan hotel setelah tiba di Kyoto, padahal sarannya adalah memesan sekarang (今[いま]のうちに).",
-          "行[い]ったら implies booking the hotel after arriving in Kyoto, whereas the advice is to book right now (今[いま]のうちに)."
+          "Tepat. Golongan 2 mengganti る → れば: 食[た]べれば.",
+          "Correct. Group 2 replaces る → れば: 食[た]べれば."
         ],
         [
-          "〜と menyatakan hasil otomatis dan tidak cocok diikuti saran 〜たほうがいいですよ.",
-          "〜と expresses automatic results and does not pair with advice like 〜たほうがいいですよ."
+          "Buang る sebelum menambahkan れば.",
+          "Drop る before adding れば."
         ],
         [
-          "行[い]かないと berarti “jika tidak pergi”, tidak logis dengan saran memesan hotel di Kyoto.",
-          "行[い]かないと means “if you don’t go,” which contradicts advising a hotel reservation."
+          "Golongan 2 memerlukan れば, bukan sekadar ば.",
+          "Group 2 takes れば, not just ば."
         ],
         [
-          "Tepat. 〜なら mengambil rencana lawan bicara sebagai premis untuk memberi saran yang dilakukan sebelum peristiwa itu terjadi.",
-          "Correct. 〜なら takes the listener’s plan as a premise to give advice to act on beforehand."
+          "食[た]べたらば bukan bentuk standar N4.",
+          "食[た]べたらば is not standard N4 form."
         ]
       ]
     },
     {
       "id": "U07-MR-Q4",
-      "objectiveId": "G045",
+      "objectiveId": "G047",
       "skill": "form",
       "prompt": [
-        "Kamu menjelaskan syarat agar Gunung Fuji terlihat dari dek observasi: jika cuacanya cerah besok, gunung itu bisa terlihat. Pilih bentuk 〜ば yang benar.",
-        "You explain the condition for seeing Mount Fuji from the observation deck: if the weather is good tomorrow, you can see it. Choose the correct 〜ば form."
+        "Pilih pasangan yang tepat untuk pola proporsional 〜ば〜ほど.",
+        "Choose the right pairing for the proportional pattern 〜ば〜ほど."
       ],
-      "stem": "明日[あした]天気[てんき]が＿＿、ここから富士山[ふじさん]が見[み]えます。",
+      "stem": "日本語[にほんご]は話[はな]せば＿＿ほど、自然[しぜん]に口[くち]から出[で]てきます。",
       "options": [
-        "いいば",
-        "よければ",
-        "よかったば",
-        "よくば"
+        "話[はな]す",
+        "話[はな]し",
+        "話[はな]した",
+        "話[はな]して"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Kata sifat い tidak langsung ditambah ば; bentuk いい memiliki perubahan khusus dari よい menjadi よければ.",
-          "い-adjectives do not attach ば directly; いい conjugates from よい to よければ."
+          "Tepat. Pola ば〜ほど mengulang verba dalam bentuk kamus sebelum ほど: 話[はな]せば話[はな]すほど.",
+          "Correct. ば〜ほど repeats the verb in dictionary form before ほど: 話[はな]せば話[はな]すほど."
         ],
         [
-          "Tepat. Bentuk kondisional 〜ば dari いい（よい） adalah よければ.",
-          "Correct. The 〜ば conditional form of いい (よい) is よければ."
+          "Tidak memakai akar ます sebelum ほど.",
+          "Do not use ます-stem before ほど."
         ],
         [
-          "ば tidak disambungkan dengan bentuk lampau よかった.",
-          "ば does not attach to the past form よかった."
+          "Tidak memakai bentuk た sebelum ほど dalam pola ini.",
+          "Do not use た-form before ほど in this pattern."
         ],
         [
-          "よくば bukan bentuk kondisional standar JLPT N4 untuk いい; bentuk yang tepat adalah よければ.",
-          "よくば is not the standard JLPT N4 conditional form of いい; use よければ."
+          "Tidak memakai bentuk て sebelum ほど.",
+          "Do not use て-form before ほど."
         ]
       ]
     },
     {
       "id": "U07-MR-Q5",
-      "objectiveId": "G047",
+      "objectiveId": "G048",
       "skill": "nuance",
       "prompt": [
-        "Semakin sering kamu mendengarkan lagu ini, semakin kamu menyukainya. Pilih pola perbandingan bertingkat yang benar.",
-        "The more you listen to this song, the more you come to like it. Choose the correct proportional pattern."
+        "Pilih bentuk yang tepat untuk tindakan yang dilakukan SEBELUM keluar kamar.",
+        "Choose the right form for an action done BEFORE leaving the room."
       ],
-      "stem": "この歌[うた]は＿＿、好[す]きになります。",
+      "stem": "部屋[へや]を＿＿とき、電気[でんき]を消[け]してください。",
       "options": [
-        "聞[き]けば聞[き]くほど",
-        "聞[き]いたら聞[き]くほど",
-        "聞[き]くと聞[き]くほど",
-        "聞[き]くなら聞[き]くほど"
+        "出[で]る",
+        "出[で]た",
+        "出[で]ます",
+        "出[で]て"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Pola Vば + V辞書形[じしょけい] + ほど (聞[き]けば聞[き]くほど) menyatakan “semakin ..., semakin ...”.",
-          "Correct. Vば + dictionary form + ほど (聞[き]けば聞[き]くほど) expresses “the more ..., the more ...”."
+          "Tepat. 出[で]るとき berarti saat hendak keluar (sebelum benar-benar meninggalkan ruangan).",
+          "Correct. 出[で]るとき means when about to leave (before exiting the room)."
         ],
         [
-          "Bagian pertama pola “semakin ..., semakin ...” memakai bentuk kondisional 〜ば, bukan 〜たら.",
-          "The first half of this pattern requires the 〜ば conditional form, not 〜たら."
+          "出[で]たとき berarti sesudah keluar ruangan.",
+          "出[で]たとき means after already leaving the room."
         ],
         [
-          "〜と tidak dipakai sebagai pasangan ほど dalam konstruksi 〜ば〜ほど.",
-          "〜と cannot replace 〜ば in the 〜ば〜ほど construction."
+          "Sebelum とき pakai bentuk biasa, bukan ます.",
+          "Before とき use plain form, not ます."
         ],
         [
-          "〜なら tidak dipasangkan dengan ほど untuk menyatakan peningkatan bertahap.",
-          "〜なら does not pair with ほど to express proportional change."
+          "Bentuk て tidak dipakai langsung sebelum とき.",
+          "The て-form is not used directly before とき."
         ]
       ]
     },
     {
       "id": "U07-MR-Q6",
-      "objectiveId": "G046",
-      "skill": "context",
+      "objectiveId": "G044",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Baca dialog pagi hari berikut. B sadar ia akan ketinggalan bus pertama jika tidak segera berangkat sekarang.",
-        "Read the morning dialogue. B realizes they will miss the first bus unless they leave in a hurry right now."
+        "Susun empat potongan berikut untuk memberi saran wisata: kalau ke Hokkaido, ramen miso terkenal.",
+        "Arrange the four pieces to recommend: if going to Hokkaido, miso ramen is famous."
       ],
-      "stem": "A: もう八時[はちじ]ですよ。\nB: 大変[たいへん]！急[いそ]いで＿＿、バスに間[ま]に合[あ]いません。",
+      "stem": "",
+      "starOrder": {
+        "before": "北海道[ほっかいどう]へ",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "c",
+        "a"
+      ],
       "options": [
-        "出[で]ると",
-        "出[で]れば",
-        "出[で]ないと",
-        "出[で]たとき"
+        "有名[ゆうめい]ですよ",
+        "旅行[りょこう]する",
+        "みそラーメンが",
+        "なら、"
       ],
       "answer": 2,
       "feedback": [
         [
-          "出[で]ると berarti “kalau berangkat cepat, malah tidak sempat naik bus”, berlawanan dengan logika situasi.",
-          "出[で]ると means “if I leave in a hurry, I’ll miss the bus,” which is the opposite of what is meant."
+          "有名[ゆうめい]ですよ menutup saran di slot terakhir.",
+          "有名[ゆうめい]ですよ closes the tip in the final slot."
         ],
         [
-          "出[で]れば juga menyatakan syarat positif sehingga artinya menjadi terbalik.",
-          "出[で]れば also sets a positive condition, reversing the intended warning."
+          "旅行[りょこう]する membuka premis wisata di slot pertama.",
+          "旅行[りょこう]する opens the travel premise in slot 1."
         ],
         [
-          "Tepat. Vない + と (出[で]ないと) memperingatkan akibat buruk jika tindakan penting itu tidak dilakukan.",
-          "Correct. Plain negative + と (出[で]ないと) warns of an undesirable consequence if the needed action is not taken."
+          "Tepat. Urutannya 北海道[ほっかいどう]へ旅行[りょこう]するなら、みそラーメンが有名[ゆうめい]ですよ。",
+          "Correct. The order is 北海道[ほっかいどう]へ旅行[りょこう]するなら、みそラーメンが有名[ゆうめい]ですよ。"
         ],
         [
-          "出[で]たとき hanya menyebut acuan waktu lampau, bukan peringatan syarat negatif.",
-          "出[で]たとき merely marks a past time reference rather than a negative-condition warning."
+          "なら、 menutup klausa premis di slot kedua.",
+          "なら、 closes the premise clause in slot 2."
         ]
       ]
     },
     {
       "id": "U07-MR-Q7",
-      "objectiveId": "G048",
-      "skill": "context",
+      "objectiveId": "G046",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Sebelum berangkat ke Tokyo, Rina membeli buku panduan di stasiun dekat rumahnya. Pilih bentuk 〜とき yang menunjukkan waktu sebelum perjalanan selesai.",
-        "Before heading to Tokyo, Rina bought a guidebook at the station near her home. Choose the 〜とき form that shows the time before arriving."
+        "Susun empat potongan berikut untuk mengingatkan agar tidak lupa memesan tiket lebih awal.",
+        "Arrange the four pieces to warn that if you don’t reserve early, tickets will sell out."
       ],
-      "stem": "東京[とうきょう]へ＿＿、家[いえ]の近[ちか]くの駅[えき]でガイドブックを買[か]いました。",
+      "stem": "",
+      "starOrder": {
+        "before": "人気[にんき]のコンサートだから、",
+        "after": "よ。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "d",
+        "a"
+      ],
       "options": [
-        "行[い]ったとき",
-        "行[い]くとき",
-        "行[い]けば",
-        "行[い]かないと"
+        "売[う]り切[き]れます",
+        "予約[よやく]しないと、",
+        "早[はや]く",
+        "すぐ"
       ],
-      "answer": 1,
+      "answer": 3,
       "feedback": [
         [
-          "行[い]ったとき menunjukkan saat sudah sampai di Tokyo, tidak cocok dengan membeli buku di stasiun dekat rumah.",
-          "行[い]ったとき implies after arriving in Tokyo, which conflicts with buying the book at the station near home."
+          "売[う]り切[き]れます mendahului よ di slot terakhir.",
+          "売[う]り切[き]れます precedes よ in the final slot."
         ],
         [
-          "Tepat. V辞書形[じしょけい] + とき (行[い]くとき) merujuk pada waktu sebelum berangkat atau dalam perjalanan menuju Tokyo.",
-          "Correct. Dictionary form + とき (行[い]くとき) refers to the time before leaving or on the way to Tokyo."
+          "予約[よやく]しないと、 menutup syarat negatif di slot kedua.",
+          "予約[よやく]しないと、 closes the negative condition in slot 2."
         ],
         [
-          "行[い]けば adalah syarat pengandaian, bukan penanda waktu untuk peristiwa yang sudah terjadi.",
-          "行[い]けば expresses a condition, not a time reference for a past event."
+          "早[はや]く menerangkan waktu memesan di slot pertama.",
+          "早[はや]く modifies reserving in slot 1."
         ],
         [
-          "行[い]かないと menyatakan peringatan syarat negatif, tidak sesuai dengan kalimat narasi lampau ini.",
-          "行[い]かないと expresses a negative warning and does not fit this past narrative."
+          "Tepat. Urutannya 人気[にんき]のコンサートだから、早[はや]く予約[よやく]しないと、すぐ売[う]り切[き]れますよ。",
+          "Correct. The order is 人気[にんき]のコンサートだから、早[はや]く予約[よやく]しないと、すぐ売[う]り切[き]れますよ。"
         ]
       ]
     },
     {
       "id": "U07-MR-Q8",
-      "objectiveId": "G042",
-      "skill": "correction",
+      "objectiveId": "G047",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Seorang pelajar ingin berkata “Kalau sudah belok kanan di persimpangan, tolong telepon saya”, tetapi salah memakai 〜と sebelum kalimat permintaan. Pilih perbaikan yang tepat.",
-        "A learner wants to say “Once you turn right at the intersection, please call me,” but misused 〜と before a request. Choose the correct sentence."
+        "Susun empat potongan berikut untuk menyatakan bahwa semakin tinggi gunung, semakin dingin udaranya.",
+        "Arrange the four pieces to say the higher the mountain, the colder it gets."
       ],
-      "stem": "交差点[こうさてん]を右[みぎ]に曲[ま]がると、私[わたし]に電話[でんわ]してください。",
+      "stem": "",
+      "starOrder": {
+        "before": "山[やま]は",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "a",
+        "c",
+        "d",
+        "b"
+      ],
       "options": [
-        "交差点[こうさてん]を右[みぎ]に曲[ま]がるほど、私[わたし]に電話[でんわ]してください。",
-        "交差点[こうさてん]を右[みぎ]に曲[ま]がらないと、私[わたし]に電話[でんわ]してください。",
-        "交差点[こうさてん]を右[みぎ]に曲[ま]がりましたと、私[わたし]に電話[でんわ]してください。",
-        "交差点[こうさてん]を右[みぎ]に曲[ま]がったら、私[わたし]に電話[でんわ]してください。"
+        "高[たか]ければ",
+        "寒[さむ]くなります",
+        "高[たか]いほど、",
+        "上[うえ]が"
       ],
-      "answer": 3,
+      "answer": 2,
       "feedback": [
         [
-          "ほど tidak dipakai untuk memberi petunjuk arah yang diikuti permintaan.",
-          "ほど is not used for giving directions followed by a request."
+          "高[たか]ければ membuka pola proporsional di slot pertama.",
+          "高[たか]ければ opens the proportional pattern in slot 1."
         ],
         [
-          "曲[ま]がらないと mengubah makna menjadi “jika tidak belok kanan” dan tetap tidak alami sebelum permintaan 〜てください.",
-          "曲[ま]がらないと reverses the meaning to “if you don’t turn right” and still does not fit a 〜てください request."
+          "寒[さむ]くなります menutup perubahan suhu di slot terakhir.",
+          "寒[さむ]くなります closes the temperature change in the final slot."
         ],
         [
-          "Bentuk sopan lampau 曲[ま]がりました tidak dapat disambungkan dengan と, dan 〜と tetap melarang permintaan di klausa utama.",
-          "Polite past 曲[ま]がりました cannot attach to と, and 〜と still disallows requests in the main clause."
+          "Tepat. Urutannya 山[やま]は高[たか]ければ高[たか]いほど、上[うえ]が寒[さむ]くなります。",
+          "Correct. The order is 山[やま]は高[たか]ければ高[たか]いほど、上[うえ]が寒[さむ]くなります。"
         ],
         [
-          "Tepat. Ganti 〜と dengan 〜たら karena klausa utama berisi permintaan (電話[でんわ]してください).",
-          "Correct. Replace 〜と with 〜たら because the main clause contains a request (電話[でんわ]してください)."
+          "上[うえ]が adalah subjek bagian puncak di slot ketiga.",
+          "上[うえ]が is the subject (the top) in slot 3."
         ]
       ]
     },
     {
       "id": "U07-MR-Q9",
-      "objectiveId": "G048",
-      "skill": "correction",
+      "objectiveId": "G044",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Seorang pelajar ingin berkata “Saat hujan, saya menjemur cucian di dalam kamar”, tetapi salah menyambungkan kata benda 雨[あめ] dengan とき. Pilih perbaikan yang benar.",
-        "A learner wants to say “When it rains, I dry laundry inside the room,” but connected the noun 雨[あめ] to とき incorrectly. Choose the correct sentence."
+        "Pilih pengisi rumpang (1) untuk menanggapi rencana membeli sepeda bekas.",
+        "Choose the best option for blank (1) responding to the plan to buy a used bike."
       ],
-      "stem": "雨[あめ]なとき、洗濯物[せんたくもの]を部屋[へや]の中[なか]に干[ほ]します。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "雨[あめ]のとき、洗濯物[せんたくもの]を部屋[へや]の中[なか]に干[ほ]します。",
-        "雨[あめ]だとき、洗濯物[せんたくもの]を部屋[へや]の中[なか]に干[ほ]します。",
-        "雨[あめ]とき、洗濯物[せんたくもの]を部屋[へや]の中[なか]に干[ほ]します。",
-        "雨[あめ]ですとき、洗濯物[せんたくもの]を部屋[へや]の中[なか]に干[ほ]します。"
+        "なら",
+        "と",
+        "ば",
+        "ほど"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Kata benda seperti 雨[あめ] dihubungkan dengan とき memakai partikel の (雨[あめ]のとき).",
-          "Correct. Nouns like 雨[あめ] connect to とき with the particle の (雨[あめ]のとき)."
+          "Tepat. 買[か]うなら sangat alami untuk memberi rekomendasi toko berdasarkan premis ingin membeli.",
+          "Correct. 買[か]うなら is ideal for recommending a shop based on a buying plan."
         ],
         [
-          "だ tidak dipakai di antara kata benda dan とき.",
-          "だ is not placed between a noun and とき."
+          "と tidak alami diikuti rekomendasi おすすめです.",
+          "と does not fit a personal recommendation like おすすめです."
         ],
         [
-          "Kata benda tidak langsung ditempelkan ke とき tanpa partikel の.",
-          "A noun cannot attach directly to とき without の."
+          "ば menempel pada akar khusus, bukan bentuk kamus 買[か]う.",
+          "ば does not attach after dictionary-form 買[か]う."
         ],
         [
-          "Bentuk sopan です tidak dipakai sebelum とき.",
-          "Polite です is not used before とき."
+          "ほど tidak membentuk syarat rekomendasi.",
+          "ほど does not form a recommendation condition."
         ]
       ]
     },
     {
       "id": "U07-MR-Q10",
-      "objectiveId": "G045",
-      "skill": "exam",
+      "objectiveId": "G042",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan panduan tentang sebuah taman berikut, lalu pilih pernyataan yang paling tepat berdasarkan teks.",
-        "Read the short park guide note below and choose the statement that best matches it."
+        "Pilih pengisi rumpang (2) untuk petunjuk arah menuju toko sepeda.",
+        "Choose the best option for blank (2) for route directions to the bike shop."
       ],
-      "stem": "この公園[こうえん]は春[はる]になると桜[さくら]が咲[さ]いてとてもきれいです。早[はや]く行[い]けば静[しず]かに写真[しゃしん]が撮[と]れますが、昼[ひる]すぎは人[ひと]が多[おお]いです。ゆっくり見[み]たいなら、午前中[ごぜんちゅう]に行[い]くのがおすすめです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Bunga sakura di taman ini hanya mekar pada sore hari.",
-          "The cherry blossoms in this park only bloom in the afternoon."
-        ],
-        [
-          "Taman ini paling sepi setelah makan siang.",
-          "The park is quietest after lunchtime."
-        ],
-        [
-          "Jika datang pagi hari, pengunjung bisa memotret dengan tenang dan melihat sakura lebih santai.",
-          "If you go early in the morning, you can take photos quietly and enjoy the blossoms at a relaxed pace."
-        ],
-        [
-          "Pengunjung dilarang mengambil foto saat musim semi.",
-          "Visitors are not allowed to take photos in spring."
-        ]
+        "と",
+        "なら",
+        "ほど",
+        "しか"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "春[はる]になると桜[さくら]が咲[さ]いて menyatakan sakura mekar saat musim semi tiba, bukan hanya sore hari.",
-          "春[はる]になると桜[さくら]が咲[さ]いて says the blossoms bloom in spring, not only in the afternoon."
+          "Tepat. 左[ひだり]へ曲[ま]がると、すぐ赤[あか]い看板[かんばん]が見[み]えます adalah pola standar petunjuk arah.",
+          "Correct. 左[ひだり]へ曲[ま]がると、すぐ赤[あか]い看板[かんばん]が見[み]えます is standard for directions."
         ],
         [
-          "昼[ひる]すぎは人[ひと]が多[おお]い justru menyatakan taman ramai setelah tengah hari.",
-          "昼[ひる]すぎは人[ひと]が多[おお]い states that the park gets crowded in the afternoon."
+          "なら bukan untuk hasil visual langsung saat berbelok.",
+          "なら is not used for an immediate sight upon turning."
         ],
         [
-          "Tepat. 早[はや]く行[い]けば静[しず]かに写真[しゃしん]が撮[と]れます dan ゆっくり見[み]たいなら、午前中[ごぜんちゅう]に行[い]くのがおすすめ sama-sama menyarankan datang pagi.",
-          "Correct. Both 早[はや]く行[い]けば静[しず]かに写真[しゃしん]が撮[と]れます and ゆっくり見[み]たいなら、午前中[ごぜんちゅう]に行[い]くのがおすすめ point to going in the morning."
+          "ほど tidak dipakai untuk petunjuk jalan.",
+          "ほど is not used for directions."
         ],
         [
-          "Teks justru menyebut pengunjung bisa mengambil foto dengan tenang jika datang lebih awal.",
-          "The note actually says you can take photos quietly if you go early."
+          "しか memerlukan bentuk negatif.",
+          "しか requires a negative ending."
         ]
       ]
+    },
+    {
+      "id": "U07-MR-Q11",
+      "objectiveId": "G046",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (3) untuk peringatan bahaya jika tidak mengecek rem.",
+        "Choose the best option for blank (3) warning of danger if you don’t check the brakes."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "ないと",
+        "ると",
+        "たら",
+        "ても"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 確認[かくにん]しないと、坂道[さかみち]で危[あぶ]ないですよ memperingatkan akibat buruk bila tidak mengecek rem.",
+          "Correct. 確認[かくにん]しないと、坂道[さかみち]で危[あぶ]ないですよ warns of danger if you fail to check."
+        ],
+        [
+          "確認[かくにん]しると bukan konjugasi yang benar.",
+          "確認[かくにん]しると is not a valid form."
+        ],
+        [
+          "確認[かくにん]したら berarti “kalau mengecek, berbahaya” — terbalik!",
+          "確認[かくにん]したら means “if you check, it’s dangerous” — backward!"
+        ],
+        [
+          "確認[かくにん]しても berarti “meski dicek pun berbahaya”.",
+          "確認[かくにん]しても means “even if checked, it’s dangerous.”"
+        ]
+      ]
+    },
+    {
+      "id": "U07-MR-Q12",
+      "objectiveId": "G043",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih pengisi rumpang (4) untuk permintaan “kalau sudah ketemu sepeda bagus, perlihatkan padaku”.",
+        "Choose the best option for blank (4) for “once you find a good bike, show me too.”"
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "たら",
+        "と",
+        "ば",
+        "なら"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. 見[み]つかったら + 見[み]せてくださいね memakai たら yang cocok diikuti permintaan.",
+          "Correct. 見[み]つかったら + 見[み]せてくださいね uses たら, which pairs naturally with requests."
+        ],
+        [
+          "と tidak bisa menempel pada 見[み]つかっ dan tidak cocok dengan 〜てください.",
+          "と cannot attach to 見[み]つかっ nor pair with 〜てください."
+        ],
+        [
+          "ば tidak menempel pada batang 見[み]つかっ.",
+          "ば does not attach to 見[み]つかっ."
+        ],
+        [
+          "なら tidak menempel pada batang 見[み]つかっ.",
+          "なら does not attach to 見[み]つかっ."
+        ]
+      ]
+    },
+    {
+      "id": "U07-MR-Q13",
+      "objectiveId": "G045",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan ば: jika menekan tombol hijau ini, pintu akan terbuka.",
+        "Complete this sentence using ば: if you press this green button, the door opens."
+      ],
+      "stem": "",
+      "explanation": [
+        "Golongan 1 押[お]す berubah menjadi 押[お]せば.",
+        "Group 1 押[お]す changes to 押[お]せば."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この緑[みどり]のボタンを",
+            "after": "、ドアが開[あ]きます。"
+          }
+        ],
+        "cues": [
+          [
+            "jika menekan (押[お]す + ば)",
+            "if you press (押[お]す + ば)"
+          ]
+        ],
+        "accepted": [
+          [
+            "押[お]せば"
+          ],
+          [
+            "おせば"
+          ]
+        ],
+        "sample": "この緑[みどり]のボタンを押[お]せば、ドアが開[あ]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "押[お]すば",
+              "おすば"
+            ],
+            "feedback": [
+              "Golongan 1 mengubah す → せば: 押[お]せば.",
+              "Group 1 shifts す → せば: 押[お]せば."
+            ]
+          },
+          {
+            "patterns": [
+              "押[お]しれば",
+              "おしれば"
+            ],
+            "feedback": [
+              "Gunakan baris え dari す + ば: 押[お]せば.",
+              "Use the え-row of す + ば: 押[お]せば."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U07-MR-Q14",
+      "objectiveId": "G048",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: saat tidur di malam hari, saya selalu mengunci pintu.",
+        "Complete this sentence: when going to sleep at night, I always lock the door."
+      ],
+      "stem": "",
+      "explanation": [
+        "Karena mengunci pintu dilakukan SEBELUM tidur, pakai bentuk kamus 寝[ね]る + とき: 寝[ね]るとき.",
+        "Because locking happens BEFORE sleeping, use dictionary-form 寝[ね]る + とき: 寝[ね]るとき."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "夜[よる]、",
+            "after": "、必[かなら]ずかぎをかけます。"
+          }
+        ],
+        "cues": [
+          [
+            "saat hendak tidur (寝[ね]る + とき)",
+            "when going to bed (寝[ね]る + とき)"
+          ]
+        ],
+        "accepted": [
+          [
+            "寝[ね]るとき"
+          ],
+          [
+            "ねるとき"
+          ],
+          [
+            "寝[ね]るときに"
+          ],
+          [
+            "ねるときに"
+          ]
+        ],
+        "sample": "夜[よる]、寝[ね]るとき、必[かなら]ずかぎをかけます。",
+        "traps": [
+          {
+            "patterns": [
+              "寝[ね]たとき",
+              "ねたとき"
+            ],
+            "feedback": [
+              "寝[ね]たとき berarti setelah tertidur; mengunci pintu dilakukan sebelum tidur: 寝[ね]るとき.",
+              "寝[ね]たとき means after falling asleep; you lock the door before sleeping: 寝[ね]るとき."
+            ]
+          },
+          {
+            "patterns": [
+              "寝[ね]ますとき",
+              "ねますとき"
+            ],
+            "feedback": [
+              "Sebelum とき gunakan bentuk biasa kamus: 寝[ね]るとき.",
+              "Before とき use plain dictionary form: 寝[ね]るとき."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U07-MR-Q15",
+      "objectiveId": "G043",
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah kamu akan ikut menonton film. Jawab: kalau hujan berhenti, saya akan pergi.",
+        "Your friend asks if you will go out. Reply: if the rain stops, I will go."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah やむ ke bentuk た やんだ + ら: やんだら.",
+        "Change やむ to た-form やんだ + ら: やんだら."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "午後[ごご]、公園[こうえん]へ行[い]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ええ、雨[あめ]が",
+            "after": "、行[い]きます。"
+          }
+        ],
+        "cues": [
+          [
+            "kalau berhenti hujan (やむ + たら)",
+            "if it stops raining (やむ + たら)"
+          ]
+        ],
+        "accepted": [
+          [
+            "やんだら"
+          ],
+          [
+            "止[や]んだら"
+          ]
+        ],
+        "sample": "ええ、雨[あめ]がやんだら、行[い]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "やむたら",
+              "止[や]むたら"
+            ],
+            "feedback": [
+              "Bentuk た dari やむ adalah やんだ → やんだら.",
+              "The た-form of やむ is やんだ → やんだら."
+            ]
+          },
+          {
+            "patterns": [
+              "やんと",
+              "やむと"
+            ],
+            "feedback": [
+              "Untuk niat/rencana satu kali jika kondisi terpenuhi, gunakan やんだら.",
+              "For a one-time plan once a condition is met, use やんだら."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

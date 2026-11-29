@@ -507,83 +507,240 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "correctOptionId": "d",
-      "stem": "昨日[きのう]の夕立[ゆうだち]のとき、妹[いもうと]は雷[かみなり]の大[おお]きな音[おと]を＿＿。",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kamu menceritakan hujan deras kemarin sore saat adikmu terlihat ketakutan mendengar petir. Pilih penutup yang tepat.",
-        "You are retelling yesterday’s sudden downpour when your younger sister looked scared of the loud thunder. Choose the right ending."
+        "Susun empat potongan berikut untuk mengamati bahwa Ken sedang terlihat sangat kedinginan.",
+        "Arrange the four pieces to observe that Ken is looking very cold right now."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "窓[まど]が開[あ]いているので、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "a",
+        "d",
+        "b",
+        "c"
       ],
       "choices": [
         [
-          "怖[こわ]がります",
+          "ケンさんが",
           [
-            "怖[こわ]がります menyatakan kebiasaan umum, tidak cocok untuk adegan tertentu pada hujan kemarin.",
-            "怖[こわ]がります expresses a general habit and does not match a specific scene during yesterday’s storm."
+            "ケンさんが adalah subjek orang ketiga di slot pertama.",
+            "ケンさんが is the third-person subject in slot 1."
           ]
         ],
         [
-          "怖[こわ]がっています",
+          "寒[さむ]がって",
           [
-            "がっています menunjukkan saat ini, sedangkan 昨日[きのう]の夕立[ゆうだち]のとき menandai adegan lampau.",
-            "がっています places the scene in the present, whereas 昨日[きのう]の夕立[ゆうだち]のとき sets it in the past."
+            "Tepat. Urutannya 窓[まど]が開[あ]いているので、ケンさんがとても寒[さむ]がっています。",
+            "Correct. The order is 窓[まど]が開[あ]いているので、ケンさんがとても寒[さむ]がっています。"
           ]
         ],
         [
-          "怖[こわ]かったです",
+          "います",
           [
-            "怖[こわ]かったです menyatakan rasa takut pembicara sendiri di masa lalu, bukan reaksi adik yang diamati.",
-            "怖[こわ]かったです expresses the speaker’s own past fear rather than the sister’s observed reaction."
+            "います menutup pengamatan keadaan sekarang di slot terakhir.",
+            "います closes the present observation in the final slot."
           ]
         ],
         [
-          "怖[こわ]がっていました",
+          "とても",
           [
-            "Tepat. 怖[こわ]がっていました menggambarkan reaksi ketakutan adik yang sedang tampak pada momen lampau kemarin.",
-            "Correct. 怖[こわ]がっていました describes the sister’s visible fear unfolding during that past moment yesterday."
+            "とても menguatkan reaksi di slot kedua.",
+            "とても intensifies the reaction in slot 2."
           ]
         ]
-      ]
+      ],
+      "correctOptionId": "b"
     },
     {
       "number": 4,
+      "kind": "production",
       "skill": "correction",
-      "correctOptionId": "b",
-      "stem": "試合[しあい]の前[まえ]に、選手[せんしゅ]は（足[あし]が痛[いた]いがっています）。",
       "prompt": [
-        "Kalimat laporan tentang pemain yang sedang tampak kesakitan pada kakinya sebelum pertandingan memiliki dua kekeliruan bentuk/partikel. Pilih perbaikan yang benar.",
-        "This report about a player visibly in pain in their leg before a match has form and particle errors. Choose the correct revision."
+        "Lengkapi kalimat berikut: anak yang sendirian di sana tampak sedang merasa kesepian.",
+        "Complete this sentence: the child sitting alone looks lonely right now."
       ],
-      "choices": [
-        [
-          "試合[しあい]の前[まえ]に、選手[せんしゅ]は足[あし]が痛[いた]がっています。",
+      "stem": "",
+      "explanation": [
+        "Buang い pada 寂[さび]しい lalu tambahkan がっています: 寂[さび]しがっています.",
+        "Drop い from 寂[さび]しい and add がっています: 寂[さび]しがっています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "一人[ひとり]で座[すわ]っているあの子[こ]は、少[すこ]し",
+            "after": "。"
+          }
+        ],
+        "cues": [
           [
-            "Bentuk 痛[いた]がっています sudah benar, tetapi bagian tubuh yang terasa sakit memakai partikel を bersama 痛[いた]がる.",
-            "痛[いた]がっています is formed properly, but the hurting body part takes the particle を with 痛[いた]がる."
+            "sedang terlihat kesepian (寂[さび]しい + がっている) · sopan",
+            "is looking lonely (寂[さび]しい + がっている) · polite"
           ]
         ],
-        [
-          "試合[しあい]の前[まえ]に、選手[せんしゅ]は足[あし]を痛[いた]がっています。",
+        "accepted": [
           [
-            "Tepat. 痛[いた]い kehilangan い menjadi 痛[いた]がっています, dan bagian tubuh yang sakit ditandai dengan 足[あし]を.",
-            "Correct. 痛[いた]い drops い to form 痛[いた]がっています, and the hurting body part is marked with 足[あし]を."
+            "寂[さび]しがっています"
+          ],
+          [
+            "さびしがっています"
           ]
         ],
-        [
-          "試合[しあい]の前[まえ]に、選手[せんしゅ]は足[あし]を痛[いた]いがっています。",
-          [
-            "Partikel を sudah tepat, tetapi huruf い pada 痛[いた]い masih tersisa sebelum がっています.",
-            "The particle を is right, but the final い of 痛[いた]い was not dropped before がっています."
-          ]
-        ],
-        [
-          "試合[しあい]の前[まえ]に、選手[せんしゅ]は足[あし]を痛[いた]いです。",
-          [
-            "痛[いた]いです tidak memakai partikel を dan tidak menunjukkan pengamatan perilaku pihak ketiga.",
-            "痛[いた]いです cannot take the particle を and does not frame the pain as a third-person observation."
-          ]
+        "sample": "一人[ひとり]で座[すわ]っているあの子[こ]は、少[すこ]し寂[さび]しがっています。",
+        "traps": [
+          {
+            "patterns": [
+              "寂[さび]しいがっています",
+              "さびしいがっています"
+            ],
+            "feedback": [
+              "Hapus akhiran い sebelum がっています: 寂[さび]しがっています.",
+              "Drop final い before がっています: 寂[さび]しがっています."
+            ]
+          },
+          {
+            "patterns": [
+              "寂[さび]しいです",
+              "さびしいです"
+            ],
+            "feedback": [
+              "Untuk mengamati perasaan orang lain saat ini, gunakan 寂[さび]しがっています.",
+              "To observe someone else’s current feeling, use 寂[さび]しがっています."
+            ]
+          }
         ]
-      ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut: karena AC rusak, semua orang tampak sedang kepanasan.",
+        "Complete this sentence: since the AC is broken, everyone is looking hot right now."
+      ],
+      "stem": "",
+      "explanation": [
+        "Buang い pada 暑[あつ]い lalu tambahkan がっています: 暑[あつ]がっています.",
+        "Drop い from 暑[あつ]い and add がっています: 暑[あつ]がっています."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "エアコンが止[と]まったので、みんなとても",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang terlihat kepanasan (暑[あつ]い + がっている) · sopan",
+            "is looking hot (暑[あつ]い + がっている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "暑[あつ]がっています"
+          ],
+          [
+            "あつがっています"
+          ]
+        ],
+        "sample": "エアコンが止[と]まったので、みんなとても暑[あつ]がっています。",
+        "traps": [
+          {
+            "patterns": [
+              "暑[あつ]いがっています",
+              "あついがっています"
+            ],
+            "feedback": [
+              "Buang akhiran い sebelum がっています: 暑[あつ]がっています.",
+              "Drop final い before がっています: 暑[あつ]がっています."
+            ]
+          },
+          {
+            "patterns": [
+              "暑[あつ]くがっています",
+              "あつくがっています"
+            ],
+            "feedback": [
+              "Jangan ubah い menjadi く: 暑[あつ]がっています.",
+              "Do not change い to く: 暑[あつ]がっています."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya bagaimana reaksi Rina menerima hadiah. Jawab bahwa dia tampak sangat senang sekarang.",
+        "Your friend asks how Rina reacted to the gift. Reply that she is looking very happy."
+      ],
+      "stem": "",
+      "explanation": [
+        "Buang い dari うれしい + がっています: うれしがっています.",
+        "Drop い from うれしい + がっています: うれしがっています."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "リナさん、プレゼントを喜[よろこ]んでくれましたか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、とても",
+            "after": "よ。"
+          }
+        ],
+        "cues": [
+          [
+            "sedang terlihat senang (うれしい + がっている) · sopan",
+            "is looking delighted (うれしい + がっている) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "うれしがっています"
+          ],
+          [
+            "嬉[うれ]しがっています"
+          ]
+        ],
+        "sample": "はい、とてもうれしがっていますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "うれしいがっています",
+              "嬉[うれ]しいがっています"
+            ],
+            "feedback": [
+              "Hapus akhiran い sebelum がっています: うれしがっています.",
+              "Drop final い before がっています: うれしがっています."
+            ]
+          },
+          {
+            "patterns": [
+              "うれしいです"
+            ],
+            "feedback": [
+              "Untuk melaporkan perasaan Rina (orang ketiga) yang tampak saat ini, pakai うれしがっています.",
+              "To report Rina’s (third person) visible joy right now, use うれしがっています."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

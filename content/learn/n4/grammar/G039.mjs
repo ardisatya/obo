@@ -308,83 +308,242 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Kasir menawarkan kartu atau tunai. Ayu memilih tunai.",
-        "The cashier offers card or cash. Ayu chooses cash."
+        "Susun empat potongan berikut untuk menyatakan bahwa akhirnya kamu memilih jaket warna biru.",
+        "Arrange the four pieces to say you finally chose the blue jacket."
       ],
-      "stem": "お支払[しはら]いはどちらにしますか。",
+      "stem": "",
+      "starOrder": {
+        "before": "迷[まよ]いましたが、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "d",
+        "b",
+        "a"
+      ],
       "choices": [
         [
-          "現金[げんきん]にします。",
+          "します",
           [
-            "Tepat. 現金[げんきん]にします menyatakan tunai sebagai opsi pilihan.",
-            "Correct. 現金[げんきん]にします states cash as the chosen option."
+            "します menutup pilihan di slot terakhir.",
+            "します closes the choice in the final slot."
           ]
         ],
         [
-          "カードにします。",
+          "ジャケットに",
           [
-            "Pilihan ini menentukan pembayaran kartu, bukan uang tunai.",
-            "This selects card payment rather than paying in cash."
+            "Tepat. Urutannya 迷[まよ]いましたが、この青[あお]いジャケットにします。",
+            "Correct. The order is 迷[まよ]いましたが、この青[あお]いジャケットにします。"
           ]
         ],
         [
-          "現金[げんきん]にしません。",
+          "この",
           [
-            "Bentuk negatif ini justru menolak pembayaran dengan uang tunai.",
-            "This negative form rejects cash as the payment method."
+            "この menunjuk jaket di tangan di slot pertama.",
+            "この points to the jacket in slot 1."
           ]
         ],
         [
-          "まだ決[き]めていません。",
+          "青[あお]い",
           [
-            "Jawaban ini berarti belum menentukan pilihan cara pembayaran.",
-            "This answer means no payment choice has been made yet."
+            "青[あお]い menerangkan warna jaket di slot kedua.",
+            "青[あお]い specifies the jacket’s color in slot 2."
           ]
         ]
       ],
-      "correctOptionId": "a"
+      "correctOptionId": "b"
     },
     {
       "number": 4,
-      "skill": "nuance",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Ayu memilih ukuran M yang tersedia tanpa meminta barang diubah.",
-        "Ayu selects an available size M without asking to alter the item."
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu memilih ukuran M.",
+        "Complete this sentence to say you choose size M."
       ],
       "stem": "",
-      "choices": [
-        [
-          "サイズを小[ちい]さくします。",
-          [
-            "Kalimat ini meminta agar ukuran barang diubah menjadi lebih kecil.",
-            "This requests altering the item to make the size smaller."
-          ]
-        ],
-        [
-          "Mサイズになります。",
-          [
-            "になります menyatakan hasil berubah menjadi M, bukan memilihnya.",
-            "になります describes becoming size M rather than choosing it."
-          ]
-        ],
-        [
-          "レインコートを買[か]うことにしました。",
-          [
-            "Pola ini menyatakan keputusan tindakan membeli, bukan memilih ukuran.",
-            "This reports a decision to buy, not selecting the size option."
-          ]
-        ],
-        [
-          "Mサイズにします。",
-          [
-            "Tepat. Mサイズ adalah opsi nominal yang dipilih tanpa mengubah barang.",
-            "Correct. Mサイズ is the chosen nominal option without altering the item."
-          ]
-        ]
+      "explanation": [
+        "Menetapkan pilihan satu barang memakai N + にします: Mサイズにします.",
+        "Choosing one option uses N + にします: Mサイズにします."
       ],
-      "correctOptionId": "d"
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "試着[しちゃく]してみて、ちょうどよかったので",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memilih ukuran M (Mサイズ · Nにする) · sopan",
+            "choose size M (Mサイズ · Nにする) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "Mサイズにします"
+          ],
+          [
+            "Ｍサイズにします"
+          ]
+        ],
+        "sample": "試着[しちゃく]してみて、ちょうどよかったのでMサイズにします。",
+        "traps": [
+          {
+            "patterns": [
+              "Mサイズをします",
+              "Ｍサイズをします"
+            ],
+            "feedback": [
+              "Pola menetapkan pilihan memakai にします, bukan をします: Mサイズにします.",
+              "Choosing an option takes にします, not をします: Mサイズにします."
+            ]
+          },
+          {
+            "patterns": [
+              "Mサイズになります",
+              "Ｍサイズになります"
+            ],
+            "feedback": [
+              "になります berarti berubah jadi/terhitung menjadi; untuk memutuskan pilihan sendiri, pakai Mサイズにします.",
+              "になります means becomes/totals; to state your own choice, use Mサイズにします."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut untuk menyatakan bahwa kamu memutuskan rapat diadakan hari Kamis.",
+        "Complete this sentence to say you decide on Thursday for the meeting."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 木曜日[もくようび] + にしましょう untuk menetapkan jadwal pilihan.",
+        "Use 木曜日[もくようび] + にしましょう to settle on the chosen day."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "みんなの都合[つごう]が合[あ]うので、次[つぎ]の会議[かいぎ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mari pilih hari Kamis (木曜日[もくようび] · Nにする · ましょう)",
+            "let’s make it Thursday (木曜日[もくようび] · Nにする · ましょう)"
+          ]
+        ],
+        "accepted": [
+          [
+            "木曜日[もくようび]にしましょう"
+          ],
+          [
+            "もくようびにしましょう"
+          ],
+          [
+            "木曜日[もくようび]にします"
+          ],
+          [
+            "もくようびにします"
+          ]
+        ],
+        "sample": "みんなの都合[つごう]が合[あ]うので、次[つぎ]の会議[かいぎ]は木曜日[もくようび]にしましょう。",
+        "traps": [
+          {
+            "patterns": [
+              "木曜日[もくようび]をしましょう",
+              "もくようびをしましょう"
+            ],
+            "feedback": [
+              "Menetapkan pilihan hari memakai にしましょう: 木曜日[もくようび]にしましょう.",
+              "Choosing a day takes にしましょう: 木曜日[もくようび]にしましょう."
+            ]
+          },
+          {
+            "patterns": [
+              "木曜日[もくようび]でしましょう",
+              "もくようびでしましょう"
+            ],
+            "feedback": [
+              "Pakai partikel に sebelum しましょう: 木曜日[もくようび]にしましょう.",
+              "Use particle に before しましょう: 木曜日[もくようび]にしましょう."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Penjual bertanya hadiah mana yang kamu pilih untuk temanmu. Jawab bahwa kamu memilih saputangan.",
+        "The clerk asks which gift you choose for your friend. Reply that you will go with the handkerchief."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan ハンカチ + にします: このハンカチにします.",
+        "Use ハンカチ + にします: このハンカチにします."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "プレゼントはどちらになさいますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "きれいな色[いろ]なので、この",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "memilih saputangan (ハンカチ · Nにする) · sopan",
+            "choose the handkerchief (ハンカチ · Nにする) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "ハンカチにします"
+          ]
+        ],
+        "sample": "きれいな色[いろ]なので、このハンカチにします。",
+        "traps": [
+          {
+            "patterns": [
+              "ハンカチをします"
+            ],
+            "feedback": [
+              "Memutuskan barang belanjaan memakai にします: ハンカチにします.",
+              "Choosing an item takes にします: ハンカチにします."
+            ]
+          },
+          {
+            "patterns": [
+              "ハンカチになります"
+            ],
+            "feedback": [
+              "Untuk keputusan memilih barang sendiri, pakai ハンカチにします.",
+              "For deciding on an item yourself, use ハンカチにします."
+            ]
+          }
+        ]
+      }
     }
   ],
   "abilityPlans": {

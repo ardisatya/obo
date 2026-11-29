@@ -635,83 +635,241 @@ export default {
     },
     {
       "number": 3,
-      "skill": "application",
-      "stem": "",
+      "kind": "star-order",
+      "skill": "form",
       "prompt": [
-        "Pilih kalimat dengan 〜ば〜ほど yang menyatakan bahwa pengetahuan terus bertambah seiring semakin banyak belajar.",
-        "Choose the 〜ば〜ほど sentence stating that knowledge grows the more you study."
+        "Susun empat potongan berikut untuk menyatakan bahwa semakin banyak membaca, semakin luas kosakata.",
+        "Arrange the four pieces to say the more books you read, the more vocabulary you learn."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "日本語[にほんご]の本[ほん]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "c",
+        "b",
+        "d",
+        "a"
       ],
       "choices": [
         [
-          "いくら探[さが]しても、フォルダーが見[み]つかりません。",
+          "増[ふ]えます",
           [
-            "Belum tepat. いくら〜ても menyatakan folder tetap tidak ditemukan meski sudah dicari berkali-kali.",
-            "Not quite. いくら〜ても says the folder still cannot be found no matter how much you search."
+            "増[ふ]えます menutup hasil perkembangan di slot terakhir.",
+            "増[ふ]えます closes the growth result in the final slot."
           ]
         ],
         [
-          "勉強[べんきょう]すればするほど、知識[ちしき]が増[ふ]えます。",
+          "読[よ]むほど",
           [
-            "Tepat. 勉強[べんきょう]すればするほど (“semakin banyak belajar”) diikuti perubahan meningkat 知識[ちしき]が増[ふ]えます (“pengetahuan bertambah”).",
-            "Correct. 勉強[べんきょう]すればするほど (“the more you study”) pairs with the rising outcome 知識[ちしき]が増[ふ]えます (“knowledge grows”)."
+            "読[よ]むほど mengulang verba dalam bentuk kamus + ほど di slot kedua.",
+            "読[よ]むほど repeats the verb in dictionary form + ほど in slot 2."
           ]
         ],
         [
-          "教室[きょうしつ]が使[つか]えないので、図書館[としょかん]で勉強[べんきょう]します。",
+          "読[よ]めば",
           [
-            "Belum tepat. ので menjelaskan alasan belajar di perpustakaan, bukan pertambahan pengetahuan bertahap.",
-            "Not quite. ので explains why someone studies in the library rather than proportional knowledge growth."
+            "読[よ]めば membuka pola proporsional ば di slot pertama.",
+            "読[よ]めば opens the proportional ば pattern in slot 1."
           ]
         ],
         [
-          "勉強[べんきょう]する部屋[へや]を予約[よやく]したのに、今日[きょう]は使[つか]えません。",
+          "語彙[ごい]が",
           [
-            "Belum tepat. のに mengungkapkan kekecewaan terkait ruang belajar yang tidak bisa dipakai.",
-            "Not quite. のに expresses disappointment about an unavailable study room."
+            "Tepat. Urutannya 日本語[にほんご]の本[ほん]は読[よ]めば読[よ]むほど語彙[ごい]が増[ふ]えます。",
+            "Correct. The order is 日本語[にほんご]の本[ほん]は読[よ]めば読[よ]むほど語彙[ごい]が増[ふ]えます。"
           ]
         ]
       ],
-      "correctOptionId": "b"
+      "correctOptionId": "d"
     },
     {
       "number": 4,
-      "skill": "nuance",
-      "stem": "",
+      "kind": "production",
+      "skill": "correction",
       "prompt": [
-        "Pilih kalimat yang menekankan hubungan perubahan bertingkat (“semakin…, semakin…”), bukan sebab formal atau tujuan.",
-        "Choose the sentence that highlights a proportional, graded relationship (“the more..., the more...”), not a formal cause or purpose."
+        "Lengkapi kalimat berikut: semakin sering mendengar lagu ini, semakin kamu menyukainya.",
+        "Complete this sentence: the more you listen to this song, the more you like it."
       ],
-      "choices": [
-        [
-          "工事[こうじ]のため、今日[きょう]は学習室[がくしゅうしつ]を使[つか]えません。",
+      "stem": "",
+      "explanation": [
+        "Ulangi verba dalam pola ば + kamus + ほど: 聞[き]けば聞[き]くほど.",
+        "Repeat the verb in ば + dictionary form + ほど: 聞[き]けば聞[き]くほど."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この曲[きょく]は",
+            "after": "、好[す]きになります。"
+          }
+        ],
+        "cues": [
           [
-            "Belum tepat. のため menyatakan sebab formal penutupan ruang belajar, bukan perubahan bertingkat.",
-            "Not quite. のため states a formal cause for a closed study room, not a graded relationship."
+            "semakin didengar (聞[き]く · ば〜ほど)",
+            "the more you listen (聞[き]く · ば〜ほど)"
           ]
         ],
-        [
-          "練習[れんしゅう]すればするほど、上手[じょうず]になります。",
+        "accepted": [
           [
-            "Tepat. Pola 〜ば〜ほど menegaskan perubahan bertingkat di mana semakin tinggi porsi latihan, semakin tinggi pula kemahirannya.",
-            "Correct. 〜ば〜ほど highlights a graded progression where greater practice leads to higher proficiency."
+            "聞[き]けば聞[き]くほど"
+          ],
+          [
+            "きけばきくほど"
           ]
         ],
-        [
-          "みんなが勉強[べんきょう]できるように、部屋[へや]を片[かた]づけました。",
-          [
-            "Belum tepat. ように menyatakan tujuan merapikan ruangan, bukan perubahan sebanding.",
-            "Not quite. ように expresses the goal of tidying the room, not a proportional change."
-          ]
-        ],
-        [
-          "友達[ともだち]が手伝[てつだ]ってくれたおかげで、準備[じゅんび]が早[はや]く終[お]わりました。",
-          [
-            "Belum tepat. おかげで menyatakan syukur atas hasil baik berkat bantuan teman, bukan skala perubahan.",
-            "Not quite. おかげで expresses gratitude for a friend’s help rather than a graded relationship."
-          ]
+        "sample": "この曲[きょく]は聞[き]けば聞[き]くほど、好[す]きになります。",
+        "traps": [
+          {
+            "patterns": [
+              "聞[き]くば聞[き]くほど",
+              "きくばきくほど"
+            ],
+            "feedback": [
+              "Golongan 1 聞[き]く berubah menjadi 聞[き]けば: 聞[き]けば聞[き]くほど.",
+              "Group 1 聞[き]く becomes 聞[き]けば: 聞[き]けば聞[き]くほど."
+            ]
+          },
+          {
+            "patterns": [
+              "聞[き]けば聞[き]きほど",
+              "きけばききほど"
+            ],
+            "feedback": [
+              "Sebelum ほど, gunakan bentuk kamus 聞[き]く: 聞[き]けば聞[き]くほど.",
+              "Before ほど, use dictionary-form 聞[き]く: 聞[き]けば聞[き]くほど."
+            ]
+          }
         ]
+      }
+    },
+    {
+      "number": 5,
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat berikut dengan kata sifat い: semakin dekat ke stasiun, semakin tinggi sewanya.",
+        "Complete this sentence using an い-adjective: the closer to the station, the higher the rent."
       ],
-      "correctOptionId": "b"
+      "stem": "",
+      "explanation": [
+        "Kata sifat い memakai ければ + い + ほど: 近[ちか]ければ近[ちか]いほど.",
+        "い-adjectives use ければ + い + ほど: 近[ちか]ければ近[ちか]いほど."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "アパートは駅[えき]に",
+            "after": "、家賃[やちん]が高[たか]くなります。"
+          }
+        ],
+        "cues": [
+          [
+            "semakin dekat (近[ちか]い · ば〜ほど)",
+            "the closer (近[ちか]い · ば〜ほど)"
+          ]
+        ],
+        "accepted": [
+          [
+            "近[ちか]ければ近[ちか]いほど"
+          ],
+          [
+            "ちかければちかいほど"
+          ]
+        ],
+        "sample": "アパートは駅[えき]に近[ちか]ければ近[ちか]いほど、家賃[やちん]が高[たか]くなります。",
+        "traps": [
+          {
+            "patterns": [
+              "近[ちか]いば近[ちか]いほど",
+              "ちかいばちかいほど"
+            ],
+            "feedback": [
+              "Bentuk ば kata sifat い adalah 近[ちか]ければ: 近[ちか]ければ近[ちか]いほど.",
+              "The ば-form of an い-adjective is 近[ちか]ければ: 近[ちか]ければ近[ちか]いほど."
+            ]
+          },
+          {
+            "patterns": [
+              "近[ちか]ければ近[ちか]くほど",
+              "ちかければちかくほど"
+            ],
+            "feedback": [
+              "Sebelum ほど, pertahankan bentuk kamus 近[ちか]い: 近[ちか]ければ近[ちか]いほど.",
+              "Before ほど, keep dictionary-form 近[ちか]い: 近[ちか]ければ近[ちか]いほど."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "kind": "production",
+      "skill": "exam",
+      "prompt": [
+        "Temanmu bertanya apakah olahraga itu jadi menyenangkan setelah dijalani. Jawab: semakin sering dilakukan, semakin seru.",
+        "Your friend asks if that sport gets more fun. Reply: the more you do it, the more fun it becomes."
+      ],
+      "stem": "",
+      "explanation": [
+        "Bentuk ば する adalah すれば → すればするほど (atau やればやるほど).",
+        "The ば-form of する is すれば → すればするほど (or やればやるほど)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "バドミントンは続[つづ]けると面白[おもしろ]くなりますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "、面白[おもしろ]くなりますよ。"
+          }
+        ],
+        "cues": [
+          [
+            "semakin dilakukan (する／やる · ば〜ほど)",
+            "the more you do it (する / やる · ば〜ほど)"
+          ]
+        ],
+        "accepted": [
+          [
+            "すればするほど"
+          ],
+          [
+            "やればやるほど"
+          ]
+        ],
+        "sample": "はい、すればするほど、面白[おもしろ]くなりますよ。",
+        "traps": [
+          {
+            "patterns": [
+              "するばするほど",
+              "やるばやるほど"
+            ],
+            "feedback": [
+              "Bentuk ば dari する adalah すれば (dan やる → やれば): すればするほど.",
+              "The ば-form of する is すれば (and やる → やれば): すればするほど."
+            ]
+          },
+          {
+            "patterns": [
+              "すればしほど",
+              "やればやりほど"
+            ],
+            "feedback": [
+              "Sebelum ほど, pakai bentuk kamus する／やる: すればするほど.",
+              "Before ほど, use dictionary form する / やる: すればするほど."
+            ]
+          }
+        ]
+      }
     }
   ]
 };
