@@ -242,11 +242,15 @@ export default {
           },
           {
             "questionId": "G015-Q6",
-            "heading": "Memperbaiki pengumuman kelas"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G015-Q7",
-            "heading": "Memilih waktu mulai dari jadwal"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G015-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -419,38 +423,121 @@ export default {
       ]
     },
     {
-      "prompt": "Panitia ingin mengumumkan bahwa kelas (授業[じゅぎょう]) mulai pukul sepuluh pagi dengan pola からです. Pilih revisi yang memperbaiki letak から dan mempertahankan jamnya.",
-      "stem": "授業[じゅぎょう]はから午前[ごぜん]十時[じゅうじ]です。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut jam buka toko.",
+      "stem": "",
+      "starOrder": {
+        "before": "この店[みせ]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "授業[じゅぎょう]は午前[ごぜん]十時[じゅうじ]からです。",
-        "授業[じゅぎょう]は午前[ごぜん]九時[くじ]からです。",
-        "授業[じゅぎょう]は午前[ごぜん]から十時[じゅうじ]です。",
-        "授業[じゅぎょう]は午後[ごご]十時[じゅうじ]からです。"
+        "から",
+        "毎日[まいにち]",
+        "です",
+        "十時[じゅうじ]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. から berada setelah seluruh frasa 午前[ごぜん]十時[じゅうじ], sehingga jam mulai tetap pukul 10.00.",
-        "Posisi から sudah tepat. 九時[くじ] mengubah jam mulai menjadi pukul sembilan.",
-        "午前[ごぜん]十時[じゅうじ] perlu dibaca sebagai satu frasa pukul sepuluh pagi. Taruh から setelah 十時[じゅうじ].",
-        "Posisi から sudah tepat. 午後[ごご] memberi arti pukul sepuluh malam pada frasa ini."
+        "Tepat. Urutannya この店[みせ]は毎日[まいにち]十時[じゅうじ]からです。",
+        "毎日[まいにち] berada di slot pertama.",
+        "です menutup kalimat di slot terakhir.",
+        "十時[じゅうじ] menyebut jam mulai di slot kedua sebelum から."
       ]
     },
     {
-      "prompt": "Pada hari kunjungan kampus, sesi pengarahan (説明会[せつめいかい]) mulai pukul 10.30 dan tur (見学[けんがく]) mulai pukul 13.30. Pilih pengumuman yang menyampaikan waktu mulai tur.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pengumuman berikut bahwa ujian dimulai mulai pukul 10.",
       "stem": "",
-      "options": [
-        "見学[けんがく]は午前[ごぜん]十時半[じゅうじはん]からです。",
-        "説明会[せつめいかい]は午前[ごぜん]十時半[じゅうじはん]からです。",
-        "見学[けんがく]は午後[ごご]一時[いちじ]からです。",
-        "見学[けんがく]は午後[ごご]一時半[いちじはん]からです。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Kalimat ini menyebut tur, tetapi 午前[ごぜん]十時半[じゅうじはん] adalah jam mulai sesi pengarahan.",
-        "Kegiatan dan waktunya sesuai untuk sesi pengarahan. Pengumuman yang diminta membahas tur.",
-        "午後[ごご]一時[いちじ] adalah pukul 13.00. Tur mulai setengah jam sesudahnya.",
-        "Tepat. 見学[けんがく] adalah tur dan 午後[ごご]一時半[いちじはん]から menyebut pukul 13.30 sebagai waktu mulainya."
-      ]
+      "explanation": "Tandai waktu mulai 十時[じゅうじ] dengan から: 十時[じゅうじ]から.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あしたのテストは",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "mulai pukul 10 (十時[じゅうじ])"
+        ],
+        "accepted": [
+          [
+            "十時[じゅうじ]から"
+          ],
+          [
+            "10時[じゅうじ]から"
+          ]
+        ],
+        "sample": "あしたのテストは十時[じゅうじ]からです。",
+        "traps": [
+          {
+            "patterns": [
+              "十時[じゅうじ]まで"
+            ],
+            "feedback": "まで berarti “sampai”, sedangkan soal meminta waktu mulai (“mulai pukul 10”): 十時[じゅうじ]から."
+          },
+          {
+            "patterns": [
+              "十時[じゅうじ]に"
+            ],
+            "feedback": "Di depan です untuk menyebut waktu mulai, gunakan から: 十時[じゅうじ]から."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu bahwa kelas bahasa Jepang dimulai mulai hari Selasa.",
+      "stem": "",
+      "explanation": "Pasangkan 火曜日[かようび] dengan から lalu tutup dengan です: 火曜日[かようび]からです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日本語[にほんご]のクラスは何曜日[なんようび]からですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "mulai hari Selasa (火曜日[かようび]) · sopan"
+        ],
+        "accepted": [
+          [
+            "火曜日[かようび]からです"
+          ]
+        ],
+        "sample": "火曜日[かようび]からです。",
+        "traps": [
+          {
+            "patterns": [
+              "火曜日[かようび]までです"
+            ],
+            "feedback": "Pertanyaan 何曜日[なんようび]から menanyakan hari mulai, bukan batas akhir: 火曜日[かようび]からです."
+          },
+          {
+            "patterns": [
+              "火曜日[かようび]にです"
+            ],
+            "feedback": "Partikel に tidak langsung diikuti です. Untuk “mulai hari Selasa”, pakai 火曜日[かようび]からです."
+          }
+        ]
+      }
     }
   ],
   "summary": [

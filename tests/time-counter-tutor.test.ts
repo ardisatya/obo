@@ -1,6 +1,5 @@
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {expect,it,vi} from 'vitest';
 import GuidedLesson from '../src/LearnLesson';
@@ -11,26 +10,33 @@ import {loadAuthoredLessons} from '../scripts/learn-sources.mjs';
 vi.mock('../src/learn-tokenizer',()=>({useLearnWords:()=>({words:undefined,pending:false})}));
 const source=(await import('../content/learn/grammar-v2/'+'G018.mjs')).default;
 const clockSource=(await import('../content/learn/grammar-v2/'+'G013.mjs')).default;
-const base=(await loadAuthoredLessons()).find(x=>x.id==='G018')!;
+const authored=await loadAuthoredLessons();
+const base=authored.find(x=>x.id==='G018')!;
 const noop=()=>{};
 async function render(script:'kana'|'kanji'='kanji',legacy=false,practice:any=null){
  const patch:any=structuredClone(source);if(legacy){delete patch.timeCounterPages;delete patch.meaningPage;}
  const inventory=JSON.parse(await readFile('content/learn/n5/inventory.json','utf8'));
- const lesson={...composeLessonV2(base,patch),...inventory.grammar.find((x:any)=>x.id==='G018'),questionCount:4,previousId:null,nextId:null};
+ const composed=composeLessonV2(base,patch);
+ const lesson={...composed,...inventory.grammar.find((x:any)=>x.id==='G018'),questionCount:composed.questions.length,previousId:null,nextId:null};
  return renderToStaticMarkup(createElement(LearnScriptContext.Provider,{value:script},createElement(GuidedLesson,{
   lesson,progress:{read:false,completed:false,latest:null,best:null},busy:false,active:true,practice,focusRequest:0,script,scriptBusy:false,onScriptChange:noop,onStart:noop,onRestart:noop,onAnswer:noop,onLesson:noop,onBack:noop,
  })));
 }
-it('composes the seven time-counter pages without changing scored questions or feedback',()=>{
- expect((composeLessonV2(base,source).teaching as any).timeCounterPages.tutor).toBeDefined();
- expect(createHash('sha256').update(JSON.stringify(source.questions)).digest('hex')).toBe('b9266c2a9d16530fee15ae08a6903a3ab6a4b59e4fc48b573c3465d1df053e10');
+it('composes the seven time-counter pages with synced multi-format practice headings',()=>{
+ const composed=composeLessonV2(base,source);
+ const tutor=(composed.teaching as any).timeCounterPages.tutor;
+ expect(tutor).toBeDefined();
+ expect(composed.questions.map(q=>q.kind??'mcq')).toEqual(['mcq','mcq','star-order','production','production']);
+ expect(tutor.practice.headings.map((h:any)=>h.questionId)).toEqual(composed.questions.map(q=>q.id));
 });
 it('describes the exact clock times in G013 as a time diagram',()=>{
  const html=renderToStaticMarkup(createElement(TimeCounterMeaning,{data:clockSource.timeCounterPages.tutor.meaning}));
  expect(html).toContain('aria-label="Skema waktu"');
  expect(html).toContain('Jam sekarang, 09.15');
  expect(html).toContain('Kelas dimulai pukul 09.30');
- expect(createHash('sha256').update(JSON.stringify(clockSource.questions)).digest('hex')).toBe('1d0ceeb56c0aa683ac3bd7d8d548cb69be7afaaf225f759303f331619dc2ab48');
+ const clockComposed=composeLessonV2(authored.find(x=>x.id==='G013')!,clockSource);
+ expect(clockComposed.questions.map(q=>q.kind??'mcq')).toEqual(['mcq','mcq','star-order','production','production']);
+ expect((clockComposed.teaching as any).timeCounterPages.tutor.practice.headings.map((h:any)=>h.questionId)).toEqual(clockComposed.questions.map(q=>q.id));
 });
 it('renders two clock endpoints and an interval without treating duration as a third clock point',async()=>{
  const html=await render(),text=html.replace(/<[^>]+>/gu,'');

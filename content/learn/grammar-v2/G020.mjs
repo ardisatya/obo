@@ -281,11 +281,15 @@ export default {
           },
           {
             "questionId": "G020-Q6",
-            "heading": "Memeriksa pesan pulang"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G020-Q7",
-            "heading": "Rencana ke pasar"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G020-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -466,38 +470,123 @@ export default {
       ]
     },
     {
-      "prompt": "Pesan ini dimaksudkan untuk menyatakan “Hari ini saya tidak akan pulang.” Perbaiki bagian kata kerjanya.",
-      "stem": "今日[きょう]は帰[かえ]りますません。",
-      "options": [
-        "帰[かえ]ません",
-        "帰[かえ]りません",
-        "帰[かえ]ります",
-        "帰[かえ]るません"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyatakan bahwa kamu tidak minum kopi malam hari.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 1,
+      "options": [
+        "を",
+        "夜[よる]は",
+        "飲[の]みません",
+        "コーヒー"
+      ],
+      "answer": 0,
       "feedback": [
-        "Untuk 帰[かえ]る yang berarti pulang, bentuk ～ます adalah 帰[かえ]ります. Bagian り tetap diperlukan pada bentuk negatifnya.",
-        "帰[かえ]ります memakai pangkal 帰[かえ]り. Ganti ます dengan ません dan pertahankan pangkalnya.",
-        "帰[かえ]ります gramatikal, tetapi menyatakan bahwa penutur akan pulang hari ini. Pesannya bermaksud menyangkal kegiatan itu.",
-        "Bentuk ini menambahkan ません langsung pada bentuk kamus 帰[かえ]る. Gunakan pangkal 帰[かえ]り sebagai tempat menempelkan akhiran."
+        "Tepat. Urutannya わたしは夜[よる]はコーヒーを飲[の]みません。",
+        "夜[よる]は mengawali keterangan waktu di slot pertama.",
+        "飲[の]みません adalah verba negatif sopan di slot terakhir.",
+        "コーヒー adalah objek di slot kedua sebelum を."
       ]
     },
     {
-      "prompt": "Kamu dan seorang kenalan sudah membicarakan rencana pergi ke pasar besok. Setelah jadwalmu berubah, kamu mengirim pesan untuk mengatakan dengan sopan bahwa besok kamu tidak akan pergi. Lengkapi pesanmu.",
-      "stem": "明日[あした]は＿＿。",
-      "options": [
-        "行[い]きます",
-        "帰[かえ]りません",
-        "行[い]くません",
-        "行[い]きません"
-      ],
-      "answer": 3,
-      "feedback": [
-        "行[い]きます sopan dan menyatakan rencana pergi. Pesan yang diminta menyatakan bahwa kamu batal pergi besok.",
-        "帰[かえ]りません sudah berbentuk negatif sopan. 帰[かえ]る berarti pulang, sementara kegiatan yang dibicarakan adalah pergi ke pasar.",
-        "行[い]く adalah bentuk kamus. Bentuk ～ます-nya ialah 行[い]きます, jadi ません mengikuti pangkal 行[い]き.",
-        "行[い]きません menyatakan dengan sopan bahwa kamu tidak akan pergi. 明日[あした]は memberi tahu bahwa rencana itu berlaku untuk besok."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan secara sopan bahwa kamu tidak menonton TV setiap hari.",
+      "stem": "",
+      "explanation": "Bentuk negatif sopan dari 見[み]ます adalah 見[み]ません.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "あまりテレビを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak menonton (見[み]る · negatif sopan)"
+        ],
+        "accepted": [
+          [
+            "見[み]ません"
+          ]
+        ],
+        "sample": "あまりテレビを見[み]ません。",
+        "traps": [
+          {
+            "patterns": [
+              "見[み]ますではありません",
+              "見[み]るではありません"
+            ],
+            "feedback": "Untuk verba sopan, ubah ます menjadi ません (bukan ではありません): 見[み]ません."
+          },
+          {
+            "patterns": [
+              "見[み]ます"
+            ],
+            "feedback": "あまり memerlukan bentuk negatif sopan: 見[み]ません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apakah kamu sarapan setiap pagi. Jawab sopan bahwa kamu tidak sarapan.",
+      "stem": "",
+      "explanation": "Ubah 食[た]べます menjadi bentuk negatif sopan 食[た]べません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "毎朝[まいあさ]、朝[あさ]ごはんを食[た]べますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "tidak makan (食[た]べる · negatif sopan)"
+        ],
+        "accepted": [
+          [
+            "食[た]べません"
+          ],
+          [
+            "朝[あさ]ごはんを食[た]べません"
+          ]
+        ],
+        "sample": "いいえ、食[た]べません。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べます"
+            ],
+            "feedback": "いいえ memerlukan bentuk negatif sopan 食[た]べません."
+          },
+          {
+            "patterns": [
+              "食[た]べではありません",
+              "食[た]べますではありません"
+            ],
+            "feedback": "Negatif sopan dari 食[た]べます adalah 食[た]べません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

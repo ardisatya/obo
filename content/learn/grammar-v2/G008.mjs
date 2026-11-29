@@ -217,11 +217,15 @@ export default {
           },
           {
             "questionId": "G008-Q6",
-            "heading": "Menyebut payung"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G008-Q7",
-            "heading": "Tas di rak belakang"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G008-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -376,38 +380,124 @@ export default {
       ]
     },
     {
-      "prompt": "Nori menunjuk payung yang sedang dipegang Aki di ujung seberang meja panjang. Nori mencoba menyebut “payung itu”. Pilih perbaikan yang tetap menunjuk payung yang sama dan menyertakan 傘[かさ] tepat setelah kata tunjuk.",
-      "stem": "それ傘[かさ]",
-      "options": [
-        "この傘[かさ]",
-        "それ",
-        "あの傘[かさ]",
-        "その傘[かさ]"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menerangkan tas yang sedang kamu pegang.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "この傘[かさ] adalah frasa lengkap untuk payung dekat penutur. Payung yang dimaksud berada di tangan Aki, lawan bicara Nori.",
-        "それ dapat menunjuk payung di tangan Aki. Tugas ini juga meminta nomina 傘[かさ] disebut dalam frasa yang sama.",
-        "あの傘[かさ] adalah frasa lengkap untuk payung yang jauh dari kedua orang. Payung ini dekat dengan Aki.",
-        "Tepat. その sesuai untuk payung dekat Aki sebagai lawan bicara, dan 傘[かさ] langsung sesudahnya menyebut jenis benda."
-      ]
-    },
-    {
-      "prompt": "Rui dan Emi berdiri di dua meja berbeda di bagian depan kelas. Rui menunjuk tas miliknya yang ada di rak belakang, jauh dari mereka berdua. Lengkapi ucapannya, “Tas di sana itu milik saya.”",
-      "stem": "＿＿鞄[かばん]は私[わたし]の鞄[かばん]です。",
       "options": [
-        "あの",
+        "かばんは",
         "この",
-        "その",
-        "あれ"
+        "です",
+        "私[わたし]の"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. あの berada tepat sebelum 鞄[かばん] dan sesuai untuk tas di rak yang jauh dari keduanya.",
-        "この cocok untuk tas yang dekat dengan Rui sebagai penutur. Tasnya berada di rak belakang.",
-        "その cocok untuk tas yang dekat dengan Emi sebagai pendengar. Rak itu jauh dari Emi juga.",
-        "あれ sesuai untuk menunjuk benda yang jauh jika dipakai sendiri. Karena isian langsung diikuti 鞄[かばん], gunakan あの."
+        "Tepat. Urutannya すみません、このかばんは私[わたし]のです。",
+        "この langsung menempel di depan nomina かばん pada slot pertama.",
+        "です menutup kalimat sopan di slot terakhir.",
+        "私[わたし]の menyatakan pemilik tas di slot ketiga."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menunjuk buku catatan di dekat lawan bicaramu.",
+      "stem": "",
+      "explanation": "Karena nomina ノート langsung menyertainya dan dekat lawan bicara, gunakan その: そのノート.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "は先生[せんせい]のです。"
+          }
+        ],
+        "cues": [
+          "buku catatan (ノート) dekat lawan bicara"
+        ],
+        "accepted": [
+          [
+            "そのノート"
+          ]
+        ],
+        "sample": "そのノートは先生[せんせい]のです。",
+        "traps": [
+          {
+            "patterns": [
+              "それノート",
+              "それのノート"
+            ],
+            "feedback": "Sebelum nomina langsung, ganti それ menjadi その: そのノート."
+          },
+          {
+            "patterns": [
+              "このノート"
+            ],
+            "feedback": "この untuk benda dekat pembicara. Untuk benda dekat lawan bicara, pakai そのノート."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu menunjuk sebuah payung di pojok ruangan yang jauh dari kalian berdua. Jawab pertanyaannya dengan menunjuk payung yang sama.",
+      "stem": "",
+      "explanation": "Payung yang jauh dari keduanya memakai あの + 傘[かさ]: あの傘[かさ]はリナさんのです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あの傘[かさ]はだれのですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "payung di sana (傘[かさ]) milik Rina (リナさん)"
+        ],
+        "accepted": [
+          [
+            "あの傘[かさ]はリナさんのです"
+          ],
+          [
+            "あの傘[かさ]はリナさんの傘[かさ]です"
+          ]
+        ],
+        "sample": "あの傘[かさ]はリナさんのです。",
+        "traps": [
+          {
+            "patterns": [
+              "あれ傘[かさ]はリナさんのです",
+              "あれの傘[かさ]はリナさんのです"
+            ],
+            "feedback": "Sebelum nomina 傘[かさ], gunakan あの bukan あれ: あの傘[かさ]はリナさんのです."
+          },
+          {
+            "patterns": [
+              "この傘[かさ]はリナさんのです",
+              "その傘[かさ]はリナさんのです"
+            ],
+            "feedback": "Payung berada jauh dari kalian berdua, jadi tetap memakai あの傘[かさ]."
+          }
+        ]
+      }
     }
   ],
   "goal": "Memilih この・その・あの menurut posisi benda dan memasangkannya dengan nomina yang menyebut jenis benda.",

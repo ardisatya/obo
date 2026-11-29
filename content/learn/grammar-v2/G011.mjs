@@ -227,11 +227,15 @@ export default {
           },
           {
             "questionId": "G011-Q6",
-            "heading": "Alat tulis Haru"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G011-Q7",
-            "heading": "Di meja informasi"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G011-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -396,38 +400,124 @@ export default {
       ]
     },
     {
-      "prompt": "Haru memegang satu alat tulis di dalam sarung buram. Temannya tahu isinya. Perbaiki pertanyaannya agar ia menawarkan dua pilihan dengan sopan. Tunjuk benda yang dipegang Haru dan pertahankan urutan pensil lalu bolpoin.",
-      "stem": "これは鉛筆[えんぴつ]です、ボールペンですか。",
-      "options": [
-        "これは鉛筆[えんぴつ]ですか。",
-        "これはボールペンですか、鉛筆[えんぴつ]ですか。",
-        "これは鉛筆[えんぴつ]ですか、ボールペン。",
-        "これは鉛筆[えんぴつ]ですか、ボールペンですか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi pertanyaan dua pilihan tentang minuman.",
+      "stem": "",
+      "starOrder": {
+        "before": "これは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "紅茶[こうちゃ]",
+        "コーヒー",
+        "ですか",
+        "ですか、"
+      ],
+      "answer": 0,
       "feedback": [
-        "Ini pertanyaan sopan tentang kemungkinan pensil. Tugas ini juga meminta pilihan bolpoin.",
-        "Kedua pilihan sudah diakhiri dengan ですか. Tugas meminta pensil disebut sebelum bolpoin.",
-        "Nomina dan urutannya sudah sesuai. Bagian ボールペン masih perlu diakhiri dengan ですか agar pola lengkap.",
-        "Tepat. Topik dan urutan pilihan tetap sama. Kini 鉛筆[えんぴつ] dan ボールペン sama-sama diakhiri dengan ですか."
+        "Tepat. Urutannya これはコーヒーですか、紅茶[こうちゃ]ですか。",
+        "コーヒー adalah pilihan pertama di slot pertama.",
+        "ですか menutup pilihan kedua di slot terakhir.",
+        "ですか、 memisahkan pilihan pertama dari pilihan kedua."
       ]
     },
     {
-      "prompt": "Di meja informasi, petugas memegang satu benda dari rak khusus tas dan payung. Hina sedang duduk beberapa langkah dari meja. Lengkapi pertanyaan sopan Hina, “Itu tas atau payung?” dengan pola dua pilihan yang lengkap.",
-      "stem": "それは鞄[かばん]ですか、傘[かさ]＿＿。",
-      "options": [
-        "です",
-        "ですか",
-        "か",
-        "かです"
-      ],
-      "answer": 1,
-      "feedback": [
-        "です menyatakan bahwa benda itu payung. Dalam pola yang diminta, kemungkinan payung juga perlu ditanyakan.",
-        "Tepat. 傘[かさ]ですか menjadi pilihan kedua dan sejajar dengan 鞄[かばん]ですか.",
-        "か menandai pertanyaan. Pada pola lengkap yang dilatih, nomina diikuti です dahulu, lalu か.",
-        "Urutannya perlu dibalik. Tempatkan です sebelum か untuk menutup pilihan kedua."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pertanyaan dua pilihan untuk memastikan apakah buku itu milik Ken atau milik Rina.",
+      "stem": "",
+      "explanation": "Tutup pilihan pertama dengan ですか、 lalu pilihan kedua dengan ですか: ケンさんのですか、リナさんのですか.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "この本[ほん]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "milik Ken (ケンさんの) atau milik Rina (リナさんの)"
+        ],
+        "accepted": [
+          [
+            "ケンさんのですか、リナさんのですか"
+          ],
+          [
+            "ケンさんのですかリナさんのですか"
+          ]
+        ],
+        "sample": "この本[ほん]はケンさんのですか、リナさんのですか。",
+        "traps": [
+          {
+            "patterns": [
+              "ケンさんのとリナさんのですか"
+            ],
+            "feedback": "と berarti “dan”, bukan pilihan “atau”. Pisahkan dua pilihan dengan ですか、〜ですか."
+          },
+          {
+            "patterns": [
+              "ケンさんですか、リナさんですか"
+            ],
+            "feedback": "Tambahkan の untuk menyatakan kepemilikan (“milik Ken atau milik Rina”): ケンさんのですか、リナさんのですか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Kamu tidak yakin apakah barang di meja itu pena atau pensil. Ajukan pertanyaan dua pilihan kepada temanmu.",
+      "stem": "",
+      "explanation": "Susun ペンですか、鉛筆[えんぴつ]ですか setelah それは.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "テーブルの上[うえ]に何[なに]かありますね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "それは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pena (ペン) atau pensil (鉛筆[えんぴつ])"
+        ],
+        "accepted": [
+          [
+            "ペンですか、鉛筆[えんぴつ]ですか"
+          ],
+          [
+            "ペンですか鉛筆[えんぴつ]ですか"
+          ]
+        ],
+        "sample": "それはペンですか、鉛筆[えんぴつ]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "ペンと鉛筆[えんぴつ]ですか"
+            ],
+            "feedback": "Untuk menanyakan pilihan A atau B, gunakan ですか、〜ですか (bukan と): ペンですか、鉛筆[えんぴつ]ですか."
+          },
+          {
+            "patterns": [
+              "ペンか鉛筆[えんぴつ]です"
+            ],
+            "feedback": "Sebagai pertanyaan pilihan langsung kepada lawan bicara, tutup masing-masing dengan ですか: ペンですか、鉛筆[えんぴつ]ですか."
+          }
+        ]
+      }
     }
   ],
   "goal": "Mengajukan satu pertanyaan alternatif sopan dengan dua predikat nomina dan memahami jawaban yang menyebut pilihan yang sesuai.",

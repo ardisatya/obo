@@ -1,3 +1,30 @@
+const passage = {
+  "id": "N5-U01-P1",
+  "title": [
+    "Perkenalan di kelas bahasa Jepang",
+    "Introductions in Japanese class"
+  ],
+  "segments": [
+    "はじめまして。わたし",
+    {
+      "blank": 1
+    },
+    "ディナです。インドネシア人[じん]",
+    {
+      "blank": 2
+    },
+    "。さくら大学[だいがく]",
+    {
+      "blank": 3
+    },
+    "学生[がくせい]です。リナさん",
+    {
+      "blank": 4
+    },
+    "学生[がくせい]です。"
+  ]
+};
+
 export default {
   "id": "U01-MR",
   "unitId": "U01",
@@ -8,106 +35,106 @@ export default {
   "questions": [
     {
       "id": "U01-MR-Q1",
-      "objectiveId": "G002",
-      "skill": "nuance",
+      "objectiveId": "G001",
+      "skill": "context",
       "prompt": [
-        "Di meja pendaftaran, petugas mengira Ken masih pelajar, padahal ia sudah bekerja sebagai pegawai perusahaan. Pilih jawaban sopan untuk meluruskan anggapan itu.",
-        "At the registration desk, the clerk assumes Ken is still a student, even though he already works as a company employee. Choose the polite reply to correct that assumption."
+        "Saat giliran berkenalan di kelas baru, Hana ingin menyebut namanya secara sopan. Pilih ucapan yang tepat.",
+        "When it is her turn to introduce herself in a new class, Hana wants to state her name politely. Choose the right reply."
       ],
-      "stem": "いいえ、＿＿。",
+      "stem": "A：はじめまして。お名前[なまえ]は？\nB：はじめまして。＿＿。",
       "options": [
-        "学生[がくせい]ではありません",
-        "学生[がくせい]です",
-        "学生[がくせい]ですか",
-        "学生[がくせい]もです"
+        "ハナ",
+        "ハナです",
+        "ですハナ",
+        "ハナですか"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. N + ではありません menyangkal status yang keliru dengan sopan.",
-          "Correct. N + ではありません politely negates an incorrect status."
+          "ハナ saja belum sopan untuk perkenalan di kelas. Tambahkan です.",
+          "ハナ alone is not polite for a class introduction. Add です."
         ],
         [
-          "学生[がくせい]です justru membenarkan bahwa Ken pelajar, bukan menyangkalnya.",
-          "学生[がくせい]です confirms that Ken is a student rather than denying it."
+          "Tepat. ハナです menyebut nama dengan sopan pada pertemuan pertama.",
+          "Correct. ハナです politely states her name at a first meeting."
         ],
         [
-          "学生[がくせい]ですか adalah pertanyaan untuk memastikan, bukan penyangkalan.",
-          "学生[がくせい]ですか is a confirmation question, not a negation."
+          "です selalu diletakkan di belakang nomina, bukan di depannya.",
+          "です always comes after the noun, never before it."
         ],
         [
-          "Partikel も tidak dipakai langsung di depan です untuk menyangkal status.",
-          "The particle も is not placed directly before です to negate a status."
+          "ハナですか berbentuk pertanyaan, bukan pernyataan nama diri.",
+          "ハナですか is a question rather than stating your own name."
         ]
       ]
     },
     {
       "id": "U01-MR-Q2",
-      "objectiveId": "G006",
+      "objectiveId": "G002",
       "skill": "nuance",
       "prompt": [
-        "Rina baru saja mengatakan bahwa ia pelajar (リナさんは学生[がくせい]です。). Ternyata Yuta juga pelajar. Pilih partikel yang menambahkan Yuta dengan status yang sama.",
-        "Rina just said that she is a student (リナさんは学生[がくせい]です。). It turns out Yuta is also a student. Choose the particle that adds Yuta with the same status."
+        "Petugas mengira Ken masih pelajar, padahal ia pegawai perusahaan. Pilih penyangkalan sopan yang paling tepat.",
+        "The clerk thinks Ken is still a student, though he is a company employee. Choose the best polite negation."
       ],
-      "stem": "ユタさん（　）学生[がくせい]です。",
+      "stem": "A：ケンさんは学生[がくせい]ですか。\nB：いいえ、学生[がくせい]＿＿。",
       "options": [
-        "は",
-        "も",
-        "の",
-        "か"
+        "です",
+        "ですか",
+        "ではありません",
+        "もあります"
       ],
-      "answer": 1,
+      "answer": 2,
       "feedback": [
         [
-          "は hanya mengganti topik ke Yuta tanpa menyampaikan makna “juga”.",
-          "は simply shifts the topic to Yuta without adding the meaning “also.”"
+          "です membenarkan bahwa ia pelajar, bertentangan dengan いいえ.",
+          "です confirms he is a student, contradicting いいえ."
         ],
         [
-          "Tepat. も menggantikan は untuk menambahkan orang lain yang memiliki status sama.",
-          "Correct. も replaces は to add another person who shares the same status."
+          "ですか membentuk pertanyaan, bukan jawaban penyangkalan.",
+          "ですか makes a question, not a negative answer."
         ],
         [
-          "の menghubungkan dua nomina (kepemilikan atau afiliasi), bukan menambahkan orang dengan status sama.",
-          "の links two nouns (possession or affiliation) rather than adding someone with the same status."
+          "Tepat. 学生[がくせい]ではありません menyangkal status secara sopan.",
+          "Correct. 学生[がくせい]ではありません politely negates the status."
         ],
         [
-          "か diletakkan di akhir kalimat untuk bertanya, bukan di belakang nama topik.",
-          "か goes at the end of a sentence to ask a question, not after a topic name."
+          "もあります tidak dipakai untuk menyangkal identitas nomina.",
+          "もあります is not used to negate noun identity."
         ]
       ]
     },
     {
       "id": "U01-MR-Q3",
-      "objectiveId": "G005",
-      "skill": "correction",
+      "objectiveId": "G003",
+      "skill": "context",
       "prompt": [
-        "Ani adalah pelajar di Universitas Sakura (さくら大学[だいがく]). Pilih susunan nomina yang benar untuk menyatakan “pelajar Universitas Sakura”.",
-        "Ani is a student at Sakura University (さくら大学[だいがく]). Choose the correct noun order for “a student of Sakura University.”"
+        "Baca percakapan tentang anggota baru klub berikut, lalu pilih partikel yang tepat.",
+        "Read this conversation about a new club member and choose the right particle."
       ],
-      "stem": "アニさんは＿＿です。",
+      "stem": "A：あちらの人[ひと]はだれですか。\nB：ユタさん＿＿。ユタさん＿＿会社員[かいしゃいん]です。",
       "options": [
-        "学生[がくせい]のさくら大学[だいがく]",
-        "さくら大学[だいがく]の学生[がくせい]",
-        "さくら大学[だいがく]は学生[がくせい]",
-        "さくら大学[だいがく]も学生[がくせい]"
+        "です ／ は",
+        "は ／ です",
+        "の ／ は",
+        "です ／ の"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Urutannya terbalik. Dalam N1 の N2, inti yang diterangkan diletakkan di belakang (学生[がくせい]), sedangkan penjelas lembaga di depan.",
-          "The order is reversed. In N1 の N2, the main noun comes second (学生[がくせい]), and the institution modifier comes first."
+          "Tepat. ユタさんです menyebut nama, lalu ユタさんは menandai Yuta sebagai topik kalimat kedua.",
+          "Correct. ユタさんです gives his name, then ユタさんは marks Yuta as the topic of the second sentence."
         ],
         [
-          "Tepat. さくら大学[だいがく] menerangkan asal lembaga dari 学生[がくせい], sehingga berarti “pelajar Universitas Sakura”.",
-          "Correct. さくら大学[だいがく] modifies 学生[がくせい], meaning “a student of Sakura University.”"
+          "Urutannya terbalik: kalimat pertama butuh penutup です dan kalimat kedua butuh penanda topik は.",
+          "The order is reversed: the first sentence needs です and the second needs topic marker は."
         ],
         [
-          "は menandai topik kalimat, bukan menggabungkan dua nomina menjadi satu frasa.",
-          "は marks the sentence topic rather than linking two nouns into one phrase."
+          "の tidak menutup kalimat pertama sebagai pernyataan sopan.",
+          "の cannot close the first sentence as a polite statement."
         ],
         [
-          "も menyatakan kesamaan (“juga”), bukan menghubungkan lembaga dengan status pelajar.",
-          "も expresses similarity (“also”), not affiliation between a university and a student."
+          "の pada kalimat kedua berarti “pegawai milik Yuta”, bukan menandai Yuta sebagai topik.",
+          "の in the second sentence would mean “Yuta’s employee,” not mark Yuta as the topic."
         ]
       ]
     },
@@ -116,269 +143,572 @@ export default {
       "objectiveId": "G004",
       "skill": "context",
       "prompt": [
-        "Pada pertemuan pertama, kamu belum yakin apakah Pak Tanaka seorang dokter. Pilih pertanyaan sopan untuk memastikannya.",
-        "At a first meeting, you are not sure whether Mr. Tanaka is a doctor. Choose the polite question to confirm."
+        "Kamu ingin memastikan dengan sopan apakah Pak Sato seorang dokter. Pilih akhir kalimat yang tepat.",
+        "You want to politely confirm whether Mr. Sato is a doctor. Choose the right ending."
       ],
-      "stem": "田中[たなか]さんは＿＿。",
+      "stem": "A：すみません、佐藤[さとう]さんは医者[いしゃ]＿＿。\nB：はい、そうです。",
       "options": [
-        "医者[いしゃ]です",
-        "医者[いしゃ]ではありません",
-        "医者[いしゃ]ですか",
-        "医者[いしゃ]の"
+        "です",
+        "ですか",
+        "ではありません",
+        "も"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "医者[いしゃ]です adalah pernyataan pasti, bukan pertanyaan konfirmasi.",
-          "医者[いしゃ]です is a statement, not a confirmation question."
+          "です membuat kalimat pernyataan, padahal B menjawab はい、そうです atas sebuah pertanyaan.",
+          "です makes a statement, whereas B answers はい、そうです to a question."
         ],
         [
-          "医者[いしゃ]ではありません menyangkal bahwa Pak Tanaka dokter.",
-          "医者[いしゃ]ではありません denies that Mr. Tanaka is a doctor."
+          "Tepat. 医者[いしゃ]ですか memastikan informasi secara sopan.",
+          "Correct. 医者[いしゃ]ですか politely asks for confirmation."
         ],
         [
-          "Tepat. Menambahkan か setelah です mengubah pernyataan menjadi pertanyaan sopan.",
-          "Correct. Adding か after です turns a statement into a polite question."
+          "ではありません menyangkal, bukan bertanya.",
+          "ではありません negates rather than asks."
         ],
         [
-          "医者[いしゃ]の belum menjadi predikat kalimat yang utuh dan tidak menandai pertanyaan.",
-          "医者[いしゃ]の is not a complete predicate and does not mark a question."
+          "も tidak dapat menutup kalimat tanya di akhir.",
+          "も cannot close a question at the end of a sentence."
         ]
       ]
     },
     {
       "id": "U01-MR-Q5",
-      "objectiveId": "G003",
+      "objectiveId": "G005",
       "skill": "nuance",
       "prompt": [
-        "Mika adalah guru (ミカさんは先生[せんせい]です。), sedangkan adiknya, Hana, adalah perawat. Pilih partikel yang tepat saat beralih menyebut pekerjaan Hana.",
-        "Mika is a teacher (ミカさんは先生[せんせい]です。), while her younger sister Hana is a nurse. Choose the right particle when shifting to Hana’s occupation."
+        "Pilih susunan yang benar untuk mengatakan “guru bahasa Inggris” dalam percakapan berikut.",
+        "Choose the right phrase for “English teacher” in this conversation."
       ],
-      "stem": "ハナさん（　）看護師[かんごし]です。",
+      "stem": "A：スミスさんは何[なん]の先生[せんせい]ですか。\nB：＿＿です。",
+      "options": [
+        "先生[せんせい]の英語[えいご]",
+        "英語[えいご]の先生[せんせい]",
+        "英語[えいご]は先生[せんせい]",
+        "英語[えいご]も先生[せんせい]"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "Urutannya terbalik: bidang 英語[えいご] diletakkan di depan, nomina inti 先生[せんせい] di belakang.",
+          "The order is reversed: put the subject 英語[えいご] first and the head noun 先生[せんせい] second."
+        ],
+        [
+          "Tepat. 英語[えいご]の先生[せんせい] berarti “guru bahasa Inggris”.",
+          "Correct. 英語[えいご]の先生[せんせい] means “English teacher.”"
+        ],
+        [
+          "は menandai topik kalimat, bukan menggabungkan dua nomina dalam satu frasa.",
+          "は marks a sentence topic rather than linking two nouns into one phrase."
+        ],
+        [
+          "も berarti “juga”, tidak membentuk frasa “guru bahasa Inggris”.",
+          "も means “also” and does not form “English teacher.”"
+        ]
+      ]
+    },
+    {
+      "id": "U01-MR-Q6",
+      "objectiveId": "G003",
+      "kind": "star-order",
+      "skill": "exam",
+      "prompt": [
+        "Susun empat potongan berikut untuk mengenalkan status Maya.",
+        "Arrange the four pieces to introduce Maya’s status."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "あちらの",
+        "after": "です。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
+      "options": [
+        "は",
+        "マヤさん",
+        "留学生[りゅうがくせい]",
+        "インドネシアの"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. Urutannya あちらのマヤさんはインドネシアの留学生[りゅうがくせい]です。",
+          "Correct. The order is あちらのマヤさんはインドネシアの留学生[りゅうがくせい]です。"
+        ],
+        [
+          "マヤさん berada di slot pertama sebagai topik kalimat.",
+          "マヤさん goes in slot 1 as the sentence topic."
+        ],
+        [
+          "留学生[りゅうがくせい] menjadi nomina inti tepat sebelum です.",
+          "留学生[りゅうがくせい] is the head noun right before です."
+        ],
+        [
+          "インドネシアの menerangkan 留学生[りゅうがくせい] pada slot ketiga.",
+          "インドネシアの modifies 留学生[りゅうがくせい] in slot 3."
+        ]
+      ]
+    },
+    {
+      "id": "U01-MR-Q7",
+      "objectiveId": "G002",
+      "kind": "star-order",
+      "skill": "exam",
+      "prompt": [
+        "Susun empat potongan berikut menjadi kalimat penyangkalan sopan tentang pekerjaan Taro.",
+        "Arrange the four pieces into a polite negative statement about Taro’s job."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "たろうさんは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "b",
+        "a",
+        "c"
+      ],
+      "options": [
+        "では",
+        "銀行員[ぎんこういん]",
+        "ありません",
+        "まだ"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. Urutannya たろうさんはまだ銀行員[ぎんこういん]ではありません。",
+          "Correct. The order is たろうさんはまだ銀行員[ぎんこういん]ではありません。"
+        ],
+        [
+          "銀行員[ぎんこういん] adalah nomina pekerjaan di slot kedua setelah まだ.",
+          "銀行員[ぎんこういん] is the occupation noun in slot 2 after まだ."
+        ],
+        [
+          "ありません menutup penyangkalan sopan di slot terakhir.",
+          "ありません closes the polite negation in the final slot."
+        ],
+        [
+          "まだ (“belum”) mengawali predikat di slot pertama.",
+          "まだ (“not yet”) starts the predicate in slot 1."
+        ]
+      ]
+    },
+    {
+      "id": "U01-MR-Q8",
+      "objectiveId": "G006",
+      "kind": "star-order",
+      "skill": "exam",
+      "prompt": [
+        "Susun empat potongan berikut untuk menyatakan bahwa Andi juga mahasiswa Universitas Sakura.",
+        "Arrange the four pieces to say that Andi is also a Sakura University student."
+      ],
+      "stem": "",
+      "starOrder": {
+        "before": "わたしも学生[がくせい]です。",
+        "after": "です。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
+      "options": [
+        "も",
+        "アンディさん",
+        "学生[がくせい]",
+        "さくら大学[だいがく]の"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. Urutannya アンディさんもさくら大学[だいがく]の学生[がくせい]です。",
+          "Correct. The order is アンディさんもさくら大学[だいがく]の学生[がくせい]です。"
+        ],
+        [
+          "アンディさん menempati slot pertama sebelum も.",
+          "アンディさん belongs in slot 1 before も."
+        ],
+        [
+          "学生[がくせい] menutup frasa nomina tepat sebelum です.",
+          "学生[がくせい] closes the noun phrase right before です."
+        ],
+        [
+          "さくら大学[だいがく]の menerangkan 学生[がくせい] pada slot ketiga.",
+          "さくら大学[だいがく]の modifies 学生[がくせい] in slot 3."
+        ]
+      ]
+    },
+    {
+      "id": "U01-MR-Q9",
+      "objectiveId": "G003",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih partikel yang tepat untuk mengisi bagian ① dalam teks perkenalan.",
+        "Choose the right particle for blank ① in the introduction text."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
+      "options": [
+        "は",
+        "の",
+        "か",
+        "を"
+      ],
+      "answer": 0,
+      "feedback": [
+        [
+          "Tepat. わたしは menandai pembicara sebagai topik perkenalan.",
+          "Correct. わたしは marks the speaker as the topic of the introduction."
+        ],
+        [
+          "の menghubungkan dua nomina, bukan menandai topik わたし sebelum nama ディナ.",
+          "の links two nouns rather than marking わたし as the topic before ディナ."
+        ],
+        [
+          "か adalah penanda tanya di akhir kalimat, bukan di belakang わたし.",
+          "か is a sentence-final question marker, not placed after わたし."
+        ],
+        [
+          "を menandai objek langsung kata kerja, tidak dipakai pada kalimat Nです.",
+          "を marks a verb’s direct object and is not used in Nです sentences."
+        ]
+      ]
+    },
+    {
+      "id": "U01-MR-Q10",
+      "objectiveId": "G001",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih penutup sopan yang tepat untuk mengisi bagian ② dalam teks.",
+        "Choose the right polite ending for blank ② in the text."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
+      "options": [
+        "ですか",
+        "ではありません",
+        "です",
+        "の"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "ですか membuat kalimat tanya, padahal Dina sedang memperkenalkan kebangsaannya sendiri.",
+          "ですか turns it into a question, whereas Dina is stating her own nationality."
+        ],
+        [
+          "ではありません menyangkal, padahal teks perkenalan menyatakan fakta positif.",
+          "ではありません negates the statement, whereas the introduction states a positive fact."
+        ],
+        [
+          "Tepat. インドネシア人[じん]です menyatakan kebangsaan secara sopan.",
+          "Correct. インドネシア人[じん]です politely states nationality."
+        ],
+        [
+          "の tidak dapat menutup kalimat sopan.",
+          "の cannot close a polite sentence."
+        ]
+      ]
+    },
+    {
+      "id": "U01-MR-Q11",
+      "objectiveId": "G005",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih partikel yang tepat untuk mengisi bagian ③ dalam teks.",
+        "Choose the right particle for blank ③ in the text."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
       "options": [
         "は",
         "も",
         "の",
         "か"
       ],
-      "answer": 0,
-      "feedback": [
-        [
-          "Tepat. Karena pekerjaan Hana berbeda dari Mika, gunakan は untuk memperkenalkan topik baru.",
-          "Correct. Because Hana’s occupation differs from Mika’s, use は to introduce the new topic."
-        ],
-        [
-          "も hanya dipakai jika pekerjaan Hana sama dengan Mika (sama-sama guru).",
-          "も is only used if Hana has the same occupation as Mika (also a teacher)."
-        ],
-        [
-          "の menghubungkan dua nomina menjadi satu frasa, bukan menandai topik kalimat.",
-          "の links two nouns into one phrase rather than marking the sentence topic."
-        ],
-        [
-          "か adalah penanda pertanyaan di akhir kalimat, bukan penanda topik.",
-          "か is a sentence-final question marker, not a topic marker."
-        ]
-      ]
-    },
-    {
-      "id": "U01-MR-Q6",
-      "objectiveId": "G001",
-      "skill": "context",
-      "prompt": [
-        "Baca percakapan singkat berikut. Siapa yang berprofesi sebagai insinyur (エンジニア)?",
-        "Read the short dialogue below. Who works as an engineer (エンジニア)?"
-      ],
-      "stem": "A: ケンさんは会社員[かいしゃいん]ですか。\nB: いいえ、会社員[かいしゃいん]ではありません。エンジニアです。",
-      "options": [
-        [
-          "A, orang yang bertanya",
-          "A, the person asking"
-        ],
-        [
-          "Ken, orang yang sedang dibicarakan",
-          "Ken, the person being talked about"
-        ],
-        [
-          "B, terlepas dari topik yang ditanyakan",
-          "B, regardless of the topic asked"
-        ],
-        [
-          "Semua peserta yang hadir di ruangan",
-          "Everyone present in the room"
-        ]
-      ],
-      "answer": 1,
-      "feedback": [
-        [
-          "A sedang menanyakan pekerjaan Ken, bukan membahas dirinya sendiri.",
-          "A is asking about Ken’s job, not talking about themselves."
-        ],
-        [
-          "Tepat. Karena topik pertanyaan adalah ケンさん, kalimat singkat エンジニアです tetap merujuk kepada Ken.",
-          "Correct. Because the topic of the question is ケンさん, the short reply エンジニアです still refers to Ken."
-        ],
-        [
-          "Dalam bahasa Jepang, predikat singkat Nです mengikuti topik yang sedang dibahas, yaitu Ken.",
-          "In Japanese, a short Nです predicate refers back to the current topic, which is Ken."
-        ],
-        [
-          "Percakapan ini hanya membahas satu orang, yaitu Ken.",
-          "This conversation is only about one person, Ken."
-        ]
-      ]
-    },
-    {
-      "id": "U01-MR-Q7",
-      "objectiveId": "G005",
-      "skill": "exam",
-      "prompt": [
-        "Baca profil singkat berikut, lalu pilih pernyataan yang sesuai dengan isinya.",
-        "Read the short profile below and choose the statement that matches it."
-      ],
-      "stem": "わたしはリナです。日本[にほん]の大学[だいがく]の留学生[りゅうがくせい]です。アリさんも留学生[りゅうがくせい]です。",
-      "options": [
-        [
-          "Hanya Rina yang berstatus pelajar internasional.",
-          "Only Rina is an international student."
-        ],
-        [
-          "Rina dan Ari sama-sama pelajar internasional.",
-          "Both Rina and Ari are international students."
-        ],
-        [
-          "Rina adalah pengajar di universitas Jepang.",
-          "Rina is a teacher at a Japanese university."
-        ],
-        [
-          "Ari bukan pelajar internasional.",
-          "Ari is not an international student."
-        ]
-      ],
-      "answer": 1,
-      "feedback": [
-        [
-          "Kalimat terakhir memakai アリさんも, yang berarti Ari juga memiliki status yang sama.",
-          "The last sentence uses アリさんも, meaning Ari shares the same status too."
-        ],
-        [
-          "Tepat. 日本[にほん]の大学[だいがく]の留学生[りゅうがくせい] menjelaskan status Rina, lalu も menambahkan Ari pada status yang sama.",
-          "Correct. 日本[にほん]の大学[だいがく]の留学生[りゅうがくせい] describes Rina’s status, and も adds Ari with the same status."
-        ],
-        [
-          "留学生[りゅうがくせい] berarti pelajar internasional, bukan pengajar.",
-          "留学生[りゅうがくせい] means international student, not teacher."
-        ],
-        [
-          "Kalimat berakhir dengan です (pernyataan positif), bukan ではありません.",
-          "The sentence ends with です (affirmative), not ではありません."
-        ]
-      ]
-    },
-    {
-      "id": "U01-MR-Q8",
-      "objectiveId": "G002",
-      "skill": "correction",
-      "prompt": [
-        "Temanmu salah mengira kamu guru, padahal kamu pelajar. Pilih perbaikan penyangkalan sopan yang tepat untuk kalimat keliru di bawah ini.",
-        "Your friend mistakenly thinks you are a teacher, though you are a student. Choose the correct polite negation to fix the incorrect sentence below."
-      ],
-      "stem": "先生[せんせい]ですではありません。",
-      "options": [
-        "先生[せんせい]ではありません。",
-        "先生[せんせい]はではありません。",
-        "先生[せんせい]ですかありません。",
-        "先生[せんせい]ではありませんです。"
-      ],
-      "answer": 0,
-      "feedback": [
-        [
-          "Tepat. Untuk menyangkal, ganti です dengan ではありません langsung setelah nomina.",
-          "Correct. To negate, replace です with ではありません directly after the noun."
-        ],
-        [
-          "Tidak perlu menyisipkan partikel は sebelum ではありません di posisi predikat.",
-          "Do not insert an extra particle は before ではありません in the predicate."
-        ],
-        [
-          "ですか adalah bentuk tanya, bukan dasar untuk membentuk penyangkalan.",
-          "ですか is a question form, not a base for building negation."
-        ],
-        [
-          "ではありません sudah sopan, sehingga tidak perlu ditambah です lagi di belakangnya.",
-          "ではありません is already polite, so do not add another です at the end."
-        ]
-      ]
-    },
-    {
-      "id": "U01-MR-Q9",
-      "objectiveId": "G006",
-      "skill": "context",
-      "prompt": [
-        "Lengkapi jawaban B agar selaras dengan konteks percakapan berikut.",
-        "Complete B’s reply to match the conversation below."
-      ],
-      "stem": "A: わたしは会社員[かいしゃいん]です。サトシさんも会社員[かいしゃいん]ですか。\nB: はい、わたし＿＿。",
-      "options": [
-        "は会社員[かいしゃいん]ではありません",
-        "も会社員[かいしゃいん]です",
-        "の会社員[かいしゃいん]です",
-        "も会社員[かいしゃいん]ですか"
-      ],
-      "answer": 1,
-      "feedback": [
-        [
-          "Jawaban diawali はい (ya), jadi tidak cocok dilanjutkan dengan penyangkalan ではありません.",
-          "The reply begins with はい (yes), so it does not fit a negation with ではありません."
-        ],
-        [
-          "Tepat. B membenarkan bahwa ia juga pegawai perusahaan seperti A, sehingga memakai わたしも会社員[かいしゃいん]です.",
-          "Correct. B confirms they are also a company employee like A, using わたしも会社員[かいしゃいん]です."
-        ],
-        [
-          "わたしの会社員[かいしゃいん] berarti “pegawai milik saya”, bukan menyatakan profesi diri sendiri.",
-          "わたしの会社員[かいしゃいん] means “my company employee,” not stating one’s own profession."
-        ],
-        [
-          "B sedang menjawab pertanyaan A, bukan balik bertanya dengan か.",
-          "B is answering A’s question, not asking a question back with か."
-        ]
-      ]
-    },
-    {
-      "id": "U01-MR-Q10",
-      "objectiveId": "G003",
-      "skill": "exam",
-      "prompt": [
-        "Kamu memperkenalkan rekan barumu: “Budi pegawai perusahaan ABC.” Pilih kalimat sopan yang menyusun topik dan afiliasi perusahaan dengan benar.",
-        "You are introducing a new colleague: “Budi is an employee of ABC.” Choose the polite sentence with the right topic and company affiliation order."
-      ],
-      "stem": "＿＿です。",
-      "options": [
-        "ブディさんのABCの会社員[かいしゃいん]",
-        "ブディさんは会社員[かいしゃいん]のABC",
-        "ブディさんはABCの会社員[かいしゃいん]",
-        "ブディさんもABCは会社員[かいしゃいん]"
-      ],
       "answer": 2,
       "feedback": [
         [
-          "Tanpa は, kalimat ini tidak memiliki pemisah antara topik (Budi) dan predikat pekerjaannya.",
-          "Without は, this sentence has no marker separating the topic (Budi) from the job predicate."
+          "は memisahkan topik kalimat, bukan menggabungkan nama kampus dengan 学生[がくせい].",
+          "は marks a topic rather than linking the university name to 学生[がくせい]."
         ],
         [
-          "Urutan 会社員[かいしゃいん]のABC terbalik; nama perusahaan harus berada di depan の.",
-          "The order 会社員[かいしゃいん]のABC is reversed; the company name must come before の."
+          "も berarti “juga”, tidak menghubungkan lembaga dengan status mahasiswa.",
+          "も means “also” and does not link an institution to a student status."
         ],
         [
-          "Tepat. ブディさんは menandai topik, lalu ABCの会社員[かいしゃいん] menyebut afiliasi perusahaannya sebelum です.",
-          "Correct. ブディさんは marks the topic, and ABCの会社員[かいしゃいん] states the company affiliation before です."
+          "Tepat. さくら大学[だいがく]の学生[がくせい] menghubungkan kampus asal dengan status pelajar.",
+          "Correct. さくら大学[だいがく]の学生[がくせい] links the university to the student status."
         ],
         [
-          "Terdapat dua penanda topik dan tidak ada の yang menghubungkan ABC dengan 会社員[かいしゃいん].",
-          "There are two topic markers and no の linking ABC with 会社員[かいしゃいん]."
+          "か tidak dipakai untuk menggabungkan dua nomina afiliasi.",
+          "か is not used to join two affiliation nouns."
         ]
       ]
+    },
+    {
+      "id": "U01-MR-Q12",
+      "objectiveId": "G006",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih partikel yang tepat untuk mengisi bagian ④ karena Rina punya status yang sama dengan Dina.",
+        "Choose the right particle for blank ④ since Rina shares Dina’s status."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "の",
+        "も",
+        "か",
+        "へ"
+      ],
+      "answer": 1,
+      "feedback": [
+        [
+          "の akan berarti “pelajar milik Rina”, bukan “Rina juga pelajar”.",
+          "の would mean “Rina’s student,” not “Rina is also a student.”"
+        ],
+        [
+          "Tepat. リナさんも学生[がくせい]です menyatakan bahwa Rina juga pelajar seperti Dina.",
+          "Correct. リナさんも学生[がくせい]です states that Rina is also a student like Dina."
+        ],
+        [
+          "か menandai pertanyaan di akhir kalimat, bukan setelah nama orang.",
+          "か marks a sentence-final question, not a person’s name."
+        ],
+        [
+          "へ menandai arah perjalanan, bukan kesamaan status.",
+          "へ marks travel direction, not a shared status."
+        ]
+      ]
+    },
+    {
+      "id": "U01-MR-Q13",
+      "objectiveId": "G002",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Jawab pertanyaan berikut dengan menyangkal secara sopan bahwa kamu bukan guru.",
+        "Answer this question by politely denying that you are a teacher."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan nomina 先生[せんせい] + ではありません (atau じゃありません) untuk menyangkal dengan sopan.",
+        "Use 先生[せんせい] + ではありません (or じゃありません) to negate politely."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、日本語[にほんご]の先生[せんせい]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "bukan guru (先生[せんせい]) · sopan",
+            "not a teacher (先生[せんせい]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "先生[せんせい]ではありません"
+          ],
+          [
+            "先生[せんせい]じゃありません"
+          ],
+          [
+            "日本語[にほんご]の先生[せんせい]ではありません"
+          ],
+          [
+            "日本語[にほんご]の先生[せんせい]じゃありません"
+          ]
+        ],
+        "sample": "いいえ、先生[せんせい]ではありません。",
+        "traps": [
+          {
+            "patterns": [
+              "先生[せんせい]です"
+            ],
+            "feedback": [
+              "いいえ membutuhkan penyangkalan sopan: 先生[せんせい]ではありません.",
+              "いいえ requires a polite negation: 先生[せんせい]ではありません."
+            ]
+          },
+          {
+            "patterns": [
+              "先生[せんせい]ありません",
+              "先生[せんせい]ないです"
+            ],
+            "feedback": [
+              "Gunakan bentuk penyangkalan nomina sopan yang utuh: 先生[せんせい]ではありません.",
+              "Use the complete polite noun negative: 先生[せんせい]ではありません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U01-MR-Q14",
+      "objectiveId": "G004",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Tanyakan dengan sopan apakah lawan bicaramu seorang mahasiswa Universitas Sakura.",
+        "Politely ask whether your conversation partner is a student at Sakura University."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gabungkan さくら大学[だいがく]の学生[がくせい] dengan ですか untuk bertanya sopan.",
+        "Combine さくら大学[だいがく]の学生[がくせい] with ですか to ask politely."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "はじめまして。ユキです。"
+          }
+        ],
+        "template": [
+          {
+            "before": "ユキさんは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "apakah mahasiswa Universitas Sakura (さくら大学[だいがく] · 学生[がくせい])",
+            "whether a student at Sakura University (さくら大学[だいがく] · 学生[がくせい])"
+          ]
+        ],
+        "accepted": [
+          [
+            "さくら大学[だいがく]の学生[がくせい]ですか"
+          ]
+        ],
+        "sample": "ユキさんはさくら大学[だいがく]の学生[がくせい]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "さくら大学[だいがく]の学生[がくせい]です"
+            ],
+            "feedback": [
+              "Tambahkan か di akhir agar menjadi kalimat tanya: さくら大学[だいがく]の学生[がくせい]ですか.",
+              "Add か at the end to make it a question: さくら大学[だいがく]の学生[がくせい]ですか."
+            ]
+          },
+          {
+            "patterns": [
+              "学生[がくせい]のさくら大学[だいがく]ですか"
+            ],
+            "feedback": [
+              "Urutannya nama kampus dulu lalu の + 学生[がくせい]: さくら大学[だいがく]の学生[がくせい]ですか.",
+              "Put the university name first, then の + 学生[がくせい]: さくら大学[だいがく]の学生[がくせい]ですか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U01-MR-Q15",
+      "objectiveId": "G006",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Temanmu baru saja mengatakan bahwa ia pegawai perusahaan. Balas bahwa kamu juga pegawai perusahaan.",
+        "Your friend just said they are a company employee. Reply that you are one too."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan わたしも (menggantikan は) diikuti 会社員[かいしゃいん]です.",
+        "Use わたしも (replacing は) followed by 会社員[かいしゃいん]です."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "わたしは会社員[かいしゃいん]です。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "saya (わたし) juga pegawai perusahaan (会社員[かいしゃいん])",
+            "I (わたし) am also a company employee (会社員[かいしゃいん])"
+          ]
+        ],
+        "accepted": [
+          [
+            "わたしも会社員[かいしゃいん]です"
+          ],
+          [
+            "私[わたし]も会社員[かいしゃいん]です"
+          ]
+        ],
+        "sample": "わたしも会社員[かいしゃいん]です。",
+        "traps": [
+          {
+            "patterns": [
+              "わたしは会社員[かいしゃいん]です",
+              "私[わたし]は会社員[かいしゃいん]です"
+            ],
+            "feedback": [
+              "Ganti は dengan も untuk menyampaikan “juga”: わたしも会社員[かいしゃいん]です.",
+              "Replace は with も to convey “also”: わたしも会社員[かいしゃいん]です."
+            ]
+          },
+          {
+            "patterns": [
+              "わたしはも会社員[かいしゃいん]です",
+              "私[わたし]はも会社員[かいしゃいん]です"
+            ],
+            "feedback": [
+              "も menggantikan は secara langsung: わたしも会社員[かいしゃいん]です.",
+              "も replaces は directly: わたしも会社員[かいしゃいん]です."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

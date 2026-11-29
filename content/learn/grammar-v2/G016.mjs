@@ -252,11 +252,15 @@ export default {
           },
           {
             "questionId": "G016-Q6",
-            "heading": "Memperbaiki jadwal pameran"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G016-Q7",
-            "heading": "Memilih informasi untuk pengunjung"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G016-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -429,38 +433,131 @@ export default {
       ]
     },
     {
-      "prompt": "Panitia ingin menyebut bahwa pameran (展示[てんじ]) buka sampai pukul setengah empat sore. Pilih revisi yang menempatkan まで dengan tepat dan mempertahankan waktunya.",
-      "stem": "展示[てんじ]はまで午後[ごご]三時半[さんじはん]です。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut jam tutup perpustakaan.",
+      "stem": "",
+      "starOrder": {
+        "before": "図書館[としょかん]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "展示[てんじ]は午後[ごご]三時半[さんじはん]までです。",
-        "展示[てんじ]は午後[ごご]まで三時半[さんじはん]です。",
-        "展示[てんじ]は午後[ごご]三時[さんじ]までです。",
-        "展示[てんじ]は午前[ごぜん]三時半[さんじはん]までです。"
+        "まで",
+        "きょうは",
+        "です",
+        "八時[はちじ]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. まで mengikuti seluruh frasa 午後[ごご]三時半[さんじはん], yaitu pukul 15.30.",
-        "Posisi ini memisahkan 午後[ごご] dari 三時半[さんじはん]. Gabungkan keduanya sebagai satu frasa waktu, lalu tambahkan まで.",
-        "Posisi まで sudah tepat. 午後[ごご]三時[さんじ] berarti pukul 15.00, setengah jam lebih awal dari waktu yang diminta.",
-        "Posisi まで sudah tepat. 午前[ごぜん] mengubah waktunya menjadi pukul 03.30 dini hari."
+        "Tepat. Urutannya 図書館[としょかん]はきょうは八時[はちじ]までです。",
+        "きょうは berada di slot pertama.",
+        "です menutup kalimat di slot terakhir.",
+        "八時[はちじ] menyebut batas jam buka di slot kedua sebelum まで."
       ]
     },
     {
-      "prompt": "Di festival kampus, loket informasi (案内所[あんないじょ]) tutup pukul 16.00 dan ruang istirahat (休憩室[きゅうけいしつ]) tutup pukul 17.30. Pilih pengumuman yang menyampaikan sampai pukul berapa ruang istirahat bisa digunakan.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut bahwa rapat berlangsung sampai pukul 3.",
       "stem": "",
-      "options": [
-        "休憩室[きゅうけいしつ]は午後[ごご]四時[よじ]までです。",
-        "案内所[あんないじょ]は午後[ごご]四時[よじ]までです。",
-        "休憩室[きゅうけいしつ]は午後[ごご]五時[ごじ]までです。",
-        "休憩室[きゅうけいしつ]は午後[ごご]五時半[ごじはん]までです。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Kalimat ini menyebut ruang istirahat. 午後[ごご]四時[よじ] adalah jam tutup loket informasi pada jadwal ini.",
-        "Kalimat ini sesuai dengan jadwal loket informasi. Pengunjung membutuhkan jadwal ruang istirahat.",
-        "午後[ごご]五時[ごじ] berarti pukul 17.00. Ruang istirahat buka setengah jam lebih lama.",
-        "Tepat. 休憩室[きゅうけいしつ] adalah ruang istirahat dan 午後[ごご]五時半[ごじはん]まで menunjukkan batas layanan pukul 17.30."
-      ]
+      "explanation": "Tandai batas akhir 三時[さんじ] dengan まで: 三時[さんじ]まで.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "午後[ごご]の会議[かいぎ]は",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "sampai pukul 3 (三時[さんじ])"
+        ],
+        "accepted": [
+          [
+            "三時[さんじ]まで"
+          ],
+          [
+            "3時[さんじ]まで"
+          ]
+        ],
+        "sample": "午後[ごご]の会議[かいぎ]は三時[さんじ]までです。",
+        "traps": [
+          {
+            "patterns": [
+              "三時[さんじ]から"
+            ],
+            "feedback": "から menyatakan waktu mulai (“dari pukul 3”), sedangkan soal meminta batas akhir (“sampai pukul 3”): 三時[さんじ]まで."
+          },
+          {
+            "patterns": [
+              "三時[さんじ]に"
+            ],
+            "feedback": "Untuk menyatakan batas akhir “sampai pukul 3”, pakai 三時[さんじ]まで."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu bahwa kamu bekerja sampai pukul 5 sore.",
+      "stem": "",
+      "explanation": "Gunakan 五時[ごじ] + まで diikuti 働[はたら]きます (atau です): 五時[ごじ]まで働[はたら]きます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "今日[きょう]は何時[なんじ]まで働[はたら]きますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "sampai pukul 5 (五時[ごじ])"
+        ],
+        "accepted": [
+          [
+            "五時[ごじ]までです"
+          ],
+          [
+            "五時[ごじ]まで働[はたら]きます"
+          ],
+          [
+            "5時[ごじ]までです"
+          ],
+          [
+            "5時[ごじ]まで働[はたら]きます"
+          ]
+        ],
+        "sample": "五時[ごじ]まで働[はたら]きます。",
+        "traps": [
+          {
+            "patterns": [
+              "五時[ごじ]からです",
+              "五時[ごじ]から働[はたら]きます"
+            ],
+            "feedback": "Pertanyaan 何時[なんじ]まで menanyakan batas selesai; pakai まで: 五時[ごじ]まで働[はたら]きます."
+          },
+          {
+            "patterns": [
+              "五時[ごじ]に働[はたら]きます"
+            ],
+            "feedback": "Untuk menyatakan berlangsung sampai jam lima, pakai まで bukan に: 五時[ごじ]まで働[はたら]きます."
+          }
+        ]
+      }
     }
   ],
   "summary": [

@@ -241,11 +241,15 @@ export default {
           },
           {
             "questionId": "G007-Q6",
-            "heading": "Perbaiki penunjuk sesuai posisi."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G007-Q7",
-            "heading": "Pilih dari sudut pandang B."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G007-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -402,38 +406,123 @@ export default {
       ]
     },
     {
-      "prompt": "Teman di seberang meja memegang buku catatan milik guru. Anda mengucapkan kalimat di bawah untuk menunjuknya. Susunannya mungkin dipakai dalam situasi lain, tetapi penunjuknya tidak cocok di sini. Pilih perbaikan yang mempertahankan benda dan pemiliknya.",
-      "stem": "あれは先生[せんせい]のノートです。",
-      "options": [
-        "これは先生[せんせい]のノートです。",
-        "それは先生[せんせい]の本[ほん]です。",
-        "あれは私[わたし]のノートです。",
-        "それは先生[せんせい]のノートです。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk mengenalkan kamus di tanganmu.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "辞書[じしょ]",
+        "これは",
+        "です",
+        "日本語[にほんご]の"
+      ],
+      "answer": 0,
       "feedback": [
-        "これ membuat buku catatan dekat Anda sebagai pembicara. Kalimatnya dapat digunakan dalam posisi lain, tetapi belum cocok untuk benda di tangan teman di seberang meja.",
-        "それ memperbaiki penunjuknya, tetapi 本[ほん] mengubah buku catatan menjadi buku. Benda yang disebut harus tetap ノート.",
-        "あれ tetap menempatkan buku catatan jauh dari kedua orang, dan 私[わたし]の juga mengubah pemiliknya dari guru menjadi Anda. Kedua informasi itu tidak sesuai dengan soal.",
-        "それ sesuai untuk buku catatan dekat lawan bicara. Bagian 先生[せんせい]のノート tetap menyatakan benda dan pemilik yang sama. Kalimat awal bermasalah pada konteks jaraknya, bukan susunan tata bahasanya."
+        "Tepat. Urutannya すみません、これは日本語[にほんご]の辞書[じしょ]です。",
+        "これは menunjuk benda dekat pembicara di slot pertama.",
+        "です menutup pernyataan sopan di slot terakhir.",
+        "日本語[にほんご]の menerangkan 辞書[じしょ] di slot kedua."
       ]
     },
     {
-      "prompt": "A memegang kamus milik Ani. Ani adalah B dan berdiri di seberang meja. Kamus tetap di tangan A. Pilih kata yang melengkapi jawaban B.",
-      "stem": "A: これはアニさんの辞書[じしょ]ですか。\nB: はい、＿＿は私[わたし]の辞書[じしょ]です。",
-      "options": [
-        "あれ",
-        "それ",
-        "これ",
-        "私[わたし]"
-      ],
-      "answer": 1,
-      "feedback": [
-        "あれ akan menunjuk kamus jauh dari A dan B. Kamus justru dekat A, yaitu lawan bicara B.",
-        "それ menunjuk kamus di tangan A dari sudut pandang B. 私[わたし]の lalu menyatakan bahwa kamus itu milik B, yaitu Ani.",
-        "これ cocok bagi A yang sedang memegang kamus. B perlu memilih dari posisinya sendiri; kepemilikannya atas kamus tidak menjadikan kamus dekat dirinya.",
-        "私[わたし] menjadikan B sendiri sebagai topik dan menghasilkan pernyataan bahwa dirinya adalah kamusnya. Yang perlu ditunjuk dalam jawaban ini adalah bendanya, bukan orangnya."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Kamu menunjuk sebuah jam dinding yang jauh dari kamu dan lawan bicaramu. Lengkapi kalimatnya.",
+      "stem": "",
+      "explanation": "Untuk benda yang jauh dari kedua orang, gunakan penunjuk あれ + は: あれは.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "学校[がっこう]の時計[とけい]です。"
+          }
+        ],
+        "cues": [
+          "benda yang jauh dari kamu dan lawan bicara"
+        ],
+        "accepted": [
+          [
+            "あれは"
+          ]
+        ],
+        "sample": "あれは学校[がっこう]の時計[とけい]です。",
+        "traps": [
+          {
+            "patterns": [
+              "これは"
+            ],
+            "feedback": "これ dipakai untuk benda dekat pembicara. Untuk benda jauh dari keduanya, pakai あれは."
+          },
+          {
+            "patterns": [
+              "それは"
+            ],
+            "feedback": "それ untuk benda dekat lawan bicara. Karena jauh dari keduanya, pakai あれは."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Kamu berdiri di seberang meja; temanmu memegang buku catatan milikmu. Jawab pertanyaannya dari sudut pandangmu.",
+      "stem": "",
+      "explanation": "Karena buku catatan di tangan lawan bicara, kamu menunjuknya dengan それ: それは私[わたし]のノートです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "これはあなたのかばんですか。あ、ノートですね。あなたのノートですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "はい、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "benda di tangan lawan bicara itu buku catatan saya (私[わたし]のノート)"
+        ],
+        "accepted": [
+          [
+            "それは私[わたし]のノートです"
+          ],
+          [
+            "それはわたしのノートです"
+          ]
+        ],
+        "sample": "はい、それは私[わたし]のノートです。",
+        "traps": [
+          {
+            "patterns": [
+              "これは私[わたし]のノートです",
+              "これはわたしのノートです"
+            ],
+            "feedback": "Walau milikmu, bendanya sedang di tangan lawan bicara. Dari posisimu, pakai それは私[わたし]のノートです."
+          },
+          {
+            "patterns": [
+              "あれは私[わたし]のノートです",
+              "あれはわたしのノートです"
+            ],
+            "feedback": "あれ dipakai bila jauh dari keduanya; benda di tangan lawan bicara memakai それは."
+          }
+        ]
+      }
     }
   ],
   "formation": {

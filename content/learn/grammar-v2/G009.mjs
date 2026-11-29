@@ -197,38 +197,118 @@ export default {
       ]
     },
     {
-      "prompt": "Ada tiga buku bacaan di kelas. Satu buku milik guru, tetapi kamu belum tahu buku yang mana. Kamu menulis pertanyaan di bawah ini untuk temanmu. Perbaiki susunannya agar tetap menanyakan buku mana yang milik guru.",
-      "stem": "先生[せんせい]の本[ほん]はですどれか。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan benda mana yang milik Ken.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "ですか。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "先生[せんせい]の本[ほん]はどれですか。",
-        "先生[せんせい]の本[ほん]どれはですか。",
-        "先生[せんせい]の本[ほん]はかどれです。",
-        "先生[せんせい]の本[ほん]は何[なん]ですか。"
+        "は",
+        "ケンさん",
+        "どれ",
+        "のかばん"
       ],
       "answer": 0,
       "feedback": [
-        "は menandai buku guru sebagai topik. Letakkan どれ setelahnya dan akhiri pertanyaan dengan ですか。",
-        "は mengikuti topik 先生[せんせい]の本[ほん]. Menaruhnya setelah どれ mengacaukan susunan pola ini.",
-        "か menandai pertanyaan di akhir. Urutan setelah は yang sesuai ialah どれですか。",
-        "Kalimat ini bisa meminta keterangan mengenai buku guru. Untuk mencari satu dari tiga buku, gunakan どれ."
+        "Tepat. Urutannya すみません、ケンさんのかばんはどれですか。",
+        "ケンさん mengawali frasa pemilik di slot pertama.",
+        "どれ menanyakan “yang mana” tepat sebelum ですか.",
+        "のかばん menerangkan tas milik Ken pada slot kedua."
       ]
     },
     {
-      "prompt": "Di kelas ada tiga penghapus. Yang bulat ada di dekat A, yang persegi panjang ada di dekat B, dan yang segitiga jauh dari keduanya. A tahu satu penghapus milik Yui. B tahu penghapus bulat di dekat A milik Yui. Lengkapi jawaban B dengan kata tunjuk yang mengidentifikasi penghapus Yui.",
-      "stem": "A: ユイさんの消[け]しゴムはどれですか。\nB: ＿＿",
-      "options": [
-        "これです。",
-        "あれです。",
-        "それです。",
-        "消[け]しゴムです。"
-      ],
-      "answer": 2,
-      "feedback": [
-        "Dari posisi B, これ merujuk pada penghapus persegi panjang yang ada di dekat B.",
-        "あれ menunjuk penghapus segitiga yang jauh dari A dan B.",
-        "B memakai それ untuk menunjuk penghapus bulat yang ada di dekat A, lawan bicaranya.",
-        "消[け]しゴム menyebut jenis benda. Ketiga pilihan sama-sama penghapus, jadi jawaban ini belum mengidentifikasi milik Yui."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Ada tiga payung di rak. Kamu ingin bertanya payung mana yang milik Rina.",
+      "stem": "",
+      "explanation": "Gunakan kata tanya どれ untuk menanyakan “yang mana” dari tiga pilihan atau lebih: どれですか.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "リナさんの傘[かさ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan yang mana (dari 3 payung) · sopan"
+        ],
+        "accepted": [
+          [
+            "どれですか"
+          ]
+        ],
+        "sample": "リナさんの傘[かさ]はどれですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どのですか"
+            ],
+            "feedback": "どの wajib diikuti nomina. Tanpa nomina di belakangnya, pakai どれですか."
+          },
+          {
+            "patterns": [
+              "どこですか"
+            ],
+            "feedback": "どこ menanyakan tempat (“di mana”), bukan memilih benda (“yang mana”). Gunakan どれですか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Di meja ada beberapa kamus. Tanyakan kepada guru kamus mana milik beliau.",
+      "stem": "",
+      "explanation": "Tanyakan dengan 先生[せんせい]の辞書[じしょ]はどれですか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ここに辞書[じしょ]が三[みっ]つありますね。"
+          }
+        ],
+        "template": [
+          {
+            "before": "先生[せんせい]の辞書[じしょ]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan yang mana milik guru"
+        ],
+        "accepted": [
+          [
+            "どれですか"
+          ]
+        ],
+        "sample": "先生[せんせい]の辞書[じしょ]はどれですか。",
+        "traps": [
+          {
+            "patterns": [
+              "何[なん]ですか"
+            ],
+            "feedback": "何[なん]ですか menanyakan “apa itu”, padahal bendanya sudah diketahui kamus. Pakai どれですか."
+          },
+          {
+            "patterns": [
+              "どのですか"
+            ],
+            "feedback": "Tanpa nomina langsung setelahnya, gunakan どれですか."
+          }
+        ]
+      }
     }
   ],
   "demonstrativePages": {
@@ -466,11 +546,15 @@ export default {
           },
           {
             "questionId": "G009-Q6",
-            "heading": "Perbaiki urutan pertanyaan."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G009-Q7",
-            "heading": "Jawab dari posisi B."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G009-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

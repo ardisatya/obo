@@ -258,11 +258,15 @@ export default {
           },
           {
             "questionId": "G024-Q6",
-            "heading": "Memperbaiki posisi partikel"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G024-Q7",
-            "heading": "Mencocokkan dua kebiasaan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G024-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -435,38 +439,125 @@ export default {
       ]
     },
     {
-      "prompt": "Kamu ingin mengatakan “Saya mendengarkan musik sekali sehari.” Pilih revisi yang memperbaiki posisi に dan mempertahankan kegiatan serta frekuensinya.",
-      "stem": "に一日[いちにち]一回[いっかい]音楽[おんがく]を聞[き]きます。",
-      "options": [
-        "一日[いちにち]に二回[にかい]音楽[おんがく]を聞[き]きます。",
-        "一日[いちにち]に一回[いっかい]音楽[おんがく]を聞[き]きます。",
-        "一週間[いっしゅうかん]に一回[いっかい]音楽[おんがく]を聞[き]きます。",
-        "一日[いちにち]に一回[いっかい]ラジオを聞[き]きます。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut frekuensi berolahraga dalam seminggu.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
       ],
-      "answer": 1,
+      "options": [
+        "に",
+        "一週間[いっしゅうかん]",
+        "運動[うんどう]します",
+        "三回[さんかい]"
+      ],
+      "answer": 0,
       "feedback": [
-        "Posisi に sudah tepat. 二回[にかい] mengubah frekuensinya menjadi dua kali sehari.",
-        "Tepat. に mengikuti 一日[いちにち], lalu 一回[いっかい] menyatakan satu kali mendengarkan musik dalam periode itu.",
-        "Posisi に sudah tepat. 一週間[いっしゅうかん] mengubah periodenya menjadi satu minggu.",
-        "Frekuensinya benar. ラジオ adalah radio, sementara yang ingin kamu sebut adalah 音楽[おんがく], “musik”."
+        "Tepat. Urutannya わたしは一週間[いっしゅうかん]に三回[さんかい]運動[うんどう]します。",
+        "一週間[いっしゅうかん] adalah periode acuan di slot pertama sebelum に.",
+        "運動[うんどう]します menutup kalimat di slot terakhir.",
+        "三回[さんかい] menyebut jumlah kali pada slot ketiga."
       ]
     },
     {
-      "prompt": "Catatan Nao menyebut dua kebiasaan. Ia membaca buku dua kali seminggu dan menonton berita sekali sehari. Pilih kalimat yang menyatakan frekuensi membaca buku dengan tepat.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan “dua kali dalam sebulan”.",
       "stem": "",
-      "options": [
-        "一日[いちにち]に一回[いっかい]ニュースを見[み]ます。",
-        "一日[いちにち]に二回[にかい]本[ほん]を読[よ]みます。",
-        "一週間[いっしゅうかん]に一回[いっかい]本[ほん]を読[よ]みます。",
-        "一週間[いっしゅうかん]に二回[にかい]本[ほん]を読[よ]みます。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Kalimat ini sesuai dengan kebiasaan Nao menonton berita. Yang ditanyakan adalah kebiasaan membaca buku.",
-        "Kalimat ini menyebut membaca buku dua kali. 一日[いちにち]に memberi periode sehari, sedangkan catatan Nao menghitung kegiatan membaca per minggu.",
-        "Kegiatan dan periodenya benar. 一回[いっかい] berarti sekali, sementara Nao membaca dua kali dalam seminggu.",
-        "Tepat. 本[ほん]を読[よ]みます menyebut kegiatan membaca buku. 一週間[いっしゅうかん]に二回[にかい] memberi frekuensi dua kali seminggu."
-      ]
+      "explanation": "Letakkan periode 一[いっ]か月[げつ] + に + 二回[にかい]: 一[いっ]か月[げつ]に二回[にかい].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "映画[えいが]は",
+            "after": "見[み]ます。"
+          }
+        ],
+        "cues": [
+          "2 kali (二回[にかい]) dalam 1 bulan (一[いっ]か月[げつ])"
+        ],
+        "accepted": [
+          [
+            "一[いっ]か月[げつ]に二回[にかい]"
+          ],
+          [
+            "一[いっ]ヶ月[げつ]に二回[にかい]"
+          ]
+        ],
+        "sample": "映画[えいが]は一[いっ]か月[げつ]に二回[にかい]見[み]ます。",
+        "traps": [
+          {
+            "patterns": [
+              "二回[にかい]に一[いっ]か月[げつ]"
+            ],
+            "feedback": "Urutannya periode dulu lalu に lalu jumlah kali: 一[いっ]か月[げつ]に二回[にかい]."
+          },
+          {
+            "patterns": [
+              "一[いっ]か月[げつ]で二回[にかい]"
+            ],
+            "feedback": "Untuk frekuensi per periode (“sekian kali per bulan”), pakai partikel に: 一[いっ]か月[げつ]に二回[にかい]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya berapa kali sehari kamu minum kopi. Jawab “satu kali sehari”.",
+      "stem": "",
+      "explanation": "Gunakan 一日[いちにち] + に + 一回[いっかい] + 飲[の]みます (atau です): 一日[いちにち]に一回[いっかい]飲[の]みます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "一日[いちにち]に何回[なんかい]コーヒーを飲[の]みますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "1 kali (一回[いっかい]) dalam 1 hari (一日[いちにち])"
+        ],
+        "accepted": [
+          [
+            "一日[いちにち]に一回[いっかい]飲[の]みます"
+          ],
+          [
+            "一日[いちにち]に一回[いっかい]です"
+          ]
+        ],
+        "sample": "一日[いちにち]に一回[いっかい]飲[の]みます。",
+        "traps": [
+          {
+            "patterns": [
+              "一日[いちにち]で一回[いっかい]飲[の]みます",
+              "一日[いちにち]で一回[いっかい]です"
+            ],
+            "feedback": "Frekuensi per periode memakai partikel に, bukan で: 一日[いちにち]に一回[いっかい]飲[の]みます."
+          },
+          {
+            "patterns": [
+              "一回[いっかい]に一日[いちにち]飲[の]みます"
+            ],
+            "feedback": "Periode waktu 一日[いちにち] selalu di depan に, lalu jumlah kali 一回[いっかい]: 一日[いちにち]に一回[いっかい]飲[の]みます."
+          }
+        ]
+      }
     }
   ],
   "summary": [

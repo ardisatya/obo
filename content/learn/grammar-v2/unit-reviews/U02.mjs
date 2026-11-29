@@ -1,43 +1,70 @@
+const passage = {
+  "id": "N5-U02-P1",
+  "title": [
+    "Mencari barang di ruang kelas",
+    "Finding belongings in the classroom"
+  ],
+  "segments": [
+    "",
+    {
+      "blank": 1
+    },
+    "は日本語[にほんご]の教室[きょうしつ]です。テーブルの上[うえ]にかばんがあります。",
+    {
+      "blank": 2
+    },
+    "かばんはケンさんのです。わたしのかばんは",
+    {
+      "blank": 3
+    },
+    "ですか。あ、あそこです。",
+    {
+      "blank": 4
+    },
+    "はわたしのかばんです。"
+  ]
+};
+
 export default {
   "id": "U02-MR",
   "unitId": "U02",
   "title": [
     "Mini-review Unit 02 · Benda dan kepemilikan",
-    "Unit 02 Mini-review · Objects and ownership"
+    "Unit 02 Mini-review · Objects and possession"
   ],
   "questions": [
     {
       "id": "U02-MR-Q1",
       "objectiveId": "G007",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Kamu dan Ken berdiri berhadapan. Ken sedang memegang sebuah jam tangan. Pilih kata tunjuk yang tepat untuk menanyakan apakah jam di tangan Ken itu miliknya.",
-        "You and Ken are standing face to face. Ken is holding a watch. Choose the right demonstrative to ask whether the watch in Ken’s hand is his."
+        "Kamu memegang sebuah kamus dan menunjukkannya kepada teman di seberang meja. Pilih kata penunjuk yang tepat.",
+        "You hold a dictionary and show it to a friend across the table. Choose the right demonstrative."
       ],
-      "stem": "A: ＿＿はケンさんの時計[とけい]ですか。\nB: はい、わたしのです。",
+      "stem": "A：＿＿は日本語[にほんご]の辞書[じしょ]です。\nB：いいですね。",
       "options": [
         "これ",
-        "この",
         "それ",
-        "あれ"
+        "あれ",
+        "どれ"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "これ menunjuk benda yang dekat dengan penutur, bukan benda yang sedang dipegang lawan bicara.",
-          "これ points to an object close to the speaker, not something held by the listener."
+          "Tepat. これ menunjuk benda yang berada dekat di tangan pembicara.",
+          "Correct. これ points to an object right in the speaker’s hand."
         ],
         [
-          "この harus langsung diikuti nomina (misalnya この時計[とけい]), sehingga tidak dapat berdiri sendiri sebelum は.",
-          "この must be followed directly by a noun (for example この時計[とけい]), so it cannot stand alone before は."
+          "それ menunjuk benda yang dekat lawan bicara, bukan di tanganmu sendiri.",
+          "それ points to something near the listener, not in your own hand."
         ],
         [
-          "Tepat. それ berdiri sendiri sebagai kata ganti untuk menunjuk benda yang dekat dengan lawan bicara.",
-          "Correct. それ stands alone as a pronoun pointing to an object near the listener."
+          "あれ menunjuk benda yang jauh dari kalian berdua.",
+          "あれ points to something far from both of you."
         ],
         [
-          "あれ menunjuk benda yang jauh dari penutur maupun lawan bicara.",
-          "あれ points to an object far from both the speaker and the listener."
+          "どれ adalah kata tanya (“yang mana”), bukan penunjuk pernyataan.",
+          "どれ is a question word (“which one”), not a statement demonstrative."
         ]
       ]
     },
@@ -46,327 +73,632 @@ export default {
       "objectiveId": "G008",
       "skill": "form",
       "prompt": [
-        "Kamu menemukan sebuah dompet dan sedang memegangnya sambil memberi tahu bahwa dompet ini milik Ari. Pilih kata tunjuk yang tepat di depan 財布[さいふ].",
-        "You found a wallet and are holding it while saying that this wallet belongs to Ari. Choose the right demonstrative before 財布[さいふ]."
+        "Pilih kata penunjuk yang tepat sebelum nomina 時計[とけい] (jam tangan yang sedang dipakai lawan bicara).",
+        "Choose the right demonstrative before 時計[とけい] (the watch your listener is wearing)."
       ],
-      "stem": "＿＿財布[さいふ]はアリさんのです。",
+      "stem": "A：＿＿時計[とけい]はきれいですね。\nB：ありがとうございます。",
       "options": [
-        "この",
-        "これ",
+        "それ",
         "その",
-        "ここ"
+        "あれ",
+        "この"
       ],
-      "answer": 0,
+      "answer": 1,
       "feedback": [
         [
-          "Tepat. この langsung menerangkan nomina 財布[さいふ] untuk benda yang dekat dengan penutur (“dompet ini”).",
-          "Correct. この directly modifies the noun 財布[さいふ] for an item near the speaker (“this wallet”)."
+          "それ tidak dapat ditempelkan langsung di depan nomina 時計[とけい].",
+          "それ cannot attach directly before the noun 時計[とけい]."
         ],
         [
-          "これ adalah kata ganti yang berdiri sendiri dan tidak diletakkan langsung di depan nomina.",
-          "これ is a standalone pronoun and is not placed directly before a noun."
+          "Tepat. その langsung menerangkan nomina 時計[とけい] yang berada dekat lawan bicara.",
+          "Correct. その directly modifies 時計[とけい] located near the listener."
         ],
         [
-          "その dipakai untuk benda yang dekat dengan lawan bicara, sedangkan dompet ini sedang kamu pegang.",
-          "その is used for an item near the listener, whereas you are holding this wallet yourself."
+          "あれ tidak ditempelkan langsung sebelum nomina dan menunjuk posisi jauh.",
+          "あれ cannot attach directly before a noun and indicates distance."
         ],
         [
-          "ここ menunjuk tempat (“di sini”), bukan menerangkan benda seperti dompet.",
-          "ここ points to a place (“here”), not modifying an object like a wallet."
+          "この menunjuk benda yang dekat pembicara, bukan yang dipakai lawan bicara.",
+          "この points to something near the speaker rather than worn by the listener."
         ]
       ]
     },
     {
       "id": "U02-MR-Q3",
       "objectiveId": "G009",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Di rak dekat pintu masuk ada empat payung. Kamu ingin menanyakan yang mana payung milik Yuka. Pilih kata tanya yang tepat.",
-        "There are four umbrellas in the stand by the entrance. You want to ask which one belongs to Yuka. Choose the right question word."
+        "Ada empat payung di depan pintu. Pilih kata tanya untuk menanyakan payung mana milik Rina.",
+        "Four umbrellas stand by the door. Choose the question word to ask which one is Rina’s."
       ],
-      "stem": "ユカさんの傘[かさ]は＿＿ですか。",
+      "stem": "A：リナさんの傘[かさ]は＿＿ですか。\nB：あの白[しろ]い傘[かさ]です。",
       "options": [
         "どこ",
         "どの",
-        "これ",
-        "どれ"
+        "どれ",
+        "だれ"
       ],
-      "answer": 3,
+      "answer": 2,
       "feedback": [
         [
-          "どこ menanyakan lokasi (“di mana”), bukan memilih satu benda dari beberapa pilihan.",
-          "どこ asks about a location (“where”), not choosing one object from several items."
+          "どこ menanyakan lokasi (“di mana”), bukan memilih satu benda dari beberapa payung.",
+          "どこ asks for a location (“where”), not selecting one umbrella from several."
         ],
         [
-          "どの harus diikuti nomina (misalnya どの傘[かさ]), sehingga tidak bisa diletakkan langsung sebelum です.",
-          "どの must be followed by a noun (such as どの傘[かさ]), so it cannot sit directly before です."
+          "どの harus diikuti nomina langsung; di depan ですか gunakan どれ.",
+          "どの must be followed directly by a noun; before ですか use どれ."
         ],
         [
-          "これ adalah kata tunjuk untuk benda dekat penutur, bukan kata tanya “yang mana”.",
-          "これ is a demonstrative for something near the speaker, not the question word “which one.”"
+          "Tepat. どれ menanyakan “yang mana” dari tiga pilihan atau lebih.",
+          "Correct. どれ asks “which one” from three or more items."
         ],
         [
-          "Tepat. どれ berdiri sendiri untuk menanyakan “yang mana” dari tiga benda atau lebih.",
-          "Correct. どれ stands alone to ask “which one” among three or more items."
+          "だれ menanyakan orang (“siapa”), bukan memilih payung.",
+          "だれ asks about a person (“who”), not choosing an umbrella."
         ]
       ]
     },
     {
       "id": "U02-MR-Q4",
-      "objectiveId": "G010",
-      "skill": "form",
+      "objectiveId": "G011",
+      "skill": "context",
       "prompt": [
-        "Di etalase toko ada beberapa jam tangan. Pramuniaga bertanya jam tangan yang mana yang ingin kamu lihat. Pilih kata tanya yang tepat sebelum 時計[とけい].",
-        "There are several watches in a shop display. The clerk asks which watch you want to see. Choose the right question word before 時計[とけい]."
+        "Pilih cara bertanya dua pilihan yang benar ketika tidak yakin apakah benda itu kunci kamar atau kunci sepeda.",
+        "Choose the right alternative question when unsure if it is a room key or a bicycle key."
       ],
-      "stem": "＿＿時計[とけい]ですか。",
+      "stem": "A：それは部屋[へや]のかぎ＿＿自転車[じてんしゃ]のかぎ＿＿。\nB：自転車[じてんしゃ]のかぎです。",
       "options": [
-        "どれ",
-        "どの",
-        "どこ",
-        "それ"
+        "ですか、 ／ ですか",
+        "と ／ ですか",
+        "は ／ です",
+        "の ／ ですか"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "どれ berdiri sendiri tanpa diikuti nomina secara langsung.",
-          "どれ stands on its own and is not followed directly by a noun."
+          "Tepat. Pola 〜ですか、〜ですか menanyakan dua pilihan secara sopan.",
+          "Correct. The pattern 〜ですか、〜ですか politely asks an either-or question."
         ],
         [
-          "Tepat. どの langsung menerangkan nomina 時計[とけい] untuk menanyakan “jam tangan yang mana”.",
-          "Correct. どの directly modifies the noun 時計[とけい] to ask “which watch.”"
+          "と berarti “dan”, bukan pilihan “atau”.",
+          "と means “and,” not an alternative “or.”"
         ],
         [
-          "どこ menanyakan tempat, bukan memilih jenis benda tertentu di depan nomina.",
-          "どこ asks about a place rather than selecting a specific item before a noun."
+          "は dan です membentuk pernyataan, bukan pertanyaan dua pilihan.",
+          "は and です form a statement rather than a choice question."
         ],
         [
-          "それ adalah kata tunjuk, bukan kata tanya, dan tidak menempel langsung di depan nomina.",
-          "それ is a demonstrative rather than a question word, and it does not attach directly before a noun."
+          "の tidak memisahkan dua pilihan pertanyaan.",
+          "の does not separate two question choices."
         ]
       ]
     },
     {
       "id": "U02-MR-Q5",
-      "objectiveId": "G011",
-      "skill": "form",
+      "objectiveId": "G012",
+      "skill": "context",
       "prompt": [
-        "Dari kejauhan terlihat bacaan di atas meja. Kamu ingin menanyakan apakah benda itu koran atau majalah. Pilih pelengkap pertanyaan dua pilihan yang tepat.",
-        "From a distance you see reading material on a table. You want to ask whether it is a newspaper or a magazine. Choose the right ending for this two-option question."
+        "Baca percakapan di kampus berikut dan pilih kata tanya lokasi yang sesuai.",
+        "Read this campus conversation and choose the right location question word."
       ],
-      "stem": "あれは新聞[しんぶん]ですか、＿＿。",
+      "stem": "A：すみません、受付[うけつけ]は＿＿ですか。\nB：あそこですよ。",
       "options": [
-        "雑誌[ざっし]です",
-        "雑誌[ざっし]の",
-        "雑誌[ざっし]ですか",
-        "雑誌[ざっし]ではありません"
+        "どれ",
+        "どの",
+        "どこ",
+        "だれ"
       ],
       "answer": 2,
       "feedback": [
         [
-          "Tanpa か, bagian kedua menjadi pernyataan, padahal kedua pilihan sama-sama memerlukan ですか.",
-          "Without か, the second half becomes a statement, even though both options require ですか."
+          "どれ menanyakan “yang mana” di antara benda, bukan lokasi.",
+          "どれ asks “which one” among items, not a location."
         ],
         [
-          "雑誌[ざっし]の belum membentuk predikat kalimat tanya yang utuh.",
-          "雑誌[ざっし]の does not form a complete question predicate."
+          "どの harus diikuti nomina dan tidak menanyakan lokasi resepsionis.",
+          "どの requires a following noun and does not ask where reception is."
         ],
         [
-          "Tepat. Pola N1ですか、N2ですか menanyakan dua kemungkinan untuk satu benda.",
-          "Correct. The pattern N1ですか、N2ですか asks between two possibilities for one object."
+          "Tepat. どこ menanyakan tempat (“di mana”) dan dijawab dengan あそこ.",
+          "Correct. どこ asks “where” and pairs with あそこ."
         ],
         [
-          "ではありません adalah penyangkalan, bukan pilihan kedua dalam pertanyaan alternatif.",
-          "ではありません is a negation, not a second choice in an alternative question."
+          "だれ menanyakan orang, bukan lokasi resepsionis.",
+          "だれ asks “who,” not where the reception desk is."
         ]
       ]
     },
     {
       "id": "U02-MR-Q6",
-      "objectiveId": "G012",
-      "skill": "context",
+      "objectiveId": "G008",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "A menanyakan letak kantin sekolah. B menunjuk bangunan kantin di seberang halaman yang jauh dari mereka berdua. Pilih kata tunjuk tempat yang tepat.",
-        "A asks where the school cafeteria is. B points to the cafeteria building across the courtyard, far from both of them. Choose the right place demonstrative."
+        "Susun empat potongan berikut untuk menanyakan pemilik kamera di tangan temanmu.",
+        "Arrange the four pieces to ask who owns the camera in your friend’s hand."
       ],
-      "stem": "A: 食堂[しょくどう]はどこですか。\nB: ＿＿です。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "ですか。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "ここ",
-        "あそこ",
-        "そこ",
-        "あれ"
+        "カメラは",
+        "その",
+        "の",
+        "だれ"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "ここ menunjuk tempat di sekitar penutur, bukan bangunan yang jauh di seberang halaman.",
-          "ここ points to the area near the speaker, not a building far across the courtyard."
+          "Tepat. Urutannya すみません、そのカメラはだれのですか。",
+          "Correct. The order is すみません、そのカメラはだれのですか。"
         ],
         [
-          "Tepat. あそこ menunjuk tempat yang jauh dari penutur maupun lawan bicara.",
-          "Correct. あそこ points to a place far from both the speaker and the listener."
+          "その menempati slot pertama tepat sebelum カメラは.",
+          "その goes in slot 1 right before カメラは."
         ],
         [
-          "そこ menunjuk tempat yang dekat dengan lawan bicara, padahal kantin jauh dari keduanya.",
-          "そこ points to a place near the listener, whereas the cafeteria is far from both."
+          "の menutup frasa kepemilikan だれの sebelum ですか.",
+          "の closes the possessive phrase だれの before ですか."
         ],
         [
-          "あれ dipakai untuk benda, bukan untuk menunjuk lokasi tempat.",
-          "あれ is used for objects, not for pointing to a location."
+          "だれ menanyakan pemilik pada slot ketiga sebelum の.",
+          "だれ asks who owns it in slot 3 before の."
         ]
       ]
     },
     {
       "id": "U02-MR-Q7",
-      "objectiveId": "G008",
-      "skill": "correction",
+      "objectiveId": "G010",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat di bawah bermaksud menyatakan “Majalah di sana itu milik guru”, tetapi kata tunjuknya salah bentuk. Pilih kalimat perbaikan yang benar.",
-        "The sentence below intends to say “That magazine over there is the teacher’s,” but the demonstrative has the wrong form. Choose the corrected sentence."
+        "Susun empat potongan berikut untuk menanyakan kamus mana yang milik guru.",
+        "Arrange the four pieces to ask which dictionary belongs to the teacher."
       ],
-      "stem": "あれ雑誌[ざっし]は先生[せんせい]のです。",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "ですか。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "あの雑誌[ざっし]は先生[せんせい]のです。",
-        "あれの雑誌[ざっし]は先生[せんせい]のです。",
-        "あそこ雑誌[ざっし]は先生[せんせい]のです。",
-        "あの雑誌[ざっし]の先生[せんせい]です。"
+        "が",
+        "どの",
+        "先生[せんせい]の",
+        "辞書[じしょ]"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Di depan nomina 雑誌[ざっし], gunakan あの (bukan あれ) sehingga menjadi あの雑誌[ざっし].",
-          "Correct. Before the noun 雑誌[ざっし], use あの (not あれ) to form あの雑誌[ざっし]."
+          "Tepat. Urutannya すみません、どの辞書[じしょ]が先生[せんせい]のですか。",
+          "Correct. The order is すみません、どの辞書[じしょ]が先生[せんせい]のですか。"
         ],
         [
-          "Bahasa Jepang tidak memakai あれの di depan nomina; bentuk penjelas yang baku adalah あの.",
-          "Japanese does not use あれの before a noun; the standard modifier form is あの."
+          "どの mengawali frasa tanya di slot pertama sebelum 辞書[じしょ].",
+          "どの starts the question phrase in slot 1 before 辞書[じしょ]."
         ],
         [
-          "あそこ adalah kata tunjuk tempat, bukan kata tunjuk di depan nomina benda.",
-          "あそこ is a place demonstrative, not a modifier before an object noun."
+          "先生[せんせい]の menyebut pemilik tepat sebelum ですか.",
+          "先生[せんせい]の names the owner right before ですか."
         ],
         [
-          "あの雑誌[ざっし]の先生[せんせい]です tidak memiliki は pemisah topik dan maknanya berubah menjadi “guru milik majalah itu”.",
-          "あの雑誌[ざっし]の先生[せんせい]です lacks は to mark the topic and shifts the meaning to “the teacher of that magazine.”"
+          "辞書[じしょ] langsung mengikuti どの pada slot kedua.",
+          "辞書[じしょ] directly follows どの in slot 2."
         ]
       ]
     },
     {
       "id": "U02-MR-Q8",
-      "objectiveId": "G011",
-      "skill": "context",
+      "objectiveId": "G012",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "A menanyakan apakah minuman di meja adalah kopi atau teh. B tahu minuman itu adalah teh. Pilih jawaban yang paling wajar.",
-        "A asks whether the drink on the table is coffee or tea. B knows it is tea. Choose the most natural reply."
+        "Susun empat potongan berikut untuk menjelaskan letak ruang kelas Bahasa Jepang.",
+        "Arrange the four pieces to explain where the Japanese classroom is."
       ],
-      "stem": "A: これはコーヒーですか、お茶[ちゃ]ですか。\nB: ＿＿",
+      "stem": "",
+      "starOrder": {
+        "before": "あ、",
+        "after": "です。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "d",
+        "c",
+        "b",
+        "a"
+      ],
       "options": [
-        "はい、お茶[ちゃ]です。",
-        "いいえ、コーヒーではありません。",
-        "お茶[ちゃ]です。",
-        "はい、そうです。"
+        "あそこ",
+        "教室[きょうしつ]は",
+        "の",
+        "日本語[にほんご]"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "Pertanyaan dua pilihan (〜ですか、〜ですか) tidak dijawab dengan はい karena bukan pertanyaan ya/tidak.",
-          "A two-option question (〜ですか、〜ですか) is not answered with はい because it is not a yes/no question."
+          "Tepat. Urutannya あ、日本語[にほんご]の教室[きょうしつ]はあそこです。",
+          "Correct. The order is あ、日本語[にほんご]の教室[きょうしつ]はあそこです。"
         ],
         [
-          "Pertanyaan ini meminta memilih salah satu opsi langsung, bukan menjawab いいえ tanpa menyebut pilihannya.",
-          "This question asks you to pick one option directly rather than replying いいえ without naming the choice."
+          "教室[きょうしつ]は melengkapi topik ruangan di slot ketiga.",
+          "教室[きょうしつ]は completes the room topic in slot 3."
         ],
         [
-          "Tepat. Untuk menjawab pertanyaan dua pilihan, sebut langsung pilihan yang benar diikuti です.",
-          "Correct. To answer a two-option question, state the chosen option directly followed by です."
+          "の menghubungkan 日本語[にほんご] dengan 教室[きょうしつ] di slot kedua.",
+          "の links 日本語[にほんご] to 教室[きょうしつ] in slot 2."
         ],
         [
-          "はい、そうです tidak memberi tahu apakah minuman itu kopi atau teh.",
-          "はい、そうです does not specify whether the drink is coffee or tea."
+          "日本語[にほんご] mengawali frasa ruangan di slot pertama.",
+          "日本語[にほんご] starts the room phrase in slot 1."
         ]
       ]
     },
     {
       "id": "U02-MR-Q9",
-      "objectiveId": "G010",
-      "skill": "correction",
+      "objectiveId": "G012",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Kalimat di bawah bermaksud menanyakan “Ruangan yang mana?”, tetapi kata tanyanya keliru dipakai di depan nomina. Pilih perbaikan yang tepat.",
-        "The sentence below intends to ask “Which room is it?”, but the question word is used incorrectly before a noun. Choose the right correction."
+        "Pilih kata penunjuk tempat yang tepat untuk bagian ① (ruangan tempat pembicara berada).",
+        "Choose the right place demonstrative for blank ① (the room where the speaker is)."
       ],
-      "stem": "どれ部屋[へや]ですか。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "どこ部屋[へや]ですか。",
-        "部屋[へや]はどのですか。",
-        "どれの部屋[へや]ですか。",
-        "どの部屋[へや]ですか。"
+        "ここ",
+        "これ",
+        "この",
+        "どこ"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "どこ menanyakan lokasi (“di mana”) dan tidak diletakkan langsung di depan 部屋[へや] untuk arti “ruangan yang mana”.",
-          "どこ asks about location (“where”) and is not placed directly before 部屋[へや] to mean “which room.”"
+          "Tepat. ここ menunjuk lokasi tempat pembicara sedang berada.",
+          "Correct. ここ points to the speaker’s current location."
         ],
         [
-          "どの tidak dapat berdiri sendiri di depan です; tanpa nomina di belakangnya seharusnya memakai どれ.",
-          "どの cannot stand alone before です; without a following noun it would need どれ."
+          "これ menunjuk benda, bukan ruangan/lokasi.",
+          "これ points to an object, not a room or location."
         ],
         [
-          "どれの bukan bentuk yang benar di depan nomina; gunakan どの langsung sebelum nomina.",
-          "どれの is not a valid form before a noun; use どの directly before the noun."
+          "この harus diikuti nomina langsung, bukan は.",
+          "この must be followed directly by a noun, not は."
         ],
         [
-          "Tepat. Pola どの＋N＋ですか digunakan untuk menanyakan pilihan benda atau ruangan tertentu.",
-          "Correct. The pattern どの＋N＋ですか is used to ask which specific item or room."
+          "どこ adalah kata tanya, padahal kalimat ① adalah pernyataan.",
+          "どこ is a question word, whereas sentence ① is a statement."
         ]
       ]
     },
     {
       "id": "U02-MR-Q10",
-      "objectiveId": "G012",
-      "skill": "exam",
+      "objectiveId": "G008",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca percakapan singkat di sekolah bahasa berikut, lalu pilih pernyataan yang sesuai dengan isinya.",
-        "Read the short conversation at a language school below and choose the statement that matches it."
+        "Pilih kata penunjuk yang tepat sebelum nomina かばん pada bagian ②.",
+        "Choose the right demonstrative before the noun かばん for blank ②."
       ],
-      "stem": "A: すみません、図書館[としょかん]はどこですか。\nB: あそこです。あの建物[たてもの]です。\nA: ありがとうございます。それでは、ここは教室[きょうしつ]ですか。\nB: いいえ、ここは事務所[じむしょ]です。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
-        [
-          "Mereka sedang berada di dalam perpustakaan.",
-          "They are currently inside the library."
-        ],
-        [
-          "Perpustakaan berada di gedung yang jauh di sana, sedangkan tempat mereka berdiri adalah kantor.",
-          "The library is in that building over there, while the place where they are standing is an office."
-        ],
-        [
-          "Tempat mereka berdiri adalah ruang kelas, dan gedung di sana adalah kantor.",
-          "The place where they are standing is a classroom, and that building over there is an office."
-        ],
-        [
-          "Gedung yang jauh di sana adalah ruang kelas.",
-          "That building over there is a classroom."
-        ]
+        "これ",
+        "この",
+        "ここ",
+        "どれ"
       ],
       "answer": 1,
       "feedback": [
         [
-          "B menunjuk perpustakaan dengan あそこ (jauh dari mereka), jadi mereka tidak sedang berada di dalamnya.",
-          "B points to the library with あそこ (far from both), so they are not inside it."
+          "これ tidak boleh ditempelkan langsung di depan nomina かばん.",
+          "これ cannot attach directly before the noun かばん."
         ],
         [
-          "Tepat. あそこ・あの建物[たてもの] merujuk ke perpustakaan yang jauh, sedangkan ここは事務所[じむしょ]です menjelaskan tempat mereka berdiri.",
-          "Correct. あそこ・あの建物[たてもの] refers to the distant library, while ここは事務所[じむしょ]です explains where they are standing."
+          "Tepat. この langsung menerangkan nomina かばん (“tas ini”).",
+          "Correct. この directly modifies the noun かばん (“this bag”)."
         ],
         [
-          "B menyangkal bahwa tempat mereka berdiri adalah ruang kelas (いいえ、ここは事務所[じむしょ]です).",
-          "B denies that where they are standing is a classroom (いいえ、ここは事務所[じむしょ]です)."
+          "ここ menunjuk tempat, bukan menerangkan benda かばん.",
+          "ここ points to a place rather than modifying かばん."
         ],
         [
-          "あの建物[たてもの] di sana dijelaskan oleh B sebagai 図書館[としょかん], bukan ruang kelas.",
-          "B identifies あの建物[たてもの] over there as 図書館[としょかん], not a classroom."
+          "どれ adalah kata tanya benda dan tidak diikuti nomina langsung.",
+          "どれ is a standalone question word and does not precede a noun directly."
         ]
       ]
+    },
+    {
+      "id": "U02-MR-Q11",
+      "objectiveId": "G012",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih kata tanya yang tepat untuk bagian ③ karena pembicara menanyakan di mana tasnya (dijawab あそこです).",
+        "Choose the right question word for blank ③ because the speaker asks where their bag is (answered あそこです)."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "どれ",
+        "どの",
+        "どこ",
+        "だれ"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "どれ menanyakan pilihan benda (“yang mana”), sedangkan jawabannya lokasi あそこです.",
+          "どれ asks “which one,” whereas the answer is the location あそこです."
+        ],
+        [
+          "どの harus diikuti nomina langsung dan tidak berdiri sendiri sebelum ですか.",
+          "どの requires a following noun and cannot stand alone before ですか."
+        ],
+        [
+          "Tepat. どこ menanyakan letak tas dan cocok dengan jawaban あそこです.",
+          "Correct. どこ asks where the bag is and matches the answer あそこです."
+        ],
+        [
+          "だれ menanyakan orang, bukan letak tas.",
+          "だれ asks “who,” not where the bag is."
+        ]
+      ]
+    },
+    {
+      "id": "U02-MR-Q12",
+      "objectiveId": "G007",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih kata penunjuk benda yang tepat untuk bagian ④ karena tas berada jauh di sana (あそこ).",
+        "Choose the right object demonstrative for blank ④ since the bag is far over there (あそこ)."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "これ",
+        "それ",
+        "あれ",
+        "あの"
+      ],
+      "answer": 2,
+      "feedback": [
+        [
+          "これ menunjuk benda dekat pembicara, bukan di あそこ.",
+          "これ points to an object near the speaker, not at あそこ."
+        ],
+        [
+          "それ menunjuk benda dekat lawan bicara, bukan jauh di あそこ.",
+          "それ points to something near the listener, not far away at あそこ."
+        ],
+        [
+          "Tepat. あれ menunjuk benda yang berada jauh di あそこ.",
+          "Correct. あれ points to an object located far away at あそこ."
+        ],
+        [
+          "あの wajib diikuti nomina langsung, bukan langsung は.",
+          "あの must precede a noun directly rather than は."
+        ]
+      ]
+    },
+    {
+      "id": "U02-MR-Q13",
+      "objectiveId": "G010",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Ada beberapa buku catatan di rak. Tanyakan buku catatan mana milik Ken.",
+        "Several notebooks are on the shelf. Ask which notebook is Ken’s."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan どの tepat di depan ノート diikuti がケンさんのですか.",
+        "Use どの directly before ノート followed by がケンさんのですか."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "がケンさんのですか。"
+          }
+        ],
+        "cues": [
+          [
+            "buku catatan (ノート) yang mana",
+            "which notebook (ノート)"
+          ]
+        ],
+        "accepted": [
+          [
+            "どのノート"
+          ]
+        ],
+        "sample": "どのノートがケンさんのですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どれノート",
+              "どれのノート"
+            ],
+            "feedback": [
+              "Sebelum nomina ノート, pakai どの bukan どれ: どのノート.",
+              "Before the noun ノート, use どの instead of どれ: どのノート."
+            ]
+          },
+          {
+            "patterns": [
+              "何[なん]のノート"
+            ],
+            "feedback": [
+              "Untuk memilih satu dari beberapa buku catatan, pakai どのノート.",
+              "To pick one from several notebooks, use どのノート."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U02-MR-Q14",
+      "objectiveId": "G011",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Kamu tidak yakin apakah barang itu kamus bahasa Inggris atau kamus bahasa Jepang. Tanyakan dua pilihan tersebut.",
+        "You are unsure whether the item is an English or Japanese dictionary. Ask the either-or question."
+      ],
+      "stem": "",
+      "explanation": [
+        "Susun dua pilihan dengan pola 〜ですか、〜ですか: 英語[えいご]の辞書[じしょ]ですか、日本語[にほんご]の辞書[じしょ]ですか.",
+        "Form the two choices with 〜ですか、〜ですか: 英語[えいご]の辞書[じしょ]ですか、日本語[にほんご]の辞書[じしょ]ですか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "ここに辞書[じしょ]がありますよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "それは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "kamus bahasa Inggris (英語[えいご]の辞書[じしょ]) atau kamus bahasa Jepang (日本語[にほんご]の辞書[じしょ])",
+            "an English dictionary (英語[えいご]の辞書[じしょ]) or a Japanese dictionary (日本語[にほんご]の辞書[じしょ])"
+          ]
+        ],
+        "accepted": [
+          [
+            "英語[えいご]の辞書[じしょ]ですか、日本語[にほんご]の辞書[じしょ]ですか"
+          ],
+          [
+            "英語[えいご]の辞書[じしょ]ですか日本語[にほんご]の辞書[じしょ]ですか"
+          ],
+          [
+            "英語[えいご]ですか、日本語[にほんご]ですか"
+          ],
+          [
+            "英語[えいご]ですか日本語[にほんご]ですか"
+          ]
+        ],
+        "sample": "それは英語[えいご]の辞書[じしょ]ですか、日本語[にほんご]の辞書[じしょ]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "英語[えいご]の辞書[じしょ]と日本語[にほんご]の辞書[じしょ]ですか",
+              "英語[えいご]と日本語[にほんご]ですか"
+            ],
+            "feedback": [
+              "Gunakan 〜ですか、〜ですか untuk pilihan “atau”, bukan と (“dan”).",
+              "Use 〜ですか、〜ですか for an “or” choice rather than と (“and”)."
+            ]
+          },
+          {
+            "patterns": [
+              "英語[えいご]の辞書[じしょ]か日本語[にほんご]の辞書[じしょ]です"
+            ],
+            "feedback": [
+              "Tutup kedua pilihan sebagai pertanyaan sopan dengan ですか: 英語[えいご]の辞書[じしょ]ですか、日本語[にほんご]の辞書[じしょ]ですか.",
+              "End both options politely with ですか: 英語[えいご]の辞書[じしょ]ですか、日本語[にほんご]の辞書[じしょ]ですか."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U02-MR-Q15",
+      "objectiveId": "G012",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Kamu mencari ruang makan kampus (食堂[しょくどう]). Tanyakan letaknya dengan sopan kepada staf.",
+        "You are looking for the campus cafeteria (食堂[しょくどう]). Politely ask staff where it is."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tanyakan lokasi dengan pola 食堂[しょくどう]はどこですか.",
+        "Ask for the location using 食堂[しょくどう]はどこですか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "はい、何[なに]かお探[さが]しですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "menanyakan di mana kantin (食堂[しょくどう])",
+            "ask where the cafeteria (食堂[しょくどう]) is"
+          ]
+        ],
+        "accepted": [
+          [
+            "食堂[しょくどう]はどこですか"
+          ]
+        ],
+        "sample": "すみません、食堂[しょくどう]はどこですか。",
+        "traps": [
+          {
+            "patterns": [
+              "食堂[しょくどう]はどれですか"
+            ],
+            "feedback": [
+              "どれ untuk memilih benda (“yang mana”). Untuk lokasi ruangan, gunakan どこ: 食堂[しょくどう]はどこですか.",
+              "どれ is for choosing an object (“which one”). For a room’s location, use どこ: 食堂[しょくどう]はどこですか."
+            ]
+          },
+          {
+            "patterns": [
+              "食堂[しょくどう]はどこです"
+            ],
+            "feedback": [
+              "Tambahkan か di akhir agar menjadi kalimat tanya sopan: 食堂[しょくどう]はどこですか.",
+              "Add か at the end to make it a polite question: 食堂[しょくどう]はどこですか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N5-U03-P1",
+  "title": [
+    "Jadwal hari Selasa di kampus",
+    "Tuesday schedule on campus"
+  ],
+  "segments": [
+    "わたしは火曜日[かようび]、七時[しちじ]",
+    {
+      "blank": 1
+    },
+    "起[お]きます。授業[じゅぎょう]は九時[くじ]",
+    {
+      "blank": 2
+    },
+    "十二時[じゅうにじ]",
+    {
+      "blank": 3
+    },
+    "です。午後[ごご]は図書館[としょかん]で二時間[にじかん]",
+    {
+      "blank": 4
+    },
+    "勉強[べんきょう]します。"
+  ]
+};
+
 export default {
   "id": "U03-MR",
   "unitId": "U03",
   "title": [
     "Mini-review Unit 03 · Angka, waktu, dan kalender",
-    "Unit 03 Mini-review · Number, time, and calendar"
+    "Unit 03 Mini-review · Numbers, time, and calendar"
   ],
   "questions": [
     {
@@ -11,374 +38,675 @@ export default {
       "objectiveId": "G013",
       "skill": "form",
       "prompt": [
-        "Jam dinding menunjukkan pukul 16.10 (pukul 4 lewat 10 menit sore). Pilih bacaan waktu bahasa Jepang yang benar.",
-        "The wall clock shows 4:10 PM. Choose the correct Japanese reading of the time."
+        "Baca percakapan tentang jadwal kereta berikut, lalu pilih bacaan jam yang tepat.",
+        "Read this conversation about the train time and choose the right time reading."
       ],
-      "stem": "いま、＿＿です。",
+      "stem": "A：次[つぎ]の電車[でんしゃ]は何時[なんじ]ですか。\nB：午後[ごご]＿＿（4:30）です。",
       "options": [
-        "ごごよんじじゅうふん",
-        "ごごよじじゅっぷん",
-        "ごぜんよじじゅっぷん",
-        "ごごしじじゅうふん"
+        "よんじはん",
+        "よじはん",
+        "しじはん",
+        "よじじゅっぷん"
       ],
       "answer": 1,
       "feedback": [
         [
-          "Pukul 4 dibaca よじ (bukan よんじ), dan 10 menit dibaca じゅっぷん (bukan じゅうふん).",
-          "4 o’clock is read よじ (not よんじ), and 10 minutes is read じゅっぷん (not じゅうふん)."
+          "Pukul 4 tidak dibaca よんじ, melainkan よじ.",
+          "4 o’clock is not read よんじ, but よじ."
         ],
         [
-          "Tepat. Sore hari memakai ごご, pukul 4 dibaca よじ, dan 10 menit dibaca じゅっぷん.",
-          "Correct. Afternoon uses ごご, 4 o’clock is read よじ, and 10 minutes is read じゅっぷん."
+          "Tepat. Pukul 4:30 dibaca よじはん (四時[よじ]半[はん]).",
+          "Correct. 4:30 is read よじはん (四時[よじ]半[はん])."
         ],
         [
-          "ごぜん berarti pagi (AM), sedangkan waktu yang diminta adalah pukul 16.10 sore (PM).",
-          "ごぜん means morning (AM), whereas the requested time is 4:10 PM."
+          "しじ tidak dipakai untuk menyebut pukul 4.",
+          "しじ is not used for 4 o’clock."
         ],
         [
-          "Pukul 4 tidak dibaca しじ, dan 10 menit mengalami perubahan bunyi menjadi じゅっぷん.",
-          "4 o’clock is not read しじ, and 10 minutes undergoes a sound change to じゅっぷん."
+          "よじじゅっぷん berarti 4:10, bukan 4:30.",
+          "よじじゅっぷん means 4:10, not 4:30."
         ]
       ]
     },
     {
       "id": "U03-MR-Q2",
       "objectiveId": "G014",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Kamu memberi tahu teman bahwa bus akan datang tepat pukul tujuh. Pilih partikel yang menandai titik waktu kedatangan bus.",
-        "You tell a friend that the bus will come at seven o’clock. Choose the particle that marks the exact time the bus arrives."
+        "Pilih partikel yang tepat untuk menandai jam keberangkatan bus dalam percakapan berikut.",
+        "Choose the right particle to mark the bus departure time in this conversation."
       ],
-      "stem": "バスは七時[しちじ]（　）来[き]ます。",
+      "stem": "A：バスは何時[なんじ]に出[で]ますか。\nB：八時[はちじ]十五分[じゅうごふん]＿＿出[で]ます。",
       "options": [
-        "に",
-        "の",
+        "で",
         "を",
-        "も"
+        "に",
+        "の"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. Partikel に menandai titik waktu tertentu (七時[しちじ]) terjadinya kegiatan.",
-          "Correct. The particle に marks the specific point in time (七時[しちじ]) when an event occurs."
+          "で dipakai untuk sarana atau tempat kegiatan, bukan titik jam spesifik.",
+          "で marks transport or activity places, not a specific clock time."
         ],
         [
-          "の menghubungkan dua nomina, bukan menandai waktu terjadinya kata kerja 来[き]ます.",
-          "の links two nouns rather than marking the time of the verb 来[き]ます."
+          "を menandai objek langsung, bukan titik waktu.",
+          "を marks a direct object, not a point in time."
         ],
         [
-          "を menandai objek langsung kata kerja, bukan titik jam kegiatan.",
-          "を marks the direct object of a verb, not the clock time of an action."
+          "Tepat. 八時[はちじ]十五分[じゅうごふん]に menandai titik jam tepat bus berangkat.",
+          "Correct. 八時[はちじ]十五分[じゅうごふん]に marks the exact departure time."
         ],
         [
-          "も berarti “juga” dan tidak menggantikan penanda titik waktu に di sini.",
-          "も means “also” and does not replace the time-point marker に here."
+          "の menghubungkan dua nomina, bukan menandai waktu sebelum verba 出[で]ます.",
+          "の links two nouns rather than marking time before 出[で]ます."
         ]
       ]
     },
     {
       "id": "U03-MR-Q3",
-      "objectiveId": "G018",
-      "skill": "nuance",
+      "objectiveId": "G015",
+      "skill": "context",
       "prompt": [
-        "Kamu ingin mengatakan bahwa setiap hari kamu tidur selama kira-kira tujuh jam. Pilih kata perkiraan yang cocok untuk durasi waktu.",
-        "You want to say that you sleep for about seven hours every day. Choose the approximation word that fits a duration of time."
+        "Baca percakapan tentang jam buka museum berikut dan pilih partikel yang tepat.",
+        "Read this dialogue about museum opening time and choose the right particle."
       ],
-      "stem": "毎日[まいにち]、七時間[しちじかん]＿＿寝[ね]ます。",
+      "stem": "A：美術館[びじゅつかん]は何時[なんじ]＿＿ですか。\nB：午前[ごぜん]九時半[くじはん]からです。",
       "options": [
-        "ごろ",
+        "から",
+        "まで",
         "に",
-        "ぐらい",
-        "まで"
+        "ごろ"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "ごろ dipakai untuk perkiraan titik waktu (seperti 七時[しちじ]ごろ), bukan durasi 七時間[しちじかん].",
-          "ごろ is used for an approximate point in time (like 七時[しちじ]ごろ), not a duration like 七時間[しちじかん]."
+          "Tepat. 何時[なんじ]から menanyakan jam mulai dan dijawab dengan 九時半[くじはん]から.",
+          "Correct. 何時[なんじ]から asks the opening time and pairs with 九時半[くじはん]から."
         ],
         [
-          "に menandai titik waktu tertentu, bukan perkiraan lamanya durasi tidur.",
-          "に marks a specific point in time, not an approximate duration of sleep."
+          "まで menanyakan jam tutup, sedangkan B menjawab jam buka dengan から.",
+          "まで asks closing time, while B answers opening time with から."
         ],
         [
-          "Tepat. ぐらい digunakan setelah durasi atau jumlah (七時間[しちじかん]) untuk menyatakan “kira-kira”.",
-          "Correct. ぐらい follows a duration or quantity (七時間[しちじかん]) to mean “about.”"
+          "に tidak ditempelkan langsung sebelum ですか.",
+          "に does not attach directly before ですか."
         ],
         [
-          "まで menandai batas akhir waktu (“sampai”), bukan perkiraan durasi.",
-          "まで marks an ending limit (“until”), not an approximate duration."
+          "ごろ menanyakan perkiraan, bukan jam buka resmi yang dijawab dengan から.",
+          "ごろ asks for an estimate rather than the official opening time answered with から."
         ]
       ]
     },
     {
       "id": "U03-MR-Q4",
-      "objectiveId": "G018",
+      "objectiveId": "G016",
       "skill": "nuance",
       "prompt": [
-        "Ayah biasanya pulang ke rumah sekitar pukul delapan malam, tidak selalu tepat menitnya. Pilih kata perkiraan yang tepat untuk titik jam.",
-        "Your father usually comes home around eight o’clock in the evening, not always to the exact minute. Choose the right approximation word for a clock time."
+        "Baca percakapan tentang batas waktu pendaftaran berikut dan pilih kata yang sesuai.",
+        "Read this dialogue about the registration deadline and choose the right word."
       ],
-      "stem": "父[ちち]は午後[ごご]八時[はちじ]＿＿帰[かえ]ります。",
+      "stem": "A：テストの申[もう]し込[こ]みはいつ＿＿ですか。\nB：金曜日[きんようび]までですよ。",
       "options": [
-        "ぐらい",
         "から",
         "まで",
-        "ごろ"
+        "ぐらい",
+        "に"
       ],
-      "answer": 3,
+      "answer": 1,
       "feedback": [
         [
-          "Dalam materi ini, ぐらい dipakai untuk perkiraan durasi atau jumlah, sedangkan titik jam memakai ごろ.",
-          "In this lesson, ぐらい is used for approximate duration or quantity, whereas clock times take ごろ."
+          "から menanyakan waktu mulai, sedangkan B menyebut batas akhir dengan まで.",
+          "から asks for the start time, whereas B gives the deadline with まで."
         ],
         [
-          "から menyatakan waktu mulai (“mulai pukul delapan”), bukan perkiraan waktu pulang.",
-          "から marks a starting time (“from eight o’clock”), not an approximate return time."
+          "Tepat. いつまで menanyakan batas akhir (“sampai kapan”) dan cocok dengan 金曜日[きんようび]まで.",
+          "Correct. いつまで asks “until when” and matches 金曜日[きんようび]まで."
         ],
         [
-          "まで menyatakan batas akhir (“sampai pukul delapan”), bukan “sekitar pukul delapan”.",
-          "まで marks an end limit (“until eight o’clock”), not “around eight o’clock.”"
+          "ぐらい menyatakan perkiraan jumlah/durasi, bukan batas akhir.",
+          "ぐらい expresses approximate amount/duration, not a deadline."
         ],
         [
-          "Tepat. ごろ diletakkan setelah titik waktu (午後[ごご]八時[はちじ]) untuk menyatakan “sekitar”.",
-          "Correct. ごろ follows a point in time (午後[ごご]八時[はちじ]) to mean “around.”"
+          "いつ tidak pernah diikuti partikel に.",
+          "いつ never takes the particle に."
         ]
       ]
     },
     {
       "id": "U03-MR-Q5",
-      "objectiveId": "G015",
-      "skill": "form",
+      "objectiveId": "G018",
+      "skill": "nuance",
       "prompt": [
-        "Perpustakaan tutup pada hari Senin dan mulai buka sejak hari Selasa. Pilih partikel yang menandai waktu mulai tersebut.",
-        "The library is closed on Monday and opens starting Tuesday. Choose the particle that marks that starting time."
+        "Pilih kata perkiraan yang tepat untuk membedakan titik jam dan lama perjalanan berikut.",
+        "Choose the right approximation word to distinguish a clock point from travel duration."
       ],
-      "stem": "図書館[としょかん]は火曜日[かようび]＿＿です。",
+      "stem": "A：駅[えき]までどのぐらいかかりますか。\nB：歩[ある]いて十五分[じゅうごふん]＿＿です。",
       "options": [
-        "まで",
+        "ごろ",
+        "ぐらい",
         "から",
-        "に",
-        "の"
+        "に"
       ],
       "answer": 1,
       "feedback": [
         [
-          "まで menandai batas akhir (“sampai Selasa”), berlawanan dengan makna mulai buka pada hari Selasa.",
-          "まで marks an ending limit (“until Tuesday”), the opposite of opening starting Tuesday."
+          "ごろ dipakai untuk titik jam (mis. 八時[はちじ]ごろ), bukan lama perjalanan 15 menit.",
+          "ごろ is for clock points (e.g., 八時[はちじ]ごろ), not a 15-minute duration."
         ],
         [
-          "Tepat. waktu + から + です menandai titik mulai jadwal (“mulai hari Selasa”).",
-          "Correct. time + から + です marks the starting point of a schedule (“starting Tuesday”)."
+          "Tepat. 十五分[じゅうごふん]ぐらい menyatakan perkiraan durasi (“sekitar 15 menit”).",
+          "Correct. 十五分[じゅうごふん]ぐらい expresses an approximate duration (“about 15 minutes”)."
         ],
         [
-          "に tidak langsung diikuti です untuk menyatakan jadwal mulai seperti pola からです.",
-          "に is not followed directly by です to state a starting schedule the way からです is."
+          "から berarti “mulai dari 15 menit”, tidak menjawab pertanyaan durasi.",
+          "から means “from 15 minutes” and does not answer a duration question."
         ],
         [
-          "の menghubungkan dua nomina dan tidak menyampaikan arti “mulai dari”.",
-          "の links two nouns and does not express the meaning “starting from.”"
+          "に tidak dipakai untuk menyatakan perkiraan durasi sebelum です.",
+          "に is not used to express approximate duration before です."
         ]
       ]
     },
     {
       "id": "U03-MR-Q6",
-      "objectiveId": "G016",
-      "skill": "context",
+      "objectiveId": "G017",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "A menanyakan sampai jam berapa kantor pos buka. Lengkapi jawaban B bahwa kantor pos buka sampai pukul lima sore.",
-        "A asks until what time the post office is open. Complete B’s reply that it is open until five in the afternoon."
+        "Susun empat potongan berikut untuk menyebut jam buka kantor pos.",
+        "Arrange the four pieces to state the post office hours."
       ],
-      "stem": "A: 郵便局[ゆうびんきょく]は何時[なんじ]までですか。\nB: 午後[ごご]五時[ごじ]＿＿。",
+      "stem": "",
+      "starOrder": {
+        "before": "郵便局[ゆうびんきょく]は",
+        "after": "です。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "からです",
-        "にです",
-        "までです",
-        "ぐらいです"
+        "から",
+        "九時[くじ]",
+        "まで",
+        "五時[ごじ]"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "からです menyatakan jam mulai, sedangkan A menanyakan batas tutup (何時[なんじ]まで).",
-          "からです states a starting time, whereas A asked for the closing time (何時[なんじ]まで)."
+          "Tepat. Urutannya 郵便局[ゆうびんきょく]は九時[くじ]から五時[ごじ]までです。",
+          "Correct. The order is 郵便局[ゆうびんきょく]は九時[くじ]から五時[ごじ]までです。"
         ],
         [
-          "に tidak dipakai langsung di depan です untuk menjawab pertanyaan batas akhir まで.",
-          "に is not placed directly before です to answer an ending-time question with まで."
+          "九時[くじ] adalah jam buka di slot pertama sebelum から.",
+          "九時[くじ] is the opening hour in slot 1 before から."
         ],
         [
-          "Tepat. 午後[ごご]五時[ごじ]までです menjawab batas akhir pelayanan dengan partikel まで yang selaras dengan pertanyaan.",
-          "Correct. 午後[ごご]五時[ごじ]までです states the closing time using まで to match the question."
+          "まで menutup rentang jam layanan di slot terakhir.",
+          "まで closes the service hours in the final slot."
         ],
         [
-          "ぐらいです menyatakan perkiraan jumlah atau durasi, bukan batas akhir jam buka.",
-          "ぐらいです expresses an approximate quantity or duration, not a closing-time limit."
+          "五時[ごじ] adalah jam tutup di slot ketiga sebelum まで.",
+          "五時[ごじ] is the closing hour in slot 3 before まで."
         ]
       ]
     },
     {
       "id": "U03-MR-Q7",
-      "objectiveId": "G017",
-      "skill": "correction",
+      "objectiveId": "G014",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Bank buka mulai pukul 09.00 pagi hingga pukul 15.00 sore, tetapi partikel pada kalimat di bawah terbalik. Pilih kalimat perbaikan yang tepat.",
-        "The bank is open from 9:00 AM to 3:00 PM, but the particles in the sentence below are swapped. Choose the corrected sentence."
+        "Susun empat potongan berikut untuk menyebut jadwal kelas hari Rabu.",
+        "Arrange the four pieces to state Wednesday’s class schedule."
       ],
-      "stem": "銀行[ぎんこう]は午前[ごぜん]九時[くじ]まで午後[ごご]三時[さんじ]からです。",
+      "stem": "",
+      "starOrder": {
+        "before": "水曜日[すいようび]の",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "銀行[ぎんこう]は午前[ごぜん]九時[くじ]から午後[ごご]三時[さんじ]までです。",
-        "銀行[ぎんこう]はから午前[ごぜん]九時[くじ]まで午後[ごご]三時[さんじ]です。",
-        "銀行[ぎんこう]は午前[ごぜん]九時[くじ]に午後[ごご]三時[さんじ]までです。",
-        "銀行[ぎんこう]は午前[ごぜん]九時[くじ]から午後[ごご]三時[さんじ]にです。"
+        "に",
+        "クラスは",
+        "始[はじ]まります",
+        "十時[じゅうじ]"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. Pola rentang waktu yang benar adalah waktu awal + から + waktu akhir + まで + です.",
-          "Correct. The right time-range pattern is start time + から + end time + まで + です."
+          "Tepat. Urutannya 水曜日[すいようび]のクラスは十時[じゅうじ]に始[はじ]まります。",
+          "Correct. The order is 水曜日[すいようび]のクラスは十時[じゅうじ]に始[はじ]まります。"
         ],
         [
-          "Partikel から dan まで harus diletakkan setelah waktu masing-masing, bukan di depannya.",
-          "The particles から and まで must come after their respective times, not before them."
+          "クラスは menjadi topik kalimat di slot pertama.",
+          "クラスは is the sentence topic in slot 1."
         ],
         [
-          "Batas awal rentang jam buka memakai から, bukan に.",
-          "The start of an opening-hours range uses から, not に."
+          "始[はじ]まります menutup kalimat di slot terakhir.",
+          "始[はじ]まります closes the sentence in the final slot."
         ],
         [
-          "Batas akhir rentang jam buka memakai まで, bukan にです.",
-          "The end of an opening-hours range uses まで, not にです."
+          "十時[じゅうじ] adalah titik jam di slot kedua sebelum に.",
+          "十時[じゅうじ] is the clock time in slot 2 before に."
         ]
       ]
     },
     {
       "id": "U03-MR-Q8",
-      "objectiveId": "G014",
-      "skill": "correction",
+      "objectiveId": "G018",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat di bawah bermaksud menyatakan “Saya bangun pada pukul 06.30”, tetapi urutan waktu dan kata kerjanya keliru. Pilih perbaikan yang tepat.",
-        "The sentence below intends to say “I wake up at 6:30,” but the order of the time expression and verb is wrong. Choose the right correction."
+        "Susun empat potongan berikut untuk menyebut perkiraan jam pulang setiap hari.",
+        "Arrange the four pieces to state roughly what time you return home each day."
       ],
-      "stem": "私[わたし]は起[お]きます六時[ろくじ]半[はん]に。",
+      "stem": "",
+      "starOrder": {
+        "before": "父[ちち]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "私[わたし]はに六時[ろくじ]半[はん]起[お]きます。",
-        "私[わたし]は六時[ろくじ]半[はん]起[お]きますに。",
-        "私[わたし]は六時[ろくじ]半[はん]まで起[お]きます。",
-        "私[わたし]は六時[ろくじ]半[はん]に起[お]きます。"
+        "ごろ",
+        "毎日[まいにち]",
+        "帰[かえ]ります",
+        "七時[しちじ]"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "Partikel に harus diletakkan di belakang keterangan waktu 六時[ろくじ]半[はん], bukan di depannya.",
-          "The particle に must come after the time expression 六時[ろくじ]半[はん], not before it."
+          "Tepat. Urutannya 父[ちち]は毎日[まいにち]七時[しちじ]ごろ帰[かえ]ります。",
+          "Correct. The order is 父[ちち]は毎日[まいにち]七時[しちじ]ごろ帰[かえ]ります。"
         ],
         [
-          "に tidak diletakkan di akhir kalimat setelah kata kerja 起[お]きます.",
-          "に is not placed at the end of the sentence after the verb 起[お]きます."
+          "毎日[まいにち] mengawali keterangan waktu di slot pertama.",
+          "毎日[まいにち] opens the time context in slot 1."
         ],
         [
-          "まで berarti “sampai”, sehingga tidak tepat untuk menandai titik jam bangun tidur.",
-          "まで means “until,” so it does not fit marking the exact wake-up time."
+          "帰[かえ]ります menutup kalimat di slot terakhir.",
+          "帰[かえ]ります closes the sentence in the final slot."
         ],
         [
-          "Tepat. Urutan baku bahasa Jepang adalah topik + waktu + に + kata kerja di akhir kalimat.",
-          "Correct. Standard Japanese order is topic + time + に + verb at the end of the sentence."
+          "七時[しちじ] adalah titik jam di slot kedua sebelum ごろ.",
+          "七時[しちじ] is the clock hour in slot 2 before ごろ."
         ]
       ]
     },
     {
       "id": "U03-MR-Q9",
-      "objectiveId": "G017",
+      "objectiveId": "G014",
+      "kind": "cloze",
       "skill": "context",
       "prompt": [
-        "Baca percakapan singkat tentang jadwal istirahat makan siang berikut. Berapa lama waktu istirahat tersebut?",
-        "Read the short dialogue about the lunch break schedule below. How long is the lunch break?"
+        "Pilih partikel yang tepat untuk bagian ① (titik jam bangun tidur).",
+        "Choose the right particle for blank ① (waking-up clock time)."
       ],
-      "stem": "A: 昼休[ひるやす]みは何時[なんじ]から何時[なんじ]までですか。\nB: 十二時[じゅうにじ]から一時[いちじ]までです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        [
-          "30 menit, dari pukul 12.00 sampai 12.30",
-          "30 minutes, from 12:00 to 12:30"
-        ],
-        [
-          "1 jam, dari pukul 12.00 sampai 13.00",
-          "1 hour, from 12:00 to 1:00"
-        ],
-        [
-          "2 jam, dari pukul 11.00 sampai 13.00",
-          "2 hours, from 11:00 to 1:00"
-        ],
-        [
-          "Dimulai pukul 13.00 tanpa batas akhir",
-          "Starts at 1:00 with no end time"
-        ]
+        "に",
+        "で",
+        "から",
+        "を"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "B menyebut 一時[いちじ] (pukul 1), bukan 十二時[じゅうにじ]半[はん] (pukul 12.30).",
-          "B says 一時[いちじ] (1:00), not 十二時[じゅうにじ]半[はん] (12:30)."
+          "Tepat. 七時[しちじ]に起[お]きます menandai titik waktu tepat saat bangun tidur.",
+          "Correct. 七時[しちじ]に起[お]きます marks the exact clock time of waking up."
         ],
         [
-          "Tepat. 十二時[じゅうにじ]から一時[いちじ]まで berarti dari pukul 12.00 hingga 13.00, yaitu tepat 1 jam.",
-          "Correct. 十二時[じゅうにじ]から一時[いちじ]まで means from 12:00 to 1:00, which is exactly 1 hour."
+          "で tidak menandai titik jam kegiatan 起[お]きます.",
+          "で does not mark the clock time of 起[お]きます."
         ],
         [
-          "Waktu mulainya 十二時[じゅうにじ] (pukul 12), bukan 十一時[じゅういちじ] (pukul 11).",
-          "The start time is 十二時[じゅうにじ] (12:00), not 十一時[じゅういちじ] (11:00)."
+          "から berarti “mulai dari jam 7”, kurang wajar untuk tindakan sesaat 起[お]きます.",
+          "から means “from 7 o’clock,” unnatural for the instant action 起[お]きます."
         ],
         [
-          "一時[いちじ] diikuti まで sebagai batas akhir, sedangkan waktu mulainya adalah 十二時[じゅうにじ]から.",
-          "一時[いちじ] is followed by まで as the end time, while the start time is 十二時[じゅうにじ]から."
+          "を menandai objek langsung, bukan titik waktu.",
+          "を marks a direct object, not a point in time."
         ]
       ]
     },
     {
       "id": "U03-MR-Q10",
-      "objectiveId": "G017",
-      "skill": "exam",
+      "objectiveId": "G015",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca papan informasi klinik berikut, lalu pilih pernyataan yang benar.",
-        "Read the clinic notice below and choose the correct statement."
+        "Pilih partikel yang tepat untuk bagian ② (jam mulai pelajaran).",
+        "Choose the right particle for blank ② (class start time)."
       ],
-      "stem": "さくら病院[びょういん]：月曜日[げつようび]から土曜日[どようび]までです。午前[ごぜん]九時[くじ]から午後[ごご]四時半[よじはん]までです。日曜日[にちようび]は休[やす]みです。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
+        "まで",
+        "から",
+        "ぐらい",
+        "に"
+      ],
+      "answer": 1,
+      "feedback": [
         [
-          "Klinik buka setiap hari termasuk hari Minggu.",
-          "The clinic is open every day, including Sunday."
+          "まで menandai batas akhir, bukan jam mulai pukul 9.",
+          "まで marks an endpoint, not the 9 o’clock start."
         ],
         [
-          "Klinik buka dari pukul 09.00 pagi hingga pukul 16.00 sore.",
-          "The clinic is open from 9:00 AM to 4:00 PM."
+          "Tepat. 九時[くじ]から menandai jam dimulainya rentang pelajaran.",
+          "Correct. 九時[くじ]から marks the start of the class span."
         ],
         [
-          "Klinik melayani dari Senin sampai Sabtu, pukul 09.00 hingga 16.30.",
-          "The clinic is open Monday through Saturday, from 9:00 AM to 4:30 PM."
+          "ぐらい menyatakan perkiraan durasi, bukan titik awal rentang.",
+          "ぐらい expresses approximate duration, not the start of a span."
         ],
         [
-          "Klinik hanya buka pada hari Senin dan Sabtu.",
-          "The clinic is only open on Monday and Saturday."
+          "に tidak berpasangan dengan まで untuk rentang waktu 〜から〜まで.",
+          "に does not pair with まで for a 〜から〜まで time span."
         ]
+      ]
+    },
+    {
+      "id": "U03-MR-Q11",
+      "objectiveId": "G016",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih partikel yang tepat untuk bagian ③ (jam selesai pelajaran).",
+        "Choose the right particle for blank ③ (class end time)."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "から",
+        "に",
+        "まで",
+        "ごろ"
       ],
       "answer": 2,
       "feedback": [
         [
-          "Kalimat terakhir menyatakan 日曜日[にちようび]は休[やす]みです, artinya hari Minggu libur.",
-          "The last sentence states 日曜日[にちようび]は休[やす]みです, meaning it is closed on Sunday."
+          "から sudah dipakai untuk titik mulai 九時[くじ]から.",
+          "から was already used for the start time 九時[くじ]から."
         ],
         [
-          "午後[ごご]四時半[よじはん] berarti pukul 16.30 (empat lewat tiga puluh), bukan pukul 16.00 tepat.",
-          "午後[ごご]四時半[よじはん] means 4:30 PM, not 4:00 PM sharp."
+          "に tidak menutup rentang waktu di depan です.",
+          "に cannot close a time span before です."
         ],
         [
-          "Tepat. 月曜日[げつようび]から土曜日[どようび]まで mencakup Senin hingga Sabtu, dan 午前[ごぜん]九時[くじ]から午後[ごご]四時半[よじはん]まで adalah pukul 09.00–16.30.",
-          "Correct. 月曜日[げつようび]から土曜日[どようび]まで spans Monday through Saturday, and 午前[ごぜん]九時[くじ]から午後[ごご]四時半[よじはん]まで is 9:00 AM–4:30 PM."
+          "Tepat. 十二時[じゅうにじ]まで menutup rentang waktu pelajaran yang dimulai pukul 9.",
+          "Correct. 十二時[じゅうにじ]まで closes the class span that started at 9."
         ],
         [
-          "Pola 〜から〜まで menyatakan rentang penuh dari Senin sampai Sabtu, bukan hanya dua hari tersebut.",
-          "The 〜から〜まで pattern gives the full range from Monday through Saturday, not just those two days."
+          "ごろ menyatakan perkiraan titik jam, bukan batas akhir rentang 〜から〜まで.",
+          "ごろ gives an approximate point rather than the end of a 〜から〜まで span."
         ]
       ]
+    },
+    {
+      "id": "U03-MR-Q12",
+      "objectiveId": "G018",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih kata perkiraan yang tepat untuk bagian ④ (durasi belajar 2 jam).",
+        "Choose the right approximation word for blank ④ (2-hour study duration)."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "ごろ",
+        "から",
+        "まで",
+        "ぐらい"
+      ],
+      "answer": 3,
+      "feedback": [
+        [
+          "ごろ dipakai untuk titik jam, bukan durasi 二時間[にじかん].",
+          "ごろ is used for clock points, not the duration 二時間[にじかん]."
+        ],
+        [
+          "から berarti “mulai dari 2 jam”, tidak sesuai dengan makna perkiraan durasi.",
+          "から means “from 2 hours,” which does not express approximate duration."
+        ],
+        [
+          "まで menandai batas akhir, bukan perkiraan “sekitar 2 jam”.",
+          "まで marks a limit, not “about 2 hours.”"
+        ],
+        [
+          "Tepat. 二時間[にじかん]ぐらい menyatakan perkiraan durasi belajar sekitar dua jam.",
+          "Correct. 二時間[にじかん]ぐらい expresses studying for about two hours."
+        ]
+      ]
+    },
+    {
+      "id": "U03-MR-Q13",
+      "objectiveId": "G017",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Jawab pertanyaan staf tentang jam buka kafe: dari pukul 10 sampai pukul 8.",
+        "Answer about the cafe’s opening hours: from 10 o’clock to 8 o’clock."
+      ],
+      "stem": "",
+      "explanation": [
+        "Pasangkan 十時[じゅうじ]から dengan 八時[はちじ]まで lalu tutup dengan です.",
+        "Pair 十時[じゅうじ]から with 八時[はちじ]まで and close with です."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "このカフェは何時[なんじ]から何時[なんじ]までですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "dari pukul 10 (十時[じゅうじ]) sampai pukul 8 (八時[はちじ]) · sopan",
+            "from 10 o’clock (十時[じゅうじ]) to 8 o’clock (八時[はちじ]) · polite"
+          ]
+        ],
+        "accepted": [
+          [
+            "十時[じゅうじ]から八時[はちじ]までです"
+          ],
+          [
+            "10時[じゅうじ]から8時[はちじ]までです"
+          ]
+        ],
+        "sample": "十時[じゅうじ]から八時[はちじ]までです。",
+        "traps": [
+          {
+            "patterns": [
+              "十時[じゅうじ]まで八時[はちじ]からです"
+            ],
+            "feedback": [
+              "Urutannya titik awal memakai から dan titik akhir memakai まで: 十時[じゅうじ]から八時[はちじ]までです.",
+              "Use から for the start and まで for the end: 十時[じゅうじ]から八時[はちじ]までです."
+            ]
+          },
+          {
+            "patterns": [
+              "十時[じゅうじ]に八時[はちじ]までです"
+            ],
+            "feedback": [
+              "Untuk rentang waktu, pakai から di jam buka: 十時[じゅうじ]から八時[はちじ]までです.",
+              "For a time span, use から after the opening hour: 十時[じゅうじ]から八時[はちじ]までです."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U03-MR-Q14",
+      "objectiveId": "G018",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi jawaban tentang perkiraan waktu tidurmu: sekitar pukul 11 malam.",
+        "Complete the reply about roughly when you go to sleep: around 11 PM."
+      ],
+      "stem": "",
+      "explanation": [
+        "Karena 十一時[じゅういちじ] adalah titik jam, gunakan ごろ: 十一時[じゅういちじ]ごろ寝[ね]ます.",
+        "Because 十一時[じゅういちじ] is a clock point, use ごろ: 十一時[じゅういちじ]ごろ寝[ね]ます."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "毎晩[まいばん]、何時[なんじ]ごろ寝[ね]ますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidur (寝[ね]ます) sekitar pukul 11 (十一時[じゅういちじ] · titik jam)",
+            "sleep (寝[ね]ます) around 11 o’clock (十一時[じゅういちじ] · clock point)"
+          ]
+        ],
+        "accepted": [
+          [
+            "十一時[じゅういちじ]ごろ寝[ね]ます"
+          ],
+          [
+            "十一時[じゅういちじ]ごろです"
+          ],
+          [
+            "11時[じゅういちじ]ごろ寝[ね]ます"
+          ],
+          [
+            "11時[じゅういちじ]ごろです"
+          ]
+        ],
+        "sample": "十一時[じゅういちじ]ごろ寝[ね]ます。",
+        "traps": [
+          {
+            "patterns": [
+              "十一時[じゅういちじ]ぐらい寝[ね]ます",
+              "十一時[じゅういちじ]ぐらいです"
+            ],
+            "feedback": [
+              "Untuk perkiraan titik jam, gunakan ごろ bukan ぐらい: 十一時[じゅういちじ]ごろ寝[ね]ます.",
+              "For an approximate clock point, use ごろ instead of ぐらい: 十一時[じゅういちじ]ごろ寝[ね]ます."
+            ]
+          },
+          {
+            "patterns": [
+              "十一時間[じゅういちじかん]ごろ寝[ね]ます"
+            ],
+            "feedback": [
+              "十一時間[じゅういちじかん] berarti durasi 11 jam. Untuk pukul 11, pakai 十一時[じゅういちじ]ごろ寝[ね]ます.",
+              "十一時間[じゅういちじかん] means an 11-hour duration. For 11 o’clock, use 十一時[じゅういちじ]ごろ寝[ね]ます."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U03-MR-Q15",
+      "objectiveId": "G014",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Lengkapi kalimat tentang jadwal latihan klub: dimulai pada pukul 4 sore.",
+        "Complete this sentence about club practice: it starts at 4 o’clock."
+      ],
+      "stem": "",
+      "explanation": [
+        "Tandai titik jam 四時[よじ] dengan に sebelum 始[はじ]まります: 四時[よじ]に始[はじ]まります.",
+        "Mark the clock time 四時[よじ] with に before 始[はじ]まります: 四時[よじ]に始[はじ]まります."
+      ],
+      "production": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "サッカーの練習[れんしゅう]は",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "mulai (始[はじ]まります) pada pukul 4 (四時[よじ])",
+            "starts (始[はじ]まります) at 4 o’clock (四時[よじ])"
+          ]
+        ],
+        "accepted": [
+          [
+            "四時[よじ]に始[はじ]まります"
+          ],
+          [
+            "4時[よじ]に始[はじ]まります"
+          ],
+          [
+            "午後[ごご]四時[よじ]に始[はじ]まります"
+          ]
+        ],
+        "sample": "サッカーの練習[れんしゅう]は四時[よじ]に始[はじ]まります。",
+        "traps": [
+          {
+            "patterns": [
+              "よんじに始[はじ]まります"
+            ],
+            "feedback": [
+              "Pukul 4 dibaca よじ (bukan よんじ): 四時[よじ]に始[はじ]まります.",
+              "4 o’clock is read よじ (not よんじ): 四時[よじ]に始[はじ]まります."
+            ]
+          },
+          {
+            "patterns": [
+              "四時[よじ]で始[はじ]まります"
+            ],
+            "feedback": [
+              "Titik waktu dimulainya kegiatan memakai に bukan で: 四時[よじ]に始[はじ]まります.",
+              "The clock time an event begins takes に rather than で: 四時[よじ]に始[はじ]まります."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

@@ -252,11 +252,15 @@ export default {
           },
           {
             "questionId": "G017-Q6",
-            "heading": "Memperbaiki pengumuman kelas"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G017-Q7",
-            "heading": "Memilih rentang dari jadwal kunjungan"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G017-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -434,38 +438,125 @@ export default {
       ]
     },
     {
-      "prompt": "Kelas (授業[じゅぎょう]) dimulai pukul 9.00 dan selesai pukul 11.00 pada hari yang sama. Pilih revisi yang memasangkan setiap waktu dengan partikel yang tepat.",
-      "stem": "授業[じゅぎょう]はから九時[くじ]まで十一時[じゅういちじ]です。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut jam kerja bank.",
+      "stem": "",
+      "starOrder": {
+        "before": "銀行[ぎんこう]は",
+        "after": "です。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
+      ],
       "options": [
-        "授業[じゅぎょう]は九時[くじ]から十一時[じゅういちじ]までです。",
-        "授業[じゅぎょう]は十一時[じゅういちじ]から九時[くじ]までです。",
-        "授業[じゅぎょう]は九時[くじ]から十一時[じゅういちじ]からです。",
-        "授業[じゅぎょう]は九時[くじ]まで十一時[じゅういちじ]までです。"
+        "から",
+        "九時[くじ]",
+        "まで",
+        "三時[さんじ]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. 九時[くじ]から menandai waktu mulai dan 十一時[じゅういちじ]まで menandai waktu selesai.",
-        "Urutan partikelnya sesuai pola. Pasangan waktunya terbalik untuk kelas ini, yang dimulai pukul 9.00.",
-        "九時[くじ]から sudah menunjukkan awal. Untuk menjadikan pukul 11.00 sebagai batas akhir, ikuti 十一時[じゅういちじ] dengan まで.",
-        "まで cocok setelah 十一時[じゅういちじ]. Pukul 9.00 adalah waktu awal, jadi gunakan から setelah 九時[くじ]."
+        "Tepat. Urutannya 銀行[ぎんこう]は九時[くじ]から三時[さんじ]までです。",
+        "九時[くじ] adalah jam buka di slot pertama sebelum から.",
+        "まで menutup rentang jam buka di slot terakhir.",
+        "三時[さんじ] adalah jam tutup di slot ketiga sebelum まで."
       ]
     },
     {
-      "prompt": "Pada kunjungan kampus, sesi pengarahan (説明会[せつめいかい]) berlangsung pukul 10.00–11.30. Tur (見学[けんがく]) berlangsung pukul 13.00–14.30. Pilih pengumuman yang menyebut rentang tur secara lengkap.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan jam istirahat siang dari 12:00 sampai 1:00.",
       "stem": "",
-      "options": [
-        "見学[けんがく]は午後[ごご]一時[いちじ]から午後[ごご]二時[にじ]までです。",
-        "説明会[せつめいかい]は午前[ごぜん]十時[じゅうじ]から午前[ごぜん]十一時半[じゅういちじはん]までです。",
-        "見学[けんがく]は午前[ごぜん]十時[じゅうじ]から午後[ごご]二時半[にじはん]までです。",
-        "見学[けんがく]は午後[ごご]一時[いちじ]から午後[ごご]二時半[にじはん]までです。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Jam mulai tur sudah benar. 午後[ごご]二時[にじ]まで menunjukkan pukul 14.00, setengah jam lebih awal dari waktu selesai tur.",
-        "Kedua waktunya sesuai untuk sesi pengarahan. Pengumuman yang diminta membahas tur.",
-        "Jam selesai tur sudah benar. 午前[ごぜん]十時[じゅうじ]から menyebut jam mulai sesi pengarahan. Tur mulai pukul 13.00.",
-        "Tepat. 午後[ごご]一時[いちじ]から dan 午後[ごご]二時半[にじはん]まで menyebut pukul 13.00 dan 14.30 sebagai kedua batas tur."
-      ]
+      "explanation": "Pasangkan 十二時[じゅうにじ]から dengan 一時[いちじ]まで: 十二時[じゅうにじ]から一時[いちじ]まで.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "昼休[ひるやす]みは",
+            "after": "です。"
+          }
+        ],
+        "cues": [
+          "dari pukul 12 (十二時[じゅうにじ]) sampai pukul 1 (一時[いちじ])"
+        ],
+        "accepted": [
+          [
+            "十二時[じゅうにじ]から一時[いちじ]まで"
+          ],
+          [
+            "12時[じゅうにじ]から1時[いちじ]まで"
+          ]
+        ],
+        "sample": "昼休[ひるやす]みは十二時[じゅうにじ]から一時[いちじ]までです。",
+        "traps": [
+          {
+            "patterns": [
+              "十二時[じゅうにじ]まで一時[いちじ]から"
+            ],
+            "feedback": "Urutannya terbalik: titik awal memakai から, titik akhir memakai まで → 十二時[じゅうにじ]から一時[いちじ]まで."
+          },
+          {
+            "patterns": [
+              "十二時[じゅうにじ]と一時[いちじ]です",
+              "十二時[じゅうにじ]に一時[いちじ]まで"
+            ],
+            "feedback": "Untuk rentang waktu, pasangkan から dan まで: 十二時[じゅうにじ]から一時[いちじ]まで."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu bahwa kamu bekerja dari hari Senin sampai hari Jumat.",
+      "stem": "",
+      "explanation": "Gunakan 月曜日[げつようび]から金曜日[きんようび]まで diikuti です (atau 働[はたら]きます).",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "仕事[しごと]は何曜日[なんようび]から何曜日[なんようび]までですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "dari Senin (月曜日[げつようび]) sampai Jumat (金曜日[きんようび])"
+        ],
+        "accepted": [
+          [
+            "月曜日[げつようび]から金曜日[きんようび]までです"
+          ],
+          [
+            "月曜日[げつようび]から金曜日[きんようび]まで働[はたら]きます"
+          ]
+        ],
+        "sample": "月曜日[げつようび]から金曜日[きんようび]までです。",
+        "traps": [
+          {
+            "patterns": [
+              "月曜日[げつようび]まで金曜日[きんようび]からです"
+            ],
+            "feedback": "Pasangkan hari awal dengan から dan hari akhir dengan まで: 月曜日[げつようび]から金曜日[きんようび]までです."
+          },
+          {
+            "patterns": [
+              "月曜日[げつようび]と金曜日[きんようび]です"
+            ],
+            "feedback": "と berarti hanya hari Senin dan Jumat saja, bukan rentang Senin sampai Jumat. Gunakan 月曜日[げつようび]から金曜日[きんようび]までです."
+          }
+        ]
+      }
     }
   ],
   "summary": [

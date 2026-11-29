@@ -98,8 +98,8 @@ it('composes manifested v2 lessons without changing canonical metadata or untouc
  const base=await loadAuthoredLessons(),current=await loadGrammarLessons();
  expect(current).toHaveLength(132);expect(new Set(current.map(x=>x.id)).size).toBe(132);
  const pilot=current.find(x=>x.id==='G007')!;expect(pilot.teaching.version).toBe(2);
- expect(pilot.questions.map(x=>x.id)).toEqual(['G007-Q4','G007-Q5','G007-Q6','G007-Q7']);
- expect(pilot.questions.map(x=>x.skill)).toEqual(['context','nuance','correction','exam']);
+ expect(pilot.questions.map(x=>x.id)).toEqual(['G007-Q4','G007-Q5','G007-Q6','G007-Q7','G007-Q8']);
+ expect(pilot.questions.map(x=>x.skill)).toEqual(['context','nuance','form','correction','exam']);
  expect(pilot.explanation).toBe(pilot.teaching.meaning);expect(pilot.examples).toEqual(pilot.teaching.examples.map(({ja,translation})=>({ja,translation})));
  for(const lesson of current){
   const prior=base.find(x=>x.id===lesson.id)!;

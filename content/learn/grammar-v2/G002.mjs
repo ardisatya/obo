@@ -252,11 +252,15 @@ export default {
           },
           {
             "questionId": "G002-Q6",
-            "heading": "Memeriksa pesan perkenalan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G002-Q7",
-            "heading": "Informasi untuk panitia"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G002-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -422,38 +426,131 @@ export default {
       ]
     },
     {
-      "prompt": "Seseorang ingin menulis “Saya bukan pelajar” dengan sopan. Pilih perbaikan yang menyampaikan maksud itu.",
-      "stem": "学生[がくせい]ですではありません。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat penyangkalan sopan yang benar.",
+      "stem": "",
+      "starOrder": {
+        "before": "いいえ、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "学生[がくせい]ではありません。",
-        "学生[がくせい]です。",
-        "学生[がくせい]ありません。",
-        "学生[がくせい]でありませんです。"
+        "では",
+        "わたしは",
+        "ありません",
+        "先生[せんせい]"
       ],
       "answer": 0,
       "feedback": [
-        "Pertahankan 学生[がくせい] lalu gunakan ではありません sebagai akhiran lengkap. Hasilnya menyatakan “bukan pelajar”.",
-        "Kalimat ini gramatikal. Akhiran です menyatakan bahwa penutur pelajar, jadi maknanya berlawanan dengan yang diminta.",
-        "Bagian では masih hilang. Untuk pola ini, kata benda diikuti seluruh akhiran ではありません.",
-        "Rangkaian ini tidak gramatikal untuk maksud tersebut. Gunakan ではありません langsung setelah 学生[がくせい], tanpa です di akhir."
+        "Tepat. Urutannya いいえ、わたしは先生[せんせい]ではありません。",
+        "わたしは menjadi topik kalimat di slot pertama.",
+        "ありません menutup bentuk negatif sopan di slot terakhir.",
+        "先生[せんせい] adalah nomina yang disangkal di slot kedua."
       ]
     },
     {
-      "prompt": "Panitia acara mengira kamu mahasiswa internasional. Kamu datang sebagai pegawai perusahaan dan bukan mahasiswa internasional. Pilih pesan sopan yang meluruskan dugaan panitia, lalu menyebut pekerjaanmu.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyangkal status sebagai pelajar dengan sopan.",
       "stem": "",
-      "options": [
-        "留学生[りゅうがくせい]です。会社員[かいしゃいん]です。",
-        "学生[がくせい]ではありません。会社員[かいしゃいん]ではありません。",
-        "留学生[りゅうがくせい]ではありません。会社員[かいしゃいん]です。",
-        "会社員[かいしゃいん]ではありません。留学生[りゅうがくせい]です。"
-      ],
-      "answer": 2,
-      "feedback": [
-        "Kalimat kedua menyebut pekerjaan yang tepat. Kalimat pertama memakai です, sehingga malah membenarkan dugaan bahwa kamu mahasiswa internasional.",
-        "Kedua bentuknya gramatikal. Kalimat pertama menyangkal kategori pelajar secara umum. Kalimat kedua juga menyangkal pekerjaan yang seharusnya kamu nyatakan.",
-        "Kalimat pertama menyangkal kategori mahasiswa internasional. Kalimat kedua memberi tahu panitia bahwa kamu pegawai perusahaan.",
-        "Kedua kalimatnya gramatikal. Kamu menyangkal bahwa kamu pegawai perusahaan dan mengaku sebagai mahasiswa internasional, sehingga kedua informasinya terbalik."
-      ]
+      "explanation": "Pasangkan nomina 学生[がくせい] dengan ではありません (atau じゃありません).",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "ケンさんは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "bukan pelajar (学生[がくせい]) · sopan"
+        ],
+        "accepted": [
+          [
+            "学生[がくせい]ではありません"
+          ],
+          [
+            "学生[がくせい]じゃありません"
+          ]
+        ],
+        "sample": "ケンさんは学生[がくせい]ではありません。",
+        "traps": [
+          {
+            "patterns": [
+              "学生[がくせい]です"
+            ],
+            "feedback": "学生[がくせい]です berarti positif (“adalah pelajar”). Untuk menyangkal, gunakan 学生[がくせい]ではありません."
+          },
+          {
+            "patterns": [
+              "学生[がくせい]ないです",
+              "学生[がくせい]ありません"
+            ],
+            "feedback": "Gunakan bentuk penyangkalan nomina sopan yang lengkap: 学生[がくせい]ではありません."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Luruskan anggapan temanmu karena kamu bukan dokter.",
+      "stem": "",
+      "explanation": "Jawab sopan dengan menyangkal nomina 医者[いしゃ]: 医者[いしゃ]ではありません.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、医者[いしゃ]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "bukan dokter (医者[いしゃ]) · sopan"
+        ],
+        "accepted": [
+          [
+            "医者[いしゃ]ではありません"
+          ],
+          [
+            "医者[いしゃ]じゃありません"
+          ],
+          [
+            "わたしは医者[いしゃ]ではありません"
+          ],
+          [
+            "私[わたし]は医者[いしゃ]ではありません"
+          ]
+        ],
+        "sample": "いいえ、医者[いしゃ]ではありません。",
+        "traps": [
+          {
+            "patterns": [
+              "医者[いしゃ]です"
+            ],
+            "feedback": "いいえ memerlukan bentuk negatif sopan: 医者[いしゃ]ではありません."
+          },
+          {
+            "patterns": [
+              "ではありません医者[いしゃ]"
+            ],
+            "feedback": "Letakkan nomina 医者[いしゃ] sebelum ではありません: 医者[いしゃ]ではありません."
+          }
+        ]
+      }
     }
   ],
   "formation": {

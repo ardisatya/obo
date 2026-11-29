@@ -286,11 +286,15 @@ export default {
           },
           {
             "questionId": "G019-Q6",
-            "heading": "Periksa kata kerjanya"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G019-Q7",
-            "heading": "Pesan untuk rekan kerja"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G019-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -481,38 +485,118 @@ export default {
       ]
     },
     {
-      "prompt": "Seseorang ingin mengatakan bahwa ia berbicara setiap hari. Perbaiki bagian kata kerjanya. Bentuk dasarnya adalah 話[はな]す (berbicara, Grup 1).",
-      "stem": "毎日[まいにち]、話[はな]すます。",
-      "options": [
-        "話[はな]います。",
-        "話[はな]きます。",
-        "話[はな]ます。",
-        "話[はな]します。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Akhiran う berubah menjadi い pada Grup 1. 話[はな]す berakhir dengan す, sehingga pangkalnya 話[はな]し.",
-        "Akhiran く berubah menjadi き pada Grup 1. 話[はな]す berakhir dengan す, yang berubah menjadi し.",
-        "Menghapus す menghasilkan pangkal yang keliru. Untuk 話[はな]す, ganti す dengan し sebelum menambahkan ます.",
-        "す berubah menjadi し pada kata kerja Grup 1 ini. Tambahkan ます pada 話[はな]し untuk mendapatkan 話[はな]します。"
-      ]
-    },
-    {
-      "prompt": "Kamu memberi tahu rekan kerja baru bahwa besok kamu akan pulang ke rumah sekitar pukul empat sore. Kalimat mana yang cocok untuk pesan itu?",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat rutinitas pagi yang sopan.",
       "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "明日[あした]は午後[ごご]四時[よじ]ごろ帰[かえ]ります。",
-        "毎日[まいにち]、午後[ごご]四時[よじ]ごろ帰[かえ]ります。",
-        "明日[あした]は午後[ごご]四時[よじ]に帰[かえ]ります。",
-        "明日[あした]は午後[ごご]四時[よじ]ごろ帰[かえ]ます。"
+        "を",
+        "毎朝[まいあさ]",
+        "飲[の]みます",
+        "コーヒー"
       ],
       "answer": 0,
       "feedback": [
-        "明日[あした]は menyebut besok, ごろ menunjukkan waktu perkiraan, dan 帰[かえ]ります menyampaikan rencana pulang dengan sopan.",
-        "Kalimat ini gramatikal. 毎日[まいにち] menyatakan kebiasaan pulang setiap hari, sedangkan pesan yang diminta membahas besok.",
-        "Kalimat ini gramatikal dan menyatakan rencana besok. 四時[よじ]に memberi pukul empat sebagai waktu yang ditetapkan. Untuk perkiraan, gunakan 四時[よじ]ごろ.",
-        "Penanda harinya dan jam perkiraannya sesuai. 帰[かえ]る termasuk Grup 1, jadi ubah る menjadi り sebelum menambahkan ます."
+        "Tepat. Urutannya わたしは毎朝[まいあさ]コーヒーを飲[の]みます。",
+        "毎朝[まいあさ] berada di slot pertama sebagai keterangan waktu.",
+        "飲[の]みます adalah verba bentuk sopan di slot terakhir.",
+        "コーヒー adalah objek di slot kedua sebelum を."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut menggunakan bentuk sopan dari verba “makan” (食[た]べる).",
+      "stem": "",
+      "explanation": "Ubah 食[た]べる ke bentuk sopan 〜ます: 食[た]べます.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎朝[まいあさ]、パンを",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "makan (食[た]べる · sopan)"
+        ],
+        "accepted": [
+          [
+            "食[た]べます"
+          ]
+        ],
+        "sample": "毎朝[まいあさ]、パンを食[た]べます。",
+        "traps": [
+          {
+            "patterns": [
+              "食[た]べるです"
+            ],
+            "feedback": "Jangan tempelkan です pada bentuk kamus verba; ubah langsung ke bentuk sopan 食[た]べます."
+          },
+          {
+            "patterns": [
+              "食[た]べります"
+            ],
+            "feedback": "食[た]べる adalah verba golongan II (ichidan): lepas る lalu tambah ます → 食[た]べます."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya apa yang kamu lakukan malam hari. Jawab sopan bahwa kamu membaca buku.",
+      "stem": "",
+      "explanation": "Bentuk sopan 読[よ]む adalah 読[よ]みます: 本[ほん]を読[よ]みます.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "夜[よる]はいつも何[なに]をしますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "membaca buku (本[ほん] · 読[よ]む · sopan)"
+        ],
+        "accepted": [
+          [
+            "本[ほん]を読[よ]みます"
+          ]
+        ],
+        "sample": "本[ほん]を読[よ]みます。",
+        "traps": [
+          {
+            "patterns": [
+              "本[ほん]を読[よ]むです"
+            ],
+            "feedback": "Ubah 読[よ]む menjadi bentuk sopan 読[よ]みます (bukan 読[よ]むです)."
+          },
+          {
+            "patterns": [
+              "本[ほん]を読[よ]ます"
+            ],
+            "feedback": "読[よ]む adalah verba golongan I (godan): む berubah menjadi み sebelum ます → 本[ほん]を読[よ]みます."
+          }
+        ]
+      }
     }
   ],
   "formation": {

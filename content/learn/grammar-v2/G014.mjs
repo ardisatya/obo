@@ -242,11 +242,15 @@ export default {
           },
           {
             "questionId": "G014-Q6",
-            "heading": "Memperbaiki pengumuman rapat"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G014-Q7",
-            "heading": "Membedakan jadwal pagi dan siang"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G014-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -424,38 +428,127 @@ export default {
       ]
     },
     {
-      "prompt": "Panitia ingin mengatakan bahwa rapat dimulai pukul sembilan. Pilih perbaikan posisi に yang mempertahankan jam mulai pada draf ini.",
-      "stem": "会議[かいぎ]はに九時[くじ]始[はじ]まります。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut jam bangun tiap pagi.",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "会議[かいぎ]は九時[くじ]に始[はじ]まります。",
-        "会議[かいぎ]は十時[じゅうじ]に始[はじ]まります。",
-        "会議[かいぎ]は八時[はちじ]に始[はじ]まります。",
-        "会議[かいぎ]は九時[くじ]始[はじ]まりますに。"
+        "に",
+        "毎朝[まいあさ]",
+        "起[お]きます",
+        "六時[ろくじ]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. に mengikuti 九時[くじ], sehingga pukul sembilan terhubung dengan 始[はじ]まります.",
-        "Posisi に sudah tepat. 十時[じゅうじ] mengubah jam mulai rapat menjadi pukul sepuluh.",
-        "に sudah berada setelah frasa waktu. 八時[はちじ] berarti pukul delapan, sedangkan jadwal rapat menunjukkan pukul sembilan.",
-        "Jam yang disebut sudah tepat. Untuk pola waktu kegiatan ini, taruh に setelah 九時[くじ] sebelum predikat."
+        "Tepat. Urutannya わたしは毎朝[まいあさ]六時[ろくじ]に起[お]きます。",
+        "毎朝[まいあさ] berada di slot pertama tanpa に.",
+        "起[お]きます menutup kalimat di slot terakhir.",
+        "六時[ろくじ] adalah titik waktu spesifik di slot kedua sebelum に."
       ]
     },
     {
-      "prompt": "Di festival kampus, tur kelompok A mulai pukul 10.00 dan tur kelompok B mulai pukul 15.00. 見学[けんがく] berarti “tur” dalam jadwal ini. Pilih pengumuman yang menyebut jam mulai tur kelompok B secara jelas. 午前[ごぜん] menandai jam sebelum tengah hari dan 午後[ごご] menandai jam setelah tengah hari.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan bahwa kamu tidur pada pukul 11 malam.",
       "stem": "",
-      "options": [
-        "Bグループの見学[けんがく]は午前[ごぜん]三時[さんじ]に始[はじ]まります。",
-        "Aグループの見学[けんがく]は午前[ごぜん]十時[じゅうじ]に始[はじ]まります。",
-        "Bグループの見学[けんがく]は午後[ごご]四時[よじ]に始[はじ]まります。",
-        "Bグループの見学[けんがく]は午後[ごご]三時[さんじ]に始[はじ]まります。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "三時[さんじ] berarti pukul tiga. Dengan 午前[ごぜん], frasa itu berarti pukul 03.00.",
-        "Kalimat ini sesuai dengan jadwal tur kelompok A, yaitu pukul 10.00. Pengumuman yang diminta membahas tur kelompok B.",
-        "午後[ごご] memberi penanda jam setelah tengah hari yang tepat. 四時[よじ] membuat jamnya pukul 16.00.",
-        "Tepat. 午後[ごご]三時[さんじ]に menghubungkan pukul 15.00 dengan mulainya tur kelompok B."
-      ]
+      "explanation": "Tandai titik waktu spesifik 十一時[じゅういちじ] dengan partikel に: 十一時[じゅういちじ]に.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "毎晩[まいばん]、",
+            "after": "寝[ね]ます。"
+          }
+        ],
+        "cues": [
+          "pada pukul 11 (十一時[じゅういちじ])"
+        ],
+        "accepted": [
+          [
+            "十一時[じゅういちじ]に"
+          ],
+          [
+            "11時[じゅういちじ]に"
+          ]
+        ],
+        "sample": "毎晩[まいばん]、十一時[じゅういちじ]に寝[ね]ます。",
+        "traps": [
+          {
+            "patterns": [
+              "十一時[じゅういちじ]で"
+            ],
+            "feedback": "Untuk titik waktu tertentu, pakai partikel に (bukan で): 十一時[じゅういちじ]に."
+          },
+          {
+            "patterns": [
+              "十一時[じゅういちじ]を"
+            ],
+            "feedback": "を menandai objek kata kerja, bukan titik waktu. Gunakan 十一時[じゅういちじ]に."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan temanmu bahwa kelas dimulai pada hari Senin pukul 9.",
+      "stem": "",
+      "explanation": "Letakkan に setelah waktu spesifik 九時[くじ]: 九時[くじ]に始[はじ]まります.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "日本語[にほんご]の授業[じゅぎょう]は何時[なんじ]に始[はじ]まりますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "mulai (始[はじ]まります) pada pukul 9 (九時[くじ])"
+        ],
+        "accepted": [
+          [
+            "九時[くじ]に始[はじ]まります"
+          ],
+          [
+            "9時[くじ]に始[はじ]まります"
+          ],
+          [
+            "九時[くじ]からです"
+          ]
+        ],
+        "sample": "九時[くじ]に始[はじ]まります。",
+        "traps": [
+          {
+            "patterns": [
+              "九時[くじ]で始[はじ]まります"
+            ],
+            "feedback": "Titik waktu dimulainya kelas memakai に bukan で: 九時[くじ]に始[はじ]まります."
+          },
+          {
+            "patterns": [
+              "九時[くじ]始[はじ]まります"
+            ],
+            "feedback": "Sisipkan partikel に setelah 九時[くじ]: 九時[くじ]に始[はじ]まります."
+          }
+        ]
+      }
     }
   ],
   "summary": [

@@ -211,38 +211,120 @@ export default {
       ]
     },
     {
-      "prompt": "A dan B berdiri bersama dekat pintu masuk sekolah. Ujung koridor terlihat jauh dari keduanya. A belum tahu letak ruang kelas dan belum menunjuk atau menebak tempatnya. A mengucapkan kalimat di bawah ini. Pilih perbaikan yang secara terbuka menanyakan letak ruang kelas.",
-      "stem": "教室[きょうしつ]はどれですか。",
-      "options": [
-        "教室[きょうしつ]はあそこですか。",
-        "ここは教室[きょうしつ]ですか。",
-        "教室[きょうしつ]はどれですか。",
-        "教室[きょうしつ]はどこですか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan letak perpustakaan.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
+      "options": [
+        "どこ",
+        "図書館[としょかん]",
+        "ですか",
+        "は"
+      ],
+      "answer": 0,
       "feedback": [
-        "Kalimat ini meminta konfirmasi apakah kelas berada di sana. A belum punya dugaan lokasi untuk dikonfirmasi.",
-        "Kalimat ini mengecek apakah tempat A dan B berdiri adalah ruang kelas. A ingin mengetahui letak ruang kelas.",
-        "Kalimat ini dapat dipakai jika beberapa ruang disajikan sebagai kandidat, misalnya pada denah. Di sini A perlu mengetahui letak kelas di sekolah.",
-        "Topiknya tetap ruang kelas. どこ meminta lokasi yang belum diketahui A."
+        "Tepat. Urutannya すみません、図書館[としょかん]はどこですか。",
+        "図書館[としょかん] adalah tempat yang ditanyakan di slot pertama.",
+        "ですか menutup pertanyaan sopan di slot terakhir.",
+        "は menandai 図書館[としょかん] sebagai topik di slot kedua."
       ]
     },
     {
-      "prompt": "A dan B berdiri berdekatan di awal koridor. A mencari pintu keluar menuju halaman belakang. B tahu letaknya di ujung koridor, jauh dari A dan B, lalu menunjuk ke sana. Lengkapi giliran B.",
-      "stem": "A: 出口[でぐち]はどこですか。\nB: ＿＿",
-      "options": [
-        "そこです。",
-        "あそこです。",
-        "ここです。",
-        "どこですか。"
-      ],
-      "answer": 1,
-      "feedback": [
-        "そこ dapat menunjukkan tempat di sisi lawan bicara. Pintu keluar di ujung koridor juga jauh dari A, lawan bicara B.",
-        "あそこ menunjuk tempat di ujung koridor yang jauh dari A dan B.",
-        "ここ menunjuk wilayah dekat B. A dan B sedang berdiri di awal koridor, jauh dari pintu keluar.",
-        "Bentuk ini mengulang pertanyaan lokasi. B sudah tahu letaknya dan sedang menunjukkan tempat itu."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Kamu sedang berdiri di dalam ruang kelas dan mengenalkannya kepada tamu. Lengkapi kalimatnya.",
+      "stem": "",
+      "explanation": "Tempat tempatmu berada saat berbicara ditunjuk dengan ここ: ここは.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "日本語[にほんご]の教室[きょうしつ]です。"
+          }
+        ],
+        "cues": [
+          "tempat di sini (posisi pembicara)"
+        ],
+        "accepted": [
+          [
+            "ここは"
+          ]
+        ],
+        "sample": "ここは日本語[にほんご]の教室[きょうしつ]です。",
+        "traps": [
+          {
+            "patterns": [
+              "これは"
+            ],
+            "feedback": "これ menunjuk benda, bukan tempat/ruangan. Untuk tempat di sini, pakai ここは."
+          },
+          {
+            "patterns": [
+              "そこは",
+              "あそこは"
+            ],
+            "feedback": "Kamu sedang berdiri di dalam ruangan itu, jadi gunakan ここは (bukan そこ atau あそこ)."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Seorang pengunjung menanyakan letak toilet. Kamu menunjuk ke ujung lorong yang jauh dari kalian berdua.",
+      "stem": "",
+      "explanation": "Tempat yang jauh dari kalian berdua memakai あそこ: あそこです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、トイレはどこですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "トイレは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "di sana (jauh dari kalian berdua) · sopan"
+        ],
+        "accepted": [
+          [
+            "あそこです"
+          ]
+        ],
+        "sample": "トイレはあそこです。",
+        "traps": [
+          {
+            "patterns": [
+              "あれです"
+            ],
+            "feedback": "あれ untuk benda, sedangkan toilet sebagai lokasi memakai あそこです."
+          },
+          {
+            "patterns": [
+              "ここです",
+              "そこです"
+            ],
+            "feedback": "Karena letaknya jauh di ujung lorong dari kalian berdua, gunakan あそこです."
+          }
+        ]
+      }
     }
   ],
   "demonstrativePages": {
@@ -477,11 +559,15 @@ export default {
           },
           {
             "questionId": "G012-Q6",
-            "heading": "Tanyakan letak ruang kelas."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G012-Q7",
-            "heading": "Tunjukkan pintu keluar dari posisi B."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G012-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

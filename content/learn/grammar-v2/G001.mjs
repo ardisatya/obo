@@ -208,11 +208,15 @@ export default {
           },
           {
             "questionId": "G001-Q6",
-            "heading": "Dari formulir ke perkenalan"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G001-Q7",
-            "heading": "Nama peserta"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G001-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -355,38 +359,124 @@ export default {
       ]
     },
     {
-      "prompt": "Mao mengisi kolom pekerjaan dengan label berikut. Sekarang ia ingin menyebut pekerjaan yang sama saat memperkenalkan diri. Pilih pernyataan sopan yang dapat ia ucapkan.",
-      "stem": "会社員[かいしゃいん]",
-      "options": [
-        "会社員[かいしゃいん]",
-        "会社員[かいしゃいん]です。",
-        "です会社員[かいしゃいん]。",
-        "医者[いしゃ]です。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi kalimat perkenalan sopan yang alami.",
+      "stem": "",
+      "starOrder": {
+        "before": "はじめまして。",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 1,
+      "options": [
+        "学生[がくせい]",
+        "わたしは",
+        "です",
+        "日本[にほん]の"
+      ],
+      "answer": 0,
       "feedback": [
-        "Label ini sudah tepat pada formulir. Untuk menyampaikannya sebagai pernyataan sopan, Mao perlu menambahkan です.",
-        "Tepat. Pekerjaan yang disebut tetap 会社員[かいしゃいん], dan です ditempatkan sesudahnya.",
-        "Kedua unsurnya sudah ada. Letakkan nama pekerjaan dulu, lalu です.",
-        "Urutannya membentuk pernyataan sopan, tetapi 医者[いしゃ] berarti “dokter”. Pekerjaan yang tercatat adalah pegawai perusahaan."
+        "Tepat. Urutannya はじめまして。わたしは日本[にほん]の学生[がくせい]です。",
+        "わたしは menempati slot pertama sebagai topik kalimat.",
+        "です menutup pernyataan sopan di slot terakhir.",
+        "日本[にほん]の menerangkan 学生[がくせい] pada slot kedua."
       ]
     },
     {
-      "prompt": "Di awal pertemuan, Ken ingin menyebut namanya sendiri dalam satu pernyataan sopan yang berarti “Saya Ken.” Pilih isian yang melengkapi ucapannya.",
-      "stem": "ケン＿＿。",
-      "options": [
-        "会社員[かいしゃいん]",
-        "ケン",
-        "はじめまして",
-        "です"
-      ],
-      "answer": 3,
-      "feedback": [
-        "会社員[かいしゃいん] berarti “pegawai perusahaan”. Yang dibutuhkan setelah nama Ken adalah penutup pernyataan sopan.",
-        "ケン sudah ada sebelum bagian kosong. Mengulang namanya belum melengkapi pernyataan.",
-        "はじめまして adalah sapaan saat berkenalan. Sapaan ini dapat diucapkan tersendiri sebelum Ken menyebut namanya.",
-        "Tepat. です langsung mengikuti ケン sehingga menjadi pernyataan sopan “Saya Ken.”"
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat perkenalan berikut untuk menyebut pekerjaanmu secara sopan.",
+      "stem": "",
+      "explanation": "Letakkan nomina pekerjaan 会社員[かいしゃいん] lalu tutup dengan です.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "わたしは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pegawai perusahaan (会社員[かいしゃいん]) · sopan"
+        ],
+        "accepted": [
+          [
+            "会社員[かいしゃいん]です"
+          ]
+        ],
+        "sample": "わたしは会社員[かいしゃいん]です。",
+        "traps": [
+          {
+            "patterns": [
+              "会社員[かいしゃいん]"
+            ],
+            "feedback": "Tambahkan です setelah 会社員[かいしゃいん] agar menjadi pernyataan sopan: 会社員[かいしゃいん]です."
+          },
+          {
+            "patterns": [
+              "です会社員[かいしゃいん]"
+            ],
+            "feedback": "Letakkan nomina dulu, baru です di akhir: 会社員[かいしゃいん]です."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Jawab pertanyaan di pertemuan pertama untuk menyebutkan namamu (Rina) secara sopan.",
+      "stem": "",
+      "explanation": "Gunakan nama リナ diikuti penutup sopan です: リナです.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お名前[なまえ]は？"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menyebut namamu リナ dengan sopan"
+        ],
+        "accepted": [
+          [
+            "リナです"
+          ],
+          [
+            "わたしはリナです"
+          ],
+          [
+            "私[わたし]はリナです"
+          ]
+        ],
+        "sample": "リナです。",
+        "traps": [
+          {
+            "patterns": [
+              "リナ"
+            ],
+            "feedback": "Tambahkan です setelah リナ agar terdengar sopan: リナです."
+          },
+          {
+            "patterns": [
+              "ですリナ"
+            ],
+            "feedback": "Urutannya nama dulu lalu です: リナです."
+          }
+        ]
+      }
     }
   ],
   "goal": "Memahami dan memakai Nです untuk menyebut nama, status, atau pekerjaan dalam perkenalan sopan.",

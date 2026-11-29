@@ -6,6 +6,7 @@ import path from 'node:path';
 import { Store } from '../electron/store';
 import { registerLearn } from '../electron/learn-service';
 import { buildLearnPreview } from '../scripts/build-learn-preview.mjs';
+import { UPGRADED_N4_UNITS, UPGRADED_N5_UNITS } from '../scripts/rollout-status.mjs';
 import type { LearnCourse } from '../src/learn-shared';
 
 const cleanups: (() => void)[] = [];
@@ -59,8 +60,8 @@ it('compiles 10-question bilingual pilot mini-reviews (N5 & N4 U01) and 25-quest
     for (const unit of course.units) {
       const mr = course.unitReviews!.find(r => r.unitId === unit.id)!;
       const expectedCount =
-        (course.courseId === 'jlpt-n5' && unit.id === 'U05') ||
-        (course.courseId === 'jlpt-n4' && unit.id === 'U10')
+        (course.courseId === 'jlpt-n5' && UPGRADED_N5_UNITS.has(unit.id)) ||
+        (course.courseId === 'jlpt-n4' && UPGRADED_N4_UNITS.has(unit.id))
           ? 15
           : 10;
       expect(mr.questions).toHaveLength(expectedCount);
@@ -77,23 +78,31 @@ it('compiles 10-question bilingual pilot mini-reviews (N5 & N4 U01) and 25-quest
   }
 
   const { store, call } = createService(previewDir);
+  const expectedU01Count = UPGRADED_N5_UNITS.has('U01') ? 15 : 10;
   // Zero-spoiler check: public questions must never expose correctOptionId or objectiveId before answering.
   const started = call('learn:startPractice', 'jlpt-n5', 'U01-MR');
-  expect(started.questions).toHaveLength(10);
+  expect(started.questions).toHaveLength(expectedU01Count);
   expect(JSON.stringify(started.questions)).not.toContain('correctOptionId');
   expect(JSON.stringify(started.questions)).not.toContain('objectiveId');
 
   // Unit detail and last lesson expose unitReview metadata, earlier lessons do not.
-  expect(call('learn:unit', 'jlpt-n5', 'U01').unitReview).toMatchObject({ id: 'U01-MR', questionCount: 10 });
+  expect(call('learn:unit', 'jlpt-n5', 'U01').unitReview).toMatchObject({ id: 'U01-MR', questionCount: expectedU01Count });
   expect(call('learn:previewLesson', 'jlpt-n5', 'G001').unitReview).toBeUndefined();
-  expect(call('learn:previewLesson', 'jlpt-n5', 'G006').unitReview).toMatchObject({ id: 'U01-MR', questionCount: 10 });
+  expect(call('learn:previewLesson', 'jlpt-n5', 'G006').unitReview).toMatchObject({ id: 'U01-MR', questionCount: expectedU01Count });
 
   // Submitting an answer reveals objectiveId and localized objectiveTitle on feedback only.
+  const answerFor = (q: any) =>
+    q.kind === 'star-order'
+      ? { orderedOptionIds: q.options.map((o: any) => o.id) }
+      : q.kind === 'production'
+        ? { inputs: ['テスト'] }
+        : { optionId: q.options[0].id };
+
   const firstAnswer = call('learn:answer', {
     sessionId: started.id,
     courseId: 'jlpt-n5',
     questionId: started.questions[0].id,
-    optionId: started.questions[0].options[0].id,
+    ...answerFor(started.questions[0]),
     submissionId: randomUUID(),
   });
   expect(firstAnswer.practice.answers).toHaveLength(1);
@@ -108,15 +117,16 @@ it('compiles 10-question bilingual pilot mini-reviews (N5 & N4 U01) and 25-quest
   expect(inEnglish.answers[0].objectiveId).toBe(firstAnswer.practice.answers[0].objectiveId);
   expect(inEnglish.answers[0].objectiveTitle).not.toBe(firstAnswer.practice.answers[0].objectiveTitle);
 
-  // Completing all 10 questions updates unitReviews progress independently of unit/course objective completion.
+  // Completing all questions updates unitReviews progress independently of unit/course objective completion.
   store.savePreferences({ language: 'id' });
   let latest = firstAnswer;
   for (let i = 1; i < started.questions.length; i++) {
+    const q = started.questions[i];
     latest = call('learn:answer', {
       sessionId: started.id,
       courseId: 'jlpt-n5',
-      questionId: started.questions[i].id,
-      optionId: started.questions[i].options[0].id,
+      questionId: q.id,
+      ...answerFor(q),
       submissionId: randomUUID(),
     });
   }
@@ -127,21 +137,24 @@ it('compiles 10-question bilingual pilot mini-reviews (N5 & N4 U01) and 25-quest
   expect(latest.progress.unitReviews?.['U01-MR']?.latest).toBe(latest.practice.score);
 
   // N4 U01-MR and later units (N5 U20-MR, N4 U20-MR) also work cleanly without spoilers.
+  const n4U01Count = UPGRADED_N4_UNITS.has('U01') ? 15 : 10;
+  const n5U20Count = UPGRADED_N5_UNITS.has('U20') ? 15 : 10;
+  const n4U20Count = UPGRADED_N4_UNITS.has('U20') ? 15 : 10;
   const n4Started = call('learn:startPractice', 'jlpt-n4', 'U01-MR');
-  expect(n4Started.questions).toHaveLength(10);
+  expect(n4Started.questions).toHaveLength(n4U01Count);
   expect(JSON.stringify(n4Started.questions)).not.toContain('objectiveId');
   const n4Ans = call('learn:answer', {
     sessionId: n4Started.id,
     courseId: 'jlpt-n4',
     questionId: n4Started.questions[0].id,
-    optionId: n4Started.questions[0].options[0].id,
+    ...answerFor(n4Started.questions[0]),
     submissionId: randomUUID(),
   });
   expect(n4Ans.practice.answers[0].objectiveId).toMatch(/^G00[1-6]$/);
-  expect(call('learn:unit', 'jlpt-n5', 'U20').unitReview).toMatchObject({ id: 'U20-MR', questionCount: 10 });
-  expect(call('learn:unit', 'jlpt-n4', 'U20').unitReview).toMatchObject({ id: 'U20-MR', questionCount: 10 });
-  expect(call('learn:startPractice', 'jlpt-n5', 'U20-MR').questions).toHaveLength(10);
-  expect(call('learn:startPractice', 'jlpt-n4', 'U20-MR').questions).toHaveLength(10);
+  expect(call('learn:unit', 'jlpt-n5', 'U20').unitReview).toMatchObject({ id: 'U20-MR', questionCount: n5U20Count });
+  expect(call('learn:unit', 'jlpt-n4', 'U20').unitReview).toMatchObject({ id: 'U20-MR', questionCount: n4U20Count });
+  expect(call('learn:startPractice', 'jlpt-n5', 'U20-MR').questions).toHaveLength(n5U20Count);
+  expect(call('learn:startPractice', 'jlpt-n4', 'U20-MR').questions).toHaveLength(n4U20Count);
 
   // N4 cumulative reviews R01-R04 run bilingual 25-question sessions without spoilers and track progress independently.
   const n4R01 = call('learn:startPractice', 'jlpt-n4', 'R01');

@@ -233,11 +233,15 @@ export default {
           },
           {
             "questionId": "G025-Q6",
-            "heading": "Pertanyaan Saki"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G025-Q7",
-            "heading": "Membaca jadwal besok"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G025-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -402,38 +406,118 @@ export default {
       ]
     },
     {
-      "prompt": "Saki ingin menanyakan jam temannya tidur secara spesifik. Perbaiki tulisan ini menjadi pertanyaan sopan yang secara langsung meminta jam ia tidur.",
-      "stem": "何時[なんじ]に寝[ね]ます。",
-      "options": [
-        "いつ寝[ね]ますか。",
-        "何時[なんじ]に起[お]きますか。",
-        "何時[なんじ]に寝[ね]ます。",
-        "何時[なんじ]に寝[ね]ますか。"
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan jam mulai rapat.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "か。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
       ],
-      "answer": 3,
-      "feedback": [
-        "Pertanyaan ini sopan dan tetap tentang tidur. Untuk meminta jam secara eksplisit sesuai tugas, gunakan 何時[なんじ]に.",
-        "Bentuk pertanyaan jam sudah lengkap, tetapi 起[お]きます berarti bangun. Pertahankan 寝[ね]ます.",
-        "Kata tanya, に, dan verbanya sudah ada. Tambahkan か agar pertanyaan sopan sesuai pola yang diminta.",
-        "Tepat. 何時[なんじ]に menanyakan jam tidur dan か muncul sesudah 寝[ね]ます."
-      ]
-    },
-    {
-      "prompt": "Jadwal kegiatan besok mencatat pintu dibuka pukul 08.45, pertemuan dimulai pukul 09.15, dan peserta pulang pukul 11.30. Nori bertanya tentang pertemuan tersebut. Pilih jawaban yang menyampaikan waktu yang ia minta.",
-      "stem": "明日[あした]は何時[なんじ]に始[はじ]まりますか。",
       "options": [
-        "午前[ごぜん]九時十五分[くじじゅうごふん]に始[はじ]まります。",
-        "午前[ごぜん]八時四十五分[はちじよんじゅうごふん]に始[はじ]まります。",
-        "午前[ごぜん]十一時半[じゅういちじはん]に帰[かえ]ります。",
-        "明日[あした]、始[はじ]まります。"
+        "に",
+        "会議[かいぎ]は",
+        "始[はじ]まります",
+        "何時[なんじ]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. 午前[ごぜん]九時十五分[くじじゅうごふん] adalah pukul 09.15, waktu mulai pertemuan.",
-        "Pukul 08.45 adalah waktu pintu dibuka. Jadwal mencatat waktu mulai pertemuan pukul 09.15.",
-        "Kalimat ini menyampaikan jadwal pulang pukul 11.30. Nori meminta waktu mulai pertemuan.",
-        "明日[あした] menyebut hari. Pertanyaan dengan 何時[なんじ]に meminta jam mulai."
+        "Tepat. Urutannya すみません、会議[かいぎ]は何時[なんじ]に始[はじ]まりますか。",
+        "会議[かいぎ]は menandai topik rapat di slot pertama.",
+        "始[はじ]まります berada tepat sebelum か.",
+        "何時[なんじ] menanyakan jam spesifik pada slot kedua sebelum に."
       ]
+    },
+    {
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pertanyaan berikut untuk menanyakan secara umum “kapan” temanmu pulang ke negara asal.",
+      "stem": "",
+      "explanation": "Gunakan いつ tanpa partikel に untuk menanyakan waktu secara umum: いつ.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "国[くに]へ",
+            "after": "帰[かえ]りますか。"
+          }
+        ],
+        "cues": [
+          "kapan (waktu umum, bukan jam spesifik)"
+        ],
+        "accepted": [
+          [
+            "いつ"
+          ]
+        ],
+        "sample": "国[くに]へいつ帰[かえ]りますか。",
+        "traps": [
+          {
+            "patterns": [
+              "いつに"
+            ],
+            "feedback": "いつ tidak pernah memakai partikel に setelahnya. Cukup tulis いつ."
+          },
+          {
+            "patterns": [
+              "何時[なんじ]に"
+            ],
+            "feedback": "何時[なんじ]に menanyakan jam tertentu, sedangkan menanyakan kapan pulang ke negara asal secara umum memakai いつ."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Kamu ingin menanyakan pukul berapa temanmu bangun setiap pagi. Lengkapi pertanyaanmu.",
+      "stem": "",
+      "explanation": "Untuk menanyakan jam spesifik bangun tidur, gunakan 何時[なんじ]に起[お]きますか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "わたしは朝[あさ]早[はや]く起[お]きますよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "毎朝[まいあさ]、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "bangun (起[お]きます) jam berapa (jam spesifik)"
+        ],
+        "accepted": [
+          [
+            "何時[なんじ]に起[お]きますか"
+          ]
+        ],
+        "sample": "毎朝[まいあさ]、何時[なんじ]に起[お]きますか。",
+        "traps": [
+          {
+            "patterns": [
+              "いつ起[お]きますか"
+            ],
+            "feedback": "Karena kamu menanyakan jam spesifik bangun pagi, gunakan 何時[なんじ]に起[お]きますか."
+          },
+          {
+            "patterns": [
+              "何時[なんじ]起[お]きますか"
+            ],
+            "feedback": "Tambahkan partikel に setelah 何時[なんじ] sebelum verba 起[お]きますか: 何時[なんじ]に起[お]きますか."
+          }
+        ]
+      }
     }
   ],
   "goal": "Menanyakan waktu kegiatan dengan いつ atau menanyakan jam suatu kegiatan secara spesifik dengan 何時[なんじ]に.",

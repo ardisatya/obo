@@ -1,9 +1,36 @@
+const passage = {
+  "id": "N5-U04-P1",
+  "title": [
+    "Rutinitas harian Ken",
+    "Ken’s daily routine"
+  ],
+  "segments": [
+    "ケンさんは毎日[まいにち]、図書館[としょかん]",
+    {
+      "blank": 1
+    },
+    "日本語[にほんご]",
+    {
+      "blank": 2
+    },
+    "勉強[べんきょう]します。一週間[いっしゅうかん]",
+    {
+      "blank": 3
+    },
+    "二回[にかい]、日本[にほん]の友[とも]だち",
+    {
+      "blank": 4
+    },
+    "メールを送[おく]ります。"
+  ]
+};
+
 export default {
   "id": "U04-MR",
   "unitId": "U04",
   "title": [
     "Mini-review Unit 04 · Rutinitas sehari-hari",
-    "Unit 04 Mini-review · Daily routine"
+    "Unit 04 Mini-review · Daily routines"
   ],
   "questions": [
     {
@@ -11,362 +38,679 @@ export default {
       "objectiveId": "G019",
       "skill": "form",
       "prompt": [
-        "Kamu ingin mengatakan “Setiap pagi saya minum teh” menggunakan bentuk sopan dari kata kerja 飲[の]む. Pilih bentuk yang tepat.",
-        "You want to say “Every morning I drink tea” using the polite form of the verb 飲[の]む. Choose the correct form."
+        "Baca percakapan tentang kegiatan pagi berikut dan pilih bentuk sopan yang tepat.",
+        "Read this morning routine conversation and choose the right polite verb form."
       ],
-      "stem": "毎朝[まいあさ]、お茶[ちゃ]を＿＿。",
+      "stem": "A：毎朝[まいあさ]、新聞[しんぶん]を読[よ]みますか。\nB：はい、コーヒーを飲[の]んでから、新聞[しんぶん]を＿＿。",
       "options": [
-        "飲[の]むます",
-        "飲[の]みません",
-        "飲[の]みます",
-        "飲[の]むです"
+        "読[よ]むです",
+        "読[よ]みます",
+        "読[よ]ます",
+        "読[よ]みません"
       ],
-      "answer": 2,
+      "answer": 1,
       "feedback": [
         [
-          "ます tidak langsung ditempel pada bentuk kamus 飲[の]む; ubah む menjadi み terlebih dahulu.",
-          "ます does not attach directly to the dictionary form 飲[の]む; change む to み first."
+          "です tidak ditempelkan pada bentuk kamus verba 読[よ]む.",
+          "です is not attached to the dictionary-form verb 読[よ]む."
         ],
         [
-          "飲[の]みません adalah bentuk negatif (“tidak minum”), padahal kalimat ini menyatakan kebiasaan positif.",
-          "飲[の]みません is the negative form (“do not drink”), whereas this sentence states an affirmative habit."
+          "Tepat. 読[よ]みます adalah bentuk sopan positif yang selaras dengan はい.",
+          "Correct. 読[よ]みます is the polite affirmative form matching はい."
         ],
         [
-          "Tepat. Pangkal bentuk ます dari 飲[の]む adalah 飲[の]み, lalu ditambah ます menjadi 飲[の]みます.",
-          "Correct. The ます-stem of 飲[の]む is 飲[の]み, and adding ます gives 飲[の]みます."
+          "読[よ]む adalah verba golongan I sehingga berubah menjadi 読[よ]みます (bukan 読[よ]ます).",
+          "読[よ]む is a Group 1 verb, so it conjugates to 読[よ]みます (not 読[よ]ます)."
         ],
         [
-          "Kata kerja tidak dibuat sopan dengan menambahkan です setelah bentuk kamus.",
-          "Verbs are not made polite by attaching です after the dictionary form."
+          "読[よ]みません berbentuk negatif, bertentangan dengan jawaban はい.",
+          "読[よ]みません is negative, contradicting はい."
         ]
       ]
     },
     {
       "id": "U04-MR-Q2",
       "objectiveId": "G020",
-      "skill": "nuance",
+      "skill": "context",
       "prompt": [
-        "Kamu menjelaskan bahwa pada malam hari kamu tidak minum kopi agar bisa tidur nyenyak. Pilih bentuk negatif sopan yang tepat.",
-        "You explain that you do not drink coffee at night so you can sleep well. Choose the right polite negative form."
+        "Baca percakapan berikut dan pilih bentuk negatif sopan yang sesuai dengan あまり.",
+        "Read this conversation and choose the polite negative form that fits あまり."
       ],
-      "stem": "夜[よる]はコーヒーを＿＿。",
+      "stem": "A：よくテレビを見[み]ますか。\nB：いいえ、あまり＿＿。",
       "options": [
-        "飲[の]みます",
-        "飲[の]みません",
-        "飲[の]みではありません",
-        "飲[の]むません"
+        "見[み]ます",
+        "見[み]ません",
+        "見[み]ますではありません",
+        "見[み]るません"
       ],
       "answer": 1,
       "feedback": [
         [
-          "飲[の]みます menyatakan kebiasaan positif (“minum”), berlawanan dengan maksud kalimat.",
-          "飲[の]みます expresses an affirmative habit (“drink”), the opposite of the intended meaning."
+          "あまり menuntut predikat negatif, bukan positif 見[み]ます.",
+          "あまり requires a negative predicate, not affirmative 見[み]ます."
         ],
         [
-          "Tepat. Ganti ます menjadi ません pada pangkal kata kerja (飲[の]みません) untuk menyatakan penyangkalan sopan.",
-          "Correct. Replace ます with ません on the verb stem (飲[の]みません) to express polite negation."
+          "Tepat. あまり見[み]ません berarti “tidak terlalu sering menonton”.",
+          "Correct. あまり見[み]ません means “do not watch very often.”"
         ],
         [
-          "ではありません dipakai untuk menyangkal nomina, bukan untuk kata kerja.",
-          "ではありません is used to negate nouns, not verbs."
+          "Negatif verba 〜ます adalah 〜ません, bukan 〜ますではありません.",
+          "The negative of 〜ます verbs is 〜ません, not 〜ますではありません."
         ],
         [
-          "ません tidak ditempel langsung pada bentuk kamus 飲[の]む, melainkan pada pangkal 飲[の]み.",
-          "ません does not attach directly to the dictionary form 飲[の]む, but to the stem 飲[の]み."
+          "Lepas る dulu dari 見[み]る sebelum menambahkan ません: 見[み]ません.",
+          "Drop る from 見[み]る before adding ません: 見[み]ません."
         ]
       ]
     },
     {
       "id": "U04-MR-Q3",
-      "objectiveId": "G021",
-      "skill": "nuance",
+      "objectiveId": "G022",
+      "skill": "context",
       "prompt": [
-        "Setiap pagi kamu membaca koran sebelum berangkat. Pilih partikel yang menandai koran sebagai objek tindakan membaca.",
-        "Every morning you read the newspaper before leaving. Choose the particle that marks the newspaper as the object of reading."
+        "Baca percakapan tentang lokasi belanja berikut dan pilih partikel yang tepat.",
+        "Read this shopping conversation and choose the right particle."
       ],
-      "stem": "毎朝[まいあさ]、新聞[しんぶん]（　）読[よ]みます。",
+      "stem": "A：いつもどこ＿＿野菜[やさい]を買[か]いますか。\nB：駅[えき]の前[まえ]のスーパーで買[か]います。",
       "options": [
+        "に",
         "を",
         "で",
-        "に",
-        "の"
+        "へ"
       ],
-      "answer": 0,
+      "answer": 2,
       "feedback": [
         [
-          "Tepat. Partikel を menandai objek langsung (新聞[しんぶん]) dari kata kerja transitif 読[よ]みます.",
-          "Correct. The particle を marks the direct object (新聞[しんぶん]) of the transitive verb 読[よ]みます."
+          "に tidak menandai tempat berlangsungnya aktivitas 買[か]います.",
+          "に does not mark the location where the action 買[か]います takes place."
         ],
         [
-          "で menandai tempat kegiatan, bukan benda yang dibaca.",
-          "で marks the place of an activity, not the object being read."
+          "を sudah menandai objek 野菜[やさい]を, bukan lokasi membeli.",
+          "を already marks the object 野菜[やさい]を, not the shopping place."
         ],
         [
-          "に menandai titik waktu atau penerima tindakan, bukan objek langsung dari 読[よ]みます.",
-          "に marks a point in time or a recipient, not the direct object of 読[よ]みます."
+          "Tepat. どこで買[か]いますか menanyakan tempat kegiatan dan dijawab dengan スーパーで.",
+          "Correct. どこで買[か]いますか asks the action location and pairs with スーパーで."
         ],
         [
-          "の menghubungkan dua nomina dan tidak menandai objek kata kerja.",
-          "の links two nouns and does not mark the object of a verb."
+          "へ menandai arah perjalanan, bukan tempat berlangsungnya transaksi membeli.",
+          "へ marks travel direction, not where the shopping occurs."
         ]
       ]
     },
     {
       "id": "U04-MR-Q4",
-      "objectiveId": "G022",
+      "objectiveId": "G023",
       "skill": "nuance",
       "prompt": [
-        "Kamu memberi tahu teman bahwa kamu belajar bahasa Jepang di perpustakaan. Pilih partikel yang menandai tempat berlangsungnya kegiatan.",
-        "You tell a friend that you study Japanese at the library. Choose the particle that marks the place where the activity takes place."
+        "Baca percakapan tentang memberi hadiah berikut dan pilih partikel penerima yang tepat.",
+        "Read this conversation about giving a present and choose the right recipient particle."
       ],
-      "stem": "図書館[としょかん]（　）日本語[にほんご]を勉強[べんきょう]します。",
+      "stem": "A：その本[ほん]、だれ＿＿あげますか。\nB：弟[おとうと]にあげます。",
       "options": [
         "を",
+        "で",
         "に",
-        "の",
-        "で"
+        "から"
       ],
-      "answer": 3,
+      "answer": 2,
       "feedback": [
         [
-          "を sudah menandai objek 日本語[にほんご], bukan tempat kegiatan 図書館[としょかん].",
-          "を already marks the object 日本語[にほんご], not the activity location 図書館[としょかん]."
+          "を menandai benda yang diberikan (本[ほん]), bukan orang penerima.",
+          "を marks the item given (本[ほん]), not the recipient."
         ],
         [
-          "Untuk kata kerja kegiatan seperti 勉強[べんきょう]します, lokasi terjadinya aksi ditandai dengan で, bukan に.",
-          "For an action verb like 勉強[べんきょう]します, the place where the action happens takes で, not に."
+          "で tidak menandai penerima hadiah.",
+          "で does not mark the recipient of a gift."
         ],
         [
-          "図書館[としょかん]の日本語[にほんご] akan menyatukan keduanya menjadi frasa “bahasa Jepang milik perpustakaan”.",
-          "図書館[としょかん]の日本語[にほんご] would merge them into the phrase “the library’s Japanese.”"
+          "Tepat. だれにあげますか menanyakan penerima dan cocok dengan 弟[おとうと]に.",
+          "Correct. だれにあげますか asks the recipient and matches 弟[おとうと]に."
         ],
         [
-          "Tepat. Partikel で menandai tempat (図書館[としょかん]) berlangsungnya tindakan belajar.",
-          "Correct. The particle で marks the place (図書館[としょかん]) where the studying takes place."
+          "から menandai sumber (“dari siapa”), sedangkan あげます berarti memberi kepada seseorang.",
+          "から marks a source (“from whom”), while あげます means giving to someone."
         ]
       ]
     },
     {
       "id": "U04-MR-Q5",
-      "objectiveId": "G023",
+      "objectiveId": "G025",
       "skill": "nuance",
       "prompt": [
-        "Akhir pekan ini kamu akan menulis surat kepada ibumu. Pilih partikel yang menandai ibu sebagai penerima surat.",
-        "This weekend you are going to write a letter to your mother. Choose the particle that marks your mother as the recipient."
+        "Pilih kata tanya waktu yang paling tepat berdasarkan jawaban B berikut.",
+        "Choose the best time question word based on B’s answer."
       ],
-      "stem": "母[はは]（　）手紙[てがみ]を書[か]きます。",
+      "stem": "A：＿＿日本[にほん]へ行[い]きますか。\nB：来月[らいげつ]の十日[とおか]に行[い]きます。",
       "options": [
-        "で",
-        "に",
-        "を",
-        "から"
+        "何時[なんじ]に",
+        "いつ",
+        "いつに",
+        "何回[なんかい]"
       ],
       "answer": 1,
       "feedback": [
         [
-          "で menandai tempat atau alat, bukan orang yang menerima surat.",
-          "で marks a place or tool, not the person receiving the letter."
+          "何時[なんじ]に menanyakan jam spesifik, sedangkan B menjawab tanggal bulan depan.",
+          "何時[なんじ]に asks for a specific clock hour, while B answers with a date next month."
         ],
         [
-          "Tepat. Partikel に menandai orang (母[はは]) sebagai penerima atau sasaran tindakan menulis surat.",
-          "Correct. The particle に marks the person (母[はは]) as the recipient or target of writing the letter."
+          "Tepat. いつ menanyakan waktu secara umum tanpa partikel に.",
+          "Correct. いつ asks “when” in general without the particle に."
         ],
         [
-          "を menandai objek langsung (手紙[てがみ]), bukan penerima suratnya.",
-          "を marks the direct object (手紙[てがみ]), not the recipient of the letter."
+          "いつ tidak boleh diikuti partikel に.",
+          "いつ cannot be followed by the particle に."
         ],
         [
-          "から menyatakan asal (“dari ibu”), padahal surat ini ditujukan kepada ibu.",
-          "から indicates the source (“from mother”), whereas this letter is addressed to your mother."
+          "何回[なんかい] menanyakan frekuensi (“berapa kali”), bukan waktu keberangkatan.",
+          "何回[なんかい] asks frequency (“how many times”), not departure time."
         ]
       ]
     },
     {
       "id": "U04-MR-Q6",
-      "objectiveId": "G024",
-      "skill": "context",
+      "objectiveId": "G022",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Lengkapi jawaban B yang menjelaskan bahwa ia berolahraga tiga kali dalam seminggu.",
-        "Complete B’s reply explaining that they exercise three times a week."
+        "Susun empat potongan berikut untuk menyebut kebiasaan makan siang di kafe.",
+        "Arrange the four pieces to describe eating lunch at a cafe."
       ],
-      "stem": "A: 毎日[まいにち]、運動[うんどう]をしますか。\nB: いいえ、一週間[いっしゅうかん]（　）三回[さんかい]、運動[うんどう]をします。",
+      "stem": "",
+      "starOrder": {
+        "before": "リナさんは",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "で",
         "を",
-        "に",
-        "の"
+        "カフェで",
+        "食[た]べます",
+        "サンドイッチ"
       ],
-      "answer": 2,
+      "answer": 0,
       "feedback": [
         [
-          "で tidak digunakan untuk menandai periode frekuensi pada pola “berapa kali dalam rentang waktu”.",
-          "で is not used to mark the time period in a “how many times per period” expression."
+          "Tepat. Urutannya リナさんはカフェでサンドイッチを食[た]べます。",
+          "Correct. The order is リナさんはカフェでサンドイッチを食[た]べます。"
         ],
         [
-          "を menandai objek langsung, bukan rentang waktu untuk menghitung frekuensi.",
-          "を marks a direct object, not a time period for stating frequency."
+          "カフェで menyebut tempat makan di slot pertama.",
+          "カフェで names the eating location in slot 1."
         ],
         [
-          "Tepat. Pola rentang waktu + に + jumlah kali (一週間[いっしゅうかん]に三回[さんかい]) menyatakan frekuensi per periode.",
-          "Correct. The pattern period + に + count (一週間[いっしゅうかん]に三回[さんかい]) expresses frequency per period."
+          "食[た]べます menutup kalimat di slot terakhir.",
+          "食[た]べます closes the sentence in the final slot."
         ],
         [
-          "の menghubungkan dua nomina dan tidak membentuk ungkapan frekuensi kegiatan seperti に.",
-          "の connects two nouns and does not form a frequency expression the way に does."
+          "サンドイッチ adalah objek di slot kedua sebelum を.",
+          "サンドイッチ is the object in slot 2 before を."
         ]
       ]
     },
     {
       "id": "U04-MR-Q7",
-      "objectiveId": "G025",
-      "skill": "context",
+      "objectiveId": "G024",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "B menjawab dengan menyebutkan jam bangunnya (pukul 06.30). Pilih kata tanya yang tepat untuk pertanyaan A.",
-        "B replies with their wake-up time (6:30). Choose the right question expression for A’s question."
+        "Susun empat potongan berikut untuk menyebut seberapa sering kamu pergi ke perpustakaan.",
+        "Arrange the four pieces to state how often you go to the library."
       ],
-      "stem": "A: 毎朝[まいあさ]、＿＿起[お]きますか。\nB: 六時半[ろくじはん]に起[お]きます。",
+      "stem": "",
+      "starOrder": {
+        "before": "わたしは",
+        "after": "。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        "b",
+        "a",
+        "d",
+        "c"
+      ],
       "options": [
-        "何時[なんじ]に",
-        "いつに",
-        "何時[なんじ]で",
-        "どこに"
+        "に",
+        "一週間[いっしゅうかん]",
+        "行[い]きます",
+        "二回[にかい]図書館[としょかん]へ"
       ],
       "answer": 0,
       "feedback": [
         [
-          "Tepat. 何時[なんじ]に menanyakan jam tertentu, selaras dengan jawaban 六時半[ろくじはん]に.",
-          "Correct. 何時[なんじ]に asks for a specific clock time, matching the reply 六時半[ろくじはん]に."
+          "Tepat. Urutannya わたしは一週間[いっしゅうかん]に二回[にかい]図書館[としょかん]へ行[い]きます。",
+          "Correct. The order is わたしは一週間[いっしゅうかん]に二回[にかい]図書館[としょかん]へ行[い]きます。"
         ],
         [
-          "Kata tanya いつ tidak diikuti partikel に, dan konteks ini secara khusus menanyakan jam bangun setiap pagi.",
-          "The question word いつ does not take the particle に, and this context specifically asks for the daily wake-up hour."
+          "一週間[いっしゅうかん] adalah periode acuan di slot pertama sebelum に.",
+          "一週間[いっしゅうかん] is the period in slot 1 before に."
         ],
         [
-          "Titik waktu pada jam menggunakan partikel に, bukan で.",
-          "A specific clock time takes the particle に, not で."
+          "行[い]きます menutup kalimat di slot terakhir.",
+          "行[い]きます closes the sentence in the final slot."
         ],
         [
-          "どこに menanyakan tempat, bukan jam bangun tidur.",
-          "どこに asks about a place, not the time you wake up."
+          "二回[にかい]図書館[としょかん]へ menyebut jumlah kali dan tujuan di slot ketiga.",
+          "二回[にかい]図書館[としょかん]へ states the count and destination in slot 3."
         ]
       ]
     },
     {
       "id": "U04-MR-Q8",
-      "objectiveId": "G020",
-      "skill": "correction",
+      "objectiveId": "G023",
+      "kind": "star-order",
+      "skill": "exam",
       "prompt": [
-        "Kalimat di bawah bermaksud menyatakan “Pada hari Sabtu saya tidak belajar di sekolah”, tetapi bentuk negatif kata kerjanya salah. Pilih perbaikannya.",
-        "The sentence below intends to say “On Saturday I do not study at school,” but the negative verb form is wrong. Choose the corrected sentence."
+        "Susun empat potongan berikut untuk mengatakan bahwa guru mengajari kami kanji.",
+        "Arrange the four pieces to say the teacher teaches us kanji."
       ],
-      "stem": "土曜日[どようび]は学校[がっこう]で勉強[べんきょう]するません。",
+      "stem": "",
+      "starOrder": {
+        "before": "田中[たなか]先生[せんせい]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        "b",
+        "d",
+        "a",
+        "c"
+      ],
       "options": [
-        "土曜日[どようび]は学校[がっこう]で勉強[べんきょう]しますません。",
-        "土曜日[どようび]は学校[がっこう]で勉強[べんきょう]ではありません。",
-        "土曜日[どようび]は学校[がっこう]を勉強[べんきょう]しません。",
-        "土曜日[どようび]は学校[がっこう]で勉強[べんきょう]しません。"
+        "を",
+        "わたしたちに",
+        "教[おし]えます",
+        "漢字[かんじ]"
       ],
-      "answer": 3,
+      "answer": 0,
       "feedback": [
         [
-          "ます dan ません tidak digabungkan; ganti ます dengan ません secara langsung.",
-          "ます and ません are not combined; replace ます directly with ません."
+          "Tepat. Urutannya 田中[たなか]先生[せんせい]はわたしたちに漢字[かんじ]を教[おし]えます。",
+          "Correct. The order is 田中[たなか]先生[せんせい]はわたしたちに漢字[かんじ]を教[おし]えます。"
         ],
         [
-          "ではありません adalah penyangkalan nomina, sedangkan kalimat ini membutuhkan kata kerja negatif 勉強[べんきょう]しません.",
-          "ではありません negates a noun, whereas this sentence needs the negative verb 勉強[べんきょう]しません."
+          "わたしたちに menandai penerima ajaran di slot pertama.",
+          "わたしたちに marks the recipients in slot 1."
         ],
         [
-          "Partikel tempat belajar adalah で (学校[がっこう]で), bukan を.",
-          "The particle for the place of studying is で (学校[がっこう]で), not を."
+          "教[おし]えます menutup kalimat di slot terakhir.",
+          "教[おし]えます closes the sentence in the final slot."
         ],
         [
-          "Tepat. Bentuk negatif sopan dari 勉強[べんきょう]する adalah 勉強[べんきょう]しません, dan tempat kegiatannya ditandai dengan 学校[がっこう]で.",
-          "Correct. The polite negative form of 勉強[べんきょう]する is 勉強[べんきょう]しません, and the activity location is marked with 学校[がっこう]で."
+          "漢字[かんじ] adalah objek pelajaran di slot kedua sebelum を.",
+          "漢字[かんじ] is the subject taught in slot 2 before を."
         ]
       ]
     },
     {
       "id": "U04-MR-Q9",
       "objectiveId": "G022",
-      "skill": "correction",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Kalimat di bawah bermaksud menyatakan “Saya makan roti di kafe”, tetapi partikel tempat kegiatannya keliru. Pilih kalimat yang benar.",
-        "The sentence below intends to say “I eat bread at a café,” but the particle for the place of activity is wrong. Choose the correct sentence."
+        "Pilih partikel yang tepat untuk bagian ① (tempat belajar di perpustakaan).",
+        "Choose the right particle for blank ① (studying at the library)."
       ],
-      "stem": "カフェにパンを食[た]べます。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 1
+      },
       "options": [
-        "カフェをパンで食[た]べます。",
-        "カフェでパンを食[た]べます。",
-        "でカフェパンを食[た]べます。",
-        "カフェのパンに食[た]べます。"
+        "で",
+        "に",
+        "を",
+        "から"
       ],
-      "answer": 1,
+      "answer": 0,
       "feedback": [
         [
-          "Partikelnya tertukar: tempat (カフェ) harus diikuti で, dan objek makanan (パン) diikuti を.",
-          "The particles are swapped: the place (カフェ) needs で, and the food object (パン) needs を."
+          "Tepat. 図書館[としょかん]で menandai tempat berlangsungnya kegiatan 勉強[べんきょう]します.",
+          "Correct. 図書館[としょかん]で marks the location where 勉強[べんきょう]します happens."
         ],
         [
-          "Tepat. カフェで menandai tempat makan, dan パンを menandai makanan yang dimakan.",
-          "Correct. カフェで marks the place of eating, and パンを marks the food being eaten."
+          "に tidak dipakai untuk tempat berlangsungnya kegiatan belajar.",
+          "に is not used for the place where studying takes place."
         ],
         [
-          "Partikel で harus berada di belakang カフェ, bukan di depannya.",
-          "The particle で must come after カフェ, not before it."
+          "を menandai objek langsung, bukan tempat belajar.",
+          "を marks a direct object, not a study location."
         ],
         [
-          "Objek dari 食[た]べます harus ditandai dengan を, bukan に, dan カフェ perlu ditandai dengan で sebagai tempat.",
-          "The object of 食[た]べます must take を rather than に, and カフェ needs で as the location."
+          "から menandai titik awal, bukan lokasi kegiatan di perpustakaan.",
+          "から marks a starting point, not the activity place."
         ]
       ]
     },
     {
       "id": "U04-MR-Q10",
-      "objectiveId": "G024",
-      "skill": "exam",
+      "objectiveId": "G021",
+      "kind": "cloze",
+      "skill": "context",
       "prompt": [
-        "Baca catatan rutinitas singkat berikut, lalu pilih pernyataan yang sesuai dengan isinya.",
-        "Read the short routine note below and choose the statement that matches it."
+        "Pilih partikel yang tepat untuk bagian ② (objek yang dipelajari: 日本語[にほんご]).",
+        "Choose the right particle for blank ② (object studied: 日本語[にほんご])."
       ],
-      "stem": "わたしは毎日[まいにち]、家[いえ]で朝[あさ]ご飯[はん]を食[た]べます。会社[かいしゃ]ではコーヒーを飲[の]みません。水[みず]を飲[の]みます。一週間[いっしゅうかん]に三回[さんかい]、友達[ともだち]に電話[でんわ]をします。",
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 2
+      },
       "options": [
+        "で",
+        "を",
+        "に",
+        "へ"
+      ],
+      "answer": 1,
+      "feedback": [
         [
-          "Penulis minum kopi di kantor setiap hari.",
-          "The writer drinks coffee at the office every day."
+          "で sudah dipakai untuk tempat; 日本語[にほんご] adalah objek yang dipelajari.",
+          "で marks places/means; 日本語[にほんご] is the object being studied."
         ],
         [
-          "Penulis sarapan di kantor bersama teman.",
-          "The writer eats breakfast at the office with a friend."
+          "Tepat. 日本語[にほんご]を勉強[べんきょう]します menandai bahasa Jepang sebagai objek langsung.",
+          "Correct. 日本語[にほんご]を勉強[べんきょう]します marks Japanese as the direct object."
         ],
         [
-          "Penulis sarapan di rumah, minum air di kantor, dan menelepon teman tiga kali seminggu.",
-          "The writer eats breakfast at home, drinks water at the office, and calls a friend three times a week."
+          "に tidak menandai objek langsung dari 勉強[べんきょう]します.",
+          "に does not mark the direct object of 勉強[べんきょう]します."
         ],
         [
-          "Penulis menelepon teman tiga kali sehari.",
-          "The writer calls a friend three times a day."
+          "へ menandai arah tujuan, bukan objek belajar.",
+          "へ marks direction, not the object studied."
         ]
+      ]
+    },
+    {
+      "id": "U04-MR-Q11",
+      "objectiveId": "G024",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih partikel yang tepat untuk bagian ③ (frekuensi 2 kali dalam seminggu).",
+        "Choose the right particle for blank ③ (frequency: twice per week)."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 3
+      },
+      "options": [
+        "で",
+        "を",
+        "に",
+        "から"
       ],
       "answer": 2,
       "feedback": [
         [
-          "Teks menyatakan 会社[かいしゃ]ではコーヒーを飲[の]みません, artinya penulis tidak minum kopi di kantor.",
-          "The text says 会社[かいしゃ]ではコーヒーを飲[の]みません, meaning the writer does not drink coffee at the office."
+          "Frekuensi per periode memakai に, bukan で.",
+          "Frequency per period uses に, not で."
         ],
         [
-          "Penulis sarapan di rumah (家[いえ]で朝[あさ]ご飯[はん]を食[た]べます), bukan di kantor.",
-          "The writer eats breakfast at home (家[いえ]で朝[あさ]ご飯[はん]を食[た]べます), not at the office."
+          "を menandai objek langsung, bukan periode frekuensi.",
+          "を marks a direct object, not a frequency period."
         ],
         [
-          "Tepat. Semua detail cocok: sarapan di 家[いえ], minum 水[みず] di 会社[かいしゃ], dan menelepon 友達[ともだち] dengan frekuensi 一週間[いっしゅうかん]に三回[さんかい].",
-          "Correct. Every detail matches: breakfast at 家[いえ], drinking 水[みず] at 会社[かいしゃ], and calling 友達[ともだち] at a frequency of 一週間[いっしゅうかん]に三回[さんかい]."
+          "Tepat. 一週間[いっしゅうかん]に二回[にかい] berarti “dua kali dalam seminggu”.",
+          "Correct. 一週間[いっしゅうかん]に二回[にかい] means “twice a week.”"
         ],
         [
-          "Frekuensinya adalah 一週間[いっしゅうかん]に三回[さんかい] (tiga kali seminggu), bukan tiga kali sehari.",
-          "The frequency is 一週間[いっしゅうかん]に三回[さんかい] (three times a week), not three times a day."
+          "から menandai waktu mulai, bukan frekuensi per minggu.",
+          "から marks a starting time, not weekly frequency."
         ]
       ]
+    },
+    {
+      "id": "U04-MR-Q12",
+      "objectiveId": "G023",
+      "kind": "cloze",
+      "skill": "context",
+      "prompt": [
+        "Pilih partikel yang tepat untuk bagian ④ (penerima email: teman di Jepang).",
+        "Choose the right particle for blank ④ (email recipient: Japanese friend)."
+      ],
+      "stem": "",
+      "cloze": {
+        passage,
+        "blank": 4
+      },
+      "options": [
+        "を",
+        "で",
+        "の",
+        "に"
+      ],
+      "answer": 3,
+      "feedback": [
+        [
+          "を sudah menandai objek メールを; penerima email memakai に.",
+          "を already marks メールを; the email recipient takes に."
+        ],
+        [
+          "で tidak menandai orang penerima pesan.",
+          "で does not mark the recipient of a message."
+        ],
+        [
+          "の berarti “email milik teman”, bukan mengirim kepada teman.",
+          "の would mean “a friend’s email” rather than sending to a friend."
+        ],
+        [
+          "Tepat. 友[とも]だちにメールを送[おく]ります menandai teman sebagai penerima email.",
+          "Correct. 友[とも]だちにメールを送[おく]ります marks the friend as the email recipient."
+        ]
+      ]
+    },
+    {
+      "id": "U04-MR-Q13",
+      "objectiveId": "G020",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Temanmu bertanya apakah kamu minum alkohol. Jawab sopan bahwa kamu tidak minum alkohol (お酒[さけ]).",
+        "Your friend asks if you drink alcohol. Reply politely that you do not drink alcohol (お酒[さけ])."
+      ],
+      "stem": "",
+      "explanation": [
+        "Ubah 飲[の]みます menjadi bentuk negatif sopan 飲[の]みません: お酒[さけ]を飲[の]みません.",
+        "Change 飲[の]みます to the polite negative 飲[の]みません: お酒[さけ]を飲[の]みません."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "お酒[さけ]を飲[の]みますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いいえ、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "tidak minum (飲[の]む · negatif sopan)",
+            "do not drink (飲[の]む · polite negative)"
+          ]
+        ],
+        "accepted": [
+          [
+            "飲[の]みません"
+          ],
+          [
+            "お酒[さけ]を飲[の]みません"
+          ]
+        ],
+        "sample": "いいえ、お酒[さけ]を飲[の]みません。",
+        "traps": [
+          {
+            "patterns": [
+              "飲[の]みます",
+              "お酒[さけ]を飲[の]みます"
+            ],
+            "feedback": [
+              "いいえ membutuhkan bentuk negatif sopan: 飲[の]みません.",
+              "いいえ requires the polite negative form: 飲[の]みません."
+            ]
+          },
+          {
+            "patterns": [
+              "飲[の]みではありません",
+              "飲[の]みますではありません"
+            ],
+            "feedback": [
+              "Negatif sopan dari 飲[の]みます adalah 飲[の]みません.",
+              "The polite negative of 飲[の]みます is 飲[の]みません."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U04-MR-Q14",
+      "objectiveId": "G024",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Jawab pertanyaan temanmu tentang seberapa sering kamu menelepon keluarga: sekali seminggu.",
+        "Answer your friend about how often you call your family: once a week."
+      ],
+      "stem": "",
+      "explanation": [
+        "Susun periode 一週間[いっしゅうかん] + に + 一回[いっかい] (+ 電話[でんわ]をかけます / です).",
+        "Form period 一週間[いっしゅうかん] + に + 一回[いっかい] (+ 電話[でんわ]をかけます / です)."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "家族[かぞく]にどのぐらい電話[でんわ]をかけますか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "1 kali (一回[いっかい]) dalam 1 minggu (一週間[いっしゅうかん])",
+            "once (一回[いっかい]) a week (一週間[いっしゅうかん])"
+          ]
+        ],
+        "accepted": [
+          [
+            "一週間[いっしゅうかん]に一回[いっかい]電話[でんわ]をかけます"
+          ],
+          [
+            "一週間[いっしゅうかん]に一回[いっかい]かけます"
+          ],
+          [
+            "一週間[いっしゅうかん]に一回[いっかい]です"
+          ]
+        ],
+        "sample": "一週間[いっしゅうかん]に一回[いっかい]電話[でんわ]をかけます。",
+        "traps": [
+          {
+            "patterns": [
+              "一週間[いっしゅうかん]で一回[いっかい]です",
+              "一週間[いっしゅうかん]で一回[いっかい]かけます"
+            ],
+            "feedback": [
+              "Untuk frekuensi per minggu, gunakan partikel に bukan で: 一週間[いっしゅうかん]に一回[いっかい]電話[でんわ]をかけます.",
+              "For weekly frequency, use に instead of で: 一週間[いっしゅうかん]に一回[いっかい]電話[でんわ]をかけます."
+            ]
+          },
+          {
+            "patterns": [
+              "一回[いっかい]に一週間[いっしゅうかん]です"
+            ],
+            "feedback": [
+              "Periode 一週間[いっしゅうかん] diletakkan di depan に, lalu 一回[いっかい]: 一週間[いっしゅうかん]に一回[いっかい]です.",
+              "Put the period 一週間[いっしゅうかん] before に, then 一回[いっかい]: 一週間[いっしゅうかん]に一回[いっかい]です."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "U04-MR-Q15",
+      "objectiveId": "G025",
+      "kind": "production",
+      "skill": "application",
+      "prompt": [
+        "Kamu ingin menanyakan pukul berapa temanmu makan malam setiap hari. Lengkapi pertanyaanmu.",
+        "You want to ask what time your friend eats dinner every day. Complete your question."
+      ],
+      "stem": "",
+      "explanation": [
+        "Gunakan 何時[なんじ]に untuk jam spesifik diikuti 晩[ばん]ごはんを食[た]べますか.",
+        "Use 何時[なんじ]に for the specific clock hour followed by 晩[ばん]ごはんを食[た]べますか."
+      ],
+      "production": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "毎晩[まいばん]、家[いえ]で晩[ばん]ごはんを食[た]べます。"
+          }
+        ],
+        "template": [
+          {
+            "before": "いつも",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          [
+            "makan malam (晩[ばん]ごはんを食[た]べます) jam berapa (jam spesifik)",
+            "eat dinner (晩[ばん]ごはんを食[た]べます) at what time (specific hour)"
+          ]
+        ],
+        "accepted": [
+          [
+            "何時[なんじ]に晩[ばん]ごはんを食[た]べますか"
+          ],
+          [
+            "何時[なんじ]に食[た]べますか"
+          ]
+        ],
+        "sample": "いつも何時[なんじ]に晩[ばん]ごはんを食[た]べますか。",
+        "traps": [
+          {
+            "patterns": [
+              "いつに晩[ばん]ごはんを食[た]べますか",
+              "いつに食[た]べますか"
+            ],
+            "feedback": [
+              "いつ tidak pernah memakai に, dan untuk jam spesifik gunakan 何時[なんじ]に: 何時[なんじ]に晩[ばん]ごはんを食[た]べますか.",
+              "いつ never takes に, and for a specific hour use 何時[なんじ]に: 何時[なんじ]に晩[ばん]ごはんを食[た]べますか."
+            ]
+          },
+          {
+            "patterns": [
+              "何時[なんじ]晩[ばん]ごはんを食[た]べますか",
+              "何時[なんじ]食[た]べますか"
+            ],
+            "feedback": [
+              "Tambahkan partikel に setelah 何時[なんじ]: 何時[なんじ]に晩[ばん]ごはんを食[た]べますか.",
+              "Add に after 何時[なんじ]: 何時[なんじ]に晩[ばん]ごはんを食[た]べますか."
+            ]
+          }
+        ]
+      }
     }
   ]
 };

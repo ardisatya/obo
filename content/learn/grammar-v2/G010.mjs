@@ -187,38 +187,123 @@ export default {
       ]
     },
     {
-      "prompt": "Di ruang kelas ada tiga tas untuk kegiatan kelompok. B sudah memilih satu tas. A ingin bertanya tas yang mana dan ingin tetap menyebut 鞄[かばん] di dalam pertanyaan. Pilih perbaikan yang mempertahankan maksud itu.",
-      "stem": "どれ鞄[かばん]ですか。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menanyakan pena mana yang milik Ani.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "ですか。",
+        "starSlot": 1
+      },
+      "correctOrder": [
+        1,
+        0,
+        3,
+        2
+      ],
       "options": [
-        "どの鞄[かばん]ですか。",
-        "どれですか。",
-        "どのの鞄[かばん]ですか。",
-        "どのは鞄[かばん]ですか。"
+        "ペン",
+        "どの",
+        "アニさんの",
+        "が"
       ],
       "answer": 0,
       "feedback": [
-        "どの dapat langsung diikuti 鞄[かばん] untuk membentuk “tas yang mana?”",
-        "どれですか。 bisa dipahami karena A dan B tahu bahwa pilihannya adalah tiga tas. Perbaikan yang diminta harus tetap menyebut 鞄[かばん] secara eksplisit.",
-        "Sesudah どの, letakkan 鞄[かばん] langsung. Tambahan の memutus susunan frasanya.",
-        "は dapat mengikuti sebuah topik. Dalam frasa yang sedang dibentuk, どの perlu langsung diikuti 鞄[かばん]."
+        "Tepat. Urutannya すみません、どのペンがアニさんのですか。",
+        "どの menempel langsung sebelum nomina ペン di slot pertama.",
+        "アニさんの menerangkan pemilik tepat sebelum ですか.",
+        "が menandai kata tanya どのペン sebagai subjek di slot ketiga."
       ]
     },
     {
-      "prompt": "A dan B menyiapkan satu buku untuk dibaca di kelas. Buku pertama ada di dekat A, buku kedua di dekat B, dan buku ketiga di rak belakang yang jauh dari keduanya. B memilih buku ketiga dan menunjuknya. Lengkapi jawaban B.",
-      "stem": "A: どの本[ほん]ですか。\nB: ＿＿",
-      "options": [
-        "この本[ほん]です。",
-        "その本[ほん]です。",
-        "本[ほん]です。",
-        "あの本[ほん]です。"
-      ],
-      "answer": 3,
-      "feedback": [
-        "この本[ほん] menunjuk buku di dekat orang yang menjawab. Dari posisi B, itu berarti buku kedua.",
-        "その本[ほん] menunjuk buku di dekat lawan bicara dalam adegan ini. B akan merujuk pada buku pertama di dekat A.",
-        "本[ほん] hanya menyebut jenis bendanya. Ketiga kandidat adalah buku, sehingga jawaban ini belum menunjukkan pilihan B.",
-        "あの本[ほん] menunjuk buku yang jauh dari A dan B. Itu cocok dengan buku pilihan B di rak belakang."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi pertanyaan berikut untuk menanyakan “buku yang mana” yang menjadi buku bahasa Jepang.",
+      "stem": "",
+      "explanation": "Letakkan どの tepat di depan nomina 本[ほん]: どの本[ほん].",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "",
+            "after": "が日本語[にほんご]の本[ほん]ですか。"
+          }
+        ],
+        "cues": [
+          "buku (本[ほん]) yang mana"
+        ],
+        "accepted": [
+          [
+            "どの本[ほん]"
+          ]
+        ],
+        "sample": "どの本[ほん]が日本語[にほんご]の本[ほん]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どれ本[ほん]",
+              "どれの本[ほん]"
+            ],
+            "feedback": "Sebelum nomina langsung, ganti どれ menjadi どの: どの本[ほん]."
+          },
+          {
+            "patterns": [
+              "何[なん]の本[ほん]"
+            ],
+            "feedback": "何[なん]の本[ほん] menanyakan topik/jenis buku (“buku tentang apa”), bukan memilih satu dari beberapa buku. Pakai どの本[ほん]."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Di depan kelas ada beberapa orang. Kamu ingin bertanya siapa di antara mereka yang guru bahasa Jepang (dengan menyebut “orang yang mana”).",
+      "stem": "",
+      "explanation": "Pasangkan どの + 人[ひと] + が + 日本語[にほんご]の先生[せんせい]ですか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "あそこに先生[せんせい]がいますよ。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "が日本語[にほんご]の先生[せんせい]ですか。"
+          }
+        ],
+        "cues": [
+          "orang (人[ひと]) yang mana"
+        ],
+        "accepted": [
+          [
+            "どの人[ひと]"
+          ],
+          [
+            "どの方[かた]"
+          ]
+        ],
+        "sample": "どの人[ひと]が日本語[にほんご]の先生[せんせい]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "どれ人[ひと]",
+              "どれの人[ひと]"
+            ],
+            "feedback": "Sebelum nomina 人[ひと], gunakan どの bukan どれ: どの人[ひと]."
+          },
+          {
+            "patterns": [
+              "だれ人[ひと]"
+            ],
+            "feedback": "だれ tidak ditempelkan langsung di depan 人[ひと]. Gunakan どの人[ひと]."
+          }
+        ]
+      }
     }
   ],
   "demonstrativePages": {
@@ -438,11 +523,15 @@ export default {
           },
           {
             "questionId": "G010-Q6",
-            "heading": "Pertahankan kata benda dalam pertanyaan."
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G010-Q7",
-            "heading": "Tunjukkan buku di rak belakang."
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G010-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },

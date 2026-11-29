@@ -274,11 +274,15 @@ export default {
           },
           {
             "questionId": "G013-Q6",
-            "heading": "Perbaiki cara membacanya"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G013-Q7",
-            "heading": "Baca jam digital"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G013-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -424,38 +428,134 @@ export default {
       ]
     },
     {
-      "prompt": "Penutur ingin menyampaikan pukul 09.03 pagi. Pilih bacaan yang memperbaiki ucapannya dan mempertahankan waktu yang sama.",
-      "stem": "Bacaan awal yang keliru — ごぜんきゅうじさんふんです。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut untuk menyebut jam sekarang dengan tepat.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、今[いま]は",
+        "after": "。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "ごぜんくじさんぷんです。",
-        "ごぜんきゅうじさんぷんです。",
-        "ごぜんくじさんふんです。",
-        "ごぜんくじごふんです。"
+        "三十分[さんじゅっぷん]",
+        "午前[ごぜん]",
+        "です",
+        "九時[くじ]"
       ],
       "answer": 0,
       "feedback": [
-        "九時[くじ] dibaca くじ dan 三分[さんぷん] dibaca さんぷん. Ucapan ini tetap menyebut pukul 09.03 pagi.",
-        "さんぷん sudah tepat untuk menit ke-3. Untuk pukul sembilan, bacaan acuannya くじ.",
-        "くじ sudah tepat untuk pukul sembilan. Untuk menit ke-3, gabungannya dibaca さんぷん.",
-        "Kedua bacaan angka ini sah. ごふん berarti lima menit, sehingga ucapan ini menyebut pukul 09.05."
+        "Tepat. Urutannya すみません、今[いま]は午前[ごぜん]九時[くじ]三十分[さんじゅっぷん]です。",
+        "午前[ごぜん] menyebut pagi di slot pertama sebelum jam.",
+        "です menutup pernyataan waktu di slot terakhir.",
+        "九時[くじ] berada di slot kedua sebelum menit 三十分[さんじゅっぷん]."
       ]
     },
     {
-      "prompt": "Layar menunjukkan pukul 17.04 dalam format 24 jam. Pilih ungkapan bahasa Jepang yang menyebut waktu itu dengan bacaan yang tepat.",
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat berikut untuk menyatakan pukul 7:15.",
       "stem": "",
-      "options": [
-        "午前[ごぜん]五時[ごじ]四分[よんぷん]です。",
-        "午後[ごご]五時[ごじ]七分[ななふん]です。",
-        "午後[ごご]五時[ごじ]四分[よんぷん]です。",
-        "午後[ごご]四時[よじ]四分[よんぷん]です。"
-      ],
-      "answer": 2,
-      "feedback": [
-        "午前[ごぜん] berarti sebelum tengah hari. Ungkapan ini menyebut pukul 05.04.",
-        "七分[ななふん] menunjukkan menit ke-7. Ungkapan ini menyebut pukul 17.07.",
-        "午後[ごご]五時[ごじ] menunjukkan pukul 17.00. Empat menit ditambahkan dengan 四分[よんぷん], sehingga waktunya pukul 17.04.",
-        "午後[ごご]四時[よじ] menunjukkan pukul 16.00. Dengan empat menit tambahan, waktunya menjadi pukul 16.04."
-      ]
+      "explanation": "Sebut jam dulu (七時[しちじ]) lalu menit (十五分[じゅうごふん]): 七時[しちじ]十五分[じゅうごふん]です.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "今[いま]、",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pukul 7:15 · sopan"
+        ],
+        "accepted": [
+          [
+            "七時[しちじ]十五分[じゅうごふん]です"
+          ],
+          [
+            "7時[しちじ]15分[じゅうごふん]です"
+          ],
+          [
+            "ななじじゅうごふんです"
+          ]
+        ],
+        "sample": "今[いま]、七時[しちじ]十五分[じゅうごふん]です。",
+        "traps": [
+          {
+            "patterns": [
+              "十五分[じゅうごふん]七時[しちじ]です"
+            ],
+            "feedback": "Dalam bahasa Jepang, jam disebut lebih dulu lalu menit: 七時[しちじ]十五分[じゅうごふん]です."
+          },
+          {
+            "patterns": [
+              "七[しち]十五[じゅうご]です"
+            ],
+            "feedback": "Tambahkan satuan jam 時[じ] dan menit 分[ふん]: 七時[しちじ]十五分[じゅうごふん]です."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Temanmu bertanya sekarang pukul berapa. Lihat jam dinding yang menunjukkan 4:30 sore dan jawab sopan.",
+      "stem": "",
+      "explanation": "Pukul 4 dibaca よじ (bukan よんじ): 午後[ごご]四時[よじ]半[はん]です atau 四時[よじ]三十分[さんじゅっぷん]です.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "すみません、今[いま]何時[なんじ]ですか。"
+          }
+        ],
+        "template": [
+          {
+            "before": "",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "pukul 4:30 (dengan atau tanpa 午後[ごご])"
+        ],
+        "accepted": [
+          [
+            "四時[よじ]半[はん]です"
+          ],
+          [
+            "四時[よじ]三十分[さんじゅっぷん]です"
+          ],
+          [
+            "午後[ごご]四時[よじ]半[はん]です"
+          ],
+          [
+            "午後[ごご]四時[よじ]三十分[さんじゅっぷん]です"
+          ]
+        ],
+        "sample": "午後[ごご]四時[よじ]半[はん]です。",
+        "traps": [
+          {
+            "patterns": [
+              "よんじはんです",
+              "よんじさんじゅっぷんです"
+            ],
+            "feedback": "Pukul 4 dibaca よじ (bukan よんじ): 四時[よじ]半[はん]です."
+          },
+          {
+            "patterns": [
+              "四時[よじ]半[はん]"
+            ],
+            "feedback": "Tutup pernyataan dengan です agar sopan: 四時[よじ]半[はん]です."
+          }
+        ]
+      }
     }
   ],
   "summary": [

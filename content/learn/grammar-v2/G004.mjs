@@ -213,11 +213,15 @@ export default {
           },
           {
             "questionId": "G004-Q6",
-            "heading": "Menyusun pesan kepada tamu"
+            "heading": "Susun urutan kalimat dengan ★"
           },
           {
             "questionId": "G004-Q7",
-            "heading": "Nama pada paket"
+            "heading": "Lengkapi kalimat sesuai konteks"
+          },
+          {
+            "questionId": "G004-Q8",
+            "heading": "Jawab dialog secara alami"
           }
         ]
       },
@@ -365,38 +369,118 @@ export default {
       ]
     },
     {
-      "prompt": "Mao menulis dugaan tentang pekerjaan tamunya sebagai guru. Sekarang ia ingin memastikan informasi itu lewat pesan langsung ke tamu. Ubah catatan berikut menjadi pertanyaan sopan tertulis dengan pola pelajaran dan pertahankan pekerjaan yang disebut.",
-      "stem": "先生[せんせい]です。",
+      "kind": "star-order",
+      "skill": "form",
+      "prompt": "Susun empat potongan berikut menjadi pertanyaan sopan tentang kampus Ken.",
+      "stem": "",
+      "starOrder": {
+        "before": "すみません、",
+        "after": "ですか。",
+        "starSlot": 2
+      },
+      "correctOrder": [
+        1,
+        3,
+        0,
+        2
+      ],
       "options": [
-        "先生[せんせい]ですか。",
-        "先生[せんせい]です。",
-        "先生[せんせい]かです。",
-        "医者[いしゃ]ですか。"
+        "の",
+        "ケンさんは",
+        "学生[がくせい]",
+        "さくら大学[だいがく]"
       ],
       "answer": 0,
       "feedback": [
-        "Tepat. 先生[せんせい] tetap menyebut pekerjaan guru. Tambahan か sesudah です meminta konfirmasi.",
-        "Ucapan awal sudah membentuk pernyataan sopan. Tugas ini meminta pertanyaan tertulis dengan か sesudah です.",
-        "Nomina yang dipilih sudah sesuai. Letakkan か setelah です agar bagian akhirnya berbentuk ですか.",
-        "Susunan pertanyaannya tepat. Nomina 医者[いしゃ] mengubah informasi yang dicek menjadi pekerjaan dokter."
+        "Tepat. Urutannya すみません、ケンさんはさくら大学[だいがく]の学生[がくせい]ですか。",
+        "ケンさんは menempati slot pertama sebagai topik pertanyaan.",
+        "学生[がくせい] menutup frasa nomina tepat sebelum ですか.",
+        "さくら大学[だいがく] berada di slot kedua sebelum の."
       ]
     },
     {
-      "prompt": "Kurir melihat nama Ken pada paket. Ia ingin bertanya langsung kepada penerima, “Apakah Anda Ken?” Pilih isian untuk menyelesaikan pertanyaan sopannya.",
-      "stem": "ケンさんです＿＿。",
-      "options": [
-        "です",
-        "はい",
-        "いいえ",
-        "か"
-      ],
-      "answer": 3,
-      "feedback": [
-        "Bagian sebelum isian sudah berakhir dengan です. Gunakan か untuk melengkapi pertanyaan.",
-        "はい digunakan untuk membenarkan dugaan saat menjawab. Kurir perlu meminta konfirmasi terlebih dahulu.",
-        "いいえ digunakan untuk menolak dugaan saat menjawab. Di sini kurir sedang memeriksa nama penerima.",
-        "Tepat. か melengkapi です menjadi ですか dan pertanyaannya meminta konfirmasi nama Ken."
-      ]
+      "kind": "production",
+      "skill": "correction",
+      "prompt": "Lengkapi kalimat tanya sopan berikut untuk memastikan apakah Rina seorang guru.",
+      "stem": "",
+      "explanation": "Tambahkan か di akhir 先生[せんせい]です untuk membentuk pertanyaan sopan: 先生[せんせい]ですか.",
+      "productionKey": {
+        "mode": "cued-completion",
+        "template": [
+          {
+            "before": "リナさんは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "apakah guru (先生[せんせい]) · tanya sopan"
+        ],
+        "accepted": [
+          [
+            "先生[せんせい]ですか"
+          ]
+        ],
+        "sample": "リナさんは先生[せんせい]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "先生[せんせい]です"
+            ],
+            "feedback": "先生[せんせい]です adalah pernyataan, bukan pertanyaan. Tambahkan か: 先生[せんせい]ですか."
+          },
+          {
+            "patterns": [
+              "先生[せんせい]か"
+            ],
+            "feedback": "Pertahankan です sebelum か agar tetap sopan: 先生[せんせい]ですか."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "production",
+      "skill": "exam",
+      "prompt": "Pastikan dengan sopan apakah lawan bicaramu orang Indonesia.",
+      "stem": "",
+      "explanation": "Gunakan インドネシア人[じん] diikuti ですか untuk bertanya sopan: インドネシア人[じん]ですか.",
+      "productionKey": {
+        "mode": "dialogue-response",
+        "dialogue": [
+          {
+            "speaker": "A",
+            "text": "はじめまして。アディです。"
+          }
+        ],
+        "template": [
+          {
+            "before": "すみません、アディさんは",
+            "after": "。"
+          }
+        ],
+        "cues": [
+          "menanyakan apakah orang Indonesia (インドネシア人[じん])"
+        ],
+        "accepted": [
+          [
+            "インドネシア人[じん]ですか"
+          ]
+        ],
+        "sample": "すみません、アディさんはインドネシア人[じん]ですか。",
+        "traps": [
+          {
+            "patterns": [
+              "インドネシア人[じん]です"
+            ],
+            "feedback": "Tambahkan か di akhir untuk bertanya: インドネシア人[じん]ですか."
+          },
+          {
+            "patterns": [
+              "インドネシア人[じん]かです"
+            ],
+            "feedback": "Urutannya です dulu baru か di paling akhir: インドネシア人[じん]ですか."
+          }
+        ]
+      }
     }
   ],
   "goal": "Membentuk dan memahami pertanyaan ya atau tidak tentang identitas dengan menambahkan か setelah Nです.",
