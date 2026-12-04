@@ -3,7 +3,7 @@ export type LearnCourseId='jlpt-n5'|'jlpt-n4';
 export type LearnLanguage='id'|'en';
 export type LearnOption={id:string;text:string};
 export type LearnQuestionKind='mcq'|'star-order'|'cloze'|'production';
-export type StarOrderPublic={before:string;after:string;starSlot:0|1|2|3};
+export type StarOrderPublic={before:string;after:string;starSlot:0|1|2|3;translation?:string};
 export type ClozeSegment=string|{blank:number};
 export type ClozePassage={id:string;title?:string;segments:ClozeSegment[]};
 export type ClozeQuestionPublic={passage:ClozePassage;blank:number};
@@ -109,8 +109,110 @@ export type PassiveVoiceGuide={
  uses:{label:string;context:string;ja:string;translation:string}[];
  summaryForm:string;
 };
+export type GrammarGuideSlot={form:string;label:string;focus?:boolean};
+export type GrammarGuideToken={ja:string;role:string;literal:string;focus?:boolean};
+export type GrammarGuideTableRow={cells:string[];jaCols?:number[];badge?:{text:string;tone?:'neutral'|'sand'|'mint'}};
+export type GrammarGuideTable={heading:string;headers:string[];rows:GrammarGuideTableRow[]};
+export type GrammarGuideDialogueTurn={speaker:'A'|'B';ja:string;translation:string};
+export type GrammarGuideTrap={kind:'error'|'boundary';badge:string;wrong:string;right?:string;reason:string;stacked?:boolean};
+export type GrammarGuideClauseBridge={
+ mode:'clause-bridge';
+ leftLabel:string;
+ leftJa:string;
+ leftSub:string;
+ bridgeJa:string;
+ bridgeLabel:string;
+ rightLabel:string;
+ rightJa:string;
+ rightSub:string;
+};
+export type GrammarGuidePerspective={
+ mode:'perspective';
+ actorRole:string;
+ actorJa:string;
+ actorSub:string;
+ actionJa:string;
+ actionLabel:string;
+ targetRole:string;
+ targetJa:string;
+ targetSub:string;
+};
+export type GrammarGuideVisual=GrammarGuideClauseBridge|GrammarGuidePerspective;
+export type GrammarGuideCompareColumn={label:string;tone?:'neutral'|'mint'|'sky'|'sand'};
+export type GrammarGuideComparison=
+ |{
+   heading:string;
+   leftLabel:string;
+   rightLabel:string;
+   rows:{aspect:string;left:string;right:string;ja?:boolean}[];
+  }
+ |{
+   heading:string;
+   columns:GrammarGuideCompareColumn[];
+   rows:{aspect:string;cells:string[];ja?:boolean}[];
+  };
+export type GrammarGuideData={
+ id:string;
+ strandLabel:string;
+ meaning:{
+  heading:string;
+  lead:string;
+  beforeAfter?:{
+   beforeLabel:string;
+   beforeText:string;
+   beforeIsJapanese?:boolean;
+   beforeSub:string;
+   afterLabel:string;
+   afterJa:string;
+   afterSub:string;
+  };
+  visual?:GrammarGuideVisual;
+  breakdownTitle:string;
+  tokens:GrammarGuideToken[];
+  contextSignals?:string[];
+ };
+ formation:{
+  heading:string;
+  lead:string;
+  chainTitle:string;
+  chainKind:'transform'|'formula'|'compare';
+  steps:GrammarGuideSlot[];
+  workedParts?:string[];
+  workedTranslation?:string;
+  tables:GrammarGuideTable[];
+  constraintNote?:string;
+  qa?:GrammarGuideDialogueTurn[];
+ };
+ examples:{
+  heading:string;
+  lead:string;
+  sentence:{label:string;ja:string;translation:string;note:string};
+  dialogue:{label:string;turns:GrammarGuideDialogueTurn[];note:string};
+  reading:{label:string;ja:string;translation:string;note:string};
+  comparison:GrammarGuideComparison;
+  traps:GrammarGuideTrap[];
+ };
+ writing:{
+  heading:string;
+  prompt:string;
+  starter?:string;
+  aids:{ja:string;meaning:string}[];
+  placeholder:string;
+  rubric:string[];
+ };
+ cheatSheet:{
+  rules:{key:string;value:string;isJa?:boolean}[];
+  exceptionTitle:string;
+  exceptionBody:string;
+  reminder:{ja:string;translation:string};
+  relatedTitle:string;
+  related:{ja:string;meaning:string;objectiveId?:string}[];
+ };
+ practiceLead:string;
+};
 export type LearnTeachingBase={
  goal:string;situation:string;meaning:string;
+ guide?:GrammarGuideData;
  timeAspect?:TimeAspectGuide;
  abilityPlans?:AbilityPlansGuide;
  comparisonQuantity?:ComparisonQuantityGuide;
@@ -200,20 +302,51 @@ export type LearnUnit={id:string;titleJa:string;title:string;scenarioEn:string;g
 export type LearnReview={id:string;title:string;unitIds:string[];questionIds:string[]};
 export type LearnUnitReview={id:string;unitId:string;title:string;questions:LearnQuestionKey[]};
 export type LearnUnitReviewSummary={id:string;unitId:string;title:string;questionCount:number};
-export type LearnCourse={courseId:LearnCourseId;version:string;source:{file:string;sha256:string;note:string};editorial:{method:string;nativeHumanReviewed:boolean;status?:string;contentSha256?:string};units:LearnUnit[];objectives:LearnObjective[];vocabulary:LearnWord[];kanji:LearnKanji[];reviews:LearnReview[];unitReviews?:LearnUnitReview[];englishPracticePrompts?:Record<string,string>};
+export type ShunkanCard={
+ id:string;
+ objectiveId:string;
+ pattern:string;
+ context:string;
+ prompt:string;
+ wordHints:string[];
+ answerJa:string;
+ alternatives?:string[];
+};
+export type ShunkanDeck={
+ unitId:string;
+ title:string;
+ subtitle:string;
+ cards:ShunkanCard[];
+};
+export type MiniScenario={
+ unitId:string;
+ title:string;
+ format:'chat'|'email'|'memo';
+ partner:string;
+ register:string;
+ incoming:{speaker:string;ja:string;translation:string};
+ missions:string[];
+ starterFrame?:string;
+ modelReply:{ja:string;translation:string;patternsUsed:string[]};
+ rubric:string[];
+};
+export type LearnCourse={courseId:LearnCourseId;version:string;source:{file:string;sha256:string;note:string};editorial:{method:string;nativeHumanReviewed:boolean;status?:string;contentSha256?:string};units:LearnUnit[];objectives:LearnObjective[];vocabulary:LearnWord[];kanji:LearnKanji[];reviews:LearnReview[];unitReviews?:LearnUnitReview[];shunkan?:Record<string,ShunkanDeck>;scenarios?:Record<string,MiniScenario>;englishPracticePrompts?:Record<string,string>};
 export type LearnPosition={unitId?:string;objectiveId?:string;reviewId?:string};
 export type LearnScore={latest:number|null;best:number|null};
 export type ObjectiveProgress=LearnScore & {read:boolean;completed:boolean};
 export type LearnProgress={courseId:LearnCourseId;objectives:Record<string,ObjectiveProgress>;units:Record<string,{completed:number;total:number}>;reviews:Record<string,LearnScore & {completed:boolean}>;unitReviews?:Record<string,LearnScore & {completed:boolean}>;completed:number;total:number;complete:boolean;position:LearnPosition|null};
 export type LearnCatalog={courseId:LearnCourseId;version:string;source:LearnCourse['source'];editorial:LearnCourse['editorial'];levels:{id:LearnLevel;available:boolean}[];units:LearnUnit[];reviews:LearnReview[];unitReviews?:LearnUnitReviewSummary[];progress:LearnProgress};
-export type LearnUnitDetail={unit:LearnUnit;objectives:Pick<LearnObjective,'id'|'title'|'pattern'|'track'|'prerequisite'>[];vocabulary:LearnWord[];kanji:LearnKanji[];unitReview?:LearnUnitReviewSummary};
+export type LearnUnitDetail={unit:LearnUnit;objectives:Pick<LearnObjective,'id'|'title'|'pattern'|'track'|'prerequisite'>[];vocabulary:LearnWord[];kanji:LearnKanji[];unitReview?:LearnUnitReviewSummary;shunkan?:ShunkanDeck;scenario?:MiniScenario};
 export type LearnUnitPreview={unit:LearnUnit;current:Pick<LearnObjective,'id'|'title'|'pattern'|'explanation'> & {example:LearnObjective['examples'][number]|null;completed:boolean;read:boolean}};
 export type LearnLesson=Omit<LearnObjective,'questions'> & {questionCount:number;previousId:string|null;nextId:string|null;unitReview?:LearnUnitReviewSummary};
+export type ProductionDiffState='match'|'wrong'|'missing'|'extra';
+export type ProductionDiffSegment={text:string;state:ProductionDiffState;expected?:string};
+export type ProductionDiff={expectedPattern:string;expectedSurface:string;segments:ProductionDiffSegment[]};
 export type LearnFeedback={
  questionId:string;optionId:string;correct:boolean;correctOptionId:string;explanation:string;
  objectiveId?:string;objectiveTitle?:string;
- orderedOptionIds?:string[];correctOrder?:string[];
- submittedInputs?:string[];sampleAnswer?:string;
+ orderedOptionIds?:string[];correctOrder?:string[];starOrderTranslation?:string;
+ submittedInputs?:string[];sampleAnswer?:string;productionDiffs?:ProductionDiff[];acceptedPatterns?:string[][];
 };
 export type LearnPractice={id:string;contextId:string;title:string;questions:LearnQuestion[];answers:LearnFeedback[];completed:boolean;score:number|null;language?:LearnLanguage;retryLanguage?:LearnLanguage};
 export type LearnAnswerPayload={optionId?:string;orderedOptionIds?:string[];inputs?:string[]};
@@ -227,6 +360,23 @@ export type GrammarExplanationContent={
  correction:{kind:'form'|'context';before:string;after:string;reason:string};
 };
 export type GrammarExplanation={content:GrammarExplanationContent;model:string;createdAt:string;stale:boolean};
+export type CheckWritingInput={courseId:LearnCourseId;objectiveId:string;sentence:string;requestId:string};
+export type WritingCheckVerdict='natural'|'close'|'needs-work';
+export type WritingCheckResult={verdict:WritingCheckVerdict;naturalJa:string;feedback:string;model:string};
+export type EvaluateScenarioInput={courseId:LearnCourseId;unitId:string;reply:string;requestId:string};
+export type ScenarioEvalResult={
+ missions:{mission:string;met:boolean}[];
+ registerNote:string;
+ patternsUsed:string[];
+ naturalReplyJa:string;
+ feedback:string;
+ model:string;
+};
+export type GrammarAudioRole='narrator'|'male'|'female';
+export type GrammarAudioInput={courseId:LearnCourseId;objectiveId:string;slotId:string;role:GrammarAudioRole;text:string;speed?:number};
+export type GrammarAudioResult=
+ |{available:true;mimeType:string;dataBase64:string;source:'bundled'|'cache'|'elevenlabs'|'voicevox'|'openai'}
+ |{available:false;reason:string;plainText:string;role:GrammarAudioRole};
 export type LearnApi={
  courses():Promise<LearnCourseId[]>;
  catalog(courseId?:LearnCourseId):Promise<LearnCatalog>;
@@ -236,6 +386,9 @@ export type LearnApi={
  previewLesson(courseId:string|undefined,objectiveId:string):Promise<LearnLesson>;
  grammarExplanation(input:GrammarExplanationInput):Promise<GrammarExplanation|null>;
  generateGrammarExplanation(input:GenerateGrammarExplanationInput):Promise<GrammarExplanation>;
+ checkWriting(input:CheckWritingInput):Promise<WritingCheckResult>;
+ evaluateScenario(input:EvaluateScenarioInput):Promise<ScenarioEvalResult>;
+ grammarAudio(input:GrammarAudioInput):Promise<GrammarAudioResult>;
  progress(courseId?:string):Promise<LearnProgress>;
  markRead(courseId:string|undefined,objectiveId:string):Promise<LearnProgress>;
  startPractice(courseId:string|undefined,contextId:string,fresh?:boolean):Promise<LearnPractice>;

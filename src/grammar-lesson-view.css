@@ -1,0 +1,1626 @@
+/* 2-Column Editorial Grammar Lesson + Sticky Cheat Sheet (Airy Focus tokens, light & dark). */
+.grammar-guide-lesson {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+.grammar-guide-hl {
+  background: transparent;
+  color: var(--mint-ink);
+  font-weight: 700;
+}
+
+.grammar-guide-lesson .learn-inline-strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.grammar-guide-header .grammar-guide-header-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-5);
+  flex-wrap: wrap;
+}
+
+.grammar-guide-header-title {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.grammar-guide-meta-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.grammar-guide-meta-row > p:first-child {
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  margin: 0;
+}
+
+.grammar-guide-meta-row .strand-pattern {
+  max-width: none;
+  font-size: var(--text-base);
+}
+
+.grammar-guide-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+  margin-top: var(--space-1);
+}
+
+.grammar-guide-header .grammar-ai-trigger {
+  margin-block-start: 0;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.grammar-guide-header .grammar-ai-trigger[aria-expanded="true"] {
+  background: var(--sky);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.grammar-guide-mode-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface-subtle);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  gap: var(--space-1);
+  min-height: 44px;
+}
+
+.grammar-guide-mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  min-height: 36px;
+}
+
+.grammar-guide-mode-switch button:hover {
+  color: var(--ink);
+}
+
+.grammar-guide-mode-switch button.is-active {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+/* Balanced 2-Column Canvas */
+.grammar-guide-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(300px, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.grammar-guide-main {
+  min-width: 0;
+}
+
+.grammar-guide-block {
+  padding-bottom: var(--space-8);
+  margin-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: var(--space-5);
+  min-width: 0;
+}
+
+.grammar-guide-block:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.grammar-guide-sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--mint-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-2);
+}
+
+.grammar-guide-sec-num {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--mint);
+  color: var(--mint-ink);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xs);
+}
+
+.grammar-guide-block > h2,
+.grammar-guide-practice-wrap > h2 {
+  font-size: clamp(var(--text-title), 2.1vw, var(--text-heading));
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-2);
+  scroll-margin-top: var(--space-6);
+  text-wrap: balance;
+}
+
+.grammar-guide-block > h2:focus-visible,
+.grammar-guide-practice-wrap > h2:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.grammar-guide-lead {
+  font-size: var(--text-base);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 68ch;
+  margin-bottom: var(--space-5);
+}
+
+.grammar-guide-eyebrow {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-3);
+}
+
+.grammar-guide-subheading {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+/* Before -> After Contrast */
+.grammar-guide-before-after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1.15fr);
+  gap: var(--space-3);
+  align-items: stretch;
+  margin-bottom: var(--space-5);
+}
+
+.grammar-guide-ba-box {
+  border-radius: var(--radius-popover);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.grammar-guide-ba-box.is-after {
+  background: var(--sky);
+  border-color: transparent;
+}
+
+.grammar-guide-ba-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+
+.grammar-guide-ba-box.is-after .grammar-guide-ba-label {
+  color: var(--mint-ink);
+}
+
+.grammar-guide-ba-box .lesson-ja {
+  font-size: calc(var(--text-lg) + 4px);
+  line-height: 1.65;
+  margin-bottom: var(--space-1);
+}
+
+.grammar-guide-ba-text {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: var(--space-1);
+}
+
+.grammar-guide-ba-sub {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  margin: 0;
+}
+
+.grammar-guide-ba-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--mint-ink);
+}
+
+/* Clause-Bridge Visual (N4 2-Clause Patterns) */
+.grammar-guide-clause-bridge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24px minmax(112px, auto) 24px minmax(0, 1.1fr);
+  gap: var(--space-2);
+  align-items: stretch;
+  margin-bottom: var(--space-5);
+}
+
+.grammar-guide-bridge-knot {
+  background: var(--mint);
+  border-radius: var(--radius-popover);
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+}
+
+.grammar-guide-bridge-knot .lesson-ja {
+  font-size: var(--text-title);
+  line-height: 1.4;
+  color: var(--mint-ink);
+  font-weight: 700;
+  margin: 0 0 var(--space-1);
+}
+
+.grammar-guide-bridge-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--mint-ink);
+  margin: 0;
+}
+
+/* Perspective Visual (N4 Giving/Receiving, Voice & Keigo) */
+.grammar-guide-perspective {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: var(--space-3);
+  align-items: stretch;
+  margin-bottom: var(--space-5);
+}
+
+.grammar-guide-perspective-flow {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-popover);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.grammar-guide-perspective-pill {
+  background: var(--mint);
+  border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-3);
+  max-width: 100%;
+}
+
+.grammar-guide-perspective-pill .lesson-ja {
+  font-size: calc(var(--text-lg) + 2px);
+  line-height: 1.6;
+  color: var(--mint-ink);
+  margin: 0;
+}
+
+.grammar-guide-perspective-arrow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  color: var(--mint-ink);
+}
+
+.grammar-guide-perspective-line {
+  flex: 1;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.grammar-guide-perspective-caption {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--mint-ink);
+  margin: 0;
+}
+
+/* Context Signals Strip (N4) */
+.grammar-guide-signals-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.grammar-guide-signals-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-right: var(--space-1);
+}
+
+.grammar-guide-signal-chip {
+  font-size: var(--text-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-3);
+  color: var(--ink);
+}
+
+/* Constraint Note Callout (N4 Formation) */
+.grammar-guide-constraint-note {
+  margin-top: var(--space-4);
+  background: var(--sand);
+  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.grammar-guide-constraint-note p {
+  margin: 0;
+}
+
+/* Annotated Sentence Breakdown */
+.grammar-guide-annotated-card {
+  background: var(--surface-subtle);
+  border-radius: var(--radius-popover);
+  padding: var(--space-4) var(--space-5);
+}
+
+.grammar-guide-tokens-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: stretch;
+}
+
+.grammar-guide-token-chip {
+  flex: 1 1 120px;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.grammar-guide-token-chip.is-focus {
+  background: var(--mint);
+  border-color: transparent;
+}
+
+.grammar-guide-token-ja {
+  font-family: var(--font-japanese);
+  font-size: calc(var(--text-lg) + 2px);
+  line-height: 1.5;
+  margin-bottom: var(--space-1);
+}
+
+.grammar-guide-token-chip.is-focus .grammar-guide-token-ja,
+.grammar-guide-token-chip.is-focus .grammar-guide-token-role {
+  color: var(--mint-ink);
+}
+
+.grammar-guide-token-role {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0;
+}
+
+.grammar-guide-token-lit {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+/* Formation Flow Track (Single-Row Safe) */
+.grammar-guide-flow-box {
+  margin-bottom: var(--space-5);
+}
+
+.grammar-guide-flow-track {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  align-items: stretch;
+}
+
+.grammar-guide-flow-track[data-worked] {
+  row-gap: var(--space-2);
+}
+
+.grammar-guide-flow-track.single-row-track[data-frame-count][data-kind="compare"] {
+  --frame-gap: var(--space-10);
+  grid-template-columns: repeat(var(--verb-columns, 2), minmax(0, 1fr));
+  min-width: 0;
+}
+
+.grammar-guide-flow-item {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.grammar-guide-flow-track[data-worked] > li {
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+}
+
+.grammar-guide-flow-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--sequence-padding, var(--space-3));
+  text-align: center;
+  min-width: 0;
+}
+
+.grammar-guide-flow-item[data-focus="true"] .grammar-guide-flow-card {
+  background: var(--mint);
+  border-color: transparent;
+}
+
+.grammar-guide-flow-item[data-focus="true"] .grammar-concept-form,
+.grammar-guide-flow-item[data-focus="true"] .grammar-guide-flow-label {
+  color: var(--mint-ink);
+}
+
+.grammar-guide-flow-track[data-kind="compare"] .grammar-guide-flow-item:nth-child(2)[data-focus="true"] .grammar-guide-flow-card {
+  background: var(--sky);
+}
+
+.grammar-guide-flow-track[data-kind="compare"] .grammar-guide-flow-item:nth-child(2)[data-focus="true"] .grammar-concept-form,
+.grammar-guide-flow-track[data-kind="compare"] .grammar-guide-flow-item:nth-child(2)[data-focus="true"] .grammar-guide-flow-label {
+  color: var(--ink);
+}
+
+.grammar-guide-flow-card .grammar-concept-form {
+  font-size: var(--sequence-font, var(--text-title));
+  line-height: 1.5;
+  margin: 0 0 var(--space-1);
+}
+
+.grammar-guide-flow-label {
+  font-size: var(--sequence-label, var(--text-xs));
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+}
+
+.grammar-guide-flow-op {
+  position: absolute;
+  left: calc(-1 * var(--frame-gap, var(--space-8)) - 1px);
+  top: 50%;
+  width: var(--frame-gap, var(--space-8));
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.grammar-guide-flow-op.is-vs {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.grammar-guide-flow-worked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+}
+
+.grammar-guide-flow-item[data-focus="true"] .grammar-guide-flow-worked {
+  background: color-mix(in srgb, var(--mint) 55%, var(--surface));
+  border-color: transparent;
+  color: var(--mint-ink);
+}
+
+.grammar-guide-flow-track[data-kind="compare"] .grammar-guide-flow-item:nth-child(2)[data-focus="true"] .grammar-guide-flow-worked {
+  background: color-mix(in srgb, var(--sky) 65%, var(--surface));
+  color: var(--ink);
+}
+
+.grammar-guide-flow-worked .lesson-ja {
+  font-size: var(--sequence-font, var(--text-lg));
+  line-height: 1.5;
+}
+
+.grammar-guide-worked-translation {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* Tables & Q&A */
+.grammar-guide-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  background: var(--surface);
+}
+
+.grammar-guide-table thead th {
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.grammar-guide-table tbody th,
+.grammar-guide-table tbody td {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.grammar-guide-table tbody tr:last-child th,
+.grammar-guide-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.grammar-guide-table tbody th {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.grammar-guide-ja-cell {
+  font-family: var(--font-japanese);
+  font-size: var(--text-base);
+}
+
+.grammar-guide-cell-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+}
+
+.grammar-guide-row-badge {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+
+.grammar-guide-row-badge.is-mint {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.grammar-guide-row-badge.is-sand {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.grammar-guide-compare-table thead th.is-left,
+.grammar-guide-compare-table thead th.is-mint {
+  background: color-mix(in srgb, var(--mint) 60%, var(--surface));
+  color: var(--mint-ink);
+}
+
+.grammar-guide-compare-table thead th.is-right,
+.grammar-guide-compare-table thead th.is-sky {
+  background: color-mix(in srgb, var(--sky) 60%, var(--surface));
+  color: var(--ink);
+}
+
+.grammar-guide-compare-table thead th.is-sand {
+  background: color-mix(in srgb, var(--sand) 75%, var(--surface));
+  color: var(--ink);
+}
+
+.grammar-guide-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-control);
+}
+
+.grammar-guide-table-scroll .grammar-guide-compare-table[data-columns="4"] {
+  min-width: 560px;
+}
+
+.grammar-guide-qa-box {
+  margin-top: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grammar-guide-qa-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.grammar-guide-speaker {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  background: var(--sky);
+}
+
+.grammar-guide-speaker.is-b {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.grammar-guide-qa-ja {
+  font-family: var(--font-japanese);
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.grammar-guide-qa-trans {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--border);
+  margin: 0;
+}
+
+/* Examples & Traps */
+.grammar-guide-example-item {
+  padding: var(--space-4) 0;
+}
+
+.grammar-guide-example-item:first-child {
+  padding-top: 0;
+}
+
+.grammar-guide-example-item + .grammar-guide-example-item {
+  border-top: 1px solid var(--border);
+}
+
+.grammar-guide-example-item .lesson-context-label {
+  margin-bottom: var(--space-3);
+}
+
+.grammar-guide-open-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.grammar-guide-open-pair .lesson-ja {
+  font-size: var(--text-lg);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.grammar-guide-open-pair .lesson-translation {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--border);
+  margin: 0;
+}
+
+.grammar-guide-editorial-note {
+  margin-top: var(--space-2);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--mint-ink);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 64ch;
+}
+
+.grammar-guide-trap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.grammar-guide-trap-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.grammar-guide-trap-card.is-sand {
+  background: var(--sand);
+  border-color: transparent;
+}
+
+.grammar-guide-trap-badge {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 2px var(--space-3);
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-2);
+}
+
+.grammar-guide-trap-badge.is-err {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.grammar-guide-trap-badge.is-warn {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.grammar-guide-trap-ja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  font-family: var(--font-japanese);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  margin-bottom: var(--space-2);
+}
+
+.grammar-guide-trap-arrow {
+  font-family: var(--font-ui);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.grammar-guide-trap-ja del {
+  text-decoration-color: var(--danger);
+  color: var(--muted);
+}
+
+.grammar-guide-trap-stack {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 var(--space-3);
+}
+
+.grammar-guide-trap-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: start;
+  font-family: var(--font-japanese);
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+
+.grammar-guide-trap-mark {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  display: grid;
+  place-items: center;
+  margin-top: 3px;
+  flex: none;
+}
+
+.grammar-guide-trap-mark.is-wrong {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.grammar-guide-trap-mark.is-right {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.grammar-guide-trap-card.is-sand .grammar-guide-trap-mark {
+  background: var(--surface);
+}
+
+.grammar-guide-trap-row.is-wrong .grammar-guide-trap-text del {
+  text-decoration-color: var(--danger);
+  color: var(--muted);
+}
+
+.grammar-guide-trap-card.is-sand .grammar-guide-trap-row.is-wrong .grammar-guide-trap-text del {
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.grammar-guide-trap-row.is-right .grammar-guide-trap-text strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.grammar-guide-trap-desc {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.grammar-guide-trap-card.is-sand .grammar-guide-trap-desc {
+  color: var(--ink);
+}
+
+/* Writing */
+.grammar-guide-starter-box {
+  background: var(--sky);
+  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+.grammar-guide-starter-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mint-ink);
+}
+
+.grammar-guide-starter-ja {
+  font-size: var(--text-base);
+  color: var(--ink);
+}
+
+.grammar-guide-aids-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.grammar-guide-aid-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.grammar-guide-aid-chip > span:last-child {
+  color: var(--muted);
+}
+
+.grammar-guide-rubric {
+  margin-top: var(--space-4);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-8);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  max-width: 64ch;
+}
+
+.grammar-guide-rubric.is-checklist {
+  list-style: none;
+  padding: var(--space-3) var(--space-4);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.grammar-guide-rubric-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  cursor: pointer;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.grammar-guide-rubric-item input[type="checkbox"] {
+  margin-top: 4px;
+  accent-color: var(--focus);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  cursor: pointer;
+}
+
+.grammar-guide-rubric-item.is-checked span {
+  color: var(--mint-ink);
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--focus) 55%, transparent);
+}
+
+.grammar-guide-sec-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.grammar-guide-sec-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.grammar-audio-speed {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.grammar-audio-speed button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 4px 10px;
+  min-height: 28px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.grammar-audio-speed button.is-active {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.grammar-guide-example-head,
+.grammar-guide-callout-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+
+.grammar-guide-example-head .lesson-context-label,
+.grammar-guide-callout-head h3 {
+  margin-bottom: 0;
+}
+
+.grammar-audio-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+.grammar-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  min-height: 30px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.grammar-audio-btn.is-compact {
+  padding: 4px 7px;
+  min-width: 28px;
+  min-height: 28px;
+  justify-content: center;
+}
+
+.grammar-audio-btn:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border-color: var(--focus);
+}
+
+.grammar-audio-btn.is-active {
+  background: var(--mint);
+  border-color: var(--focus);
+  color: var(--mint-ink);
+}
+
+.grammar-audio-notice {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.grammar-guide-sec-header-row .grammar-guide-sec-eyebrow {
+  margin-bottom: 0;
+}
+
+.grammar-guide-trans-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 34px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.grammar-guide-trans-toggle:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.grammar-guide-trans-toggle.is-active {
+  background: var(--mint);
+  border-color: var(--focus);
+  color: var(--mint-ink);
+}
+
+.grammar-guide-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  padding: 4px 0;
+}
+
+.grammar-guide-writing-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.grammar-guide-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+}
+
+.grammar-guide-writing-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-top: var(--space-3);
+}
+
+.grammar-guide-sample-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-sm);
+}
+
+.grammar-guide-sample-toggle svg {
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.grammar-guide-sample-toggle svg.is-open {
+  transform: rotate(180deg);
+}
+
+.grammar-guide-sample-card {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--sky);
+  display: grid;
+  gap: 4px;
+}
+
+.grammar-guide-sample-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.grammar-guide-sample-card .lesson-ja {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.75;
+}
+
+.grammar-guide-sample-trans {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.grammar-guide-ai-check-error {
+  margin-top: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--danger-soft);
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+}
+
+.grammar-guide-ai-check-error p {
+  margin: 0;
+}
+
+.grammar-guide-ai-check-card {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.grammar-guide-ai-check-card.is-natural {
+  border-color: var(--focus);
+  background: color-mix(in srgb, var(--mint) 35%, var(--surface));
+}
+
+.grammar-guide-ai-check-card.is-close {
+  background: color-mix(in srgb, var(--sky) 42%, var(--surface));
+}
+
+.grammar-guide-ai-check-card.is-needs-work {
+  background: color-mix(in srgb, var(--sand) 50%, var(--surface));
+}
+
+.grammar-guide-ai-check-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.grammar-guide-ai-verdict {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.grammar-guide-ai-verdict.is-natural {
+  background: var(--mint);
+  color: var(--mint-ink);
+}
+
+.grammar-guide-ai-verdict.is-close {
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.grammar-guide-ai-verdict.is-needs-work {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.grammar-guide-ai-model {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.grammar-guide-ai-natural {
+  margin: 0;
+  font-family: var(--font-japanese);
+  font-size: var(--text-lg);
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.grammar-guide-ai-feedback {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+/* Sticky Right Column: Cheat Sheet */
+.grammar-guide-side {
+  position: sticky;
+  top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.grammar-guide-side-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-popover);
+  padding: var(--space-5);
+}
+
+.grammar-guide-side-card.is-plain {
+  background: var(--surface);
+}
+
+.grammar-guide-side-title {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-3);
+}
+
+.grammar-guide-toc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.grammar-guide-toc button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  min-height: 36px;
+}
+
+.grammar-guide-toc button:hover {
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.grammar-guide-toc button[aria-current="step"] {
+  background: var(--mint);
+  color: var(--mint-ink);
+  font-weight: 700;
+}
+
+.grammar-guide-toc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border);
+  flex: none;
+}
+
+.grammar-guide-toc button[aria-current="step"] .grammar-guide-toc-dot {
+  background: var(--mint-ink);
+}
+
+.grammar-guide-cheat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.grammar-guide-cheat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.grammar-guide-cheat-k {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--muted);
+  flex: none;
+}
+
+.grammar-guide-cheat-v {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.grammar-guide-cheat-v.is-ja {
+  font-family: var(--font-japanese);
+  font-size: var(--text-base);
+}
+
+.grammar-guide-side-callout {
+  border-radius: var(--radius-control);
+  padding: var(--space-3) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.grammar-guide-side-callout.is-sand {
+  background: var(--sand);
+}
+
+.grammar-guide-side-callout.is-sky {
+  background: var(--sky);
+}
+
+.grammar-guide-side-callout h3 {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: var(--space-1);
+}
+
+.grammar-guide-side-callout p {
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.grammar-guide-side-ja {
+  font-family: var(--font-japanese);
+  font-size: var(--text-lg);
+  line-height: 1.6;
+}
+
+.grammar-guide-side-trans {
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.grammar-guide-related-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.grammar-guide-related-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--ink);
+}
+
+.grammar-guide-related-pill.is-link {
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+
+.grammar-guide-related-pill.is-link:hover {
+  background: var(--mint);
+  border-color: var(--focus);
+  color: var(--mint-ink);
+}
+
+.grammar-guide-related-pill.is-link:hover > span:last-of-type {
+  color: var(--mint-ink);
+}
+
+.grammar-guide-related-arrow {
+  align-self: center;
+  flex: none;
+  color: var(--muted);
+}
+
+.grammar-guide-related-pill.is-link:hover .grammar-guide-related-arrow {
+  color: var(--mint-ink);
+}
+
+.grammar-guide-related-pill > span:last-child {
+  color: var(--muted);
+}
+
+.grammar-guide-cta-card {
+  background: var(--mint);
+  border-radius: var(--radius-popover);
+  padding: var(--space-4) var(--space-5);
+}
+
+.grammar-guide-cta-card h3 {
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--mint-ink);
+  margin-bottom: var(--space-1);
+}
+
+.grammar-guide-cta-card p {
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  margin: 0 0 var(--space-4);
+}
+
+.grammar-guide-cta-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Practice Mode Wrap */
+.grammar-guide-practice-wrap {
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+/* Post-answer Cheat Sheet Peek Dialog */
+.grammar-cheat-peek-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+  color: var(--ink);
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  box-shadow: var(--shadow-popover);
+}
+
+.grammar-cheat-peek-dialog::backdrop {
+  background: var(--scrim);
+}
+
+.grammar-cheat-peek-body {
+  padding: var(--space-5);
+}
+
+.grammar-cheat-peek-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.grammar-cheat-peek-header h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.grammar-cheat-peek-body .grammar-guide-side-callout h4 {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 0 0 var(--space-1);
+}
+
+/* Compact Responsive */
+@media (max-width: 1020px) {
+  .grammar-guide-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .grammar-guide-side {
+    position: static;
+  }
+}
+
+@media (max-width: 850px) {
+  .grammar-guide-header-actions {
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+  .grammar-guide-before-after,
+  .grammar-guide-clause-bridge,
+  .grammar-guide-perspective {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .grammar-guide-ba-arrow svg,
+  .grammar-guide-perspective-arrow svg {
+    transform: rotate(90deg);
+  }
+  .grammar-guide-perspective-arrow {
+    justify-content: center;
+  }
+  .grammar-guide-perspective-line {
+    display: none;
+  }
+  .grammar-guide-open-pair,
+  .grammar-guide-trap-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .grammar-guide-open-pair .lesson-translation,
+  .grammar-guide-qa-trans {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .grammar-guide-qa-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+  }
+  .grammar-guide-qa-trans {
+    grid-column: 2;
+  }
+  .grammar-guide-table :is(th, td) {
+    padding: var(--space-2);
+  }
+}

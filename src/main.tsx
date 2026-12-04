@@ -10,6 +10,10 @@ import '@fontsource/plus-jakarta-sans/latin-800.css';
 import { designSystemCss } from './design-system';
 import './style.css';
 import App from './App';
+import { bootstrapAndroidPoc } from './android/bootstrap';
+if (typeof __OBO_ANDROID_POC__ !== 'undefined' && __OBO_ANDROID_POC__) {
+  bootstrapAndroidPoc();
+}
 const tokens = document.createElement('style');
 tokens.id = 'obo-design-tokens';
 tokens.textContent = designSystemCss;

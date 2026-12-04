@@ -28,7 +28,7 @@ describe('MockStore lifecycle, section locking, and JLPT 180-point + sectional p
  it('hides answer keys during exam, persists drafts/flags across reopen, locks submitted sections, and computes passing score',async()=>{
   const {base,mock,compiled}=await setup('n5');
   try{
-   expect(base.db.pragma('user_version',{simple:true})).toBe(10);
+   expect(base.db.pragma('user_version',{simple:true})).toBe(11);
    const exam=compiled.id.exams.find(e=>e.id==='N5-MINI-01')!;
    const started=mock.start('N5-MINI-01','pauseable',true,'id');
    expect(started.status).toBe('section_1');

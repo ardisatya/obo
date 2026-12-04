@@ -1,6 +1,6 @@
 {
   "name": "obo-reader",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "description": "Aplikasi Belajar Bahasa Jepang untuk Windows",
   "author": "Obo",
@@ -17,8 +17,13 @@
     "test:e2e": "playwright test",
     "dictionary:build": "node scripts/build-dictionary.mjs",
     "learn:check": "node scripts/check-learn.mjs",
+    "learn:check:v3": "node scripts/check-grammar-v3.mjs",
+    "learn:check:vocab-v2": "node scripts/check-vocabulary-v2.mjs",
+    "learn:check:labs": "node scripts/check-unit-labs.mjs",
+    "learn:check:audio": "node scripts/check-offline-audio.mjs",
     "learn:build": "node scripts/build-learn.mjs && node scripts/build-lexicon.mjs && node scripts/build-reading.mjs && node scripts/build-listening.mjs && node scripts/build-mock-exam.mjs",
     "listening:audio": "node scripts/generate-listening-audio.mjs",
+    "vocabulary:audio": "node scripts/generate-vocabulary-audio.mjs",
     "learn:publish:grammar": "node scripts/build-learn.mjs --grammar-v2",
     "learn:preview": "node scripts/build-learn-preview.mjs",
     "learn:tokenizer": "node scripts/prepare-learn-tokenizer.mjs",
@@ -26,9 +31,13 @@
     "icon:export": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-app-icon.ps1",
     "learn:release:check": "node scripts/build-learn-release.mjs",
     "dist": "node scripts/build-learn-release.mjs --dist",
+    "android:sync": "node scripts/build-android-poc.mjs",
+    "android:apk": "node scripts/build-android-poc.mjs --apk",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.0.0",
     "@fontsource/noto-serif-jp": "^5.2.0",
     "@fontsource/plus-jakarta-sans": "^5.3.0",
     "@open-spaced-repetition/binding": "^0.6.0",
@@ -47,6 +56,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/cli": "^9.0.0",
     "@playwright/test": "^1.51.0",
     "@types/better-sqlite3": "^7.6.12",
     "@types/node": "^24.0.0",

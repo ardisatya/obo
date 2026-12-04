@@ -149,26 +149,34 @@ export class VoiceService {
         );
       }
       const base = (input.config.elevenlabsBaseUrl || 'https://api.elevenlabs.io').replace(/\/+$/, '');
-      const payload: Record<string, unknown> = {
-        text,
-        model_id: elevenModel,
-        voice_settings: {
-          stability: 0.52,
+      const callElevenLabs = async (modelId: string) => {
+        const isV4 = /^eleven_v4/i.test(modelId);
+        const voiceSettings: Record<string, number> = {
+          stability: 0.5,
           similarity_boost: 0.75,
-          speed: Math.max(0.7, Math.min(1.2, speed)),
-        },
+        };
+        if (!isV4) voiceSettings.speed = Math.max(0.7, Math.min(1.2, speed));
+        const payload: Record<string, unknown> = {
+          text,
+          model_id: modelId,
+          voice_settings: voiceSettings,
+        };
+        if (!isV4 && /flash|turbo/i.test(modelId)) payload.language_code = 'ja';
+        return fetcher(`${base}/v1/text-to-speech/${encodeURIComponent(elevenVoice)}?output_format=mp3_44100_128`, {
+          method: 'POST',
+          headers: {
+            'xi-api-key': input.config.elevenlabsApiKey!,
+            'Content-Type': 'application/json',
+            Accept: 'audio/mpeg',
+          },
+          body: JSON.stringify(payload),
+          signal,
+        });
       };
-      if (/flash|turbo/i.test(elevenModel)) payload.language_code = 'ja';
-      const res = await fetcher(`${base}/v1/text-to-speech/${encodeURIComponent(elevenVoice)}?output_format=mp3_44100_128`, {
-        method: 'POST',
-        headers: {
-          'xi-api-key': input.config.elevenlabsApiKey,
-          'Content-Type': 'application/json',
-          Accept: 'audio/mpeg',
-        },
-        body: JSON.stringify(payload),
-        signal,
-      });
+      let res = await callElevenLabs(elevenModel);
+      if (!res.ok && /^eleven_v4/i.test(elevenModel) && (res.status === 400 || res.status === 404 || res.status === 422)) {
+        res = await callElevenLabs('eleven_v3');
+      }
       if (!res.ok) {
         const errBody = await res.text().catch(() => '');
         const paidRequired = res.status === 402 || /paid_plan_required|free_users_not_allowed/i.test(errBody);

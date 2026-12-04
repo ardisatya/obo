@@ -82,6 +82,7 @@ export function registerMock(
  resourcePath:string,
  dataPath:string,
  voiceConfig:()=>Promise<VoiceConfig>,
+ fallbackResourcePaths?:string[],
 ){
  const cache=new Map<string,MockResource|null>();
  const read=(courseId:LearnCourseId,language:LearnLanguage):MockResource|undefined=>{
@@ -100,6 +101,7 @@ export function registerMock(
  };
  const audioResolver=new ListeningAudioResolver({
   resourcePath,
+  fallbackResourcePaths,
   dataPath,
   voiceConfig,
   language:()=>preferredLanguage(store),

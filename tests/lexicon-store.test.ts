@@ -24,7 +24,7 @@ it('keeps all reference units readable but rejects their practice, completion an
 it('credits complete individual items in partial batches without requiring correct scores or altering grammar position',()=>{
  const {base,lexicon}=setup();base.db.prepare('INSERT INTO learn_position VALUES(?,?)').run('jlpt-n5','{"objectiveId":"G005"}');
  const practice=lexicon.start('vocabulary','U01-B01');expect(practice.questions).toHaveLength(10);expect(JSON.stringify(practice)).not.toMatch(/correctOptionId|optionFeedback/);
- lexicon.markRead('vocabulary',['V001']);for(const q of practice.questions.slice(0,2))lexicon.answer({sessionId:practice.id,questionId:q.id,optionId:q.options[0].id,submissionId:randomUUID()});
+ lexicon.markRead('vocabulary',['V001']);for(const q of practice.questions.filter(q=>q.id.startsWith('V001-')))lexicon.answer({sessionId:practice.id,questionId:q.id,optionId:q.options[0].id,submissionId:randomUUID()});
  const progress=lexicon.catalog('vocabulary');expect(progress.completed).toBe(1);expect(lexicon.catalog('kanji').completed).toBe(0);expect(progress.units[0].completed).toBe(1);
  expect(base.db.prepare('SELECT position FROM learn_position').get()).toEqual({position:'{"objectiveId":"G005"}'});
  expect(lexicon.start('vocabulary','U01-B01').answers).toHaveLength(2);

@@ -8,6 +8,14 @@
 .question-spotlight-context{font-size:var(--text-lg);line-height:1.5;margin:0;overflow-wrap:anywhere;}
 .question-spotlight-practice>.learn-practice-header>span{justify-self:end;line-height:44px;font-variant-numeric:tabular-nums;white-space:nowrap;}
 .question-spotlight-practice>progress{max-width:808px;margin:0 auto;height:var(--space-2);}
+.question-spotlight-practice>.learn-progress-track{max-width:860px;margin:0 auto var(--space-2);}
+.question-spotlight-practice>.learn-recap{max-width:860px;margin:var(--space-5) auto 0;}
+.question-spotlight-practice>.learn-drill-wrap{max-width:860px;margin:var(--space-4) auto 0;}
+.question-spotlight-practice>.review-diagnostics{max-width:860px;margin:var(--space-4) auto 0;}
+.question-spotlight-practice .production-question{max-width:720px;margin:var(--space-5) auto 0;}
+.question-spotlight-practice .production-template-line{justify-content:center;font-size:calc(var(--text-title)*1.1);}
+.question-spotlight-practice .learn-drill-wrap .learn-question{padding:var(--space-4) 0 var(--space-6);}
+.question-spotlight-practice .learn-drill-wrap .learn-practice-footer{border-top:1px solid var(--border);padding-top:var(--space-4);margin-top:var(--space-5);}
 .question-spotlight-practice>.learn-question{max-width:888px;margin:0 auto;padding:var(--space-6) 0 var(--space-8);}
 .question-spotlight-practice .learn-question>.learn-muted{display:block;text-align:center;font-size:var(--text-lg);line-height:1.8;letter-spacing:normal;}
 .question-spotlight-practice .learn-question>h2{max-width:36ch;margin:var(--space-4) auto 0;text-align:center;font-size:var(--text-title);line-height:1.5;font-weight:600;letter-spacing:-.025em;overflow-wrap:anywhere;}

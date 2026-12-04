@@ -10,6 +10,7 @@ const plainJapanese=(text:string)=>text.replace(/([\p{Script=Han}々〆ヵヶ]+)
 
 export type ListeningAudioResolverDeps={
  resourcePath:string;
+ fallbackResourcePaths?:string[];
  dataPath:string;
  voiceConfig:()=>Promise<VoiceConfig>;
  language:()=>AppLanguage;
@@ -21,19 +22,29 @@ async function readIfExists(filename:string):Promise<Buffer|null>{
  try{return await fs.readFile(filename);}catch{return null;}
 }
 
+const DEFAULT_GRAMMAR_ELEVENLABS_VOICES:Record<ListeningSpeakerRole,string>={
+ narrator:'T7yYq3WpB94yAuOXraRi', // Konoha - Professional JP Explainer
+ male:'3JDquces8E8bkmvbh6Bc',     // Otani - Japanese Male
+ female:'Raa94hHxcH2itBN60mKp',   // Mei - Friendly Japanese Female
+};
+
 export class ListeningAudioResolver{
  private readonly voice:VoiceService;
  constructor(private readonly deps:ListeningAudioResolverDeps){
   this.voice=deps.voiceService??new VoiceService();
  }
 
- private bundledCandidates(courseId:LearnCourseId,setId:string,turnId:string,namespace:'listening'|'mock'='listening'){
+ private bundledCandidates(courseId:LearnCourseId,setId:string,turnId:string,namespace:'listening'|'mock'|'grammar'|'vocabulary'='listening'){
   const level=courseId==='jlpt-n4'?'n4':'n5';
-  const dir=path.join(this.deps.resourcePath,'learn',namespace,'audio',level,setId);
-  return [
-   {file:path.join(dir,`${turnId}.mp3`),mimeType:'audio/mpeg'},
-   {file:path.join(dir,`${turnId}.wav`),mimeType:'audio/wav'},
-  ];
+  const roots=[this.deps.resourcePath,...(this.deps.fallbackResourcePaths??[])]
+   .filter((root,index,arr)=>Boolean(root)&&arr.indexOf(root)===index);
+  return roots.flatMap(root=>{
+   const dir=path.join(root,'learn',namespace,'audio',level,setId);
+   return [
+    {file:path.join(dir,`${turnId}.mp3`),mimeType:'audio/mpeg'},
+    {file:path.join(dir,`${turnId}.wav`),mimeType:'audio/wav'},
+   ];
+  });
  }
 
  private cachePath(hash:string,ext:'mp3'|'wav'){
@@ -47,27 +58,39 @@ export class ListeningAudioResolver{
   role:ListeningSpeakerRole;
   text:string;
   speed?:number;
-  namespace?:'listening'|'mock';
+  namespace?:'listening'|'mock'|'grammar'|'vocabulary';
  }):Promise<ListeningAudioResult>{
   const plainText=plainJapanese(input.text);
+  const namespace=input.namespace??'listening';
   // 1. Pre-rendered bundled audio (100% offline, studio quality).
-  for(const candidate of this.bundledCandidates(input.courseId,input.setId,input.turnId,input.namespace??'listening')){
+  for(const candidate of this.bundledCandidates(input.courseId,input.setId,input.turnId,namespace)){
    const bytes=await readIfExists(candidate.file);
    if(bytes&&bytes.length>0){
     return {available:true,mimeType:candidate.mimeType,dataBase64:bytes.toString('base64'),source:'bundled'};
    }
   }
 
-  const config=await this.deps.voiceConfig();
-  const speed=Math.max(0.7,Math.min(1.3,input.speed??1.0));
+  const rawConfig=await this.deps.voiceConfig();
+  const useDirectElevenLabs=(namespace==='grammar'||namespace==='vocabulary')&&Boolean(rawConfig.elevenlabsApiKey?.trim());
+  const config:VoiceConfig=useDirectElevenLabs?{
+   ...rawConfig,
+   ttsProvider:'elevenlabs',
+   elevenlabsModel:rawConfig.elevenlabsModel||'eleven_v4',
+   elevenlabsVoiceNarrator:rawConfig.elevenlabsVoiceNarrator||DEFAULT_GRAMMAR_ELEVENLABS_VOICES.narrator,
+   elevenlabsVoiceMale:rawConfig.elevenlabsVoiceMale||DEFAULT_GRAMMAR_ELEVENLABS_VOICES.male,
+   elevenlabsVoiceFemale:rawConfig.elevenlabsVoiceFemale||DEFAULT_GRAMMAR_ELEVENLABS_VOICES.female,
+  }:rawConfig;
+  const isElevenV4=config.ttsProvider==='elevenlabs'&&/^eleven_v4/i.test(config.elevenlabsModel||'');
+  const speed=isElevenV4?1.0:Math.max(0.7,Math.min(1.3,input.speed??1.0));
   const language=this.deps.language();
 
   if(config.ttsProvider==='off'){
+   const isDirectElevenLabsTrack=namespace==='grammar'||namespace==='vocabulary';
    return {
     available:false,
     reason:language==='en'
-     ?'TTS is off; playing with built-in system Japanese voice.'
-     :'TTS nonaktif; memutar dengan suara Jepang bawaan Windows.',
+     ?(isDirectElevenLabsTrack?'Add ELEVENLABS_API_KEY in your .env file to play ElevenLabs audio.':'TTS is off; playing with built-in system Japanese voice.')
+     :(isDirectElevenLabsTrack?'Tambahkan ELEVENLABS_API_KEY di file .env untuk memutar audio ElevenLabs.':'TTS nonaktif; memutar dengan suara Jepang bawaan Windows.'),
     plainText,
     role:input.role,
    };

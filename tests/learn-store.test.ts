@@ -44,7 +44,7 @@ it('previews units without changing a paused lesson/review or exposing answer ke
  learn.startPractice('R01');expect(learn.previewUnit('U01').current.id).toBe('G002');expect(()=>learn.previewUnit('U99')).toThrow();
 });
 it('migrates schema2 without losing vocabulary and tolerates schema3 on all store guards',()=>{
- const {base,study,learn}=setup();expect(base.db.pragma('user_version',{simple:true})).toBe(10);expect(learn.progress().total).toBe(2);
+ const {base,study,learn}=setup();expect(base.db.pragma('user_version',{simple:true})).toBe(11);expect(learn.progress().total).toBe(2);
  const deck=study.createDeck('Existing');expect(new StudyStore(base.db).decks()[0].id).toBe(deck.id);expect(new LearnStore(base.db,course).progress().completed).toBe(0);
 });
 it('completes objectives only after read plus all questions, regardless of score; review is separate',()=>{
@@ -107,10 +107,10 @@ it('preserves a real schema2 library, locator, preferences, vocabulary source an
   const deck=study.createDeck('Existing');const saved=await study.saveVocabulary({deckId:deck.id,term:'猫',reading:'ねこ',meaning:'kucing'},{bookId:'book',bookTitle:'本',chapterTitle:'Chapter',range:{start:{...locator,offset:0},end:locator,text:'猫'},context:'猫がいる。'});
   const queue=await study.queue(deck.id);await study.rate({token:queue.item!.token,rating:4,durationMs:100});
   const before=study.cards(deck.id)[0],logs=study.optimizationSnapshot(deck.id).logs;
-  expect(base.db.pragma('user_version',{simple:true})).toBe(10);const learn=new LearnStore(base.db,course);learn.markRead('G001');
+  expect(base.db.pragma('user_version',{simple:true})).toBe(11);const learn=new LearnStore(base.db,course);learn.markRead('G001');
   base.db.close();base=new Store(filename);const reopened=new StudyStore(base.db),relearn=new LearnStore(base.db,course);
   expect(base.book('book').progress).toEqual(locator);expect(base.preferences()).toMatchObject({fontSize:28,theme:'dark'});
   expect(reopened.cards(deck.id)).toEqual([before]);expect(reopened.cards(deck.id)[0].id).toBe(saved.card.id);expect(reopened.optimizationSnapshot(deck.id).logs).toEqual(logs);
-  expect(relearn.progress().objectives.G001.read).toBe(true);expect(base.db.pragma('user_version',{simple:true})).toBe(10);
+  expect(relearn.progress().objectives.G001.read).toBe(true);expect(base.db.pragma('user_version',{simple:true})).toBe(11);
  }finally{if(base?.db.open)base.db.close();rmSync(directory,{recursive:true,force:true});}
 });

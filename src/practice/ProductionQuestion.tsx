@@ -5,6 +5,7 @@ import { Japanese, LessonText } from '../LearnJapanese';
 import { convertRomajiAtCursor, flushRomajiToHiragana } from '../romaji-kana';
 import { useLanguage } from '../language';
 import { splitDialogueSituation } from './dialogue-situation';
+import { matchesAnnotatedInput } from './production-diff';
 
 const ROMAJI_PREF_KEY = 'obo.learn.romajiKana';
 
@@ -39,6 +40,9 @@ export default function ProductionQuestion({ question, objectiveId, submitted, b
   const [values, setValues] = useState<string[]>(() => prod.template.map(() => ''));
   const [romajiMode, setRomajiMode] = useState<boolean>(readRomajiPref);
   const [showHint, setShowHint] = useState<boolean>(false);
+  const [retypeValue, setRetypeValue] = useState<string>('');
+  const retypeComposingRef = useRef<boolean>(false);
+  const retypeInputRef = useRef<HTMLInputElement | null>(null);
   const composingRef = useRef<boolean[]>(prod.template.map(() => false));
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
   const isDialogue = prod.mode === 'dialogue-response';
@@ -122,6 +126,26 @@ export default function ProductionQuestion({ question, objectiveId, submitted, b
       ))}
     </div>
   );
+
+  const firstDiff = submitted && !submitted.correct ? submitted.productionDiffs?.[0] : undefined;
+  const retypeMatched = Boolean(
+    firstDiff && retypeValue.trim() && matchesAnnotatedInput(firstDiff.expectedPattern, romajiMode ? flushRomajiToHiragana(retypeValue) : retypeValue)
+  );
+
+  function handleRetypeChange(event: ChangeEvent<HTMLInputElement>) {
+    const raw = event.target.value;
+    if (romajiMode && !retypeComposingRef.current) {
+      const caret = event.target.selectionStart ?? raw.length;
+      const converted = convertRomajiAtCursor(raw, caret);
+      setRetypeValue(converted.value);
+      requestAnimationFrame(() => {
+        const el = retypeInputRef.current;
+        if (el && document.activeElement === el) el.setSelectionRange(converted.cursor, converted.cursor);
+      });
+      return;
+    }
+    setRetypeValue(raw);
+  }
 
   return (
     <form className="production-question" onSubmit={handleSubmit}>
@@ -211,6 +235,59 @@ export default function ProductionQuestion({ question, objectiveId, submitted, b
             <Check size={16} />
             {t('Kirim jawaban', 'Submit answer')}
           </button>
+        </div>
+      )}
+
+      {submitted && !submitted.correct && submitted.productionDiffs && submitted.productionDiffs.length > 0 && (
+        <div className="production-diff-card" aria-label={t('Perbandingan jawaban', 'Answer comparison')}>
+          <span className="production-diff-label">{t('Letak perbedaan dari jawaban tepat', 'Where your answer differed')}</span>
+          <div className="production-diff-lines">
+            {submitted.productionDiffs.map((diff, idx) => (
+              <p key={idx} className="production-diff-line" lang="ja">
+                {diff.segments.map((seg, si) => {
+                  if (seg.state === 'match') return <span key={si} className="production-diff-seg is-match">{seg.text}</span>;
+                  if (seg.state === 'wrong') return (
+                    <span key={si} className="production-diff-seg is-wrong">
+                      <del>{seg.text}</del>
+                      {seg.expected && <ins>{seg.expected}</ins>}
+                    </span>
+                  );
+                  if (seg.state === 'extra') return <del key={si} className="production-diff-seg is-extra">{seg.text}</del>;
+                  return <ins key={si} className="production-diff-seg is-missing">{seg.text}</ins>;
+                })}
+              </p>
+            ))}
+          </div>
+
+          {firstDiff && (
+            <div className="production-retype">
+              <label className="production-retype-label" htmlFor={`retype-${question.id}`}>
+                {t('Latih ketik ulang sekali agar bentuknya menempel (opsional · tidak mengubah skor):', 'Retype the right form once to build memory (optional · does not change score):')}
+              </label>
+              <div className="production-retype-row">
+                <input
+                  ref={retypeInputRef}
+                  id={`retype-${question.id}`}
+                  type="text"
+                  lang="ja"
+                  spellCheck={false}
+                  autoComplete="off"
+                  className={`production-input production-retype-input${retypeMatched ? ' correct' : ''}`}
+                  value={retypeValue}
+                  placeholder={firstDiff.expectedSurface}
+                  onCompositionStart={() => { retypeComposingRef.current = true; }}
+                  onCompositionEnd={event => { retypeComposingRef.current = false; setRetypeValue(event.currentTarget.value); }}
+                  onChange={handleRetypeChange}
+                />
+                {retypeMatched && (
+                  <span className="production-retype-ok" role="status">
+                    <Check size={14} aria-hidden="true" />
+                    {t('Tepat! Bentuknya sudah menempel.', 'Spot on!')}
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </form>

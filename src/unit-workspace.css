@@ -34,6 +34,7 @@
 .unit-objective-label>strong .learn-japanese {word-break:keep-all;}
 .unit-objective-label>.learn-japanese {display:block;font-size:var(--text-base);line-height:1.8;margin-top:4px;}
 .unit-objective-label>.learn-badge {margin-top:5px;}
+.learn-badge.is-review-needed {background:var(--sand);color:var(--ink);margin-left:6px;}
 .unit-objective-status {display:flex;align-items:center;gap:6px;flex-shrink:0;max-width:92px;font-size:var(--text-xs);line-height:1.6;color:var(--muted);}
 .unit-objective-status.complete {color:var(--mint-ink);}
 .unit-objective-status.complete>svg {box-sizing:content-box;background:var(--mint);padding:4px;border-radius:50%;}

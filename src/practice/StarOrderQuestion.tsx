@@ -185,6 +185,11 @@ export default function StarOrderQuestion({ question, objectiveId, submitted, bu
             })}
             {star.after && <Japanese text={star.after} objectiveId={objectiveId} />}
           </p>
+          {(submitted.starOrderTranslation ?? star.translation) && (
+            <p className="star-order-solution-translation">
+              <strong>{t('Arti:', 'Meaning:')}</strong> {submitted.starOrderTranslation ?? star.translation}
+            </p>
+          )}
         </div>
       )}
     </div>

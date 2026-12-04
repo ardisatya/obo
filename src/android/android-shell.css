@@ -1,0 +1,25 @@
+/* Scoped strictly to Android Capacitor runtime; zero impact on Windows Electron. */
+html[data-platform="android"],
+html[data-platform="android"] body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-platform="android"] .app {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+html[data-platform="android"] .workspace-toolbar,
+html[data-platform="android"] header {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+html[data-platform="android"] .workspace-toolbar::-webkit-scrollbar,
+html[data-platform="android"] header::-webkit-scrollbar {
+  display: none;
+}

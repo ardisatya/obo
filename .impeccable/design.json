@@ -25,6 +25,12 @@
         "usage": "Windows executable, BrowserWindow/taskbar, shortcuts, NSIS installer/uninstaller and favicon; preserve obo text wordmark and semantic tokens."
       }
     },
+    "vocabularyV2": {
+      "updatedAt": "2026-12-03",
+      "scope": "WordSpotlight v2 two-column teaching cards, LexiconAudioButton, VocabularyHome cross-unit search, mastery chips, and Unit Mini-Review / Weak-Word reinforcement strip across N5 (800) and N4 (700) words.",
+      "tokensChanged": false,
+      "fontsChanged": false
+    },
     "colorMeta": {
       "canvas": {
         "role": "neutral",

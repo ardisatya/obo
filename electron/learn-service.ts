@@ -7,6 +7,8 @@ import type {LexiconResource} from '../src/lexicon-shared';
 import {LearnStore} from './learn-store';
 import type {Localized} from './learn-store';
 import {createGrammarExplanations} from './grammar-explanations';
+import {ListeningAudioResolver} from './listening-audio';
+import type {VoiceConfig} from './voice-service';
 
 export type Register=(name:string,handler:(...args:any[])=>unknown)=>void;
 export const courseIdSchema=z.enum(['jlpt-n5','jlpt-n4']);
@@ -16,14 +18,14 @@ const objectiveId=z.string().regex(/^G\d{3}$/),reviewId=z.string().regex(/^R\d{2
 const grammarQuestionId=z.string().regex(/^G\d{3}-Q[1-9]\d*$/),unitReviewQuestionId=z.string().regex(/^U\d{2}-MR-Q[1-9]\d*$/);
 export const track=z.enum(['vocabulary','kanji']);
 export const itemId=z.string().regex(/^[VK]\d{3}$/);
-export const lexiconQuestionId=z.string().regex(/^[VK]\d{3}-Q[12]$/);
+export const lexiconQuestionId=z.string().regex(/^(?:[VK]\d{3}|U\d{2}-(?:VR|WEAK))-Q[1-9]\d*$/);
 const optionId=z.enum(['a','b','c','d']);
 export const answerFields={sessionId:z.uuid(),optionId,submissionId:z.uuid(),courseId:courseIdSchema.optional()};
 
 const text=z.string();
 const required=text.min(1);
 const questionKind=z.enum(['mcq','star-order','cloze','production']);
-const starOrderSchema=z.object({before:text,after:text,starSlot:z.union([z.literal(0),z.literal(1),z.literal(2),z.literal(3)])});
+const starOrderSchema=z.object({before:text,after:text,starSlot:z.union([z.literal(0),z.literal(1),z.literal(2),z.literal(3)]),translation:text.optional()});
 const clozeSegmentSchema=z.union([text,z.object({blank:z.number().int().min(1)})]);
 const clozeSchema=z.object({passage:z.object({id:required,title:text.optional(),segments:z.array(clozeSegmentSchema).min(2)}),blank:z.number().int().min(1)});
 const productionKeySchema=z.object({
@@ -72,6 +74,19 @@ const baseQuestionFields={
 const question=z.object({id:required,...baseQuestionFields}).superRefine(validateQuestionShape);
 const unitReviewQuestion=z.object({id:unitReviewQuestionId,objectiveId,...baseQuestionFields}).superRefine(validateQuestionShape);
 const unitReviewSchema=z.object({id:unitReviewId,unitId,title:required,questions:z.array(unitReviewQuestion).min(1)});
+const shunkanCardSchema=z.object({
+ id:required,objectiveId,pattern:required,context:required,prompt:required,
+ wordHints:z.array(required),answerJa:required,alternatives:z.array(required).optional(),
+});
+const shunkanDeckSchema=z.object({unitId,title:required,subtitle:required,cards:z.array(shunkanCardSchema).min(1)});
+const miniScenarioSchema=z.object({
+ unitId,title:required,format:z.enum(['chat','email','memo']),partner:required,register:required,
+ incoming:z.object({speaker:required,ja:required,translation:required}),
+ missions:z.array(required).min(1),
+ starterFrame:text.optional(),
+ modelReply:z.object({ja:required,translation:required,patternsUsed:z.array(required)}),
+ rubric:z.array(required).min(1),
+});
 const inventoryItem=z.object({id:itemId,unitId,meaningEn:text});
 const grammarResource=z.object({
  courseId:courseIdSchema,version:required,
@@ -92,6 +107,8 @@ const grammarResource=z.object({
  kanji:z.array(inventoryItem.extend({character:text,reading:text,on:text,kun:text,example:text,reference:text,note:text})),
  reviews:z.array(z.object({id:reviewId,title:required,unitIds:z.array(unitId),questionIds:z.array(grammarQuestionId).min(1)})),
  unitReviews:z.array(unitReviewSchema).optional(),
+ shunkan:z.record(unitId,shunkanDeckSchema).optional(),
+ scenarios:z.record(unitId,miniScenarioSchema).optional(),
 }).refine(course=>{
  if(course.courseId==='jlpt-n5'&&(course.units.length!==20||course.objectives.length!==132||course.reviews.length!==4))return false;
  const units=new Set(course.units.map(unit=>unit.id));
@@ -111,12 +128,27 @@ const grammarResource=z.object({
   &&unitReviews.every(review=>units.has(review.unitId)&&review.id===`${review.unitId}-MR`
    &&review.questions.every(q=>q.id.startsWith(review.id+'-Q')&&objectives.get(q.objectiveId)===review.unitId));
 });
+const vocabPos=z.enum(['noun','verb-1','verb-2','verb-3','i-adj','na-adj','adverb','pronoun','counter','conjunction','particle','expression']);
+const vocabGuideSchema=z.object({
+ pos:vocabPos,
+ posLabel:text.optional(),
+ transitivity:z.enum(['intransitive','transitive','both']).optional(),
+ pair:z.object({itemId:itemId.optional(),term:required,reading:text,role:z.enum(['intransitive','transitive']),note:text.optional()}).optional(),
+ pitch:z.object({pattern:required,downstep:z.number().int().min(0).nullable(),label:text.optional()}).optional(),
+ conjugations:z.object({masu:text.optional(),te:text.optional(),nai:text.optional(),plainPast:text.optional()}).optional(),
+ register:z.enum(['polite','neutral','casual','formal']).optional(),
+ collocations:z.array(z.object({ja:required,translation:required})).optional(),
+ trap:z.object({wrong:text.optional(),right:text.optional(),note:required}).optional(),
+ nuance:z.array(z.object({compareTerm:required,compareReading:text.optional(),diff:required})).optional(),
+ kanjiLinks:z.array(z.object({character:required,kanjiId:itemId.optional(),meaning:required})).optional(),
+});
 const lexiconResource=z.object({
  courseId:courseIdSchema,version:required,sourceSha256:required,readyUnits:z.array(unitId).min(1),
  items:z.array(z.object({
   id:itemId,track,unitId,term:required,reading:text,meaning:required,sourceMeaningEn:text,usage:text,on:text.optional(),kun:text.optional(),
-  examples:z.array(z.object({ja:text,translation:text,word:text.optional(),reading:text.optional()})),
-  questions:z.array(question).length(2),
+  guide:vocabGuideSchema.optional(),
+  examples:z.array(z.object({ja:text,translation:text,word:text.optional(),reading:text.optional(),context:text.optional()})),
+  questions:z.array(question).min(2),
  })).min(1),
 }).refine(resource=>new Set(resource.items.map(item=>item.id)).size===resource.items.length&&resource.items.every(item=>
  item.id.startsWith(item.track==='vocabulary'?'V':'K')&&resource.readyUnits.includes(item.unitId)
@@ -169,6 +201,10 @@ export function createLearnResources(resourcePath:string){
 export function registerLearn(register:Register,store:Store,resourcePath:string,ai?:{
  credentials:()=>Promise<{key:string;model:string}>;
  controllers:Map<string,AbortController>;
+},audio?:{
+ dataPath:string;
+ voiceConfig:()=>Promise<VoiceConfig>;
+ fallbackResourcePaths?:string[];
 }){
  const resources=createLearnResources(resourcePath);
  const get=(value:unknown,language=preferredLanguage(store))=>{
@@ -191,12 +227,45 @@ export function registerLearn(register:Register,store:Store,resourcePath:string,
  register('learn:previewUnit',(id,key)=>get(id).previewUnit(unitId.parse(key)));
  register('learn:lesson',(id,key)=>get(id).lesson(objectiveId.parse(key)));
  register('learn:previewLesson',(id,key)=>get(id).previewLesson(objectiveId.parse(key)));
- const grammar=ai&&createGrammarExplanations({...ai,store,getLesson:(course,id,language)=>get(course,language).previewLesson(id)});
+ const grammar=ai&&createGrammarExplanations({...ai,store,getLesson:(course,id,language)=>get(course,language).previewLesson(id),getUnit:(course,id,language)=>get(course,language).unit(id)});
  if(grammar){
   const lessonInput=z.strictObject({courseId:courseIdSchema,objectiveId});
   const generateInput=lessonInput.extend({requestId:z.string().min(1).max(100)});
+  const checkWritingInput=generateInput.extend({sentence:z.string().trim().min(1).max(300)});
+  const evalScenarioInput=z.strictObject({courseId:courseIdSchema,unitId,reply:z.string().trim().min(1).max(1000),requestId:z.string().min(1).max(100)});
   register('learn:grammarExplanation',raw=>grammar.read(lessonInput.parse(raw)));
   register('learn:generateGrammarExplanation',raw=>grammar.generate(generateInput.parse(raw)));
+  register('learn:checkWriting',raw=>grammar.checkWriting(checkWritingInput.parse(raw)));
+  register('learn:evaluateScenario',raw=>grammar.evaluateScenario(evalScenarioInput.parse(raw)));
+ }
+ if(audio){
+  const audioResolver=new ListeningAudioResolver({
+   resourcePath,
+   fallbackResourcePaths:audio.fallbackResourcePaths,
+   dataPath:audio.dataPath,
+   voiceConfig:audio.voiceConfig,
+   language:()=>preferredLanguage(store),
+  });
+  const grammarAudioInput=z.strictObject({
+   courseId:courseIdSchema,
+   objectiveId,
+   slotId:z.string().regex(/^[a-z0-9_-]{1,40}$/i),
+   role:z.enum(['narrator','male','female']),
+   text:z.string().trim().min(1).max(600),
+   speed:z.number().min(0.7).max(1.3).optional(),
+  });
+  register('learn:grammarAudio',raw=>{
+   const parsed=grammarAudioInput.parse(raw);
+   return audioResolver.resolve({
+    courseId:parsed.courseId,
+    setId:parsed.objectiveId,
+    turnId:parsed.slotId,
+    role:parsed.role,
+    text:parsed.text,
+    speed:parsed.speed,
+    namespace:'grammar',
+   });
+  });
  }
  register('learn:progress',id=>get(id).progress());
  register('learn:markRead',(id,key)=>get(id).markRead(objectiveId.parse(key)));

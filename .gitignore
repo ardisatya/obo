@@ -1,7 +1,11 @@
 node_modules/
 dist/
+dist-android/
 dist-electron/
 release/
+android/app/build/
+android/.gradle/
+android/local.properties
 .env
 .env.*
 !.env.example
@@ -12,3 +16,6 @@ playwright-report/
 .obo-preview/
 .impeccable/review/
 .impeccable/build/
+
+# IDE
+.idea/

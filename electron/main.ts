@@ -49,7 +49,7 @@ async function speakingCredentials():Promise<SpeakingCredentials>{
       voicevoxSpeakerFemale:env.VOICEVOX_SPEAKER_FEMALE?Number(env.VOICEVOX_SPEAKER_FEMALE):undefined,
       elevenlabsApiKey:env.ELEVENLABS_API_KEY||process.env.ELEVENLABS_API_KEY||'',
       elevenlabsBaseUrl:env.ELEVENLABS_BASE_URL||process.env.ELEVENLABS_BASE_URL||'https://api.elevenlabs.io',
-      elevenlabsModel:env.ELEVENLABS_MODEL||process.env.ELEVENLABS_MODEL||'eleven_flash_v2_5',
+      elevenlabsModel:env.ELEVENLABS_MODEL||process.env.ELEVENLABS_MODEL||undefined,
       elevenlabsVoiceNarrator:env.ELEVENLABS_VOICE_NARRATOR||process.env.ELEVENLABS_VOICE_NARRATOR||env.ELEVENLABS_VOICE_ID||undefined,
       elevenlabsVoiceMale:env.ELEVENLABS_VOICE_MALE||process.env.ELEVENLABS_VOICE_MALE||undefined,
       elevenlabsVoiceFemale:env.ELEVENLABS_VOICE_FEMALE||process.env.ELEVENLABS_VOICE_FEMALE||undefined,
@@ -108,11 +108,12 @@ async function initialize(){
   const resourcePath=app.isPackaged?path.join(process.resourcesPath,'resources'):path.join(app.getAppPath(),'resources');
   const learnResourcePath=!app.isPackaged&&process.env.OBO_LEARN_PREVIEW==='1'?path.join(app.getAppPath(),'.obo-preview'):resourcePath;
   studyService=registerStudy(register,store,credentials,controllers,learnResourcePath);
-  const cancelGrammarExplanation=registerLearn(register,store,learnResourcePath,{credentials,controllers});
-  registerLexicon(register,store,learnResourcePath,studyService.saveCourseCards);
+  const audioFallbackPaths=learnResourcePath!==resourcePath?[resourcePath]:undefined;
+  const cancelGrammarExplanation=registerLearn(register,store,learnResourcePath,{credentials,controllers},{dataPath,voiceConfig:async()=>(await speakingCredentials()).voice,fallbackResourcePaths:audioFallbackPaths});
+  registerLexicon(register,store,learnResourcePath,studyService.saveCourseCards,{dataPath,voiceConfig:async()=>(await speakingCredentials()).voice,fallbackResourcePaths:audioFallbackPaths});
   registerReading(register,store,learnResourcePath);
-  registerListening(register,store,learnResourcePath,dataPath,async()=>(await speakingCredentials()).voice);
-  registerMock(register,store,learnResourcePath,dataPath,async()=>(await speakingCredentials()).voice);
+  registerListening(register,store,learnResourcePath,dataPath,async()=>(await speakingCredentials()).voice,audioFallbackPaths);
+  registerMock(register,store,learnResourcePath,dataPath,async()=>(await speakingCredentials()).voice,audioFallbackPaths);
   const speakingService=__OBO_SPEAKING__?(await import('./speaking-service')).registerSpeaking(register,store,resourcePath,{credentials:speakingCredentials,controllers}):undefined;
   worker=new Worker(path.join(__dirname,'worker.cjs'),{workerData:{dataPath,resourcePath}});
   worker.on('message',({id,result,error})=>{const promise=pending.get(id);pending.delete(id);if(error)promise?.reject(new Error(error));else promise?.resolve(result);});

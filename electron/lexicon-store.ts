@@ -1,64 +1,331 @@
 import type Database from 'better-sqlite3';
 import {randomUUID} from 'node:crypto';
-import type {LearnAnswerInput,LearnCourse,LearnLanguage} from '../src/learn-shared';
-import type {ItemTrack,LearnTrack,LexiconResource,LexiconItem,LexiconUnit,LexiconPractice,TrackCatalog,TrackState,TrackPosition,ItemProgress} from '../src/lexicon-shared';
+import type {LearnAnswerInput,LearnCourse,LearnLanguage,LearnQuestionKey} from '../src/learn-shared';
+import type {ItemTrack,LearnTrack,LexiconResource,LexiconItem,LexiconUnit,LexiconPractice,LexiconSearchHit,TrackCatalog,TrackState,TrackPosition,ItemProgress} from '../src/lexicon-shared';
 import type {CourseCardDraft} from '../src/study-shared';
+import {gradeProduction} from './learn-grader';
 import {makePracticeSnapshot,practiceText} from './learn-store';
 import type {Localized,PracticeSnapshot,PracticeText} from './learn-store';
+
 type Inventory=Pick<LearnCourse,'courseId'|'units'|'vocabulary'|'kanji'>;
 export type LexiconContent={inventory:Inventory;resource:LexiconResource};
 type Snapshot=PracticeText & Partial<Pick<PracticeSnapshot,'language'|'translation'>> & {itemIds:string[]};
 type Session={id:string;track:ItemTrack;contextId:string;snapshot:string;completedAt:string|null};
-type Answer={submissionId:string;sessionId:string;questionId:string;optionId:string;correct:number};
-const sessionLabel=(language:LearnLanguage,number:number)=>language==='en'?`Session ${number}`:`Sesi ${number}`;
+type Answer={submissionId:string;sessionId:string;questionId:string;optionId:string;correct:number;response?:string|null};
 
-function practiceContent({inventory,resource}:LexiconContent,language:LearnLanguage,track:ItemTrack,context:string) {
+const sessionLabel=(language:LearnLanguage,number:number)=>language==='en'?`Session ${number}`:`Sesi ${number}`;
+const plain=(text:string)=>text.replace(/([\p{Script=Han}々〆ヵヶ]+)\[([^\]]+)\]/gu,'$1');
+
+/** Interleaved Fisher-Yates shuffle so vocabulary practice never follows headword order or repeats the same word back-to-back. */
+function interleavedShuffleQuestions(questions:LearnQuestionKey[]):LearnQuestionKey[]{
+ if(questions.length<=2)return questions;
+ const owner=(q:LearnQuestionKey)=>q.objectiveId??q.id.split('-Q')[0];
+ const groups=new Map<string,LearnQuestionKey[]>();
+ for(const q of questions){
+  const key=owner(q);
+  const bucket=groups.get(key)??[];
+  bucket.push(q);
+  groups.set(key,bucket);
+ }
+ if(groups.size<2)return questions;
+ const shuffle=<T,>(arr:T[])=>{
+  const copy=[...arr];
+  for(let i=copy.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1));
+   [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+ };
+ const buckets=[...groups.entries()].map(([key,list])=>({key,list:shuffle(list)}));
+ const result:LearnQuestionKey[]=[];
+ let lastKey='';
+ while(result.length<questions.length){
+  const active=buckets.filter(b=>b.list.length>0);
+  const nonAdjacent=active.filter(b=>b.key!==lastKey);
+  const candidates=nonAdjacent.length?nonAdjacent:active;
+  const maxRem=Math.max(...candidates.map(b=>b.list.length));
+  // Prefer buckets with highest remaining count (with random tie-breaking) so late pairs stay separated
+  const top=candidates.filter(b=>b.list.length===maxRem);
+  const picked=top[Math.floor(Math.random()*top.length)];
+  result.push(picked.list.shift()!);
+  lastKey=picked.key;
+ }
+ // Guarantee the shuffled sequence differs from original headword order when possible
+ if(result.every((q,i)=>q.id===questions[i].id)&&result.length>=2){
+  const swapIdx=result.findIndex((q,i)=>i>0&&owner(q)!==owner(result[0]));
+  if(swapIdx>0)[result[0],result[swapIdx]]=[result[swapIdx],result[0]];
+ }
+ return result;
+}
+
+function buildTypedReadingQuestion(
+ id:string,
+ item:{id:string;term:string;reading:string;meaning:string},
+ language:LearnLanguage,
+):LearnQuestionKey{
+ const meaning=item.meaning.split(';')[0].trim();
+ return {
+  id,
+  kind:'production',
+  objectiveId:item.id,
+  prompt:language==='en'
+   ?`Type the hiragana reading of 「${item.term}」 (“${meaning}”).`
+   :`Ketik bacaan hiragana dari 「${item.term}」 (“${meaning}”).`,
+  stem:item.term,
+  skill:'form',
+  hideFurigana:true,
+  options:[],
+  correctOptionId:'',
+  productionKey:{
+   mode:'cued-completion',
+   template:[{before:`${item.term} → `,after:''}],
+   cues:[language==='en'?`Meaning: ${meaning}`:`Arti: ${meaning}`],
+   hint:language==='en'?'Type in hiragana (or use Romaji → Hiragana).':'Ketik dalam hiragana (atau pakai tombol Romaji → Hiragana).',
+   accepted:[[item.reading]],
+   sample:item.reading,
+  },
+  explanation:language==='en'
+   ?`${item.term} is read ${item.reading} (“${meaning}”).`
+   :`${item.term} dibaca ${item.reading} (“${meaning}”).`,
+  optionFeedback:{},
+ };
+}
+
+function buildUnitReviewContent(
+ {inventory,resource}:LexiconContent,
+ language:LearnLanguage,
+ track:ItemTrack,
+ unitId:string,
+){
+ if(track!=='vocabulary'||!resource.readyUnits.includes(unitId))return undefined;
+ const unit=inventory.units.find(u=>u.id===unitId);
+ if(!unit)return undefined;
+ const authored=resource.items.filter(item=>item.track==='vocabulary'&&item.unitId===unitId);
+ if(!authored.length)return undefined;
+
+ const kanjiItems=authored.filter(item=>/\p{Script=Han}/u.test(item.term)&&item.reading);
+ const questions:LearnQuestionKey[]=[];
+ const usedItemIds:string[]=[];
+ const pushItem=(id:string)=>{if(!usedItemIds.includes(id))usedItemIds.push(id);};
+
+ // 1. Up to 5 typed kanji reading production questions spread across the unit
+ const prodCount=Math.min(5,kanjiItems.length);
+ const step=prodCount?Math.max(1,Math.floor(kanjiItems.length/prodCount)):1;
+ const prodIds=new Set<string>();
+ for(let i=0;i<kanjiItems.length&&prodIds.size<prodCount;i+=step){
+  const item=kanjiItems[i];
+  prodIds.add(item.id);
+  pushItem(item.id);
+  questions.push(buildTypedReadingQuestion(`${unitId}-VR-Q${questions.length+1}`,item,language));
+ }
+
+ // 2. Up to 5 Q1 reading/meaning MCQs from remaining items
+ const remaining=authored.filter(item=>!prodIds.has(item.id));
+ const q1Step=Math.max(1,Math.floor(remaining.length/5));
+ const q1Ids=new Set<string>();
+ for(let i=0;i<remaining.length&&q1Ids.size<5;i+=q1Step){
+  const item=remaining[i];
+  const base=item.questions[0];
+  if(!base)continue;
+  q1Ids.add(item.id);
+  pushItem(item.id);
+  questions.push({...base,id:`${unitId}-VR-Q${questions.length+1}`,objectiveId:item.id});
+ }
+
+ // 3. Fill up to 15 total questions with Q2 context questions
+ const pool=[...remaining.filter(item=>!q1Ids.has(item.id)),...authored];
+ for(const item of pool){
+  if(questions.length>=15)break;
+  const base=item.questions[1]??item.questions[0];
+  if(!base)continue;
+  pushItem(item.id);
+  questions.push({...base,id:`${unitId}-VR-Q${questions.length+1}`,objectiveId:item.id});
+ }
+
+ const title=language==='en'
+  ?`Unit ${unitId.slice(1)} Mini-Review · ${unit.title}`
+  :`Mini-review Unit ${unitId.slice(1)} · ${unit.title}`;
+ return {language,title,itemIds:usedItemIds,questions};
+}
+
+function buildWeakPracticeContent(
+ {inventory,resource}:LexiconContent,
+ language:LearnLanguage,
+ track:ItemTrack,
+ unitId:string,
+ weakIds:string[],
+){
+ if(!resource.readyUnits.includes(unitId)||!weakIds.length)return undefined;
+ const unit=inventory.units.find(u=>u.id===unitId);
+ if(!unit)return undefined;
+ const selected=weakIds
+  .map(id=>resource.items.find(item=>item.track===track&&item.unitId===unitId&&item.id===id))
+  .filter((x):x is NonNullable<typeof x>=>Boolean(x))
+  .slice(0,10);
+ if(!selected.length)return undefined;
+ const questions:LearnQuestionKey[]=[];
+ selected.forEach((item,index)=>{
+  const hasKanji=/\p{Script=Han}/u.test(item.term)&&Boolean(item.reading);
+  if(track==='vocabulary'&&hasKanji&&index%2===0){
+   questions.push(buildTypedReadingQuestion(`${unitId}-WEAK-Q${questions.length+1}`,item,language));
+  }else if(item.questions[0]){
+   questions.push({...item.questions[0],id:`${unitId}-WEAK-Q${questions.length+1}`,objectiveId:item.id});
+  }
+  if(item.questions[1]){
+   questions.push({...item.questions[1],id:`${unitId}-WEAK-Q${questions.length+1}`,objectiveId:item.id});
+  }
+ });
+ const title=language==='en'
+  ?`Review Weak Words · Unit ${unitId.slice(1)}`
+  :`Latih Kata Lemah · Unit ${unitId.slice(1)}`;
+ return {language,title,itemIds:selected.map(i=>i.id),questions};
+}
+
+function practiceContent(
+ content:LexiconContent,
+ language:LearnLanguage,
+ track:ItemTrack,
+ context:string,
+ weakIds?:string[],
+){
+ const {inventory,resource}=content;
  const authored=resource.items.filter(item=>item.track===track);
  const item=authored.find(item=>item.id===context);
- if(item)return {language,title:item.term,itemIds:[item.id],questions:item.questions};
+ if(item)return {language,title:item.term,itemIds:[item.id],questions:item.questions.map(q=>({...q,objectiveId:item.id}))};
+ const vrMatch=/^(U\d{2})-VR$/.exec(context);
+ if(vrMatch)return buildUnitReviewContent(content,language,track,vrMatch[1]);
+ const weakMatch=/^(U\d{2})-WEAK$/.exec(context);
+ if(weakMatch)return buildWeakPracticeContent(content,language,track,weakMatch[1],weakIds??[]);
  const match=/^(U\d{2})-B(\d{2})$/.exec(context);
  if(!match||!resource.readyUnits.includes(match[1]))return undefined;
  const unit=inventory.units.find(unit=>unit.id===match[1]),number=Number(match[2]);
  if(!unit||number<1)return undefined;
  const items=inventory[track].filter(item=>item.unitId===unit.id).slice((number-1)*5,number*5);
- const questions=items.map(item=>authored.find(entry=>entry.id===item.id)?.questions);
+ const questions=items.map(entry=>authored.find(a=>a.id===entry.id)?.questions.map(q=>({...q,objectiveId:entry.id})));
  if(!items.length||!questions.every(keys=>keys!==undefined))return undefined;
  return {language,title:`${unit.title} · ${sessionLabel(language,number)}`,itemIds:items.map(item=>item.id),questions:questions.flat()};
 }
-const plain=(text:string)=>text.replace(/([\p{Script=Han}々〆ヵヶ]+)\[([^\]]+)\]/gu,'$1');
+
 export class LexiconStore{
  constructor(private db:Database.Database,private inventory:Inventory,private resource:LexiconResource,private language:LearnLanguage='id',private alternate?:Localized<LexiconContent>){}
  private authored(track:ItemTrack,id:string){return this.resource.items.find(x=>x.track===track&&x.id===id);}
  private originals(track:ItemTrack){return this.inventory[track];}
- item(track:ItemTrack,id:string):LexiconItem{
+ private savedItemIds(track:ItemTrack):Set<string>{
+  const rows=this.db.prepare('SELECT DISTINCT itemId FROM study_course_sources WHERE courseId=? AND track=?').all(this.inventory.courseId,track) as {itemId:string}[];
+  return new Set(rows.map(r=>r.itemId));
+ }
+ item(track:ItemTrack,id:string,saved?:Set<string>):LexiconItem{
   const original=this.originals(track).find(x=>x.id===id);if(!original)throw Error('Materi tidak ditemukan.');
+  const inFlashcards=(saved??this.savedItemIds(track)).has(id);
   const authored=this.authored(track,id);
-  if(authored){const {questions,...safe}=authored;return {...safe,available:true,questionCount:questions.length};}
+  if(authored){const {questions,...safe}=authored;return {...safe,inFlashcards,available:true,questionCount:questions.length};}
   const word=original as LearnCourse['vocabulary'][number],kanji=original as LearnCourse['kanji'][number];
-  return {id,track,unitId:original.unitId,term:track==='kanji'?kanji.character:word.term,reading:track==='kanji'?'':word.reading,meaning:original.meaningEn,sourceMeaningEn:original.meaningEn,available:false,usage:'',examples:track==='kanji'?[{word:kanji.example,reading:kanji.reading,ja:kanji.example,translation:''}]:[],questionCount:0,...(track==='kanji'?{on:kanji.on,kun:kanji.kun}:{})};
+  return {id,track,unitId:original.unitId,term:track==='kanji'?kanji.character:word.term,reading:track==='kanji'?'':word.reading,meaning:original.meaningEn,sourceMeaningEn:original.meaningEn,inFlashcards,available:false,usage:'',examples:track==='kanji'?[{word:kanji.example,reading:kanji.reading,ja:kanji.example,translation:''}]:[],questionCount:0,...(track==='kanji'?{on:kanji.on,kun:kanji.kun}:{})};
  }
  private progress(track:ItemTrack):Record<string,ItemProgress>{
   const marks=this.db.prepare('SELECT * FROM learn_track_items WHERE courseId=? AND track=?').all(this.inventory.courseId,track) as {itemId:string;readAt:string|null;completedAt:string|null}[];
   const sessions=this.db.prepare('SELECT * FROM learn_track_sessions WHERE courseId=? AND track=? ORDER BY rowid DESC').all(this.inventory.courseId,track) as Session[];
-  const attempts=sessions.map(s=>({snapshot:JSON.parse(s.snapshot) as Snapshot,answers:this.answers(s.id)}));
+  const attempts=sessions.map(s=>({contextId:s.contextId,snapshot:JSON.parse(s.snapshot) as Snapshot,answers:this.answers(s.id)}));
   return Object.fromEntries(this.originals(track).map(item=>{
    const mark=marks.find(m=>m.itemId===item.id),scores:number[]=[];
-   for(const attempt of attempts){if(!attempt.snapshot.itemIds.includes(item.id))continue;const questions=attempt.snapshot.questions.filter(q=>q.id.startsWith(item.id+'-Q'));
-    if(questions.length===2&&questions.every(q=>attempt.answers.some(a=>a.questionId===q.id)))scores.push(Math.round(100*attempt.answers.filter(a=>questions.some(q=>q.id===a.questionId)&&a.correct).length/2));
+   for(const attempt of attempts){
+    if(!attempt.snapshot.itemIds.includes(item.id))continue;
+    // Unit mini-reviews are cumulative checks; batch/individual/weak sessions update item mastery scores
+    if(attempt.contextId.endsWith('-VR'))continue;
+    const questions=attempt.snapshot.questions.filter(q=>q.id.startsWith(item.id+'-Q')||q.objectiveId===item.id);
+    if(questions.length>=2&&questions.every(q=>attempt.answers.some(a=>a.questionId===q.id))){
+     scores.push(Math.round(100*attempt.answers.filter(a=>questions.some(q=>q.id===a.questionId)&&a.correct).length/questions.length));
+    }
    }
-   return [item.id,{read:!!mark?.readAt,completed:!!mark?.completedAt,latest:scores[0]??null,best:scores.length?Math.max(...scores):null}];
+   const completed=!!mark?.completedAt,latest=scores[0]??null,best=scores.length?Math.max(...scores):null;
+   const mastered=completed&&best===100,needsReview=completed&&best!==null&&best<100;
+   return [item.id,{read:!!mark?.readAt,completed,mastered,needsReview,latest,best}];
   }));
  }
  catalog(track:ItemTrack):TrackCatalog{
   const progress=this.progress(track),items=this.originals(track);
-  return {track,completed:Object.values(progress).filter(x=>x.completed).length,availableTotal:this.resource.items.filter(x=>x.track===track).length,total:items.length,units:this.inventory.units.map(u=>({id:u.id,title:u.title,total:items.filter(x=>x.unitId===u.id).length,completed:items.filter(x=>x.unitId===u.id&&progress[x.id].completed).length,available:this.resource.readyUnits.includes(u.id)}))};
+  const allProgress=Object.values(progress);
+  return {
+   track,
+   completed:allProgress.filter(x=>x.completed).length,
+   mastered:allProgress.filter(x=>x.mastered).length,
+   needsReview:allProgress.filter(x=>x.needsReview).length,
+   availableTotal:this.resource.items.filter(x=>x.track===track).length,
+   total:items.length,
+   units:this.inventory.units.map(u=>{
+    const unitItems=items.filter(x=>x.unitId===u.id);
+    return {
+     id:u.id,title:u.title,total:unitItems.length,
+     completed:unitItems.filter(x=>progress[x.id].completed).length,
+     mastered:unitItems.filter(x=>progress[x.id].mastered).length,
+     needsReview:unitItems.filter(x=>progress[x.id].needsReview).length,
+     available:this.resource.readyUnits.includes(u.id),
+    };
+   }),
+  };
+ }
+ private unitReviewSummary(track:ItemTrack,unitId:string){
+  if(track!=='vocabulary'||!this.resource.readyUnits.includes(unitId))return undefined;
+  const reviewId=`${unitId}-VR`;
+  const rows=this.db.prepare('SELECT id,snapshot,completedAt FROM learn_track_sessions WHERE courseId=? AND track=? AND contextId=? ORDER BY rowid DESC').all(this.inventory.courseId,track,reviewId) as {id:string;snapshot:string;completedAt:string|null}[];
+  const scores:number[]=[];
+  for(const row of rows){
+   if(!row.completedAt)continue;
+   const snap=JSON.parse(row.snapshot) as Snapshot;
+   const ans=this.answers(row.id);
+   if(snap.questions.length)scores.push(Math.round(100*ans.filter(a=>a.correct).length/snap.questions.length));
+  }
+  const inProgress=Boolean(rows[0]&&!rows[0].completedAt);
+  return {id:reviewId,latest:scores[0]??null,best:scores.length?Math.max(...scores):null,questionCount:15,inProgress};
  }
  unit(track:ItemTrack,id:string):LexiconUnit{
   const unit=this.inventory.units.find(u=>u.id===id);if(!unit)throw Error('Unit tidak ditemukan.');
-  const items=this.originals(track).filter(x=>x.unitId===id).map(x=>this.item(track,x.id)),batches=[];
+  const saved=this.savedItemIds(track);
+  const items=this.originals(track).filter(x=>x.unitId===id).map(x=>this.item(track,x.id,saved)),batches=[];
   const started=this.db.prepare('SELECT DISTINCT contextId FROM learn_track_sessions WHERE courseId=? AND track=?').all(this.inventory.courseId,track) as {contextId:string}[];
   if(this.resource.readyUnits.includes(id))for(let at=0;at<items.length;at+=5){const batchId=`${id}-B${String(at/5+1).padStart(2,'0')}`;batches.push({id:batchId,title:sessionLabel(this.language,at/5+1),itemIds:items.slice(at,at+5).map(x=>x.id),practiceStarted:started.some(s=>s.contextId===batchId)});}
-  return {unit,items,batches,progress:this.progress(track)};
+  const progress=this.progress(track);
+  const unitReview=this.unitReviewSummary(track,id);
+  const weakItemIds=items.filter(x=>x.available&&progress[x.id]?.needsReview).map(x=>x.id);
+  return {unit,items,batches,progress,...(unitReview?{unitReview}:{}),weakItemIds};
+ }
+ search(track:ItemTrack,rawQuery:string):LexiconSearchHit[]{
+  const q=rawQuery.normalize('NFKC').trim().toLocaleLowerCase();
+  if(!q)return [];
+  const progress=this.progress(track),saved=this.savedItemIds(track);
+  const unitTitles=new Map(this.inventory.units.map(u=>[u.id,u.title]));
+  const unitIndex=new Map<string,number>();
+  const hits:{rank:number;hit:LexiconSearchHit}[]=[];
+  for(const orig of this.originals(track)){
+   const idx=unitIndex.get(orig.unitId)??0;
+   unitIndex.set(orig.unitId,idx+1);
+   const entry=this.item(track,orig.id,saved);
+   const termL=entry.term.normalize('NFKC').toLocaleLowerCase();
+   const readingL=entry.reading.normalize('NFKC').toLocaleLowerCase();
+   const meaningL=entry.meaning.toLocaleLowerCase();
+   const enL=entry.sourceMeaningEn.toLocaleLowerCase();
+   const posL=(entry.guide?.pos??'').toLocaleLowerCase();
+   let rank=0;
+   if(termL===q||readingL===q)rank=1;
+   else if(termL.startsWith(q)||readingL.startsWith(q))rank=2;
+   else if(meaningL.startsWith(q)||enL.startsWith(q))rank=3;
+   else if(termL.includes(q)||readingL.includes(q)||meaningL.includes(q)||enL.includes(q)||posL===q)rank=4;
+   if(!rank)continue;
+   const batchId=this.resource.readyUnits.includes(entry.unitId)?`${entry.unitId}-B${String(Math.floor(idx/5)+1).padStart(2,'0')}`:undefined;
+   hits.push({
+    rank,
+    hit:{
+     id:entry.id,unitId:entry.unitId,unitTitle:unitTitles.get(entry.unitId)??entry.unitId,
+     ...(batchId?{batchId}:{}),
+     term:entry.term,reading:entry.reading,meaning:entry.meaning,
+     ...(entry.guide?.pos?{pos:entry.guide.pos}:{}),
+     available:entry.available,inFlashcards:!!entry.inFlashcards,
+     progress:progress[entry.id],
+    },
+   });
+  }
+  hits.sort((a,b)=>a.rank-b.rank||a.hit.id.localeCompare(b.hit.id));
+  return hits.slice(0,40).map(x=>x.hit);
  }
  markRead(track:ItemTrack,ids:string[]){
   if(!ids.length||ids.length>40||new Set(ids).size!==ids.length)throw Error('Pilih materi yang valid.');
@@ -69,21 +336,30 @@ export class LexiconStore{
   const progress=this.progress(track)[id];if(progress?.read&&progress.latest!==null)this.db.prepare('UPDATE learn_track_items SET completedAt=COALESCE(completedAt,?) WHERE courseId=? AND track=? AND itemId=?').run(new Date().toISOString(),this.inventory.courseId,track,id);
  }
  private answers(id:string):Answer[]{return this.db.prepare('SELECT * FROM learn_track_answers WHERE sessionId=? ORDER BY rowid').all(id) as Answer[];}
+ private itemTitleMap(track:ItemTrack){
+  return new Map(this.resource.items.filter(x=>x.track===track).map(x=>[x.id,`${x.term} (${x.meaning.split(';')[0].trim()})`]));
+ }
  practice(sessionId:string,language=this.language):LexiconPractice{
   const session=this.session(sessionId),stored=JSON.parse(session.snapshot) as Snapshot,answers=this.answers(session.id);
   const snapshot={...stored,language:stored.language??'id'};
-  return {id:session.id,contextId:session.contextId,track:session.track,itemIds:snapshot.itemIds,...practiceText(snapshot,language,answers),completed:!!session.completedAt,score:session.completedAt?Math.round(100*answers.filter(a=>a.correct).length/snapshot.questions.length):null};
+  return {id:session.id,contextId:session.contextId,track:session.track,itemIds:snapshot.itemIds,...practiceText(snapshot,language,answers,this.itemTitleMap(session.track)),completed:!!session.completedAt,score:session.completedAt?Math.round(100*answers.filter(a=>a.correct).length/snapshot.questions.length):null};
  }
  start(track:ItemTrack,context:string,fresh=false,language=this.language):LexiconPractice{
   const prior=this.db.prepare('SELECT * FROM learn_track_sessions WHERE courseId=? AND track=? AND contextId=? ORDER BY rowid DESC LIMIT 1').get(this.inventory.courseId,track,context) as Session|undefined;
   // Existing snapshots remain resumable even when a later source revision changes the lesson.
-  if(prior&&!fresh)return this.practice(prior.id,language);
-  const content=practiceContent({inventory:this.inventory,resource:this.resource},this.language,track,context);
-  if(!content)throw Error('Latihan untuk materi referensi belum tersedia.');
-  const alternate=this.alternate&&practiceContent(this.alternate.resource,this.alternate.language,track,context);
-  const {itemIds,...primary}=content;
+  // For WEAK drills, if the previous session is already completed, always start a fresh set of current weak words.
+  const reusePrior=prior&&!fresh&&!(context.endsWith('-WEAK')&&prior.completedAt);
+  if(reusePrior)return this.practice(prior.id,language);
+  const weakMatch=/^(U\d{2})-WEAK$/.exec(context);
+  const weakIds=weakMatch?this.originals(track).filter(x=>x.unitId===weakMatch[1]&&this.progress(track)[x.id]?.needsReview).map(x=>x.id):undefined;
+  const content=practiceContent({inventory:this.inventory,resource:this.resource},this.language,track,context,weakIds);
+  if(!content)throw Error(weakMatch?'Tidak ada kata yang perlu diulang di unit ini.':'Latihan untuk materi referensi belum tersedia.');
+  const alternate=this.alternate&&practiceContent(this.alternate.resource,this.alternate.language,track,context,weakIds);
+  const {itemIds,...rawPrimary}=content;
+  const shouldInterleave=track==='vocabulary'&&rawPrimary.questions.length>2;
+  const primary=shouldInterleave?{...rawPrimary,questions:interleavedShuffleQuestions(rawPrimary.questions)}:rawPrimary;
   const translation=alternate?{title:alternate.title,language:alternate.language,questions:alternate.questions}:undefined;
-  const snapshot:Snapshot={...makePracticeSnapshot(primary,translation),itemIds},id=randomUUID();
+  const snapshot:Snapshot={...makePracticeSnapshot(primary,translation,{shuffleQuestions:false}),itemIds},id=randomUUID();
   this.db.prepare('INSERT INTO learn_track_sessions(id,courseId,track,contextId,contentVersion,snapshot,createdAt) VALUES(?,?,?,?,?,?,?)').run(id,this.inventory.courseId,track,context,this.resource.version,JSON.stringify(snapshot),new Date().toISOString());
   return this.practice(id,language);
  }
@@ -93,13 +369,40 @@ export class LexiconStore{
   return this.db.transaction(()=>{
    const session=this.session(input.sessionId),snapshot=JSON.parse(session.snapshot) as Snapshot;
    const prior=this.db.prepare('SELECT * FROM learn_track_answers WHERE submissionId=?').get(input.submissionId) as Answer|undefined;
-   if(prior){if(prior.sessionId!==input.sessionId||prior.questionId!==input.questionId||prior.optionId!==input.optionId)throw Error('Identitas jawaban sudah digunakan.');return this.practice(session.id,language);}
+   if(prior){
+    if(prior.sessionId!==input.sessionId||prior.questionId!==input.questionId)throw Error('Identitas jawaban sudah digunakan.');
+    return this.practice(session.id,language);
+   }
    const question=snapshot.questions.find(q=>q.id===input.questionId);
-   if(!question||!question.options.some(o=>o.id===input.optionId))throw Error('Pilihan tidak tersedia dalam sesi ini.');
+   if(!question)throw Error('Soal tidak tersedia dalam sesi ini.');
    if(session.completedAt||this.answers(session.id).some(a=>a.questionId===input.questionId))throw Error('Jawaban sudah disimpan. Mulai ulang untuk mencoba lagi.');
-   this.db.prepare('INSERT INTO learn_track_answers VALUES(?,?,?,?,?,?)').run(input.submissionId,session.id,input.questionId,input.optionId,Number(question.correctOptionId===input.optionId),new Date().toISOString());
-   if(this.answers(session.id).length===snapshot.questions.length)this.db.prepare('UPDATE learn_track_sessions SET completedAt=? WHERE id=?').run(new Date().toISOString(),session.id);
-   for(const id of snapshot.itemIds)this.sync(session.track,id);
+
+   const kind=question.kind??'mcq';
+   let storedOptionId='';
+   let storedResponse:string|null=null;
+   let correct=0;
+
+   if(kind==='production'){
+    if(!input.inputs?.length)throw Error('Isi jawaban terlebih dahulu.');
+    const graded=gradeProduction(question,input.inputs);
+    correct=Number(graded.correct);
+    storedOptionId='';
+    storedResponse=JSON.stringify({inputs:input.inputs});
+   }else{
+    if(!input.optionId||!question.options.some(o=>o.id===input.optionId))throw Error('Pilihan tidak tersedia dalam sesi ini.');
+    storedOptionId=input.optionId;
+    correct=Number(question.correctOptionId===input.optionId);
+   }
+
+   this.db.prepare('INSERT INTO learn_track_answers(submissionId,sessionId,questionId,optionId,correct,createdAt,response) VALUES(?,?,?,?,?,?,?)').run(
+    input.submissionId,session.id,input.questionId,storedOptionId,correct,new Date().toISOString(),storedResponse,
+   );
+   if(this.answers(session.id).length===snapshot.questions.length){
+    this.db.prepare('UPDATE learn_track_sessions SET completedAt=? WHERE id=?').run(new Date().toISOString(),session.id);
+   }
+   if(!session.contextId.endsWith('-VR')){
+    for(const id of snapshot.itemIds)this.sync(session.track,id);
+   }
    return this.practice(session.id,language);
   })();
  }
@@ -118,7 +421,10 @@ export class LexiconStore{
    const batch=unit.batches.find(b=>b.id===position.contextId);
    if(!batch||(position.itemId&&!batch.itemIds.includes(position.itemId)))throw Error('Materi bukan bagian sesi ini.');
   }
-  if((position.view==='practice'||position.view==='batch')&&(!position.contextId||(!unit.batches.some(b=>b.id===position.contextId)&&!unit.items.some(x=>x.available&&x.id===position.contextId))))throw Error('Posisi latihan tidak valid.');
+  const validSpecialReview=position.view==='practice'&&Boolean(
+   position.contextId&&(position.contextId===`${position.unitId}-VR`||position.contextId===`${position.unitId}-WEAK`)
+  )&&this.resource.readyUnits.includes(position.unitId);
+  if((position.view==='practice'||position.view==='batch')&&!validSpecialReview&&(!position.contextId||(!unit.batches.some(b=>b.id===position.contextId)&&!unit.items.some(x=>x.available&&x.id===position.contextId))))throw Error('Posisi latihan tidak valid.');
   this.db.prepare('INSERT OR REPLACE INTO learn_track_positions VALUES(?,?,?)').run(this.inventory.courseId,track,JSON.stringify(position));
  }
  courseCards(track:ItemTrack,ids:string[]):CourseCardDraft[]{

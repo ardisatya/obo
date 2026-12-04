@@ -123,3 +123,62 @@ it('keeps OpenRouter idle without a key and refuses overlapping generation', asy
   await expect(first).rejects.toThrow(/canceled/);
   expect(service.read(id)).toBeNull();
 });
+
+it('checks learner writing explicitly with strict schema validation and without mutating progress', async () => {
+  const {service, learn, controllers} = setup();
+  const progress = learn.progress();
+  const fetcher = vi.fn<typeof fetch>();
+  vi.stubGlobal('fetch', fetcher);
+  const reply = {verdict:'natural' as const, naturalJa:'わたしは学生[がくせい]です。', feedback:'Sudah tepat dan sopan.'};
+  fetcher.mockResolvedValueOnce(providerResponse(reply));
+  const res = await service.checkWriting({...id, sentence:'わたしは学生です。', requestId:'cw-1'});
+  expect(res).toEqual({...reply, model:'test/model'});
+  expect(learn.progress()).toEqual(progress);
+
+  fetcher.mockResolvedValueOnce(providerResponse({verdict:'invalid', naturalJa:'学生[がくせい]です。', feedback:'ok'}));
+  await expect(service.checkWriting({...id, sentence:'学生です', requestId:'cw-2'})).rejects.toThrow(/format/i);
+
+  const canceled = service.checkWriting({...id, sentence:'学生です', requestId:'cw-3'});
+  controllers.get('cw-3')?.abort();
+  await expect(canceled).rejects.toThrow(/dibatalkan/);
+});
+
+it('evaluates unit mini-scenario replies explicitly with strict schema validation', async () => {
+  const learn = new LearnStore(store.db, {
+    ...course,
+    scenarios: {
+      U01: {
+        unitId: 'U01',
+        title: 'Perkenalan Kelas',
+        format: 'chat',
+        partner: 'Guru',
+        register: 'Sopan',
+        incoming: { speaker: 'Sensei', ja: 'こんにちは。', translation: 'Halo.' },
+        missions: ['Sebut nama', 'Sebut status'],
+        modelReply: { ja: 'わたしは学生[がくせい]です。', translation: 'Saya mahasiswa.', patternsUsed: ['G001'] },
+        rubric: ['Pakai です'],
+      },
+    },
+  });
+  const controllers = new Map<string, AbortController>();
+  const service = createGrammarExplanations({
+    store,
+    getLesson: () => learn.previewLesson('G001'),
+    getUnit: (_c, uid) => learn.unit(uid),
+    credentials: async () => ({key:'test-key', model:'test/model'}),
+    controllers,
+  });
+  const fetcher = vi.fn<typeof fetch>();
+  vi.stubGlobal('fetch', fetcher);
+  const evalBody = {
+    missions: [{mission:'Sebut nama', met:true}, {mission:'Sebut status', met:true}],
+    registerNote: 'Nada sopan dengan です sudah pas untuk guru.',
+    patternsUsed: ['G001 · Nです'],
+    naturalReplyJa: 'はじめまして。リナです。学生[がくせい]です。',
+    feedback: 'Perkenalan sudah jelas dan sopan.',
+  };
+  fetcher.mockResolvedValueOnce(providerResponse(evalBody));
+  const res = await service.evaluateScenario({courseId:'jlpt-n5', unitId:'U01', reply:'はじめまして。リナです。学生です。', requestId:'sc-1'});
+  expect(res).toEqual({...evalBody, model:'test/model'});
+  await expect(service.evaluateScenario({courseId:'jlpt-n5', unitId:'U02', reply:'テスト', requestId:'sc-missing'})).rejects.toThrow(/tidak ditemukan/i);
+});

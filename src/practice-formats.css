@@ -299,6 +299,15 @@
   color: var(--mint-ink);
 }
 
+.star-order-solution-translation {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--focus) 24%, transparent);
+  font-size: var(--text-sm);
+  line-height: 1.65;
+  color: var(--ink);
+}
+
 /* ── Cloze Passage (文章の文法) ── */
 .cloze-layout {
   display: grid;
@@ -795,6 +804,179 @@
   gap: var(--space-3);
   flex-wrap: wrap;
   margin: var(--space-3) 0 var(--space-2);
+}
+
+/* Post-answer feedback helpers & recap actions */
+.learn-feedback-helpers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.learn-feedback-helper-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: var(--text-xs);
+}
+
+/* Wrong-question drill mode */
+.learn-drill-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.learn-drill-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--sky);
+}
+
+.learn-drill-banner > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.learn-drill-banner strong {
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.learn-drill-banner span {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.learn-drill-summary {
+  padding: var(--space-5);
+  border-radius: var(--radius-popover);
+  background: var(--mint);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.learn-drill-summary h3 {
+  margin: 0;
+  font-size: var(--text-section);
+  color: var(--mint-ink);
+}
+
+.learn-drill-summary p {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.learn-drill-summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* Production visual diff & active correction */
+.production-diff-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.production-diff-label {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.production-diff-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.production-diff-line {
+  margin: 0;
+  font-family: var(--font-japanese);
+  font-size: 20px;
+  line-height: 2;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.production-diff-seg.is-wrong del,
+.production-diff-seg.is-extra {
+  background: var(--danger-soft);
+  color: var(--danger);
+  text-decoration: line-through;
+  text-decoration-color: var(--danger);
+  padding: 1px 4px;
+  border-radius: 6px;
+  margin-inline: 1px;
+}
+
+.production-diff-seg.is-wrong ins,
+.production-diff-seg.is-missing {
+  background: var(--mint);
+  color: var(--mint-ink);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 6px;
+  margin-inline: 1px;
+}
+
+.production-retype {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.production-retype-label {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.production-retype-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.production-retype-input {
+  flex: 1 1 240px;
+  min-height: 40px;
+  font-size: 18px;
+}
+
+.production-retype-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--mint);
+  color: var(--mint-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
 }
 
 @media (max-width: 960px) {

@@ -145,6 +145,8 @@ export function migrateDatabase(db:Database.Database){
    createdAt TEXT NOT NULL,
    UNIQUE(sessionId,questionId));
    PRAGMA user_version=10;`);
+  if(version<11)db.exec(`ALTER TABLE learn_track_answers ADD COLUMN response TEXT;
+   PRAGMA user_version=11;`);
   if((db.pragma('foreign_key_check') as unknown[]).length)throw Error('Migrasi gagal memvalidasi relasi data.');
  })();}finally{db.pragma('foreign_keys=ON');}
 }

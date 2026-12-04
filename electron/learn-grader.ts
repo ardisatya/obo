@@ -1,4 +1,5 @@
-import type { LearnLanguage, LearnQuestionKey, ProductionPublic } from '../src/learn-shared';
+import type { LearnLanguage, LearnQuestionKey, ProductionDiff, ProductionPublic } from '../src/learn-shared';
+import { computeProductionDiff } from '../src/practice/production-diff';
 
 const ANNOTATION_RE = /([\p{Script=Han}々〆ヵヶ]+)\[([ぁ-ゖァ-ヺー・\s]+)\]/gu;
 const STRIP_PUNCT_RE = /[\s　、。！？,.!?「」『』（）()・〜~]+/gu;
@@ -101,7 +102,7 @@ export function gradeStarOrder(
 export function gradeProduction(
   key: LearnQuestionKey,
   inputs: string[]
-): { correct: boolean; explanation: string; sampleAnswer: string } {
+): { correct: boolean; explanation: string; sampleAnswer: string; diffs?: ProductionDiff[] } {
   const prod = key.productionKey;
   if (!prod) throw new Error('Soal produksi tidak valid.');
   if (!Array.isArray(inputs) || inputs.length !== prod.template.length) {
@@ -119,6 +120,13 @@ export function gradeProduction(
     return { correct: true, explanation: key.explanation, sampleAnswer: prod.sample };
   }
 
+  const diffs = inputs
+    .map((input, idx) => {
+      const candidates = prod.accepted.map(tuple => tuple[idx]).filter((p): p is string => Boolean(p));
+      return computeProductionDiff(input, candidates);
+    })
+    .filter((d): d is ProductionDiff => Boolean(d));
+
   // Check rule-based diagnostic traps (match against individual blanks or combined answer)
   const joined = inputs.join('');
   for (const trap of prod.traps ?? []) {
@@ -126,9 +134,9 @@ export function gradeProduction(
       pattern => inputs.some(value => matchesAnnotatedPattern(pattern, value)) || matchesAnnotatedPattern(pattern, joined)
     );
     if (hit) {
-      return { correct: false, explanation: trap.feedback, sampleAnswer: prod.sample };
+      return { correct: false, explanation: trap.feedback, sampleAnswer: prod.sample, ...(diffs.length ? { diffs } : {}) };
     }
   }
 
-  return { correct: false, explanation: key.explanation, sampleAnswer: prod.sample };
+  return { correct: false, explanation: key.explanation, sampleAnswer: prod.sample, ...(diffs.length ? { diffs } : {}) };
 }

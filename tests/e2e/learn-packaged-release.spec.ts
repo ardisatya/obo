@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const executablePath=process.env.OBO_RELEASE_EXECUTABLE;
 
-test('bundles Obo 2.0.0 bilingual N5 and N4 tracks and omits Speak',async()=>{
+test('bundles Obo 2.1.0 bilingual N5 and N4 tracks with Grammar v3, 40/40 Unit Labs, Vocab v2, offline Grammar+Labs MP3s, and omits Speak',async()=>{
  test.skip(!executablePath,'Requires the Windows release executable');
  const dataPath=await mkdtemp(path.join(os.tmpdir(),'obo-learn-packaged-'));
  try{
@@ -13,7 +13,7 @@ test('bundles Obo 2.0.0 bilingual N5 and N4 tracks and omits Speak',async()=>{
   try{
    const page=await app.firstWindow();
    expect(await app.evaluate(({app})=>app.isPackaged)).toBe(true);
-   expect(await app.evaluate(({app})=>app.getVersion())).toBe('2.0.0');
+   expect(await app.evaluate(({app})=>app.getVersion())).toBe('2.1.0');
    expect(await page.evaluate(()=>typeof window.obo.speaking)).toBe('undefined');
    await expect(page.getByRole('button',{name:'Percakapan',exact:true})).toHaveCount(0);
 
@@ -60,13 +60,37 @@ test('bundles Obo 2.0.0 bilingual N5 and N4 tracks and omits Speak',async()=>{
      questionId:listenQ.id,
      turnId:listenQ.listening!.turns[0].id,
     });
-    return {n5,lesson,n4,n4Practice,n5Practice,n5Vocabulary,readingN5,readingN4,listeningN5,listeningN4,mockN5,mockN4,listenAudio,mockAudio};
+    const n5Unit01=await window.obo.learn.unit('jlpt-n5','U01');
+    const n4Unit19=await window.obo.learn.unit('jlpt-n4','U19');
+    const n5VocabItem=await window.obo.lexicon.item('vocabulary','V001','jlpt-n5');
+    const grammarAudioN5=await window.obo.learn.grammarAudio({
+     courseId:'jlpt-n5',
+     objectiveId:'G007',
+     slotId:'sentence',
+     role:'narrator',
+     text:'これは私のペンです。',
+    });
+    const labAudioN4=await window.obo.learn.grammarAudio({
+     courseId:'jlpt-n4',
+     objectiveId:'G127',
+     slotId:'scenario-model-u19',
+     role:'narrator',
+     text:'山田先生、ご連絡ありがとうございます。',
+    });
+    return {n5,lesson,n4,n4Practice,n5Practice,n5Vocabulary,readingN5,readingN4,listeningN5,listeningN4,mockN5,mockN4,listenAudio,mockAudio,n5Unit01,n4Unit19,n5VocabItem,grammarAudioN5,labAudioN4};
    });
    expect(initial.n5.version).toBe('1.2.0');
    expect(initial.n5.editorial.status).toBe('approved');
    expect(initial.n5.unitReviews).toHaveLength(20);
    expect(initial.n5.reviews.every(review=>review.questionIds.length===25)).toBe(true);
    expect(initial.lesson.teaching?.version).toBe(2);
+   expect(Boolean(initial.lesson.teaching?.guide)).toBe(true);
+   expect(Boolean(initial.n4.teaching?.guide)).toBe(true);
+   expect(initial.n5Unit01.shunkan?.cards.length).toBeGreaterThanOrEqual(6);
+   expect(Boolean(initial.n5Unit01.scenario?.starterFrame)).toBe(true);
+   expect(initial.n4Unit19.shunkan?.cards.length).toBe(7);
+   expect(initial.n4Unit19.scenario?.format).toBe('email');
+   expect(Boolean(initial.n5VocabItem.guide?.pos)).toBe(true);
    expect(initial.lesson.questionCount).toBe(5);
    expect(initial.n4Practice.language).toBe('id');
    expect(initial.n5Practice.language).toBe('id');
@@ -81,8 +105,12 @@ test('bundles Obo 2.0.0 bilingual N5 and N4 tracks and omits Speak',async()=>{
    expect(initial.mockN4.exams.reduce((sum,exam)=>sum+exam.totalQuestions,0)).toBe(284);
    expect(initial.listenAudio).toMatchObject({available:true,source:'bundled',mimeType:'audio/mpeg'});
    expect(initial.mockAudio).toMatchObject({available:true,source:'bundled',mimeType:'audio/mpeg'});
+   expect(initial.grammarAudioN5).toMatchObject({available:true,source:'bundled',mimeType:'audio/mpeg'});
+   expect(initial.labAudioN4).toMatchObject({available:true,source:'bundled',mimeType:'audio/mpeg'});
    if(initial.listenAudio.available)expect(initial.listenAudio.dataBase64.length).toBeGreaterThan(1000);
    if(initial.mockAudio.available)expect(initial.mockAudio.dataBase64.length).toBeGreaterThan(1000);
+   if(initial.grammarAudioN5.available)expect(initial.grammarAudioN5.dataBase64.length).toBeGreaterThan(1000);
+   if(initial.labAudioN4.available)expect(initial.labAudioN4.dataBase64.length).toBeGreaterThan(1000);
 
    await page.getByRole('button',{name:'Pengaturan',exact:true}).click();
    await expect(page.getByText('Suara & Percakapan',{exact:true})).toHaveCount(0);

@@ -21,7 +21,10 @@ it('previews current authored guides with draft provenance without changing rele
   const course=JSON.parse(await readFile(path.join(outputRoot,'learn/n5.json'),'utf8'));
   const authored=await loadAuthoredLessons();
   expect(course.objectives).toHaveLength(132);
-  for(const lesson of authored)expect(course.objectives.find((item:any)=>item.id===lesson.id).teaching).toEqual(lesson.teaching);
+  for(const lesson of authored){
+   const {guide:_guide,...baseTeaching}=course.objectives.find((item:any)=>item.id===lesson.id).teaching;
+   expect(baseTeaching).toEqual(lesson.teaching);
+  }
   expect(course.editorial).toMatchObject({status:'draft',nativeHumanReviewed:false});
   expect(course.editorial.method).toContain('Pratinjau lokal');
   expect(course.editorial).not.toHaveProperty('reviewedAt');
@@ -74,6 +77,22 @@ it('previews current authored guides with draft provenance without changing rele
   expect(comparison.teaching.comparisonQuantity.scales[comparison.teaching.comparisonQuantity.mainScale].title).toBe('Prices of Two Jackets');
   const condition=n4.objectives.find((lesson:any)=>lesson.id==='G043');
   expect(condition.teaching.clausePairs.meaning.right).toContain('体育館');
+  const n4GuideG001Id=n4Id.objectives.find((lesson:any)=>lesson.id==='G001').teaching.guide;
+  const n4GuideG022Id=n4Id.objectives.find((lesson:any)=>lesson.id==='G022').teaching.guide;
+  const n4GuideG043En=condition.teaching.guide;
+  const n4GuideG114Id=n4Id.objectives.find((lesson:any)=>lesson.id==='G114').teaching.guide;
+  const n4GuideG140En=n4.objectives.find((lesson:any)=>lesson.id==='G140').teaching.guide;
+  expect(n4Id.objectives.filter((lesson:any)=>Boolean(lesson.teaching.guide))).toHaveLength(140);
+  expect(n4.objectives.filter((lesson:any)=>Boolean(lesson.teaching.guide))).toHaveLength(140);
+  expect(n4GuideG001Id.meaning.beforeAfter.afterJa).toContain('ようになりました');
+  expect(n4GuideG022Id.meaning.visual.mode).toBe('perspective');
+  expect(n4GuideG022Id.examples.comparison.columns).toHaveLength(3);
+  expect(n4GuideG043En.meaning.visual.mode).toBe('clause-bridge');
+  expect(n4GuideG043En.examples.comparison.columns).toHaveLength(4);
+  expect(n4GuideG043En.writing.starter).toContain('たら');
+  expect(n4GuideG114Id.meaning.visual.mode).toBe('perspective');
+  expect(n4GuideG140En.meaning.visual.mode).toBe('perspective');
+  expect(n4GuideG140En.cheatSheet.reminder.ja).toContain('くださいませんか');
   const vocabulary=n4Lexicon.items.filter(({track})=>track==='vocabulary');
   const kanji=n4Lexicon.items.filter(({track})=>track==='kanji');
   expect(vocabulary.map(({id,unitId,term,reading})=>({id,unitId,term,reading})))
@@ -95,6 +114,7 @@ it('previews current authored guides with draft provenance without changing rele
   }));
   expect(lexiconStructure(n4LexiconId)).toEqual(lexiconStructure(n4Lexicon));
   for(const [index,file] of files.entries())expect(await readFile(file)).toEqual(before[index]);
+  await expect(readFile('resources/learn/n4.json')).rejects.toMatchObject({code:'ENOENT'});
   const fixtureTranslations=path.join(outputRoot,'content/learn/n5/en');
   await cp('content/learn/n5/en',fixtureTranslations,{recursive:true});
   const grammarFile=path.join(fixtureTranslations,'grammar.json');

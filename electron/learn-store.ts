@@ -69,22 +69,28 @@ export function practiceText(snapshot:PracticeSnapshot,language:LearnLanguage,an
     if(kind==='star-order'&&parsed.order?.length===4){
       const graded=gradeStarOrder(key,parsed.order,text.language);
       explanation=graded.explanation;
-      extra={orderedOptionIds:parsed.order,correctOrder:key.correctOrder};
+      extra={orderedOptionIds:parsed.order,correctOrder:key.correctOrder,...(key.starOrder?.translation?{starOrderTranslation:key.starOrder.translation}:{})};
     }else if(kind==='production'&&parsed.inputs?.length){
       const graded=gradeProduction(key,parsed.inputs);
       explanation=graded.explanation;
-      extra={submittedInputs:parsed.inputs,sampleAnswer:graded.sampleAnswer};
+      extra={
+        submittedInputs:parsed.inputs,
+        sampleAnswer:graded.sampleAnswer,
+        ...(!graded.correct&&graded.diffs?.length?{productionDiffs:graded.diffs}:{}),
+        ...(!graded.correct&&key.productionKey?.accepted?.length?{acceptedPatterns:key.productionKey.accepted}:{}),
+      };
     }
     return {questionId:answer.questionId,optionId:answer.optionId,correct:!!answer.correct,correctOptionId:key.correctOptionId,explanation,...extra,...(objectiveId?{objectiveId}:{}),...(objectiveTitle?{objectiveTitle}:{})};
   });
   return {title:text.title,language:text.language,questions:text.questions.map(question=>{
     const {id,prompt,stem,options,kind,targetText,starOrder,cloze,skill,hideFurigana,contextScale}=question;
     const production=publicProduction(question);
+    const publicStarOrder=starOrder?{before:starOrder.before,after:starOrder.after,starSlot:starOrder.starSlot}:undefined;
     return {
       id,prompt,stem,options:options.map(({id,text})=>({id,text})),
       ...(kind&&kind!=='mcq'?{kind}:{}),
       ...(targetText?{targetText}:{}),
-      ...(starOrder?{starOrder}:{}),
+      ...(publicStarOrder?{starOrder:publicStarOrder}:{}),
       ...(cloze?{cloze}:{}),
       ...(production?{production}:{}),
       ...(skill===undefined?{}:{skill}),...(hideFurigana===undefined?{}:{hideFurigana}),
@@ -147,7 +153,7 @@ export class LearnStore {
     return {courseId:this.course.courseId,objectives,units,reviews,...(unitReviews?{unitReviews}:{}),completed,total:this.course.objectives.length,complete:completed===this.course.objectives.length&&Object.values(reviews).every(r=>r.completed),position:position?JSON.parse(position.position):null};
   }
   catalog(courses:LearnCourseId[]=[this.course.courseId]):LearnCatalog{const unitReviews=this.course.unitReviews?.map(r=>({id:r.id,unitId:r.unitId,title:r.title,questionCount:r.questions.length}));return {courseId:this.course.courseId,version:this.course.version,source:this.course.source,editorial:this.course.editorial,levels:([{id:'N5',available:courses.includes('jlpt-n5')},{id:'N4',available:courses.includes('jlpt-n4')},{id:'N3',available:false},{id:'N2',available:false},{id:'N1',available:false}]),units:this.course.units,reviews:this.course.reviews,...(unitReviews?.length?{unitReviews}:{}),progress:this.progress()};}
-  unit(id:string):LearnUnitDetail{const unit=this.course.units.find(u=>u.id===id);if(!unit)throw new Error('Unit tidak ditemukan.');const saved=this.progress().position;this.position(saved?.objectiveId&&unit.objectiveIds.includes(saved.objectiveId)?{unitId:id,objectiveId:saved.objectiveId}:{unitId:id});const unitReview=this.unitReviewSummary(unit.id);return {unit,objectives:unit.objectiveIds.map(id=>{const {title,pattern,track,prerequisite}=this.objective(id);return {id,title,pattern,track,prerequisite};}),vocabulary:this.course.vocabulary.filter(w=>w.unitId===id),kanji:this.course.kanji.filter(k=>k.unitId===id),...(unitReview?{unitReview}:{})};}
+  unit(id:string):LearnUnitDetail{const unit=this.course.units.find(u=>u.id===id);if(!unit)throw new Error('Unit tidak ditemukan.');const saved=this.progress().position;this.position(saved?.objectiveId&&unit.objectiveIds.includes(saved.objectiveId)?{unitId:id,objectiveId:saved.objectiveId}:{unitId:id});const unitReview=this.unitReviewSummary(unit.id);const shunkan=this.course.shunkan?.[unit.id];const scenario=this.course.scenarios?.[unit.id];return {unit,objectives:unit.objectiveIds.map(id=>{const {title,pattern,track,prerequisite}=this.objective(id);return {id,title,pattern,track,prerequisite};}),vocabulary:this.course.vocabulary.filter(w=>w.unitId===id),kanji:this.course.kanji.filter(k=>k.unitId===id),...(unitReview?{unitReview}:{}),...(shunkan?{shunkan}:{}),...(scenario?{scenario}:{})};}
   previewLesson(id:string):LearnLesson{const {questions,...item}=this.objective(id);const index=this.course.objectives.findIndex(o=>o.id===id);const unit=this.course.units.find(u=>u.id===item.unitId);const unitReview=unit&&unit.objectiveIds.at(-1)===id?this.unitReviewSummary(unit.id):undefined;return {...item,questionCount:questions.length,previousId:this.course.objectives[index-1]?.id??null,nextId:this.course.objectives[index+1]?.id??null,...(unitReview?{unitReview}:{})};}
   lesson(id:string):LearnLesson{const lesson=this.previewLesson(id);this.position({unitId:lesson.unitId,objectiveId:id});return lesson;}
   markRead(id:string):LearnProgress{this.objective(id);this.db.transaction(()=>{this.db.prepare('INSERT INTO learn_objectives(courseId,objectiveId,readAt) VALUES(?,?,?) ON CONFLICT(courseId,objectiveId) DO UPDATE SET readAt=COALESCE(readAt,excluded.readAt)').run(this.course.courseId,id,new Date().toISOString());this.syncCompletion(id);})();return this.progress();}

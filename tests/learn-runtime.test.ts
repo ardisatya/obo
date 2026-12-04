@@ -134,7 +134,7 @@ it('switches practice text and feedback by ID, shares progress across languages,
   expect(practice).toMatchObject({id:original.id,language:'en',answers:[{correct:true,explanation:'English feedback '+key.correctOptionId}]});
   const ids=(value:any)=>value.questions.map((q:any)=>[q.id,q.options.map((o:any)=>o.id)]);
   expect(ids(practice)).toEqual(ids(original));
-  expect(practice.questions[0]).toMatchObject({id:key.id,prompt:'English prompt '+key.id,hideFurigana:true});
+  expect(practice.questions.find((q:any)=>q.id===key.id)).toMatchObject({id:key.id,prompt:'English prompt '+key.id,hideFurigana:true});
   expect(JSON.stringify(practice.questions)).not.toMatch(/correctOptionId|optionFeedback|explanation/);
   const retry=call(service+':answer',submissions[index]);
   expect(service==='learn'?retry.practice:retry).toEqual(practice);
@@ -146,7 +146,7 @@ it('switches practice text and feedback by ID, shares progress across languages,
  write('n4.en.json',english);
  write('n4-lexicon.en.json',englishVocab);
  expect(call('learn:practice',drill.id,level).questions[0].prompt).toBe('English prompt '+drill.questions[0].id);
- expect(call('lexicon:practice',batch.id,level).questions[0].prompt).toBe('English prompt '+batch.questions[0].id);
+ expect(call('lexicon:practice',batch.id,level).questions.find((q:any)=>q.id===vocab.items[0].questions[0].id).prompt).toBe('English prompt '+vocab.items[0].questions[0].id);
  expect(call('learn:startPractice',level,grammarContext,true).questions.some((q:LearnQuestionKey)=>q.prompt==='Changed grammar')).toBe(true);
  expect(call('lexicon:start','vocabulary',word,true,level).questions.some((q:LearnQuestionKey)=>q.prompt==='Changed vocabulary')).toBe(true);
  write('n4-lexicon.en.json',null);

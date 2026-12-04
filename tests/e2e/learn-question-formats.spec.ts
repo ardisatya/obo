@@ -42,9 +42,8 @@ test('N4 U10 G063 renders clean MCQ dialogues, unified production card + integra
   await page.getByRole('button', { name: 'Buka materi', exact: true }).click();
   await expect(page.locator('.learn-breadcrumb')).toContainText('G063');
 
-  // Go to Practice (step 5) and start
-  await page.locator('[data-lesson-step="5"]').click();
-  await page.getByRole('button', { name: 'Mulai latihan', exact: true }).click();
+  // Go to Practice and start (grammar-v3)
+  await page.getByRole('button', { name: /^Mulai Latihan/u }).click();
 
   // Q1: Structured MCQ Dialogue (A/B turns)
   await expect(page.locator('.learn-stem-dialogue')).toBeVisible();
@@ -124,9 +123,11 @@ test('N4 U10 G063 renders clean MCQ dialogues, unified production card + integra
   await page.waitForTimeout(220);
   if (process.env.OBO_SHOT_DIR) await page.screenshot({ path: path.join(process.env.OBO_SHOT_DIR, 'dialogue-feedback-unified.png') });
 
-  // Continue to Summary and verify Romaji toggle works on self-guided writing
-  await page.getByRole('button', { name: 'Lanjut ke Ringkasan', exact: true }).click();
-  await expect(page.locator('.strand-writing .romaji-toggle, .lesson-writing .romaji-toggle').first()).toBeVisible();
+  // Open Recap, return to Lesson, and verify Romaji toggle works on self-guided writing
+  await page.getByRole('button', { name: 'Lihat rekapitulasi', exact: true }).click();
+  await expect(page.locator('.learn-recap')).toContainText('100%');
+  await page.getByRole('button', { name: 'Kembali ke Materi', exact: true }).click();
+  await expect(page.locator('[data-lesson-panel="3"] .romaji-toggle').first()).toBeVisible();
 });
 
 test('N4 U10-MR completes all 15 mixed questions (5 MCQ, 3 Star-Order, 4 Cloze, 3 Production) cleanly including compact 760x620 layout', async () => {

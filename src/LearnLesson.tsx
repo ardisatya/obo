@@ -26,6 +26,7 @@ import {SourceTraceAnswerDetail,SourceTraceComparison,SourceTraceExamples,Source
 import {PolitenessAnswerDetail,PolitenessComparison,PolitenessExamples,PolitenessFormation,PolitenessMeaning,PolitenessSummary,PolitenessUsage} from './PolitenessPanels';
 import {PassiveVoiceAnswerDetail,PassiveVoiceComparison,PassiveVoiceExamples,PassiveVoiceFormation,PassiveVoiceMeaning,PassiveVoiceSummary,PassiveVoiceUsage} from './PassiveVoicePanels';
 import './sentence-pages.css';
+import GrammarLessonView from './GrammarLessonView';
 import {LessonFormationSteps} from './LearningSequence';
 
 import {useLanguage} from './language';
@@ -63,7 +64,12 @@ type Props={lesson:LearnLesson;level?:'N5'|'N4';progress:ObjectiveProgress;busy:
  ai?:{course:LearnCourseId;active:boolean;configured:boolean;onOpenSettings:()=>void};
  // Compatibility for callers that rendered the lesson before the control moved to LearnTracks.
  script?:LearnScript;scriptBusy?:boolean;onScriptChange?:(script:LearnScript)=>void};
-export default function GuidedLesson({lesson,level='N5',progress,busy,active,practice,focusRequest,script,onStart,onRestart,onAnswer,onLesson,onUnitReview,onBack,ai}:Props){
+export default function GuidedLesson(props:Props){
+ const guide=props.lesson.teaching?.guide;
+ if(guide)return <GrammarLessonView {...props} level={props.level??'N5'} data={guide}/>;
+ return <StandardGuidedLesson {...props}/>;
+}
+function StandardGuidedLesson({lesson,level='N5',progress,busy,active,practice,focusRequest,script,onStart,onRestart,onAnswer,onLesson,onUnitReview,onBack,ai}:Props){
  const {t,language}=useLanguage();
  const steps=language==='en'?englishSteps:indonesianSteps;
  const inheritedScript=useContext(LearnScriptContext);

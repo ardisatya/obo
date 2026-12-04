@@ -1,0 +1,81 @@
+/* Inline Tokyo pitch accent overline (OJAD / Takoboto style) — Airy Focus tokens only. */
+.pitch-reading {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-japanese);
+  line-height: 1.15;
+  vertical-align: baseline;
+}
+
+.pitch-mora {
+  position: relative;
+  display: inline-block;
+  padding-top: 4px;
+}
+
+/* High pitch overline sitting snugly just above kana cap height */
+.pitch-mora.is-high::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--focus);
+  border-radius: 1px;
+}
+
+/* Downstep vertical drop tick at the right edge of the accented mora */
+.pitch-mora.is-drop::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -1px;
+  width: 2px;
+  height: 7px;
+  background: var(--focus);
+  border-radius: 0 1px 1px 1px;
+}
+
+/* Hollow low-particle marker for Odaka (drops after final mora) — zero textContent impact */
+.pitch-odaka-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 3px;
+  margin-bottom: 1px;
+  border: 1.5px solid var(--focus);
+  border-radius: 50%;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+/* Scale cleanly when applied directly on large pure-kana headwords */
+.spotlight-identity h1 .pitch-reading,
+.vocabulary-preview-word .pitch-reading {
+  line-height: 1.1;
+}
+
+.spotlight-identity h1 .pitch-mora,
+.vocabulary-preview-word .pitch-mora {
+  padding-top: 6px;
+}
+
+.spotlight-identity h1 .pitch-mora.is-high::before,
+.vocabulary-preview-word .pitch-mora.is-high::before {
+  height: 2.5px;
+}
+
+.spotlight-identity h1 .pitch-mora.is-drop::after,
+.vocabulary-preview-word .pitch-mora.is-drop::after {
+  width: 2.5px;
+  height: 10px;
+}
+
+.spotlight-identity h1 .pitch-odaka-dot,
+.vocabulary-preview-word .pitch-odaka-dot {
+  width: 7px;
+  height: 7px;
+  border-width: 2px;
+  margin-left: 4px;
+}

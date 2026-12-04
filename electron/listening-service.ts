@@ -66,6 +66,7 @@ export function registerListening(
  resourcePath:string,
  dataPath:string,
  voiceConfig:()=>Promise<VoiceConfig>,
+ fallbackResourcePaths?:string[],
 ){
  const cache=new Map<string,ListeningResource|null>();
  const read=(courseId:LearnCourseId,language:LearnLanguage):ListeningResource|undefined=>{
@@ -84,6 +85,7 @@ export function registerListening(
  };
  const audioResolver=new ListeningAudioResolver({
   resourcePath,
+  fallbackResourcePaths,
   dataPath,
   voiceConfig,
   language:()=>preferredLanguage(store),
