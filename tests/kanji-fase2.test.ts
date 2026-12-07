@@ -34,8 +34,11 @@ it('attaches KanjiVG components, radical families, and confusables to Kanji item
   expect(study.components?.[2]?.strokes).toEqual([5, 6, 7]);
   expect(study.components?.[2]?.peers.some(p => p.term === '子' || p.term === '好')).toBe(true);
 
-  // Compound kanji 休 (reference unit U12) still resolves components & confusables
-  const rest = lexicon.item('kanji', 'K060');
+  // Compound kanji 休 (reference unit) still resolves components & confusables
+  const restId = JSON.parse(readFileSync('content/learn/n5/inventory.json', 'utf8')).kanji.find(
+    (k: { character: string }) => k.character === '休',
+  )!.id;
+  const rest = lexicon.item('kanji', restId);
   expect(rest.term).toBe('休');
   expect(rest.components?.map(c => c.glyph)).toEqual(['亻', '木']);
   expect(rest.confusables?.some(c => c.term === '本' || c.term === '木')).toBe(true);

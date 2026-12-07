@@ -1,0 +1,2037 @@
+{
+  "source": {
+    "license": "CC BY-SA 3.0"
+  },
+  "characters": {
+    "日": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "五": {
+      "components": [
+        {
+          "glyph": "二",
+          "strokes": [
+            0,
+            3
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "二",
+        "一"
+      ]
+    },
+    "本": {
+      "components": [
+        {
+          "glyph": "木",
+          "strokes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "木",
+        "丨"
+      ]
+    },
+    "二": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "四": {
+      "components": [
+        {
+          "glyph": "囗",
+          "strokes": [
+            0,
+            1,
+            4
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "儿",
+          "original": "八",
+          "strokes": [
+            2,
+            3
+          ]
+        }
+      ],
+      "elements": [
+        "囗",
+        "儿",
+        "八",
+        "丿"
+      ]
+    },
+    "人": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "三": {
+      "components": [
+        {
+          "glyph": "一",
+          "strokes": [
+            0
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "一",
+          "strokes": [
+            1
+          ]
+        },
+        {
+          "glyph": "一",
+          "strokes": [
+            2
+          ]
+        }
+      ],
+      "elements": [
+        "一"
+      ]
+    },
+    "一": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "名": {
+      "components": [
+        {
+          "glyph": "夕",
+          "strokes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "glyph": "口",
+          "strokes": [
+            3,
+            4,
+            5
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "夕",
+        "口"
+      ]
+    },
+    "学": {
+      "components": [
+        {
+          "glyph": "⺍",
+          "original": "つ",
+          "strokes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "glyph": "冖",
+          "strokes": [
+            3,
+            4
+          ]
+        },
+        {
+          "glyph": "子",
+          "strokes": [
+            5,
+            6,
+            7
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "⺍",
+        "つ",
+        "冖",
+        "子"
+      ]
+    },
+    "六": {
+      "components": [
+        {
+          "glyph": "亠",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "八",
+          "strokes": [
+            2,
+            3
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "亠",
+        "八"
+      ]
+    },
+    "八": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "東": {
+      "components": [
+        {
+          "glyph": "木",
+          "strokes": [
+            0,
+            5,
+            6,
+            7
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "日",
+          "strokes": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "elements": [
+        "木",
+        "日",
+        "丿"
+      ]
+    },
+    "行": {
+      "components": [
+        {
+          "glyph": "彳",
+          "strokes": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "elements": [
+        "彳",
+        "亻",
+        "人"
+      ]
+    },
+    "車": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "男": {
+      "components": [
+        {
+          "glyph": "田",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "力",
+          "strokes": [
+            5,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        "田",
+        "力"
+      ]
+    },
+    "西": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "父": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "女": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "来": {
+      "components": [
+        {
+          "glyph": "米",
+          "strokes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        "米",
+        "木",
+        "丿"
+      ]
+    },
+    "子": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "小": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "九": {
+      "components": [
+        {
+          "glyph": "丿",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "乙",
+          "strokes": [
+            1
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "丿",
+        "乙"
+      ]
+    },
+    "母": {
+      "components": [
+        {
+          "glyph": "毋",
+          "strokes": [
+            0,
+            1,
+            4
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "毋"
+      ]
+    },
+    "十": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "七": {
+      "components": [
+        {
+          "glyph": "一",
+          "strokes": [
+            0
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "乙",
+          "strokes": [
+            1
+          ]
+        }
+      ],
+      "elements": [
+        "一",
+        "乙"
+      ]
+    },
+    "高": {
+      "components": [
+        {
+          "glyph": "亠",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "口",
+          "strokes": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "glyph": "冋",
+          "strokes": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "elements": [
+        "亠",
+        "口",
+        "冋",
+        "冂"
+      ]
+    },
+    "大": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "好": {
+      "components": [
+        {
+          "glyph": "女",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "子",
+          "strokes": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "elements": [
+        "女",
+        "子"
+      ]
+    },
+    "安": {
+      "components": [
+        {
+          "glyph": "宀",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "女",
+          "strokes": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "elements": [
+        "宀",
+        "冖",
+        "女"
+      ]
+    },
+    "茶": {
+      "components": [
+        {
+          "glyph": "艹",
+          "original": "艸",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "人",
+          "strokes": [
+            3,
+            4
+          ]
+        },
+        {
+          "glyph": "木",
+          "strokes": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "elements": [
+        "艹",
+        "艸",
+        "人",
+        "木"
+      ]
+    },
+    "食": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "肉": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "飲": {
+      "components": [
+        {
+          "glyph": "飠",
+          "original": "食",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "欠",
+          "strokes": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "elements": [
+        "飠",
+        "食",
+        "欠"
+      ]
+    },
+    "水": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "円": {
+      "components": [
+        {
+          "glyph": "冂",
+          "strokes": [
+            0,
+            1
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "冂"
+      ]
+    },
+    "百": {
+      "components": [
+        {
+          "glyph": "一",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "白",
+          "strokes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "一",
+        "白",
+        "日"
+      ]
+    },
+    "千": {
+      "components": [
+        {
+          "glyph": "丿",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "十",
+          "strokes": [
+            1,
+            2
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "丿",
+        "十"
+      ]
+    },
+    "万": {
+      "components": [
+        {
+          "glyph": "一",
+          "strokes": [
+            0
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "一"
+      ]
+    },
+    "木": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "月": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "買": {
+      "components": [
+        {
+          "glyph": "罒",
+          "original": "网",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "glyph": "貝",
+          "strokes": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "罒",
+        "网",
+        "貝",
+        "目",
+        "八"
+      ]
+    },
+    "土": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "今": {
+      "components": [
+        {
+          "glyph": "人",
+          "strokes": [
+            0,
+            1
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "一",
+          "strokes": [
+            2
+          ]
+        }
+      ],
+      "elements": [
+        "人",
+        "一"
+      ]
+    },
+    "川": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "時": {
+      "components": [
+        {
+          "glyph": "日",
+          "strokes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "寺",
+          "strokes": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "elements": [
+        "日",
+        "寺",
+        "土",
+        "寸"
+      ]
+    },
+    "分": {
+      "components": [
+        {
+          "glyph": "八",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "刀",
+          "strokes": [
+            2,
+            3
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "八",
+        "刀"
+      ]
+    },
+    "火": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "山": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "年": {
+      "components": [
+        {
+          "glyph": "丿",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "干",
+          "strokes": [
+            1,
+            2,
+            5
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "丿",
+        "干",
+        "十"
+      ]
+    },
+    "金": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "会": {
+      "components": [
+        {
+          "glyph": "人",
+          "strokes": [
+            0,
+            1
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "云",
+          "strokes": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "elements": [
+        "人",
+        "云",
+        "二",
+        "厶"
+      ]
+    },
+    "話": {
+      "components": [
+        {
+          "glyph": "言",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "舌",
+          "strokes": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        }
+      ],
+      "elements": [
+        "言",
+        "口",
+        "舌",
+        "千"
+      ]
+    },
+    "半": {
+      "components": [
+        {
+          "glyph": "丶",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "二",
+          "strokes": [
+            2
+          ]
+        },
+        {
+          "glyph": "十",
+          "strokes": [
+            3,
+            4
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "丶",
+        "二",
+        "十"
+      ]
+    },
+    "先": {
+      "components": [
+        {
+          "glyph": "儿",
+          "original": "八",
+          "strokes": [
+            4,
+            5
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "儿",
+        "八",
+        "丿"
+      ]
+    },
+    "午": {
+      "components": [
+        {
+          "glyph": "丿",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "干",
+          "strokes": [
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "elements": [
+        "丿",
+        "干",
+        "十"
+      ]
+    },
+    "読": {
+      "components": [
+        {
+          "glyph": "言",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "売",
+          "strokes": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "elements": [
+        "言",
+        "口",
+        "売",
+        "士",
+        "冖",
+        "儿",
+        "八",
+        "丿"
+      ]
+    },
+    "友": {
+      "components": [
+        {
+          "glyph": "𠂇",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "又",
+          "strokes": [
+            2,
+            3
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "𠂇",
+        "又"
+      ]
+    },
+    "書": {
+      "components": [
+        {
+          "glyph": "聿",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "glyph": "日",
+          "original": "曰",
+          "strokes": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "聿",
+        "⺕",
+        "彑",
+        "丨",
+        "日",
+        "曰"
+      ]
+    },
+    "見": {
+      "components": [
+        {
+          "glyph": "目",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "glyph": "儿",
+          "strokes": [
+            5,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        "目",
+        "儿"
+      ]
+    },
+    "上": {
+      "components": [
+        {
+          "glyph": "卜",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "一",
+          "strokes": [
+            2
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "卜",
+        "一"
+      ]
+    },
+    "入": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "毎": {
+      "components": [
+        {
+          "glyph": "𠂉",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "毋",
+          "strokes": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "𠂉",
+        "丿",
+        "毋"
+      ]
+    },
+    "下": {
+      "components": [
+        {
+          "glyph": "一",
+          "strokes": [
+            0
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "卜",
+          "strokes": [
+            1,
+            2
+          ]
+        }
+      ],
+      "elements": [
+        "一",
+        "卜"
+      ]
+    },
+    "出": {
+      "components": [
+        {
+          "glyph": "山",
+          "strokes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "glyph": "凵",
+          "strokes": [
+            3,
+            4
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "山",
+        "丨",
+        "凵"
+      ]
+    },
+    "休": {
+      "components": [
+        {
+          "glyph": "亻",
+          "original": "人",
+          "strokes": [
+            0,
+            1
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "木",
+          "strokes": [
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "elements": [
+        "亻",
+        "人",
+        "木"
+      ]
+    },
+    "中": {
+      "components": [
+        {
+          "glyph": "口",
+          "strokes": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "glyph": "丨",
+          "strokes": [
+            3
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "口",
+        "丨"
+      ]
+    },
+    "北": {
+      "components": [
+        {
+          "glyph": "匕",
+          "strokes": [
+            3,
+            4
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "匕"
+      ]
+    },
+    "右": {
+      "components": [
+        {
+          "glyph": "丆",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "口",
+          "strokes": [
+            2,
+            3,
+            4
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "丆",
+        "口"
+      ]
+    },
+    "後": {
+      "components": [
+        {
+          "glyph": "彳",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "幺",
+          "strokes": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "glyph": "夂",
+          "strokes": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "elements": [
+        "彳",
+        "亻",
+        "人",
+        "幺",
+        "夂"
+      ]
+    },
+    "前": {
+      "components": [
+        {
+          "glyph": "八",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "月",
+          "strokes": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "glyph": "刂",
+          "original": "刀",
+          "strokes": [
+            7,
+            8
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "八",
+        "月",
+        "刂",
+        "刀"
+      ]
+    },
+    "外": {
+      "components": [
+        {
+          "glyph": "夕",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "卜",
+          "strokes": [
+            3,
+            4
+          ]
+        }
+      ],
+      "elements": [
+        "夕",
+        "卜"
+      ]
+    },
+    "聞": {
+      "components": [
+        {
+          "glyph": "門",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "glyph": "耳",
+          "strokes": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "門",
+        "耳"
+      ]
+    },
+    "私": {
+      "components": [
+        {
+          "glyph": "禾",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "厶",
+          "strokes": [
+            5,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        "禾",
+        "丿",
+        "木",
+        "厶"
+      ]
+    },
+    "語": {
+      "components": [
+        {
+          "glyph": "言",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "吾",
+          "strokes": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "elements": [
+        "言",
+        "口",
+        "吾",
+        "五",
+        "二"
+      ]
+    },
+    "生": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "何": {
+      "components": [
+        {
+          "glyph": "亻",
+          "original": "人",
+          "strokes": [
+            0,
+            1
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "可",
+          "strokes": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        "亻",
+        "人",
+        "可",
+        "丁",
+        "一",
+        "口",
+        "亅"
+      ]
+    },
+    "社": {
+      "components": [
+        {
+          "glyph": "礻",
+          "original": "示",
+          "strokes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "土",
+          "strokes": [
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        "礻",
+        "示",
+        "土"
+      ]
+    },
+    "文": {
+      "components": [
+        {
+          "glyph": "亠",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "乂",
+          "strokes": [
+            2,
+            3
+          ]
+        }
+      ],
+      "elements": [
+        "亠",
+        "乂"
+      ]
+    },
+    "立": {
+      "components": [
+        {
+          "glyph": "亠",
+          "strokes": [
+            0,
+            1
+          ]
+        }
+      ],
+      "elements": [
+        "亠"
+      ]
+    },
+    "左": {
+      "components": [
+        {
+          "glyph": "工",
+          "strokes": [
+            2,
+            3,
+            4
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "工"
+      ]
+    },
+    "南": {
+      "components": [
+        {
+          "glyph": "十",
+          "strokes": [
+            0,
+            1
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "冂",
+          "strokes": [
+            2,
+            3
+          ]
+        },
+        {
+          "glyph": "干",
+          "strokes": [
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "elements": [
+        "十",
+        "冂",
+        "干"
+      ]
+    },
+    "校": {
+      "components": [
+        {
+          "glyph": "木",
+          "strokes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "交",
+          "strokes": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "elements": [
+        "木",
+        "交",
+        "亠",
+        "父"
+      ]
+    },
+    "店": {
+      "components": [
+        {
+          "glyph": "广",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "占",
+          "strokes": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "elements": [
+        "广",
+        "厂",
+        "占",
+        "卜",
+        "口"
+      ]
+    },
+    "青": {
+      "components": [
+        {
+          "glyph": "龶",
+          "strokes": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "glyph": "月",
+          "strokes": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ],
+      "elements": [
+        "龶",
+        "月"
+      ]
+    },
+    "国": {
+      "components": [
+        {
+          "glyph": "囗",
+          "strokes": [
+            0,
+            1,
+            7
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "玉",
+          "strokes": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      ],
+      "elements": [
+        "囗",
+        "玉",
+        "王",
+        "丶"
+      ]
+    },
+    "赤": {
+      "components": [
+        {
+          "glyph": "土",
+          "strokes": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "elements": [
+        "土"
+      ]
+    },
+    "雨": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "新": {
+      "components": [
+        {
+          "glyph": "立",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "glyph": "木",
+          "strokes": [
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "glyph": "斤",
+          "strokes": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "立",
+        "亠",
+        "木",
+        "斤"
+      ]
+    },
+    "長": {
+      "atomic": true,
+      "components": [],
+      "elements": []
+    },
+    "天": {
+      "components": [
+        {
+          "glyph": "一",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "大",
+          "strokes": [
+            1,
+            2,
+            3
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "一",
+        "大"
+      ]
+    },
+    "気": {
+      "components": [
+        {
+          "glyph": "气",
+          "strokes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "乂",
+          "strokes": [
+            4,
+            5
+          ]
+        }
+      ],
+      "elements": [
+        "气",
+        "𠂉",
+        "乂",
+        "丿"
+      ]
+    },
+    "古": {
+      "components": [
+        {
+          "glyph": "十",
+          "strokes": [
+            0,
+            1
+          ]
+        },
+        {
+          "glyph": "口",
+          "strokes": [
+            2,
+            3,
+            4
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "十",
+        "口"
+      ]
+    },
+    "無": {
+      "components": [
+        {
+          "glyph": "丿",
+          "strokes": [
+            0
+          ]
+        },
+        {
+          "glyph": "一",
+          "strokes": [
+            2
+          ]
+        },
+        {
+          "glyph": "灬",
+          "original": "火",
+          "strokes": [
+            8,
+            9,
+            10,
+            11
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "丿",
+        "一",
+        "灬",
+        "火"
+      ]
+    },
+    "白": {
+      "components": [
+        {
+          "glyph": "日",
+          "strokes": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "elements": [
+        "日"
+      ]
+    },
+    "少": {
+      "components": [
+        {
+          "glyph": "小",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "丿",
+          "strokes": [
+            3
+          ]
+        }
+      ],
+      "elements": [
+        "小",
+        "丿"
+      ]
+    },
+    "間": {
+      "components": [
+        {
+          "glyph": "門",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "日",
+          "strokes": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "elements": [
+        "門",
+        "日"
+      ]
+    },
+    "多": {
+      "components": [
+        {
+          "glyph": "夕",
+          "strokes": [
+            0,
+            1,
+            2
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "夕",
+          "strokes": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "elements": [
+        "夕"
+      ]
+    },
+    "電": {
+      "components": [
+        {
+          "glyph": "雨",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "isRadical": true
+        },
+        {
+          "glyph": "日",
+          "strokes": [
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      ],
+      "elements": [
+        "雨",
+        "日"
+      ]
+    },
+    "道": {
+      "components": [
+        {
+          "glyph": "首",
+          "strokes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "glyph": "⻌",
+          "original": "辶",
+          "strokes": [
+            9,
+            10,
+            11
+          ],
+          "isRadical": true
+        }
+      ],
+      "elements": [
+        "首",
+        "自",
+        "目",
+        "⻌",
+        "辶"
+      ]
+    }
+  }
+}

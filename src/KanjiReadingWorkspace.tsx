@@ -1,5 +1,5 @@
 import {useContext,useEffect,useRef,useState,type KeyboardEvent,type Ref} from 'react';
-import {ArrowLeft,ArrowRight,BookmarkCheck,Check,ChevronLeft,ChevronRight,Play,Plus,Repeat,RotateCcw} from 'lucide-react';
+import {ArrowLeft,ArrowRight,BookmarkCheck,Check,ChevronLeft,ChevronRight,NotebookPen,Play,Plus,Repeat,RotateCcw} from 'lucide-react';
 import type {LearnCourseId} from './learn-shared';
 import type {ItemProgress,LexiconItem} from './lexicon-shared';
 import {useLanguage} from './language';
@@ -8,6 +8,7 @@ import {learnFuriganaParts} from './learn-script';
 import KanjiStrokePlayer,{hasKanjiStrokes,KanjiStrokeGlyph} from './KanjiStrokePlayer';
 import LexiconAudioButton,{stopAllLexiconAudio} from './LexiconAudioButton';
 import {prefersReducedMotion,type SlideDirection} from './motion';
+import {getKanjiNote,saveKanjiNote} from './utils/kanji-mastery';
 import './kanji-workspace.css';
 
 type Snapshot={item:LexiconItem;progress:ItemProgress};
@@ -19,12 +20,19 @@ export default function KanjiReadingWorkspace({course,item,direction='fade',unit
  const [leaving,setLeaving]=useState<(Snapshot&{dir:SlideDirection})|null>(null);
  const [selectedComp,setSelectedComp]=useState<number|null>(null);
  const [hoveredComp,setHoveredComp]=useState<number|null>(null);
+ const [noteText,setNoteText]=useState<string>(()=>getKanjiNote(item.term));
+ const [editingNote,setEditingNote]=useState(false);
+ const [noteDraft,setNoteDraft]=useState<string>(()=>getKanjiNote(item.term));
  const leaveTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
  if(shown.item.id!==item.id){
   setLeaving(prefersReducedMotion()?null:{...shown,dir:direction});
   setShown({item,progress});
   setSelectedComp(null);
   setHoveredComp(null);
+  const freshNote=getKanjiNote(item.term);
+  setNoteText(freshNote);
+  setNoteDraft(freshNote);
+  setEditingNote(false);
  }else if(shown.item!==item||shown.progress!==progress){
   setShown({item,progress});
  }
@@ -215,6 +223,29 @@ export default function KanjiReadingWorkspace({course,item,direction='fade',unit
         </span>
        </div>)}</div>
       </section>}
+      <section className="kanji-note-section" aria-label={t('Catatan pengingat pribadi','Personal mnemonic note')}>
+       {editingNote?<form className="kanji-note-editor" onSubmit={e=>{e.preventDefault();saveKanjiNote(item.term,noteDraft);setNoteText(noteDraft.trim());setEditingNote(false);}}>
+        <label htmlFor={`kanji-note-${item.id}`} className="kanji-note-label">
+         <NotebookPen size={14} aria-hidden="true"/>
+         {t('Catatan pengingat pribadi (tersimpan offline)','Personal memory hook (saved offline)')}
+        </label>
+        <textarea id={`kanji-note-${item.id}`} rows={2} maxLength={240} value={noteDraft} onChange={e=>setNoteDraft(e.target.value)} placeholder={t(`Tulis cara mudah mengingat ${item.term} dari komponennya…`,`Write a short cue to remember ${item.term}…`)}/>
+        <div className="kanji-note-actions">
+         <button type="submit" className="primary-button">{t('Simpan catatan','Save note')}</button>
+         <button type="button" className="secondary-button" onClick={()=>{setNoteDraft(noteText);setEditingNote(false);}}>{t('Batal','Cancel')}</button>
+         {noteText&&<button type="button" className="text-button" onClick={()=>{saveKanjiNote(item.term,'');setNoteText('');setNoteDraft('');setEditingNote(false);}}>{t('Hapus','Delete')}</button>}
+        </div>
+       </form>:noteText?<div className="kanji-note-saved">
+        <div className="kanji-note-saved-copy">
+         <span className="kanji-note-label"><NotebookPen size={14} aria-hidden="true"/>{t('Catatan ingatanku','My memory hook')}</span>
+         <p>{noteText}</p>
+        </div>
+        <button type="button" className="text-button" onClick={()=>{setNoteDraft(noteText);setEditingNote(true);}}>{t('Ubah','Edit')}</button>
+       </div>:<button type="button" className="kanji-note-trigger" onClick={()=>{setNoteDraft('');setEditingNote(true);}}>
+        <NotebookPen size={15} aria-hidden="true"/>
+        <span>{t('Tambah catatan pengingat pribadi untuk kanji ini','Add a personal memory hook for this kanji')}</span>
+       </button>}
+      </section>
       {progress.latest!==null&&<p className="kanji-score">{t(`Nilai terakhir ${progress.latest}% · Terbaik ${progress.best}%`,`Latest score ${progress.latest}% · Best ${progress.best}%`)}</p>}
      </div>
     </div>

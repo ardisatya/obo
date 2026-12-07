@@ -10,6 +10,7 @@ import {
   type StrokePoint,
   type WritingGuidance,
 } from './utils/kanji-stroke-eval';
+import { recordKanjiWriteOutcome } from './utils/kanji-mastery';
 
 const WRITTEN_STORAGE_KEY = 'obo:kanji-written:v1';
 
@@ -38,13 +39,23 @@ function markKanjiPracticedWriting(character: string): void {
   }
 }
 
+export type KanjiWriteAttemptTelemetry = {
+  hintsUsed: number;
+  wrongStrokes: number;
+  guidance: WritingGuidance;
+};
+
 type Props = {
   character: string;
   strokes: string[];
   active: boolean;
   headingRef?: Ref<HTMLHeadingElement>;
   highlightedStrokes?: number[] | null;
+  initialGuidance?: WritingGuidance;
+  hideProgressionAction?: boolean;
+  hidePracticedBadge?: boolean;
   onPracticed?: () => void;
+  onAttemptComplete?: (stats: KanjiWriteAttemptTelemetry) => void;
 };
 
 type FeedbackState = {
@@ -58,18 +69,21 @@ export default function KanjiWritingCanvas({
   active,
   headingRef,
   highlightedStrokes = null,
+  initialGuidance = 'trace',
+  hideProgressionAction = false,
+  hidePracticedBadge = false,
   onPracticed,
+  onAttemptComplete,
 }: Props) {
   const { t } = useLanguage();
   const parsed = useMemo(() => strokes.map(parseKanjiStroke), [strokes]);
 
-  const [guidance, setGuidance] = useState<WritingGuidance>('trace');
+  const [guidance, setGuidance] = useState<WritingGuidance>(initialGuidance);
   const [showNumbers, setShowNumbers] = useState(false);
   const [step, setStep] = useState(0);
   const [draftPoints, setDraftPoints] = useState<StrokePoint[]>([]);
   const [rejectedPath, setRejectedPath] = useState<string>('');
   const [feedback, setFeedback] = useState<FeedbackState>({ tone: 'idle', message: '' });
-  const [hintsUsed, setHintsUsed] = useState(0);
   const [hintPulse, setHintPulse] = useState(0);
   const [showingHint, setShowingHint] = useState(false);
   const [practicedBefore, setPracticedBefore] = useState(() => isKanjiPracticedWriting(character));
@@ -79,6 +93,8 @@ export default function KanjiWritingCanvas({
   const pointerIdRef = useRef<number | null>(null);
   const pointsRef = useRef<StrokePoint[]>([]);
   const consecutiveMissesRef = useRef(0);
+  const wrongStrokesRef = useRef(0);
+  const hintsUsedRef = useRef(0);
   const offsetSumRef = useRef<{ x: number; y: number; count: number }>({ x: 0, y: 0, count: 0 });
   const rejectTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -86,20 +102,22 @@ export default function KanjiWritingCanvas({
   const completed = step >= strokes.length;
   const activeGeometry = !completed ? parsed[step] : null;
 
-  // Reset when character changes
+  // Reset when character or initial guidance changes
   useEffect(() => {
+    setGuidance(initialGuidance);
     setStep(0);
     setDraftPoints([]);
     setRejectedPath('');
     setFeedback({ tone: 'idle', message: '' });
-    setHintsUsed(0);
     setShowingHint(false);
     setPracticedBefore(isKanjiPracticedWriting(character));
     consecutiveMissesRef.current = 0;
+    wrongStrokesRef.current = 0;
+    hintsUsedRef.current = 0;
     offsetSumRef.current = { x: 0, y: 0, count: 0 };
     pointerIdRef.current = null;
     pointsRef.current = [];
-  }, [character]);
+  }, [character, initialGuidance]);
 
   useEffect(() => {
     return () => {
@@ -140,9 +158,10 @@ export default function KanjiWritingCanvas({
     setDraftPoints([]);
     setRejectedPath('');
     setFeedback({ tone: 'idle', message: '' });
-    setHintsUsed(0);
     setShowingHint(false);
     consecutiveMissesRef.current = 0;
+    wrongStrokesRef.current = 0;
+    hintsUsedRef.current = 0;
     offsetSumRef.current = { x: 0, y: 0, count: 0 };
     pointerIdRef.current = null;
     pointsRef.current = [];
@@ -150,7 +169,7 @@ export default function KanjiWritingCanvas({
 
   function triggerHint(auto = false) {
     if (completed || !active) return;
-    setHintsUsed(v => v + 1);
+    hintsUsedRef.current += 1;
     setShowingHint(true);
     setHintPulse(v => v + 1);
     if (!auto) {
@@ -261,23 +280,39 @@ export default function KanjiWritingCanvas({
       const nextStep = step + 1;
       setStep(nextStep);
       if (nextStep >= strokes.length) {
+        const usedHints = hintsUsedRef.current;
         markKanjiPracticedWriting(character);
         setPracticedBefore(true);
         onPracticed?.();
+        if (onAttemptComplete) {
+          onAttemptComplete({
+            hintsUsed: usedHints,
+            wrongStrokes: wrongStrokesRef.current,
+            guidance,
+          });
+        } else {
+          recordKanjiWriteOutcome(
+            character,
+            guidance === 'recall' && usedHints === 0 && wrongStrokesRef.current <= 1
+              ? 'clean'
+              : 'practiced',
+          );
+        }
         setFeedback({
           tone: 'done',
           message:
-            hintsUsed === 0
+            usedHints === 0
               ? t('Selesai · tanpa petunjuk!', 'Completed · no hints needed!')
               : t(
-                  `Selesai · ${hintsUsed} petunjuk dipakai.`,
-                  `Completed · ${hintsUsed} ${hintsUsed === 1 ? 'hint' : 'hints'} used.`,
+                  `Selesai · ${usedHints} petunjuk dipakai.`,
+                  `Completed · ${usedHints} ${usedHints === 1 ? 'hint' : 'hints'} used.`,
                 ),
         });
       } else {
         setFeedback({ tone: 'idle', message: '' });
       }
     } else {
+      wrongStrokesRef.current += 1;
       consecutiveMissesRef.current += 1;
       setRejectedPath(pointsToSvgPath(drawn));
       clearTimeout(rejectTimerRef.current);
@@ -495,7 +530,7 @@ export default function KanjiWritingCanvas({
             <Lightbulb size={15} aria-hidden="true" />
             <span>{t('Petunjuk', 'Hint')}</span>
           </button>
-        ) : nextLevel ? (
+        ) : nextLevel && !hideProgressionAction ? (
           <button
             type="button"
             className="primary-button kanji-writing-next-btn"
@@ -544,7 +579,7 @@ export default function KanjiWritingCanvas({
         </button>
       </div>
 
-      {practicedBefore && (
+      {practicedBefore && !hidePracticedBadge && (
         <p className="kanji-written-badge">
           <Check size={13} aria-hidden="true" />
           <span>{t('Pernah ditulis', 'Practiced writing')}</span>

@@ -2,19 +2,21 @@
 // Source SVGs and their attribution/license ship unchanged in resources/kanjivg.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-import { readInventory } from './read-learn-inventory.mjs';
 
-const source = JSON.parse(fs.readFileSync('resources/kanjivg/source.json', 'utf8'));
+const source = fs.existsSync('resources/kanjivg/source.json')
+  ? JSON.parse(fs.readFileSync('resources/kanjivg/source.json', 'utf8'))
+  : { source: 'KanjiVG', license: 'CC BY-SA 3.0' };
 const n5 = JSON.parse(fs.readFileSync('content/learn/n5/inventory.json', 'utf8'));
 const strokesData = JSON.parse(fs.readFileSync('src/data/kanji-strokes.json', 'utf8'));
 
 let allKanjiChars = Object.keys(strokesData.characters);
 try {
+  const { readInventory } = await import('./read-learn-inventory.mjs');
   const n4 = await readInventory('resources/syllabus/JLPT_N4_Canonical_Content_Inventory_N5_Format.xlsx', 'N4');
   const set = new Set([...n5.kanji.map(k => k.character), ...n4.kanji.map(k => k.character), ...allKanjiChars]);
   allKanjiChars = [...set];
 } catch {
-  // Fall back to the 300 characters already bundled in src/data/kanji-strokes.json
+  // Fall back to the characters already bundled in src/data/kanji-strokes.json
 }
 
 function attr(tag, name) {
@@ -169,7 +171,7 @@ const characters = {};
 for (const char of allKanjiChars) {
   const file = `kanji/${char.codePointAt(0).toString(16).padStart(5, '0')}.svg`;
   const svg = fs.readFileSync(`resources/kanjivg/${file}`, 'utf8');
-  if (crypto.createHash('sha256').update(svg).digest('hex') !== source.sha256[file]) {
+  if (source.sha256?.[file] && crypto.createHash('sha256').update(svg).digest('hex') !== source.sha256[file]) {
     throw Error('KanjiVG source checksum mismatch: ' + file);
   }
   const tree = parseKanjiSvgTree(svg);

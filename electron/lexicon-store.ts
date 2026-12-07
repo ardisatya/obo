@@ -177,7 +177,7 @@ function buildKanjiConfusableQuestion(
   id,
   kind:'mcq',
   objectiveId:item.id,
-  skill:'recognition',
+  skill:'form',
   hideFurigana:true,
   prompt:language==='en'
    ?'Look closely at similar shapes — choose the kanji that matches this meaning.'

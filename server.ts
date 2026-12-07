@@ -8,7 +8,7 @@ import { parse as parseEnv } from 'dotenv';
 import { z } from 'zod';
 import type { SpeakingCredentials } from './electron/speaking-service';
 import type { DictionaryEntry, ExplainInput, Settings } from './src/shared';
-import { startVocabV2PreviewServer } from './scripts/vocab-v2-preview-server';
+import { startKanjiReviewServer } from './scripts/kanji-preview-server';
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || 3000);
@@ -253,7 +253,7 @@ async function bootstrap() {
   ].every((rel) => fsSync.existsSync(path.join(ROOT, rel)));
 
   if (!hasFullCore) {
-    await startVocabV2PreviewServer(ROOT, PORT);
+    await startKanjiReviewServer(ROOT, PORT);
     return;
   }
 

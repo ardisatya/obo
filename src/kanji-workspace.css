@@ -167,13 +167,103 @@
 .kanji-confusable-copy>strong{font-size:var(--text-sm);font-weight:600;line-height:1.4;}
 .kanji-confusable-copy>span{font-size:var(--text-xs);line-height:1.55;color:var(--muted);overflow-wrap:anywhere;}
 
+/* Fase 2 Pilar 4: Personal offline mnemonic note */
+.kanji-note-section{padding-top:var(--space-4);border-top:1px solid var(--border);}
+.kanji-note-trigger{display:inline-flex;align-items:center;gap:var(--space-2);min-height:40px;padding:6px var(--space-3);border:1px dashed var(--border);border-radius:var(--radius-control);background:transparent;color:var(--muted);font-size:var(--text-xs);font-weight:600;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
+.kanji-note-trigger:hover{background:var(--surface-subtle);border-color:var(--focus);color:var(--ink);}
+.kanji-note-saved{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface-subtle);}
+.kanji-note-saved-copy{display:flex;flex-direction:column;gap:4px;min-width:0;}
+.kanji-note-saved-copy>p{margin:0;font-size:var(--text-sm);line-height:1.6;color:var(--ink);overflow-wrap:anywhere;}
+.kanji-note-label{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-xs);font-weight:700;color:var(--mint-ink);}
+.kanji-note-editor{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-3) var(--space-4);border:1px solid var(--focus);border-radius:var(--radius-control);background:var(--surface);}
+.kanji-note-editor textarea{width:100%;padding:var(--space-2) var(--space-3);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface-subtle);color:var(--ink);font:inherit;font-size:var(--text-sm);line-height:1.6;resize:vertical;}
+.kanji-note-editor textarea:focus{outline:none;border-color:var(--focus);background:var(--surface);}
+.kanji-note-actions{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;}
+.kanji-note-actions>button{min-height:36px;padding:4px var(--space-3);font-size:var(--text-xs);}
+
 .kanji-score{font-size:var(--text-sm);line-height:1.8;color:var(--muted);margin-top:auto;}
 .kanji-reference-note{display:grid;justify-items:start;gap:var(--space-2);font-size:var(--text-sm);line-height:1.8;color:var(--muted);}
 .kanji-session-footer{display:flex;justify-content:space-between;align-items:center;gap:var(--space-5);border-top:1px solid var(--border);padding-top:var(--space-4);margin-top:var(--space-6);}
 .kanji-session-footer>button{min-height:44px;}
 .kanji-session-footer>p{font-size:var(--text-sm);color:var(--muted);line-height:1.8;text-align:center;}
 .kanji-session-footer>.primary-button>span{font-weight:400;}
-@media(prefers-reduced-motion:reduce){.kanji-writing-rejected{animation:none;}}
+
+/* Fase 2 Pilar 3: Write-from-Context Active Drill */
+.kanji-write-drill{min-width:0;display:flex;flex-direction:column;gap:var(--space-5);}
+.kanji-drill-header{display:flex;align-items:center;gap:var(--space-5);padding-bottom:var(--space-4);border-bottom:1px solid var(--border);}
+.kanji-drill-header>.text-button{min-height:44px;flex-shrink:0;}
+.kanji-drill-title-group{display:flex;align-items:baseline;gap:var(--space-3);flex-wrap:wrap;border-left:1px solid var(--border);padding-left:var(--space-5);min-width:0;}
+.kanji-drill-title-group>h1{display:inline-flex;align-items:center;gap:var(--space-2);margin:0;font-size:var(--text-lg);font-weight:700;line-height:1.4;color:var(--ink);}
+.kanji-drill-title-group>h1:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--radius-control);}
+.kanji-drill-title-group>p{margin:0;font-size:var(--text-sm);color:var(--muted);line-height:1.6;}
+.kanji-drill-counter{margin-left:auto;flex-shrink:0;padding:4px var(--space-3);border-radius:var(--radius-pill);background:var(--surface-subtle);color:var(--muted);font-size:var(--text-xs);font-weight:600;}
+
+.kanji-drill-progress{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;}
+.kanji-drill-segments{flex:1;min-width:200px;display:flex;align-items:center;gap:6px;}
+.kanji-drill-segment{flex:1;height:6px;border-radius:var(--radius-pill);background:var(--border);transition:background var(--duration-fast) var(--ease-out),transform var(--duration-fast) var(--ease-out);}
+.kanji-drill-segment.is-current{background:var(--action);transform:scaleY(1.35);}
+.kanji-drill-segment.is-clean{background:var(--focus);}
+.kanji-drill-segment.is-hesitant{background:var(--sand);}
+.kanji-drill-segment.is-skipped{background:color-mix(in srgb,var(--muted) 45%,transparent);}
+.kanji-drill-stats{margin:0;display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:600;color:var(--muted);}
+
+.kanji-drill-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.95fr);gap:var(--space-6);align-items:stretch;}
+.kanji-drill-prompt-card{min-width:0;display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);border:1px solid var(--border);border-radius:var(--radius-popover);background:var(--surface);}
+.kanji-drill-kicker{align-self:flex-start;padding:4px var(--space-3);border-radius:var(--radius-pill);background:var(--sky);color:var(--ink);font-size:var(--text-xs);font-weight:600;}
+.kanji-drill-sentence-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4);}
+.kanji-drill-sentence{margin:0;flex:1;min-width:0;font:400 clamp(1.35rem,2.2vw,1.8rem)/1.9 var(--font-japanese);color:var(--ink);overflow-wrap:anywhere;}
+.kanji-drill-blank{display:inline-grid;place-items:center;min-width:1.45em;height:1.45em;margin:0 3px;padding:0 4px;border:2px dashed var(--focus);border-radius:var(--radius-control);background:var(--surface-subtle);color:var(--focus);font-weight:600;vertical-align:middle;line-height:1;transition:background var(--duration-fluid) var(--ease-out),border-color var(--duration-fluid) var(--ease-out),color var(--duration-fluid) var(--ease-out),transform var(--duration-fluid) var(--ease-out);}
+.kanji-drill-blank.is-revealed{border-style:solid;border-color:var(--focus);background:var(--mint);color:var(--mint-ink);transform:scale(1.06);}
+.kanji-drill-translation{margin:0;font-size:var(--text-lg);line-height:1.7;color:var(--muted);}
+
+.kanji-drill-clues{margin-top:auto;padding-top:var(--space-4);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:var(--space-3);}
+.kanji-drill-clue-item{display:flex;flex-direction:column;gap:4px;}
+.kanji-drill-clue-label{font-size:var(--text-xs);font-weight:600;color:var(--muted);}
+.kanji-drill-clue-word-row{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3);}
+.kanji-drill-clue-word{padding:2px var(--space-3);border-radius:var(--radius-control);background:var(--sky);color:var(--ink);font:500 var(--text-title)/1.6 var(--font-japanese);}
+.kanji-drill-clue-reading{font:400 var(--text-lg)/1.6 var(--font-japanese);color:var(--muted);}
+.kanji-drill-clue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);}
+.kanji-drill-clue-value{font-size:var(--text-base);font-weight:600;color:var(--ink);line-height:1.5;}
+.kanji-drill-readings{display:flex;flex-wrap:wrap;gap:var(--space-3);font-size:var(--text-sm);color:var(--muted);}
+.kanji-drill-readings>span{display:inline-flex;align-items:baseline;gap:6px;}
+.kanji-drill-readings em{font-style:normal;font-size:var(--text-xs);font-weight:700;padding:2px 8px;border-radius:var(--radius-pill);background:var(--surface-subtle);color:var(--ink);}
+.kanji-drill-readings b{font:400 var(--text-base)/1.5 var(--font-japanese);color:var(--ink);}
+
+.kanji-drill-verdict{display:flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-4);border-radius:var(--radius-control);font-size:var(--text-sm);font-weight:600;line-height:1.5;}
+.kanji-drill-verdict.is-clean{background:var(--mint);color:var(--mint-ink);}
+.kanji-drill-verdict.is-hesitant{background:var(--sand);color:var(--ink);}
+.kanji-drill-canvas-panel{justify-content:center;}
+
+.kanji-drill-footer{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--border);}
+.kanji-drill-footer>button{min-height:44px;}
+
+.kanji-drill-empty{padding:var(--space-8);border:1px solid var(--border);border-radius:var(--radius-popover);background:var(--surface);text-align:center;display:flex;flex-direction:column;align-items:center;gap:var(--space-4);color:var(--muted);}
+
+.kanji-drill-recap{display:flex;flex-direction:column;gap:var(--space-5);}
+.kanji-drill-recap-hero{display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--space-6);align-items:center;padding:var(--space-6);border-radius:var(--radius-popover);background:var(--mint);color:var(--mint-ink);}
+.kanji-drill-recap-score{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:var(--space-5);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);text-align:center;}
+.kanji-drill-recap-score>strong{font-size:clamp(2rem,3.4vw,2.75rem);font-weight:700;line-height:1.1;}
+.kanji-drill-recap-score>span{font-size:var(--text-xs);font-weight:600;color:var(--muted);}
+.kanji-drill-recap-copy{display:flex;flex-direction:column;gap:var(--space-2);min-width:0;}
+.kanji-drill-recap-copy>h2{margin:0;font-size:var(--text-title);line-height:1.4;}
+.kanji-drill-recap-copy>p{margin:0;font-size:var(--text-base);line-height:1.65;opacity:.9;}
+.kanji-drill-recap-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin-top:var(--space-3);}
+.kanji-drill-recap-actions>button{min-height:44px;}
+
+.kanji-drill-recap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-3);}
+.kanji-drill-recap-row{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);}
+.kanji-drill-recap-glyph{display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;border-radius:var(--radius-control);background:var(--sky);color:var(--ink);font:500 var(--text-title)/1 var(--font-japanese);}
+.kanji-drill-recap-row.is-clean .kanji-drill-recap-glyph{background:var(--mint);color:var(--mint-ink);}
+.kanji-drill-recap-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.kanji-drill-recap-meta>strong{font-size:var(--text-sm);font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.kanji-drill-recap-meta>small{font-size:var(--text-xs);color:var(--muted);line-height:1.4;}
+.kanji-drill-status-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:600;flex-shrink:0;}
+.kanji-drill-status-pill.is-clean{background:var(--mint);color:var(--mint-ink);}
+.kanji-drill-status-pill.is-hesitant{background:var(--sand);color:var(--ink);}
+.kanji-drill-status-pill.is-skipped{background:var(--surface-subtle);color:var(--muted);}
+.kanji-drill-inspect-btn{min-height:36px;padding:0 var(--space-2);font-size:var(--text-xs);flex-shrink:0;}
+
+@media(prefers-reduced-motion:reduce){.kanji-writing-rejected{animation:none;}.kanji-drill-blank.is-revealed{transform:none;}}
 @media(max-width:1200px){.kanji-workspace-session{grid-template-columns:1fr;gap:var(--space-2);}.kanji-workspace-session>p{text-align:center;}.kanji-workspace-header{gap:var(--space-4);}.kanji-workspace-header>p{padding-left:var(--space-4);}.kanji-workspace-body{grid-template-columns:minmax(250px,1fr) minmax(0,1.65fr);}.kanji-example{grid-template-columns:1fr;gap:var(--space-3);}.kanji-teaching{padding-left:var(--space-6);}}
-@media(max-width:850px){.kanji-workspace-page>.learn-shell{padding:var(--space-4) var(--space-5) var(--space-6);}.kanji-workspace-header{flex-wrap:wrap;gap:var(--space-2) var(--space-4);}.kanji-workspace-header>p{flex:1;}.kanji-header-actions{margin-left:0;}.kanji-workspace-body{grid-template-columns:1fr;margin-top:var(--space-5);}.kanji-identity{padding:var(--space-5);}.kanji-reference-readings{max-width:320px;}.kanji-teaching{border-left:0;border-top:1px solid var(--border);padding:var(--space-5) 0 0;}.kanji-example{grid-template-columns:minmax(120px,.7fr) minmax(0,2fr);gap:var(--space-4);}.kanji-teaching>h2{font-size:var(--text-lg);}.kanji-session-footer{flex-wrap:wrap;gap:var(--space-3);}.kanji-session-footer>p{order:3;width:100%;}.kanji-session-footer>button{flex:1 1 180px;}}
-@media(max-width:550px){.kanji-example{grid-template-columns:1fr;}.kanji-workspace-header>p{flex-basis:100%;border:0;padding:0;}}
+@media(max-width:850px){.kanji-workspace-page>.learn-shell{padding:var(--space-4) var(--space-5) var(--space-6);}.kanji-workspace-header{flex-wrap:wrap;gap:var(--space-2) var(--space-4);}.kanji-workspace-header>p{flex:1;}.kanji-header-actions{margin-left:0;}.kanji-workspace-body{grid-template-columns:1fr;margin-top:var(--space-5);}.kanji-identity{padding:var(--space-5);}.kanji-reference-readings{max-width:320px;}.kanji-teaching{border-left:0;border-top:1px solid var(--border);padding:var(--space-5) 0 0;}.kanji-example{grid-template-columns:minmax(120px,.7fr) minmax(0,2fr);gap:var(--space-4);}.kanji-teaching>h2{font-size:var(--text-lg);}.kanji-session-footer{flex-wrap:wrap;gap:var(--space-3);}.kanji-session-footer>p{order:3;width:100%;}.kanji-session-footer>button{flex:1 1 180px;}.kanji-drill-header{flex-wrap:wrap;gap:var(--space-3);}.kanji-drill-title-group{border:0;padding:0;flex:1;}.kanji-drill-body{grid-template-columns:1fr;}.kanji-drill-recap-hero{grid-template-columns:1fr;}}
+@media(max-width:550px){.kanji-example{grid-template-columns:1fr;}.kanji-workspace-header>p{flex-basis:100%;border:0;padding:0;}.kanji-drill-clue-grid{grid-template-columns:1fr;}.kanji-drill-footer{flex-wrap:wrap;}.kanji-drill-footer>button{flex:1 1 160px;}}

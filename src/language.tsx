@@ -1,17 +1,35 @@
-import {createContext,useContext,useMemo,type ReactNode} from 'react';
-import type {AppLanguage} from './shared';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 
-const translations=(language:AppLanguage)=>({
-  language,
-  locale:language==='en'?'en-US':'id-ID',
-  t:(indonesian:string,english:string)=>language==='en'?english:indonesian,
+export type UiLanguage = 'id' | 'en';
+
+type LanguageCtx = {
+  language: UiLanguage;
+  setLanguage: (lang: UiLanguage) => void;
+  t: (idText: string, enText: string) => string;
+};
+
+const LanguageContext = createContext<LanguageCtx>({
+  language: 'id',
+  setLanguage: () => {},
+  t: (idText) => idText,
 });
-const LanguageContext=createContext(translations('id'));
 
-export function LanguageProvider({language,children}:{language:AppLanguage;children:ReactNode}){
-  const value=useMemo(()=>translations(language),[language]);
-  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
+export function LanguageProvider({
+  initial = 'id',
+  children,
+}: {
+  initial?: UiLanguage;
+  children: ReactNode;
+}) {
+  const [language, setLanguage] = useState<UiLanguage>(initial);
+  const t = (idText: string, enText: string) => (language === 'en' ? enText : idText);
+  return (
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+      {children}
+    </LanguageContext.Provider>
+  );
 }
 
-export const useLanguage=()=>useContext(LanguageContext);
-export {translations};
+export function useLanguage(): LanguageCtx {
+  return useContext(LanguageContext);
+}

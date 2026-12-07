@@ -1,11 +1,13 @@
-import {useEffect,useRef,useState,type KeyboardEvent,type ReactNode,type Ref} from 'react';
-import {ArrowRight,BookmarkCheck,Check,ChevronDown,Layers,Repeat,Search,X} from 'lucide-react';
+import {useEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode,type Ref} from 'react';
+import {ArrowRight,BookmarkCheck,Check,ChevronDown,Grid2x2,Layers,List,PenTool,Repeat,Search,X} from 'lucide-react';
 import type {LearnCourseId} from './learn-shared';
 import type {LexiconSearchHit,LexiconUnit,TrackCatalog} from './lexicon-shared';
 import {Japanese} from './LearnJapanese';
 import LexiconAudioButton from './LexiconAudioButton';
+import KanjiMasteryMap from './KanjiMasteryMap';
 import strokeData from './data/kanji-strokes.json';
 import {useLanguage} from './language';
+import {readWriteMasteryMap,subscribeKanjiMastery} from './utils/kanji-mastery';
 import './vocabulary-home.css';
 import './kanji-home.css';
 
@@ -24,15 +26,29 @@ type Props={
  onOpenSearchHit?:(hit:LexiconSearchHit)=>void;
  onUnitReview?:()=>void;
  onWeakPractice?:()=>void;
+ onWriteDrill?:()=>void;
+ onOpenKanjiItem?:(itemId:string,unitId:string)=>void;
+ onStartSmartWriteDrill?:(itemIds:string[],title:string)=>void;
+ onImportToFlashcards?:(itemIds:string[])=>void;
+ viewMode?: 'unit'|'map';
+ onViewModeChange?:(mode:'unit'|'map')=>void;
+ refreshNonce?:number;
 };
 const strokes:Record<string,string[]>=strokeData.characters;
 const strokeLabel=(term:string,t:(id:string,en:string)=>string)=>strokes[term]?t(`${strokes[term].length} goresan`,`${strokes[term].length} strokes`):t('Data goresan belum tersedia','Stroke order unavailable');
 
 /** Browsing characters never saves a position, records study or starts a practice. */
-export default function KanjiHome({course,catalog,detail,level,unitId,busy,words,headingRef,onUnit,onSession,onOpenSearchHit,onUnitReview,onWeakPractice}:Props){
+export default function KanjiHome({course,catalog,detail,level,unitId,busy,words,headingRef,onUnit,onSession,onOpenSearchHit,onUnitReview,onWeakPractice,onWriteDrill,onOpenKanjiItem,onStartSmartWriteDrill,onImportToFlashcards,viewMode:controlledViewMode,onViewModeChange,refreshNonce=0}:Props){
  const {t}=useLanguage();
  const {unit,items,batches,progress,unitReview,weakItemIds=[]}=detail;
+ const writableCount=items.filter(item=>Boolean(strokes[item.term]?.length)).length;
  const referenceCount=catalog.units.filter(value=>!value.available).length;
+ const [internalViewMode,setInternalViewMode]=useState<'unit'|'map'>('unit');
+ const viewMode=controlledViewMode??internalViewMode;
+ const setViewMode=(mode:'unit'|'map')=>{setInternalViewMode(mode);onViewModeChange?.(mode);};
+ const [masteryTick,setMasteryTick]=useState(0);
+ useEffect(()=>subscribeKanjiMastery(()=>setMasteryTick(n=>n+1)),[]);
+ const writeMap=useMemo(()=>readWriteMasteryMap(),[masteryTick]);
  const [selectedId,setSelectedId]=useState<string>();
  const selected=batches.find(batch=>batch.id===selectedId)??batches.find(batch=>batch.itemIds.some(id=>!progress[id]?.completed))??batches[0];
  const sessionItems=selected?.itemIds.map(id=>items.find(item=>item.id===id)!).filter(Boolean)??[];
@@ -72,16 +88,28 @@ export default function KanjiHome({course,catalog,detail,level,unitId,busy,words
     <h1 ref={headingRef} tabIndex={-1}>{t('Kanji Jepang','Japanese Kanji')}</h1>
     <p>{t(`${catalog.units.length} unit ${level} · ${catalog.total} kanji dalam inventaris`,`${catalog.units.length} ${level} ${catalog.units.length===1?'unit':'units'} · ${catalog.total} kanji`)}</p>
    </div>
-   <div className="vocabulary-search-box" role="search">
-    <Search size={16} aria-hidden="true"/>
-    <input
-     type="search"
-     value={query}
-     onChange={event=>setQuery(event.target.value)}
-     placeholder={t('Cari kanji, on/kun, atau arti lintas unit…','Search kanji, readings, or meanings…')}
-     aria-label={t('Cari kanji lintas unit','Search kanji across units')}
-    />
-    {query&&<button type="button" className="vocabulary-search-clear" aria-label={t('Hapus pencarian','Clear search')} onClick={()=>setQuery('')}><X size={15}/></button>}
+   <div className="kanji-home-head-tools">
+    {onOpenKanjiItem&&<div className="kanji-view-switch" role="group" aria-label={t('Mode tampilan kanji','Kanji view mode')}>
+     <button type="button" aria-pressed={viewMode==='unit'} onClick={()=>setViewMode('unit')}>
+      <List size={14} aria-hidden="true"/>
+      <span>{t('Per Unit','By Unit')}</span>
+     </button>
+     <button type="button" aria-pressed={viewMode==='map'} onClick={()=>{setQuery('');setViewMode('map');}}>
+      <Grid2x2 size={14} aria-hidden="true"/>
+      <span>{t('Peta Kanji','Mastery Map')}</span>
+     </button>
+    </div>}
+    <div className="vocabulary-search-box" role="search">
+     <Search size={16} aria-hidden="true"/>
+     <input
+      type="search"
+      value={query}
+      onChange={event=>setQuery(event.target.value)}
+      placeholder={t('Cari kanji, on/kun, atau arti lintas unit…','Search kanji, readings, or meanings…')}
+      aria-label={t('Cari kanji lintas unit','Search kanji across units')}
+     />
+     {query&&<button type="button" className="vocabulary-search-clear" aria-label={t('Hapus pencarian','Clear search')} onClick={()=>setQuery('')}><X size={15}/></button>}
+    </div>
    </div>
   </header>
   <div className="learn-course-progress lexicon-course-progress vocabulary-progress">
@@ -114,7 +142,7 @@ export default function KanjiHome({course,catalog,detail,level,unitId,busy,words
       <ArrowRight size={15} aria-hidden="true"/>
      </button>
     </li>)}</ul>}
-  </section>:<>
+  </section>:viewMode==='map'&&onOpenKanjiItem?<KanjiMasteryMap course={course} busy={busy} refreshNonce={refreshNonce} onOpenKanjiItem={onOpenKanjiItem} onStartSmartWriteDrill={(ids,title)=>onStartSmartWriteDrill?.(ids,title)} onImportToFlashcards={ids=>onImportToFlashcards?.(ids)}/>:<>
   <div className="vocabulary-unit-bar"><div className="vocabulary-unit-picker"><label htmlFor="kanji-unit">{t("Unit kanji","Kanji unit")}</label><select id="kanji-unit" value={unitId} disabled={busy} onChange={event=>onUnit(event.target.value)}>{catalog.units.map(value=><option key={value.id} value={value.id}>Unit {value.id.slice(1)} · {value.title}{value.available?'':t(" · Referensi (Inggris)"," · Reference (English)")}</option>)}</select><ChevronDown size={16} aria-hidden="true"/></div>{referenceCount>0&&<p>{t(`${referenceCount} unit tersedia sebagai referensi (Inggris)`,`${referenceCount} units are available as English references`)}</p>}</div>
   {unit.id!==unitId?<p className="vocabulary-loading" role="status">{t(`Menyiapkan Unit ${unitId.slice(1)}…`,`Loading Unit ${unitId.slice(1)}…`)}</p>:!batches.length?<section className="vocabulary-directory"><header><h2>Unit {unit.id.slice(1)} · {unit.title}</h2><span className="learn-badge">{t("Referensi sumber (Inggris)","Source reference (English)")}</span><p>{t(`Semua ${items.length} kanji dapat dibaca. Materi Indonesia dan latihan untuk unit ini belum tersedia.`,`Read all ${items.length} kanji as a reference. This unit has no lessons or practice yet.`)}</p></header>{words}</section>:<div className="kanji-home-layout">
    <section className="kanji-home-syllabus" aria-label={t('Sesi kanji','Kanji sessions')}><h2 tabIndex={-1}>{batches.length>1?t('Pilih sesi','Choose a session'):t('Belajar dalam satu sesi','Study in one session')}</h2>
@@ -122,10 +150,12 @@ export default function KanjiHome({course,catalog,detail,level,unitId,busy,words
     {selected&&<p className="kanji-home-session">{selected.title} · {sessionItems.length} kanji · {sessionItems.reduce((sum,item)=>sum+item.questionCount,0)} {t('soal','questions')} <span className="kanji-home-session-status">{started||completed?t(`${completed}/${sessionItems.length} dipelajari`,`${completed}/${sessionItems.length} studied`):t("Belum dimulai","Not started")}</span></p>}
     <div className="kanji-catalog-list" aria-label={t("Daftar pratinjau kanji","Kanji preview list")}>{sessionItems.map((item,index)=>{
      const status=progress[item.id];
+     const writeStatus=writeMap[item.term]?.status;
      return <button key={item.id} ref={element=>{if(element)rows.current.set(item.id,element);else rows.current.delete(item.id);}} className="kanji-catalog-row" aria-label={t(`Pratinjau kanji ${item.term}`,`Preview kanji ${item.term}`)} aria-pressed={character?.id===item.id} aria-controls="kanji-home-preview" onClick={()=>setCharacterId(item.id)} onKeyDown={event=>key(event,index)}>
       <span className="kanji-catalog-character" lang="ja">{item.term}</span>
       <span className="kanji-catalog-meaning">{item.meaning}</span>
       <span className="kanji-catalog-meta">
+       {writeStatus==='fluent'&&<span className="kanji-written-pill" title={t('Lancar ditulis dari ingatan','Fluent recall writing')}><PenTool size={11} aria-hidden="true"/></span>}
        {item.inFlashcards&&<span className="vocabulary-search-saved" title={t('Sudah di Hafalan','In Flashcards')}><BookmarkCheck size={12} aria-hidden="true"/></span>}
        {status?.mastered?<span className="vocabulary-session-status complete" aria-label={t('Dikuasai','Mastered')}><Check size={12}/></span>:status?.needsReview?<span className="vocabulary-session-status review" aria-label={t('Perlu diulang','Review')}><Repeat size={12}/></span>:null}
        <span className="kanji-catalog-strokes">{strokeLabel(item.term,t)}</span>
@@ -159,10 +189,10 @@ export default function KanjiHome({course,catalog,detail,level,unitId,busy,words
     <button className="primary-button kanji-home-entry" disabled={busy} onClick={()=>onSession(selected)}>{action}<ArrowRight size={17}/></button>
    </section>}
   </div>}
-  {unit.id===unitId&&batches.length>0&&(unitReview||weakItemIds.length>0)&&<section className="vocabulary-unit-review-strip" aria-label={t('Latihan penguatan kanji unit','Unit kanji reinforcement practice')}>
+  {unit.id===unitId&&batches.length>0&&(unitReview||weakItemIds.length>0||(onWriteDrill&&writableCount>0))&&<section className="vocabulary-unit-review-strip" aria-label={t('Latihan penguatan kanji unit','Unit kanji reinforcement practice')}>
    <div className="vocabulary-review-strip-head">
     <h3>{t('Uji & perkuat kanji unit ini','Review & strengthen this unit')}</h3>
-    <p>{t('Latihan acak untuk menguji bacaan kanji dalam konteks kalimat tanpa furigana.','Shuffled drills testing kanji readings in sentence context without furigana.')}</p>
+    <p>{t('Latihan acak untuk menguji bacaan & tulisan kanji langsung dalam konteks kalimat.','Shuffled drills testing kanji reading & recall writing directly in sentence context.')}</p>
    </div>
    <div className="vocabulary-review-grid">
     {unitReview&&onUnitReview&&<div className="vocabulary-review-card">
@@ -175,6 +205,17 @@ export default function KanjiHome({course,catalog,detail,level,unitId,busy,words
       <p>{t(`${unitReview.questionCount} soal acak · pilihan ganda & ketik bacaan kanji`,`${unitReview.questionCount} shuffled questions · MCQ & typed kanji reading`)}</p>
      </div>
      <button type="button" className="secondary-button" disabled={busy} onClick={onUnitReview}>{unitReview.inProgress?t('Lanjutkan mini-review','Continue mini-review'):t('Mulai mini-review','Start mini-review')}<ArrowRight size={15}/></button>
+    </div>}
+    {onWriteDrill&&writableCount>0&&<div className="vocabulary-review-card">
+     <span className="vocabulary-review-icon" aria-hidden="true"><PenTool size={18}/></span>
+     <div className="vocabulary-review-copy">
+      <div className="vocabulary-review-title-row">
+       <strong>{t(`Latih tulis Unit ${unit.id.slice(1)}`,`Unit ${unit.id.slice(1)} write drill`)}</strong>
+       <span className="vocabulary-review-pill">{t('Mode Ingatan','Recall mode')}</span>
+      </div>
+      <p>{t(`Tulis ${writableCount} kanji dari konteks kalimat tanpa contekan`,`Write ${writableCount} kanji from sentence context without hints`)}</p>
+     </div>
+     <button type="button" className="secondary-button" disabled={busy} onClick={onWriteDrill}>{t('Mulai latih tulis','Start write drill')}<ArrowRight size={15}/></button>
     </div>}
     {weakItemIds.length>0&&onWeakPractice&&<div className="vocabulary-review-card is-weak">
      <span className="vocabulary-review-icon" aria-hidden="true"><Repeat size={18}/></span>
