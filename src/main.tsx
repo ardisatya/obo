@@ -11,8 +11,11 @@ import { designSystemCss } from './design-system';
 import './style.css';
 import App from './App';
 import { bootstrapAndroidPoc } from './android/bootstrap';
+import { installWebBridge } from './web-bridge';
 if (typeof __OBO_ANDROID_POC__ !== 'undefined' && __OBO_ANDROID_POC__) {
   bootstrapAndroidPoc();
+} else if (!window.obo) {
+  installWebBridge();
 }
 const tokens = document.createElement('style');
 tokens.id = 'obo-design-tokens';

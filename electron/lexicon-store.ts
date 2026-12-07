@@ -1,11 +1,12 @@
 import type Database from 'better-sqlite3';
 import {randomUUID} from 'node:crypto';
 import type {LearnAnswerInput,LearnCourse,LearnLanguage,LearnQuestionKey} from '../src/learn-shared';
-import type {ItemTrack,LearnTrack,LexiconResource,LexiconItem,LexiconUnit,LexiconPractice,LexiconSearchHit,TrackCatalog,TrackState,TrackPosition,ItemProgress} from '../src/lexicon-shared';
+import type {ItemTrack,KanjiVocabLink,LearnTrack,LexiconAuthored,LexiconResource,LexiconItem,LexiconUnit,LexiconPractice,LexiconSearchHit,TrackCatalog,TrackState,TrackPosition,ItemProgress} from '../src/lexicon-shared';
 import type {CourseCardDraft} from '../src/study-shared';
 import {gradeProduction} from './learn-grader';
 import {makePracticeSnapshot,practiceText} from './learn-store';
 import type {Localized,PracticeSnapshot,PracticeText} from './learn-store';
+import {resolveKanjiConfusables,resolveKanjiStructure,type CourseKanjiEntry} from '../src/utils/kanji-structure';
 
 type Inventory=Pick<LearnCourse,'courseId'|'units'|'vocabulary'|'kanji'>;
 export type LexiconContent={inventory:Inventory;resource:LexiconResource};
@@ -91,12 +92,176 @@ function buildTypedReadingQuestion(
  };
 }
 
+function buildKanjiTypedReadingQuestion(
+ id:string,
+ item:LexiconAuthored,
+ language:LearnLanguage,
+):LearnQuestionKey|null{
+ const ex=item.examples.find(e=>e.word&&e.reading&&/\p{Script=Han}/u.test(e.word));
+ if(!ex||!ex.word||!ex.reading)return null;
+ const meaning=item.meaning.split(';')[0].trim();
+ const cleanSentence=plain(ex.ja);
+ const cues=[
+  language==='en'?`Kanji ${item.term} (${meaning})`:`Kanji ${item.term} (${meaning})`,
+  ...(ex.translation?[ex.translation]:[]),
+ ];
+ return {
+  id,
+  kind:'production',
+  objectiveId:item.id,
+  prompt:language==='en'
+   ?`Type the hiragana reading of 「${ex.word}」 in this sentence.`
+   :`Ketik bacaan hiragana dari 「${ex.word}」 pada kalimat berikut.`,
+  stem:cleanSentence,
+  skill:'form',
+  hideFurigana:true,
+  options:[],
+  correctOptionId:'',
+  productionKey:{
+   mode:'cued-completion',
+   template:[{before:`${ex.word} → `,after:''}],
+   cues,
+   hint:language==='en'?'Type in hiragana (or use Romaji → Hiragana).':'Ketik dalam hiragana (atau pakai tombol Romaji → Hiragana).',
+   accepted:[[ex.reading]],
+   sample:ex.reading,
+  },
+  explanation:language==='en'
+   ?`In 「${cleanSentence}」, ${ex.word} is read ${ex.reading} (kanji ${item.term}: ${meaning}).`
+   :`Pada 「${cleanSentence}」, ${ex.word} dibaca ${ex.reading} (kanji ${item.term}: ${meaning}).`,
+  optionFeedback:{},
+ };
+}
+
+function buildCourseKanjiEntries({inventory,resource}:LexiconContent):CourseKanjiEntry[]{
+ const authoredMap=new Map(resource.items.filter(x=>x.track==='kanji').map(x=>[x.id,x]));
+ return inventory.kanji.map(k=>{
+  const authored=authoredMap.get(k.id);
+  return {id:k.id,unitId:k.unitId,character:k.character,meaning:authored?.meaning||k.meaningEn,available:Boolean(authored)};
+ });
+}
+
+function buildKanjiConfusableQuestion(
+ id:string,
+ item:LexiconAuthored,
+ courseKanji:CourseKanjiEntry[],
+ language:LearnLanguage,
+):LearnQuestionKey|null{
+ const confusables=resolveKanjiConfusables(item.term,courseKanji,3);
+ if(!confusables.length)return null;
+ const distractorEntries=confusables.slice(0,2);
+ const usedChars=new Set([item.term,...distractorEntries.map(c=>c.term)]);
+ // Fill up to 4 options using nearby kanji from the same unit or course
+ const fillers=courseKanji
+  .filter(k=>!usedChars.has(k.character))
+  .sort((a,b)=>Number(b.unitId===item.unitId)-Number(a.unitId===item.unitId)||a.id.localeCompare(b.id));
+ const optionsPool:[string,string,string][]=[
+  ['A',item.term,language==='en'?`Correct — ${item.term} means “${item.meaning}”.`:`Benar — ${item.term} berarti “${item.meaning}”.`],
+ ];
+ const letters=['B','C','D'];
+ let li=0;
+ for(const conf of distractorEntries){
+  if(li>=letters.length)break;
+  optionsPool.push([letters[li++],conf.term,language==='en'?`${conf.term} means “${conf.meaning}”. ${conf.hintEn}`:`${conf.term} berarti “${conf.meaning}”. ${conf.hint}`]);
+ }
+ for(const filler of fillers){
+  if(li>=letters.length)break;
+  optionsPool.push([letters[li++],filler.character,language==='en'?`${filler.character} means “${filler.meaning}”, not “${item.meaning}”.`:`${filler.character} berarti “${filler.meaning}”, bukan “${item.meaning}”.`]);
+ }
+ if(optionsPool.length<4)return null;
+
+ const optionFeedback:Record<string,string>={};
+ for(const [optId,,fb] of optionsPool)optionFeedback[optId]=fb;
+ const leadHint=language==='en'?distractorEntries[0].hintEn:distractorEntries[0].hint;
+
+ return {
+  id,
+  kind:'mcq',
+  objectiveId:item.id,
+  skill:'recognition',
+  hideFurigana:true,
+  prompt:language==='en'
+   ?'Look closely at similar shapes — choose the kanji that matches this meaning.'
+   :'Perhatikan bentuk yang mirip — pilih kanji yang sesuai dengan arti berikut.',
+  stem:item.meaning,
+  options:optionsPool.map(([optId,text])=>({id:optId,text})),
+  correctOptionId:'A',
+  explanation:language==='en'
+   ?`${item.term} means “${item.meaning}”. ${leadHint}`
+   :`${item.term} berarti “${item.meaning}”. ${leadHint}`,
+  optionFeedback,
+ };
+}
+
+function buildKanjiUnitReviewContent(
+ {inventory,resource}:LexiconContent,
+ language:LearnLanguage,
+ unitId:string,
+){
+ if(!resource.readyUnits.includes(unitId))return undefined;
+ const unit=inventory.units.find(u=>u.id===unitId);
+ if(!unit)return undefined;
+ const authored=resource.items.filter(item=>item.track==='kanji'&&item.unitId===unitId);
+ if(!authored.length)return undefined;
+
+ const courseKanji=buildCourseKanjiEntries({inventory,resource});
+ const targetTotal=Math.min(15,Math.max(authored.length,authored.length*2));
+ const questions:LearnQuestionKey[]=[];
+ const usedItemIds:string[]=[];
+ const pushItem=(id:string)=>{if(!usedItemIds.includes(id))usedItemIds.push(id);};
+
+ // 1. Typed contextual reading production questions (up to 4 for 5-kanji N5 units, up to 5 for 10-kanji N4 units)
+ const maxProd=Math.min(authored.length>=8?5:4,authored.length);
+ const step=maxProd?Math.max(1,Math.floor(authored.length/maxProd)):1;
+ const prodIds=new Set<string>();
+ for(let i=0;i<authored.length&&prodIds.size<maxProd;i+=step){
+  const item=authored[i];
+  const typed=buildKanjiTypedReadingQuestion(`${unitId}-VR-Q${questions.length+1}`,item,language);
+  if(!typed)continue;
+  prodIds.add(item.id);
+  pushItem(item.id);
+  questions.push(typed);
+ }
+
+ // 2. Up to 2 visual confusable discrimination MCQs using look-alike kanji peers as smart distractors
+ const confIds=new Set<string>();
+ for(const item of authored){
+  if(confIds.size>=2||questions.length>=targetTotal)break;
+  const disc=buildKanjiConfusableQuestion(`${unitId}-VR-Q${questions.length+1}`,item,courseKanji,language);
+  if(!disc)continue;
+  confIds.add(item.id);
+  pushItem(item.id);
+  questions.push(disc);
+ }
+
+ // 3. Add authored Q1/Q2 across all kanji in the unit until targetTotal is reached
+ for(const item of authored){
+  if(questions.length>=targetTotal)break;
+  const base=prodIds.has(item.id)?(item.questions[1]??item.questions[0]):(item.questions[0]??item.questions[1]);
+  if(!base)continue;
+  pushItem(item.id);
+  questions.push({...base,id:`${unitId}-VR-Q${questions.length+1}`,objectiveId:item.id});
+ }
+ for(const item of authored){
+  if(questions.length>=targetTotal)break;
+  const base=prodIds.has(item.id)?item.questions[0]:item.questions[1];
+  if(!base)continue;
+  pushItem(item.id);
+  questions.push({...base,id:`${unitId}-VR-Q${questions.length+1}`,objectiveId:item.id});
+ }
+
+ const title=language==='en'
+  ?`Unit ${unitId.slice(1)} Kanji Mini-Review · ${unit.title}`
+  :`Mini-review Kanji Unit ${unitId.slice(1)} · ${unit.title}`;
+ return {language,title,itemIds:usedItemIds,questions};
+}
+
 function buildUnitReviewContent(
  {inventory,resource}:LexiconContent,
  language:LearnLanguage,
  track:ItemTrack,
  unitId:string,
 ){
+ if(track==='kanji')return buildKanjiUnitReviewContent({inventory,resource},language,unitId);
  if(track!=='vocabulary'||!resource.readyUnits.includes(unitId))return undefined;
  const unit=inventory.units.find(u=>u.id===unitId);
  if(!unit)return undefined;
@@ -165,6 +330,13 @@ function buildWeakPracticeContent(
  if(!selected.length)return undefined;
  const questions:LearnQuestionKey[]=[];
  selected.forEach((item,index)=>{
+  if(track==='kanji'){
+   const typed=index%2===0?buildKanjiTypedReadingQuestion(`${unitId}-WEAK-Q${questions.length+1}`,item,language):null;
+   if(typed)questions.push(typed);
+   else if(item.questions[0])questions.push({...item.questions[0],id:`${unitId}-WEAK-Q${questions.length+1}`,objectiveId:item.id});
+   if(item.questions[1])questions.push({...item.questions[1],id:`${unitId}-WEAK-Q${questions.length+1}`,objectiveId:item.id});
+   return;
+  }
   const hasKanji=/\p{Script=Han}/u.test(item.term)&&Boolean(item.reading);
   if(track==='vocabulary'&&hasKanji&&index%2===0){
    questions.push(buildTypedReadingQuestion(`${unitId}-WEAK-Q${questions.length+1}`,item,language));
@@ -175,9 +347,9 @@ function buildWeakPracticeContent(
    questions.push({...item.questions[1],id:`${unitId}-WEAK-Q${questions.length+1}`,objectiveId:item.id});
   }
  });
- const title=language==='en'
-  ?`Review Weak Words · Unit ${unitId.slice(1)}`
-  :`Latih Kata Lemah · Unit ${unitId.slice(1)}`;
+ const title=track==='kanji'
+  ?(language==='en'?`Review Weak Kanji · Unit ${unitId.slice(1)}`:`Latih Kanji Lemah · Unit ${unitId.slice(1)}`)
+  :(language==='en'?`Review Weak Words · Unit ${unitId.slice(1)}`:`Latih Kata Lemah · Unit ${unitId.slice(1)}`);
  return {language,title,itemIds:selected.map(i=>i.id),questions};
 }
 
@@ -214,13 +386,63 @@ export class LexiconStore{
   const rows=this.db.prepare('SELECT DISTINCT itemId FROM study_course_sources WHERE courseId=? AND track=?').all(this.inventory.courseId,track) as {itemId:string}[];
   return new Set(rows.map(r=>r.itemId));
  }
+ private relatedVocabForKanji(kanjiChar:string,kanjiUnitId:string):KanjiVocabLink[]{
+  const authoredMap=new Map(this.resource.items.filter(x=>x.track==='vocabulary').map(x=>[x.id,x]));
+  const matches:Array<{rank:number;link:KanjiVocabLink}>=[];
+  const seen=new Set<string>();
+  for(const vocab of this.inventory.vocabulary){
+   if(!vocab.term.includes(kanjiChar))continue;
+   if(seen.has(vocab.term))continue;
+   seen.add(vocab.term);
+   const authored=authoredMap.get(vocab.id);
+   const available=Boolean(authored);
+   const sameUnit=vocab.unitId===kanjiUnitId;
+   const rank=(sameUnit?0:available?10:20)+Math.min(9,[...vocab.term].length);
+   matches.push({
+    rank,
+    link:{
+     itemId:vocab.id,
+     unitId:vocab.unitId,
+     term:vocab.term,
+     reading:authored?.reading||vocab.reading,
+     meaning:authored?.meaning||vocab.meaningEn,
+     available,
+    },
+   });
+  }
+  matches.sort((a,b)=>a.rank-b.rank||a.link.unitId.localeCompare(b.link.unitId)||a.link.itemId.localeCompare(b.link.itemId));
+  return matches.slice(0,6).map(m=>m.link);
+ }
+ private kanjiEntriesCache?:CourseKanjiEntry[];
+ private courseKanjiEntries():CourseKanjiEntry[]{
+  if(!this.kanjiEntriesCache){
+   this.kanjiEntriesCache=buildCourseKanjiEntries({inventory:this.inventory,resource:this.resource});
+  }
+  return this.kanjiEntriesCache;
+ }
+ private kanjiStructureFields(kanjiChar:string,unitId:string){
+  const entries=this.courseKanjiEntries();
+  const structure=resolveKanjiStructure(kanjiChar,unitId,entries);
+  const confusables=resolveKanjiConfusables(kanjiChar,entries,3);
+  return {
+   ...(structure.atomic?{atomicKanji:true}:{}),
+   ...(structure.components.length?{components:structure.components}:{}),
+   ...(structure.componentUsedIn.length?{componentUsedIn:structure.componentUsedIn}:{}),
+   ...(confusables.length?{confusables}:{}),
+  };
+ }
  item(track:ItemTrack,id:string,saved?:Set<string>):LexiconItem{
   const original=this.originals(track).find(x=>x.id===id);if(!original)throw Error('Materi tidak ditemukan.');
   const inFlashcards=(saved??this.savedItemIds(track)).has(id);
   const authored=this.authored(track,id);
-  if(authored){const {questions,...safe}=authored;return {...safe,inFlashcards,available:true,questionCount:questions.length};}
+  const kanjiExtras=track==='kanji'?(()=>{
+   const ch=(original as LearnCourse['kanji'][number]).character;
+   const relatedVocab=this.relatedVocabForKanji(ch,original.unitId);
+   return {...(relatedVocab.length?{relatedVocab}:{}),...this.kanjiStructureFields(ch,original.unitId)};
+  })():{};
+  if(authored){const {questions,...safe}=authored;return {...safe,...kanjiExtras,inFlashcards,available:true,questionCount:questions.length};}
   const word=original as LearnCourse['vocabulary'][number],kanji=original as LearnCourse['kanji'][number];
-  return {id,track,unitId:original.unitId,term:track==='kanji'?kanji.character:word.term,reading:track==='kanji'?'':word.reading,meaning:original.meaningEn,sourceMeaningEn:original.meaningEn,inFlashcards,available:false,usage:'',examples:track==='kanji'?[{word:kanji.example,reading:kanji.reading,ja:kanji.example,translation:''}]:[],questionCount:0,...(track==='kanji'?{on:kanji.on,kun:kanji.kun}:{})};
+  return {id,track,unitId:original.unitId,term:track==='kanji'?kanji.character:word.term,reading:track==='kanji'?'':word.reading,meaning:original.meaningEn,sourceMeaningEn:original.meaningEn,inFlashcards,available:false,usage:'',examples:track==='kanji'?[{word:kanji.example,reading:kanji.reading,ja:kanji.example,translation:''}]:[],questionCount:0,...(track==='kanji'?{on:kanji.on,kun:kanji.kun,...kanjiExtras}:{})};
  }
  private progress(track:ItemTrack):Record<string,ItemProgress>{
   const marks=this.db.prepare('SELECT * FROM learn_track_items WHERE courseId=? AND track=?').all(this.inventory.courseId,track) as {itemId:string;readAt:string|null;completedAt:string|null}[];
@@ -265,7 +487,9 @@ export class LexiconStore{
   };
  }
  private unitReviewSummary(track:ItemTrack,unitId:string){
-  if(track!=='vocabulary'||!this.resource.readyUnits.includes(unitId))return undefined;
+  if(!this.resource.readyUnits.includes(unitId))return undefined;
+  const authoredCount=this.resource.items.filter(x=>x.track===track&&x.unitId===unitId).length;
+  if(!authoredCount)return undefined;
   const reviewId=`${unitId}-VR`;
   const rows=this.db.prepare('SELECT id,snapshot,completedAt FROM learn_track_sessions WHERE courseId=? AND track=? AND contextId=? ORDER BY rowid DESC').all(this.inventory.courseId,track,reviewId) as {id:string;snapshot:string;completedAt:string|null}[];
   const scores:number[]=[];
@@ -276,7 +500,8 @@ export class LexiconStore{
    if(snap.questions.length)scores.push(Math.round(100*ans.filter(a=>a.correct).length/snap.questions.length));
   }
   const inProgress=Boolean(rows[0]&&!rows[0].completedAt);
-  return {id:reviewId,latest:scores[0]??null,best:scores.length?Math.max(...scores):null,questionCount:15,inProgress};
+  const questionCount=track==='kanji'?Math.min(15,Math.max(authoredCount,authoredCount*2)):15;
+  return {id:reviewId,latest:scores[0]??null,best:scores.length?Math.max(...scores):null,questionCount,inProgress};
  }
  unit(track:ItemTrack,id:string):LexiconUnit{
   const unit=this.inventory.units.find(u=>u.id===id);if(!unit)throw Error('Unit tidak ditemukan.');
@@ -292,6 +517,8 @@ export class LexiconStore{
  search(track:ItemTrack,rawQuery:string):LexiconSearchHit[]{
   const q=rawQuery.normalize('NFKC').trim().toLocaleLowerCase();
   if(!q)return [];
+  const toHira=(text:string)=>text.replace(/[\u30A1-\u30F6]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0x60));
+  const qHira=toHira(q);
   const progress=this.progress(track),saved=this.savedItemIds(track);
   const unitTitles=new Map(this.inventory.units.map(u=>[u.id,u.title]));
   const unitIndex=new Map<string,number>();
@@ -305,11 +532,14 @@ export class LexiconStore{
    const meaningL=entry.meaning.toLocaleLowerCase();
    const enL=entry.sourceMeaningEn.toLocaleLowerCase();
    const posL=(entry.guide?.pos??'').toLocaleLowerCase();
+   const onHira=toHira((entry.on??'').normalize('NFKC').toLocaleLowerCase());
+   const kunHira=toHira((entry.kun??'').normalize('NFKC').toLocaleLowerCase());
+   const exWords=entry.examples.map(e=>`${e.word??''} ${e.reading??''}`.normalize('NFKC').toLocaleLowerCase()).join(' ');
    let rank=0;
    if(termL===q||readingL===q)rank=1;
    else if(termL.startsWith(q)||readingL.startsWith(q))rank=2;
-   else if(meaningL.startsWith(q)||enL.startsWith(q))rank=3;
-   else if(termL.includes(q)||readingL.includes(q)||meaningL.includes(q)||enL.includes(q)||posL===q)rank=4;
+   else if(meaningL.startsWith(q)||enL.startsWith(q)||(track==='kanji'&&(onHira.includes(qHira)||kunHira.includes(qHira))))rank=3;
+   else if(termL.includes(q)||readingL.includes(q)||meaningL.includes(q)||enL.includes(q)||posL===q||(track==='kanji'&&exWords.includes(q)))rank=4;
    if(!rank)continue;
    const batchId=this.resource.readyUnits.includes(entry.unitId)?`${entry.unitId}-B${String(Math.floor(idx/5)+1).padStart(2,'0')}`:undefined;
    hits.push({
@@ -318,6 +548,8 @@ export class LexiconStore{
      id:entry.id,unitId:entry.unitId,unitTitle:unitTitles.get(entry.unitId)??entry.unitId,
      ...(batchId?{batchId}:{}),
      term:entry.term,reading:entry.reading,meaning:entry.meaning,
+     ...(entry.on?{on:entry.on}:{}),
+     ...(entry.kun?{kun:entry.kun}:{}),
      ...(entry.guide?.pos?{pos:entry.guide.pos}:{}),
      available:entry.available,inFlashcards:!!entry.inFlashcards,
      progress:progress[entry.id],
@@ -353,10 +585,10 @@ export class LexiconStore{
   const weakMatch=/^(U\d{2})-WEAK$/.exec(context);
   const weakIds=weakMatch?this.originals(track).filter(x=>x.unitId===weakMatch[1]&&this.progress(track)[x.id]?.needsReview).map(x=>x.id):undefined;
   const content=practiceContent({inventory:this.inventory,resource:this.resource},this.language,track,context,weakIds);
-  if(!content)throw Error(weakMatch?'Tidak ada kata yang perlu diulang di unit ini.':'Latihan untuk materi referensi belum tersedia.');
+  if(!content)throw Error(weakMatch?(track==='kanji'?'Tidak ada kanji yang perlu diulang di unit ini.':'Tidak ada kata yang perlu diulang di unit ini.'):'Latihan untuk materi referensi belum tersedia.');
   const alternate=this.alternate&&practiceContent(this.alternate.resource,this.alternate.language,track,context,weakIds);
   const {itemIds,...rawPrimary}=content;
-  const shouldInterleave=track==='vocabulary'&&rawPrimary.questions.length>2;
+  const shouldInterleave=(track==='vocabulary'||track==='kanji')&&rawPrimary.questions.length>2;
   const primary=shouldInterleave?{...rawPrimary,questions:interleavedShuffleQuestions(rawPrimary.questions)}:rawPrimary;
   const translation=alternate?{title:alternate.title,language:alternate.language,questions:alternate.questions}:undefined;
   const snapshot:Snapshot={...makePracticeSnapshot(primary,translation,{shuffleQuestions:false}),itemIds},id=randomUUID();

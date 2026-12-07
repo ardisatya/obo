@@ -18,8 +18,8 @@ it('passes checkVocabularyV2 with 100% ID/EN parity across all 40 N5+N4 units (1
   const result = await checkVocabularyV2();
   expect(result.totalItems).toBe(1500);
   expect(result.summary).toEqual([
-    'N5: 20 unit (800 kata ID/EN)',
-    'N4: 20 unit (700 kata ID/EN)',
+    'N5: 20 unit (20 authored, 0 builder · 800/800 pitch 100%)',
+    'N4: 20 unit (20 authored, 0 builder · 700/700 pitch 100%)',
   ]);
 });
 
@@ -54,19 +54,21 @@ it('attaches Vocabulary v2 guides, resolves kanjiLinks, and rejects templates or
   expect(v005.guide.kanjiLinks.map((k: any) => k.character)).toEqual(['日', '本', '人']);
   expect(v005.guide.kanjiLinks[0].kanjiId).toBe('K001');
 
+  const watashiPitch = { pattern: 'わたし', downstep: 0, label: 'Heiban [0]' };
+
   // Reject boilerplate usage
   expect(() =>
     validateVocabV2Entry(
       {
         id: 'V001',
         usage: 'Perhatikan fungsi kata dan partikel dalam contoh; jangan menerjemahkan susunan bahasa Jepang secara kata per kata.',
-        guide: { pos: 'pronoun' },
+        guide: { pos: 'pronoun', pitch: watashiPitch },
         examples: [
           { ja: '私[わたし]は学生[がくせい]です。', translation: 'A' },
           { ja: '私[わたし]の名前[なまえ]はリナです。', translation: 'B' },
         ],
       },
-      { term: '私' },
+      { term: '私', reading: 'わたし' },
       'id',
       'U01'
     )
@@ -78,7 +80,7 @@ it('attaches Vocabulary v2 guides, resolves kanjiLinks, and rejects templates or
       {
         id: 'V001',
         usage: 'Kata ganti diri.',
-        guide: { pos: 'pronoun' },
+        guide: { pos: 'pronoun', pitch: watashiPitch },
         examples: [
           { ja: '私[わたし]はリナです。', translation: 'Saya Rina.' },
           { ja: 'これは私[わたし]の本[ほん]です。', translation: 'Ini buku saya.' },
@@ -88,7 +90,7 @@ it('attaches Vocabulary v2 guides, resolves kanjiLinks, and rejects templates or
           { prompt: 'P2', stem: '（　）はリナです。', options: ['私[わたし]', 'あなた', '誰[だれ]', '何[なん]'], answer: 0, feedback: ['1', '2', '3', '4'] },
         ],
       },
-      { term: '私' },
+      { term: '私', reading: 'わたし' },
       'id',
       'U01'
     )

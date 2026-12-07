@@ -158,7 +158,7 @@ export default [
     usage: 'A person from another country relative to the country being discussed (in Japan, a non-Japanese national). Does not name a specific nationality.',
     guide: {
       pos: 'noun',
-      pitch: { pattern: 'がいこくじ↓ん', downstep: 4, label: 'Nakadaka [4]' },
+      pitch: { pattern: 'がいこく↓じん', downstep: 4, label: 'Nakadaka [4]' },
       collocations: [
         { ja: '外国人[がいこくじん]の学生[がくせい]', translation: 'foreign student' },
         { ja: '外国人[がいこくじん]旅行者[りょこうしゃ]', translation: 'foreign traveler' },
@@ -730,7 +730,7 @@ export default [
     guide: {
       pos: 'expression',
       register: 'polite',
-      pitch: { pattern: 'おはようございま↓す', downstep: 7, label: 'Nakadaka [7]' },
+      pitch: { pattern: 'おはようございま↓す', downstep: 8, label: 'Nakadaka [8]' },
       collocations: [
         { ja: '先生[せんせい]、おはようございます', translation: 'Good morning, Teacher' },
       ],
@@ -846,7 +846,7 @@ export default [
     guide: {
       pos: 'expression',
       register: 'polite',
-      pitch: { pattern: 'よろしくおねがいしま↓す', downstep: 9, label: 'Nakadaka [9]' },
+      pitch: { pattern: 'よろしくおねがいしま↓す', downstep: 10, label: 'Nakadaka [10]' },
       collocations: [
         { ja: 'どうぞよろしくお願[ねが]いします', translation: 'very pleased to meet you / please treat me well' },
         { ja: '今日[きょう]もよろしくお願[ねが]いします', translation: 'looking forward to working together today too' },
@@ -872,7 +872,7 @@ export default [
     guide: {
       pos: 'expression',
       register: 'polite',
-      pitch: { pattern: 'あり↓がとうございま↓す', downstep: 8, label: 'Nakadaka [8]' },
+      pitch: { pattern: 'ありがとうございま↓す', downstep: 9, label: 'Nakadaka [9]' },
       collocations: [
         { ja: 'どうもありがとうございます', translation: 'thank you very much' },
         { ja: 'ありがとうございました', translation: 'thank you (for what was done)' },
@@ -1062,7 +1062,7 @@ export default [
     usage: 'Interrogative word for things or details. Its reading depends on what follows: なん before d/t/n sounds or counters (何[なん]ですか, 何人[なんにん]), and なに before particles like を/が (何[なに]を食[た]べますか).',
     guide: {
       pos: 'pronoun',
-      pitch: { pattern: 'な↓ん / な↓に', downstep: 1, label: 'Atamadaka [1]' },
+      pitch: { pattern: 'な↓ん', downstep: 1, label: 'Atamadaka [1]' },
       collocations: [
         { ja: '何[なん]ですか', translation: 'what is it?' },
         { ja: '何[なに]を飲[の]みますか', translation: 'what will you drink?' },

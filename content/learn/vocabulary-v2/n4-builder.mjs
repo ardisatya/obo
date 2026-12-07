@@ -6,7 +6,8 @@ import {
   detectVerbGroup,
   stripAnn,
 } from './shared-linguistics.mjs';
-import { PITCH_MAP, SENSEI_SPECIALS, TRANSITIVITY_PAIRS } from './sensei-notes.mjs';
+import { SENSEI_SPECIALS, TRANSITIVITY_PAIRS } from './sensei-notes.mjs';
+import { lookupPitch } from './pitch-accent.mjs';
 
 const N4_ADVERBS = new Set([
   'いつか', 'そのうち', '先に', '後ほど', 'なるべく', 'できるだけ', 'ぜひ', 'きちんと', 'ちゃんと',
@@ -292,7 +293,7 @@ export async function buildN4UnitV2(unitId, locale) {
           note: locale === 'id' ? pairMeta.idNote : pairMeta.enNote,
         },
       } : {}),
-      ...(PITCH_MAP[orig.term] ? { pitch: PITCH_MAP[orig.term] } : {}),
+      ...(lookupPitch(orig.term, orig.reading) ? { pitch: lookupPitch(orig.term, orig.reading) } : {}),
       ...(isVerb ? { conjugations: conjugateAnnotatedVerb(annTerm, pos) } : {}),
       ...(collocations.length ? { collocations } : {}),
       ...(special?.trap ? { trap: special.trap } : pos === 'na-adj' ? {

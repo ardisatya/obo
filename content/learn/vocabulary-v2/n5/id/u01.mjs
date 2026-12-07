@@ -158,7 +158,7 @@ export default [
     usage: 'Menyebut orang dari negara lain relatif terhadap negara yang sedang dibicarakan (di Jepang berarti warga non-Jepang). Kata ini tidak menyebutkan satu kebangsaan spesifik.',
     guide: {
       pos: 'noun',
-      pitch: { pattern: 'がいこくじ↓ん', downstep: 4, label: 'Nakadaka [4]' },
+      pitch: { pattern: 'がいこく↓じん', downstep: 4, label: 'Nakadaka [4]' },
       collocations: [
         { ja: '外国人[がいこくじん]の学生[がくせい]', translation: 'pelajar asing' },
         { ja: '外国人[がいこくじん]旅行者[りょこうしゃ]', translation: 'wisatawan asing' },
@@ -730,7 +730,7 @@ export default [
     guide: {
       pos: 'expression',
       register: 'polite',
-      pitch: { pattern: 'おはようございま↓す', downstep: 7, label: 'Nakadaka [7]' },
+      pitch: { pattern: 'おはようございま↓す', downstep: 8, label: 'Nakadaka [8]' },
       collocations: [
         { ja: '先生[せんせい]、おはようございます', translation: 'Selamat pagi, Guru' },
       ],
@@ -846,7 +846,7 @@ export default [
     guide: {
       pos: 'expression',
       register: 'polite',
-      pitch: { pattern: 'よろしくおねがいしま↓す', downstep: 9, label: 'Nakadaka [9]' },
+      pitch: { pattern: 'よろしくおねがいしま↓す', downstep: 10, label: 'Nakadaka [10]' },
       collocations: [
         { ja: 'どうぞよろしくお願[ねが]いします', translation: 'mohon bimbingan/kerja samanya' },
         { ja: '今日[きょう]もよろしくお願[ねが]いします', translation: 'mohon kerja samanya hari ini juga' },
@@ -872,7 +872,7 @@ export default [
     guide: {
       pos: 'expression',
       register: 'polite',
-      pitch: { pattern: 'あり↓がとうございま↓す', downstep: 8, label: 'Nakadaka [8]' },
+      pitch: { pattern: 'ありがとうございま↓す', downstep: 9, label: 'Nakadaka [9]' },
       collocations: [
         { ja: 'どうもありがとうございます', translation: 'terima kasih banyak' },
         { ja: 'ありがとうございました', translation: 'terima kasih (atas yang sudah dilakukan)' },
@@ -1062,7 +1062,7 @@ export default [
     usage: 'Kata tanya untuk benda, isi, atau keterangan. Bacaannya berubah mengikuti bunyi setelahnya: なん sebelum d/t/n/angka (何[なん]ですか, 何人[なんにん]), dan なに sebelum partikel lain seperti を/が (何[なに]を食[た]べますか).',
     guide: {
       pos: 'pronoun',
-      pitch: { pattern: 'な↓ん / な↓に', downstep: 1, label: 'Atamadaka [1]' },
+      pitch: { pattern: 'な↓ん', downstep: 1, label: 'Atamadaka [1]' },
       collocations: [
         { ja: '何[なん]ですか', translation: 'apa ini/itu?' },
         { ja: '何[なに]を飲[の]みますか', translation: 'minum apa?' },

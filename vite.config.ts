@@ -13,5 +13,5 @@ export default defineConfig({
   __OBO_ANDROID_POC__:JSON.stringify(androidPoc),
  },
  ...(releaseDirectory?{build:{outDir:path.join(releaseDirectory,'dist')}}:androidPoc?{build:{outDir:'dist-android'}}:{}),
- server:{host:'127.0.0.1',port:5173,strictPort:true},
+ server:{host:'0.0.0.0',port:3000,hmr:false},
 });

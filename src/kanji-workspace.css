@@ -1,10 +1,11 @@
-/* Studio Goresan: the lesson canvas and explicit stroke controls. */
+/* Studio Goresan: lesson canvas, interactive writing practice, audio, and curriculum cross-links. */
 .kanji-workspace-page>.learn-shell{padding:var(--space-4) var(--space-8) var(--space-6);}
 .kanji-workspace{min-width:0;}
 .kanji-workspace-header{display:flex;align-items:center;gap:var(--space-6);padding-bottom:var(--space-4);border-bottom:1px solid var(--border);}
 .kanji-workspace-header>.text-button{min-height:44px;flex-shrink:0;}
 .kanji-workspace-header>p{border-left:1px solid var(--border);padding-left:var(--space-6);color:var(--muted);font-size:var(--text-sm);line-height:1.8;min-width:0;overflow-wrap:anywhere;}
-.kanji-workspace-header>.secondary-button{margin-left:auto;flex-shrink:0;min-height:44px;}
+.kanji-header-actions{display:flex;align-items:center;gap:var(--space-3);margin-left:auto;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;}
+.kanji-header-actions>.secondary-button{min-height:44px;}
 .kanji-workspace-session{display:grid;grid-template-columns:minmax(170px,1fr) auto minmax(170px,1fr);gap:var(--space-4);align-items:center;padding-top:var(--space-3);}
 .kanji-workspace-session>p{font-size:var(--text-sm);color:var(--muted);line-height:1.8;}
 .kanji-session-nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--space-3);}
@@ -12,7 +13,7 @@
 .kanji-session-nav button[aria-current=step]{background:var(--mint);border-color:var(--mint);color:var(--mint-ink);}
 .kanji-session-nav button:hover:not([aria-current=step]):not(:disabled){background:var(--surface-subtle);}
 .kanji-workspace-header button:disabled,.kanji-session-nav button:disabled,.kanji-session-footer button:disabled:not([data-edge="true"]){opacity:1;}
-.kanji-workspace-body{display:grid;grid-template-columns:minmax(250px,.92fr) minmax(0,1.55fr);gap:var(--space-6);align-items:stretch;margin-top:var(--space-8);}
+.kanji-workspace-body{display:grid;grid-template-columns:minmax(270px,.95fr) minmax(0,1.55fr);gap:var(--space-6);align-items:stretch;margin-top:var(--space-6);}
 .kanji-pane-stack{position:relative;width:100%;}
 .kanji-pane{position:relative;z-index:2;width:100%;}
 .kanji-identity .kanji-pane{display:flex;flex-direction:column;align-items:center;}
@@ -22,22 +23,71 @@
 .kanji-pane.is-leaving[data-dir="back"]{animation:obo-track-out-back var(--duration-fast) var(--ease-out) forwards;}
 .kanji-ghost-disabled{opacity:.45;}
 .kanji-identity{min-width:0;background:var(--mint);color:var(--mint-ink);border-radius:var(--radius-popover);padding:var(--space-4);display:flex;flex-direction:column;align-items:center;}
-.kanji-studio-label{align-self:stretch;margin-bottom:var(--space-2);font-size:var(--text-base);font-weight:600;line-height:1.5;}
+.kanji-studio-label{align-self:stretch;margin:0 0 var(--space-2);font-size:var(--text-base);font-weight:600;line-height:1.5;}
 .kanji-stroke-player{position:relative;width:100%;text-align:center;}
-.kanji-stroke-glyph{position:relative;display:grid;place-items:center;isolation:isolate;width:min(100%,192px);aspect-ratio:1;margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);}
+
+/* Watch / Write studio mode switcher */
+.kanji-studio-mode-switch{display:inline-flex;align-items:center;gap:4px;padding:4px;margin:0 auto var(--space-3);border-radius:var(--radius-pill);background:color-mix(in srgb,var(--surface) 72%,transparent);border:1px solid color-mix(in srgb,var(--mint-ink) 16%,transparent);}
+.kanji-studio-mode-switch button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 var(--space-3);border:0;border-radius:var(--radius-pill);background:transparent;color:var(--mint-ink);font:600 var(--text-xs) var(--font-ui);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);}
+.kanji-studio-mode-switch button:hover:not([aria-pressed=true]){background:color-mix(in srgb,var(--surface) 60%,transparent);}
+.kanji-studio-mode-switch button[aria-pressed=true]{background:var(--action);color:var(--action-ink);}
+
+/* Guidance level selector (Trace / Ghost / Recall) */
+.kanji-writing-studio{width:100%;display:flex;flex-direction:column;align-items:center;}
+.kanji-guidance-bar{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:var(--space-2);}
+.kanji-guidance-pill{min-height:30px;padding:2px var(--space-3);border:1px solid color-mix(in srgb,var(--mint-ink) 24%,transparent);border-radius:var(--radius-pill);background:color-mix(in srgb,var(--surface) 75%,transparent);color:var(--mint-ink);font:600 var(--text-xs) var(--font-ui);cursor:pointer;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
+.kanji-guidance-pill:hover:not([aria-pressed=true]){background:var(--surface);}
+.kanji-guidance-pill[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--focus);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 10%,transparent);}
+
+/* Shared ruled 2x2 glyph & interactive writing canvas */
+.kanji-stroke-glyph{position:relative;display:grid;place-items:center;isolation:isolate;width:min(100%,212px);aspect-ratio:1;margin:0 auto;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);transition:border-color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);}
+.kanji-stroke-glyph.is-writing{width:min(100%,212px);box-shadow:0 2px 10px color-mix(in srgb,var(--ink) 8%,transparent);}
+.kanji-stroke-glyph.is-writing.is-complete{border-color:var(--focus);box-shadow:0 0 0 2px color-mix(in srgb,var(--focus) 24%,transparent);}
 .kanji-stroke-glyph::before,.kanji-stroke-glyph::after{content:"";position:absolute;z-index:-1;opacity:.5;}
 .kanji-stroke-glyph::before{inset:50% var(--space-2) auto;border-top:1px dashed var(--scroll-thumb);}
 .kanji-stroke-glyph::after{inset:var(--space-2) auto var(--space-2) 50%;border-inline-start:1px dashed var(--scroll-thumb);}
-.kanji-stroke-glyph h1,.kanji-ghost-character{display:grid;place-items:center;font:500 calc(var(--text-heading)*4.5)/1.15 var(--font-japanese);width:100%;height:100%;margin:0;letter-spacing:0;}
+.kanji-stroke-glyph h1,.kanji-ghost-character{display:grid;place-items:center;font:500 calc(var(--text-heading)*4.5)/1.15 var(--font-japanese);width:100%;height:100%;margin:0;letter-spacing:0;pointer-events:none;user-select:none;}
 .kanji-stroke-glyph h1:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:var(--radius-control);}
 .kanji-stroke-svg{position:absolute;inset:var(--space-3);width:calc(100% - var(--space-6));height:calc(100% - var(--space-6));pointer-events:none;fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;}
 .kanji-stroke-glyph[data-vector] h1>span{opacity:0;}
 .kanji-stroke-guide{stroke:currentColor;opacity:.16;}
 .kanji-stroke-ink{stroke:var(--ink);}
-.kanji-stroke-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.kanji-stroke-ink path{transition:stroke var(--duration-fast) var(--ease-out),opacity var(--duration-fast) var(--ease-out),stroke-width var(--duration-fast) var(--ease-out);}
+.kanji-stroke-ink path[data-highlighted="true"]{stroke:var(--focus);stroke-width:4.6;}
+.kanji-stroke-ink path[data-dimmed="true"]{opacity:.22;}
+
+/* Interactive writing SVG layer */
+.kanji-writing-svg{position:absolute;inset:0;width:100%;height:100%;padding:var(--space-3);box-sizing:border-box;fill:none;stroke-linecap:round;stroke-linejoin:round;touch-action:none;cursor:crosshair;user-select:none;}
+.kanji-writing-guide{stroke:var(--ink);stroke-width:3.5;}
+.kanji-writing-guide.is-trace{opacity:.16;}
+.kanji-writing-guide.is-ghost{opacity:.09;}
+.kanji-writing-guide.is-recall{opacity:.1;}
+.kanji-writing-active-guide{stroke:var(--focus);stroke-width:4;opacity:.34;stroke-dasharray:4 4;}
+.kanji-writing-component-highlight{stroke:var(--focus);stroke-width:4.4;opacity:.55;}
+.kanji-writing-ink{stroke:var(--ink);stroke-width:4.2;}
+.kanji-writing-hint{stroke:var(--focus);stroke-width:4.5;}
+.kanji-writing-live{stroke:var(--ink);stroke-width:4.4;opacity:.85;}
+.kanji-writing-rejected{stroke:var(--danger);stroke-width:4.2;opacity:.75;animation:kanji-reject-fade 460ms var(--ease-out) forwards;}
+.kanji-writing-arrow{stroke:var(--focus);stroke-width:2.3;opacity:.85;}
+.kanji-writing-dot{fill:var(--focus);stroke:var(--surface);stroke-width:1.4;}
+.kanji-stroke-numbers circle{fill:var(--surface);stroke:var(--border);stroke-width:1.1;}
+.kanji-stroke-numbers text{fill:var(--muted);font:700 6.5px var(--font-ui);user-select:none;}
+.kanji-stroke-numbers .is-current circle{fill:var(--focus);stroke:var(--focus);}
+.kanji-stroke-numbers .is-current text{fill:var(--surface);}
+.kanji-stroke-numbers .is-done circle{fill:var(--mint);stroke:var(--mint-ink);}
+.kanji-stroke-numbers .is-done text{fill:var(--mint-ink);}
+@keyframes kanji-reject-fade{0%{opacity:.85;}100%{opacity:0;}}
+
+.kanji-stroke-status{font-size:var(--text-xs);font-weight:600;line-height:1.6;margin:var(--space-2) 0 0;opacity:.88;}
+.kanji-writing-status{min-height:1.8em;max-width:28ch;margin:var(--space-2) auto 0;font-size:var(--text-xs);font-weight:600;line-height:1.45;color:var(--mint-ink);text-align:center;}
+.kanji-writing-status.is-error{color:var(--danger);}
+.kanji-writing-status.is-done{color:var(--mint-ink);}
 .kanji-stroke-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin-top:var(--space-2);}
-.kanji-stroke-controls>.secondary-button{min-height:44px;padding:var(--space-2) var(--space-3);}
-.kanji-stroke-controls>.kanji-stroke-icon{width:44px;padding:var(--space-2);justify-content:center;}
+.kanji-stroke-controls>.secondary-button,.kanji-stroke-controls>.primary-button{min-height:42px;padding:var(--space-2) var(--space-3);}
+.kanji-stroke-controls>.kanji-stroke-icon{width:42px;padding:var(--space-2);justify-content:center;}
+.kanji-stroke-controls>.kanji-stroke-icon.is-selected{background:var(--action);border-color:var(--action);color:var(--action-ink);}
+.kanji-writing-next-btn{font-size:var(--text-xs);}
+.kanji-written-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:var(--space-2) auto 0;padding:3px var(--space-3);border-radius:var(--radius-pill);background:color-mix(in srgb,var(--surface) 72%,transparent);color:var(--mint-ink);font-size:var(--text-xs);font-weight:600;line-height:1.4;}
 .kanji-stroke-credit,.kanji-stroke-note{font-size:var(--text-xs);line-height:1.8;margin-top:var(--space-2);}
 .kanji-identity>.kanji-stroke-credit{margin-top:auto;padding-top:var(--space-3);opacity:.8;text-align:center;}
 .kanji-meaning{width:100%;font-size:var(--text-title);font-weight:600;line-height:1.5;text-align:center;overflow-wrap:anywhere;margin-top:var(--space-2);}
@@ -45,25 +95,85 @@
 .kanji-reference-readings>div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:var(--space-4);align-items:baseline;}
 .kanji-reference-readings dt{font-size:var(--text-sm);font-weight:600;background:var(--surface);border-radius:var(--radius-pill);text-align:center;padding:var(--space-1) var(--space-3);}
 .kanji-reference-readings dd{font:400 var(--text-lg)/1.8 var(--font-japanese);margin:0;overflow-wrap:anywhere;}
-.kanji-identity>.learn-badge{margin-top:var(--space-4);}
+.kanji-status-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-2);margin-top:var(--space-3);}
+.kanji-mastery-badge{display:inline-flex;align-items:center;gap:var(--space-1);padding:4px var(--space-3);border-radius:var(--radius-pill);font-size:var(--text-xs);font-weight:600;line-height:1.5;}
+.kanji-mastery-badge.is-mastered{background:var(--surface);color:var(--mint-ink);}
+.kanji-mastery-badge.is-review{background:var(--sand);color:var(--ink);}
+
+/* Right column: contextual words, audio, usage, and curriculum vocabulary links */
 .kanji-teaching{min-width:0;display:flex;flex-direction:column;border-inline-start:1px solid var(--border);padding-inline-start:var(--space-6);}
 .kanji-teaching>h2{font-size:var(--text-title);line-height:1.5;margin-bottom:var(--space-3);}
 .kanji-teaching>.kanji-pane-stack{flex:1;display:flex;}
 .kanji-teaching .kanji-pane{display:flex;flex-direction:column;gap:var(--space-4);}
-.kanji-example{display:grid;grid-template-columns:minmax(116px,.55fr) minmax(0,2fr);gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--border);}
-.kanji-example-word h3,.kanji-ghost-word-term{font:400 var(--text-title)/1.8 var(--font-japanese);display:table;max-width:100%;padding:0 var(--space-3);background:var(--sky);color:var(--ink);border-radius:var(--radius-control);overflow-wrap:anywhere;}
+.kanji-example{display:grid;grid-template-columns:minmax(136px,.62fr) minmax(0,2fr);gap:var(--space-4);padding:var(--space-4) 0;border-bottom:1px solid var(--border);}
+.kanji-example-word-row{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;}
+.kanji-example-word h3,.kanji-ghost-word-term{font:400 var(--text-title)/1.7 var(--font-japanese);display:inline-block;max-width:100%;margin:0;padding:0 var(--space-3);background:var(--sky);color:var(--ink);border-radius:var(--radius-control);overflow-wrap:anywhere;}
+.kanji-example-word-link{display:inline-flex;align-items:center;gap:6px;max-width:100%;margin:0;padding:0 var(--space-3);border:1px solid transparent;border-radius:var(--radius-control);background:var(--sky);color:var(--ink);font:400 var(--text-title)/1.7 var(--font-japanese);cursor:pointer;text-align:left;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
+.kanji-example-word-link>svg{flex-shrink:0;opacity:.65;transition:transform var(--duration-fast) var(--ease-out),opacity var(--duration-fast) var(--ease-out);}
+.kanji-example-word-link:hover:not(:disabled){background:var(--mint);color:var(--mint-ink);border-color:color-mix(in srgb,var(--mint-ink) 20%,transparent);}
+.kanji-example-word-link:hover:not(:disabled)>svg{opacity:1;transform:translateX(2px);}
 .kanji-example-reading,.kanji-ghost-reading{font:400 var(--text-lg)/1.8 var(--font-japanese);color:var(--muted);margin-top:var(--space-1);overflow-wrap:anywhere;}
-.kanji-example-ja{font-size:var(--text-title);line-height:1.8;overflow-wrap:anywhere;}
+.kanji-example-ja-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);}
+.kanji-example-ja{font-size:var(--text-title);line-height:1.8;margin:0;overflow-wrap:anywhere;flex:1;min-width:0;}
 .kanji-example-translation{font-size:var(--text-lg);line-height:1.8;color:var(--muted);margin-top:var(--space-2);overflow-wrap:anywhere;}
-.kanji-usage{margin-top:auto;padding:var(--space-3) var(--space-4);border-radius:var(--radius-control);background:var(--mint);color:var(--mint-ink);}
-.kanji-usage h2{font-size:var(--text-base);line-height:1.5;margin-bottom:var(--space-1);}
-.kanji-usage>p{font-family:var(--font-ui);font-size:var(--text-base);line-height:1.85;overflow-wrap:anywhere;}
-.kanji-score{font-size:var(--text-sm);line-height:1.8;color:var(--muted);}
+.kanji-usage{padding:var(--space-3) var(--space-4);border-radius:var(--radius-control);background:var(--mint);color:var(--mint-ink);}
+.kanji-usage h2{font-size:var(--text-base);line-height:1.5;margin:0 0 var(--space-1);}
+.kanji-usage>p{font-family:var(--font-ui);font-size:var(--text-base);line-height:1.85;margin:0;overflow-wrap:anywhere;}
+
+/* Additional curriculum vocabulary unified inside Kata dan bacaan */
+.kanji-more-vocab{padding:var(--space-4) 0 var(--space-2);display:flex;flex-direction:column;gap:var(--space-2);}
+.kanji-more-vocab-label{margin:0;font-size:var(--text-xs);font-weight:600;color:var(--muted);}
+.kanji-related-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);}
+.kanji-related-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:38px;max-width:100%;padding:var(--space-1) var(--space-3);border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:left;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
+.kanji-related-chip:hover:not(.is-static):not(:disabled){background:var(--mint);border-color:var(--mint);color:var(--mint-ink);}
+.kanji-related-chip.is-static{cursor:default;}
+.kanji-related-term{font:500 var(--text-base)/1.4 var(--font-japanese);}
+.kanji-related-reading{font:400 var(--text-xs)/1.4 var(--font-japanese);color:var(--muted);}
+.kanji-related-meaning{font-size:var(--text-xs);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:18ch;}
+.kanji-related-chip:hover:not(.is-static) .kanji-related-reading,.kanji-related-chip:hover:not(.is-static) .kanji-related-meaning{color:var(--mint-ink);}
+
+/* Fase 2 Pilar 1: Component breakdown & radical families */
+.kanji-structure-section,.kanji-confusables-section{padding-top:var(--space-4);border-top:1px solid var(--border);display:flex;flex-direction:column;gap:var(--space-3);}
+.kanji-insight-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;}
+.kanji-insight-head>h3{margin:0;font-size:var(--text-base);font-weight:700;line-height:1.4;color:var(--ink);}
+.kanji-insight-head>p{margin:0;font-size:var(--text-xs);line-height:1.5;color:var(--muted);}
+.kanji-component-equation{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);}
+.kanji-component-item{display:inline-flex;align-items:center;gap:var(--space-2);}
+.kanji-component-plus{font-size:var(--text-base);font-weight:600;color:var(--muted);user-select:none;}
+.kanji-component-chip{display:inline-flex;align-items:center;gap:var(--space-2);min-height:44px;padding:6px var(--space-3);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:left;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out),box-shadow var(--duration-fast) var(--ease-out);}
+.kanji-component-chip:hover{background:var(--surface-subtle);border-color:var(--focus);}
+.kanji-component-chip.is-active{background:var(--mint);border-color:var(--focus);color:var(--mint-ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--focus) 28%,transparent);}
+.kanji-component-glyph{font:500 var(--text-title)/1.2 var(--font-japanese);min-width:26px;text-align:center;}
+.kanji-component-copy{display:flex;flex-direction:column;gap:1px;}
+.kanji-component-meaning{font-size:var(--text-xs);font-weight:600;line-height:1.35;}
+.kanji-component-role{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mint-ink);opacity:.85;}
+.kanji-family-drawer{padding:var(--space-3);border-radius:var(--radius-control);background:var(--surface-subtle);display:flex;flex-direction:column;gap:var(--space-2);}
+.kanji-family-label{margin:0;font-size:var(--text-xs);font-weight:600;color:var(--muted);}
+.kanji-peer-chips{display:flex;flex-wrap:wrap;gap:var(--space-2);}
+.kanji-peer-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px var(--space-3);border:1px solid var(--border);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out),color var(--duration-fast) var(--ease-out);}
+.kanji-peer-chip:hover:not(.is-static):not(:disabled){background:var(--mint);border-color:var(--mint);color:var(--mint-ink);}
+.kanji-peer-chip.is-static{cursor:default;}
+.kanji-peer-glyph{font:500 var(--text-lg)/1.2 var(--font-japanese);}
+.kanji-peer-meaning{font-size:var(--text-xs);color:var(--muted);max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.kanji-peer-chip:hover:not(.is-static) .kanji-peer-meaning{color:var(--mint-ink);}
+
+/* Fase 2 Pilar 2: Visual confusables comparison */
+.kanji-confusable-list{display:flex;flex-direction:column;gap:var(--space-2);}
+.kanji-confusable-row{display:grid;grid-template-columns:46px minmax(0,1fr) 16px;align-items:center;gap:var(--space-3);width:100%;padding:var(--space-3);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--surface);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:background var(--duration-fast) var(--ease-out),border-color var(--duration-fast) var(--ease-out);}
+.kanji-confusable-row:hover:not(.is-static):not(:disabled){background:var(--surface-subtle);border-color:color-mix(in srgb,var(--focus) 55%,var(--border));}
+.kanji-confusable-row.is-static{grid-template-columns:46px minmax(0,1fr);cursor:default;}
+.kanji-confusable-glyph{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--radius-control);background:var(--sky);color:var(--ink);font:500 var(--text-title)/1 var(--font-japanese);}
+.kanji-confusable-copy{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.kanji-confusable-copy>strong{font-size:var(--text-sm);font-weight:600;line-height:1.4;}
+.kanji-confusable-copy>span{font-size:var(--text-xs);line-height:1.55;color:var(--muted);overflow-wrap:anywhere;}
+
+.kanji-score{font-size:var(--text-sm);line-height:1.8;color:var(--muted);margin-top:auto;}
 .kanji-reference-note{display:grid;justify-items:start;gap:var(--space-2);font-size:var(--text-sm);line-height:1.8;color:var(--muted);}
 .kanji-session-footer{display:flex;justify-content:space-between;align-items:center;gap:var(--space-5);border-top:1px solid var(--border);padding-top:var(--space-4);margin-top:var(--space-6);}
 .kanji-session-footer>button{min-height:44px;}
 .kanji-session-footer>p{font-size:var(--text-sm);color:var(--muted);line-height:1.8;text-align:center;}
 .kanji-session-footer>.primary-button>span{font-weight:400;}
-@media(max-width:1200px){.kanji-workspace-session{grid-template-columns:1fr;gap:var(--space-2);}.kanji-workspace-session>p{text-align:center;}.kanji-workspace-header{gap:var(--space-4);}.kanji-workspace-header>p{padding-left:var(--space-4);}.kanji-workspace-body{grid-template-columns:minmax(230px,1fr) minmax(0,1.7fr);}.kanji-example{grid-template-columns:1fr;gap:var(--space-3);}.kanji-teaching{padding-left:var(--space-6);}}
-@media(max-width:850px){.kanji-workspace-page>.learn-shell{padding:var(--space-4) var(--space-5) var(--space-6);}.kanji-workspace-header{flex-wrap:wrap;gap:var(--space-2) var(--space-4);}.kanji-workspace-header>p{flex:1;}.kanji-workspace-header>.secondary-button{margin-left:0;}.kanji-workspace-body{grid-template-columns:1fr;margin-top:var(--space-5);}.kanji-identity{padding:var(--space-5);}.kanji-reference-readings{max-width:320px;}.kanji-teaching{border-left:0;border-top:1px solid var(--border);padding:var(--space-5) 0 0;}.kanji-example{grid-template-columns:minmax(110px,.7fr) minmax(0,2fr);gap:var(--space-4);}.kanji-teaching>h2{font-size:var(--text-lg);}.kanji-session-footer{flex-wrap:wrap;gap:var(--space-3);}.kanji-session-footer>p{order:3;width:100%;}.kanji-session-footer>button{flex:1 1 180px;}}
+@media(prefers-reduced-motion:reduce){.kanji-writing-rejected{animation:none;}}
+@media(max-width:1200px){.kanji-workspace-session{grid-template-columns:1fr;gap:var(--space-2);}.kanji-workspace-session>p{text-align:center;}.kanji-workspace-header{gap:var(--space-4);}.kanji-workspace-header>p{padding-left:var(--space-4);}.kanji-workspace-body{grid-template-columns:minmax(250px,1fr) minmax(0,1.65fr);}.kanji-example{grid-template-columns:1fr;gap:var(--space-3);}.kanji-teaching{padding-left:var(--space-6);}}
+@media(max-width:850px){.kanji-workspace-page>.learn-shell{padding:var(--space-4) var(--space-5) var(--space-6);}.kanji-workspace-header{flex-wrap:wrap;gap:var(--space-2) var(--space-4);}.kanji-workspace-header>p{flex:1;}.kanji-header-actions{margin-left:0;}.kanji-workspace-body{grid-template-columns:1fr;margin-top:var(--space-5);}.kanji-identity{padding:var(--space-5);}.kanji-reference-readings{max-width:320px;}.kanji-teaching{border-left:0;border-top:1px solid var(--border);padding:var(--space-5) 0 0;}.kanji-example{grid-template-columns:minmax(120px,.7fr) minmax(0,2fr);gap:var(--space-4);}.kanji-teaching>h2{font-size:var(--text-lg);}.kanji-session-footer{flex-wrap:wrap;gap:var(--space-3);}.kanji-session-footer>p{order:3;width:100%;}.kanji-session-footer>button{flex:1 1 180px;}}
 @media(max-width:550px){.kanji-example{grid-template-columns:1fr;}.kanji-workspace-header>p{flex-basis:100%;border:0;padding:0;}}

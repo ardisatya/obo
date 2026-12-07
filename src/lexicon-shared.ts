@@ -13,6 +13,10 @@ export type VocabCollocation={ja:string;translation:string};
 export type VocabTrap={wrong?:string;right?:string;note:string};
 export type VocabNuance={compareTerm:string;compareReading?:string;diff:string};
 export type VocabKanjiLink={character:string;kanjiId?:string;meaning:string};
+export type KanjiVocabLink={itemId:string;unitId:string;term:string;reading:string;meaning:string;available:boolean};
+export type KanjiPeerLink={itemId:string;unitId:string;term:string;meaning:string};
+export type KanjiComponentInfo={glyph:string;original?:string;meaning:string;meaningEn:string;strokes:number[];isRadical?:boolean;peers:KanjiPeerLink[]};
+export type KanjiConfusableLink={itemId:string;unitId:string;term:string;meaning:string;hint:string;hintEn:string};
 export type VocabGuide={
  pos:VocabPos;
  posLabel?:string;
@@ -27,8 +31,8 @@ export type VocabGuide={
  kanjiLinks?:VocabKanjiLink[];
 };
 export type LexiconExample={ja:string;translation:string;word?:string;reading?:string;context?:string};
-export type LexiconItem={id:string;track:ItemTrack;unitId:string;term:string;reading:string;meaning:string;sourceMeaningEn:string;usage:string;examples:LexiconExample[];on?:string;kun?:string;guide?:VocabGuide;inFlashcards?:boolean;available:boolean;questionCount:number};
-export type LexiconAuthored=Omit<LexiconItem,'available'|'questionCount'|'inFlashcards'> & {questions:(LearnQuestionKey & {optionFeedback:Record<string,string>})[]};
+export type LexiconItem={id:string;track:ItemTrack;unitId:string;term:string;reading:string;meaning:string;sourceMeaningEn:string;usage:string;examples:LexiconExample[];on?:string;kun?:string;guide?:VocabGuide;relatedVocab?:KanjiVocabLink[];atomicKanji?:boolean;components?:KanjiComponentInfo[];componentUsedIn?:KanjiPeerLink[];confusables?:KanjiConfusableLink[];inFlashcards?:boolean;available:boolean;questionCount:number};
+export type LexiconAuthored=Omit<LexiconItem,'available'|'questionCount'|'inFlashcards'|'relatedVocab'|'atomicKanji'|'components'|'componentUsedIn'|'confusables'> & {questions:(LearnQuestionKey & {optionFeedback:Record<string,string>})[]};
 export type LexiconResource={version:string;courseId:LearnCourseId;sourceSha256:string;readyUnits:string[];items:LexiconAuthored[];editorial?:{status:string;contentSha256:string;reviewedAt?:string}};
 export type ItemProgress={read:boolean;completed:boolean;mastered:boolean;needsReview:boolean;latest:number|null;best:number|null};
 export type TrackPosition={view:'unit'|'item'|'batch'|'practice';unitId:string;itemId?:string;contextId?:string};
@@ -37,7 +41,7 @@ export type TrackCatalog={track:ItemTrack;completed:number;mastered:number;needs
 export type LexiconUnitReviewSummary={id:string;latest:number|null;best:number|null;questionCount:number;inProgress:boolean};
 export type LexiconUnit={unit:LearnUnit;items:LexiconItem[];progress:Record<string,ItemProgress>;batches:{id:string;title:string;itemIds:string[];practiceStarted:boolean}[];unitReview?:LexiconUnitReviewSummary;weakItemIds?:string[]};
 export type LexiconPractice=LearnPractice & {track:ItemTrack;itemIds:string[]};
-export type LexiconSearchHit={id:string;unitId:string;unitTitle:string;batchId?:string;term:string;reading:string;meaning:string;pos?:VocabPos;available:boolean;inFlashcards:boolean;progress:ItemProgress};
+export type LexiconSearchHit={id:string;unitId:string;unitTitle:string;batchId?:string;term:string;reading:string;meaning:string;on?:string;kun?:string;pos?:VocabPos;available:boolean;inFlashcards:boolean;progress:ItemProgress};
 export type LexiconAudioInput={courseId:LearnCourseId;itemId:string;slotId:string;role?:ListeningSpeakerRole;text:string;speed?:number};
 export type LexiconApi={
  state(courseId?:LearnCourseId):Promise<TrackState>;select(track:LearnTrack,courseId?:LearnCourseId):Promise<void>;position(track:ItemTrack,position:TrackPosition,courseId?:LearnCourseId):Promise<void>;

@@ -177,6 +177,26 @@ function TrackWorkspace({active,script,scriptError,onRetryScript,onFuriganaLockC
   }
  }
 
+ async function openVocabularyItem(vocabId:string){
+  const currentBundle=bundleRef.current;
+  if(!currentBundle)return;
+  try{
+   const word=await window.obo.lexicon.item('vocabulary',vocabId,currentBundle.course);
+   const unit=await window.obo.lexicon.unit('vocabulary',word.unitId,currentBundle.course);
+   const ownerBatch=unit.batches.find(b=>b.itemIds.includes(word.id));
+   const nextPos=ownerBatch
+    ?{view:'batch' as const,unitId:word.unitId,contextId:ownerBatch.id,itemId:word.id}
+    :{view:'item' as const,unitId:word.unitId,itemId:word.id};
+   await window.obo.lexicon.position('vocabulary',nextPos,currentBundle.course);
+   await select('vocabulary');
+   if(alive.current&&bundleRef.current?.course===currentBundle.course){
+    setJump({track:'vocabulary',unitId:word.unitId,itemId:word.id,nonce:Date.now()});
+   }
+  }catch(e){
+   if(alive.current)setError(String(e));
+  }
+ }
+
  function key(event:KeyboardEvent<HTMLButtonElement>,index:number){const count=tracks.length;const n=event.key==='ArrowRight'?(index+1)%count:event.key==='ArrowLeft'?(index+count-1)%count:event.key==='Home'?0:event.key==='End'?count-1:null;if(n===null)return;event.preventDefault();if(!lock.current){void select(tracks[n].id);tabs.current.get(tracks[n].id)?.focus();}}
 
  const shownCourse=bundle?.course??course;
@@ -195,7 +215,7 @@ function TrackWorkspace({active,script,scriptError,onRetryScript,onFuriganaLockC
   {error&&<div className="learn-error" role="alert"><p>{t('Bagian Learn belum dapat dibuka.','Could not open the Learn workspace.')} {error}</p><button className="secondary-button" onClick={()=>state?void select(state.selected):void loadCourse(course)}>{t('Coba lagi','Try again')}</button></div>}
   {showStateLoading&&<p role="status">{t('Menyiapkan Learn…','Loading Learn…')}</p>}
   {bundle&&<div key={bundle.course} className="learn-course-view" data-dir={courseDir}><div className="learn-track-stage">{tracks.map(track=>{const selected=bundle.state.selected===track.id,isLeaving=leaving?.id===track.id&&!selected;return <div className={`learn-track-view${isLeaving?' is-leaving':''}`} data-dir={selected?trackDir:isLeaving?leaving.dir:undefined} role="tabpanel" tabIndex={-1} key={track.id} id={`track-panel-${track.id}`} aria-labelledby={`track-tab-${track.id}`} aria-hidden={!selected||undefined} hidden={!selected&&!isLeaving} inert={!selected}>
-   {track.id==='grammar'?<Grammar course={bundle.course} active={active&&selected} initialCatalog={bundle.grammarCatalog} initialUnitPreview={bundle.grammarPreview} jumpLesson={grammarJump} aiConfigured={aiConfigured} onOpenSettings={onOpenSettings}/>:track.id==='reading'?<Reading course={bundle.course} active={active&&selected} initialCatalog={bundle.readingCatalog} onOpenGrammar={openGrammarObjective} onExamLockChange={setReadingExamLocked}/>:track.id==='listening'?<Listening course={bundle.course} active={active&&selected} initialCatalog={bundle.listeningCatalog} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setListeningExamLocked}/>:track.id==='mock'?<MockExam course={bundle.course} active={active&&selected} initialCatalog={bundle.mock?.catalog} initialHistory={bundle.mock?.history} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setMockExamLocked}/>:<Lexicon course={bundle.course} track={track.id} active={active&&selected} initialPosition={bundle.state.positions[track.id]} initialCatalog={bundle[track.id]?.catalog} initialUnit={bundle[track.id]?.unit} jump={jump?.track===track.id?jump:undefined} onOpenKanji={track.id==='vocabulary'?id=>void openKanjiItem(id):undefined}/>}
+   {track.id==='grammar'?<Grammar course={bundle.course} active={active&&selected} initialCatalog={bundle.grammarCatalog} initialUnitPreview={bundle.grammarPreview} jumpLesson={grammarJump} aiConfigured={aiConfigured} onOpenSettings={onOpenSettings}/>:track.id==='reading'?<Reading course={bundle.course} active={active&&selected} initialCatalog={bundle.readingCatalog} onOpenGrammar={openGrammarObjective} onExamLockChange={setReadingExamLocked}/>:track.id==='listening'?<Listening course={bundle.course} active={active&&selected} initialCatalog={bundle.listeningCatalog} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setListeningExamLocked}/>:track.id==='mock'?<MockExam course={bundle.course} active={active&&selected} initialCatalog={bundle.mock?.catalog} initialHistory={bundle.mock?.history} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setMockExamLocked}/>:<Lexicon course={bundle.course} track={track.id} active={active&&selected} initialPosition={bundle.state.positions[track.id]} initialCatalog={bundle[track.id]?.catalog} initialUnit={bundle[track.id]?.unit} jump={jump?.track===track.id?jump:undefined} onOpenKanji={track.id==='vocabulary'?id=>void openKanjiItem(id):undefined} onOpenVocabulary={track.id==='kanji'?id=>void openVocabularyItem(id):undefined}/>}
   </div>;})}</div></div>}
  </div></LearnScriptContext.Provider>;
 }

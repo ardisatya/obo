@@ -6,7 +6,8 @@ import {
   detectVerbGroup,
   stripAnn,
 } from './shared-linguistics.mjs';
-import { PITCH_MAP, SENSEI_SPECIALS, TRANSITIVITY_PAIRS } from './sensei-notes.mjs';
+import { SENSEI_SPECIALS, TRANSITIVITY_PAIRS } from './sensei-notes.mjs';
+import { lookupPitch } from './pitch-accent.mjs';
 
 const PRONOUNS = new Set([
   'これ', 'それ', 'あれ', 'この', 'その', 'あの', 'どれ', 'どの', 'ここ', 'そこ', 'あそこ', 'どこ',
@@ -369,7 +370,7 @@ export function buildN5UnitV2(unitId, locale) {
           note: locale === 'id' ? pairMeta.idNote : pairMeta.enNote,
         },
       } : {}),
-      ...(PITCH_MAP[orig.term] ? { pitch: PITCH_MAP[orig.term] } : {}),
+      ...(lookupPitch(orig.term, orig.reading) ? { pitch: lookupPitch(orig.term, orig.reading) } : {}),
       ...(isVerb ? { conjugations: conjugateAnnotatedVerb(annTerm, pos) } : {}),
       collocations: special?.collocations ?? buildDefaultCollocations(annTerm, pos, gloss, locale),
       ...(special?.trap ? { trap: special.trap } : pos === 'na-adj' ? { trap: buildTrickyNaTrap(annTerm, orig.term, locale) } : {}),
