@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import type { LearnCatalog, LearnCourseId, LearnLesson, LearnPractice, LearnProgress, LearnQuestion, LearnUnitDetail, LearnUnitPreview } from './learn-shared';
+import { courseLevel, type LearnCatalog, type LearnCourseId, type LearnLesson, type LearnPractice, type LearnProgress, type LearnQuestion, type LearnUnitDetail, type LearnUnitPreview } from './learn-shared';
 import './learn.css';
 import CurriculumIndex from './LearnCatalog';
 import UnitWorkspace from './LearnUnit';
@@ -19,7 +19,7 @@ const routeDepth=(route:Route)=>route.kind==='catalog'?0:route.kind==='unit'?1:2
 const message=(e:unknown)=>String(e instanceof Error?e.message:e).replace(/^Error invoking remote method '[^']+': Error: /,'');
 export default function Learn({active,course,initialCatalog,initialUnitPreview,jumpLesson,aiConfigured,onOpenSettings}:{active:boolean;course:LearnCourseId;initialCatalog?:LearnCatalog|null;initialUnitPreview?:LearnUnitPreview|null;jumpLesson?:{id:string;nonce:number};aiConfigured:boolean;onOpenSettings:()=>void}){
   const {t,language}=useLanguage();
-  const level=course==='jlpt-n4'?'N4':'N5';
+  const level=courseLevel(course);
   const [catalog,setCatalog]=useState<LearnCatalog|null>(initialCatalog??null),[route,setRoute]=useState<Route>({kind:'catalog'}),[displayedRoute,setDisplayedRoute]=useState<Route>({kind:'catalog'}),[routeDir,setRouteDir]=useState<SlideDirection>('fade'),[unit,setUnit]=useState<LearnUnitDetail|null>(null),[lesson,setLesson]=useState<LearnLesson|null>(null),[practice,setPractice]=useState<LearnPractice|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(!initialCatalog),[busy,setBusy]=useState(false);
   const showLoading=useDelayedFlag(loading,140);
   const epoch=useRef(0),root=useRef<HTMLElement>(null),lock=useRef(false),displayedRef=useRef(displayedRoute);

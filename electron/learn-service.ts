@@ -11,14 +11,14 @@ import {ListeningAudioResolver} from './listening-audio';
 import type {VoiceConfig} from './voice-service';
 
 export type Register=(name:string,handler:(...args:any[])=>unknown)=>void;
-export const courseIdSchema=z.enum(['jlpt-n5','jlpt-n4']);
+export const courseIdSchema=z.enum(['jlpt-n5','jlpt-n4','jlpt-n3']);
 export const defaultCourseId=courseIdSchema.default('jlpt-n5');
 export const unitId=z.string().regex(/^U\d{2}$/);
 const objectiveId=z.string().regex(/^G\d{3}$/),reviewId=z.string().regex(/^R\d{2}$/),unitReviewId=z.string().regex(/^U\d{2}-MR$/);
 const grammarQuestionId=z.string().regex(/^G\d{3}-Q[1-9]\d*$/),unitReviewQuestionId=z.string().regex(/^U\d{2}-MR-Q[1-9]\d*$/);
 export const track=z.enum(['vocabulary','kanji']);
-export const itemId=z.string().regex(/^[VK]\d{3}$/);
-export const lexiconQuestionId=z.string().regex(/^(?:[VK]\d{3}|U\d{2}-(?:VR|WEAK))-Q[1-9]\d*$/);
+export const itemId=z.string().regex(/^[VK]\d{3,4}$/);
+export const lexiconQuestionId=z.string().regex(/^(?:[VK]\d{3,4}|U\d{2}-(?:VR|WEAK))-Q[1-9]\d*$/);
 const optionId=z.enum(['a','b','c','d']);
 export const answerFields={sessionId:z.uuid(),optionId,submissionId:z.uuid(),courseId:courseIdSchema.optional()};
 
@@ -155,7 +155,7 @@ const lexiconResource=z.object({
  &&['Q1','Q2'].every(suffix=>item.questions.some(q=>q.id===item.id+'-'+suffix)),
 ));
 
-const stem:Record<LearnCourseId,string>={'jlpt-n5':'n5','jlpt-n4':'n4'};
+const stem:Record<LearnCourseId,string>={'jlpt-n5':'n5','jlpt-n4':'n4','jlpt-n3':'n3'};
 export const otherLanguage=(language:LearnLanguage):LearnLanguage=>language==='en'?'id':'en';
 export const preferredLanguage=(store:Store):LearnLanguage=>store.preferences().language==='en'?'en':'id';
 export function localizedResource<T>(read:(language:LearnLanguage)=>T|undefined,language:LearnLanguage):Localized<T>|undefined {
@@ -213,7 +213,7 @@ export function registerLearn(register:Register,store:Store,resourcePath:string,
   if(!primary)throw Error('Materi Learn tidak lengkap. Instal ulang aplikasi.');
   return new LearnStore(store.db,primary.resource,primary.language,localizedResource(read,otherLanguage(primary.language)));
  };
- const context=z.union([objectiveId,reviewId,unitReviewId]),freshFlag=z.boolean().optional();
+ const context=z.union([objectiveId,reviewId,unitReviewId]),freshFlag=z.boolean().nullish().transform(value=>value??undefined);
  const answer=z.object({
   sessionId:z.uuid(),submissionId:z.uuid(),courseId:courseIdSchema.optional(),
   questionId:z.union([grammarQuestionId,unitReviewQuestionId]),

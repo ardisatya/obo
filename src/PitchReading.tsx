@@ -1,107 +1,87 @@
-import type { VocabGuide } from './lexicon-shared';
-import { useLanguage } from './language';
-import './pitch-reading.css';
-
-const SMALL_COMBINE = /^[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ]$/u;
-
-export function splitMorae(text: string): string[] {
-  const chars = [...text];
-  const morae: string[] = [];
-  for (const ch of chars) {
-    if (SMALL_COMBINE.test(ch) && morae.length > 0) {
-      morae[morae.length - 1] += ch;
-    } else {
-      morae.push(ch);
-    }
-  }
-  return morae;
-}
-
 export type PitchMora = {
   text: string;
   high: boolean;
   drop: boolean;
-  rise: boolean;
 };
 
-export function computePitchMorae(reading: string, pitch?: VocabGuide['pitch']): {
+export type PitchContour = {
   morae: PitchMora[];
-  downstep: number | null;
   odaka: boolean;
-} {
-  const raw = splitMorae(reading);
-  if (!pitch || raw.length === 0) {
-    return { morae: raw.map(text => ({ text, high: false, drop: false, rise: false })), downstep: null, odaka: false };
+};
+
+const SMALL_KANA = new Set(['ゃ', 'ゅ', 'ょ', 'ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'ゎ', 'ャ', 'ュ', 'ョ', 'ァ', 'ィ', 'ゥ', 'ェ', 'ォ', 'ヮ']);
+
+export function splitMorae(reading: string): string[] {
+  const clean = reading.replace(/[↓・\s]/g, '');
+  const chars = [...clean];
+  const out: string[] = [];
+  for (const ch of chars) {
+    if (SMALL_KANA.has(ch) && out.length > 0) {
+      out[out.length - 1] += ch;
+    } else {
+      out.push(ch);
+    }
   }
-  let downstep = pitch.downstep;
-  if (downstep === null && pitch.pattern?.includes('↓')) {
-    const beforeDrop = pitch.pattern.split('↓')[0];
-    downstep = splitMorae(beforeDrop).length;
-  }
-  if (downstep === null || downstep < 0) {
-    return { morae: raw.map(text => ({ text, high: false, drop: false, rise: false })), downstep: null, odaka: false };
+  return out;
+}
+
+export function computePitchMorae(
+  reading: string,
+  pitch?: { pattern?: string; downstep?: number | null; label?: string }
+): PitchContour {
+  const moraeText = splitMorae(reading);
+  const n = moraeText.length;
+  const downstep = pitch?.downstep ?? null;
+
+  if (downstep === null || downstep === undefined || n === 0) {
+    return {
+      morae: moraeText.map((text) => ({ text, high: false, drop: false })),
+      odaka: false,
+    };
   }
 
-  const n = raw.length;
-  const odaka = downstep > 0 && downstep >= n;
-  const morae: PitchMora[] = raw.map((text, index) => {
+  const morae: PitchMora[] = moraeText.map((text, idx) => {
+    const pos = idx + 1;
     let high = false;
-    let drop = false;
     if (downstep === 0) {
-      high = index > 0;
+      high = pos >= 2;
     } else if (downstep === 1) {
-      high = index === 0;
-      drop = index === 0;
+      high = pos === 1;
     } else {
-      high = index > 0 && index < downstep;
-      drop = index === Math.min(downstep, n) - 1;
+      high = pos >= 2 && pos <= downstep;
     }
-    const rise = index === 1 && high;
-    return { text, high, drop, rise };
+    const drop = downstep > 0 && pos === downstep;
+    return { text, high, drop };
   });
 
-  return { morae, downstep, odaka };
+  return {
+    morae,
+    odaka: downstep === n && n > 0,
+  };
 }
 
 export default function PitchReading({
   reading,
   pitch,
-  className,
 }: {
   reading: string;
-  pitch?: VocabGuide['pitch'];
-  className?: string;
+  pitch?: { pattern?: string; downstep?: number | null; label?: string };
 }) {
-  const { t } = useLanguage();
-  const { morae, downstep, odaka } = computePitchMorae(reading, pitch);
-
-  if (downstep === null) {
-    return <>{reading}</>;
-  }
-
-  const description =
-    downstep === 0
-      ? t('Aksen nada: naik lalu datar stabil', 'Pitch accent: rises and stays flat')
-      : downstep === 1
-        ? t('Aksen nada: tinggi di awal, lalu turun', 'Pitch accent: starts high, then drops')
-        : odaka
-          ? t('Aksen nada: naik hingga akhir kata, turun di partikel', 'Pitch accent: rises to the end, drops on particle')
-          : t(
-              `Aksen nada: naik, lalu turun setelah suku kata ke-${downstep}`,
-              `Pitch accent: rises, then drops after mora ${downstep}`
-            );
-
+  const contour = computePitchMorae(reading, pitch);
   return (
-    <span className={`pitch-reading${className ? ` ${className}` : ''}`} data-downstep={downstep} title={description}>
-      {morae.map((m, index) => (
+    <span className="pitch-reading" title={pitch?.label ?? pitch?.pattern}>
+      {contour.morae.map((m, idx) => (
         <span
-          key={index}
-          className={`pitch-mora${m.high ? ' is-high' : ' is-low'}${m.drop ? ' is-drop' : ''}${m.rise ? ' is-rise' : ''}`}
+          key={idx}
+          className={`pitch-mora${m.high ? ' is-high' : ''}${m.drop ? ' is-drop' : ''}`}
         >
           {m.text}
         </span>
       ))}
-      {odaka && <span className="pitch-odaka-dot" aria-hidden="true" />}
+      {contour.odaka && <span className="pitch-particle-drop" aria-hidden="true">・</span>}
+      {pitch?.downstep !== undefined && pitch?.downstep !== null && (
+        <sup className="pitch-downstep">[{pitch.downstep}]</sup>
+      )}
     </span>
   );
 }

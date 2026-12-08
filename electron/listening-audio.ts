@@ -35,7 +35,7 @@ export class ListeningAudioResolver{
  }
 
  private bundledCandidates(courseId:LearnCourseId,setId:string,turnId:string,namespace:'listening'|'mock'|'grammar'|'vocabulary'='listening'){
-  const level=courseId==='jlpt-n4'?'n4':'n5';
+  const level=courseId==='jlpt-n3'?'n3':courseId==='jlpt-n4'?'n4':'n5';
   const roots=[this.deps.resourcePath,...(this.deps.fallbackResourcePaths??[])]
    .filter((root,index,arr)=>Boolean(root)&&arr.indexOf(root)===index);
   return roots.flatMap(root=>{

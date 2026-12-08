@@ -60,7 +60,7 @@ const aiDockingQuery='(min-width: 1440px)';
 // Preserve authored text; dialogue speaker labels start a new visual line even
 // when an author entered the translated turns together on one source line.
 const exampleTranslation=(example:LearnTeachingExample)=>example.kind==='dialogue'?example.translation.replace(/[ \t]+(?=[A-ZＡ-Ｚ][ \t]*[:：])/gu,'\n'):example.translation;
-type Props={lesson:LearnLesson;level?:'N5'|'N4';progress:ObjectiveProgress;busy:boolean;active:boolean;practice:LearnPractice|null;focusRequest:number;onStart:()=>void;onRestart:()=>void;onAnswer:(id:string,answer:LearnAnswerPayload)=>void;onLesson:(id:string)=>void;onUnitReview?:(reviewId:string)=>void;onBack:()=>void;
+type Props={lesson:LearnLesson;level?:'N5'|'N4'|'N3';progress:ObjectiveProgress;busy:boolean;active:boolean;practice:LearnPractice|null;focusRequest:number;onStart:()=>void;onRestart:()=>void;onAnswer:(id:string,answer:LearnAnswerPayload)=>void;onLesson:(id:string)=>void;onUnitReview?:(reviewId:string)=>void;onBack:()=>void;
  ai?:{course:LearnCourseId;active:boolean;configured:boolean;onOpenSettings:()=>void};
  // Compatibility for callers that rendered the lesson before the control moved to LearnTracks.
  script?:LearnScript;scriptBusy?:boolean;onScriptChange?:(script:LearnScript)=>void};

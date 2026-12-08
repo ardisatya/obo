@@ -1,54 +1,10 @@
-/* Authored learning models extend Airy Focus; no new foundations or palette. */
-.lesson-concept-definition{max-width:72ch;font-size:var(--text-lg);line-height:1.8;margin:var(--space-4) 0;}
-.grammar-concept{margin:var(--space-5) 0;padding:var(--space-5);background:var(--surface-subtle);border-radius:var(--radius-control);min-width:0;}
-.grammar-concept-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:var(--space-5);}
-.grammar-concept-item{min-width:0;overflow-wrap:anywhere;}
-.grammar-concept-item h3{font-size:var(--text-sm);font-weight:600;line-height:1.7;margin:0 0 var(--space-2);}
-.grammar-concept-item>p:last-child{font-size:var(--text-sm);line-height:1.8;}
-.grammar-concept-form{font-family:var(--font-japanese);font-size:var(--text-title);line-height:1.8;margin-bottom:var(--space-2);overflow-wrap:anywhere;}
-.grammar-concept figcaption{font-size:var(--text-sm);line-height:1.8;margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--border);}
-.grammar-concept[data-kind="position"] .grammar-concept-item:first-child .grammar-concept-form,.grammar-concept[data-kind="focus"] .grammar-concept-item:first-child .grammar-concept-form,.grammar-concept[data-kind="anatomy"] .grammar-concept-form{background:var(--mint);color:var(--mint-ink);padding:var(--space-2) var(--space-3);border-radius:var(--radius-control);}
-.grammar-concept[data-kind="position"] .grammar-concept-item:nth-child(2) .grammar-concept-form,.grammar-concept[data-kind="frame"] .grammar-concept-form{background:var(--sky);padding:var(--space-2) var(--space-3);border-radius:var(--radius-control);}
-.grammar-concept[data-kind="timeline"] .grammar-concept-item{border-top:1px solid var(--border);padding-top:var(--space-3);}
-.grammar-concept[data-kind="timeline"] .grammar-concept-form{border-bottom:1px solid var(--mint-ink);padding-bottom:var(--space-2);}
-.grammar-concept table,.lesson-comparison-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:var(--text-sm);line-height:1.8;}
-.grammar-concept table :is(th,td),.lesson-comparison-table :is(th,td){padding:var(--space-3);text-align:left;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
-.grammar-concept table thead,.lesson-comparison-table thead{color:var(--mint-ink);background:var(--mint);}
-.grammar-concept table .grammar-concept-form{font-size:var(--text-lg);}
-.lesson-decision-steps{max-width:76ch;list-style:decimal;padding-left:var(--space-6);margin:var(--space-4) 0 var(--space-6);}
-.lesson-decision-steps li{padding:var(--space-3) 0 var(--space-3) var(--space-2);line-height:1.8;border-bottom:1px solid var(--border);}
-.lesson-decision-steps li::marker{font-weight:700;color:var(--mint-ink);}
-.lesson-borderline{background:var(--sky);border-radius:var(--radius-control);padding:var(--space-5);margin:var(--space-5) 0;}
-.lesson-borderline h3{margin:0 0 var(--space-3);font-size:var(--text-lg);}
-.lesson-borderline p{max-width:74ch;line-height:1.8;}
-.lesson-borderline-choice{font-weight:600;margin:var(--space-3) 0;}
-.lesson-comparison-table{margin:var(--space-4) 0 var(--space-6);font-size:var(--text-base);}
-.lesson-comparison-table th:first-child{width:22%;}
-.lesson-production-given{display:flex;gap:var(--space-2);flex-wrap:wrap;margin:var(--space-3) 0;}
-.lesson-production-given>span{padding:var(--space-1) var(--space-3);border-radius:var(--radius-control);background:var(--surface-subtle);line-height:1.8;}
-.lesson-production-rubric{margin:var(--space-4) 0;max-width:75ch;}
-.lesson-production-rubric h4{font-size:var(--text-base);margin-bottom:var(--space-2);}
-.lesson-production-rubric ul{padding-left:var(--space-5);}
-.lesson-production-rubric li{padding:var(--space-1) 0;line-height:1.8;}
-@media(max-width:850px){.grammar-concept{padding:var(--space-4);}.grammar-concept-items{grid-template-columns:1fr;gap:var(--space-4);}.grammar-concept-item+.grammar-concept-item{padding-top:var(--space-3);border-top:1px solid var(--border);}.grammar-concept-form{font-size:var(--text-lg);}.lesson-comparison-table{font-size:var(--text-sm);}.lesson-comparison-table :is(th,td),.grammar-concept table :is(th,td){padding:var(--space-2) var(--space-1);}.lesson-borderline{padding:var(--space-4);}}
+.grammar-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 
-/* Demonstratives Makna follows the supplied reference composition. */
-.lesson-demonstrative-meaning .lesson-concept-definition{font-size:var(--text-lg);line-height:1.9;margin:0 0 var(--space-5);}
-.grammar-concept.grammar-concept-demonstratives{background:color-mix(in srgb,var(--mint) 15%,var(--surface));border:1px solid var(--border);padding:var(--space-5);}
-.grammar-concept-demonstratives .grammar-concept-items{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3);}
-.grammar-concept-demonstratives .grammar-concept-item{background:var(--mint);color:var(--ink);padding:var(--space-4);border:0;border-radius:var(--radius-control);}
-.grammar-concept-demonstratives .grammar-concept-item:nth-child(2){background:var(--sky);}
-.grammar-concept-demonstratives .grammar-concept-item:nth-child(3){background:var(--sand);}
-.grammar-concept.grammar-concept-demonstratives[data-kind="position"] .grammar-concept-item .grammar-concept-form{background:transparent;color:var(--ink);font-size:var(--text-title);font-weight:700;line-height:1.5;padding:0;border-radius:0;margin:0 0 var(--space-2);}
-.grammar-concept-demonstratives .grammar-concept-form .learn-japanese{font-weight:700;}
-.grammar-concept-demonstratives .grammar-concept-item>p:last-child{font-size:var(--text-base);line-height:1.9;margin:0;}
-.grammar-concept-demonstratives figcaption{border:0;padding:0;margin-top:var(--space-4);text-align:center;color:var(--muted);max-width:none;}
-.lesson-demonstrative-meaning .lesson-meaning-example{margin:var(--space-5) 0 0;padding:var(--space-4) var(--space-5);border-radius:var(--radius-control);}
-.lesson-demonstrative-meaning .lesson-meaning-example .lesson-ja{font-size:var(--text-title);line-height:1.8;}
-.lesson-demonstrative-meaning .lesson-meaning-example .lesson-translation{font-size:var(--text-sm);line-height:1.8;margin-top:var(--space-2);}
-.guided-lesson[data-meaning-layout="demonstratives"] .guided-main{display:contents;}
-.guided-lesson[data-meaning-layout="demonstratives"] .guided-layout{grid-template-columns:calc(var(--space-10)*4 + var(--space-8)) minmax(0,1fr);}
-.guided-lesson[data-meaning-layout="demonstratives"] .guided-main>.lesson-section{grid-column:2;}
-.guided-lesson[data-meaning-layout="demonstratives"] .lesson-section-nav{grid-column:1/-1;margin-top:var(--space-3);}
-@media(max-width:850px){.guided-lesson[data-meaning-layout="demonstratives"] .guided-layout{grid-template-columns:1fr;}.guided-lesson[data-meaning-layout="demonstratives"] .guided-main>.lesson-section{grid-column:1;}.grammar-concept-demonstratives .grammar-concept-item{padding:var(--space-3);}}
-@media(max-width:650px){.grammar-concept-demonstratives .grammar-concept-items{grid-template-columns:1fr;}}
+.grammar-audio-btn.is-compact {
+  padding: 6px 8px;
+  min-height: 32px;
+}

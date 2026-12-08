@@ -11,7 +11,7 @@ export type Explanation = { id: string; bookId: string; range: TextRange; conten
 export type AppLanguage = 'id' | 'en';
 export type Preferences = {
   theme: 'light' | 'dark'; fontSize: number; lineHeight: number; width: number; envPath?: string;
-  learnScript:import('./learn-script').LearnScript; language:AppLanguage; learnCourse:'jlpt-n5'|'jlpt-n4';
+  learnScript:import('./learn-script').LearnScript; language:AppLanguage; learnCourse:import('./learn-shared').LearnCourseId;
   ttsProvider: import('./speaking-shared').TtsProvider;
   sttProvider: import('./speaking-shared').SttProvider;
   voiceSpeed: number;

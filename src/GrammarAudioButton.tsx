@@ -1,227 +1,84 @@
-import { useEffect, useRef, useState } from 'react';
-import { LoaderCircle, Square, Volume2 } from 'lucide-react';
-import type { GrammarAudioRole, LearnCourseId } from './learn-shared';
+import { useState } from 'react';
+import { Volume2, Square } from 'lucide-react';
+import type { LearnCourseId } from './learn-shared';
 import { useLanguage } from './language';
 
-let stopCurrentPlayback: (() => void) | null = null;
+let activeAudio: HTMLAudioElement | null = null;
 
-export function stopAllGrammarAudio() {
-  if (stopCurrentPlayback) {
-    const fn = stopCurrentPlayback;
-    stopCurrentPlayback = null;
-    fn();
+export function stopAllGrammarAudio(): void {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
   }
 }
 
-function stripHighlightMarkup(text: string): string {
-  return text.replace(/==|\*\*/gu, '').trim();
-}
-
-function playDataUrl(mimeType: string, dataBase64: string, playbackRate: number, onCancel: (cancel: () => void) => void): Promise<void> {
-  return new Promise((resolve, reject) => {
-    const audio = new Audio(`data:${mimeType};base64,${dataBase64}`);
-    audio.playbackRate = Math.max(0.7, Math.min(1.3, playbackRate));
-    let settled = false;
-    const cleanup = () => {
-      audio.onended = null;
-      audio.onerror = null;
-    };
-    const cancel = () => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      audio.pause();
-      audio.currentTime = 0;
-      resolve();
-    };
-    onCancel(cancel);
-    audio.onended = () => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      resolve();
-    };
-    audio.onerror = () => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(new Error('Gagal memutar audio.'));
-    };
-    void audio.play().catch(err => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      reject(err);
-    });
-  });
-}
-
-function speakBrowserFallback(plainText: string, speed: number, onCancel: (cancel: () => void) => void): Promise<boolean> {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return Promise.resolve(false);
-  return new Promise(resolve => {
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(plainText);
-      utterance.lang = 'ja-JP';
-      utterance.rate = Math.max(0.7, Math.min(1.2, speed));
-      const jaVoice = window.speechSynthesis.getVoices().find(v => /^ja/i.test(v.lang));
-      if (jaVoice) utterance.voice = jaVoice;
-      let settled = false;
-      onCancel(() => {
-        if (settled) return;
-        settled = true;
-        window.speechSynthesis.cancel();
-        resolve(true);
-      });
-      utterance.onend = () => {
-        if (settled) return;
-        settled = true;
-        resolve(true);
-      };
-      utterance.onerror = () => {
-        if (settled) return;
-        settled = true;
-        resolve(false);
-      };
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      resolve(false);
-    }
-  });
-}
-
-export type GrammarAudioTurn = {
-  slotId: string;
-  role: GrammarAudioRole;
-  text: string;
-};
+type Turn = { slotId: string; role: 'narrator' | 'male' | 'female'; text: string };
 
 type Props = {
   courseId: LearnCourseId;
   objectiveId: string;
-  turns: GrammarAudioTurn[];
+  turns: Turn[];
   speed?: number;
-  label?: string;
   compact?: boolean;
+  label?: string;
 };
 
-export default function GrammarAudioButton({ courseId, objectiveId, turns, speed = 1.0, label, compact = false }: Props) {
+export default function GrammarAudioButton({ courseId, objectiveId, turns, speed = 1, compact, label }: Props) {
   const { t } = useLanguage();
-  const [status, setStatus] = useState<'idle' | 'loading' | 'playing'>('idle');
-  const [notice, setNotice] = useState('');
-  const canceledRef = useRef(false);
-  const cancelActiveRef = useRef<(() => void) | null>(null);
+  const [playing, setPlaying] = useState(false);
 
-  function stopSelf() {
-    canceledRef.current = true;
-    cancelActiveRef.current?.();
-    cancelActiveRef.current = null;
-    setStatus('idle');
-  }
-
-  useEffect(() => () => stopSelf(), [objectiveId]);
-
-  async function handleClick() {
-    if (status !== 'idle') {
+  async function toggle() {
+    if (playing) {
       stopAllGrammarAudio();
-      stopSelf();
+      setPlaying(false);
       return;
     }
     stopAllGrammarAudio();
-    canceledRef.current = false;
-    setNotice('');
-    stopCurrentPlayback = () => stopSelf();
-
+    setPlaying(true);
     try {
-      for (let i = 0; i < turns.length; i++) {
-        if (canceledRef.current) break;
-        const turn = turns[i];
-        setStatus('loading');
-        const res = await window.obo.learn.grammarAudio({
-          courseId,
-          objectiveId,
-          slotId: turn.slotId,
-          role: turn.role,
-          text: stripHighlightMarkup(turn.text),
-          speed,
-        });
-        if (canceledRef.current) break;
-        if (res.available) {
-          setStatus('playing');
-          await playDataUrl(res.mimeType, res.dataBase64, speed, cancel => {
-            cancelActiveRef.current = cancel;
+      for (const turn of turns) {
+        const plain = turn.text.replace(/\[[^\]]+\]/g, '').replace(/==/g, '').trim();
+        const res = await window.obo.learn
+          .grammarAudio({ courseId, objectiveId, slotId: turn.slotId, role: turn.role, text: plain, speed })
+          .catch(() => ({ available: false as const }));
+        if (res && 'available' in res && res.available && 'dataBase64' in res) {
+          await new Promise<void>((resolve) => {
+            const audio = new Audio(`data:${res.mimeType};base64,${res.dataBase64}`);
+            activeAudio = audio;
+            audio.onended = () => resolve();
+            audio.onerror = () => resolve();
+            audio.play().catch(() => resolve());
           });
-          cancelActiveRef.current = null;
-        } else {
-          if (res.reason) setNotice(res.reason);
-          setStatus('playing');
-          const spoke = await speakBrowserFallback(res.plainText, speed, cancel => {
-            cancelActiveRef.current = cancel;
+        } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          await new Promise<void>((resolve) => {
+            const u = new SpeechSynthesisUtterance(plain);
+            u.lang = 'ja-JP';
+            u.rate = speed;
+            u.onend = () => resolve();
+            u.onerror = () => resolve();
+            window.speechSynthesis.speak(u);
           });
-          cancelActiveRef.current = null;
-          if (!spoke && !canceledRef.current) {
-            setNotice(res.reason || t('Suara sistem Jepang belum tersedia.', 'Japanese system voice unavailable.'));
-            break;
-          }
         }
-        if (i < turns.length - 1 && !canceledRef.current) {
-          await new Promise<void>(resolve => {
-            const timer = setTimeout(resolve, 260);
-            cancelActiveRef.current = () => {
-              clearTimeout(timer);
-              resolve();
-            };
-          });
-          cancelActiveRef.current = null;
-        }
-      }
-    } catch (error) {
-      if (!canceledRef.current) {
-        const message = String(error instanceof Error ? error.message : error).replace(
-          /^Error invoking remote method '[^']+': Error: /,
-          ''
-        );
-        setNotice(message || t('Audio tidak dapat diputar.', 'Audio could not be played.'));
       }
     } finally {
-      if (!canceledRef.current) {
-        setStatus('idle');
-        if (stopCurrentPlayback) stopCurrentPlayback = null;
-      }
+      activeAudio = null;
+      setPlaying(false);
     }
   }
 
-  const ariaLabel =
-    status === 'playing'
-      ? t('Hentikan audio', 'Stop audio')
-      : status === 'loading'
-        ? t('Menyiapkan audio…', 'Preparing audio…')
-        : label ?? t('Dengarkan kalimat Jepang', 'Listen to Japanese sentence');
-
+  const text = label ?? (turns.length > 1 ? t('Putar dialog', 'Play dialogue') : t('Dengarkan', 'Listen'));
   return (
-    <span className="grammar-audio-wrap">
-      <button
-        type="button"
-        className={`grammar-audio-btn${compact ? ' is-compact' : ''}${status !== 'idle' ? ' is-active' : ''}`}
-        aria-label={ariaLabel}
-        aria-pressed={status !== 'idle'}
-        title={ariaLabel}
-        onClick={() => void handleClick()}
-      >
-        {status === 'loading' ? (
-          <LoaderCircle size={14} className="spin" aria-hidden="true" />
-        ) : status === 'playing' ? (
-          <Square size={12} fill="currentColor" aria-hidden="true" />
-        ) : (
-          <Volume2 size={14} aria-hidden="true" />
-        )}
-        {!compact && <span>{status === 'playing' ? t('Hentikan', 'Stop') : status === 'loading' ? t('Memuat…', 'Loading…') : label ?? t('Dengarkan', 'Listen')}</span>}
-      </button>
-      {notice && (
-        <span className="grammar-audio-notice" role="status">
-          {notice}
-        </span>
-      )}
-    </span>
+    <button
+      type="button"
+      className={`secondary-button grammar-audio-btn${compact ? ' is-compact' : ''}`}
+      aria-label={text}
+      onClick={() => void toggle()}
+    >
+      {playing ? <Square size={14} aria-hidden="true" /> : <Volume2 size={15} aria-hidden="true" />}
+      {!compact && <span>{playing ? t('Hentikan', 'Stop') : text}</span>}
+    </button>
   );
 }

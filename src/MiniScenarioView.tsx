@@ -10,7 +10,7 @@ import './unit-labs.css';
 
 type Props = {
   courseId: LearnCourseId;
-  level: 'N5' | 'N4';
+  level: 'N5' | 'N4' | 'N3';
   detail: LearnUnitDetail;
   scenario: MiniScenario;
   ai?: { active: boolean; configured: boolean; onOpenSettings: () => void };

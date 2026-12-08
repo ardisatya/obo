@@ -1,22 +1,19 @@
 import type { ReactNode } from 'react';
-import { Check } from 'lucide-react';
 import type { LearnFeedback, LearnPractice, LearnQuestion } from '../learn-shared';
-import { Japanese, LessonText } from '../LearnJapanese';
-import { useLanguage } from '../language';
+import { Japanese } from '../LearnJapanese';
 
 type Props = {
   practice: LearnPractice;
   question: LearnQuestion;
-  objectiveId: string;
+  objectiveId?: string;
   submitted?: LearnFeedback;
-  busy: boolean;
-  promptHeader: ReactNode;
-  feedbackNode: ReactNode;
+  busy?: boolean;
+  promptHeader?: ReactNode;
+  feedbackNode?: ReactNode;
   onChoose: (optionId: string) => void;
 };
 
 export default function ClozePassageView({
-  practice,
   question,
   objectiveId,
   submitted,
@@ -25,73 +22,49 @@ export default function ClozePassageView({
   feedbackNode,
   onChoose,
 }: Props) {
-  const { t } = useLanguage();
-  const cloze = question.cloze!;
-  const passage = cloze.passage;
-
-  // Map blank numbers in this passage to their corresponding questions and submitted answers.
-  const blankState = new Map<number, { text?: string; correct?: boolean }>();
-  for (const item of practice.questions) {
-    if (item.cloze?.passage.id !== passage.id) continue;
-    const ans = practice.answers.find(a => a.questionId === item.id);
-    if (!ans) continue;
-    const chosen = item.options.find(opt => opt.id === (ans.correct ? ans.optionId : ans.correctOptionId));
-    blankState.set(item.cloze.blank, { text: chosen?.text, correct: ans.correct });
-  }
+  const passage = question.cloze?.passage;
+  const activeBlank = question.cloze?.blank;
 
   return (
-    <div className="cloze-layout">
-      <article className="cloze-passage-card" aria-label={t('Bacaan rumpang', 'Cloze passage')}>
-        <header className="cloze-passage-header">
-          <span className="cloze-passage-badge">{t('Bacaan', 'Passage')}</span>
-          {passage.title && <h3><LessonText text={passage.title} objectiveId={objectiveId} /></h3>}
-        </header>
-        <p className="cloze-passage-body">
-          {passage.segments.map((segment, index) => {
-            if (typeof segment === 'string') {
-              return <Japanese key={index} text={segment} objectiveId={objectiveId} />;
-            }
-            const isActive = segment.blank === cloze.blank;
-            const state = blankState.get(segment.blank);
-            return (
-              <span
-                key={`blank-${segment.blank}-${index}`}
-                className={`cloze-blank${isActive ? ' is-active' : ''}${state ? (state.correct ? ' is-correct' : ' is-filled') : ''}`}
-                aria-current={isActive ? 'step' : undefined}
-              >
-                <span className="cloze-blank-num">{segment.blank}</span>
-                {state?.text ? (
-                  <Japanese text={state.text} objectiveId={objectiveId} />
-                ) : (
-                  <span className="cloze-blank-placeholder">＿＿</span>
-                )}
-              </span>
-            );
-          })}
-        </p>
-      </article>
-
-      <div className="cloze-question-pane">
-        {promptHeader}
-        <div className="learn-options cloze-options">
-          {question.options.map((option, i) => (
+    <div className="cloze-passage-view">
+      {promptHeader}
+      {passage && (
+        <article className="cloze-passage-card" lang="ja">
+          {passage.title && <h3>{passage.title}</h3>}
+          <p className="cloze-passage-body">
+            {passage.segments.map((seg, i) =>
+              typeof seg === 'string' ? (
+                <Japanese key={i} text={seg} objectiveId={objectiveId} />
+              ) : (
+                <span key={i} className={`cloze-blank${seg.blank === activeBlank ? ' is-active' : ''}`}>
+                  （{seg.blank}）
+                </span>
+              )
+            )}
+          </p>
+        </article>
+      )}
+      <div className="practice-options" role="radiogroup">
+        {question.options.map((opt) => {
+          const isChosen = submitted?.optionId === opt.id;
+          const isCorrect = submitted?.correctOptionId === opt.id;
+          return (
             <button
-              key={option.id}
+              key={opt.id}
               type="button"
-              data-option-id={option.id}
-              aria-pressed={submitted ? submitted.optionId === option.id : undefined}
-              disabled={busy || Boolean(submitted)}
-              className={`${submitted?.correctOptionId === option.id ? 'correct' : ''} ${submitted?.optionId === option.id && !submitted.correct ? 'incorrect' : ''}`}
-              onClick={() => onChoose(option.id)}
+              className={`practice-option${isChosen ? ' is-selected' : ''}${submitted && isCorrect ? ' is-correct' : ''}${submitted && isChosen && !isCorrect ? ' is-wrong' : ''}`}
+              disabled={Boolean(submitted) || busy}
+              onClick={() => onChoose(opt.id)}
             >
-              <span>{String.fromCharCode(65 + i)}</span>
-              <Japanese text={option.text} objectiveId={objectiveId} />
-              {submitted?.correctOptionId === option.id && <Check size={17} />}
+              <span className="practice-option-letter">{opt.id.toUpperCase()}</span>
+              <span className="practice-option-text">
+                <Japanese text={opt.text} objectiveId={objectiveId} />
+              </span>
             </button>
-          ))}
-        </div>
-        {feedbackNode}
+          );
+        })}
       </div>
+      {feedbackNode}
     </div>
   );
 }

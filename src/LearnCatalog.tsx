@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react';
 import {ArrowRight,Check,List,RotateCcw} from 'lucide-react';
-import type {LearnCatalog as Catalog,LearnUnitPreview} from './learn-shared';
+import {courseLevel,type LearnCatalog as Catalog,type LearnUnitPreview} from './learn-shared';
 import {Japanese,LessonText} from './LearnJapanese';
 import {grammarPatternWithReadings} from './learn-pattern';
 import {useLanguage} from './language';
@@ -15,7 +15,7 @@ export function initialCatalogUnit(catalog:Catalog){
 }
 export default function LearnCatalog({catalog,initialPreview,onUnit,onLesson,onReview}:Props){
  const {t,language}=useLanguage();
- const level=catalog.courseId==='jlpt-n4'?'N4':'N5';
+ const level=courseLevel(catalog.courseId);
  const availableLevels=catalog.levels.filter(item=>item.available);
  const [selected,setSelected]=useState(()=>initialCatalogUnit(catalog));
  const matchedInitial=initialPreview&&initialPreview.unit.id===selected?initialPreview:null;
@@ -64,7 +64,7 @@ export default function LearnCatalog({catalog,initialPreview,onUnit,onLesson,onR
  const activePreview=error||showLoading?null:shown;
  const activeItem=activePreview?.current??null;
  return <div className="curriculum-index">
-  <header className="curriculum-heading"><div><h1>{t('Grammar Jepang','Japanese Grammar')}</h1><p>{level==='N4'&&catalog.units.length<20?t(`${catalog.units.length} unit ${level} tersedia (pratinjau bertahap).`,`${catalog.units.length} ${level} ${catalog.units.length===1?'unit':'units'} available (preview).`):t(`${catalog.units.length} unit ${level} tersedia.`,`${catalog.units.length} ${level} ${catalog.units.length===1?'unit':'units'} available.`)}</p></div>
+  <header className="curriculum-heading"><div><h1>{t('Grammar Jepang','Japanese Grammar')}</h1><p>{(level==='N4'||level==='N3')&&catalog.units.length<20?t(`${catalog.units.length} unit ${level} tersedia (pratinjau bertahap).`,`${catalog.units.length} ${level} ${catalog.units.length===1?'unit':'units'} available (preview).`):t(`${catalog.units.length} unit ${level} tersedia.`,`${catalog.units.length} ${level} ${catalog.units.length===1?'unit':'units'} available.`)}</p></div>
    {availableLevels.length<2&&<div className="curriculum-levels" role="group" aria-label={t('Level JLPT','JLPT level')}>{catalog.levels.map(item=><button key={item.id} disabled={!item.available} aria-pressed={item.id===level} aria-label={item.available?item.id:t(`${item.id} Belum tersedia`,`${item.id} Unavailable`)}>{item.id}{!item.available&&<small>{t('Belum tersedia','Unavailable')}</small>}</button>)}</div>}
   </header>
   <div className="learn-course-progress curriculum-course-progress"><p><strong>{progress.completed}</strong> {t(`dari ${progress.total} materi selesai`,`of ${progress.total} lessons completed`)}</p><progress aria-label={t(`Progres grammar ${level}`,`${level} grammar progress`)} value={progress.completed} max={progress.total}/></div>

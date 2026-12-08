@@ -60,7 +60,7 @@ function cleanIpcError(error:unknown){
 
 type Props={
  lesson:LearnLesson;
- level?:'N5'|'N4';
+ level?:'N5'|'N4'|'N3';
  data:GrammarGuideData;
  progress:ObjectiveProgress;
  busy:boolean;
@@ -136,7 +136,7 @@ export default function GrammarLessonView({lesson,level='N5',data,progress,busy,
  const [hideTranslations,setHideTranslations]=useState<boolean>(readHideTranslationsPref);
  const [audioSpeed,setAudioSpeed]=useState<number>(readAudioSpeedPref);
  const [revealedExamples,setRevealedExamples]=useState<Record<string,boolean>>({});
- const audioCourseId:LearnCourseId=ai?.course??(level==='N4'?'jlpt-n4':'jlpt-n5');
+ const audioCourseId:LearnCourseId=ai?.course??(level==='N3'?'jlpt-n3':level==='N4'?'jlpt-n4':'jlpt-n5');
 
  function changeAudioSpeed(next:number){
   setAudioSpeed(next);
@@ -287,15 +287,27 @@ export default function GrammarLessonView({lesson,level='N5',data,progress,busy,
  const enhanced=lesson.teaching?.version===2?lesson.teaching:null;
  const tutorPracticeHeadings=(enhanced?.timeCounterPages?.tutor??enhanced?.verbPages?.tutor??enhanced?.sentencePages?.tutor??enhanced?.particlePages?.tutor??enhanced?.adjectivePages?.tutor??enhanced?.demonstrativePages?.tutor)?.practice.headings;
 
+ const isN3=level==='N3';
  const isN4=level==='N4';
- const tocLabels=isN4
+ const tocLabels=isN3
+  ?(language==='en'
+   ?['1. Core Meaning & Nuance','2. Formation & Usage Limits','3. Examples, Choice Map & Traps','4. Try Writing']
+   :['1. Inti Makna & Nuansa','2. Cara Membentuk & Batas Pakai','3. Contoh, Peta Pilih & Jebakan','4. Coba Tulis Sendiri'])
+  :isN4
   ?(language==='en'
    ?['1. Core, Nuance & Perspective','2. Formation & Connection','3. Examples, Choice Map & Traps','4. Try Writing']
    :['1. Inti, Nuansa & Perspektif','2. Cara Membentuk & Sambungan','3. Contoh, Peta Pilih & Jebakan','4. Coba Tulis Sendiri'])
   :(language==='en'
    ?['1. Core & Contrast','2. How to Form','3. Examples & Traps','4. Try Writing']
    :['1. Inti & Transformasi','2. Cara Membentuk','3. Contoh & Jebakan','4. Coba Tulis Sendiri']);
- const secEyebrows=isN4
+ const secEyebrows=isN3
+  ?[
+   t('Inti Makna & Nuansa','Core Meaning & Nuance'),
+   t('Cara Membentuk & Batas Pakai','Formation & Usage Limits'),
+   t('Contoh, Peta Pilih & Jebakan','Examples, Choice Map & Traps'),
+   t('Coba Tulis Sendiri','Try Writing'),
+  ]
+  :isN4
   ?[
    t('Inti, Nuansa & Perspektif','Core, Nuance & Perspective'),
    t('Cara Membentuk & Sambungan','Formation & Connection'),
@@ -436,6 +448,16 @@ export default function GrammarLessonView({lesson,level='N5',data,progress,busy,
        <div className="grammar-guide-sec-eyebrow"><span className="grammar-guide-sec-num" aria-hidden="true">1</span><span>{secEyebrows[0]}</span></div>
        <h2 id={`lesson-${lesson.id}-0`} ref={el=>{headings.current[0]=el;}} tabIndex={-1}><GuideText text={data.meaning.heading}/></h2>
        <p className="grammar-guide-lead"><GuideText text={data.meaning.lead}/></p>
+
+       {data.meaning.paraphrase&&(
+        <div className="grammar-guide-paraphrase" aria-label={t('Parafrase bahasa Jepang sederhana','Simple Japanese paraphrase')}>
+         <span className="grammar-guide-paraphrase-badge">{data.meaning.paraphrase.label??t('いいかえ · JP Sederhana','いいかえ · Simple JP')}</span>
+         <div className="grammar-guide-paraphrase-body">
+          <p className="lesson-ja" lang="ja"><GuideJa text={data.meaning.paraphrase.ja}/></p>
+          <p className="grammar-guide-paraphrase-trans"><GuideText text={data.meaning.paraphrase.translation}/></p>
+         </div>
+        </div>
+       )}
 
        {data.meaning.visual?.mode==='clause-bridge'?(
         <div className="grammar-guide-clause-bridge" data-visual-mode="clause-bridge">

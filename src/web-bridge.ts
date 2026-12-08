@@ -1,4 +1,9 @@
 import type { OboApi } from './shared';
+import type { LexiconItem, LexiconUnit, TrackCatalog } from './lexicon-shared';
+import type { KanjiOverviewEntry } from './utils/kanji-mastery';
+import kanjiStrokesData from './data/kanji-strokes.json';
+
+const KANJI_STROKES = (kanjiStrokesData as { characters?: Record<string, string[]> }).characters ?? {};
 
 const droppedFiles = new Map<string, File>();
 
@@ -96,6 +101,58 @@ export function installWebBridge(): void {
       practice: (sessionId, course) => invoke('lexicon:practice', sessionId, course),
       answer: (input) => invoke('lexicon:answer', input),
       saveCards: (input) => invoke('lexicon:saveCards', input),
+      overview: async (track, course) => {
+        const catalog = await invoke<TrackCatalog>('lexicon:catalog', track, course);
+        const units = await Promise.all(
+          catalog.units.map((u) => invoke<LexiconUnit>('lexicon:unit', track, u.id, course).catch(() => null))
+        );
+        const entries: KanjiOverviewEntry[] = [];
+        for (const u of units) {
+          if (!u) continue;
+          for (const item of u.items) {
+            const prog = u.progress[item.id] ?? {
+              read: false,
+              completed: false,
+              mastered: false,
+              needsReview: false,
+              latest: null,
+              best: null,
+            };
+            const strokeCount = KANJI_STROKES[item.term]?.length ?? 0;
+            entries.push({
+              id: item.id,
+              unitId: item.unitId,
+              unitTitle: u.unit.title,
+              term: item.term,
+              meaning: item.meaning,
+              on: item.on,
+              kun: item.kun,
+              strokeCount,
+              available: item.available,
+              inFlashcards: Boolean(item.inFlashcards),
+              progress: prog,
+              componentGlyphs: (item.components ?? []).map((c) => c.glyph),
+            });
+          }
+        }
+        return entries;
+      },
+      itemsByIds: async (track, ids, course) => {
+        if (!ids.length) return [];
+        const wanted = new Set(ids);
+        const catalog = await invoke<TrackCatalog>('lexicon:catalog', track, course);
+        const units = await Promise.all(
+          catalog.units.map((u) => invoke<LexiconUnit>('lexicon:unit', track, u.id, course).catch(() => null))
+        );
+        const byId = new Map<string, LexiconItem>();
+        for (const u of units) {
+          if (!u) continue;
+          for (const item of u.items) {
+            if (wanted.has(item.id)) byId.set(item.id, item);
+          }
+        }
+        return ids.map((id) => byId.get(id)).filter((x): x is LexiconItem => Boolean(x));
+      },
     },
     learn: {
       courses: () => invoke('learn:courses'),
@@ -111,20 +168,23 @@ export function installWebBridge(): void {
       grammarAudio: (input) => invoke('learn:grammarAudio', input),
       progress: (course) => invoke('learn:progress', course),
       markRead: (course, id) => invoke('learn:markRead', course, id),
-      startPractice: (course, id, fresh) => invoke('learn:startPractice', course, id, fresh),
+      startPractice: (course, id, fresh) =>
+        fresh === undefined ? invoke('learn:startPractice', course, id) : invoke('learn:startPractice', course, id, fresh),
       practice: (sessionId, course) => invoke('learn:practice', sessionId, course),
       answer: (input) => invoke('learn:answer', input),
     },
     reading: {
       catalog: (course) => invoke('reading:catalog', course),
-      start: (course, passageId, mode, fresh) => invoke('reading:start', course, passageId, mode, fresh),
+      start: (course, passageId, mode, fresh) =>
+        fresh === undefined ? invoke('reading:start', course, passageId, mode) : invoke('reading:start', course, passageId, mode, fresh),
       session: (sessionId, course) => invoke('reading:session', sessionId, course),
       answer: (input) => invoke('reading:answer', input),
       submitExam: (input) => invoke('reading:submitExam', input),
     },
     listening: {
       catalog: (course) => invoke('listening:catalog', course),
-      start: (course, setId, mode, fresh) => invoke('listening:start', course, setId, mode, fresh),
+      start: (course, setId, mode, fresh) =>
+        fresh === undefined ? invoke('listening:start', course, setId, mode) : invoke('listening:start', course, setId, mode, fresh),
       session: (sessionId, course) => invoke('listening:session', sessionId, course),
       answer: (input) => invoke('listening:answer', input),
       submitExam: (input) => invoke('listening:submitExam', input),

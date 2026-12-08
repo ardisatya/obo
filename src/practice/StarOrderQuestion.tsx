@@ -1,195 +1,108 @@
 import { useState } from 'react';
-import { Check, RotateCcw, Star } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import type { LearnFeedback, LearnQuestion } from '../learn-shared';
 import { Japanese } from '../LearnJapanese';
 import { useLanguage } from '../language';
 
 type Props = {
   question: LearnQuestion;
-  objectiveId: string;
+  objectiveId?: string;
   submitted?: LearnFeedback;
-  busy: boolean;
+  busy?: boolean;
   onSubmit: (orderedOptionIds: string[]) => void;
 };
 
 export default function StarOrderQuestion({ question, objectiveId, submitted, busy, onSubmit }: Props) {
   const { t } = useLanguage();
-  const star = question.starOrder!;
-  const [slots, setSlots] = useState<(string | null)[]>([null, null, null, null]);
-  const [activeSlot, setActiveSlot] = useState<number | null>(null);
+  const [slots, setSlots] = useState<(string | null)[]>(() =>
+    submitted?.orderedOptionIds ? [...submitted.orderedOptionIds] : [null, null, null, null]
+  );
 
-  const displayedSlots: (string | null)[] = submitted?.orderedOptionIds
-    ? submitted.orderedOptionIds
-    : slots;
+  const starOrder = question.starOrder;
+  const activeSlots = submitted?.orderedOptionIds ?? slots;
+  const used = new Set(activeSlots.filter(Boolean) as string[]);
+  const optionMap = new Map(question.options.map((o) => [o.id, o]));
+  const complete = activeSlots.every((id) => id !== null);
 
-  const optionById = new Map(question.options.map(option => [option.id, option]));
-  const usedIds = new Set(displayedSlots.filter((id): id is string => Boolean(id)));
-  const filledCount = displayedSlots.filter(Boolean).length;
-  const targetSlot = activeSlot !== null ? activeSlot : slots.findIndex(slot => slot === null);
-
-  function placeOption(optionId: string) {
+  function pickOption(id: string) {
     if (submitted || busy) return;
-    if (slots.includes(optionId)) {
-      setSlots(prev => prev.map(id => (id === optionId ? null : id)));
+    if (used.has(id)) {
+      setSlots((prev) => prev.map((item) => (item === id ? null : item)));
       return;
     }
-    const index = activeSlot !== null ? activeSlot : slots.findIndex(slot => slot === null);
-    if (index < 0) return;
-    const next = slots.slice();
-    next[index] = optionId;
-    setSlots(next);
-    setActiveSlot(null);
+    const nextIdx = slots.findIndex((item) => item === null);
+    if (nextIdx < 0) return;
+    setSlots((prev) => prev.map((item, idx) => (idx === nextIdx ? id : item)));
   }
 
-  function clickSlot(index: number) {
+  function clearSlot(idx: number) {
     if (submitted || busy) return;
-    if (slots[index]) {
-      const next = slots.slice();
-      next[index] = null;
-      setSlots(next);
-      setActiveSlot(index);
-    } else {
-      setActiveSlot(index);
-    }
+    setSlots((prev) => prev.map((item, i) => (i === idx ? null : item)));
   }
-
-  function reset() {
-    if (submitted || busy) return;
-    setSlots([null, null, null, null]);
-    setActiveSlot(null);
-  }
-
-  function handleSubmit() {
-    if (submitted || busy || slots.some(id => !id)) return;
-    onSubmit(slots as string[]);
-  }
-
-  const shortAfter = Boolean(star.after && star.after.replace(/\[[^\]]+\]/gu, '').trim().length <= 3);
 
   return (
-    <div className="star-order">
-      <div className="star-order-frame" role="group" aria-label={t('Susunan kalimat empat bagian', 'Four-slot sentence order')}>
-        {star.before && (
-          <span className="star-order-context">
-            <Japanese text={star.before} objectiveId={objectiveId} />
-          </span>
-        )}
-        <div className="star-order-slots">
-          {[0, 1, 2, 3].map(slotIndex => {
-            const optionId = displayedSlots[slotIndex];
-            const option = optionId ? optionById.get(optionId) : undefined;
-            const isStar = slotIndex === star.starSlot;
-            const isTarget = !submitted && targetSlot === slotIndex;
-            const slotCorrect = submitted?.correctOrder ? submitted.correctOrder[slotIndex] === optionId : undefined;
-            const slotButton = (
+    <div className="star-order-question">
+      <div className="star-order-sentence" lang="ja">
+        {starOrder?.before && <Japanese text={starOrder.before} objectiveId={objectiveId} />}
+        <span className="star-order-slots">
+          {[0, 1, 2, 3].map((idx) => {
+            const id = activeSlots[idx];
+            const opt = id ? optionMap.get(id) : undefined;
+            const isStar = starOrder?.starSlot === idx;
+            return (
               <button
-                key={slotIndex}
+                key={idx}
                 type="button"
-                className={`star-slot${isStar ? ' is-star' : ''}${option ? ' is-filled' : ''}${isTarget ? ' is-target' : ''}${slotCorrect === true ? ' correct' : slotCorrect === false ? ' incorrect' : ''}`}
-                disabled={busy || Boolean(submitted)}
-                aria-label={
-                  isStar
-                    ? t(`Slot ${slotIndex + 1} (posisi bintang ★)`, `Slot ${slotIndex + 1} (star ★ position)`)
-                    : t(`Slot ${slotIndex + 1}`, `Slot ${slotIndex + 1}`)
-                }
-                onClick={() => clickSlot(slotIndex)}
+                className={`star-order-slot${isStar ? ' is-star' : ''}${opt ? ' is-filled' : ''}`}
+                disabled={Boolean(submitted) || busy || !opt}
+                onClick={() => clearSlot(idx)}
               >
-                <span className="star-slot-badge" aria-hidden="true">
-                  {isStar ? <Star size={13} fill="currentColor" /> : slotIndex + 1}
-                </span>
-                <span className="star-slot-text">
-                  {option ? <Japanese text={option.text} objectiveId={objectiveId} /> : '＿＿'}
-                </span>
+                {opt ? <Japanese text={opt.text} objectiveId={objectiveId} /> : isStar ? '★' : '___'}
               </button>
             );
-            if (slotIndex === 3 && shortAfter && star.after) {
-              return (
-                <span key={slotIndex} className="star-slot-tail">
-                  {slotButton}
-                  <span className="star-order-context">
-                    <Japanese text={star.after} objectiveId={objectiveId} />
-                  </span>
-                </span>
-              );
-            }
-            return slotButton;
           })}
-        </div>
-        {star.after && !shortAfter && (
-          <span className="star-order-context">
-            <Japanese text={star.after} objectiveId={objectiveId} />
-          </span>
-        )}
+        </span>
+        {starOrder?.after && <Japanese text={starOrder.after} objectiveId={objectiveId} />}
+      </div>
+
+      {starOrder?.translation && <p className="star-order-translation">{starOrder.translation}</p>}
+
+      <div className="star-order-bank">
+        {question.options.map((opt) => {
+          const picked = used.has(opt.id);
+          return (
+            <button
+              key={opt.id}
+              type="button"
+              className={`secondary-button star-order-chip${picked ? ' is-used' : ''}`}
+              disabled={Boolean(submitted) || busy}
+              onClick={() => pickOption(opt.id)}
+            >
+              <span className="star-order-key">{opt.id.toUpperCase()}</span>
+              <Japanese text={opt.text} objectiveId={objectiveId} />
+            </button>
+          );
+        })}
       </div>
 
       {!submitted && (
-        <>
-          <p className="star-order-hint">
-            {t(
-              'Klik potongan di bawah secara berurutan untuk menyusun kalimat lengkap. Posisi ★ adalah bagian yang dinilai di JLPT.',
-              'Click the pieces below in order to build the complete sentence. The ★ slot is the JLPT target position.'
-            )}
-          </p>
-          <div className="star-order-tray" role="group" aria-label={t('Potongan kalimat', 'Sentence pieces')}>
-            {question.options.map((option, i) => {
-              const placedIndex = slots.indexOf(option.id);
-              const used = usedIds.has(option.id);
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  data-option-id={option.id}
-                  className={`star-chip${used ? ' is-used' : ''}`}
-                  aria-pressed={used}
-                  disabled={busy}
-                  onClick={() => placeOption(option.id)}
-                >
-                  <span className="star-chip-letter">{String.fromCharCode(65 + i)}</span>
-                  <Japanese text={option.text} objectiveId={objectiveId} />
-                  {placedIndex >= 0 && (
-                    <span className="star-chip-order" aria-hidden="true">
-                      {placedIndex === star.starSlot ? '★' : placedIndex + 1}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-          <div className="star-order-actions">
-            <button type="button" className="secondary-button" disabled={busy || filledCount === 0} onClick={reset}>
-              <RotateCcw size={15} />
-              {t('Reset urutan', 'Reset order')}
-            </button>
-            <button type="button" className="primary-button" disabled={busy || filledCount < 4} onClick={handleSubmit}>
-              <Check size={16} />
-              {t('Kirim jawaban', 'Submit answer')}
-            </button>
-          </div>
-        </>
-      )}
-
-      {submitted && submitted.correctOrder && (
-        <div className="star-order-solution">
-          <span className="star-order-solution-label">{t('Urutan kalimat yang tepat', 'Correct sentence order')}</span>
-          <p className="star-order-solution-sentence">
-            {star.before && <Japanese text={star.before} objectiveId={objectiveId} />}
-            {submitted.correctOrder.map((id, i) => {
-              const opt = optionById.get(id);
-              if (!opt) return null;
-              return (
-                <span key={id} className={`star-solution-piece${i === star.starSlot ? ' is-star' : ''}`}>
-                  {i === star.starSlot && <Star size={12} fill="currentColor" aria-hidden="true" />}
-                  <Japanese text={opt.text} objectiveId={objectiveId} />
-                </span>
-              );
-            })}
-            {star.after && <Japanese text={star.after} objectiveId={objectiveId} />}
-          </p>
-          {(submitted.starOrderTranslation ?? star.translation) && (
-            <p className="star-order-solution-translation">
-              <strong>{t('Arti:', 'Meaning:')}</strong> {submitted.starOrderTranslation ?? star.translation}
-            </p>
-          )}
+        <div className="star-order-actions">
+          <button
+            type="button"
+            className="text-button"
+            disabled={busy || used.size === 0}
+            onClick={() => setSlots([null, null, null, null])}
+          >
+            <RotateCcw size={15} /> {t('Ulangi susunan', 'Reset order')}
+          </button>
+          <button
+            type="button"
+            className="primary-button"
+            disabled={busy || !complete}
+            onClick={() => complete && onSubmit(activeSlots as string[])}
+          >
+            {t('Periksa susunan', 'Check order')}
+          </button>
         </div>
       )}
     </div>

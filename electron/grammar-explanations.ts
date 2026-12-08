@@ -50,7 +50,7 @@ function grammarContext(courseId:LearnCourseId, lesson:LearnLesson) {
     ?? enhanced?.sentencePages ?? enhanced?.particlePages ?? enhanced?.verbPages;
   const tutor = pages?.tutor;
   return {
-    level:courseId==='jlpt-n4'?'N4':'N5',
+    level:courseId==='jlpt-n3'?'N3':courseId==='jlpt-n4'?'N4':'N5',
     title:lesson.title,
     pattern:lesson.pattern,
     meaning:{definition:enhanced?.concept.definition??teaching.meaning, contrast:enhanced?.concept.indonesianContrast, detail:tutor?.meaning??enhanced?.meaningPage},
@@ -164,7 +164,7 @@ export function createGrammarExplanations({store, getLesson, getUnit, credential
         controller.signal.throwIfAborted();
         if(!config.key.trim())throw new Error(t('API key belum tersedia. Pilih file .env di Pengaturan.','API key unavailable. Choose an .env file in Settings.'));
         const payload = {
-          level:input.courseId==='jlpt-n4'?'N4':'N5',
+          level:input.courseId==='jlpt-n3'?'N3':input.courseId==='jlpt-n4'?'N4':'N5',
           title:lesson.title,
           pattern:lesson.pattern,
           formation:lesson.formation,
@@ -210,7 +210,7 @@ export function createGrammarExplanations({store, getLesson, getUnit, credential
         controller.signal.throwIfAborted();
         if(!config.key.trim())throw new Error(t('API key belum tersedia. Pilih file .env di Pengaturan.','API key unavailable. Choose an .env file in Settings.'));
         const payload = {
-          level:input.courseId==='jlpt-n4'?'N4':'N5',
+          level:input.courseId==='jlpt-n3'?'N3':input.courseId==='jlpt-n4'?'N4':'N5',
           unitTitle:unitDetail.unit.title,
           unitPatterns:unitDetail.objectives.map(o=>`${o.id}: ${o.pattern} (${o.title})`),
           scenario:{

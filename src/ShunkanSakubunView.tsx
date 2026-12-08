@@ -10,7 +10,7 @@ import './unit-labs.css';
 
 type Props = {
   courseId: LearnCourseId;
-  level: 'N5' | 'N4';
+  level: 'N5' | 'N4' | 'N3';
   deck: ShunkanDeck;
   hasScenario?: boolean;
   onOpenScenario?: () => void;

@@ -16,7 +16,7 @@ type Props={
  course:LearnCourseId;
  catalog:TrackCatalog;
  detail:LexiconUnit;
- level:'N4'|'N5';
+ level:'N3'|'N4'|'N5';
  unitId:string;
  busy:boolean;
  words:ReactNode;

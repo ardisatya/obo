@@ -1,128 +1,27 @@
-import { BOOK_NAME_LIMIT } from './book-name';
 import type { AppLanguage } from './shared';
 
-export function readMessage(error: unknown) {
-  return String(error instanceof Error ? error.message : error)
-    .replace(/^Error invoking remote method '[^']+': Error: /, '');
-}
-
-// Desktop services send plain-text messages over IPC. Translate
-// known application messages and retain details from unexpected errors.
-const englishMessages = new Map([
-  ['Akses ditolak.', 'Access denied.'],
+const PAIRS: Array<[string, string]> = [
   ['Data permintaan tidak valid.', 'Invalid request data.'],
   ['Operasi gagal.', 'The operation failed.'],
+  ['Materi Learn tidak lengkap. Instal ulang aplikasi.', 'Learn materials are incomplete. Reinstall the app.'],
+  ['Sesi tidak ditemukan.', 'Session not found.'],
   ['Buku tidak ditemukan.', 'Book not found.'],
   ['Bab tidak ditemukan.', 'Chapter not found.'],
-  ['Nama tampilan tidak valid.', 'Invalid display name.'],
-  ['Isi nama tampilan buku.', 'Enter a display name for the book.'],
-  ['Nama tampilan harus dalam satu baris tanpa karakter kontrol.', 'Use a single line without control characters for the display name.'],
-  [`Nama tampilan maksimal ${BOOK_NAME_LIMIT} karakter.`, `Use ${BOOK_NAME_LIMIT} characters or fewer for the display name.`],
-  ['Selesaikan atau batalkan impor EPUB yang sedang terbuka.', 'Finish or cancel the current EPUB import.'],
-  ['Pilih file dengan ekstensi .epub.', 'Choose a file with the .epub extension.'],
-  ['Pilih file EPUB yang valid.', 'Choose a valid EPUB file.'],
-  ['EPUB terlalu besar (maksimal 128 MB).', 'The EPUB exceeds the 128 MB limit.'],
-  ['Impor dibatalkan karena halaman dimuat ulang. Pilih file EPUB kembali.', 'The page reloaded and canceled the import. Choose the EPUB again.'],
-  ['Impor ini sudah ditutup. Pilih file EPUB kembali.', 'This import is closed. Choose the EPUB again.'],
-  ['Tunggu proses impor selesai.', 'Wait for the import to finish.'],
-  ['File terlalu besar (maksimal 128 MB).', 'The file exceeds the 128 MB limit.'],
-  ['Path arsip tidak aman.', 'The archive contains an unsafe file path.'],
-  ['Isi arsip terlalu besar.', 'The archive contents are too large.'],
-  ['Arsip EPUB/ZIP rusak atau tidak valid.', 'The EPUB or ZIP archive is damaged or invalid.'],
-  ['Deklarasi entitas XML tidak didukung.', 'XML entity declarations are unsupported.'],
-  ['File ini bukan EPUB yang valid.', 'This file is not a valid EPUB.'],
-  ['Manifest EPUB tidak ditemukan.', 'The EPUB manifest is missing.'],
-  ['EPUB fixed-layout belum didukung. Gunakan EPUB reflowable.', 'Choose a reflowable EPUB. Fixed-layout EPUBs are unsupported.'],
-  ['EPUB terenkripsi/DRM belum didukung. Gunakan EPUB tanpa DRM.', 'Choose a DRM-free EPUB. Encrypted EPUBs are unsupported.'],
-  ['Salah satu bab EPUB hilang dari arsip.', 'The EPUB archive is missing a chapter.'],
-  ['Tidak ada bab teks yang dapat dibaca dalam EPUB ini.', 'This EPUB has no readable text chapters.'],
-  ['Waktu tidak valid.', 'Invalid time.'],
-  ['Deck tidak ditemukan.', 'Deck not found.'],
+  ['Dek tidak ditemukan.', 'Deck not found.'],
   ['Kartu tidak ditemukan.', 'Card not found.'],
-  ['Nama deck tidak valid.', 'Invalid deck name.'],
-  ['Kosakata tidak valid.', 'Invalid vocabulary term.'],
-  ['Arti tidak valid.', 'Invalid meaning.'],
-  ['Bacaan tidak valid.', 'Invalid reading.'],
-  ['Kamus tidak valid.', 'Invalid dictionary.'],
-  ['Kartu tidak valid.', 'Invalid card.'],
-  ['Konfigurasi deck berubah. Muat ulang.', 'Deck settings changed. Reload the deck.'],
-  ['Sumber harus berada dalam satu bab.', 'The excerpt must be within one chapter.'],
-  ['Pilih satu kosakata dalam satu bagian bacaan.', 'Select one word within a single passage.'],
-  ['Lokasi sumber tidak valid. Pilih kata lagi.', 'The excerpt location is invalid. Select the word again.'],
-  ['Isi kata dalam bacaan dengan satu kosakata.', 'Enter one word from the excerpt.'],
-  ['Kata tidak ditemukan di sumber bacaan. Periksa kolom kata dalam bacaan.', 'The word was not found in the excerpt. Check the word in the excerpt field.'],
-  ['Kosakata dan bacaan sudah ada di deck ini.', 'This word and reading already exist in the deck.'],
-  ['Antrean berubah. Muat ulang.', 'The review queue changed. Reload the deck.'],
-  ['Penilaian tidak valid.', 'Invalid rating.'],
-  ['Penilaian sudah digunakan atau kedaluwarsa.', 'This rating has already been submitted or has expired.'],
-  ['Batas harian tercapai atau kartu belum jatuh tempo.', 'The daily limit has been reached or the card is not yet due.'],
-  ['Kartu berubah. Muat ulang.', 'The card changed. Reload the deck.'],
-  ['Kartu atau konfigurasi berubah. Muat ulang.', 'The card or deck settings changed. Reload the deck.'],
-  ['Tidak ada penilaian yang dapat dibatalkan.', 'There is no review to undo.'],
-  ['Penilaian tidak dapat dibatalkan.', 'This review could not be undone.'],
-  ['Kartu atau konfigurasi berubah. Penilaian tidak dapat dibatalkan.', 'The card or deck settings changed, so this review could not be undone.'],
-  ['Pengaturan hafalan tidak valid. Periksa angka dan langkah belajar.', 'Invalid study settings. Check the numbers and learning steps.'],
-  ['Bobot atau langkah FSRS-7 tidak valid.', 'Invalid FSRS-7 weights or steps.'],
-  ['Waktu ulasan tidak valid.', 'Invalid review time.'],
-  ['Jadwal kartu tidak valid.', 'Invalid card schedule.'],
-  ['Identitas kartu tidak valid.', 'Invalid card ID.'],
-  ['Nilai ulasan tidak valid.', 'Invalid review rating.'],
-  ['Batas hari belajar tidak valid.', 'Invalid study day start time.'],
-  ['Isi seluruh 34 bobot dengan angka yang valid.', 'Enter a valid number for each of the 34 weights.'],
-  ['Konfigurasi deck berubah. Optimalkan ulang.', 'Deck settings changed. Run optimization again.'],
-  ['Pekerjaan optimisasi tidak ditemukan.', 'Optimization job not found.'],
-  ['Tunggu optimisasi aktif selesai atau batalkan.', 'Wait for the current optimization or cancel it first.'],
-  ['Belum ada riwayat review untuk dioptimalkan.', 'There is no review history to optimize yet.'],
-  ['Belum ada hasil optimisasi yang dapat diterapkan.', 'There are no optimization results to apply yet.'],
-  ['Menyiapkan riwayat review…', 'Preparing review history…'],
-  ['Mengoptimalkan parameter secara lokal…', 'Optimizing parameters locally…'],
-  ['Parameter siap ditinjau. Terapkan untuk review berikutnya.', 'Parameters are ready to review and apply to future reviews.'],
-  ['Optimisasi dibatalkan. Parameter tetap tersimpan.', 'Optimization canceled. Saved parameters were kept.'],
-  ['Optimisasi belum menghasilkan parameter baru.', 'Optimization did not produce new parameters.'],
-  ['Optimisasi lokal gagal. Parameter sebelumnya tetap digunakan.', 'Local optimization failed. Previous parameters are still in use.'],
-  ['Optimisasi berhenti sebelum selesai. Parameter sebelumnya tetap digunakan.', 'Optimization stopped early. Previous parameters are still in use.'],
-  ['Layanan optimisasi tidak dapat dibuka. Parameter sebelumnya tetap digunakan.', 'Could not open the optimization service. Previous parameters are still in use.'],
-  ['Parameter diterapkan untuk review berikutnya.', 'Parameters applied to future reviews.'],
-  ['Bobot hasil optimasi telah diterapkan.', 'The optimized weights have been applied.'],
-  ['Riwayat belum cukup untuk optimasi. Tambahkan ulasan lalu coba lagi.', 'There is not enough review history to optimize. Review more cards, then try again.'],
-  ['Optimisasi belum menghasilkan parameter baru. Tambahkan riwayat review lalu coba lagi.', 'Optimization did not produce new parameters. Review more cards, then try again.'],
-  ['Optimasi FSRS gagal. Periksa riwayat ulasan dan coba lagi.', 'FSRS optimization failed. Check your review history and try again.'],
-  ['Entri kamus tidak valid. Impor dibatalkan.', 'The dictionary contains an invalid entry. Import canceled.'],
-  ['Gunakan kamus kosakata Yomitan format versi 3.', 'Choose a version 3 Yomitan vocabulary dictionary.'],
-  ['Identitas jawaban sudah digunakan.', 'This answer ID has already been used.'],
-  ['Identitas materi tidak valid.', 'Invalid lesson ID.'],
-  ['Jawaban tidak valid.', 'Invalid answer.'],
-  ['Jawaban sudah disimpan. Mulai ulang untuk mencoba lagi.', 'This answer is saved. Restart to try again.'],
-  ['Jumlah entri kamus terlalu besar.', 'The dictionary contains too many entries.'],
-  ['Latihan tidak ditemukan.', 'Practice not found.'],
-  ['Latihan untuk materi referensi belum tersedia.', 'Practice is unavailable for reference entries.'],
-  ['Layanan pemrosesan berhenti. Tutup dan buka kembali aplikasi.', 'The processing service stopped. Restart Obo.'],
-  ['Materi bukan bagian sesi ini.', 'This lesson belongs to a different session.'],
-  ['Materi bukan bagian unit ini.', 'This lesson belongs to a different unit.'],
-  ['Materi ini baru tersedia sebagai referensi.', 'This item is available as a reference.'],
-  ['Materi Kosakata/Kanji tidak lengkap. Instal ulang aplikasi.', 'The Vocabulary or Kanji data is incomplete. Reinstall Obo.'],
-  ['Materi Learn tidak lengkap. Instal ulang aplikasi.', 'The Learn data is incomplete. Reinstall Obo.'],
-  ['Materi pilihan berulang.', 'The selection contains duplicate items.'],
-  ['Materi referensi belum dapat ditambahkan dari kurikulum.', 'Reference entries cannot be added to flashcards.'],
-  ['Materi tidak ditemukan.', 'Lesson not found.'],
-  ['Pilih 1–40 materi berbeda.', 'Select 1 to 40 different items.'],
-  ['Pilih 1–40 materi.', 'Select 1 to 40 items.'],
-  ['Pilih materi yang valid.', 'Select a valid lesson.'],
-  ['Pilihan tidak tersedia dalam sesi ini.', 'This choice is unavailable in the current session.'],
-  ['Posisi latihan tidak valid.', 'Invalid practice position.'],
-  ['Posisi materi tidak lengkap.', 'The lesson position is incomplete.'],
-  ['Sesi tidak ditemukan.', 'Session not found.'],
-  ['Term bank kamus tidak valid.', 'The dictionary term bank is invalid.'],
-  ['Unit tidak ditemukan.', 'Unit not found.'],
-  ['ZIP kamus tidak memiliki index.json yang valid.', 'The dictionary ZIP is missing a valid index.json file.'],
-  ['ZIP tidak berisi entri kosakata term_bank versi 3.', 'The ZIP contains no version 3 term bank entries.'],
-  ['Materi pilihan belum tersedia untuk Hafalan.', 'The selected items are unavailable for flashcards.'],
-  ['Materi tidak valid.', 'Invalid lesson item.'],
-  ['Sesi percakapan sudah selesai diulas.', 'This conversation session has already been reviewed.'],
-  ['Format respons AI tidak valid. Coba lagi.', 'Invalid AI response format. Try again.'],
-  ['Skenario percakapan tidak ditemukan.', 'Speaking scenario not found.'],
-]);
+  ['File kosong.', 'File is empty.'],
+];
 
-export function localizeMessage(message: string, language: AppLanguage) {
-  return language === 'en' ? englishMessages.get(readMessage(message)) ?? message : message;
+export function localizeMessage(message: string, language: AppLanguage = 'id'): string {
+  const clean = message.replace(/^Error invoking remote method '[^']+': Error: /, '').trim();
+  for (const [id, en] of PAIRS) {
+    if (language === 'en' && clean === id) return en;
+    if (language === 'id' && clean === en) return id;
+  }
+  return clean;
+}
+
+export function readMessage(error: unknown): string {
+  const raw = error instanceof Error ? error.message : String(error ?? '');
+  return raw.replace(/^Error invoking remote method '[^']+': Error: /, '').trim() || 'Operasi gagal.';
 }

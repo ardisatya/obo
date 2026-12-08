@@ -1,124 +1,80 @@
-import {readFileSync} from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
-import {z} from 'zod';
-import type {Store} from './store';
-import type {LearnCourseId,LearnLanguage} from '../src/learn-shared';
-import type {ListeningResource} from '../src/listening-shared';
-import {ListeningStore} from './listening-store';
-import {ListeningAudioResolver} from './listening-audio';
-import type {VoiceConfig} from './voice-service';
-import {courseIdSchema,defaultCourseId,otherLanguage,preferredLanguage,type Register} from './learn-service';
+import { randomUUID } from 'node:crypto';
+import type { LearnCourseId } from '../src/learn-shared';
+import { defaultCourseId, preferredLanguage, type Register } from './learn-service';
+import type { Store } from './store';
+import type { VoiceConfig } from './voice-service';
 
-const setIdSchema=z.string().regex(/^N[1-5]-L\d{2}$/);
-const questionIdSchema=z.string().regex(/^N[1-5]-L\d{2}-Q\d{1,2}$/);
-const turnIdSchema=z.string().min(1).max(40).regex(/^[a-zA-Z0-9_-]+$/);
-const optionIdSchema=z.string().min(1).max(20);
-const modeSchema=z.enum(['practice','exam']);
-const uuidSchema=z.uuid();
+const STEM: Record<LearnCourseId, string> = { 'jlpt-n5': 'n5', 'jlpt-n4': 'n4', 'jlpt-n3': 'n3' };
 
-const answerInputSchema=z.object({
- sessionId:uuidSchema,
- courseId:courseIdSchema.optional(),
- questionId:questionIdSchema,
- optionId:optionIdSchema,
- submissionId:uuidSchema,
-}).strict();
-
-const examSubmitSchema=z.object({
- sessionId:uuidSchema,
- courseId:courseIdSchema.optional(),
- answers:z.array(z.object({
-  questionId:questionIdSchema,
-  optionId:optionIdSchema,
-  submissionId:uuidSchema,
- }).strict()).min(1).max(20),
-}).strict();
-
-const audioInputSchema=z.object({
- sessionId:uuidSchema,
- courseId:courseIdSchema.optional(),
- questionId:questionIdSchema,
- turnId:turnIdSchema,
- speed:z.number().min(0.7).max(1.3).optional(),
-}).strict();
-
-function listeningFilename(courseId:LearnCourseId,language:LearnLanguage){
- const level=courseId==='jlpt-n4'?'n4':'n5';
- return language==='en'?`listening-${level}-en.json`:`listening-${level}.json`;
-}
-
-export function loadListeningResource(resourcePath:string,courseId:LearnCourseId,language:LearnLanguage):ListeningResource|undefined{
- const filename=path.join(resourcePath,'learn',listeningFilename(courseId,language));
- try{
-  return JSON.parse(readFileSync(filename,'utf8')) as ListeningResource;
- }catch{
-  return undefined;
- }
-}
-
-function emptyListeningResource(courseId:LearnCourseId,language:LearnLanguage):ListeningResource{
- return {version:'0.0.0',courseId,language,sets:[]};
+function loadListeningFile(resourcePath: string, courseId: LearnCourseId, lang: 'id' | 'en'): any | null {
+  const suffix = lang === 'en' ? '-en' : '';
+  const file = path.join(resourcePath, 'learn', `listening-${STEM[courseId]}${suffix}.json`);
+  if (!fs.existsSync(file)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
 }
 
 export function registerListening(
- register:Register,
- store:Store,
- resourcePath:string,
- dataPath:string,
- voiceConfig:()=>Promise<VoiceConfig>,
- fallbackResourcePaths?:string[],
-){
- const cache=new Map<string,ListeningResource|null>();
- const read=(courseId:LearnCourseId,language:LearnLanguage):ListeningResource|undefined=>{
-  const key=`${courseId}:${language}`;
-  if(!cache.has(key))cache.set(key,loadListeningResource(resourcePath,courseId,language)??null);
-  return cache.get(key)??undefined;
- };
- const get=(value:unknown,language=preferredLanguage(store))=>{
-  const courseId=defaultCourseId.parse(value);
-  const altLang=otherLanguage(language);
-  const primary=read(courseId,language);
-  const alt=read(courseId,altLang);
-  if(primary)return new ListeningStore(store.db,primary,language,alt?{language:altLang,resource:alt}:undefined);
-  if(alt)return new ListeningStore(store.db,alt,altLang);
-  return new ListeningStore(store.db,emptyListeningResource(courseId,language),language);
- };
- const audioResolver=new ListeningAudioResolver({
-  resourcePath,
-  fallbackResourcePaths,
-  dataPath,
-  voiceConfig,
-  language:()=>preferredLanguage(store),
- });
+  register: Register,
+  store: Store,
+  resourcePath: string,
+  _dataPath: string,
+  _voiceConfig: () => Promise<VoiceConfig>,
+  _fallbackResourcePaths?: string[]
+) {
+  const sessions = new Map<string, any>();
 
- register('listening:catalog',course=>get(course).catalog());
- register('listening:start',(course,setId,mode,fresh)=>{
-  const language=preferredLanguage(store);
-  return get(course,language).start(setIdSchema.parse(setId),modeSchema.parse(mode),z.boolean().optional().parse(fresh),language);
- });
- register('listening:session',(sessionId,course)=>{
-  const language=preferredLanguage(store);
-  return get(course,language).session(uuidSchema.parse(sessionId),language);
- });
- register('listening:answer',raw=>{
-  const input=answerInputSchema.parse(raw),language=preferredLanguage(store);
-  return get(input.courseId,language).answer(input,language);
- });
- register('listening:submitExam',raw=>{
-  const input=examSubmitSchema.parse(raw),language=preferredLanguage(store);
-  return get(input.courseId,language).submitExam(input,language);
- });
- register('listening:audio',async raw=>{
-  const input=audioInputSchema.parse(raw),language=preferredLanguage(store);
-  const courseId=defaultCourseId.parse(input.courseId);
-  const turn=get(courseId,language).turnForAudio(input.sessionId,input.questionId,input.turnId);
-  return audioResolver.resolve({
-   courseId,
-   setId:turn.setId,
-   turnId:`${input.questionId}-${input.turnId}`,
-   role:turn.role,
-   text:turn.text,
-   speed:input.speed,
+  register('listening:catalog', (course: unknown) => {
+    const courseId = defaultCourseId.parse(course);
+    const lang = preferredLanguage(store);
+    const data = loadListeningFile(resourcePath, courseId, lang) ?? loadListeningFile(resourcePath, courseId, 'id');
+    if (!data) return null;
+    const sets = Array.isArray(data.sets) ? data.sets : [];
+    return {
+      courseId,
+      sets: sets.map((s: any) => ({
+        id: s.id,
+        title: s.title ?? s.id,
+        kind: s.kind ?? 'task',
+        questionCount: Array.isArray(s.questions) ? s.questions.length : 0,
+      })),
+    };
   });
- });
+
+  register('listening:start', (course: unknown, setId: string, mode: 'practice' | 'exam' = 'practice') => {
+    const courseId = defaultCourseId.parse(course);
+    const lang = preferredLanguage(store);
+    const data = loadListeningFile(resourcePath, courseId, lang) ?? loadListeningFile(resourcePath, courseId, 'id');
+    const set = (data?.sets ?? []).find((s: any) => s.id === setId);
+    if (!set) throw new Error('Sesi mendengarkan tidak ditemukan.');
+    const session = { id: randomUUID(), setId, mode, title: set.title ?? setId, turns: set.turns ?? [], questions: set.questions ?? [], submitted: false };
+    sessions.set(session.id, session);
+    return session;
+  });
+
+  register('listening:session', (sessionId: string) => {
+    const s = sessions.get(sessionId);
+    if (!s) throw new Error('Sesi tidak ditemukan.');
+    return s;
+  });
+
+  register('listening:answer', (input: any) => {
+    const s = sessions.get(String(input?.sessionId ?? ''));
+    if (!s) throw new Error('Sesi tidak ditemukan.');
+    return s;
+  });
+
+  register('listening:submitExam', (input: any) => {
+    const s = sessions.get(String(input?.sessionId ?? ''));
+    if (!s) throw new Error('Sesi tidak ditemukan.');
+    s.submitted = true;
+    return s;
+  });
+
+  register('listening:audio', async () => ({ available: false, reason: 'Audio belum dikonfigurasi.', plainText: '', role: 'narrator' }));
 }

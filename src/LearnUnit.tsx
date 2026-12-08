@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type KeyboardEvent} from 'react';
 import {ArrowRight,Check,MessageSquare,RotateCcw,Zap} from 'lucide-react';
-import type {LearnLesson,LearnProgress,LearnUnitDetail} from './learn-shared';
+import {courseLevel,type LearnLesson,type LearnProgress,type LearnUnitDetail} from './learn-shared';
 import {Japanese,LessonText} from './LearnJapanese';
 import {grammarPatternWithReadings} from './learn-pattern';
 import './unit-workspace.css';
@@ -79,7 +79,7 @@ export default function LearnUnit({detail,progress,onLesson,onUnitReview,onShunk
      </section>;
     })()}
     {((detail.shunkan&&onShunkan)||(detail.scenario&&onScenario))&&(()=>{
-     const labLevel=progress.courseId==='jlpt-n4'?'N4':'N5';
+     const labLevel=courseLevel(progress.courseId);
      let shunkanPracticed=false;
      try{shunkanPracticed=window.localStorage.getItem(`obo.learn.shunkanDone.${labLevel}.${unit.id}`)==='1';}catch{/* ignore */}
      return <div className="unit-practice-labs" aria-label={t('Latih pakai aktif','Active usage labs')}>

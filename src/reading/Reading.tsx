@@ -1,159 +1,127 @@
-import {useEffect,useRef,useState} from 'react';
-import type {LearnCourseId} from '../learn-shared';
-import type {ReadingCatalog,ReadingMode,ReadingSession} from '../reading-shared';
-import {useLanguage} from '../language';
-import {useDelayedFlag} from '../motion';
-import ReadingCatalogView from './ReadingCatalog';
-import ReadingWorkspace from './ReadingWorkspace';
-import './reading.css';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, BookOpen } from 'lucide-react';
+import type { LearnCourseId } from '../learn-shared';
+import type { ReadingCatalog, ReadingSession } from '../reading-shared';
+import { useLanguage } from '../language';
 
-type Props={
- course:LearnCourseId;
- active:boolean;
- initialCatalog?:ReadingCatalog|null;
- onOpenGrammar:(objectiveId:string)=>void;
- onExamLockChange?:(locked:boolean)=>void;
+type Props = {
+  course: LearnCourseId;
+  active: boolean;
+  initialCatalog?: ReadingCatalog | null;
+  onOpenGrammar: (objectiveId: string) => void;
+  onExamLockChange?: (locked: boolean) => void;
 };
 
-const readErr=(e:unknown)=>String(e instanceof Error?e.message:e).replace(/^Error invoking remote method '[^']+': Error: /,'');
+export default function Reading({ course, active, initialCatalog, onExamLockChange }: Props) {
+  const { t } = useLanguage();
+  const [catalog, setCatalog] = useState<ReadingCatalog | null>(initialCatalog ?? null);
+  const [session, setSession] = useState<ReadingSession | null>(null);
 
-export default function Reading({course,initialCatalog,onOpenGrammar,onExamLockChange}:Props){
- const {t,language}=useLanguage();
- const [catalog,setCatalog]=useState<ReadingCatalog|null>(initialCatalog??null);
- const [session,setSession]=useState<ReadingSession|null>(null);
- const [loading,setLoading]=useState(!initialCatalog);
- const [busy,setBusy]=useState(false);
- const [error,setError]=useState('');
- const showLoading=useDelayedFlag(loading,140);
- const epoch=useRef(0);
- const sessionRef=useRef<ReadingSession|null>(null);
- sessionRef.current=session;
- const skipInitialFetch=useRef(Boolean(initialCatalog));
- const renderedCourse=useRef(course);
+  useEffect(() => {
+    setCatalog(initialCatalog ?? null);
+    setSession(null);
+  }, [course, initialCatalog]);
 
- async function refreshCatalog(targetCourse:LearnCourseId){
-  const id=++epoch.current;
-  setError('');
-  setLoading(true);
-  try{
-   const next=await window.obo.reading.catalog(targetCourse);
-   if(epoch.current!==id)return;
-   setCatalog(next);
-   setSession(null);
-  }catch(e){
-   if(epoch.current===id)setError(readErr(e));
-  }finally{
-   if(epoch.current===id)setLoading(false);
+  useEffect(() => {
+    if (!active || catalog) return;
+    void window.obo.reading.catalog(course).then(setCatalog).catch(() => {});
+  }, [active, course, catalog]);
+
+  useEffect(() => {
+    onExamLockChange?.(session?.mode === 'exam' && !session.submitted);
+  }, [session, onExamLockChange]);
+
+  async function openPassage(passageId: string) {
+    const s = await window.obo.reading.start(course, passageId, 'practice', true);
+    setSession(s);
   }
- }
 
- useEffect(()=>{
-  if(skipInitialFetch.current&&renderedCourse.current===course){
-   skipInitialFetch.current=false;
-   return;
+  async function choose(questionId: string, optionId: 'a' | 'b' | 'c' | 'd') {
+    if (!session) return;
+    const next = await window.obo.reading.answer({ sessionId: session.id, questionId, optionId });
+    setSession({ ...next });
   }
-  const courseChanged=renderedCourse.current!==course;
-  renderedCourse.current=course;
-  if(courseChanged){
-   onExamLockChange?.(false);
-   void refreshCatalog(course);
-   return;
-  }
-  let alive=true;
-  const activeSession=sessionRef.current;
-  void Promise.all([
-   window.obo.reading.catalog(course),
-   activeSession?window.obo.reading.session(activeSession.id,course):Promise.resolve(null),
-  ]).then(([nextCatalog,nextSession])=>{
-   if(!alive)return;
-   setCatalog(nextCatalog);
-   setLoading(false);
-   if(nextSession)setSession(prev=>prev?.id===nextSession.id?nextSession:prev);
-  }).catch(e=>{if(alive){setError(readErr(e));setLoading(false);}});
-  return()=>{alive=false;};
- },[language,course]);
 
- async function startPassage(passageId:string,mode:ReadingMode,fresh=false){
-  if(busy)return;
-  setBusy(true);
-  setError('');
-  try{
-   const next=await window.obo.reading.start(course,passageId,mode,fresh);
-   setSession(next);
-  }catch(e){
-   setError(readErr(e));
-  }finally{
-   setBusy(false);
+  async function submit() {
+    if (!session) return;
+    const next = await window.obo.reading.submitExam({ sessionId: session.id });
+    setSession({ ...next });
   }
- }
 
- async function handleAnswer(questionId:string,optionId:string){
-  if(!session||busy)return;
-  setBusy(true);
-  setError('');
-  try{
-   const next=await window.obo.reading.answer({
-    sessionId:session.id,
-    courseId:course,
-    questionId,
-    optionId,
-    submissionId:crypto.randomUUID(),
-   });
-   setSession(next);
-   const updated=await window.obo.reading.catalog(course);
-   setCatalog(updated);
-  }catch(e){
-   setError(readErr(e));
-  }finally{
-   setBusy(false);
+  if (session) {
+    return (
+      <section className="learn-page">
+        <div className="learn-shell">
+          <button type="button" className="text-button" onClick={() => setSession(null)}>
+            <ArrowLeft size={15} /> {t('Semua bacaan', 'All passages')}
+          </button>
+          <h1>{session.title}</h1>
+          <article className="reading-body-card" lang="ja">
+            <p>{session.body}</p>
+          </article>
+          <div className="reading-questions">
+            {session.questions.map((q, idx) => (
+              <div key={q.id} className="reading-question-card">
+                <p>
+                  <strong>{idx + 1}.</strong> {q.prompt}
+                </p>
+                <div className="practice-options">
+                  {q.options.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      className={`practice-option${q.selectedOptionId === opt.id ? ' is-selected' : ''}${session.submitted && q.correctOptionId === opt.id ? ' is-correct' : ''}`}
+                      disabled={session.submitted}
+                      onClick={() => void choose(q.id, opt.id)}
+                    >
+                      <span className="practice-option-letter">{opt.id.toUpperCase()}</span>
+                      <span lang="ja">{opt.text}</span>
+                    </button>
+                  ))}
+                </div>
+                {session.submitted && q.explanation && <p className="intro">{q.explanation}</p>}
+              </div>
+            ))}
+          </div>
+          {!session.submitted ? (
+            <button type="button" className="primary-button" onClick={() => void submit()}>
+              {t('Periksa Jawaban', 'Check Answers')}
+            </button>
+          ) : (
+            session.score && (
+              <p className="intro">
+                {t('Skor:', 'Score:')} {session.score.correct} / {session.score.total}
+              </p>
+            )
+          )}
+        </div>
+      </section>
+    );
   }
- }
 
- async function handleSubmitExam(answers:{questionId:string;optionId:string}[]){
-  if(!session||busy)return;
-  setBusy(true);
-  setError('');
-  try{
-   const next=await window.obo.reading.submitExam({
-    sessionId:session.id,
-    courseId:course,
-    answers:answers.map(item=>({...item,submissionId:crypto.randomUUID()})),
-   });
-   setSession(next);
-   const updated=await window.obo.reading.catalog(course);
-   setCatalog(updated);
-  }catch(e){
-   setError(readErr(e));
-  }finally{
-   setBusy(false);
-  }
- }
-
- async function handleBack(){
-  setSession(null);
-  try{
-   setCatalog(await window.obo.reading.catalog(course));
-  }catch(e){
-   setError(readErr(e));
-  }
- }
-
- return <section className="reading-page" aria-label={t('Learn Membaca','Learn Reading')} aria-busy={loading}>
-  <div className="reading-shell">
-   {error&&<div className="learn-error" role="alert"><p>{error}</p><button type="button" className="secondary-button" onClick={()=>void refreshCatalog(course)}>{t('Coba lagi','Try again')}</button></div>}
-   {showLoading?<p className="learn-loading" role="status">{t('Menyiapkan bacaan Dokkai…','Loading Dokkai passages…')}</p>
-    :!catalog?null
-     :session?<ReadingWorkspace
-      session={session}
-      busy={busy}
-      onBack={()=>void handleBack()}
-      onAnswer={handleAnswer}
-      onSubmitExam={handleSubmitExam}
-      onRestart={mode=>void startPassage(session.passageId,mode,true)}
-      onOpenGrammar={onOpenGrammar}
-      onExamLockChange={locked=>onExamLockChange?.(locked)}
-     />
-     :<ReadingCatalogView catalog={catalog} busy={busy} onStart={(id,mode,fresh)=>void startPassage(id,mode,fresh)}/>}
-  </div>
- </section>;
+  return (
+    <section className="learn-page">
+      <div className="learn-shell">
+        <header className="curriculum-heading">
+          <div>
+            <h1>{t('Latihan Membaca', 'Reading Practice')}</h1>
+            <p>{t(`${catalog?.passages.length ?? 0} wacana tersedia.`, `${catalog?.passages.length ?? 0} passages available.`)}</p>
+          </div>
+        </header>
+        <div className="reading-catalog-grid">
+          {(catalog?.passages ?? []).map((p) => (
+            <button key={p.id} type="button" className="reading-passage-card" onClick={() => void openPassage(p.id)}>
+              <BookOpen size={18} aria-hidden="true" />
+              <div>
+                <strong>{p.title}</strong>
+                <span>
+                  {p.questionCount} {t('soal', 'questions')}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

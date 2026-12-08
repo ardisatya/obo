@@ -8,7 +8,7 @@ import MockExam from './mock/MockExam';
 import {LearnScriptContext} from './LearnJapanese';
 import type {LearnScript} from './learn-script';
 import type {LearnTrack,ItemTrack,LexiconUnit,TrackCatalog,TrackState} from './lexicon-shared';
-import type {LearnCatalog,LearnCourseId,LearnUnitPreview} from './learn-shared';
+import {courseLevel,type LearnCatalog,type LearnCourseId,type LearnUnitPreview} from './learn-shared';
 import type {ReadingCatalog} from './reading-shared';
 import type {ListeningCatalog} from './listening-shared';
 import type {MockCatalog,MockHistoryItem} from './mock-shared';
@@ -16,7 +16,7 @@ import {useLanguage} from './language';
 import {prefersReducedMotion,useDelayedFlag,useSlidingIndicator,type SlideDirection} from './motion';
 import './learn-tracks.css';
 const trackOrder:Record<LearnTrack,number>={grammar:0,vocabulary:1,kanji:2,reading:3,listening:4,mock:5};
-const courseOrder:Record<LearnCourseId,number>={'jlpt-n5':0,'jlpt-n4':1};
+const courseOrder:Record<LearnCourseId,number>={'jlpt-n5':0,'jlpt-n4':1,'jlpt-n3':2};
 type FuriganaMode=Exclude<LearnScript,'kana'>;
 type CourseBundle={
  course:LearnCourseId;
@@ -32,6 +32,31 @@ type CourseBundle={
 type Props={active:boolean;script:LearnScript;scriptError?:{attempted:FuriganaMode;message:string}|null;onRetryScript?:(script:FuriganaMode)=>void;onFuriganaLockChange?:(locked:boolean)=>void;course:LearnCourseId;onCourseChange:(course:LearnCourseId)=>Promise<void>;aiConfigured:boolean;onOpenSettings:()=>void};
 
 async function loadCourseBundle(course:LearnCourseId):Promise<CourseBundle>{
+ if(course==='jlpt-n3'){
+  const [state,grammarCatalog]=await Promise.all([
+   window.obo.lexicon.state(course),
+   window.obo.learn.catalog(course).catch(()=>null),
+  ]);
+  const initialUnitId=grammarCatalog?initialCatalogUnit(grammarCatalog):null;
+  const vocabUnit=state.positions.vocabulary?.unitId??'U01';
+  const kanjiUnit=state.positions.kanji?.unitId??'U01';
+  const [grammarPreview,vocabulary,kanji]=await Promise.all([
+   initialUnitId?window.obo.learn.previewUnit(course,initialUnitId).catch(()=>null):Promise.resolve(null),
+   Promise.all([window.obo.lexicon.catalog('vocabulary',course),window.obo.lexicon.unit('vocabulary',vocabUnit,course)]).then(([catalog,unit])=>({catalog,unit})).catch(()=>null),
+   Promise.all([window.obo.lexicon.catalog('kanji',course),window.obo.lexicon.unit('kanji',kanjiUnit,course)]).then(([catalog,unit])=>({catalog,unit})).catch(()=>null),
+  ]);
+  return {
+   course,
+   state,
+   grammarCatalog,
+   grammarPreview,
+   vocabulary,
+   kanji,
+   readingCatalog:null,
+   listeningCatalog:null,
+   mock:null,
+  };
+ }
  const [state,grammarCatalog,readingCatalog,listeningCatalog,mockCatalog]=await Promise.all([
   window.obo.lexicon.state(course),
   window.obo.learn.catalog(course).catch(()=>null),
@@ -207,15 +232,15 @@ function TrackWorkspace({active,script,scriptError,onRetryScript,onFuriganaLockC
   {courseError&&<p className="learn-error" role="alert">{t('Level belum dapat dibuka.','Could not open this level.')} {courseError}</p>}
   <div className="learn-track-header">
    {courses.length>1&&<div className="learn-course-select" role="group" aria-label={t('Level JLPT','JLPT level')}>
-    {courses.map(value=><button type="button" key={value} className="secondary-button" disabled={changing} aria-pressed={shownCourse===value} onClick={()=>void selectCourse(value)}>{value==='jlpt-n4'?'N4':'N5'}</button>)}
+    {courses.map(value=><button type="button" key={value} className="secondary-button" disabled={changing} aria-pressed={shownCourse===value} onClick={()=>void selectCourse(value)}>{courseLevel(value)}</button>)}
    </div>}
    <div ref={tabListRef} className="learn-track-tabs" data-loading={!state||undefined} role="tablist" aria-label={t('Bagian Learn','Learn tracks')}><span ref={tabPillRef} className="sliding-pill" aria-hidden="true"/>{tracks.map((track,index)=><button key={track.id} ref={el=>{if(el)tabs.current.set(track.id,el);}} role="tab" id={`track-tab-${track.id}`} aria-controls={`track-panel-${track.id}`} aria-selected={state?.selected===track.id} tabIndex={state?.selected===track.id?0:-1} disabled={busy||!state} onClick={()=>void select(track.id)} onKeyDown={event=>key(event,index)}>{track.label}</button>)}</div>
   </div>
   {scriptError&&<div className="learn-error learn-script-error" role="alert"><p>{t('Pengaturan furigana belum tersimpan.','Furigana preference could not be saved.')} {scriptError.message}</p><button className="secondary-button" onClick={()=>onRetryScript?.(scriptError.attempted)}>{t('Coba simpan lagi','Try saving again')}</button></div>}
   {error&&<div className="learn-error" role="alert"><p>{t('Bagian Learn belum dapat dibuka.','Could not open the Learn workspace.')} {error}</p><button className="secondary-button" onClick={()=>state?void select(state.selected):void loadCourse(course)}>{t('Coba lagi','Try again')}</button></div>}
   {showStateLoading&&<p role="status">{t('Menyiapkan Learn…','Loading Learn…')}</p>}
-  {bundle&&<div key={bundle.course} className="learn-course-view" data-dir={courseDir}><div className="learn-track-stage">{tracks.map(track=>{const selected=bundle.state.selected===track.id,isLeaving=leaving?.id===track.id&&!selected;return <div className={`learn-track-view${isLeaving?' is-leaving':''}`} data-dir={selected?trackDir:isLeaving?leaving.dir:undefined} role="tabpanel" tabIndex={-1} key={track.id} id={`track-panel-${track.id}`} aria-labelledby={`track-tab-${track.id}`} aria-hidden={!selected||undefined} hidden={!selected&&!isLeaving} inert={!selected}>
-   {track.id==='grammar'?<Grammar course={bundle.course} active={active&&selected} initialCatalog={bundle.grammarCatalog} initialUnitPreview={bundle.grammarPreview} jumpLesson={grammarJump} aiConfigured={aiConfigured} onOpenSettings={onOpenSettings}/>:track.id==='reading'?<Reading course={bundle.course} active={active&&selected} initialCatalog={bundle.readingCatalog} onOpenGrammar={openGrammarObjective} onExamLockChange={setReadingExamLocked}/>:track.id==='listening'?<Listening course={bundle.course} active={active&&selected} initialCatalog={bundle.listeningCatalog} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setListeningExamLocked}/>:track.id==='mock'?<MockExam course={bundle.course} active={active&&selected} initialCatalog={bundle.mock?.catalog} initialHistory={bundle.mock?.history} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setMockExamLocked}/>:<Lexicon course={bundle.course} track={track.id} active={active&&selected} initialPosition={bundle.state.positions[track.id]} initialCatalog={bundle[track.id]?.catalog} initialUnit={bundle[track.id]?.unit} jump={jump?.track===track.id?jump:undefined} onOpenKanji={track.id==='vocabulary'?id=>void openKanjiItem(id):undefined} onOpenVocabulary={track.id==='kanji'?id=>void openVocabularyItem(id):undefined}/>}
+  {bundle&&<div key={bundle.course} className="learn-course-view" data-dir={courseDir}><div className="learn-track-stage">{tracks.map(track=>{const selected=bundle.state.selected===track.id,isLeaving=leaving?.id===track.id&&!selected;const n3Unavailable=bundle.course==='jlpt-n3'&&((track.id==='vocabulary'&&!bundle.vocabulary)||(track.id==='kanji'&&!bundle.kanji)||(track.id==='reading'&&!bundle.readingCatalog)||(track.id==='listening'&&!bundle.listeningCatalog)||(track.id==='mock'&&!bundle.mock));return <div className={`learn-track-view${isLeaving?' is-leaving':''}`} data-dir={selected?trackDir:isLeaving?leaving.dir:undefined} role="tabpanel" tabIndex={-1} key={track.id} id={`track-panel-${track.id}`} aria-labelledby={`track-tab-${track.id}`} aria-hidden={!selected||undefined} hidden={!selected&&!isLeaving} inert={!selected}>
+   {n3Unavailable?<section className="learn-page"><div className="learn-shell"><div className="learn-loading"><h2>{t(`JLPT N3 · ${track.label} sedang disiapkan`,`JLPT N3 · ${track.label} coming soon`)}</h2><p>{t('Kurikulum JLPT N3 saat ini mencakup 20 unit lengkap Grammar (140 pola + 4 review), Kosakata (1.200 kata), dan Kanji (350 huruf). Jalur Membaca, Mendengarkan, dan Simulasi akan ditambahkan bertahap.','The JLPT N3 curriculum currently covers all 20 units of Grammar (140 patterns + 4 reviews), Vocabulary (1,200 words), and Kanji (350 characters). Reading, Listening, and Mock Tests will follow incrementally.')}</p><button type="button" className="primary-button" onClick={()=>void select('grammar')}>{t('Buka Grammar N3','Open N3 Grammar')}</button></div></div></section>:track.id==='grammar'?<Grammar course={bundle.course} active={active&&selected} initialCatalog={bundle.grammarCatalog} initialUnitPreview={bundle.grammarPreview} jumpLesson={grammarJump} aiConfigured={aiConfigured} onOpenSettings={onOpenSettings}/>:track.id==='reading'?<Reading course={bundle.course} active={active&&selected} initialCatalog={bundle.readingCatalog} onOpenGrammar={openGrammarObjective} onExamLockChange={setReadingExamLocked}/>:track.id==='listening'?<Listening course={bundle.course} active={active&&selected} initialCatalog={bundle.listeningCatalog} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setListeningExamLocked}/>:track.id==='mock'?<MockExam course={bundle.course} active={active&&selected} initialCatalog={bundle.mock?.catalog} initialHistory={bundle.mock?.history} onOpenGrammar={openGrammarObjective} onOpenSettings={onOpenSettings} onExamLockChange={setMockExamLocked}/>:<Lexicon course={bundle.course} track={track.id} active={active&&selected} initialPosition={bundle.state.positions[track.id]} initialCatalog={bundle[track.id]?.catalog} initialUnit={bundle[track.id]?.unit} jump={jump?.track===track.id?jump:undefined} onOpenKanji={track.id==='vocabulary'?id=>void openKanjiItem(id):undefined} onOpenVocabulary={track.id==='kanji'?id=>void openVocabularyItem(id):undefined}/>}
   </div>;})}</div></div>}
  </div></LearnScriptContext.Provider>;
 }

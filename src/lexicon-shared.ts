@@ -52,4 +52,6 @@ export type LexiconApi={
  practice(sessionId:string,courseId?:LearnCourseId):Promise<LexiconPractice>;
  answer(input:LearnAnswerInput):Promise<LexiconPractice>;
  saveCards(input:{track:ItemTrack;itemIds:string[];deckId?:string;courseId?:LearnCourseId}):Promise<SaveCourseCardsResult>;
+ overview?(track:ItemTrack,courseId?:LearnCourseId):Promise<import('./utils/kanji-mastery').KanjiOverviewEntry[]>;
+ itemsByIds?(track:ItemTrack,ids:string[],courseId?:LearnCourseId):Promise<LexiconItem[]>;
 };

@@ -47,8 +47,17 @@ export function registerLexicon(
   if(!primary)throw Error('Materi Kosakata/Kanji tidak lengkap. Instal ulang aplikasi.');
   return new LexiconStore(store.db,primary.resource.inventory,primary.resource.resource,primary.language,localizedResource(read,otherLanguage(primary.language)));
  };
- register('lexicon:state',id=>get(id).state());
- register('lexicon:select',(value,id)=>get(id).select(trackChoice.parse(value)));
+ const fallbackTrack=new Map<string,'grammar'|'vocabulary'|'kanji'|'reading'|'listening'|'mock'>();
+ register('lexicon:state',id=>{
+  const courseId=defaultCourseId.parse(id);
+  try{return get(courseId).state();}
+  catch{return {selected:fallbackTrack.get(courseId)??'grammar',positions:{}};}
+ });
+ register('lexicon:select',(value,id)=>{
+  const courseId=defaultCourseId.parse(id),next=trackChoice.parse(value);
+  try{return get(courseId).select(next);}
+  catch{fallbackTrack.set(courseId,next);}
+ });
  register('lexicon:position',(value,raw,courseId)=>get(courseId).position(track.parse(value),position.parse(raw)));
  register('lexicon:catalog',(value,id)=>get(id).catalog(track.parse(value)));
  register('lexicon:unit',(value,id,courseId)=>get(courseId).unit(track.parse(value),unitId.parse(id)));

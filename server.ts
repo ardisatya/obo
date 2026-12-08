@@ -8,7 +8,6 @@ import { parse as parseEnv } from 'dotenv';
 import { z } from 'zod';
 import type { SpeakingCredentials } from './electron/speaking-service';
 import type { DictionaryEntry, ExplainInput, Settings } from './src/shared';
-import { startKanjiReviewServer } from './scripts/kanji-preview-server';
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || 3000);
@@ -253,8 +252,7 @@ async function bootstrap() {
   ].every((rel) => fsSync.existsSync(path.join(ROOT, rel)));
 
   if (!hasFullCore) {
-    await startKanjiReviewServer(ROOT, PORT);
-    return;
+    throw new Error('Core Obo repository files are missing. Pull the full repository before starting server.ts.');
   }
 
   const [
@@ -497,7 +495,7 @@ async function bootstrap() {
         width: z.number().min(24).max(44).optional(),
         learnScript: z.enum(['kanji', 'furigana', 'kana']).optional(),
         language: z.enum(['id', 'en']).optional(),
-        learnCourse: z.enum(['jlpt-n5', 'jlpt-n4']).optional(),
+        learnCourse: z.enum(['jlpt-n5', 'jlpt-n4', 'jlpt-n3']).optional(),
         ttsProvider: z.enum(['off', 'voicevox', 'elevenlabs', 'openai']).optional(),
         sttProvider: z.enum(['off', 'openai', 'whisper-local']).optional(),
         voiceSpeed: z.number().min(0.7).max(1.3).optional(),

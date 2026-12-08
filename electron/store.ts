@@ -1,55 +1,215 @@
 import Database from 'better-sqlite3';
 import { randomUUID } from 'node:crypto';
-import { supportedSchemaVersion } from './schema';
-import {migrateDatabase} from './migrations';
-import type { Book, BookDetail, Chapter, Explanation, Locator, ParsedBook, Preferences, TextRange } from '../src/shared';
-export const defaultPreferences: Preferences = {theme:'light',fontSize:22,lineHeight:2,width:34,learnScript:'kanji',language:'id',learnCourse:'jlpt-n5',ttsProvider:'off',sttProvider:'off',voiceSpeed:1,voicevoxSpeaker:3};
+import type { Book, BookDetail, Chapter, Explanation, Locator, ParsedBook, Preferences, TextRange, TocItem } from '../src/shared';
+import { migrateDatabase } from './migrations';
+
+const DEFAULT_PREFERENCES: Preferences = {
+  theme: 'light',
+  fontSize: 20,
+  lineHeight: 1.9,
+  width: 34,
+  learnScript: 'kanji',
+  language: 'id',
+  learnCourse: 'jlpt-n3',
+  ttsProvider: 'off',
+  sttProvider: 'off',
+  voiceSpeed: 1,
+  voicevoxSpeaker: 3,
+};
+
 export class Store {
-  db: Database.Database;
-  constructor(filename:string) {
-    this.db=new Database(filename);
-    if(Number(this.db.pragma('user_version',{simple:true}))>supportedSchemaVersion){this.db.close();throw new Error('Versi penyimpanan lebih baru dan belum didukung.');}
-    this.db.pragma('journal_mode = WAL');this.db.pragma('foreign_keys = ON');
-    this.db.exec(`CREATE TABLE IF NOT EXISTS books(id TEXT PRIMARY KEY,title TEXT NOT NULL,author TEXT NOT NULL,cover TEXT,addedAt TEXT NOT NULL,lastRead TEXT,progress TEXT,toc TEXT NOT NULL);
-      CREATE TABLE IF NOT EXISTS chapters(bookId TEXT NOT NULL REFERENCES books(id) ON DELETE CASCADE,id TEXT,path TEXT,position INTEGER,title TEXT,html TEXT,text TEXT,PRIMARY KEY(bookId,path));
-      CREATE TABLE IF NOT EXISTS explanations(id TEXT PRIMARY KEY,bookId TEXT NOT NULL REFERENCES books(id) ON DELETE CASCADE,range TEXT NOT NULL,content TEXT NOT NULL,model TEXT,createdAt TEXT,kind TEXT,cacheKey TEXT);
-      CREATE INDEX IF NOT EXISTS explanation_cache ON explanations(cacheKey);
-      CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
-      `);
-    if (this.db.pragma('user_version', { simple: true }) === 0) this.db.pragma('user_version=1');
+  readonly db: Database.Database;
+
+  constructor(filename: string) {
+    this.db = new Database(filename);
     migrateDatabase(this.db);
   }
-  books():Book[] {return (this.db.prepare(`SELECT *,
-    (SELECT COUNT(*) FROM chapters WHERE bookId=books.id) AS chapterCount,
-    (SELECT position+1 FROM chapters WHERE bookId=books.id AND path=json_extract(books.progress,'$.chapter')) AS currentChapter
-    FROM books ORDER BY COALESCE(lastRead,addedAt) DESC`).all() as any[]).map(row=>({...row,currentChapter:row.currentChapter??undefined,progress:row.progress?JSON.parse(row.progress):undefined}));}
-  book(id:string):BookDetail {
-    const book=this.books().find(b=>b.id===id);
-    if(!book)throw new Error('Buku tidak ditemukan.');
-    const row=this.db.prepare('SELECT toc FROM books WHERE id=?').get(id) as any;
-    return {...book,toc:JSON.parse(row.toc),chapters:this.db.prepare('SELECT id,path,title FROM chapters WHERE bookId=? ORDER BY position').all(id) as any};
+
+  preferences(): Preferences {
+    const row = this.db.prepare("SELECT value FROM settings WHERE key='preferences'").get() as { value: string } | undefined;
+    if (!row) return { ...DEFAULT_PREFERENCES };
+    try {
+      return { ...DEFAULT_PREFERENCES, ...JSON.parse(row.value) };
+    } catch {
+      return { ...DEFAULT_PREFERENCES };
+    }
   }
-  chapter(bookId:string,chapter:string):Chapter {const row=this.db.prepare('SELECT id,path,title,html,text FROM chapters WHERE bookId=? AND path=?').get(bookId,chapter) as Chapter|undefined;if(!row)throw new Error('Bab tidak ditemukan.');return row;}
-  addBook(id:string,book:ParsedBook) {
-    this.db.transaction(()=>{
-      this.db.prepare('INSERT INTO books(id,title,author,cover,addedAt,toc) VALUES(?,?,?,?,?,?)').run(id,book.title,book.author,book.cover??null,new Date().toISOString(),JSON.stringify(book.toc));
-      const insert=this.db.prepare('INSERT INTO chapters VALUES(?,?,?,?,?,?,?)');
-      book.chapters.forEach((c,i)=>insert.run(id,c.id,c.path,i,c.title,c.html,c.text));
+
+  savePreferences(patch: Partial<Preferences>): Preferences {
+    const next: Preferences = { ...this.preferences(), ...patch };
+    this.db.prepare("INSERT OR REPLACE INTO settings(key,value) VALUES('preferences',?)").run(JSON.stringify(next));
+    return next;
+  }
+
+  books(): Book[] {
+    const rows = this.db
+      .prepare('SELECT id, title, author, cover, addedAt, lastRead, progress FROM books ORDER BY COALESCE(lastRead, addedAt) DESC')
+      .all() as Array<{
+        id: string;
+        title: string;
+        author: string;
+        cover: string | null;
+        addedAt: string;
+        lastRead: string | null;
+        progress: string | null;
+      }>;
+    const countStmt = this.db.prepare('SELECT COUNT(*) as n FROM chapters WHERE bookId=?');
+    const idxStmt = this.db.prepare('SELECT position FROM chapters WHERE bookId=? AND path=?');
+    return rows.map((row) => {
+      const chapterCount = (countStmt.get(row.id) as { n: number } | undefined)?.n ?? 0;
+      const progress: Locator | undefined = row.progress ? JSON.parse(row.progress) : undefined;
+      const currentChapter = progress
+        ? ((idxStmt.get(row.id, progress.chapter) as { position: number } | undefined)?.position ?? 0) + 1
+        : undefined;
+      return {
+        id: row.id,
+        title: row.title,
+        author: row.author,
+        cover: row.cover ?? undefined,
+        addedAt: row.addedAt,
+        lastRead: row.lastRead ?? undefined,
+        progress,
+        chapterCount,
+        currentChapter,
+      };
+    });
+  }
+
+  addBook(id: string, parsed: ParsedBook): BookDetail {
+    const now = new Date().toISOString();
+    this.db.transaction(() => {
+      this.db
+        .prepare('INSERT OR REPLACE INTO books(id,title,author,cover,toc,addedAt,lastRead,progress) VALUES(?,?,?,?,?,?,?,?)')
+        .run(id, parsed.title, parsed.author, parsed.cover ?? null, JSON.stringify(parsed.toc ?? []), now, now, null);
+      this.db.prepare('DELETE FROM chapters WHERE bookId=?').run(id);
+      const ins = this.db.prepare('INSERT INTO chapters(bookId,position,id,title,path,html,text) VALUES(?,?,?,?,?,?,?)');
+      parsed.chapters.forEach((ch, idx) => {
+        ins.run(id, idx, ch.id, ch.title, ch.path, ch.html, ch.text);
+      });
+    })();
+    return this.book(id);
+  }
+
+  book(id: string): BookDetail {
+    const row = this.db
+      .prepare('SELECT id, title, author, cover, toc, addedAt, lastRead, progress FROM books WHERE id=?')
+      .get(id) as
+      | {
+          id: string;
+          title: string;
+          author: string;
+          cover: string | null;
+          toc: string;
+          addedAt: string;
+          lastRead: string | null;
+          progress: string | null;
+        }
+      | undefined;
+    if (!row) throw new Error('Buku tidak ditemukan.');
+    const chapters = this.db
+      .prepare('SELECT id, title, path FROM chapters WHERE bookId=? ORDER BY position ASC')
+      .all(id) as Pick<Chapter, 'id' | 'title' | 'path'>[];
+    const progress: Locator | undefined = row.progress ? JSON.parse(row.progress) : undefined;
+    const currentIndex = progress ? chapters.findIndex((c) => c.path === progress.chapter) : -1;
+    return {
+      id: row.id,
+      title: row.title,
+      author: row.author,
+      cover: row.cover ?? undefined,
+      addedAt: row.addedAt,
+      lastRead: row.lastRead ?? undefined,
+      progress,
+      chapterCount: chapters.length,
+      currentChapter: currentIndex >= 0 ? currentIndex + 1 : undefined,
+      chapters,
+      toc: JSON.parse(row.toc || '[]') as TocItem[],
+    };
+  }
+
+  chapter(bookId: string, chapterPath: string): Chapter {
+    const row = this.db
+      .prepare('SELECT id, title, path, html, text FROM chapters WHERE bookId=? AND path=?')
+      .get(bookId, chapterPath) as Chapter | undefined;
+    if (!row) throw new Error('Bab tidak ditemukan.');
+    return row;
+  }
+
+  progress(bookId: string, locator: Locator): void {
+    this.db
+      .prepare('UPDATE books SET progress=?, lastRead=? WHERE id=?')
+      .run(JSON.stringify(locator), new Date().toISOString(), bookId);
+  }
+
+  remove(bookId: string): void {
+    this.db.transaction(() => {
+      this.db.prepare('DELETE FROM explanations WHERE bookId=?').run(bookId);
+      this.db.prepare('DELETE FROM chapters WHERE bookId=?').run(bookId);
+      this.db.prepare('DELETE FROM books WHERE id=?').run(bookId);
     })();
   }
-  progress(id:string,locator:Locator) {this.db.prepare('UPDATE books SET progress=?,lastRead=? WHERE id=?').run(JSON.stringify(locator),new Date().toISOString(),id);}
-  preferences():Preferences {
-    const row=this.db.prepare("SELECT value FROM settings WHERE key='preferences'").get() as {value:string}|undefined;
-    const saved:Partial<Preferences>=row?JSON.parse(row.value):{};
-    return {...defaultPreferences,...saved,learnScript:saved.learnScript==='kana'?'furigana':saved.learnScript??'kanji'};
+
+  history(bookId: string): Explanation[] {
+    const rows = this.db
+      .prepare('SELECT id, bookId, range, content, model, kind, createdAt FROM explanations WHERE bookId=? ORDER BY createdAt DESC LIMIT 100')
+      .all(bookId) as Array<{
+        id: string;
+        bookId: string;
+        range: string;
+        content: string;
+        model: string;
+        kind: 'sentence' | 'word';
+        createdAt: string;
+      }>;
+    return rows.map((r) => ({
+      id: r.id,
+      bookId: r.bookId,
+      range: JSON.parse(r.range) as TextRange,
+      content: r.content,
+      model: r.model,
+      kind: r.kind,
+      createdAt: r.createdAt,
+    }));
   }
-  savePreferences(settings:Partial<Preferences>) {const next={...this.preferences(),...settings};this.db.prepare("INSERT OR REPLACE INTO settings VALUES('preferences',?)").run(JSON.stringify(next));return next;}
-  history(bookId:string):Explanation[] {return (this.db.prepare('SELECT * FROM explanations WHERE bookId=? ORDER BY createdAt DESC').all(bookId) as any[]).map(row=>({...row,range:JSON.parse(row.range)}));}
-  cached(key:string):Explanation|undefined {const row=this.db.prepare('SELECT * FROM explanations WHERE cacheKey=? ORDER BY createdAt DESC LIMIT 1').get(key) as any;return row?{...row,range:JSON.parse(row.range)}:undefined;}
-  saveExplanation(bookId:string,range:TextRange,content:string,model:string,kind:'sentence'|'word',cacheKey:string):Explanation {
-    const result={id:randomUUID(),bookId,range,content,model,kind,createdAt:new Date().toISOString()};
-    this.db.prepare('INSERT INTO explanations VALUES(?,?,?,?,?,?,?,?)').run(result.id,bookId,JSON.stringify(range),content,model,result.createdAt,kind,cacheKey);
-    return result;
+
+  cached(cacheKey: string): Explanation | null {
+    const row = this.db
+      .prepare('SELECT id, bookId, range, content, model, kind, createdAt FROM explanations WHERE cacheKey=? ORDER BY createdAt DESC LIMIT 1')
+      .get(cacheKey) as
+      | {
+          id: string;
+          bookId: string;
+          range: string;
+          content: string;
+          model: string;
+          kind: 'sentence' | 'word';
+          createdAt: string;
+        }
+      | undefined;
+    if (!row) return null;
+    return {
+      id: row.id,
+      bookId: row.bookId,
+      range: JSON.parse(row.range) as TextRange,
+      content: row.content,
+      model: row.model,
+      kind: row.kind,
+      createdAt: row.createdAt,
+    };
   }
-  remove(id:string){this.db.prepare('DELETE FROM books WHERE id=?').run(id);}
+
+  saveExplanation(
+    bookId: string,
+    range: TextRange,
+    content: string,
+    model: string,
+    kind: 'sentence' | 'word',
+    cacheKey: string
+  ): Explanation {
+    const id = randomUUID();
+    const createdAt = new Date().toISOString();
+    this.db
+      .prepare('INSERT INTO explanations(id,bookId,range,content,model,kind,cacheKey,createdAt) VALUES(?,?,?,?,?,?,?,?)')
+      .run(id, bookId, JSON.stringify(range), content, model, kind, cacheKey, createdAt);
+    return { id, bookId, range, content, model, kind, createdAt };
+  }
 }

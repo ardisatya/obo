@@ -1,15 +1,23 @@
 import path from 'node:path';
 
-type ProfileOptions={
-  packaged:boolean;
-  platform:NodeJS.Platform;
-  executable:string;
-  explicit?:string;
-  development?:string;
-};
+export type ProfilePathInput =
+  | string
+  | {
+      packaged: boolean;
+      platform: NodeJS.Platform;
+      executable: string;
+      explicit?: string;
+      development?: string;
+    };
 
-export function resolveProfilePath({packaged,platform,executable,explicit,development}:ProfileOptions):string|undefined {
-  if(!packaged&&development)return path.resolve(development);
-  if(explicit)return path.resolve(explicit);
-  if(packaged&&platform==='win32')return path.join(path.dirname(executable),'OboData');
+export function resolveProfilePath(input: ProfilePathInput): string | undefined {
+  if (typeof input === 'string') {
+    const custom = process.env.OBO_PROFILE_PATH?.trim();
+    return custom ? path.resolve(custom) : input;
+  }
+  if (input.explicit?.trim()) return path.resolve(input.explicit.trim());
+  if (!input.packaged && input.development?.trim()) return path.resolve(input.development.trim());
+  const custom = process.env.OBO_PROFILE_PATH?.trim();
+  if (custom) return path.resolve(custom);
+  return undefined;
 }

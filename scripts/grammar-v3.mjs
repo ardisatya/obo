@@ -1,5 +1,6 @@
 import {unitFiles} from '../content/learn/grammar-v3/index.mjs';
 import {unitFiles as n4UnitFiles} from '../content/learn/n4-grammar-v3/index.mjs';
+import {unitFiles as n3UnitFiles} from '../content/learn/n3-grammar-v3/index.mjs';
 import {validateAnnotated} from './learn-content.mjs';
 
 const requireText=(value,label)=>{
@@ -38,6 +39,10 @@ export function validateGuide(guide,locale,warnings=[]){
  // Meaning
  requireText(guide.meaning?.heading,`${tag} meaning.heading`);
  checkAnnotated(guide.meaning?.lead,`${tag} meaning.lead`);
+ if(guide.meaning?.paraphrase!==undefined){
+  checkAnnotated(guide.meaning.paraphrase.ja,`${tag} meaning.paraphrase.ja`);
+  requireText(guide.meaning.paraphrase.translation,`${tag} meaning.paraphrase.translation`);
+ }
  const vis=guide.meaning?.visual;
  const ba=guide.meaning?.beforeAfter;
  if(vis){
@@ -268,6 +273,10 @@ export async function loadN4GrammarV3Guides(){
  return loadCourseGuides('n4-grammar-v3',n4UnitFiles);
 }
 
+export async function loadN3GrammarV3Guides(){
+ return loadCourseGuides('n3-grammar-v3',n3UnitFiles);
+}
+
 async function attachGuides(loader,course,locale='id'){
  const guides=await loader();
  const map=guides[locale];
@@ -288,4 +297,8 @@ export async function attachGrammarV3Guides(course,locale='id'){
 
 export async function attachN4GrammarV3Guides(course,locale='id'){
  return attachGuides(loadN4GrammarV3Guides,course,locale);
+}
+
+export async function attachN3GrammarV3Guides(course,locale='id'){
+ return attachGuides(loadN3GrammarV3Guides,course,locale);
 }

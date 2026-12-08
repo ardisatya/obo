@@ -7,6 +7,7 @@ const androidPoc=process.env.OBO_TARGET==='android';
 const enableSpeaking=Boolean(!releaseDirectory&&!androidPoc&&process.env.OBO_ENABLE_SPEAKING==='1');
 export default defineConfig({
  plugins:[react()],
+ resolve:{dedupe:['react','react-dom']},
  base:'./',
  define:{
   __OBO_SPEAKING__:JSON.stringify(enableSpeaking),

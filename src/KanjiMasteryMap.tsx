@@ -327,9 +327,11 @@ export default function KanjiMasteryMap({
               <span className="kanji-map-inspector-unit">
                 Unit {selected.unitId.slice(1)} · {selected.unitTitle}
               </span>
-              <span className="kanji-map-inspector-strokes">
-                {t(`${selected.strokeCount} goresan`, `${selected.strokeCount} strokes`)}
-              </span>
+              {selected.strokeCount > 0 && (
+                <span className="kanji-map-inspector-strokes">
+                  {t(`${selected.strokeCount} goresan`, `${selected.strokeCount} strokes`)}
+                </span>
+              )}
             </div>
 
             <div className="kanji-map-inspector-hero">

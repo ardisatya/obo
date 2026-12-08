@@ -1,86 +1,93 @@
-import {readFileSync} from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
-import {z} from 'zod';
-import type {Store} from './store';
-import type {LearnCourseId,LearnLanguage} from '../src/learn-shared';
-import type {ReadingResource} from '../src/reading-shared';
-import {ReadingStore} from './reading-store';
-import {courseIdSchema,defaultCourseId,otherLanguage,preferredLanguage,type Register} from './learn-service';
+import { randomUUID } from 'node:crypto';
+import type { LearnCourseId } from '../src/learn-shared';
+import type { ReadingCatalog, ReadingSession } from '../src/reading-shared';
+import { defaultCourseId, preferredLanguage, type Register } from './learn-service';
+import type { Store } from './store';
 
-const passageIdSchema=z.string().regex(/^N[1-5]-R\d{2}$/);
-const questionIdSchema=z.string().regex(/^N[1-5]-R\d{2}-Q\d{1,2}$/);
-const optionIdSchema=z.string().min(1).max(20);
-const modeSchema=z.enum(['practice','exam']);
-const uuidSchema=z.uuid();
+const STEM: Record<LearnCourseId, string> = { 'jlpt-n5': 'n5', 'jlpt-n4': 'n4', 'jlpt-n3': 'n3' };
 
-const answerInputSchema=z.object({
- sessionId:uuidSchema,
- courseId:courseIdSchema.optional(),
- questionId:questionIdSchema,
- optionId:optionIdSchema,
- submissionId:uuidSchema,
-}).strict();
-
-const examSubmitSchema=z.object({
- sessionId:uuidSchema,
- courseId:courseIdSchema.optional(),
- answers:z.array(z.object({
-  questionId:questionIdSchema,
-  optionId:optionIdSchema,
-  submissionId:uuidSchema,
- }).strict()).min(1).max(20),
-}).strict();
-
-function readingFilename(courseId:LearnCourseId,language:LearnLanguage){
- const level=courseId==='jlpt-n4'?'n4':'n5';
- return language==='en'?`reading-${level}-en.json`:`reading-${level}.json`;
+function loadReadingFile(resourcePath: string, courseId: LearnCourseId, lang: 'id' | 'en'): any | null {
+  const suffix = lang === 'en' ? '-en' : '';
+  const file = path.join(resourcePath, 'learn', `reading-${STEM[courseId]}${suffix}.json`);
+  if (!fs.existsSync(file)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
 }
 
-export function loadReadingResource(resourcePath:string,courseId:LearnCourseId,language:LearnLanguage):ReadingResource|undefined{
- const filename=path.join(resourcePath,'learn',readingFilename(courseId,language));
- try{
-  return JSON.parse(readFileSync(filename,'utf8')) as ReadingResource;
- }catch{
-  return undefined;
- }
-}
+export function registerReading(register: Register, store: Store, resourcePath: string) {
+  const sessions = new Map<string, ReadingSession>();
 
-function emptyReadingResource(courseId:LearnCourseId,language:LearnLanguage):ReadingResource{
- return {version:'0.0.0',courseId,language,passages:[]};
-}
+  register('reading:catalog', (course: unknown): ReadingCatalog | null => {
+    const courseId = defaultCourseId.parse(course);
+    const lang = preferredLanguage(store);
+    const data = loadReadingFile(resourcePath, courseId, lang) ?? loadReadingFile(resourcePath, courseId, 'id');
+    if (!data) return null;
+    const rawPassages: any[] = Array.isArray(data.passages) ? data.passages : [];
+    return {
+      courseId,
+      passages: rawPassages.map((p) => ({
+        id: String(p.id),
+        title: String(p.title ?? p.id),
+        titleJa: p.titleJa ? String(p.titleJa) : undefined,
+        kind: p.kind ? String(p.kind) : undefined,
+        unitRange: p.unitRange,
+        questionCount: Array.isArray(p.questions) ? p.questions.length : 0,
+      })),
+    };
+  });
 
-export function registerReading(register:Register,store:Store,resourcePath:string){
- const cache=new Map<string,ReadingResource|null>();
- const read=(courseId:LearnCourseId,language:LearnLanguage):ReadingResource|undefined=>{
-  const key=`${courseId}:${language}`;
-  if(!cache.has(key))cache.set(key,loadReadingResource(resourcePath,courseId,language)??null);
-  return cache.get(key)??undefined;
- };
- const get=(value:unknown,language=preferredLanguage(store))=>{
-  const courseId=defaultCourseId.parse(value);
-  const altLang=otherLanguage(language);
-  const primary=read(courseId,language);
-  const alt=read(courseId,altLang);
-  if(primary)return new ReadingStore(store.db,primary,language,alt?{language:altLang,resource:alt}:undefined);
-  if(alt)return new ReadingStore(store.db,alt,altLang);
-  return new ReadingStore(store.db,emptyReadingResource(courseId,language),language);
- };
+  register('reading:start', (course: unknown, passageId: string, mode: 'practice' | 'exam' = 'practice'): ReadingSession => {
+    const courseId = defaultCourseId.parse(course);
+    const lang = preferredLanguage(store);
+    const data = loadReadingFile(resourcePath, courseId, lang) ?? loadReadingFile(resourcePath, courseId, 'id');
+    const passage = (data?.passages ?? []).find((p: any) => p.id === passageId);
+    if (!passage) throw new Error('Bacaan tidak ditemukan.');
+    const session: ReadingSession = {
+      id: randomUUID(),
+      passageId: passage.id,
+      title: passage.title ?? passage.id,
+      mode,
+      body: passage.body ?? passage.text ?? '',
+      glossary: passage.glossary ?? [],
+      grammarLinks: passage.grammarLinks ?? [],
+      questions: (passage.questions ?? []).map((q: any) => ({
+        id: q.id,
+        prompt: q.prompt,
+        options: q.options ?? [],
+        correctOptionId: q.correctOptionId,
+        explanation: q.explanation,
+      })),
+      submitted: false,
+    };
+    sessions.set(session.id, session);
+    return session;
+  });
 
- register('reading:catalog',course=>get(course).catalog());
- register('reading:start',(course,passageId,mode,fresh)=>{
-  const language=preferredLanguage(store);
-  return get(course,language).start(passageIdSchema.parse(passageId),modeSchema.parse(mode),z.boolean().optional().parse(fresh),language);
- });
- register('reading:session',(sessionId,course)=>{
-  const language=preferredLanguage(store);
-  return get(course,language).session(uuidSchema.parse(sessionId),language);
- });
- register('reading:answer',raw=>{
-  const input=answerInputSchema.parse(raw),language=preferredLanguage(store);
-  return get(input.courseId,language).answer(input,language);
- });
- register('reading:submitExam',raw=>{
-  const input=examSubmitSchema.parse(raw),language=preferredLanguage(store);
-  return get(input.courseId,language).submitExam(input,language);
- });
+  register('reading:session', (sessionId: string) => {
+    const s = sessions.get(sessionId);
+    if (!s) throw new Error('Sesi tidak ditemukan.');
+    return s;
+  });
+
+  register('reading:answer', (input: any) => {
+    const s = sessions.get(String(input?.sessionId ?? ''));
+    if (!s) throw new Error('Sesi tidak ditemukan.');
+    const q = s.questions.find((item) => item.id === input?.questionId);
+    if (q && input?.optionId) q.selectedOptionId = input.optionId;
+    return s;
+  });
+
+  register('reading:submitExam', (input: any) => {
+    const s = sessions.get(String(input?.sessionId ?? ''));
+    if (!s) throw new Error('Sesi tidak ditemukan.');
+    s.submitted = true;
+    const correct = s.questions.filter((q) => q.selectedOptionId && q.selectedOptionId === q.correctOptionId).length;
+    s.score = { correct, total: s.questions.length };
+    return s;
+  });
 }
