@@ -8,8 +8,8 @@ export default {
   prerequisite: '〜ごとに',
   objectiveEn: 'Expressing a recurring outcome every time an event happens',
   title: {
-    id: 'Setiap kali ... selalu terjadi (〜たびに)',
-    en: 'Every time ... the same thing happens (〜たびに)',
+    id: 'Reaksi yang selalu muncul tiap kali terulang',
+    en: 'Recurring reactions on every occasion',
   },
   explanation: {
     id: 'Dipakai untuk menyatakan bahwa setiap kali suatu peristiwa atau momen terjadi, hasil, reaksi, atau perubahan yang sama selalu muncul kembali. Berbeda dengan 〜ごとに yang fokus pada interval tetap atau satuan ukur.',

@@ -1,5 +1,7 @@
 // Compiler turning compact, individually authored N3 grammar specs + canonical syllabus metadata
 // into full bilingual (ID + EN) LearnObjective lessons + Grammar v3 guides.
+import { N3_CONTEXT_SIGNALS, N3_WRITING_GUIDES, N3_VISUAL_DIAGRAMS } from './guide-enrichments.mjs';
+import { N3_COPYWRITING, lookupRelatedMeaning } from './copywriting/index.mjs';
 
 const STRAND_ID = {
   'Time, Sequence & Aspect': 'Waktu, Urutan & Aspek',
@@ -531,8 +533,9 @@ function cleanHighlight(text) {
 
 function cleanRelatedPatterns(contrastPair, fallbackPattern) {
   const parts = String(contrastPair ?? '')
+    .replace(/お[／/]ご/gu, 'お\uE010ご')
     .split(/[／/]/u)
-    .map((s) => s.trim())
+    .map((s) => s.replace(/\uE010/gu, '／').trim())
     .filter(Boolean);
   if (!parts.length && fallbackPattern) parts.push(fallbackPattern);
   return parts;
@@ -553,29 +556,61 @@ function buildStepsFromFormation(formation, pattern, lang) {
   ];
 }
 
-function pickUnitVocabAids(unitVocab, lang) {
-  const list = Array.isArray(unitVocab) ? unitVocab : [];
+function pickPatternWritingAids(id, spec, unitVocab, lang) {
   const chosen = [];
+  const seen = new Set();
+  const pushAid = (ja, meaning) => {
+    const clean = stripFurigana(cleanHighlight(ja)).trim();
+    if (!clean || seen.has(clean) || !meaning) return;
+    seen.add(clean);
+    chosen.push({ ja: cleanHighlight(ja).trim(), meaning: meaning.trim() });
+  };
+
+  // 1) Pull high-relevance vocabulary directly from curated contextSignals for this pattern
+  const sigList = N3_CONTEXT_SIGNALS[id]?.[lang] ?? [];
+  for (const entry of sigList) {
+    const m = entry.match(/^(.+?)\s*\((.+)\)$/u);
+    if (m && chosen.length < 3) {
+      pushAid(m[1], m[2]);
+    }
+  }
+
+  // 2) Add the worked sample base form if distinct
+  if (spec?.formation?.sampleBase && chosen.length < 4) {
+    const firstBase = String(spec.formation.sampleBase).split(/[／/]/u)[0].trim();
+    if (firstBase) {
+      pushAid(firstBase, lang === 'en' ? 'sample base form' : 'contoh bentuk awal');
+    }
+  }
+
+  // 3) Top up with clean unit vocabulary up to 5 chips
+  const list = Array.isArray(unitVocab) ? unitVocab : [];
   for (const v of list) {
     if (chosen.length >= 5) break;
     const term = v.term || '';
     const reading = v.reading || '';
     const hasKanji = /[\u4e00-\u9faf々]/u.test(term);
-    // Only pick clean words where full term kanji can be annotated simply (all-kanji compounds or pure kana)
     const allKanji = /^[\u4e00-\u9faf々]+$/u.test(term);
+    const meaning =
+      lang === 'en'
+        ? (v.meaningEn || '').split(';')[0].trim()
+        : (v.meaningId || v.meaningEn || '').split('/')[0].trim();
     if (!hasKanji) {
-      chosen.push({
-        ja: term,
-        meaning: lang === 'en' ? (v.meaningEn || '').split(';')[0].trim() : (v.meaningId || v.meaningEn || '').split('/')[0].trim(),
-      });
+      pushAid(term, meaning);
     } else if (allKanji && reading) {
-      chosen.push({
-        ja: `${term}[${reading}]`,
-        meaning: lang === 'en' ? (v.meaningEn || '').split(';')[0].trim() : (v.meaningId || v.meaningEn || '').split('/')[0].trim(),
-      });
+      pushAid(`${term}[${reading}]`, meaning);
     }
   }
   return chosen;
+}
+
+function buildFormationClinicQA(cw, lang) {
+  const [aJa, aId, aEn, bJa, bId, bEn] = cw.qa;
+  const isId = lang === 'id';
+  return [
+    { speaker: 'A', ja: aJa, translation: isId ? aId : aEn },
+    { speaker: 'B', ja: bJa, translation: isId ? bId : bEn },
+  ];
 }
 
 /**
@@ -585,6 +620,10 @@ function pickUnitVocabAids(unitVocab, lang) {
  */
 export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
   const id = spec.id;
+  const cw = N3_COPYWRITING[id];
+  if (!cw) {
+    throw new Error(`Missing N3_COPYWRITING entry for ${id}`);
+  }
   const unitId = canonical.unitId;
   const pattern = canonical.pattern;
   const patternAnn = annotateMeta(pattern);
@@ -755,7 +794,7 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
   // Build bilingual teaching payload (used by LearnStore / legacy fallback)
   const teaching = {
     id: {
-      goal: spec.meaning.headingId,
+      goal: cw.mHead[0],
       situation: spec.meaning.leadId,
       meaning: spec.meaning.leadId,
       formation: {
@@ -848,7 +887,7 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
       },
     },
     en: {
-      goal: spec.meaning.headingEn,
+      goal: cw.mHead[1],
       situation: spec.meaning.leadEn,
       meaning: spec.meaning.leadEn,
       formation: {
@@ -945,8 +984,11 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
   // Build bilingual Grammar v3 guides
   const buildGuide = (lang) => {
     const isId = lang === 'id';
-    const aids = pickUnitVocabAids(unitVocab, lang);
+    const aids = pickPatternWritingAids(id, spec, unitVocab, lang);
     const steps = buildStepsFromFormation(canonical.formation, pattern, lang);
+    const contextSignals = N3_CONTEXT_SIGNALS[id]?.[lang];
+    const visual = N3_VISUAL_DIAGRAMS[id]?.[lang];
+    const writingGuide = N3_WRITING_GUIDES[id];
     const workedParts =
       spec.tokens.length === 3
         ? spec.tokens.map((t) => t[0])
@@ -966,50 +1008,46 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
       return spec.tokens.map((t) => (isId ? t[3] : t[4])).join(' · ');
     })();
 
-    const related = contrastList.map((pat, idx) => ({
+    const related = contrastList.map((pat) => ({
       ja: annotateMeta(pat),
-      meaning:
-        idx === 0
-          ? isId
-            ? spec.contrast.shortMeaningId ?? 'pola pembanding utama'
-            : spec.contrast.shortMeaningEn ?? 'key contrast pattern'
-          : isId
-            ? 'pola sejenis untuk dibandingkan'
-            : 'related expression to compare',
+      meaning: lookupRelatedMeaning(pat, lang),
     }));
 
     return {
       id,
       strandLabel: isId ? strandId : strandEn,
       meaning: {
-        heading: isId ? spec.meaning.headingId : spec.meaning.headingEn,
+        heading: isId ? cw.mHead[0] : cw.mHead[1],
         lead: annotateMeta(isId ? spec.meaning.leadId : spec.meaning.leadEn),
         paraphrase: {
           label: isId ? 'いいかえ · Bahasa Jepang Sederhana' : 'いいかえ · Simple Japanese',
           ja: spec.paraphrase.ja,
           translation: isId ? spec.paraphrase.id : spec.paraphrase.en,
         },
-        beforeAfter: {
-          beforeLabel: isId ? 'Versi biasa (sehari-hari)' : 'Plain version',
-          beforeText: spec.beforeAfter.beforeJa,
-          beforeIsJapanese: true,
-          beforeSub: annotateMeta(isId ? spec.beforeAfter.beforeId : spec.beforeAfter.beforeEn),
-          afterLabel: isId ? `Dengan ${stripFurigana(pattern)}` : `With ${stripFurigana(pattern)}`,
-          afterJa: spec.beforeAfter.afterJa,
-          afterSub: annotateMeta(isId ? spec.beforeAfter.afterId : spec.beforeAfter.afterEn),
-        },
-        breakdownTitle: isId ? 'Bedah peran kalimat · cukup 3 blok' : 'Break down the 3 core blocks',
+        ...(visual
+          ? { visual }
+          : {
+              beforeAfter: {
+                beforeLabel: isId ? 'Versi biasa (sehari-hari)' : 'Plain version',
+                beforeText: spec.beforeAfter.beforeJa,
+                beforeIsJapanese: true,
+                beforeSub: annotateMeta(isId ? spec.beforeAfter.beforeId : spec.beforeAfter.beforeEn),
+                afterLabel: isId ? `Dengan ${stripFurigana(pattern)}` : `With ${stripFurigana(pattern)}`,
+                afterJa: spec.beforeAfter.afterJa,
+                afterSub: annotateMeta(isId ? spec.beforeAfter.afterId : spec.beforeAfter.afterEn),
+              },
+            }),
+        breakdownTitle: isId ? cw.bd[0] : cw.bd[1],
         tokens: spec.tokens.map(([ja, roleId, roleEn, litId, litEn, focus]) => ({
           ja,
           role: isId ? roleId : roleEn,
           literal: isId ? litId : litEn,
           ...(focus ? { focus: true } : {}),
         })),
+        ...(contextSignals?.length ? { contextSignals } : {}),
       },
       formation: {
-        heading: isId
-          ? `Sambungkan sesuai rumus ==${formationAnn}==.`
-          : `Connect using ==${formationAnn}==.`,
+        heading: annotateMeta(isId ? cw.fHead[0] : cw.fHead[1]),
         lead: annotateMeta(isId ? spec.formation.noteId : spec.formation.noteEn),
         chainTitle: isId ? 'Alur sambungan & contoh kalimat' : 'Connection flow & worked example',
         chainKind: 'formula',
@@ -1042,6 +1080,15 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
                     },
                   ]
                 : []),
+              {
+                cells: [
+                  patternAnn,
+                  spec.reminder.ja,
+                  annotateMeta(isId ? `Ragam: ${registerId}` : `Register: ${registerEn}`),
+                ],
+                jaCols: [0, 1],
+                badge: { text: isId ? 'Kalimat patokan' : 'Anchor line', tone: 'sky' },
+              },
             ],
           },
         ],
@@ -1050,26 +1097,11 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
             ? `**Batas pakai (Penting):** ${constraintId || spec.contrast.takeawayId}`
             : `**Usage limit (Key):** ${spec.formation.constraintEn || spec.contrast.takeawayEn}`
         ),
-        qa: [
-          {
-            speaker: 'A',
-            ja: spec.dialogue.aJa,
-            translation: isId ? spec.dialogue.aId : spec.dialogue.aEn,
-          },
-          {
-            speaker: 'B',
-            ja: spec.dialogue.bJa,
-            translation: isId ? spec.dialogue.bId : spec.dialogue.bEn,
-          },
-        ],
+        qa: buildFormationClinicQA(cw, lang),
       },
       examples: {
-        heading: isId
-          ? spec.examplesHeadingId ?? 'Lihat pemakaiannya dalam kalimat, percakapan, dan bacaan singkat.'
-          : spec.examplesHeadingEn ?? 'See it in a sentence, conversation, and short reading.',
-        lead: isId
-          ? `Perhatikan nuansa ==${patternAnn}== serta bedanya dengan ${primaryContrastAnn}.`
-          : `Notice the nuance of ==${patternAnn}== and how it differs from ${primaryContrastAnn}.`,
+        heading: isId ? cw.eHead[0] : cw.eHead[1],
+        lead: annotateMeta(isId ? cw.eLead[0] : cw.eLead[1]),
         sentence: {
           label: isId ? (spec.sentence.labelId ?? 'Kalimat · Pemakaian inti') : (spec.sentence.labelEn ?? 'Sentence · Core usage'),
           ja: spec.sentence.ja,
@@ -1122,16 +1154,24 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
             reason: annotateMeta(isId ? spec.trap.reasonId : spec.trap.reasonEn),
             stacked: true,
           },
+          {
+            kind: 'boundary',
+            badge: isId ? cw.bTrap[0] : cw.bTrap[1],
+            wrong: cw.bTrap[2],
+            right: cw.bTrap[3],
+            reason: annotateMeta(isId ? cw.bTrap[4] : cw.bTrap[5]),
+            stacked: true,
+          },
         ],
       },
       writing: {
-        heading: isId
-          ? `Coba buat satu kalimat memakai ${patternAnn}.`
-          : `Try writing one sentence using ${patternAnn}.`,
+        heading: isId ? cw.wHead[0] : cw.wHead[1],
         prompt: isId
-          ? (spec.writing?.promptId ?? `Gunakan ${patternAnn} untuk menggambarkan pengalaman atau pendapatmu sendiri.`)
-          : (spec.writing?.promptEn ?? `Use ${patternAnn} to describe your own experience or opinion.`),
-        starter: spec.writing?.starter ?? `${patternAnn}…`,
+          ? (spec.writing?.promptId ?? writingGuide?.promptId ?? `Gunakan ${patternAnn} untuk menggambarkan pengalaman atau pendapatmu sendiri.`)
+          : (spec.writing?.promptEn ?? writingGuide?.promptEn ?? `Use ${patternAnn} to describe your own experience or opinion.`),
+        starter: isId
+          ? (spec.writing?.starter ?? writingGuide?.starterId ?? `${patternAnn}…`)
+          : (spec.writing?.starter ?? writingGuide?.starterEn ?? `${patternAnn}…`),
         aids:
           aids.length >= 2
             ? aids
@@ -1190,12 +1230,12 @@ export function buildAuthoredN3Pattern(spec, canonical, unitVocab = []) {
     prerequisite: primaryContrast,
     objectiveEn: canonical.objectiveEn,
     title: {
-      id: spec.title.id,
-      en: spec.title.en,
+      id: cw.title[0],
+      en: cw.title[1],
     },
     explanation: {
-      id: `${spec.meaning.headingId} ${stripFurigana(spec.meaning.leadId)}`,
-      en: `${spec.meaning.headingEn} ${stripFurigana(spec.meaning.leadEn)}`,
+      id: `${/[.!?。]$/.test(cw.mHead[0].trim()) ? cw.mHead[0].trim() : `${cw.mHead[0].trim()}.`} ${stripFurigana(spec.meaning.leadId)}`,
+      en: `${/[.!?。]$/.test(cw.mHead[1].trim()) ? cw.mHead[1].trim() : `${cw.mHead[1].trim()}.`} ${stripFurigana(spec.meaning.leadEn)}`,
     },
     pitfalls: {
       id: [spec.trap.reasonId, canonical.clauseConstraint || spec.contrast.takeawayId],

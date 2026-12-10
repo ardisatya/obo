@@ -8,14 +8,24 @@ import {
 import { TRANSITIVITY_PAIRS } from '../vocabulary-v2/sensei-notes.mjs';
 import { lookupPitch } from '../vocabulary-v2/pitch-accent.mjs';
 import { N3_KANJI_ANCHOR_GLOSSES, N3_KANJI_COMPANIONS } from './kanji-companions.mjs';
+import { N3_VOCAB_CONTENT, N3_KANJI_CONTENT } from './lexicon/index.mjs';
 
 const OPTION_IDS = ['a', 'b', 'c', 'd'];
 
 // Accurate English meaning overrides where JMdict primary gloss points to a non-target homonym
 const EN_MEANING_OVERRIDES = {
+  V0296: 'with trouble; at great pains; rare opportunity',
+  V0355: 'please; somehow; by all means',
+  V0418: 'eventually; sooner or later; someday',
+  V0472: 'even if; even though',
+  V0540: 'although; though; mind you',
+  V0658: 'again; also; furthermore; moreover',
   V0941: 'to be; to exist (humble)',
   V0943: 'to give; to offer (humble)',
   V0946: 'to receive an order / accept (humble)',
+  V1070: 'right now; at present (polite)',
+  V1074: 'at last; finally; when the time comes',
+  V1126: 'quite; fairly; fine / no thank you',
 };
 
 // Extra N3 transitive/intransitive pairs beyond N5/N4 TRANSITIVITY_PAIRS
@@ -56,309 +66,6 @@ const N3_EXTRA_PAIRS = {
   遅れる: { transitivity: 'intransitive', pairTerm: '遅らせる', pairReading: 'おくらせる', pairRole: 'transitive', idNote: '遅れる berarti terlambat/tertinggal (が); 遅らせる berarti memundurkan jadwal (を).', enNote: '遅れる means to be late/delayed (が); 遅らせる means to delay/push back something (を).' },
 };
 
-// Unit-specific contextual scene anchors for natural N3 examples & fresh Q2 stems
-const UNIT_SCENES = {
-  U01: {
-    ctxA: ['Kehidupan apartemen', 'Apartment life'],
-    ctxB: ['Ritme harian', 'Daily routine'],
-    ctxQ: ['Penyesuaian tempat tinggal', 'Settling into a new place'],
-    leadJa: '新[あたら]しい部屋[へや]に引[ひ]っ越[こ]してから、',
-    leadId: 'Sejak pindah ke kamar baru, ',
-    leadEn: 'Since moving into the new apartment, ',
-    sceneJa: '毎日[まいにち]の暮[く]らしの中[なか]で',
-    sceneId: 'Dalam kehidupan sehari-hari, ',
-    sceneEn: 'In everyday life, ',
-    qLeadJa: '一人暮[ひとりぐ]らしを始[はじ]めてから、',
-    nounTalkJa: (t) => `引[ひ]っ越[こ]しの準備[じゅんび]で${t}について詳[くわ]しく確認[かくにん]しました。`,
-    nounTalkId: (g) => `Saat persiapan pindahan, saya memeriksa detail mengenai “${g}”.`,
-    nounTalkEn: (g) => `While preparing to move, I carefully checked the details about “${g}”.`,
-  },
-  U02: {
-    ctxA: ['Lingkungan kerja', 'Workplace'],
-    ctxB: ['Koordinasi tim', 'Team coordination'],
-    ctxQ: ['Tanggung jawab kantor', 'Office responsibility'],
-    leadJa: '今朝[けさ]の社内[しゃない]ミーティングで、',
-    leadId: 'Dalam rapat kantor pagi ini, ',
-    leadEn: 'In this morning’s office meeting, ',
-    sceneJa: '仕事[しごと]を円滑[えんかつ]に進[すす]めるため、',
-    sceneId: 'Agar pekerjaan berjalan lancar, ',
-    sceneEn: 'To keep work running smoothly, ',
-    qLeadJa: '新[あたら]しい部署[ぶしょ]に配属[はいぞく]されてから、',
-    nounTalkJa: (t) => `入社[にゅうしゃ]オリエンテーションで${t}に関[かん]するルールを学[まな]びました。`,
-    nounTalkId: (g) => `Pada orientasi kerja, saya mempelajari aturan terkait “${g}”.`,
-    nounTalkEn: (g) => `At onboarding orientation, I learned the rules regarding “${g}”.`,
-  },
-  U03: {
-    ctxA: ['Berita & media', 'News & media'],
-    ctxB: ['Diskusi informasi', 'Information check'],
-    ctxQ: ['Sumber berita', 'News source'],
-    leadJa: '今朝[けさ]のニュース記事[きじ]によると、',
-    leadId: 'Menurut artikel berita pagi ini, ',
-    leadEn: 'According to this morning’s news article, ',
-    sceneJa: '情報[じょうほう]を正[ただ]しく理解[りかい]するため、',
-    sceneId: 'Agar memahami informasi dengan tepat, ',
-    sceneEn: 'To understand information accurately, ',
-    qLeadJa: 'テレビの特集[とくしゅう]番組[ばんぐみ]を見[み]て、',
-    nounTalkJa: (t) => `インターネットの報道[ほうどう]で${t}が大きな話題[わだい]になっています。`,
-    nounTalkId: (g) => `Dalam pemberitaan daring, “${g}” sedang menjadi topik besar.`,
-    nounTalkEn: (g) => `In online news coverage, “${g}” has become a major topic.`,
-  },
-  U04: {
-    ctxA: ['Kesehatan harian', 'Daily health'],
-    ctxB: ['Konsultasi klinik', 'Clinic visit'],
-    ctxQ: ['Kebiasaan sehat', 'Healthy habits'],
-    leadJa: '最近[さいきん]の健康[けんこう]診断[しんだん]をきっかけに、',
-    leadId: 'Berawal dari pemeriksaan kesehatan terbaru, ',
-    leadEn: 'Prompted by a recent health checkup, ',
-    sceneJa: '体調[たいちょう]を整[ととの]えるために、',
-    sceneId: 'Demi menjaga kondisi tubuh, ',
-    sceneEn: 'To keep in good physical shape, ',
-    qLeadJa: '医者[いしゃ]からのアドバイスを受[う]けて、',
-    nounTalkJa: (t) => `病院[びょういん]の先生[せんせい]に${t}について丁寧[ていねい]に相談[そうだん]しました。`,
-    nounTalkId: (g) => `Saya berkonsultasi dengan dokter mengenai “${g}”.`,
-    nounTalkEn: (g) => `I consulted the doctor carefully about “${g}”.`,
-  },
-  U05: {
-    ctxA: ['Perjalanan wisata', 'Travel & sightseeing'],
-    ctxB: ['Jelajah budaya', 'Cultural exploration'],
-    ctxQ: ['Rencana wisata', 'Travel plan'],
-    leadJa: '連休[れんきゅう]の国内[こくない]旅行[りょこう]では、',
-    leadId: 'Pada liburan panjang wisata domestik, ',
-    leadEn: 'During the long-weekend domestic trip, ',
-    sceneJa: '旅先[たびさき]の文化[ぶんか]を楽[たの]しむため、',
-    sceneId: 'Untuk menikmati budaya tempat tujuan, ',
-    sceneEn: 'To enjoy the local culture while traveling, ',
-    qLeadJa: '古[ふる]い観光地[かんこうち]を歩[ある]きながら、',
-    nounTalkJa: (t) => `ガイドブックを開[ひら]いて、地元[じもと]の${t}を調[しら]べました。`,
-    nounTalkId: (g) => `Saya membuka buku panduan untuk mencari tahu soal “${g}” setempat.`,
-    nounTalkEn: (g) => `I opened the guidebook to look up local “${g}”.`,
-  },
-  U06: {
-    ctxA: ['Hubungan sosial', 'Interpersonal ties'],
-    ctxB: ['Sikap & empati', 'Attitude & empathy'],
-    ctxQ: ['Interaksi antarorang', 'Social interaction'],
-    leadJa: '長[なが]い付[つ]き合[あ]いの友人[ゆうじん]と話[はな]して、',
-    leadId: 'Setelah berbincang dengan teman lama, ',
-    leadEn: 'After talking with a longtime friend, ',
-    sceneJa: '相手[あいて]の気持[きも]ちを大切[たいせつ]にして、',
-    sceneId: 'Dengan menghargai perasaan lawan bicara, ',
-    sceneEn: 'While respecting the other person’s feelings, ',
-    qLeadJa: '周囲[しゅうい]の人[ひと]との信頼[しんらい]を築[きず]くため、',
-    nounTalkJa: (t) => `人間[にんげん]関係[かんけい]では${t}を忘[わす]れないことが大切[たいせつ]です。`,
-    nounTalkId: (g) => `Dalam hubungan antarmanusia, tidak melupakan “${g}” itu penting.`,
-    nounTalkEn: (g) => `In personal relationships, it is important not to forget “${g}”.`,
-  },
-  U07: {
-    ctxA: ['Pengambilan keputusan', 'Decision making'],
-    ctxB: ['Rencana masa depan', 'Future planning'],
-    ctxQ: ['Pertimbangan matang', 'Careful judgment'],
-    leadJa: '進路[しんろ]を慎重[しんちょう]に考[かんが]えた結果[けっか]、',
-    leadId: 'Setelah mempertimbangkan masa depan dengan matang, ',
-    leadEn: 'After carefully considering my path forward, ',
-    sceneJa: '目標[もくひょう]を達成[たっせい]するために、',
-    sceneId: 'Untuk mencapai target yang ditetapkan, ',
-    sceneEn: 'In order to reach the goal, ',
-    qLeadJa: 'いくつかの案[あん]を比較[ひかく]したうえで、',
-    nounTalkJa: (t) => `次[つぎ]のステップを決[き]める前[まえ]に、${t}をしっかり整理[せいり]しました。`,
-    nounTalkId: (g) => `Sebelum menentukan langkah berikutnya, saya merapikan hal terkait “${g}”.`,
-    nounTalkEn: (g) => `Before deciding the next step, I carefully organized “${g}”.`,
-  },
-  U08: {
-    ctxA: ['Situasi & risiko', 'Situations & risk'],
-    ctxB: ['Pencegahan masalah', 'Risk prevention'],
-    ctxQ: ['Analisis sebab-akibat', 'Cause & effect'],
-    leadJa: '予想外[よそうがい]のトラブルに備[そな]えて、',
-    leadId: 'Sebagai persiapan menghadapi kendala tak terduga, ',
-    leadEn: 'In preparation for unexpected trouble, ',
-    sceneJa: '問題[もんだい]の原因[げんいん]を分析[ぶんせき]すると、',
-    sceneId: 'Saat menganalisis penyebab masalahnya, ',
-    sceneEn: 'When analyzing the cause of the issue, ',
-    qLeadJa: '安全[あんぜん]対策[たいさく]を見直[みなお]した際[さい]に、',
-    nounTalkJa: (t) => `万が一[まんがいち]に備[そな]えて、${t}への対応[たいおう]を確認[かくにん]しておきます。`,
-    nounTalkId: (g) => `Untuk berjaga-jaga, kita pastikan dulu penanganan terhadap “${g}”.`,
-    nounTalkEn: (g) => `Just in case, let’s confirm how to handle “${g}”.`,
-  },
-  U09: {
-    ctxA: ['Perbandingan & penilaian', 'Comparison & review'],
-    ctxB: ['Sudut pandang berbeda', 'Contrasting views'],
-    ctxQ: ['Evaluasi objektif', 'Objective evaluation'],
-    leadJa: '二つの案[あん]を比[くら]べてみると、',
-    leadId: 'Jika membandingkan kedua usulan tersebut, ',
-    leadEn: 'When comparing the two proposals, ',
-    sceneJa: '長所[ちょうしょ]と短所[たんしょ]を踏[ふ]まえると、',
-    sceneId: 'Dengan menimbang kelebihan dan kekurangannya, ',
-    sceneEn: 'Taking both strengths and drawbacks into account, ',
-    qLeadJa: '実際[じっさい]に使[つか]ってみた感想[かんそう]として、',
-    nounTalkJa: (t) => `商品[しょうひん]レビューでは、${t}の点[てん]が特[とく]に高[たか]く評価[ひょうか]されています。`,
-    nounTalkId: (g) => `Dalam ulasan produk, aspek “${g}” dinilai sangat tinggi.`,
-    nounTalkEn: (g) => `In product reviews, the aspect of “${g}” is especially well rated.`,
-  },
-  U10: {
-    ctxA: ['Kehidupan kota', 'Urban life'],
-    ctxB: ['Dinamika sosial', 'Social dynamics'],
-    ctxQ: ['Layanan masyarakat', 'Civic life'],
-    leadJa: '都市[とし]の生活[せいかつ]環境[かんきょう]を見直[みなお]すなかで、',
-    leadId: 'Saat meninjau lingkungan hidup perkotaan, ',
-    leadEn: 'While reviewing the urban living environment, ',
-    sceneJa: '地域[ちいき]社会[しゃかい]の一員[いちいん]として、',
-    sceneId: 'Sebagai bagian dari masyarakat setempat, ',
-    sceneEn: 'As a member of the local community, ',
-    qLeadJa: '市役所[しやくしょ]の案内[あんない]資料[しりょう]を読[よ]んで、',
-    nounTalkJa: (t) => `住[す]みやすい街[まち]づくりのため、${t}の整備[せいび]が進[すす]められています。`,
-    nounTalkId: (g) => `Demi kota yang nyaman dihuni, pembenahan “${g}” terus dilakukan.`,
-    nounTalkEn: (g) => `To build a more livable city, improvements to “${g}” are underway.`,
-  },
-  U11: {
-    ctxA: ['Kampus & kuliah', 'Campus & lectures'],
-    ctxB: ['Riset akademik', 'Academic research'],
-    ctxQ: ['Penulisan laporan', 'Report writing'],
-    leadJa: '大学[だいがく]のゼミ発表[はっぴょう]に向けて、',
-    leadId: 'Menjelang presentasi seminar kampus, ',
-    leadEn: 'Ahead of the university seminar presentation, ',
-    sceneJa: '研究[けんきゅう]データをもとに考[かんが]えると、',
-    sceneId: 'Jika ditelaah berdasarkan data penelitian, ',
-    sceneEn: 'Looking at the research data, ',
-    qLeadJa: '卒業[そつぎょう]論文[ろんぶん]を執筆[しっぴつ]する過程[かてい]で、',
-    nounTalkJa: (t) => `今学期[こんがっき]の講義[こうぎ]では${t}をテーマに調査[ちょうさ]を行[おこな]います。`,
-    nounTalkId: (g) => `Pada kuliah semester ini, kami meneliti topik “${g}”.`,
-    nounTalkEn: (g) => `In this semester’s lecture, we are researching the topic of “${g}”.`,
-  },
-  U12: {
-    ctxA: ['Ekonomi & keuangan', 'Economy & finance'],
-    ctxB: ['Tren pasar', 'Market trends'],
-    ctxQ: ['Pengelolaan anggaran', 'Budget management'],
-    leadJa: '今年度[こんねんど]の経済[けいざい]レポートによると、',
-    leadId: 'Menurut laporan ekonomi tahun ini, ',
-    leadEn: 'According to this fiscal year’s economic report, ',
-    sceneJa: '家計[かけい]と市場[しじょう]の動[うご]きを見[み]ながら、',
-    sceneId: 'Sambil mencermati keuangan rumah tangga dan pasar, ',
-    sceneEn: 'While watching household finances and market shifts, ',
-    qLeadJa: '物価[ぶっか]の変化[へんか]が続[つづ]くなかで、',
-    nounTalkJa: (t) => `最近[さいきん]のニュースでは${t}の動向[どうこう]が注目[ちゅうもく]されています。`,
-    nounTalkId: (g) => `Dalam berita terkini, perkembangan “${g}” menjadi sorotan.`,
-    nounTalkEn: (g) => `In recent news, trends in “${g}” are drawing close attention.`,
-  },
-  U13: {
-    ctxA: ['Teknologi & perangkat', 'Tech & devices'],
-    ctxB: ['Alur kerja digital', 'Digital workflow'],
-    ctxQ: ['Sistem & prosedur', 'Systems & procedures'],
-    leadJa: '新[あたら]しいアプリを導入[どうにゅう]してから、',
-    leadId: 'Sejak menerapkan aplikasi baru, ',
-    leadEn: 'Since introducing the new application, ',
-    sceneJa: '作業[さぎょう]の効率[こうりつ]を上[あ]げるため、',
-    sceneId: 'Untuk meningkatkan efisiensi kerja, ',
-    sceneEn: 'To improve work efficiency, ',
-    qLeadJa: '最新[さいしん]のシステムに更新[こうしん]したあと、',
-    nounTalkJa: (t) => `マニュアルの手順[てじゅん]どおりに${t}の設定[せってい]を完了[かんりょう]しました。`,
-    nounTalkId: (g) => `Sesuai langkah di panduan, saya menyelesaikan pengaturan “${g}”.`,
-    nounTalkEn: (g) => `Following the manual steps, I completed the setup for “${g}”.`,
-  },
-  U14: {
-    ctxA: ['Alam & iklim', 'Nature & climate'],
-    ctxB: ['Perubahan lingkungan', 'Environmental shift'],
-    ctxQ: ['Pelestarian alam', 'Conservation'],
-    leadJa: '今年[ことし]の気象[きしょう]観測[かんそく]データを見ると、',
-    leadId: 'Melihat data pengamatan cuaca tahun ini, ',
-    leadEn: 'Looking at this year’s weather observation data, ',
-    sceneJa: '自然[しぜん]環境[かんきょう]を守[まも]るために、',
-    sceneId: 'Demi melindungi lingkungan alam, ',
-    sceneEn: 'In order to protect the natural environment, ',
-    qLeadJa: '季節[きせつ]の移[うつ]り変[か]わりを感[かん]じながら、',
-    nounTalkJa: (t) => `環境[かんきょう]保護[ほご]の活動[かつどう]を通じて、${t}への関心[かんしん]が高[たか]まりました。`,
-    nounTalkId: (g) => `Melalui kegiatan pelestarian lingkungan, kepedulian terhadap “${g}” meningkat.`,
-    nounTalkEn: (g) => `Through conservation activities, awareness of “${g}” has grown.`,
-  },
-  U15: {
-    ctxA: ['Seni & hiburan', 'Arts & entertainment'],
-    ctxB: ['Kesan & emosi', 'Impressions & emotion'],
-    ctxQ: ['Apresiasi karya', 'Art appreciation'],
-    leadJa: '週末[しゅうまつ]に訪[おとず]れた展覧会[てんらんかい]で、',
-    leadId: 'Di pameran yang saya kunjungi akhir pekan lalu, ',
-    leadEn: 'At the exhibition I visited over the weekend, ',
-    sceneJa: '作品[さくひん]の魅力[みりょく]を味[あじ]わいながら、',
-    sceneId: 'Sambil menikmati daya tarik karya tersebut, ',
-    sceneEn: 'While savoring the appeal of the work, ',
-    qLeadJa: '映画[えいが]や音楽[おんがく]の鑑賞[かんしょう]を通して、',
-    nounTalkJa: (t) => `観客[かんきゃく]の多[おお]くが、その舞台[ぶたい]の${t}に深[ふか]く感動[かんどう]しました。`,
-    nounTalkId: (g) => `Banyak penonton terkesan mendalam oleh “${g}” di panggung itu.`,
-    nounTalkEn: (g) => `Many audience members were deeply moved by the “${g}” on stage.`,
-  },
-  U16: {
-    ctxA: ['Komunikasi bisnis', 'Business communication'],
-    ctxB: ['Etika & korespondensi', 'Business etiquette'],
-    ctxQ: ['Layanan klien', 'Client correspondence'],
-    leadJa: '取引先[とりひきさき]へのご案内[あんない]メールで、',
-    leadId: 'Dalam email resmi kepada mitra bisnis, ',
-    leadEn: 'In a formal email to a business partner, ',
-    sceneJa: '大切[たいせつ]なお客様[きゃくさま]に対応[たいおう]する際[さい]、',
-    sceneId: 'Saat melayani klien penting, ',
-    sceneEn: 'When assisting an important client, ',
-    qLeadJa: '社外[しゃがい]との打[う]ち合[あ]わせの場[ば]で、',
-    nounTalkJa: (t) => `ビジネスメールでは、${t}を丁寧[ていねい]かつ正確[せいかく]に伝[つた]えます。`,
-    nounTalkId: (g) => `Dalam email bisnis, kita menyampaikan “${g}” secara sopan dan tepat.`,
-    nounTalkEn: (g) => `In business emails, we convey “${g}” politely and accurately.`,
-  },
-  U17: {
-    ctxA: ['Diskusi & argumen', 'Debate & argument'],
-    ctxB: ['Opini & bukti', 'Opinion & evidence'],
-    ctxQ: ['Forum pendapat', 'Opinion forum'],
-    leadJa: 'パネルディスカッションの場[ば]で、',
-    leadId: 'Dalam forum diskusi panel, ',
-    leadEn: 'During the panel discussion, ',
-    sceneJa: '根拠[こんきょ]を示[しめ]して議論[ぎろん]する際[さい]、',
-    sceneId: 'Saat berdiskusi dengan menunjukkan dasar argumen, ',
-    sceneEn: 'When debating with clear evidence, ',
-    qLeadJa: '異[こと]なる立場[たちば]の意見[いけん]を聞[き]いたうえで、',
-    nounTalkJa: (t) => `説得力[せっとくりょく]のある発表[はっぴょう]には、明確[めいかく]な${t}が欠[か]かせません。`,
-    nounTalkId: (g) => `Untuk presentasi yang meyakinkan, “${g}” yang jelas sangat diperlukan.`,
-    nounTalkEn: (g) => `For a persuasive presentation, clear “${g}” is indispensable.`,
-  },
-  U18: {
-    ctxA: ['Kronologi & jadwal', 'Timeline & deadlines'],
-    ctxB: ['Perubahan mendadak', 'Sudden transitions'],
-    ctxQ: ['Manajemen waktu', 'Time management'],
-    leadJa: '締切[しめきり]直前[ちょくぜん]の進行[しんこう]確認[かくにん]で、',
-    leadId: 'Saat pengecekan progres menjelang tenggat, ',
-    leadEn: 'During a progress check just before the deadline, ',
-    sceneJa: '限[かぎ]られた時間[じかん]のなかで、',
-    sceneId: 'Dalam batas waktu yang tersedia, ',
-    sceneEn: 'Within the limited time available, ',
-    qLeadJa: '予定[よてい]の変更[へんこう]が重[かさ]なった結果[けっか]、',
-    nounTalkJa: (t) => `プロジェクトの計画表[けいかくひょう]で${t}を最優先[さいゆうせん]に確認[かくにん]しました。`,
-    nounTalkId: (g) => `Pada jadwal proyek, saya memeriksa “${g}” sebagai prioritas utama.`,
-    nounTalkEn: (g) => `On the project schedule, I checked “${g}” as the top priority.`,
-  },
-  U19: {
-    ctxA: ['Obrolan santai', 'Casual chat'],
-    ctxB: ['Nuansa lisan', 'Spoken nuance'],
-    ctxQ: ['Percakapan sehari-hari', 'Everyday speech'],
-    leadJa: '仲[なか]のいい友達[ともだち]との会話[かいわ]で、',
-    leadId: 'Dalam obrolan bersama teman akrab, ',
-    leadEn: 'In a chat with close friends, ',
-    sceneJa: '気楽[きらく]に本音[ほんね]を話[はな]すとき、',
-    sceneId: 'Saat berbicara santai dan apa adanya, ',
-    sceneEn: 'When speaking candidly and casually, ',
-    qLeadJa: '仕事[しごと]終[お]わりのカフェで話[はな]していて、',
-    nounTalkJa: (t) => `普段[ふだん]の会話[かいわ]では、${t}という言[い]い方[かた]をよく耳[みみ]にします。`,
-    nounTalkId: (g) => `Dalam obrolan sehari-hari, kita sering mendengar hal tentang “${g}”.`,
-    nounTalkEn: (g) => `In everyday conversation, you often hear people bring up “${g}”.`,
-  },
-  U20: {
-    ctxA: ['Persiapan JLPT N3', 'JLPT N3 prep'],
-    ctxB: ['Strategi ujian', 'Exam strategy'],
-    ctxQ: ['Evaluasi belajar', 'Study review'],
-    leadJa: '模擬[もぎ]試験[しけん]の復習[ふくしゅう]をするなかで、',
-    leadId: 'Saat mengulas hasil ujian simulasi, ',
-    leadEn: 'While reviewing the mock exam results, ',
-    sceneJa: '合格[ごうかく]レベルを目指すために、',
-    sceneId: 'Untuk mencapai tingkat kelulusan, ',
-    sceneEn: 'In order to reach a passing level, ',
-    qLeadJa: '本番[ほんばん]直前[ちょくぜん]の総復習[そうふくしゅう]で、',
-    nounTalkJa: (t) => `試験[しけん]対策[たいさく]ノートに${t}のポイントをまとめておきました。`,
-    nounTalkId: (g) => `Saya merangkum poin penting tentang “${g}” di catatan persiapan ujian.`,
-    nounTalkEn: (g) => `I summarized key points about “${g}” in my exam prep notebook.`,
-  },
-};
 
 const cleanGloss = (text) =>
   String(text || '')
@@ -480,87 +187,6 @@ function conjugateN3Verb(annotatedTerm, pos) {
   };
 }
 
-function buildCollocations(annTerm, info, glossId, glossEn, locale) {
-  const isId = locale === 'id';
-  const g = isId ? glossId : glossEn;
-  const { pos, transitivity, isSuruNoun, keigoKind } = info;
-
-  if (keigoKind === 'honorific') {
-    const conj = conjugateN3Verb(annTerm, pos);
-    return [
-      { ja: `先生[せんせい]が${conj.masu}`, translation: isId ? `guru ${g} (hormat)` : `the teacher ${g} (honorific)` },
-      { ja: `どうぞ${conj.te}ください`, translation: isId ? `silakan ${g} (sopan)` : `please ${g} (polite)` },
-    ];
-  }
-  if (keigoKind === 'humble') {
-    const conj = conjugateN3Verb(annTerm, pos);
-    return [
-      { ja: `私[わたし]から${conj.masu}`, translation: isId ? `dari pihak saya ${g} (merendah)` : `I humbly ${g}` },
-      { ja: `丁寧[ていねい]に${conj.masu}`, translation: isId ? `${g} dengan hormat` : `${g} respectfully` },
-    ];
-  }
-  if (pos === 'verb-1' || pos === 'verb-2' || pos === 'verb-3') {
-    const conj = conjugateN3Verb(annTerm, pos);
-    const particle = transitivity === 'intransitive' ? 'が' : 'を';
-    return [
-      {
-        ja: `〜${particle}${annTerm}`,
-        translation: isId
-          ? `${g} (${particle === 'が' ? 'subjek yang mengalami' : 'objek tindakan'})`
-          : `${g} (${particle === 'が' ? 'subject marker が' : 'direct object を'})`,
-      },
-      {
-        ja: `${conj.te}おく`,
-        translation: isId ? `${g} lebih dulu sebagai persiapan` : `${g} in advance`,
-      },
-    ];
-  }
-  if (isSuruNoun) {
-    return [
-      { ja: `${annTerm}する`, translation: isId ? `melakukan ${g}` : `to do / carry out ${g}` },
-      { ja: `${annTerm}を行[おこな]う`, translation: isId ? `melaksanakan ${g} (resmi)` : `conduct ${g} (formal)` },
-    ];
-  }
-  if (pos === 'na-adj') {
-    return [
-      { ja: `${annTerm}な点[てん]`, translation: isId ? `poin yang ${g}` : `a ${g} point` },
-      { ja: `${annTerm}に説明[せつめい]する`, translation: isId ? `menjelaskan secara ${g}` : `explain in a ${g} way` },
-    ];
-  }
-  if (pos === 'i-adj') {
-    const stem = annTerm.slice(0, -1);
-    return [
-      { ja: `${annTerm}状況[じょうきょう]`, translation: isId ? `situasi yang ${g}` : `a ${g} situation` },
-      { ja: `${stem}くなる`, translation: isId ? `menjadi semakin ${g}` : `become more ${g}` },
-    ];
-  }
-  if (pos === 'adverb') {
-    return [
-      { ja: `${annTerm}＋動詞[どうし]`, translation: isId ? `menerangkan tindakan (${g})` : `modifies a verb (${g})` },
-      { ja: `${annTerm}変[か]わる`, translation: isId ? `berubah secara ${g}` : `change (${g})` },
-    ];
-  }
-  if (pos === 'conjunction') {
-    return [
-      { ja: `文[ぶん]１。${annTerm}、文[ぶん]２。`, translation: isId ? `menghubungkan kalimat (${g})` : `links two sentences (${g})` },
-    ];
-  }
-  if (pos === 'pronoun') {
-    return [
-      { ja: `${annTerm}の方[ほう]`, translation: isId ? `sebelah / pihak (${g})` : `this/that side (${g})` },
-      { ja: `${annTerm}へどうぞ`, translation: isId ? `silakan ke ${g}` : `this way please (${g})` },
-    ];
-  }
-  if (pos === 'expression') {
-    return [
-      { ja: `${annTerm}`, translation: isId ? `ungkapan utuh: “${g}”` : `set expression: “${g}”` },
-    ];
-  }
-  return [
-    { ja: `${annTerm}を確認[かくにん]する`, translation: isId ? `memeriksa ${g}` : `check ${g}` },
-    { ja: `${annTerm}について話[はな]す`, translation: isId ? `membicarakan ${g}` : `talk about ${g}` },
-  ];
-}
 
 function buildVocabUsage(row, info, annTerm, pairMeta, locale) {
   const isId = locale === 'id';
@@ -644,230 +270,6 @@ function buildVocabUsage(row, info, annTerm, pairMeta, locale) {
     : `${annTerm} is a core N3 noun meaning “${gloss}” in the theme of ${sceneTitle.toLowerCase()}.`;
 }
 
-function buildVocabExamples(row, info, annTerm, locale) {
-  const isId = locale === 'id';
-  const gloss = cleanGloss(isId ? row.meaningId : row.meaningEn);
-  const scene = UNIT_SCENES[row.unitId] ?? UNIT_SCENES.U01;
-  const { pos, transitivity, isSuruNoun, keigoKind } = info;
-
-  if (keigoKind === 'honorific') {
-    const conj = conjugateN3Verb(annTerm, pos);
-    return [
-      {
-        context: isId ? 'Situasi hormat (atasan/tamu)' : 'Honorific (superior/guest)',
-        ja: `部長[ぶちょう]が先[さき]ほど${conj.plainPast}通[とお]り、予定[よてい]を進[すす]めます。`,
-        translation: isId
-          ? `Kami akan menjalankan rencana sesuai dengan yang ${gloss} oleh kepala bagian tadi.`
-          : `We will proceed with the plan just as the department manager ${gloss} earlier.`,
-      },
-      {
-        context: isId ? 'Dialog layanan' : 'Service dialogue',
-        ja: `A：お客様[きゃくさま]はもう${conj.masu}か。\nB：はい、こちらで${conj.te}いらっしゃいます。`,
-        translation: isId
-          ? `A: Apakah tamu sudah ${gloss}?\nB: Ya, beliau sedang ${gloss} di sebelah sini.`
-          : `A: Has the guest already ${gloss}?\nB: Yes, they are doing so right over here.`,
-      },
-    ];
-  }
-  if (keigoKind === 'humble') {
-    const conj = conjugateN3Verb(annTerm, pos);
-    return [
-      {
-        context: isId ? 'Korespondensi klien' : 'Client correspondence',
-        ja: `改[あらた]めて私[わたし]のほうから${conj.masu}ので、よろしくお願[ねが]いいたします。`,
-        translation: isId
-          ? `Dari pihak saya akan kembali ${gloss}, mohon kerja samanya.`
-          : `I will ${gloss} from my side again; thank you for your consideration.`,
-      },
-      {
-        context: isId ? 'Panggilan bisnis' : 'Business call',
-        ja: `A：詳細[しょうさい]は既[すで]にご確認[かくにん]でしょうか。\nB：はい、担当者[たんとうしゃ]より${conj.te}おります。`,
-        translation: isId
-          ? `A: Apakah Anda sudah memeriksa detailnya?\nB: Ya, dari pihak kami sudah ${gloss}.`
-          : `A: Have you already checked the details?\nB: Yes, on our side we have already ${gloss}.`,
-      },
-    ];
-  }
-  if (pos === 'verb-1' || pos === 'verb-2' || pos === 'verb-3') {
-    const conj = conjugateN3Verb(annTerm, pos);
-    if (transitivity === 'intransitive') {
-      return [
-        {
-          context: isId ? scene.ctxA[0] : scene.ctxA[1],
-          ja: `${scene.leadJa}状況[じょうきょう]が少[すこ]しずつ${conj.te}きました。`,
-          translation: isId
-            ? `${scene.leadId}keadaan perlahan mulai ${gloss}.`
-            : `${scene.leadEn}the situation has gradually begun to ${gloss}.`,
-        },
-        {
-          context: isId ? scene.ctxB[0] : scene.ctxB[1],
-          ja: `${scene.sceneJa}自然[しぜん]に${annTerm}ことが増[ふ]えています。`,
-          translation: isId
-            ? `${scene.sceneId}kejadian yang secara alami ${gloss} semakin bertambah.`
-            : `${scene.sceneEn}cases where things naturally ${gloss} are increasing.`,
-        },
-      ];
-    }
-    return [
-      {
-        context: isId ? scene.ctxA[0] : scene.ctxA[1],
-        ja: `${scene.leadJa}必要[ひつよう]な点[てん]を丁寧[ていねい]に${conj.masu}。`,
-        translation: isId
-          ? `${scene.leadId}saya akan ${gloss} poin-poin penting dengan cermat.`
-          : `${scene.leadEn}I will carefully ${gloss} the necessary points.`,
-      },
-      {
-        context: isId ? scene.ctxB[0] : scene.ctxB[1],
-        ja: `${scene.sceneJa}早[はや]めに${conj.te}おくと安心[あんしん]です。`,
-        translation: isId
-          ? `${scene.sceneId}lebih tenang jika kita sudah ${gloss} lebih awal.`
-          : `${scene.sceneEn}it is reassuring to ${gloss} in advance.`,
-      },
-    ];
-  }
-  if (isSuruNoun) {
-    return [
-      {
-        context: isId ? scene.ctxA[0] : scene.ctxA[1],
-        ja: `${scene.leadJa}チーム全体[ぜんたい]で${annTerm}することになりました。`,
-        translation: isId
-          ? `${scene.leadId}diputuskan bahwa seluruh tim akan melakukan ${gloss}.`
-          : `${scene.leadEn}it was decided that the whole team will carry out ${gloss}.`,
-      },
-      {
-        context: isId ? scene.ctxB[0] : scene.ctxB[1],
-        ja: `${scene.sceneJa}今回[こんかい]の${annTerm}の結果[けっか]を共有[きょうゆう]します。`,
-        translation: isId
-          ? `${scene.sceneId}kami membagikan hasil ${gloss} kali ini.`
-          : `${scene.sceneEn}we will share the outcome of this ${gloss}.`,
-      },
-    ];
-  }
-  if (pos === 'na-adj') {
-    return [
-      {
-        context: isId ? scene.ctxA[0] : scene.ctxA[1],
-        ja: `${scene.leadJa}とても${annTerm}な対応[たいおう]が必要[ひつよう]だと感[かん]じました。`,
-        translation: isId
-          ? `${scene.leadId}saya merasa diperlukan sikap yang sangat ${gloss}.`
-          : `${scene.leadEn}I felt that a very ${gloss} response was needed.`,
-      },
-      {
-        context: isId ? scene.ctxB[0] : scene.ctxB[1],
-        ja: `${scene.sceneJa}${annTerm}に判断[はんだん]するよう心[こころ]がけています。`,
-        translation: isId
-          ? `${scene.sceneId}saya berusaha membuat keputusan secara ${gloss}.`
-          : `${scene.sceneEn}I try to make judgments in a ${gloss} manner.`,
-      },
-    ];
-  }
-  if (pos === 'i-adj') {
-    const stem = annTerm.slice(0, -1);
-    return [
-      {
-        context: isId ? scene.ctxA[0] : scene.ctxA[1],
-        ja: `${scene.leadJa}想像[そうぞう]していたよりも${annTerm}と分[わ]かりました。`,
-        translation: isId
-          ? `${scene.leadId}ternyata kondisinya lebih ${gloss} daripada perkiraan.`
-          : `${scene.leadEn}it turned out to be more ${gloss} than expected.`,
-      },
-      {
-        context: isId ? scene.ctxB[0] : scene.ctxB[1],
-        ja: `${scene.sceneJa}以前[いぜん]より${stem}く感[かん]じられる場面[ばめん]が増[ふ]えました。`,
-        translation: isId
-          ? `${scene.sceneId}situasi yang terasa ${gloss} kini lebih sering terjadi dibanding dulu.`
-          : `${scene.sceneEn}moments that feel ${gloss} have become more common than before.`,
-      },
-    ];
-  }
-  if (pos === 'adverb') {
-    return [
-      {
-        context: isId ? scene.ctxA[0] : scene.ctxA[1],
-        ja: `${scene.leadJa}${annTerm}状況[じょうきょう]が変[か]わってきました。`,
-        translation: isId
-          ? `${scene.leadId}situasi mulai berubah (${gloss}).`
-          : `${scene.leadEn}the situation has started changing (${gloss}).`,
-      },
-      {
-        context: isId ? scene.ctxB[0] : scene.ctxB[1],
-        ja: `${scene.sceneJa}${annTerm}対応[たいおう]することが求[もと]められます。`,
-        translation: isId
-          ? `${scene.sceneId}kita dituntut untuk bertindak secara ${gloss}.`
-          : `${scene.sceneEn}we are expected to respond (${gloss}).`,
-      },
-    ];
-  }
-  if (pos === 'conjunction') {
-    return [
-      {
-        context: isId ? scene.ctxA[0] : scene.ctxA[1],
-        ja: `計画[けいかく]は順調[じゅんちょう]です。${annTerm}、細[こま]かい確認[かくにん]も忘[わす]れません。`,
-        translation: isId
-          ? `Rencana berjalan lancar. (${gloss}), kami juga tidak lupa mengecek detailnya.`
-          : `The plan is on track. (${gloss}), we won’t forget the fine checks.`,
-      },
-      {
-        context: isId ? scene.ctxB[0] : scene.ctxB[1],
-        ja: `時間[じかん]が限[かぎ]られています。${annTerm}、優先[ゆうせん]順位[じゅんい]を決[き]めましょう。`,
-        translation: isId
-          ? `Waktu kita terbatas. (${gloss}), mari tentukan skala prioritas.`
-          : `Time is limited. (${gloss}), let’s set our priorities.`,
-      },
-    ];
-  }
-  if (pos === 'pronoun') {
-    return [
-      {
-        context: isId ? 'Penyambutan sopan' : 'Polite guidance',
-        ja: `受付[うけつけ]は${annTerm}にございますので、お進[すす]みください。`,
-        translation: isId
-          ? `Meja resepsionis ada di ${gloss}, silakan melangkah ke sana.`
-          : `The reception desk is at ${gloss}; please proceed that way.`,
-      },
-      {
-        context: isId ? 'Korespondensi resmi' : 'Formal exchange',
-        ja: `${annTerm}の資料[しりょう]をご覧[らん]いただきながらご説明[せつめい]します。`,
-        translation: isId
-          ? `Saya akan menjelaskan sambil Anda melihat materi di ${gloss}.`
-          : `I will explain while you look at the materials on ${gloss}.`,
-      },
-    ];
-  }
-  if (pos === 'expression') {
-    return [
-      {
-        context: isId ? scene.ctxA[0] : scene.ctxA[1],
-        ja: `A：本日[ほんじつ]はどうもありがとうございました。\nB：いいえ、${annTerm}。`,
-        translation: isId
-          ? `A: Terima kasih banyak untuk hari ini.\nB: Sama-sama, “${gloss}”.`
-          : `A: Thank you very much for today.\nB: Not at all — “${gloss}”.`,
-      },
-      {
-        context: isId ? scene.ctxB[0] : scene.ctxB[1],
-        ja: `${scene.sceneJa}相手[あいて]に「${annTerm}」と自然[しぜん]に伝[つた]えられると丁寧[ていねい]です。`,
-        translation: isId
-          ? `${scene.sceneId}sangat sopan bila dapat menyampaikan “${gloss}” secara alami.`
-          : `${scene.sceneEn}it sounds polite to naturally say “${gloss}” in this situation.`,
-      },
-    ];
-  }
-  // Noun
-  return [
-    {
-      context: isId ? scene.ctxA[0] : scene.ctxA[1],
-      ja: scene.nounTalkJa(annTerm),
-      translation: isId ? scene.nounTalkId(gloss) : scene.nounTalkEn(gloss),
-    },
-    {
-      context: isId ? scene.ctxB[0] : scene.ctxB[1],
-      ja: `${scene.leadJa}${annTerm}の大切[たいせつ]さを改[あらた]めて実感[じっかん]しました。`,
-      translation: isId
-        ? `${scene.leadId}saya kembali merasakan pentingnya “${gloss}”.`
-        : `${scene.leadEn}I once again realized the importance of “${gloss}”.`,
-    },
-  ];
-}
 
 function buildVocabTrap(info, annTerm, pairMeta, locale) {
   const isId = locale === 'id';
@@ -929,107 +331,6 @@ function buildQuestionObj(id, { prompt, stem, options, answerIdx, feedback, skil
   };
 }
 
-function buildFreshQ2Stem(row, info, annTerm, gloss, locale, idx) {
-  const isId = locale === 'id';
-  const scene = UNIT_SCENES[row.unitId] ?? UNIT_SCENES.U01;
-  const { pos, isSuruNoun } = info;
-  const variant = idx % 3;
-
-  if (pos === 'verb-1' || pos === 'verb-2' || pos === 'verb-3') {
-    const conj = conjugateN3Verb(annTerm, pos);
-    const stems = [
-      `${scene.qLeadJa}今月[こんげつ]中[じゅう]に（　）つもりです。`,
-      `${scene.qLeadJa}まず最初[さいしょ]に（　）ことにしました。`,
-      `${scene.qLeadJa}状況[じょうきょう]を見[み]てから（　）ようにしています。`,
-    ];
-    return {
-      answerForm: annTerm,
-      useMasu: false,
-      prompt: isId
-        ? `Pilih kata kerja yang berarti “${gloss}” untuk melengkapi kalimat berikut.`
-        : `Choose the verb meaning “${gloss}” to complete the sentence.`,
-      stem: variant === 0 ? `${scene.qLeadJa}できるだけ早[はや]く（　）。` : stems[variant],
-      answerText: variant === 0 ? conj.masu : annTerm,
-    };
-  }
-  if (isSuruNoun) {
-    const stems = [
-      `${scene.qLeadJa}チームで（　）することが決[き]まりました。`,
-      `${scene.qLeadJa}今回[こんかい]の（　）について報告書[ほうこくしょ]を書[か]きました。`,
-      `${scene.qLeadJa}事前[じぜん]に（　）しておけば安心[あんしん]です。`,
-    ];
-    return {
-      answerText: annTerm,
-      prompt: isId
-        ? `Pilih kosakata yang berarti “${gloss}” untuk melengkapi kalimat berikut.`
-        : `Choose the word meaning “${gloss}” to complete this sentence.`,
-      stem: stems[variant],
-    };
-  }
-  if (pos === 'na-adj') {
-    const stems = [
-      `${scene.qLeadJa}とても（　）な要素[ようそ]だと気[き]づきました。`,
-      `${scene.qLeadJa}より（　）に改善[かいぜん]する案[あん]が出[で]ました。`,
-      `${scene.qLeadJa}この点[てん]は特[とく]に（　）だと言[い]えます。`,
-    ];
-    return {
-      answerText: annTerm,
-      prompt: isId
-        ? `Lengkapi kalimat berikut dengan kata sifat-な yang berarti “${gloss}”.`
-        : `Complete the sentence with the na-adjective meaning “${gloss}”.`,
-      stem: stems[variant],
-    };
-  }
-  if (pos === 'i-adj') {
-    const stems = [
-      `${scene.qLeadJa}思[おも]っていた以上に（　）と感[かん]じました。`,
-      `${scene.qLeadJa}かなり（　）印象[いんしょう]を受[う]けました。`,
-      `${scene.qLeadJa}前[まえ]よりもずっと（　）ですね。`,
-    ];
-    return {
-      answerText: annTerm,
-      prompt: isId
-        ? `Pilih kata sifat-い yang berarti “${gloss}” untuk melengkapi kalimat berikut.`
-        : `Choose the i-adjective meaning “${gloss}” to complete this sentence.`,
-      stem: stems[variant],
-    };
-  }
-  if (pos === 'adverb') {
-    const stems = [
-      `${scene.qLeadJa}（　）準備[じゅんび]を進[すす]める必要[ひつよう]があります。`,
-      `${scene.qLeadJa}結果[けっか]が（　）表[あらわ]れてきました。`,
-      `${scene.qLeadJa}（　）確認[かくにん]してから判断[はんだん]しましょう。`,
-    ];
-    return {
-      answerText: annTerm,
-      prompt: isId
-        ? `Pilih kata keterangan yang berarti “${gloss}” untuk melengkapi kalimat ini.`
-        : `Choose the adverb meaning “${gloss}” to complete this sentence.`,
-      stem: stems[variant],
-    };
-  }
-  if (pos === 'conjunction') {
-    return {
-      answerText: annTerm,
-      prompt: isId
-        ? `Pilih kata penghubung yang berarti “${gloss}”.`
-        : `Choose the conjunction meaning “${gloss}”.`,
-      stem: `条件[じょうけん]は整[ととの]いました。（　）、最終[さいしゅう]確認[かくにん]を行[おこな]います。`,
-    };
-  }
-  const stems = [
-    `${scene.qLeadJa}（　）に関[かん]する情報[じょうほう]を整理[せいり]しました。`,
-    `${scene.qLeadJa}新[あたら]しい（　）に注目[ちゅうもく]が集[あつ]まっています。`,
-    `${scene.qLeadJa}メモに（　）の要点を書き留[かきと]めました。`,
-  ];
-  return {
-    answerText: annTerm,
-    prompt: isId
-      ? `Pilih kosakata yang berarti “${gloss}” untuk melengkapi kalimat berikut.`
-      : `Choose the word meaning “${gloss}” to complete the sentence.`,
-    stem: stems[variant],
-  };
-}
 
 /** Compile all 1,200 N3 vocabulary items and 350 N3 kanji items into a LexiconResource for `locale` ('id' | 'en'). */
 export function compileN3Lexicon(meta, locale = 'id') {
@@ -1078,6 +379,10 @@ export function compileN3Lexicon(meta, locale = 'id') {
 
     classified.forEach((entry, idx) => {
       const { row, info, annTerm, meaning } = entry;
+      const authored = N3_VOCAB_CONTENT[row.id];
+      if (!authored) {
+        throw new Error(`Missing authored N3 vocab entry for ${row.id} (${row.term})`);
+      }
       const glossId = cleanGloss(row.meaningId);
       const glossEn = cleanGloss(row.meaningEn);
       const gloss = isId ? glossId : glossEn;
@@ -1086,8 +391,18 @@ export function compileN3Lexicon(meta, locale = 'id') {
       const pairMeta = TRANSITIVITY_PAIRS[row.term] ?? N3_EXTRA_PAIRS[row.term];
       const pairTarget = pairMeta ? vocabByTerm.get(pairMeta.pairTerm) : undefined;
       const pitch = lookupPitch(row.term, row.reading);
-      const collocations = buildCollocations(annTerm, info, glossId, glossEn, locale);
-      const trap = buildVocabTrap(info, annTerm, pairMeta, locale);
+      const authoredMeta = authored[3] ?? {};
+      const effectiveRegister = authoredMeta.reg ?? info.register;
+
+      const collocations = authored[0].map(([ja, idTr, enTr]) => ({ ja, translation: isId ? idTr : enTr }));
+
+      const trap = authoredMeta.trap
+        ? {
+            wrong: authoredMeta.trap[0],
+            right: authoredMeta.trap[1],
+            note: isId ? authoredMeta.trap[2] : authoredMeta.trap[3],
+          }
+        : buildVocabTrap(info, annTerm, pairMeta, locale);
 
       // Kanji links for every N3 kanji appearing in this word
       const seenKanji = new Set();
@@ -1104,14 +419,28 @@ export function compileN3Lexicon(meta, locale = 'id') {
         });
       }
 
-      // Nuance link: when another item in the same unit shares the same POS and is adjacent, optionally compare on every 6th word
       const nuance = [];
+      const seenNuance = new Set();
       if (pairMeta) {
+        const cmp = annotateTerm(pairMeta.pairTerm, pairMeta.pairReading);
+        seenNuance.add(stripAnn(cmp));
         nuance.push({
-          compareTerm: annotateTerm(pairMeta.pairTerm, pairMeta.pairReading),
+          compareTerm: cmp,
           compareReading: pairMeta.pairReading,
           diff: isId ? pairMeta.idNote : pairMeta.enNote,
         });
+      }
+      if (Array.isArray(authoredMeta.nuance)) {
+        for (const [cmpTerm, cmpReading, idDiff, enDiff] of authoredMeta.nuance) {
+          const key = stripAnn(cmpTerm);
+          if (seenNuance.has(key)) continue;
+          seenNuance.add(key);
+          nuance.push({
+            compareTerm: cmpTerm,
+            compareReading: cmpReading,
+            diff: isId ? idDiff : enDiff,
+          });
+        }
       }
 
       const guide = {
@@ -1131,7 +460,7 @@ export function compileN3Lexicon(meta, locale = 'id') {
           : {}),
         ...(pitch ? { pitch } : {}),
         ...(isVerb ? { conjugations: conjugateN3Verb(annTerm, info.pos) } : {}),
-        ...(info.register && info.register !== 'neutral' ? { register: info.register } : {}),
+        ...(effectiveRegister && effectiveRegister !== 'neutral' ? { register: effectiveRegister } : {}),
         ...(collocations.length ? { collocations } : {}),
         ...(trap ? { trap } : {}),
         ...(nuance.length ? { nuance } : {}),
@@ -1139,11 +468,21 @@ export function compileN3Lexicon(meta, locale = 'id') {
       };
 
       const usage = buildVocabUsage(row, info, annTerm, pairMeta, locale);
-      const examples = buildVocabExamples(row, info, annTerm, locale);
+      const examples = authored[1].map(([ctxId, ctxEn, ja, idTr, enTr]) => ({
+        context: isId ? ctxId : ctxEn,
+        ja,
+        translation: isId ? idTr : enTr,
+      }));
 
-      // Validate annotations on usage and examples
+      // Validate annotations on usage, collocations, examples, trap, and nuance
       validateAnnotationSafe(usage, `${row.id} usage`);
+      collocations.forEach((c, i) => validateAnnotationSafe(c.ja, `${row.id} col[${i}]`));
       examples.forEach((ex, i) => validateAnnotationSafe(ex.ja, `${row.id} ex[${i}]`));
+      if (trap) {
+        validateAnnotationSafe(trap.wrong, `${row.id} trap.wrong`);
+        validateAnnotationSafe(trap.right, `${row.id} trap.right`);
+      }
+      nuance.forEach((n, i) => validateAnnotationSafe(n.compareTerm, `${row.id} nuance[${i}]`));
 
       // Q1: Kanji reading (hideFurigana: true) for kanji terms; Meaning MCQ for kana-only terms
       const hasKanji = /\p{Script=Han}/u.test(row.term);
@@ -1211,20 +550,103 @@ export function compileN3Lexicon(meta, locale = 'id') {
       }
 
       // Q2: Fresh non-recycled contextual completion
-      const q2Spec = buildFreshQ2Stem(row, info, annTerm, gloss, locale, idx);
-      const useMasuForm = isVerb && q2Spec.answerText.endsWith('ます');
+      const [stemJa, ansOverride] = authored[2];
+      const afterBlankQ2 = stemJa.split('（　）')[1] ?? '';
+      let answerText = ansOverride ?? annTerm;
+      if (!ansOverride && info.pos === 'verb-3' && annTerm.endsWith('する') && /^(し|さ|でき|せ|する)/.test(afterBlankQ2)) {
+        answerText = annTerm.slice(0, -2);
+      }
+      const promptByPos = {
+        'verb-1': isId ? `Pilih kata kerja yang berarti “${gloss}” untuk melengkapi kalimat berikut.` : `Choose the verb meaning “${gloss}” to complete the sentence.`,
+        'verb-2': isId ? `Pilih kata kerja yang berarti “${gloss}” untuk melengkapi kalimat berikut.` : `Choose the verb meaning “${gloss}” to complete the sentence.`,
+        'verb-3': isId ? `Pilih kata kerja yang berarti “${gloss}” untuk melengkapi kalimat berikut.` : `Choose the verb meaning “${gloss}” to complete the sentence.`,
+        'na-adj': isId ? `Lengkapi kalimat berikut dengan kata sifat-な yang berarti “${gloss}”.` : `Complete the sentence with the na-adjective meaning “${gloss}”.`,
+        'i-adj': isId ? `Pilih kata sifat-い yang berarti “${gloss}” untuk melengkapi kalimat berikut.` : `Choose the i-adjective meaning “${gloss}” to complete this sentence.`,
+        adverb: isId ? `Pilih kata keterangan yang berarti “${gloss}” untuk melengkapi kalimat ini.` : `Choose the adverb meaning “${gloss}” to complete this sentence.`,
+        conjunction: isId ? `Pilih kata penghubung yang berarti “${gloss}”.` : `Choose the conjunction meaning “${gloss}”.`,
+      };
+      const q2Spec = {
+        prompt:
+          promptByPos[info.pos] ??
+          (isId
+            ? `Pilih kosakata yang berarti “${gloss}” untuk melengkapi kalimat berikut.`
+            : `Choose the word meaning “${gloss}” to complete the sentence.`),
+        stem: stemJa,
+        answerText,
+        afterBlank: afterBlankQ2,
+      };
+
+      const afterBlank = q2Spec.afterBlank ?? '';
+      const ansPlain = stripAnn(q2Spec.answerText);
+      const needsSuruStem = info.pos === 'verb-3' && /^(し|さ|でき|せ|する)/.test(afterBlank);
+      const needsMasuStem = isVerb && /^ま(す|した|せん|しょう)/.test(afterBlank);
+      const needsTeStem = isVerb && /^(て|た|たり|たら)/.test(afterBlank);
+      const needsDeStem = isVerb && /^(で|だ|だり|だら)/.test(afterBlank);
+      const needsNaiStem = isVerb && /^(ない|なかっ|ず|ぬ|れ|られ|せ|させ)/.test(afterBlank);
+      const useMasuForm = isVerb && ansPlain.endsWith('ます');
+      const useMasuPast = isVerb && ansPlain.endsWith('ました');
+      const useTeForm = isVerb && !needsTeStem && !needsDeStem && (ansPlain.endsWith('て') || ansPlain.endsWith('で'));
+      const usePlainPast = isVerb && !needsTeStem && !needsDeStem && (ansPlain.endsWith('た') || ansPlain.endsWith('だ')) && !useMasuPast;
+      const useNaiForm = isVerb && ansPlain.endsWith('ない');
+      const needsIAdjStem = info.pos === 'i-adj' && !ansPlain.endsWith('い') && /^(く|かっ|さ|そう)/.test(afterBlank);
+
       const distPool = classified
         .filter((c) => c.row.id !== row.id)
         .sort((a, b) => Number(b.info.pos === info.pos) - Number(a.info.pos === info.pos));
       const q2Dist = [];
       const seenOpt = new Set([q2Spec.answerText]);
       for (const cand of distPool) {
-        const candIsVerb = cand.info.pos === 'verb-1' || cand.info.pos === 'verb-2' || cand.info.pos === 'verb-3';
-        const formText = useMasuForm && candIsVerb ? conjugateN3Verb(cand.annTerm, cand.info.pos).masu : cand.annTerm;
-        if (seenOpt.has(formText)) continue;
+        const candPos = cand.info.pos;
+        const candIsVerb = candPos === 'verb-1' || candPos === 'verb-2' || candPos === 'verb-3';
+        let formText = cand.annTerm;
+        if (needsSuruStem) {
+          if (candPos === 'verb-3' && cand.annTerm.endsWith('する')) formText = cand.annTerm.slice(0, -2);
+          else if (!cand.info.isSuruNoun) continue;
+        } else if (candIsVerb) {
+          const conj = conjugateN3Verb(cand.annTerm, candPos);
+          if (needsMasuStem) {
+            formText = conj.masu.slice(0, -2);
+          } else if (needsTeStem) {
+            if (!conj.te.endsWith('て')) continue;
+            formText = conj.te.slice(0, -1);
+          } else if (needsDeStem) {
+            if (!conj.te.endsWith('で')) continue;
+            formText = conj.te.slice(0, -1);
+          } else if (needsNaiStem) {
+            if (afterBlank.startsWith('られ') && candPos !== 'verb-2') continue;
+            if (afterBlank.startsWith('れ') && !afterBlank.startsWith('られ') && candPos !== 'verb-1') continue;
+            formText = conj.nai.slice(0, -2);
+          } else if (useMasuForm) {
+            formText = conj.masu;
+          } else if (useMasuPast) {
+            formText = `${conj.masu.slice(0, -1)}した`;
+          } else if (useTeForm) {
+            formText = conj.te;
+          } else if (usePlainPast) {
+            formText = conj.plainPast;
+          } else if (useNaiForm) {
+            formText = conj.nai;
+          }
+        } else if (needsIAdjStem && candPos === 'i-adj' && cand.annTerm.endsWith('い')) {
+          formText = cand.annTerm.slice(0, -1);
+        }
+        if (!formText || seenOpt.has(formText)) continue;
         seenOpt.add(formText);
         q2Dist.push({ form: formText, gloss: cleanGloss(cand.meaning) });
         if (q2Dist.length === 3) break;
+      }
+      // Fallback if strict inflection filter yielded fewer than 3 distractors in this unit
+      if (q2Dist.length < 3) {
+        for (const cand of distPool) {
+          let formText = cand.annTerm;
+          if (cand.info.pos === 'verb-3' && needsSuruStem && formText.endsWith('する')) {
+            formText = formText.slice(0, -2);
+          }
+          if (!formText || seenOpt.has(formText)) continue;
+          seenOpt.add(formText);
+          q2Dist.push({ form: formText, gloss: cleanGloss(cand.meaning) });
+          if (q2Dist.length === 3) break;
+        }
       }
       const q2Ans = (idx + 1) % 4;
       const q2Opts = q2Dist.map((d) => d.form);
@@ -1265,11 +687,12 @@ export function compileN3Lexicon(meta, locale = 'id') {
     });
   }
 
+  const compiledVocabById = new Map(vocabItems.map((v) => [v.id, v]));
+
   // 2. Compile all 350 Kanji items
   const kanjiItems = [];
   for (const uId of unitOrder) {
     const unitKanji = meta.kanjiByUnit.get(uId) ?? [];
-    const scene = UNIT_SCENES[uId] ?? UNIT_SCENES.U01;
 
     // Pre-build both examples for every kanji in the unit so we can build distinct unit distractors
     const prepared = unitKanji.map((k) => {
@@ -1287,6 +710,10 @@ export function compileN3Lexicon(meta, locale = 'id') {
         : anchorOverride?.en ?? cleanGloss(k.meaningEn);
       const anchorGloss = isId ? anchorGlossId : anchorGlossEn;
 
+      const authoredKanji = N3_KANJI_CONTENT[k.id];
+      if (!authoredKanji) {
+        throw new Error(`Missing authored N3 kanji entry for ${k.id} (${k.character})`);
+      }
       const ex1 = {
         word: anchorWord,
         reading: anchorReading,
@@ -1294,16 +721,8 @@ export function compileN3Lexicon(meta, locale = 'id') {
         glossId: anchorGlossId,
         glossEn: anchorGlossEn,
         gloss: anchorGloss,
-        ja: anchorVocab || anchorOverride
-          ? `${scene.leadJa}${anchorAnn}について丁寧[ていねい]に確認[かくにん]しました。`
-          : `${scene.leadJa}「${anchorAnn}」という表現[ひょうげん]をよく使[つか]います。`,
-        translation: isId
-          ? anchorVocab || anchorOverride
-            ? `${scene.leadId}saya memeriksa dengan cermat hal terkait “${anchorGlossId}”.`
-            : `${scene.leadId}ungkapan “${anchorGlossId}” (${anchorWord}) sering digunakan.`
-          : anchorVocab || anchorOverride
-            ? `${scene.leadEn}I carefully checked the details regarding “${anchorGlossEn}”.`
-            : `${scene.leadEn}the expression “${anchorGlossEn}” (${anchorWord}) is frequently used.`,
+        ja: authoredKanji[0],
+        translation: isId ? authoredKanji[1] : authoredKanji[2],
       };
 
       // Find a distinct second compound word containing k.character
@@ -1317,8 +736,13 @@ export function compileN3Lexicon(meta, locale = 'id') {
         const wAnn = annotateTerm(pickedVocab.term, pickedVocab.reading);
         const wGlossId = cleanGloss(pickedVocab.meaningId);
         const wGlossEn = cleanGloss(pickedVocab.meaningEn);
-        const wInfo = classifyN3Form(pickedVocab);
-        const wExamples = buildVocabExamples(pickedVocab, wInfo, wAnn, locale);
+        const compiledV = compiledVocabById.get(pickedVocab.id);
+        const pickedEx =
+          compiledV?.examples.find((e) => e.ja !== ex1.ja) ??
+          compiledV?.examples[0];
+        if (!pickedEx) {
+          throw new Error(`Missing compiled vocab example for ${pickedVocab.id} (kanji ${k.id})`);
+        }
         ex2 = {
           word: pickedVocab.term,
           reading: pickedVocab.reading,
@@ -1326,8 +750,8 @@ export function compileN3Lexicon(meta, locale = 'id') {
           glossId: wGlossId,
           glossEn: wGlossEn,
           gloss: isId ? wGlossId : wGlossEn,
-          ja: wExamples[0].ja,
-          translation: wExamples[0].translation,
+          ja: pickedEx.ja,
+          translation: pickedEx.translation,
         };
       } else if (companion) {
         ex2 = {

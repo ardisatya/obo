@@ -7,6 +7,8 @@ import { buildCumulativeReviews, validatePracticeQuestion, validateTeaching } fr
 import { attachN3GrammarV3Guides, validateGuide } from './grammar-v3.mjs';
 import { buildAuthoredN3Pattern } from '../content/learn/n3/author-n3.mjs';
 import { compileN3Lexicon } from '../content/learn/n3/author-lexicon-n3.mjs';
+import n3UnitReviews from '../content/learn/n3/unit-reviews.mjs';
+import { UNIT_SHUNKAN_DECKS, UNIT_MINI_SCENARIOS } from '../content/learn/unit-labs/index.mjs';
 import g001 from '../content/learn/n3/grammar/G001.mjs';
 import u01Specs from '../content/learn/n3/units/u01.mjs';
 import u02Specs from '../content/learn/n3/units/u02.mjs';
@@ -316,6 +318,15 @@ export async function compileN3Course(locale = 'id') {
         : `Review ${index + 1} · Unit 01–${String(count).padStart(2, '0')}`,
   });
 
+  const unitReviews = n3UnitReviews[locale] ?? [];
+  for (const review of unitReviews) {
+    for (const q of review.questions) {
+      validatePracticeQuestion(q, `N3/${locale}/${q.id}`);
+    }
+  }
+  const shunkan = UNIT_SHUNKAN_DECKS.n3?.[locale] ?? {};
+  const scenarios = UNIT_MINI_SCENARIOS.n3?.[locale] ?? {};
+
   const baseCourse = {
     courseId: 'jlpt-n3',
     version: VERSION,
@@ -330,8 +341,8 @@ export async function compileN3Course(locale = 'id') {
     editorial: {
       method:
         locale === 'en'
-          ? 'Authored from the locked JLPT N3 canonical syllabus with Grammar v3 bilingual guides.'
-          : 'Disusun dari silabus kanonik JLPT N3 terkunci dengan panduan Grammar v3 bilingual.',
+          ? 'Authored from the locked JLPT N3 canonical syllabus with Grammar v3 bilingual guides, Unit Labs, and Cloze Mini-Reviews.'
+          : 'Disusun dari silabus kanonik JLPT N3 terkunci dengan panduan Grammar v3 bilingual, Unit Labs, dan Mini-Review Cloze.',
       status: 'complete',
       nativeHumanReviewed: false,
       contentSha256: '',
@@ -341,6 +352,9 @@ export async function compileN3Course(locale = 'id') {
     vocabulary,
     kanji,
     reviews,
+    unitReviews,
+    shunkan,
+    scenarios,
   };
 
   // First attach bespoke file-based guides (G001)
@@ -393,6 +407,9 @@ export async function buildN3(outputRoot = '.obo-preview') {
       id: idBuilt.course.objectives.map((o) => ({ id: o.id, q: o.questions.length, guide: o.teaching.guide?.id })),
       en: enBuilt.course.objectives.map((o) => ({ id: o.id, q: o.questions.length, guide: o.teaching.guide?.id })),
       reviews: idBuilt.course.reviews.map((r) => ({ id: r.id, n: r.questionIds.length })),
+      unitReviews: idBuilt.course.unitReviews.map((r) => ({ id: r.id, n: r.questions.length })),
+      shunkanUnits: Object.keys(idBuilt.course.shunkan).length,
+      scenarioUnits: Object.keys(idBuilt.course.scenarios).length,
       lexiconId: idLexicon.items.length,
       lexiconEn: enLexicon.items.length,
     })

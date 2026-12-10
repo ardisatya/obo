@@ -274,3 +274,240 @@ test('JLPT N3 Lexicon (1200 vocabulary + 350 kanji) loads, grades batches & mini
   db.close();
 });
 
+test('JLPT N3 P0/P1/P2 editorial parity: offline KanjiVG/pitch assets, Unit Labs & Mini-Reviews, deep Grammar v3, and template-free Vocab/Kanji', async () => {
+  const fs = await import('node:fs');
+  const { KANJI_COMPONENT_GLOSSES } = await import('../src/data/kanji-component-glosses');
+  const { KANJI_CONFUSABLE_PAIRS } = await import('../src/data/kanji-confusables');
+
+  await buildN3('.obo-preview');
+  const resources = createLearnResources(path.resolve('.obo-preview'));
+  const courseId = resources.course('jlpt-n3', 'id')!;
+  const courseEn = resources.course('jlpt-n3', 'en')!;
+  const lexId = resources.lexicon('jlpt-n3', 'id')!.resource;
+  const lexEn = resources.lexicon('jlpt-n3', 'en')!.resource;
+
+  const vocabId = lexId.items.filter((i) => i.track === 'vocabulary');
+  const kanjiId = lexId.items.filter((i) => i.track === 'kanji');
+  const n3KanjiChars = kanjiId.map((k) => k.term);
+
+  // P0: Offline KanjiVG strokes (350/350), components (350/350), 0 missing bilingual component glosses
+  const strokes = JSON.parse(fs.readFileSync(path.resolve('src/data/kanji-strokes.json'), 'utf8'));
+  const components = JSON.parse(fs.readFileSync(path.resolve('src/data/kanji-components.json'), 'utf8'));
+  for (const ch of n3KanjiChars) {
+    assert.ok(Array.isArray(strokes.characters[ch]) && strokes.characters[ch].length > 0, `Missing KanjiVG strokes for N3 kanji ${ch}`);
+    const comp = components.characters[ch];
+    assert.ok(Boolean(comp && (comp.atomic === true || comp.components?.length > 0)), `Missing KanjiVG components for N3 kanji ${ch}`);
+    for (const part of comp.components ?? []) {
+      const hasGloss = Boolean(
+        KANJI_COMPONENT_GLOSSES[part.glyph] || (part.original && KANJI_COMPONENT_GLOSSES[part.original])
+      );
+      assert.ok(hasGloss, `Missing bilingual gloss for component ${part.glyph} (in ${ch})`);
+    }
+  }
+
+  // P0: Pitch accent 1200/1200, transitivity pairs, and visual confusable pairs touching N3
+  let pitchCount = 0;
+  let transitivityCount = 0;
+  for (const v of vocabId) {
+    const guide = v.guide as Record<string, unknown> | undefined;
+    const pitch = guide?.pitch as { downstep?: number } | undefined;
+    if (pitch && typeof pitch.downstep === 'number') pitchCount++;
+    if (guide?.transitivity) transitivityCount++;
+  }
+  assert.equal(pitchCount, 1200, 'Expected 1200/1200 N3 vocabulary items to have Tokyo pitch accent');
+  assert.ok(transitivityCount >= 120, `Expected >=120 N3 vocab with transitivity links, got ${transitivityCount}`);
+
+  const n3ConfusablePairs = KANJI_CONFUSABLE_PAIRS.filter(
+    (p) => n3KanjiChars.includes(p.a) || n3KanjiChars.includes(p.b)
+  );
+  assert.ok(n3ConfusablePairs.length >= 140, `Expected >=140 confusable pairs touching N3, got ${n3ConfusablePairs.length}`);
+
+  // P1: 20 Shunkan Sakubun decks (160 cards), 20 Mini-Scenarios, 20 Cloze Unit Mini-Reviews (200 questions)
+  const shunkanId = courseId.shunkan ?? {};
+  const shunkanEn = courseEn.shunkan ?? {};
+  const scenariosId = courseId.scenarios ?? {};
+  const scenariosEn = courseEn.scenarios ?? {};
+  assert.equal(Object.keys(shunkanId).length, 20);
+  assert.equal(Object.keys(shunkanEn).length, 20);
+  assert.equal(Object.keys(scenariosId).length, 20);
+  assert.equal(Object.keys(scenariosEn).length, 20);
+  const totalShunkanCards = Object.values(shunkanId).reduce((sum, deck) => sum + deck.cards.length, 0);
+  assert.equal(totalShunkanCards, 160);
+
+  const unitReviewsId = courseId.unitReviews ?? [];
+  const unitReviewsEn = courseEn.unitReviews ?? [];
+  assert.equal(unitReviewsId.length, 20);
+  assert.equal(unitReviewsEn.length, 20);
+  assert.equal(
+    unitReviewsId.reduce((sum, r) => sum + r.questions.length, 0),
+    200
+  );
+  for (const review of unitReviewsId) {
+    assert.equal(review.questions.length, 10, `Expected 10 questions in ${review.id}`);
+    assert.ok(review.questions.some((q) => q.kind === 'star-order'), `Expected star-order in ${review.id}`);
+    assert.ok(review.questions.some((q) => q.kind === 'production'), `Expected production in ${review.id}`);
+  }
+
+  // P1: Grammar v3 depth across all 140 objectives (0 dup Q&A, >=2 traps, >=3 contextSignals, >=40 visuals)
+  let visualsCount = 0;
+  for (const obj of courseId.objectives) {
+    const g = obj.teaching.guide!;
+    const qa = g.formation.qa ?? [];
+    assert.equal(new Set(qa.map((entry) => entry.ja)).size, qa.length, `Duplicate Q&A in ${obj.id}`);
+    assert.ok((g.examples.traps?.length ?? 0) >= 2, `Expected >=2 traps in ${obj.id}`);
+    assert.ok((g.meaning.contextSignals?.length ?? 0) >= 3, `Expected >=3 contextSignals in ${obj.id}`);
+    if (g.meaning.visual) visualsCount++;
+  }
+  assert.ok(visualsCount >= 40, `Expected >=40 Grammar v3 visual diagrams, got ${visualsCount}`);
+
+  // P2: Template-free 1,200 N3 vocab & 350 N3 kanji with >=98% unique sentences & >=35% Sensei Notes
+  const bannedFrames = [
+    'について丁寧に確認しました',
+    'という表現をよく使います',
+    'に関して確認しました',
+    'を使って説明しました',
+    'という漢字はよく見ます',
+    'の意味を辞書で調べました',
+    'について確認しました',
+    'という漢字を使います',
+  ];
+  const vocabSentences: string[] = [];
+  let senseiCount = 0;
+  for (const v of vocabId) {
+    const guide = v.guide as Record<string, unknown> | undefined;
+    const collocations = (guide?.collocations as unknown[] | undefined) ?? [];
+    assert.ok(collocations.length >= 2, `Expected >=2 collocations on ${v.id}`);
+    if (
+      ((guide?.nuance as unknown[] | undefined)?.length ?? 0) > 0 ||
+      Boolean(guide?.trap) ||
+      Boolean(guide?.transitivity)
+    ) {
+      senseiCount++;
+    }
+    for (const ex of v.examples) {
+      vocabSentences.push(ex.ja);
+      for (const frame of bannedFrames) {
+        assert.equal(ex.ja.includes(frame), false, `Template frame "${frame}" found in ${v.id}`);
+      }
+    }
+  }
+  assert.equal(vocabSentences.length, 2400);
+  const uniqueVocabPct = (new Set(vocabSentences).size / vocabSentences.length) * 100;
+  assert.ok(uniqueVocabPct >= 98, `Expected >=98% unique N3 vocab examples, got ${uniqueVocabPct.toFixed(2)}%`);
+  assert.ok(senseiCount >= 420, `Expected >=35% (>=420) N3 vocab with Sensei Notes, got ${senseiCount}`);
+
+  for (const k of kanjiId) {
+    assert.notEqual(k.examples[0].ja, k.examples[1].ja, `Duplicate kanji example sentence on ${k.id}`);
+    for (const ex of k.examples) {
+      for (const frame of bannedFrames) {
+        assert.equal(ex.ja.includes(frame), false, `Template frame "${frame}" found in ${k.id}`);
+      }
+    }
+  }
+  assert.equal(lexEn.items.filter((i) => i.track === 'vocabulary').length, 1200);
+  assert.equal(lexEn.items.filter((i) => i.track === 'kanji').length, 350);
+});
+
+test('JLPT N3 Grammar P0–P2 bilingual (ID + EN) copywriting parity across all 140 lessons', async () => {
+  await buildN3('.obo-preview');
+  const resources = createLearnResources(path.resolve('.obo-preview'));
+  const courseId = resources.course('jlpt-n3', 'id')!;
+  const courseEn = resources.course('jlpt-n3', 'en')!;
+
+  assert.equal(courseId.objectives.length, 140);
+  assert.equal(courseEn.objectives.length, 140);
+
+  for (const [lang, course] of [
+    ['id', courseId],
+    ['en', courseEn],
+  ] as const) {
+    const eHeads = new Set<string>();
+    const eLeads = new Set<string>();
+    const bdTitles = new Set<string>();
+
+    for (const obj of course.objectives) {
+      const g = obj.teaching.guide!;
+      const title = obj.title;
+
+      // P1: Clean functional + nuance titles (no pattern suffix, no ..., no " / ", no nested/double parens)
+      assert.ok(title.length >= 16 && title.length <= 64, `${obj.id} (${lang}) title length ${title.length}: "${title}"`);
+      assert.equal(/\(〜|\(\s*お／ご/.test(title), false, `${obj.id} (${lang}) title still embeds Japanese pattern: "${title}"`);
+      assert.equal(/\.\.\.| \/ /.test(title), false, `${obj.id} (${lang}) title has ... or slash: "${title}"`);
+      assert.equal(/\([^)]*\(|\).*\(/.test(title), false, `${obj.id} (${lang}) title has double/nested parens: "${title}"`);
+
+      // P1: Concise teacher-voice meaning heading
+      const mHead = g.meaning.heading;
+      assert.ok(mHead.length <= 98, `${obj.id} (${lang}) meaning.heading too long (${mHead.length}): "${mHead}"`);
+      assert.equal(/^(Menyatakan|Mengungkapkan)\b/.test(mHead), false, `${obj.id} (${lang}) textbook meaning.heading: "${mHead}"`);
+
+      // P0: Accurate related pattern glosses & no broken "お" split
+      for (const rel of g.cheatSheet.related ?? []) {
+        assert.notEqual(rel.ja.trim(), 'お', `${obj.id} (${lang}) broken split "お" in cheatSheet.related`);
+        assert.equal(
+          /pola sejenis untuk dibandingkan|related expression to compare/i.test(rel.meaning),
+          false,
+          `${obj.id} (${lang}) placeholder related meaning on ${rel.ja}: "${rel.meaning}"`
+        );
+      }
+
+      // P0: Boundary trap must NOT copy valid comparison sentence into red strikethrough "wrong"
+      const boundaryTrap = g.examples.traps?.find((t) => t.kind === 'boundary');
+      const cmpRow = g.examples.comparison?.rows?.find((r) => r.ja);
+      const cmpExample = cmpRow ? ('cells' in cmpRow ? cmpRow.cells[1] : cmpRow.right) : undefined;
+      if (boundaryTrap && cmpExample) {
+        assert.notEqual(
+          boundaryTrap.wrong.replace(/==/g, '').trim(),
+          cmpExample.replace(/==/g, '').trim(),
+          `${obj.id} (${lang}) boundary trap reuses valid comparison sentence as wrong`
+        );
+      }
+
+      // P2: Zero boilerplate headings, leads, writing prompts, and Q&A
+      assert.equal(
+        /^Sambungkan sesuai rumus|^Connect using ==/.test(g.formation.heading),
+        false,
+        `${obj.id} (${lang}) boilerplate formation.heading`
+      );
+      assert.equal(
+        /^Lihat pemakaiannya dalam kalimat|^See it in a sentence, conversation/.test(g.examples.heading),
+        false,
+        `${obj.id} (${lang}) boilerplate examples.heading`
+      );
+      assert.equal(
+        /^Perhatikan nuansa ==|^Notice the nuance of ==/.test(g.examples.lead ?? ''),
+        false,
+        `${obj.id} (${lang}) boilerplate examples.lead`
+      );
+      assert.equal(
+        /^Coba buat satu kalimat memakai|^Try writing one sentence using/.test(g.writing.heading),
+        false,
+        `${obj.id} (${lang}) boilerplate writing.heading`
+      );
+      for (const turn of g.formation.qa ?? []) {
+        assert.equal(
+          /の接続\[せつぞく\]で、(よく間違\[まちが\]えやすい|気\[き\]をつける)/.test(turn.ja),
+          false,
+          `${obj.id} (${lang}) boilerplate formation.qa`
+        );
+      }
+
+      eHeads.add(g.examples.heading);
+      eLeads.add(g.examples.lead ?? '');
+      bdTitles.add(g.meaning.breakdownTitle ?? '');
+    }
+
+    assert.equal(eHeads.size, 140, `Expected 140 unique examples.heading (${lang}), got ${eHeads.size}`);
+    assert.equal(eLeads.size, 140, `Expected 140 unique examples.lead (${lang}), got ${eLeads.size}`);
+    assert.ok(bdTitles.size >= 40, `Expected varied breakdownTitle (${lang}), got ${bdTitles.size}`);
+  }
+
+  // Spot check G109 keeps お／ご〜ください intact in related patterns
+  const g109Id = courseId.objectives.find((o) => o.id === 'G109')!;
+  assert.ok(
+    g109Id.teaching.guide?.cheatSheet.related?.some((r) => r.ja.includes('お／ご')),
+    'Expected G109 cheatSheet.related to preserve お／ご〜ください intact'
+  );
+});
+
+
+
