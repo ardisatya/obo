@@ -251,6 +251,9 @@ export function installWebBridge(): void {
       return invoke('importDictionary', uploaded);
     },
     toggleDictionary: (id, enabled) => invoke('toggleDictionary', id, enabled),
+    dictionaryStats: () => invoke('dictionaryStats'),
+    runDictionaryBatch: (input) => invoke('runDictionaryBatch', input),
+    exportYomitanUrl: () => '/api/obo/dictionary/export-yomitan',
     explain: (input) => invoke('explain', input),
     cancel: (id) => invoke('cancel', id),
     history: (id) => invoke('history', id),

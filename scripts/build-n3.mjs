@@ -7,6 +7,8 @@ import { buildCumulativeReviews, validatePracticeQuestion, validateTeaching } fr
 import { attachN3GrammarV3Guides, validateGuide } from './grammar-v3.mjs';
 import { buildAuthoredN3Pattern } from '../content/learn/n3/author-n3.mjs';
 import { compileN3Lexicon } from '../content/learn/n3/author-lexicon-n3.mjs';
+import { compileN3Reading } from '../content/learn/n3/reading/index.mjs';
+import { compileN3Listening } from '../content/learn/n3/listening/index.mjs';
 import n3UnitReviews from '../content/learn/n3/unit-reviews.mjs';
 import { UNIT_SHUNKAN_DECKS, UNIT_MINI_SCENARIOS } from '../content/learn/unit-labs/index.mjs';
 import g001 from '../content/learn/n3/grammar/G001.mjs';
@@ -429,6 +431,12 @@ export async function buildN3(outputRoot = '.obo-preview') {
     contentSha256: sharedHash,
   };
 
+  const validObjectiveIds = new Set(idBuilt.course.objectives.map((o) => o.id));
+  const idReading = compileN3Reading('id', validObjectiveIds);
+  const enReading = compileN3Reading('en', validObjectiveIds);
+  const idListening = compileN3Listening('id', validObjectiveIds);
+  const enListening = compileN3Listening('en', validObjectiveIds);
+
   const dir = path.join(outputRoot, 'learn');
   await mkdir(dir, { recursive: true });
   await Promise.all([
@@ -436,6 +444,10 @@ export async function buildN3(outputRoot = '.obo-preview') {
     writeFile(path.join(dir, 'n3.en.json'), JSON.stringify(enBuilt.course)),
     writeFile(path.join(dir, 'n3-lexicon.json'), JSON.stringify(idLexicon)),
     writeFile(path.join(dir, 'n3-lexicon.en.json'), JSON.stringify(enLexicon)),
+    writeFile(path.join(dir, 'reading-n3.json'), JSON.stringify(idReading)),
+    writeFile(path.join(dir, 'reading-n3-en.json'), JSON.stringify(enReading)),
+    writeFile(path.join(dir, 'listening-n3.json'), JSON.stringify(idListening)),
+    writeFile(path.join(dir, 'listening-n3-en.json'), JSON.stringify(enListening)),
   ]);
   const vocabCount = idLexicon.items.filter((i) => i.track === 'vocabulary').length;
   const kanjiCount = idLexicon.items.filter((i) => i.track === 'kanji').length;
@@ -445,6 +457,8 @@ export async function buildN3(outputRoot = '.obo-preview') {
     vocabCount,
     kanjiCount,
     reviews: idBuilt.course.reviews.length,
+    readingPassages: idReading.passages.length,
+    listeningSets: idListening.sets.length,
     attachedId: idBuilt.attached,
     attachedEn: enBuilt.attached,
     contentSha256: sharedHash,
@@ -452,10 +466,11 @@ export async function buildN3(outputRoot = '.obo-preview') {
 }
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
-  buildN3().then(
+  const outRoot = process.argv[2] || '.obo-preview';
+  buildN3(outRoot).then(
     (stats) => {
       console.log(
-        `Built JLPT N3: ${stats.units} units, ${stats.objectives} objectives, ${stats.vocabCount} vocab, ${stats.kanjiCount} kanji, ${stats.reviews} cumulative reviews, grammar-v3 ${stats.attachedId} ID / ${stats.attachedEn} EN`
+        `Built JLPT N3 (${outRoot}): ${stats.units} units, ${stats.objectives} objectives, ${stats.vocabCount} vocab, ${stats.kanjiCount} kanji, ${stats.readingPassages} reading, ${stats.listeningSets} listening, ${stats.reviews} cumulative reviews, grammar-v3 ${stats.attachedId} ID / ${stats.attachedEn} EN`
       );
     },
     (err) => {

@@ -7,6 +7,30 @@ export type Book = { id: string; title: string; author: string; cover?: string; 
 export type BookDetail = Book & { chapters: Pick<Chapter, 'id' | 'title' | 'path'>[]; toc: TocItem[] };
 export type DictionaryEntry = { term: string; reading: string; pos: string; gloss: string[]; dictionary: string; rules?: string; score?: number; matched?: string };
 export type DictionaryInfo = { id: string; name: string; count: number; enabled: boolean; builtin: boolean };
+export type DictionaryStats = {
+  totalJmdictEntries: number;
+  commonJmdictEntries: number;
+  indonesianCoveredEntries: number;
+  commonCoveredEntries: number;
+  coveragePercent: number;
+  commonCoveragePercent: number;
+  bySource: Record<string, number>;
+  indexedSurfaceCount: number;
+  updatedAt: string;
+  pendingCount: number;
+  yomitanZipReady: boolean;
+  yomitanZipBytes: number;
+  hasGeminiKey: boolean;
+  hasOpenrouterKey: boolean;
+  batchRunning: boolean;
+};
+export type DictionaryBatchResult = {
+  added: number;
+  attempted: number;
+  providerUsed: 'gemini' | 'openrouter';
+  modelUsed: string;
+  stats: DictionaryStats;
+};
 export type Explanation = { id: string; bookId: string; range: TextRange; content: string; model: string; createdAt: string; kind: 'sentence' | 'word' };
 export type AppLanguage = 'id' | 'en';
 export type Preferences = {
@@ -46,6 +70,9 @@ export type OboApi = {
   dictionaries(): Promise<DictionaryInfo[]>;
   importDictionary(): Promise<{ name: string; count: number; warnings: string[] } | null>;
   toggleDictionary(id: string, enabled: boolean): Promise<void>;
+  dictionaryStats?(): Promise<DictionaryStats | null>;
+  runDictionaryBatch?(input?: { limit?: number; provider?: 'auto' | 'gemini' | 'openrouter' }): Promise<DictionaryBatchResult>;
+  exportYomitanUrl?(): string;
   explain(input: ExplainInput): Promise<Explanation>;
   cancel(requestId: string): Promise<void>;
   history(bookId: string): Promise<Explanation[]>;

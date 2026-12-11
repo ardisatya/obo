@@ -1,1 +1,1 @@
-export function buildLearnPreview(outputRoot?:string):Promise<string>;
+export declare function buildLearnPreview(outputRoot?: string): Promise<string>;

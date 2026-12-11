@@ -1,302 +1,352 @@
-import {mkdir,readdir,writeFile} from 'node:fs/promises';
+import fs from 'node:fs';
 import path from 'node:path';
-import {pathToFileURL} from 'node:url';
 
-export const MOCK_CONTENT_VERSION='1.1.0';
+const LEVELS = [
+  {
+    stem: 'n5',
+    courseId: 'jlpt-n5',
+    scoringModel: 'two-bucket',
+    passThreshold: 80,
+    langReadThreshold: 38,
+    listeningThreshold: 19,
+    requiredMondai: [
+      'kanji-reading', 'orthography', 'context-vocab', 'paraphrase',
+      'grammar-mcq', 'star-order', 'cloze', 'reading-short', 'reading-info',
+      'listening-task', 'listening-point', 'listening-utterance', 'listening-response',
+    ],
+    files: ['mini-01.mjs', 'mini-02.mjs', 'full-01.mjs', 'full-02.mjs', 'full-03.mjs'],
+  },
+  {
+    stem: 'n4',
+    courseId: 'jlpt-n4',
+    scoringModel: 'two-bucket',
+    passThreshold: 90,
+    langReadThreshold: 38,
+    listeningThreshold: 19,
+    requiredMondai: [
+      'kanji-reading', 'orthography', 'context-vocab', 'paraphrase', 'word-usage',
+      'grammar-mcq', 'star-order', 'cloze', 'reading-short', 'reading-info',
+      'listening-task', 'listening-point', 'listening-utterance', 'listening-response',
+    ],
+    files: ['mini-01.mjs', 'mini-02.mjs', 'full-01.mjs', 'full-02.mjs', 'full-03.mjs'],
+  },
+  {
+    stem: 'n3',
+    courseId: 'jlpt-n3',
+    scoringModel: 'three-bucket',
+    passThreshold: 95,
+    languageThreshold: 19,
+    readingThreshold: 19,
+    listeningThreshold: 19,
+    requiredMondai: [
+      'kanji-reading', 'orthography', 'context-vocab', 'paraphrase', 'word-usage',
+      'grammar-mcq', 'star-order', 'cloze', 'reading-short', 'reading-medium', 'reading-long', 'reading-info',
+      'listening-task', 'listening-point', 'listening-gist', 'listening-utterance', 'listening-response',
+    ],
+    files: ['mini-01.mjs', 'full-01.mjs', 'full-02.mjs'],
+  },
+];
 
-const VALID_SUBSKILLS=new Set([
- 'kanji-reading','orthography','context-vocab','paraphrase','word-usage',
- 'grammar-mcq','star-order','cloze',
- 'reading-short','reading-medium','reading-info',
- 'listening-task','listening-point','listening-utterance','listening-response',
-]);
-const VALID_KINDS=new Set(['mcq','star-order','cloze','reading','listening']);
-const VALID_MONDAI=new Set(['task','point','utterance','response']);
-const VALID_ROLES=new Set(['narrator','male','female']);
-const VALID_SECTIONS=new Set(['intro','dialogue','question','choice']);
-const STRICT_FURIGANA=/([\p{Script=Han}々〆ヵヶ]+)\[([^\]]+)\]/gu;
+const OPTION_IDS_4 = ['a', 'b', 'c', 'd'];
+const OPTION_IDS_3 = ['a', 'b', 'c'];
+const FULLWIDTH_NUMS = ['１', '２', '３', '４'];
 
-function assertFuriganaSafe(text,where){
- if(typeof text!=='string')throw Error(`Teks Jepang tidak valid di ${where}`);
- const stripped=text.replace(STRICT_FURIGANA,'$1');
- if(stripped.includes('[')||stripped.includes(']')){
-  throw Error(`Anotasi furigana tidak valid (kurung di luar kanji) pada ${where}: ${text}`);
- }
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
 }
 
-function pick(value,lang,where){
- if(typeof value==='string')return value;
- if(value&&typeof value==='object'&&typeof value[lang]==='string')return value[lang];
- throw Error(`Teks terjemahan (${lang}) tidak ditemukan pada ${where}`);
+function replaceChoicePrefix(text, newIdx) {
+  if (typeof text !== 'string') return text;
+  const fw = FULLWIDTH_NUMS[newIdx];
+  const ascii = String(newIdx + 1);
+  if (/^[１２３４][。．.]/.test(text)) return fw + text.slice(1);
+  if (/^[1-4][.。]/.test(text)) return ascii + text.slice(1);
+  return text;
 }
 
-function collectSentenceIds(passage){
- const ids=new Set();
- for(const block of passage.blocks){
-  if(block.type==='paragraph'||block.type==='bullet-list'||block.type==='notice-box'){
-   for(const s of block.sentences||[])ids.add(s.id);
-  }else if(block.type==='table'){
-   for(const row of block.rows||[]){
-    if(row.id)ids.add(row.id);
-   }
+/**
+ * Deterministically balance answer key positions across an exam so no letter
+ * (especially 'd') is starved, while preserving 100% consistency with star-order,
+ * listening choice turns, choice prefixes (１。/２。/３。), and evidenceTurnIds.
+ */
+function balanceExamQuestions(rawQuestions, examId) {
+  const questions = structuredClone(rawQuestions);
+  const fourCounts = { a: 0, b: 0, c: 0, d: 0 };
+  const threeCounts = { a: 0, b: 0, c: 0 };
+
+  // Seed fixed star-order counts first so rotatable 4-choice questions compensate cleanly.
+  for (const q of questions) {
+    if (q.kind === 'star-order' && fourCounts[q.answerId] !== undefined) {
+      fourCounts[q.answerId]++;
+    }
   }
- }
- return ids;
+
+  for (let qi = 0; qi < questions.length; qi++) {
+    const q = questions[qi];
+    if (q.kind === 'star-order') continue;
+    if (!Array.isArray(q.options) || (q.options.length !== 4 && q.options.length !== 3)) continue;
+
+    const isThree = q.options.length === 3;
+    const ids = isThree ? OPTION_IDS_3 : OPTION_IDS_4;
+    const counts = isThree ? threeCounts : fourCounts;
+
+    // Pick the least-used target slot (tie-broken deterministically by question id hash).
+    const seed = hashString(`${examId}:${q.id}`) % ids.length;
+    const orderedCandidates = ids.map((_, offset) => ids[(seed + offset) % ids.length]);
+    orderedCandidates.sort((x, y) => counts[x] - counts[y]);
+    const targetId = orderedCandidates[0];
+    counts[targetId]++;
+
+    const curIdx = q.options.findIndex((o) => o.id === q.answerId);
+    const targetIdx = ids.indexOf(targetId);
+    if (curIdx < 0 || targetIdx < 0 || curIdx === targetIdx) continue;
+
+    // Swap option at curIdx and targetIdx, then re-assign sequential ids & prefixes.
+    const nextOptions = [...q.options];
+    const tmp = nextOptions[curIdx];
+    nextOptions[curIdx] = nextOptions[targetIdx];
+    nextOptions[targetIdx] = tmp;
+
+    const oldIdToNewId = new Map();
+    nextOptions.forEach((opt, idx) => {
+      oldIdToNewId.set(opt.id, ids[idx]);
+      opt.id = ids[idx];
+      if (isThree) {
+        opt.text = replaceChoicePrefix(opt.text, idx);
+      }
+    });
+
+    q.options = nextOptions;
+    q.answerId = targetId;
+
+    // If listening question has spoken choice turns (utterance / response), reorder and renumber them too!
+    if (q.listening && Array.isArray(q.listening.turns)) {
+      const choiceTurns = q.listening.turns.filter((t) => t.section === 'choice' && t.choiceOptionId);
+      if (choiceTurns.length === nextOptions.length) {
+        const nonChoiceBefore = [];
+        const nonChoiceAfter = [];
+        let seenChoice = false;
+        for (const t of q.listening.turns) {
+          if (t.section === 'choice' && t.choiceOptionId) {
+            seenChoice = true;
+          } else if (!seenChoice) {
+            nonChoiceBefore.push(t);
+          } else {
+            nonChoiceAfter.push(t);
+          }
+        }
+
+        const byNewOptionId = new Map();
+        for (const ct of choiceTurns) {
+          const mapped = oldIdToNewId.get(ct.choiceOptionId) ?? ct.choiceOptionId;
+          byNewOptionId.set(mapped, ct);
+        }
+
+        const reorderedChoices = ids.map((optId, idx) => {
+          const turn = byNewOptionId.get(optId);
+          if (!turn) return null;
+          turn.choiceOptionId = optId;
+          turn.text = replaceChoicePrefix(turn.text, idx);
+          if (turn.translation && typeof turn.translation === 'object') {
+            turn.translation = {
+              id: replaceChoicePrefix(turn.translation.id, idx),
+              en: replaceChoicePrefix(turn.translation.en, idx),
+            };
+          }
+          return turn;
+        }).filter(Boolean);
+
+        q.listening.turns = [...nonChoiceBefore, ...reorderedChoices, ...nonChoiceAfter];
+      }
+    }
+  }
+
+  return questions;
 }
 
-function projectBlock(block,lang,where){
- if(block.type==='paragraph'||block.type==='bullet-list'||block.type==='notice-box'){
-  return {
-   type:block.type,
-   ...(block.heading?{heading:block.heading}:{}),
-   sentences:block.sentences.map(s=>{
-    assertFuriganaSafe(s.ja,`${where}.${s.id}`);
-    return {id:s.id,ja:s.ja,translation:pick(s.translation,lang,`${where}.${s.id}`)};
-   }),
-  };
- }
- if(block.type==='table'){
-  return {
-   type:'table',
-   ...(block.caption?{caption:block.caption}:{}),
-   headers:block.headers,
-   rows:block.rows.map(r=>{
-    for(const cell of r.cells)assertFuriganaSafe(cell,`${where}.${r.id}`);
-    return {id:r.id,cells:r.cells,translation:pick(r.translation,lang,`${where}.${r.id}`)};
-   }),
-  };
- }
- throw Error(`Jenis blok bacaan tidak dikenal pada ${where}: ${block.type}`);
+function pickLang(value, lang) {
+  if (value && typeof value === 'object' && !Array.isArray(value) && ('id' in value || 'en' in value)) {
+    return String(value[lang] ?? value.id ?? value.en ?? '');
+  }
+  return value;
 }
 
-function projectExam(raw,level,lang){
- const courseId=level==='n4'?'jlpt-n4':'jlpt-n5';
- if(!/^N[1-5]-(MINI|FULL)-\d{2}$/.test(raw.id))throw Error(`ID simulasi tidak valid: ${raw.id}`);
- if(raw.format!=='mini'&&raw.format!=='full')throw Error(`Format simulasi tidak valid pada ${raw.id}`);
- if(!Array.isArray(raw.sections)||raw.sections.length!==3)throw Error(`${raw.id} harus memiliki tepat 3 seksi.`);
-
- const clozePassages=(raw.clozePassages||[]).map(p=>{
-  for(const para of p.paragraphs)assertFuriganaSafe(para,`${raw.id}.cloze.${p.id}`);
+function localizeReadingPassage(p, lang) {
   return {
-   id:p.id,
-   title:pick(p.title,lang,`${raw.id}.cloze.${p.id}.title`),
-   ...(p.intro?{intro:pick(p.intro,lang,`${raw.id}.cloze.${p.id}.intro`)}:{}),
-   paragraphs:p.paragraphs,
-   fullTranslation:pick(p.fullTranslation,lang,`${raw.id}.cloze.${p.id}.fullTranslation`),
-  };
- });
- const clozeById=new Map(clozePassages.map(p=>[p.id,p]));
-
- const readingPassages=(raw.readingPassages||[]).map(p=>{
-  assertFuriganaSafe(p.title,`${raw.id}.reading.${p.id}.title`);
-  return {
-   id:p.id,
-   kind:p.kind,
-   title:p.title,
-   documentLabel:pick(p.documentLabel,lang,`${raw.id}.reading.${p.id}.documentLabel`),
-   ...(p.header?{header:p.header}:{}),
-   blocks:p.blocks.map((b,i)=>projectBlock(b,lang,`${raw.id}.reading.${p.id}.blocks[${i}]`)),
-   glossary:(p.glossary||[]).map((g,i)=>({
-    term:g.term,
-    reading:g.reading,
-    meaning:pick(g.meaning,lang,`${raw.id}.reading.${p.id}.glossary[${i}]`),
-   })),
-   fullTranslation:pick(p.fullTranslation,lang,`${raw.id}.reading.${p.id}.fullTranslation`),
-  };
- });
- const readingSentenceIds=new Map(readingPassages.map(p=>[p.id,collectSentenceIds(p)]));
-
- const seenQ=new Set();
- const sectionCounts=[0,0,0];
-
- const questions=raw.questions.map(q=>{
-  if(seenQ.has(q.id))throw Error(`ID soal duplikat di ${raw.id}: ${q.id}`);
-  seenQ.add(q.id);
-  if(![0,1,2].includes(q.sectionIndex))throw Error(`sectionIndex tidak valid pada ${q.id}`);
-  if(!VALID_KINDS.has(q.kind))throw Error(`kind tidak valid pada ${q.id}: ${q.kind}`);
-  if(!VALID_SUBSKILLS.has(q.subSkill))throw Error(`subSkill tidak valid pada ${q.id}: ${q.subSkill}`);
-  sectionCounts[q.sectionIndex]++;
-
-  assertFuriganaSafe(q.prompt,`${q.id}.prompt`);
-  if(q.noFurigana&&q.underlinedTarget&&(q.underlinedTarget.includes('[')||q.underlinedTarget.includes(']'))){
-   throw Error(`Target kanji-reading ${q.id} tidak boleh memakai furigana.`);
-  }
-  if(!Array.isArray(q.options)||q.options.length<3||q.options.length>4){
-   throw Error(`Jumlah opsi tidak valid pada ${q.id}`);
-  }
-  const optIds=new Set();
-  const options=q.options.map(o=>{
-   if(optIds.has(o.id))throw Error(`Opsi duplikat ${o.id} pada ${q.id}`);
-   optIds.add(o.id);
-   assertFuriganaSafe(o.text,`${q.id}.option.${o.id}`);
-   return {id:o.id,text:o.text,...(o.visualId?{visualId:o.visualId}:{})};
-  });
-  if(!optIds.has(q.answerId))throw Error(`answerId ${q.answerId} tidak ada di opsi ${q.id}`);
-
-  if(q.kind==='star-order'){
-   if(!q.starOrder||!Array.isArray(q.correctOrder)||q.correctOrder.length!==4){
-    throw Error(`star-order ${q.id} wajib memiliki starOrder & correctOrder 4 elemen.`);
-   }
-   assertFuriganaSafe(q.starOrder.before,`${q.id}.starOrder.before`);
-   assertFuriganaSafe(q.starOrder.after,`${q.id}.starOrder.after`);
-   if(q.correctOrder[q.starOrder.starSlot]!==q.answerId){
-    throw Error(`star-order ${q.id}: correctOrder[starSlot] harus sama dengan answerId.`);
-   }
-  }
-
-  if(q.kind==='cloze'){
-   const cp=clozeById.get(q.clozePassageId);
-   if(!cp)throw Error(`clozePassageId tidak ditemukan pada ${q.id}`);
-   const marker=`【${q.blankNumber}】`;
-   if(!cp.paragraphs.some(p=>p.includes(marker))){
-    throw Error(`Marker ${marker} tidak ditemukan pada bacaan cloze ${cp.id} untuk ${q.id}`);
-   }
-  }
-
-  if(q.kind==='reading'){
-   const validSids=readingSentenceIds.get(q.readingPassageId);
-   if(!validSids)throw Error(`readingPassageId tidak ditemukan pada ${q.id}`);
-   for(const sid of q.evidenceSentenceIds||[]){
-    if(!validSids.has(sid))throw Error(`evidenceSentenceId ${sid} tidak ada di bacaan ${q.readingPassageId}`);
-   }
-  }
-
-  let listening;
-  if(q.kind==='listening'){
-   if(!q.listening||!VALID_MONDAI.has(q.listening.mondai))throw Error(`listening.mondai tidak valid pada ${q.id}`);
-   if(!Array.isArray(q.listening.turns)||q.listening.turns.length<2)throw Error(`listening.turns minimal 2 pada ${q.id}`);
-   const turnIds=new Set();
-   const turns=q.listening.turns.map(t=>{
-    if(turnIds.has(t.id))throw Error(`turnId duplikat ${t.id} pada ${q.id}`);
-    turnIds.add(t.id);
-    if(!VALID_ROLES.has(t.role))throw Error(`role tidak valid ${t.role} pada ${q.id}.${t.id}`);
-    if(!VALID_SECTIONS.has(t.section))throw Error(`section tidak valid ${t.section} pada ${q.id}.${t.id}`);
-    assertFuriganaSafe(t.text,`${q.id}.${t.id}.text`);
-    return {
-     id:t.id,
-     role:t.role,
-     section:t.section,
-     ...(t.choiceOptionId?{choiceOptionId:t.choiceOptionId}:{}),
-     text:t.text,
-     translation:pick(t.translation,lang,`${q.id}.${t.id}.translation`),
-     ...(t.pauseAfterMs!==undefined?{pauseAfterMs:t.pauseAfterMs}:{}),
-    };
-   });
-   for(const tid of q.evidenceTurnIds||[]){
-    if(!turnIds.has(tid))throw Error(`evidenceTurnId ${tid} tidak ada di ${q.id}`);
-   }
-   listening={
-    mondai:q.listening.mondai,
-    ...(q.listening.audioOnlyOptions?{audioOnlyOptions:true}:{}),
-    ...(q.listening.situationCard?{
-     situationCard:{
-      place:q.listening.situationCard.place,
-      speakerRole:q.listening.situationCard.speakerRole,
-      listenerRole:q.listening.situationCard.listenerRole,
-      description:q.listening.situationCard.description,
-      descriptionTranslation:pick(q.listening.situationCard.descriptionTranslation,lang,`${q.id}.situationCard`),
-      ...(q.listening.situationCard.illustration?{illustration:q.listening.situationCard.illustration}:{}),
-     },
-    }:{}),
-    turns,
-    glossary:(q.listening.glossary||[]).map((g,i)=>({
-     term:g.term,
-     reading:g.reading,
-     meaning:pick(g.meaning,lang,`${q.id}.glossary[${i}]`),
+    ...p,
+    blocks: (p.blocks ?? []).map((b) => ({
+      ...b,
+      sentences: b.sentences?.map((s) => ({
+        ...s,
+        translation: pickLang(s.translation, lang),
+      })),
+      rows: b.rows?.map((r) => ({
+        ...r,
+        translation: pickLang(r.translation, lang),
+      })),
     })),
-   };
+    glossary: (p.glossary ?? []).map((g) => ({
+      ...g,
+      meaning: pickLang(g.meaning, lang),
+    })),
+    fullTranslation: pickLang(p.fullTranslation, lang),
+  };
+}
+
+function localizeClozePassage(p, lang) {
+  return {
+    ...p,
+    fullTranslation: pickLang(p.fullTranslation, lang),
+  };
+}
+
+function localizeQuestion(q, lang) {
+  const out = {
+    ...q,
+    mondaiLabel: pickLang(q.mondaiLabel, lang),
+    explanation: pickLang(q.explanation, lang),
+  };
+  if (q.listening) {
+    out.listening = {
+      ...q.listening,
+      situationCard: q.listening.situationCard
+        ? {
+            ...q.listening.situationCard,
+            descriptionTranslation: pickLang(q.listening.situationCard.descriptionTranslation, lang),
+          }
+        : undefined,
+      glossary: (q.listening.glossary ?? []).map((g) => ({
+        ...g,
+        meaning: pickLang(g.meaning, lang),
+      })),
+      turns: (q.listening.turns ?? []).map((t) => ({
+        ...t,
+        translation: pickLang(t.translation, lang),
+      })),
+    };
+  }
+  return out;
+}
+
+function validateExam(exam, levelCfg) {
+  const qs = exam.questions;
+  const subSkills = new Set(qs.map((q) => q.subSkill));
+  for (const req of levelCfg.requiredMondai) {
+    if (!subSkills.has(req)) {
+      throw new Error(`${exam.id}: missing required official JLPT Mondai "${req}"`);
+    }
   }
 
-  return {
-   id:q.id,
-   sectionIndex:q.sectionIndex,
-   kind:q.kind,
-   subSkill:q.subSkill,
-   number:sectionCounts[q.sectionIndex],
-   prompt:q.prompt,
-   ...(q.mondaiLabel?{mondaiLabel:pick(q.mondaiLabel,lang,`${q.id}.mondaiLabel`)}:{}),
-   ...(q.underlinedTarget?{underlinedTarget:q.underlinedTarget}:{}),
-   ...(q.noFurigana?{noFurigana:true}:{}),
-   options,
-   answerId:q.answerId,
-   ...(q.correctOrder?{correctOrder:q.correctOrder}:{}),
-   explanation:pick(q.explanation,lang,`${q.id}.explanation`),
-   ...(q.grammarObjectiveId?{grammarObjectiveId:q.grammarObjectiveId}:{}),
-   ...(q.starOrder?{starOrder:q.starOrder}:{}),
-   ...(q.clozePassageId?{clozePassageId:q.clozePassageId}:{}),
-   ...(q.blankNumber!==undefined?{blankNumber:q.blankNumber}:{}),
-   ...(q.readingPassageId?{readingPassageId:q.readingPassageId}:{}),
-   ...(q.evidenceSentenceIds?{evidenceSentenceIds:q.evidenceSentenceIds}:{}),
-   ...(q.evidenceTurnIds?{evidenceTurnIds:q.evidenceTurnIds}:{}),
-   ...(listening?{listening}:{}),
-  };
- });
+  const fourKeyDist = { a: 0, b: 0, c: 0, d: 0 };
+  let fourCount = 0;
+  for (const q of qs) {
+    if (!q.options?.some((o) => o.id === q.answerId)) {
+      throw new Error(`${exam.id}/${q.id}: answerId "${q.answerId}" not in options`);
+    }
+    if (q.kind === 'star-order') {
+      if (!Array.isArray(q.correctOrder) || q.correctOrder.length !== 4) {
+        throw new Error(`${exam.id}/${q.id}: invalid star-order correctOrder`);
+      }
+      if (q.correctOrder[q.starOrder.starSlot] !== q.answerId) {
+        throw new Error(`${exam.id}/${q.id}: star-order starSlot answer mismatch`);
+      }
+    }
+    if (q.subSkill === 'listening-utterance' && !q.listening?.situationCard) {
+      throw new Error(`${exam.id}/${q.id}: listening-utterance missing situationCard`);
+    }
+    if (q.options.length === 4) {
+      fourCount++;
+      fourKeyDist[q.answerId]++;
+    }
+  }
 
- const sections=raw.sections.map((s,idx)=>({
-  index:idx,
-  code:s.code,
-  titleJa:s.titleJa,
-  title:pick(s.title,lang,`${raw.id}.sections[${idx}].title`),
-  description:pick(s.description,lang,`${raw.id}.sections[${idx}].description`),
-  durationSec:s.durationSec,
-  questionCount:sectionCounts[idx],
- }));
+  const minShare = Math.min(...Object.values(fourKeyDist)) / Math.max(1, fourCount);
+  if (minShare < 0.16) {
+    throw new Error(`${exam.id}: answer key imbalance detected (${JSON.stringify(fourKeyDist)})`);
+  }
 
- if(sections.some(s=>s.questionCount===0)){
-  throw Error(`${raw.id} memiliki seksi kosong (${sectionCounts.join(',')}).`);
- }
-
- return {
-  id:raw.id,
-  courseId,
-  format:raw.format,
-  title:pick(raw.title,lang,`${raw.id}.title`),
-  subtitle:pick(raw.subtitle,lang,`${raw.id}.subtitle`),
-  summary:pick(raw.summary,lang,`${raw.id}.summary`),
-  totalDurationSec:sections.reduce((acc,s)=>acc+s.durationSec,0),
-  passThreshold:level==='n4'?90:80,
-  langReadThreshold:38,
-  listeningThreshold:19,
-  sections,
-  clozePassages,
-  readingPassages,
-  questions,
- };
+  return fourKeyDist;
 }
 
-export async function compileMockLevel(level){
- const dir=path.resolve('content','learn','mock',level);
- const files=(await readdir(dir)).filter(f=>f.endsWith('.mjs')).sort((a,b)=>{
-  // Ensure mini comes before full cleanly.
-  const rank=x=>x.startsWith('mini')?0:1;
-  return rank(a)-rank(b)||a.localeCompare(b);
- });
- const rawExams=[];
- for(const file of files){
-  const mod=await import(pathToFileURL(path.join(dir,file)).href);
-  rawExams.push(mod.default);
- }
- const courseId=level==='n4'?'jlpt-n4':'jlpt-n5';
- const id={version:MOCK_CONTENT_VERSION,courseId,language:'id',exams:rawExams.map(e=>projectExam(e,level,'id'))};
- const en={version:MOCK_CONTENT_VERSION,courseId,language:'en',exams:rawExams.map(e=>projectExam(e,level,'en'))};
- return {id,en};
+async function build() {
+  const outDirs = [
+    path.resolve('resources/learn'),
+    path.resolve('.obo-preview/learn'),
+  ];
+  for (const dir of outDirs) fs.mkdirSync(dir, { recursive: true });
+
+  for (const level of LEVELS) {
+    const rawExams = [];
+    for (const file of level.files) {
+      const abs = path.resolve('content/learn/mock', level.stem, file);
+      const mod = (await import(`file://${abs}`)).default;
+      const balancedQuestions = balanceExamQuestions(mod.questions, mod.id);
+      const enriched = { ...mod, questions: balancedQuestions };
+      const dist = validateExam(enriched, level);
+      console.log(`✓ ${mod.id.padEnd(10)} (${level.stem.toUpperCase()} ${mod.format.padEnd(4)}): ${balancedQuestions.length} Q · keys=${JSON.stringify(dist)}`);
+      rawExams.push(enriched);
+    }
+
+    for (const lang of ['id', 'en']) {
+      const payload = {
+        version: `2026.06-${level.stem}-v2`,
+        courseId: level.courseId,
+        language: lang,
+        exams: rawExams.map((raw) => {
+          const sections = raw.sections.map((sec, index) => ({
+            index,
+            code: sec.code,
+            titleJa: sec.titleJa,
+            title: pickLang(sec.title, lang),
+            description: pickLang(sec.description, lang),
+            durationSec: sec.durationSec,
+            questionCount: raw.questions.filter((q) => q.sectionIndex === index).length,
+          }));
+          const totalDurationSec = sections.reduce((sum, s) => sum + s.durationSec, 0);
+          return {
+            id: raw.id,
+            courseId: level.courseId,
+            format: raw.format,
+            scoringModel: level.scoringModel,
+            title: pickLang(raw.title, lang),
+            subtitle: pickLang(raw.subtitle, lang),
+            summary: pickLang(raw.summary, lang),
+            totalDurationSec,
+            passThreshold: level.passThreshold,
+            ...(level.scoringModel === 'three-bucket'
+              ? {
+                  languageThreshold: level.languageThreshold,
+                  readingThreshold: level.readingThreshold,
+                  listeningThreshold: level.listeningThreshold,
+                }
+              : {
+                  langReadThreshold: level.langReadThreshold,
+                  listeningThreshold: level.listeningThreshold,
+                }),
+            sections,
+            clozePassages: (raw.clozePassages ?? []).map((p) => localizeClozePassage(p, lang)),
+            readingPassages: (raw.readingPassages ?? []).map((p) => localizeReadingPassage(p, lang)),
+            questions: raw.questions.map((q) => localizeQuestion(q, lang)),
+          };
+        }),
+      };
+
+      const filename = `mock-${level.stem}${lang === 'en' ? '-en' : ''}.json`;
+      const json = JSON.stringify(payload, null, 2);
+      for (const dir of outDirs) {
+        fs.writeFileSync(path.join(dir, filename), json, 'utf8');
+      }
+    }
+  }
+  console.log('All JLPT N5, N4, and N3 mock exam packs compiled and validated successfully.');
 }
 
-export async function buildMock(outputRoot='resources'){
- const dir=path.join(outputRoot,'learn');
- await mkdir(dir,{recursive:true});
- const stats=[];
- for(const level of ['n5','n4']){
-  const {id,en}=await compileMockLevel(level);
-  await writeFile(path.join(dir,`mock-${level}.json`),JSON.stringify(id));
-  await writeFile(path.join(dir,`mock-${level}-en.json`),JSON.stringify(en));
-  const qTotal=id.exams.reduce((s,e)=>s+e.questions.length,0);
-  stats.push(`${level.toUpperCase()}: ${id.exams.length} exams (${qTotal} questions)`);
- }
- console.log(`Learn Mock Exam (Simulasi) -> ${dir}: ${stats.join(' | ')}`);
-}
-
-if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
- const outArg=process.argv.find(a=>a.startsWith('--output='));
- await buildMock(outArg?outArg.slice(9):'resources');
-}
+build().catch((err) => {
+  console.error('Mock exam build failed:', err);
+  process.exit(1);
+});

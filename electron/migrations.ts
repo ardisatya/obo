@@ -177,5 +177,38 @@ export function migrateDatabase(db: Database.Database): void {
       PRIMARY KEY(cardId, courseId, track, itemId)
     );
     CREATE INDEX IF NOT EXISTS idx_study_course_sources_lookup ON study_course_sources(courseId, track, itemId);
+
+    CREATE TABLE IF NOT EXISTS learn_skill_progress(
+      courseId TEXT NOT NULL,
+      track TEXT NOT NULL,
+      itemId TEXT NOT NULL,
+      completed INTEGER NOT NULL DEFAULT 0,
+      attempts INTEGER NOT NULL DEFAULT 0,
+      latestScore INTEGER,
+      bestPracticeScore INTEGER,
+      bestExamScore INTEGER,
+      updatedAt TEXT NOT NULL,
+      PRIMARY KEY(courseId, track, itemId)
+    );
+
+    CREATE TABLE IF NOT EXISTS mock_exam_sessions(
+      id TEXT PRIMARY KEY,
+      courseId TEXT NOT NULL,
+      examId TEXT NOT NULL,
+      mode TEXT NOT NULL DEFAULT 'exam',
+      status TEXT NOT NULL DEFAULT 'in_progress',
+      sectionIndex INTEGER NOT NULL DEFAULT 0,
+      remainingSecJson TEXT NOT NULL DEFAULT '{}',
+      answersJson TEXT NOT NULL DEFAULT '{}',
+      starDraftsJson TEXT NOT NULL DEFAULT '{}',
+      flaggedJson TEXT NOT NULL DEFAULT '[]',
+      audioPlaysJson TEXT NOT NULL DEFAULT '{}',
+      checkedJson TEXT NOT NULL DEFAULT '[]',
+      resultJson TEXT,
+      startedAt TEXT NOT NULL,
+      updatedAt TEXT NOT NULL,
+      completedAt TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_mock_exam_sessions_lookup ON mock_exam_sessions(courseId, examId, startedAt DESC);
   `);
 }

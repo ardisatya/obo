@@ -1,7 +1,7 @@
 import type {LearnCourseId,LearnLanguage} from './learn-shared';
 import type {ReadingGlossaryEntry,ReadingGrammarLink,ReadingUnitRange} from './reading-shared';
 
-export type ListeningMondai='task'|'point'|'utterance'|'response';
+export type ListeningMondai='task'|'point'|'gist'|'utterance'|'response';
 export type ListeningDifficulty='foundation'|'intermediate'|'advanced';
 export type ListeningSpeakerRole='narrator'|'male'|'female';
 export type ListeningMode='practice'|'exam';
@@ -117,6 +117,7 @@ export type ListeningFeedback={
  correct:boolean;
  correctOptionId:string;
  explanation:string;
+ optionFeedback?:Record<string,string>;
  evidenceTurnIds:string[];
  revealedOptionTexts?:Record<string,string>;
 };
@@ -127,6 +128,7 @@ export type ListeningSession={
  setId:string;
  mode:ListeningMode;
  mondai:ListeningMondai;
+ audioSpeed?:number;
  unitRange:ReadingUnitRange;
  title:string;
  subtitle:string;
@@ -135,6 +137,7 @@ export type ListeningSession={
  grammarLinks:ReadingGrammarLink[];
  questions:ListeningQuestionPublic[];
  answers:ListeningFeedback[];
+ draftSelections?:Record<string,string>;
  completed:boolean;
  score:number|null;
 };

@@ -272,7 +272,7 @@ export default {
   {
    id:'N4F3-S3-Q01',sectionIndex:2,kind:'listening',subSkill:'listening-task',mondaiLabel:MONDAI_LABELS.listeningTask,
    prompt:'男[おとこ]の人[ひと]は、このあと まず 何[なに]を しますか。',
-   options:[{id:'a',text:'会議室[かいぎしつ]の 鍵[かぎ]を 借[か]りに 行[い]く'},{id:'b',text:'パソコンを プロジェクターに つなぐ'},{id:'c',text:'資料[しりょう]を 十部[じゅうぶ] コピーする'},{id:'d',text:'お茶[ちゃ]を 用意[ようい]する'}],
+   options:[{id:'a',text:'会議室[かいぎしつ]の 鍵[かぎ]を 借[か]りに 行[い]く',visualId:'room-booking'},{id:'b',text:'パソコンを プロジェクターに つなぐ',visualId:'prep-proj-copy'},{id:'c',text:'資料[しりょう]を 十部[じゅうぶ] コピーする',visualId:'prep-copy-proj'},{id:'d',text:'お茶[ちゃ]を 用意[ようい]する',visualId:'prep-water-proj'}],
    answerId:'c',evidenceTurnIds:['t3'],
    explanation:{id:'Rekan wanita sudah memegang kunci dan akan menyiapkan proyektor; ia meminta pria terlebih dahulu memfotokopi materi 10 rangkap.',en:'The woman already has the key and will set up the projector; she asks the man to copy 10 sets of handouts first.'},
    listening:{mondai:'task',glossary:[{term:'部',reading:'ぶ',meaning:{id:'rangkap / eksemplar',en:'copy (counter)'}}],turns:[
@@ -286,7 +286,7 @@ export default {
   {
    id:'N4F3-S3-Q02',sectionIndex:2,kind:'listening',subSkill:'listening-task',mondaiLabel:MONDAI_LABELS.listeningTask,
    prompt:'女[おんな]の人[ひと]は、明日[あした] 何[なに]を 持[も]って行[い]かなければ なりませんか。',
-   options:[{id:'a',text:'タオルと 運動靴[うんどうぐつ]'},{id:'b',text:'昼[ひる]ごはんと 飲[の]み物[もの]'},{id:'c',text:'雨具[あまぐ]と 運動靴[うんどうぐつ]'},{id:'d',text:'飲[の]み物[もの]と タオル'}],
+   options:[{id:'a',text:'タオルと 運動靴[うんどうぐつ]',visualId:'gym-shoes-towel'},{id:'b',text:'昼[ひる]ごはんと 飲[の]み物[もの]',visualId:'picnic-sandwich-drinks'},{id:'c',text:'雨具[あまぐ]と 運動靴[うんどうぐつ]',visualId:'gym-shoes-only'},{id:'d',text:'飲[の]み物[もの]と タオル',visualId:'gym-towel-drink'}],
    answerId:'d',evidenceTurnIds:['t3'],
    explanation:{id:'Sepatu olahraga & jas hujan sudah disiapkan panitia (atau tidak perlu); peserta wajib membawa minuman dan handuk sendiri.',en:'Lunch is provided and no rain is forecast, so she must bring drinks and a towel.'},
    listening:{mondai:'task',glossary:[],turns:[
@@ -299,7 +299,7 @@ export default {
   {
    id:'N4F3-S3-Q03',sectionIndex:2,kind:'listening',subSkill:'listening-task',mondaiLabel:MONDAI_LABELS.listeningTask,
    prompt:'女[おんな]の人[ひと]は、このあと どうしますか。',
-   options:[{id:'a',text:'三番[さんばん]窓口[まどぐち]で 書類[しょるい]を 出[だ]す'},{id:'b',text:'机[つくえ]で 申請書[しんせいしょ]に 住所[じゅうしょ]を 書[か]く'},{id:'c',text:'一階[いっかい]で 証明[しょうめい]写真[しゃしん]を 撮[と]る'},{id:'d',text:'一度[いちど] 家[いえ]へ 帰[かえ]る'}],
+   options:[{id:'a',text:'三番[さんばん]窓口[まどぐち]で 書類[しょるい]を 出[だ]す',visualId:'renew-counter'},{id:'b',text:'机[つくえ]で 申請書[しんせいしょ]に 住所[じゅうしょ]を 書[か]く',visualId:'lib-form-name-addr'},{id:'c',text:'一階[いっかい]で 証明[しょうめい]写真[しゃしん]を 撮[と]る',visualId:'lib-photo'},{id:'d',text:'一度[いちど] 家[いえ]へ 帰[かえ]る',visualId:'renew-card'}],
    answerId:'a',evidenceTurnIds:['t3'],
    explanation:{id:'Formulir sudah lengkap diisi dan foto tidak diperlukan untuk perpanjangan kartu; ia langsung diminta menyerahkan ke loket nomor 3.',en:'Her form is complete and no photo is needed, so she goes straight to Counter 3.'},
    listening:{mondai:'task',glossary:[{term:'窓口',reading:'まどぐち',meaning:{id:'loket pelayanan',en:'service counter'}}],turns:[

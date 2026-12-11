@@ -2,12 +2,22 @@ import express from 'express';
 import fsSync from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { createHash, randomUUID } from 'node:crypto';
 import Database from 'better-sqlite3';
 import { parse as parseEnv } from 'dotenv';
 import { z } from 'zod';
 import type { SpeakingCredentials } from './electron/speaking-service';
-import type { DictionaryEntry, ExplainInput, Settings } from './src/shared';
+import type { DictionaryBatchResult, DictionaryEntry, DictionaryStats, ExplainInput, Settings } from './src/shared';
+import {
+  buildYomitanV3Zip,
+  deriveDeinflectRules,
+  type JmdictIdEntry,
+  type JmdictIdPack,
+  type JmdictIdStats,
+  type PendingTranslationItem,
+} from './electron/jmdict-id-core';
+import { appendCheckpoints, loadCheckpoints, translateJmdictBatch } from './electron/jmdict-id-translator';
 
 const ROOT = process.cwd();
 const PORT = Number(process.env.PORT || 3000);
@@ -30,7 +40,48 @@ const rangeSchema = z.object({
 });
 const idSchema = z.string().regex(/^[a-f\d]{64}$/);
 
-// ---- Local Dictionary Database (handles full JMdict or LFS fallback cleanly) ----
+// ---- Local Dictionary Database (JMdict-ID primary + full JMdict-EN fallback + Yomitan v3 imports) ----
+const SAMPLE_BOOK_ID_ENTRIES: Array<[string, string, string, string[]]> = [
+  ['夕暮れ', 'ゆうぐれ', 'n', ['senja; petang']],
+  ['夕方', 'ゆうがた', 'n', ['sore; menjelang petang']],
+  ['森', 'もり', 'n', ['hutan']],
+  ['雨上がり', 'あめあがり', 'n', ['usai hujan; setelah hujan reda']],
+  ['静けさ', 'しずけさ', 'n', ['keheningan; ketenangan']],
+  ['包む', 'つつむ', 'v5 v5m', ['menyelimuti; membungkus']],
+  ['木の葉', 'このは', 'n', ['dedaunan pohon']],
+  ['水滴', 'すいてき', 'n', ['tetesan air']],
+  ['落ちる', 'おちる', 'v1', ['jatuh; menetes']],
+  ['地面', 'じめん', 'n', ['tanah; permukaan tanah']],
+  ['やわらか', 'やわらか', 'adj-na', ['lembut; lunak']],
+  ['音', 'おと', 'n', ['suara; bunyi']],
+  ['立てる', 'たてる', 'v1', ['menimbulkan (suara); mendirikan']],
+  ['雨', 'あめ', 'n', ['hujan']],
+  ['やむ', 'やむ', 'v5 v5m', ['reda; berhenti (hujan)']],
+  ['彼女', 'かのじょ', 'pn', ['dia (perempuan)']],
+  ['ゆっくり', 'ゆっくり', 'adv', ['perlahan-lahan']],
+  ['歩く', 'あるく', 'v5 v5k', ['berjalan']],
+  ['始める', 'はじめる', 'v1', ['mulai; memulai']],
+  ['濡れる', 'ぬれる', 'v1', ['basah; menjadi basah']],
+  ['土', 'つち', 'n', ['tanah']],
+  ['匂い', 'におい', 'n', ['aroma; bau']],
+  ['懐かしい', 'なつかしい', 'adj-i', ['rindu; penuh kenangan; nostalgia']],
+  ['記憶', 'きおく', 'n', ['ingatan; memori']],
+  ['呼び起こす', 'よびおこす', 'v5 v5s', ['membangkitkan; mengingatkan']],
+  ['道', 'みち', 'n', ['jalan']],
+  ['そば', 'そば', 'n', ['di samping; di dekat']],
+  ['紫', 'むらさき', 'n', ['ungu']],
+  ['花', 'はな', 'n', ['bunga']],
+  ['静か', 'しずか', 'adj-na', ['tenang; sunyi']],
+  ['咲く', 'さく', 'v5 v5k', ['mekar']],
+  ['立ち止まる', 'たちどまる', 'v5 v5r', ['berhenti melangkah']],
+  ['見つめる', 'みつめる', 'v1', ['menatap']],
+  ['不思議', 'ふしぎ', 'adj-na', ['aneh; ajaib']],
+  ['お腹', 'おなか', 'n', ['perut']],
+  ['空く', 'すく', 'v5 v5k', ['kosong; lapar']],
+  ['声', 'こえ', 'n', ['suara']],
+  ['帰り道', 'かえりみち', 'n', ['jalan pulang']],
+];
+
 function createDictionaryEngine(
   dataPath: string,
   resourcePath: string,
@@ -51,117 +102,163 @@ function createDictionaryEngine(
   `);
   const insert = db.prepare('INSERT INTO entries VALUES(?,?,?,?,?,?)');
 
-  function init() {
-    const jmdictFile = path.join(resourcePath, 'jmdict.json');
-    const sourceFile = path.join(resourcePath, 'dictionary-source.json');
-    const sourceVersion = fsSync.existsSync(sourceFile)
-      ? JSON.parse(fsSync.readFileSync(sourceFile, 'utf8')).version || '1.0'
-      : '1.0';
-
-    let isRealJmdict = false;
+  function indexJmdictId(force = false): boolean {
+    const gzFile = path.join(resourcePath, 'jmdict-id.json.gz');
+    if (!fsSync.existsSync(gzFile)) return false;
+    let pack: JmdictIdPack;
     try {
-      const stat = fsSync.statSync(jmdictFile);
-      if (stat.size > 10000) {
-        const head = fsSync.readFileSync(jmdictFile, 'utf8').slice(0, 64);
-        if (!head.startsWith('version https://git-lfs')) {
-          isRealJmdict = true;
-        }
-      }
-    } catch {
-      isRealJmdict = false;
+      pack = JSON.parse(zlib.gunzipSync(fsSync.readFileSync(gzFile)).toString('utf8'));
+    } catch (err) {
+      console.warn('Could not parse resources/jmdict-id.json.gz:', err);
+      return false;
     }
-
-    if (isRealJmdict) {
-      const existing = db.prepare("SELECT revision FROM dictionaries WHERE id='jmdict'").get() as any;
-      if (existing?.revision === sourceVersion) return;
-      const data = JSON.parse(fsSync.readFileSync(jmdictFile, 'utf8'));
-      db.transaction(() => {
-        db.prepare("DELETE FROM entries WHERE dictId='jmdict'").run();
-        let count = 0;
-        const applies = (restrictions: string[], text: string) =>
-          !restrictions?.length || restrictions.includes('*') || restrictions.includes(text);
-        for (const word of data.words) {
-          const kanji = word.kanji.length ? word.kanji.map((k: any) => k.text) : [''];
-          for (const written of kanji) {
-            for (const kana of word.kana) {
-              if (written && !applies(kana.appliesToKanji, written)) continue;
-              const senses = word.sense.filter(
-                (s: any) => applies(s.appliesToKanji, written) && applies(s.appliesToKana, kana.text)
-              );
-              const gloss = senses.flatMap((s: any) =>
-                s.gloss.filter((g: any) => g.lang === 'eng').map((g: any) => g.text)
-              );
-              if (!gloss.length) continue;
-              const pos = [...new Set(senses.flatMap((s: any) => s.partOfSpeech))].join(' ');
-              insert.run('jmdict', written || kana.text, kana.text, pos, JSON.stringify(gloss), kana.common ? 10 : 0);
-              count++;
-            }
+    const revision = `${pack.version}:${pack.stats?.indonesianCoveredEntries ?? pack.entries.length}`;
+    const existing = db.prepare("SELECT revision, enabled FROM dictionaries WHERE id='jmdict-id'").get() as any;
+    if (!force && existing?.revision === revision) {
+      // Remove legacy obo-core if jmdict-id is already active
+      db.prepare("DELETE FROM entries WHERE dictId='obo-core'").run();
+      db.prepare("DELETE FROM dictionaries WHERE id='obo-core'").run();
+      return true;
+    }
+    const keepEnabled = existing ? Number(existing.enabled) : 1;
+    db.transaction(() => {
+      db.prepare("DELETE FROM entries WHERE dictId IN ('jmdict-id','obo-core')").run();
+      db.prepare("DELETE FROM dictionaries WHERE id='obo-core'").run();
+      let count = 0;
+      const seenTerms = new Set<string>();
+      for (const entry of pack.entries) {
+        const score = entry.common ? 120 : 50;
+        const pos = [...new Set([...(entry.rules ? entry.rules.split(/\s+/) : []), ...(entry.pos || [])])]
+          .filter(Boolean)
+          .join(' ');
+        const glossJson = JSON.stringify(entry.gloss);
+        const writtenList = entry.kanji.length > 0 ? entry.kanji : [''];
+        const readingList = entry.kana.length > 0 ? entry.kana : [''];
+        for (const written of writtenList) {
+          for (const reading of readingList) {
+            const term = written || reading;
+            if (!term) continue;
+            seenTerms.add(term);
+            insert.run('jmdict-id', term, reading, pos, glossJson, score);
+            count++;
           }
         }
-        db.prepare('INSERT OR REPLACE INTO dictionaries VALUES(?,?,?,?,1,1)').run(
-          'jmdict',
-          'JMdict · Jepang–Inggris',
-          sourceVersion,
-          count
-        );
-      })();
-      return;
-    }
+      }
+      // Ensure sample EPUB book vocabulary is always covered in Indonesian
+      for (const [term, reading, pos, gloss] of SAMPLE_BOOK_ID_ENTRIES) {
+        if (seenTerms.has(term)) continue;
+        insert.run('jmdict-id', term, reading, pos, JSON.stringify(gloss), 115);
+        count++;
+      }
+      db.prepare('INSERT OR REPLACE INTO dictionaries VALUES(?,?,?,?,?,1)').run(
+        'jmdict-id',
+        'JMdict–ID · Jepang–Indonesia',
+        revision,
+        count,
+        keepEnabled
+      );
+    })();
+    return true;
+  }
 
-    // Graceful fallback when jmdict.json is a Git LFS pointer: index N5/N4 lexicon + sample book glossary
-    const existing = db.prepare("SELECT revision FROM dictionaries WHERE id='obo-core'").get() as any;
-    if (existing?.revision === 'lexicon-v1') return;
-
-    const sampleEntries: Array<[string, string, string, string[]]> = [
-      ['夕暮れ', 'ゆうぐれ', 'n', ['senja; petang; dusk; evening']],
-      ['夕方', 'ゆうがた', 'n', ['sore; menjelang petang; early evening']],
-      ['森', 'もり', 'n', ['hutan; forest']],
-      ['雨上がり', 'あめあがり', 'n', ['usai hujan; after the rain']],
-      ['静けさ', 'しずけさ', 'n', ['keheningan; ketenangan; stillness']],
-      ['包む', 'つつむ', 'v5m', ['menyelimuti; membungkus; to wrap']],
-      ['木の葉', 'このは', 'n', ['dedaunan pohon; tree leaves']],
-      ['水滴', 'すいてき', 'n', ['tetesan air; water drop']],
-      ['落ちる', 'おちる', 'v1', ['jatuh; menetes; to fall']],
-      ['地面', 'じめん', 'n', ['tanah; permukaan tanah; ground']],
-      ['やわらか', 'やわらか', 'adj-na', ['lembut; lunak; soft']],
-      ['音', 'おと', 'n', ['suara; bunyi; sound']],
-      ['立てる', 'たてる', 'v1', ['menimbulkan (suara); mendirikan; to make']],
-      ['雨', 'あめ', 'n', ['hujan; rain']],
-      ['やむ', 'やむ', 'v5m', ['reda; berhenti (hujan); to stop']],
-      ['彼女', 'かのじょ', 'pn', ['dia (perempuan); she']],
-      ['ゆっくり', 'ゆっくり', 'adv', ['perlahan-lahan; slowly']],
-      ['歩く', 'あるく', 'v5k', ['berjalan; to walk']],
-      ['始める', 'はじめる', 'v1', ['mulai; to begin']],
-      ['濡れる', 'ぬれる', 'v1', ['basah; to get wet']],
-      ['土', 'つち', 'n', ['tanah; soil']],
-      ['匂い', 'におい', 'n', ['aroma; bau; scent']],
-      ['懐かしい', 'なつかしい', 'adj-i', ['rindu; penuh kenangan; nostalgic']],
-      ['記憶', 'きおく', 'n', ['ingatan; memori; memory']],
-      ['呼び起こす', 'よびおこす', 'v5s', ['membangkitkan; mengingatkan; to evoke']],
-      ['道', 'みち', 'n', ['jalan; path']],
-      ['そば', 'そば', 'n', ['di samping; di dekat; beside']],
-      ['紫', 'むらさき', 'n', ['ungu; purple']],
-      ['花', 'はな', 'n', ['bunga; flower']],
-      ['静か', 'しずか', 'adj-na', ['tenang; sunyi; quiet']],
-      ['咲く', 'さく', 'v5k', ['mekar; to bloom']],
-      ['立ち止まる', 'たちどまる', 'v5r', ['berhenti melangkah; to stop']],
-      ['見つめる', 'みつめる', 'v1', ['menatap; to gaze at']],
-      ['不思議', 'ふしぎ', 'adj-na', ['aneh; ajaib; mysterious']],
-      ['お腹', 'おなか', 'n', ['perut; stomach']],
-      ['空く', 'すく', 'v5k', ['kosong; lapar; to become empty']],
-      ['声', 'こえ', 'n', ['suara; voice']],
-      ['帰り道', 'かえりみち', 'n', ['jalan pulang; way home']],
+  function findRealJmdictEnFile(): { file: string; version: string } | null {
+    const candidates = [
+      {
+        file: path.join(dataPath, 'dict-cache', 'jmdict-eng.json'),
+        meta: path.join(dataPath, 'dict-cache', 'jmdict-meta.json'),
+      },
+      {
+        file: path.join(resourcePath, 'jmdict.json'),
+        meta: path.join(resourcePath, 'dictionary-source.json'),
+      },
     ];
+    for (const c of candidates) {
+      try {
+        if (!fsSync.existsSync(c.file)) continue;
+        const stat = fsSync.statSync(c.file);
+        if (stat.size <= 10000) continue;
+        const fd = fsSync.openSync(c.file, 'r');
+        const headBuf = Buffer.alloc(64);
+        fsSync.readSync(fd, headBuf, 0, 64, 0);
+        fsSync.closeSync(fd);
+        if (headBuf.toString('utf8').startsWith('version https://git-lfs')) continue;
+        const version = fsSync.existsSync(c.meta)
+          ? JSON.parse(fsSync.readFileSync(c.meta, 'utf8')).version || 'jmdict-en'
+          : 'jmdict-en';
+        return { file: c.file, version: String(version) };
+      } catch {
+        // try next candidate
+      }
+    }
+    return null;
+  }
+
+  function indexJmdictEn(): boolean {
+    const found = findRealJmdictEnFile();
+    if (!found) return false;
+    const existing = db.prepare("SELECT revision, enabled FROM dictionaries WHERE id='jmdict-en'").get() as any;
+    if (existing?.revision === found.version) {
+      db.prepare("DELETE FROM entries WHERE dictId='jmdict'").run();
+      db.prepare("DELETE FROM dictionaries WHERE id='jmdict'").run();
+      return true;
+    }
+    const keepEnabled = existing ? Number(existing.enabled) : 1;
+    const data = JSON.parse(fsSync.readFileSync(found.file, 'utf8'));
+    db.transaction(() => {
+      db.prepare("DELETE FROM entries WHERE dictId IN ('jmdict-en','jmdict')").run();
+      db.prepare("DELETE FROM dictionaries WHERE id='jmdict'").run();
+      let count = 0;
+      const applies = (restrictions: string[], text: string) =>
+        !restrictions?.length || restrictions.includes('*') || restrictions.includes(text);
+      for (const word of data.words || []) {
+        const kanji = word.kanji?.length ? word.kanji.map((k: any) => k.text) : [''];
+        for (const written of kanji) {
+          for (const kana of word.kana || []) {
+            if (written && !applies(kana.appliesToKanji, written)) continue;
+            const senses = (word.sense || []).filter(
+              (s: any) => applies(s.appliesToKanji, written) && applies(s.appliesToKana, kana.text)
+            );
+            const gloss = senses.flatMap((s: any) =>
+              (s.gloss || []).filter((g: any) => g.lang === 'eng').map((g: any) => g.text)
+            );
+            if (!gloss.length) continue;
+            const posTags = [...new Set(senses.flatMap((s: any) => s.partOfSpeech || []))] as string[];
+            const rules = deriveDeinflectRules(posTags);
+            const pos = [...new Set([...(rules ? rules.split(/\s+/) : []), ...posTags])].filter(Boolean).join(' ');
+            insert.run('jmdict-en', written || kana.text, kana.text, pos, JSON.stringify(gloss), kana.common ? 10 : 0);
+            count++;
+          }
+        }
+      }
+      db.prepare('INSERT OR REPLACE INTO dictionaries VALUES(?,?,?,?,?,1)').run(
+        'jmdict-en',
+        'JMdict · Jepang–Inggris (Fallback)',
+        found.version,
+        count,
+        keepEnabled
+      );
+    })();
+    return true;
+  }
+
+  function init() {
+    const hasId = indexJmdictId(false);
+    const hasEn = indexJmdictEn();
+    if (hasId || hasEn) return;
+
+    // Graceful fallback when neither JMdict-ID nor full JMdict JSON is present
+    const existing = db.prepare("SELECT revision FROM dictionaries WHERE id='obo-core'").get() as any;
+    if (existing?.revision === 'lexicon-v2') return;
 
     db.transaction(() => {
       db.prepare("DELETE FROM entries WHERE dictId='obo-core'").run();
       let count = 0;
-      for (const [term, reading, pos, gloss] of sampleEntries) {
+      for (const [term, reading, pos, gloss] of SAMPLE_BOOK_ID_ENTRIES) {
         insert.run('obo-core', term, reading, pos, JSON.stringify(gloss), 15);
         count++;
       }
       for (const baseDir of [PREVIEW_PATH, resourcePath]) {
-        for (const file of ['n5-lexicon.json', 'n4-lexicon.json']) {
+        for (const file of ['n5-lexicon.json', 'n4-lexicon.json', 'n3-lexicon.json']) {
           const lexPath = path.join(baseDir, 'learn', file);
           if (!fsSync.existsSync(lexPath)) continue;
           try {
@@ -179,8 +276,8 @@ function createDictionaryEngine(
       }
       db.prepare('INSERT OR REPLACE INTO dictionaries VALUES(?,?,?,?,1,1)').run(
         'obo-core',
-        'Kamus Inti Obo (JLPT N5–N4)',
-        'lexicon-v1',
+        'Kamus Inti Obo (JLPT N5–N3)',
+        'lexicon-v2',
         count
       );
     })();
@@ -189,8 +286,15 @@ function createDictionaryEngine(
   init();
 
   return {
+    reloadJmdictId: () => indexJmdictId(true),
     dictionaries: () =>
-      (db.prepare('SELECT * FROM dictionaries ORDER BY builtin DESC,name').all() as any[]).map((d) => ({
+      (
+        db
+          .prepare(
+            `SELECT * FROM dictionaries ORDER BY CASE WHEN id='jmdict-id' THEN 0 WHEN builtin=0 THEN 1 ELSE 2 END, name`
+          )
+          .all() as any[]
+      ).map((d) => ({
         ...d,
         enabled: !!d.enabled,
         builtin: !!d.builtin,
@@ -223,7 +327,10 @@ function createDictionaryEngine(
         const placeholders = chunk.map(() => '?').join(',');
         const rows = db
           .prepare(
-            `SELECT e.*,d.name AS dictionary FROM entries e JOIN dictionaries d ON e.dictId=d.id WHERE d.enabled=1 AND (term IN (${placeholders}) OR reading IN (${placeholders})) ORDER BY e.score DESC LIMIT 500`
+            `SELECT e.*,d.name AS dictionary FROM entries e JOIN dictionaries d ON e.dictId=d.id
+             WHERE d.enabled=1 AND (term IN (${placeholders}) OR reading IN (${placeholders}))
+             ORDER BY CASE WHEN e.dictId='jmdict-id' THEN 0 WHEN d.builtin=0 THEN 1 ELSE 2 END, e.score DESC
+             LIMIT 500`
           )
           .all(...chunk, ...chunk) as any[];
         entries.push(...rows.map((r) => ({ ...r, gloss: JSON.parse(r.gloss) })));
@@ -343,14 +450,48 @@ async function bootstrap() {
     };
   }
 
+  let batchRunning = false;
+
+  async function getDictionaryStats(): Promise<DictionaryStats | null> {
+    const statsFile = path.join(RESOURCE_PATH, 'jmdict-id-stats.json');
+    if (!fsSync.existsSync(statsFile)) return null;
+    try {
+      const base = JSON.parse(fsSync.readFileSync(statsFile, 'utf8')) as JmdictIdStats;
+      const zipPath = path.join(RESOURCE_PATH, 'jmdict-id-yomitan-v3.zip');
+      const zipStat = fsSync.existsSync(zipPath) ? fsSync.statSync(zipPath) : null;
+      const env = await readEnvFile();
+      const hasGeminiKey = Boolean(env.GEMINI_API_KEY || process.env.GEMINI_API_KEY);
+      const hasOpenrouterKey = Boolean(env.OPENROUTER_API_KEY || process.env.OPENROUTER_API_KEY);
+      const pendingCount = Math.max(0, base.totalJmdictEntries - base.indonesianCoveredEntries);
+      return {
+        ...base,
+        pendingCount,
+        yomitanZipReady: Boolean(zipStat && zipStat.size > 0),
+        yomitanZipBytes: zipStat ? zipStat.size : 0,
+        hasGeminiKey,
+        hasOpenrouterKey,
+        batchRunning,
+      };
+    } catch {
+      return null;
+    }
+  }
+
   async function getSettings(): Promise<Settings> {
     const creds = await credentials();
+    const dStats = await getDictionaryStats();
+    const dictionaryVersion = dStats
+      ? ui(
+          `JMdict–ID (${dStats.indonesianCoveredEntries.toLocaleString('id-ID')} entri ID / ${dStats.totalJmdictEntries.toLocaleString('id-ID')} JMdict) · CC BY-SA 4.0`,
+          `JMdict–ID (${dStats.indonesianCoveredEntries.toLocaleString('en-US')} ID entries / ${dStats.totalJmdictEntries.toLocaleString('en-US')} JMdict) · CC BY-SA 4.0`
+        )
+      : ui('JMdict / Kamus Inti · lihat Atribusi', 'JMdict / Core Dict · see Attribution');
     return {
       ...store.preferences(),
       configured: !!creds.key,
       model: creds.model,
       dataPath: DATA_PATH,
-      dictionaryVersion: ui('JMdict / Kamus Inti · lihat Atribusi', 'JMdict / Core Dict · see Attribution'),
+      dictionaryVersion,
     };
   }
 
@@ -390,11 +531,28 @@ async function bootstrap() {
     };
   }
 
-  // Match local dev behavior (scripts/dev.mjs): use .obo-preview (Grammar v3, Vocab v2, N4, Unit Labs)
-  // when built, with resources/ as fallbackResourcePaths for bundled offline audio MP3s.
-  const learnResourcePath = fsSync.existsSync(path.join(PREVIEW_PATH, 'learn', 'n5.json'))
-    ? PREVIEW_PATH
-    : RESOURCE_PATH;
+  // Ensure .obo-preview/learn (N5 Grammar v3/Vocab v2 + full JLPT N3) exists even on a fresh container start.
+  const hasPreviewLearn = () =>
+    [
+      'n5.json',
+      'n3.json',
+      'n3.en.json',
+      'n3-lexicon.json',
+      'n3-lexicon.en.json',
+      'reading-n3.json',
+      'reading-n3-en.json',
+      'listening-n3.json',
+      'listening-n3-en.json',
+    ].every((file) => fsSync.existsSync(path.join(PREVIEW_PATH, 'learn', file)));
+  if (!hasPreviewLearn()) {
+    try {
+      const { buildLearnPreview } = await import('./scripts/build-learn-preview.mjs');
+      await buildLearnPreview(PREVIEW_PATH);
+    } catch (err) {
+      console.warn('Could not build .obo-preview/learn on startup; falling back to resources/learn:', err);
+    }
+  }
+  const learnResourcePath = hasPreviewLearn() ? PREVIEW_PATH : RESOURCE_PATH;
   const audioFallbackPaths = learnResourcePath !== RESOURCE_PATH ? [RESOURCE_PATH] : undefined;
 
   // Register ALL real Obo services
@@ -484,6 +642,124 @@ async function bootstrap() {
       throw new Error(ui('ZIP kamus terlalu besar (maksimal 128 MB).', 'Dictionary ZIP exceeds 128 MB.'));
     }
     return dict.importDict(filePath);
+  });
+  register('dictionaryStats', getDictionaryStats);
+  register('runDictionaryBatch', async (rawInput?: unknown): Promise<DictionaryBatchResult> => {
+    if (batchRunning) {
+      throw new Error(
+        ui('Batch terjemahan kamus sedang berjalan. Tunggu hingga selesai.', 'A dictionary translation batch is already running.')
+      );
+    }
+    const input = z
+      .object({
+        limit: z.number().int().min(1).max(120).optional(),
+        provider: z.enum(['auto', 'gemini', 'openrouter']).optional(),
+      })
+      .optional()
+      .parse(rawInput);
+
+    const pendingFile = path.join(DATA_PATH, 'dict-cache', 'jmdict-id-pending.json.gz');
+    const packFile = path.join(RESOURCE_PATH, 'jmdict-id.json.gz');
+    const statsFile = path.join(RESOURCE_PATH, 'jmdict-id-stats.json');
+    const zipFile = path.join(RESOURCE_PATH, 'jmdict-id-yomitan-v3.zip');
+    const checkpointFile = path.join(DATA_PATH, 'jmdict-id-checkpoints.jsonl');
+
+    if (!fsSync.existsSync(pendingFile) || !fsSync.existsSync(packFile)) {
+      throw new Error(
+        ui(
+          'Antrean JMdict–ID belum siap. Jalankan npm run dictionary:id:build terlebih dahulu.',
+          'JMdict–ID queue not found. Run npm run dictionary:id:build first.'
+        )
+      );
+    }
+
+    const env = await readEnvFile();
+    const geminiApiKey = env.GEMINI_API_KEY || process.env.GEMINI_API_KEY || '';
+    const openrouterApiKey = env.OPENROUTER_API_KEY || process.env.OPENROUTER_API_KEY || '';
+    const openrouterModel = env.OPENROUTER_MODEL || process.env.OPENROUTER_MODEL || 'deepseek/deepseek-v4.1-flash';
+
+    batchRunning = true;
+    try {
+      const pendingAll = JSON.parse(zlib.gunzipSync(fsSync.readFileSync(pendingFile)).toString('utf8')) as PendingTranslationItem[];
+      const doneMap = loadCheckpoints(checkpointFile);
+      const remaining = pendingAll.filter((item) => !doneMap.has(item.id));
+      const limit = input?.limit ?? 40;
+      const slice = remaining.slice(0, limit);
+      if (slice.length === 0) {
+        const stats = await getDictionaryStats();
+        if (!stats) throw new Error('Stats unavailable');
+        return { added: 0, attempted: 0, providerUsed: 'gemini', modelUsed: 'none', stats };
+      }
+
+      const translated = await translateJmdictBatch({
+        items: slice,
+        provider: input?.provider ?? 'auto',
+        geminiApiKey,
+        openrouterApiKey,
+        openrouterModel,
+      });
+
+      if (translated.records.length > 0) {
+        appendCheckpoints(checkpointFile, translated.records);
+        const byId = new Map(slice.map((item) => [item.id, item]));
+        const pack = JSON.parse(zlib.gunzipSync(fsSync.readFileSync(packFile)).toString('utf8')) as JmdictIdPack;
+        const existingIds = new Set(pack.entries.map((e) => e.id));
+        const translatedIds = new Set<string>();
+
+        for (const rec of translated.records) {
+          translatedIds.add(rec.id);
+          if (existingIds.has(rec.id)) continue;
+          const src = byId.get(rec.id);
+          if (!src) continue;
+          const newEntry: JmdictIdEntry = {
+            id: src.id,
+            kanji: src.kanji,
+            kana: src.kana,
+            common: src.common,
+            pos: src.pos,
+            rules: deriveDeinflectRules(src.pos),
+            gloss: rec.gloss,
+            source: 'ai-batch',
+          };
+          pack.entries.push(newEntry);
+          pack.stats.indonesianCoveredEntries++;
+          if (src.common) pack.stats.commonCoveredEntries++;
+          pack.stats.bySource['ai-batch'] = (pack.stats.bySource['ai-batch'] ?? 0) + 1;
+          pack.stats.indexedSurfaceCount += Math.max(1, src.kanji.length) * Math.max(1, src.kana.length);
+        }
+
+        const now = new Date().toISOString();
+        pack.generatedAt = now;
+        pack.stats.updatedAt = now;
+        pack.stats.coveragePercent = Number(
+          ((pack.stats.indonesianCoveredEntries / Math.max(1, pack.stats.totalJmdictEntries)) * 100).toFixed(2)
+        );
+        pack.stats.commonCoveragePercent = Number(
+          ((pack.stats.commonCoveredEntries / Math.max(1, pack.stats.commonJmdictEntries)) * 100).toFixed(2)
+        );
+
+        fsSync.writeFileSync(packFile, zlib.gzipSync(Buffer.from(JSON.stringify(pack), 'utf8'), { level: 9 }));
+        fsSync.writeFileSync(statsFile, JSON.stringify(pack.stats, null, 2));
+        fsSync.writeFileSync(zipFile, Buffer.from(buildYomitanV3Zip(pack)));
+
+        const nextPending = remaining.filter((item) => !translatedIds.has(item.id));
+        fsSync.writeFileSync(pendingFile, zlib.gzipSync(Buffer.from(JSON.stringify(nextPending), 'utf8'), { level: 6 }));
+
+        dict.reloadJmdictId();
+      }
+
+      const stats = await getDictionaryStats();
+      if (!stats) throw new Error('Could not read updated JMdict-ID stats');
+      return {
+        added: translated.records.length,
+        attempted: slice.length,
+        providerUsed: translated.providerUsed,
+        modelUsed: translated.modelUsed,
+        stats,
+      };
+    } finally {
+      batchRunning = false;
+    }
   });
   register('settings', getSettings);
   register('saveSettings', async (input) => {
@@ -594,6 +870,26 @@ async function bootstrap() {
       }
     }
   );
+
+  app.get('/api/obo/dictionary/export-yomitan', (_req, res) => {
+    try {
+      const zipPath = path.join(RESOURCE_PATH, 'jmdict-id-yomitan-v3.zip');
+      if (!fsSync.existsSync(zipPath)) {
+        const packFile = path.join(RESOURCE_PATH, 'jmdict-id.json.gz');
+        if (!fsSync.existsSync(packFile)) {
+          res.status(404).json({ error: ui('Paket JMdict–ID belum tersedia.', 'JMdict–ID package is not built yet.') });
+          return;
+        }
+        const pack = JSON.parse(zlib.gunzipSync(fsSync.readFileSync(packFile)).toString('utf8')) as JmdictIdPack;
+        fsSync.writeFileSync(zipPath, Buffer.from(buildYomitanV3Zip(pack)));
+      }
+      res.setHeader('Content-Type', 'application/zip');
+      res.setHeader('Content-Disposition', 'attachment; filename="obo-jmdict-id-yomitan-v3.zip"');
+      fsSync.createReadStream(zipPath).pipe(res);
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : 'Export failed' });
+    }
+  });
 
   app.post('/api/obo/:operation', async (req, res) => {
     const operation = decodeURIComponent(req.params.operation);

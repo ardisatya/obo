@@ -1,0 +1,17 @@
+{
+  "totalJmdictEntries": 219426,
+  "commonJmdictEntries": 22680,
+  "indonesianCoveredEntries": 35108,
+  "commonCoveredEntries": 13487,
+  "coveragePercent": 16,
+  "commonCoveragePercent": 59.47,
+  "bySource": {
+    "obo-lexicon": 2578,
+    "ai-batch": 0,
+    "wiktionary-id": 138,
+    "wiktionary-ja": 1130,
+    "wordnet-omw": 31262
+  },
+  "indexedSurfaceCount": 58998,
+  "updatedAt": "2026-12-10T07:46:41.831Z"
+}
